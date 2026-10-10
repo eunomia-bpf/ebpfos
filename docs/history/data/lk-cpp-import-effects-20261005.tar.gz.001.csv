@@ -1,0 +1,714 @@
+member,line_in_preview,record,key,value
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,counts.kind.component_entry_pending,1
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,small_rows[0][0],middle
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,small_rows[0][1],imported
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,small_rows[2][0],first
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,small_rows[2][1],middle
+lk-cpp-import-effects-20261005/before/source-before.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-import-effects-20261005/before/commands.log,6,repeated_observation,occurrences,6
+lk-cpp-import-effects-20261005/before/commands.log,6,repeated_observation,last_source_line,16
+lk-cpp-import-effects-20261005/before/commands.log,1,observation,text,COMMAND clang -g -O0 -Xclang -disable-O0-optnone -emit-llvm -c /tmp/lk-import-effects-05pea1hx/source.c -o /tmp/lk-import-effects-05pea1hx/source.bc
+lk-cpp-import-effects-20261005/before/commands.log,2,observation,text,/tmp/lk-import-effects-05pea1hx/source.c:5:5: warning: ignoring return value of function declared with const attribute [-Wunused-value]
+lk-cpp-import-effects-20261005/before/commands.log,3,observation,text,5 |     middle(x);
+lk-cpp-import-effects-20261005/before/commands.log,4,observation,text,|     ^~~~~~ ~
+lk-cpp-import-effects-20261005/before/commands.log,5,observation,text,1 warning generated.
+lk-cpp-import-effects-20261005/before/commands.log,7,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-05pea1hx/source.bc -o results/lk-cpp-import-effects-20261005/before/source.ll
+lk-cpp-import-effects-20261005/before/commands.log,9,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-05pea1hx/manifest.json --component caller --entry first --input /tmp/lk-import-effects-05pea1hx/source.bc --out /tmp/lk-import-effects-05pea1hx/source.bc --graph /tmp/lk-import-effects-05pea1hx/source-before.tsv
+lk-cpp-import-effects-20261005/before/commands.log,11,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-05pea1hx/source.bc -o results/lk-cpp-import-effects-20261005/before/source-linked.ll
+lk-cpp-import-effects-20261005/before/commands.log,13,observation,text,"COMMAND opt -passes=default<O2>,verify /tmp/lk-import-effects-05pea1hx/source.bc -o /tmp/lk-import-effects-05pea1hx/source-optimized.bc"
+lk-cpp-import-effects-20261005/before/commands.log,13,field,passes,"default<O2>,verify"
+lk-cpp-import-effects-20261005/before/commands.log,15,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-05pea1hx/source-optimized.bc -o results/lk-cpp-import-effects-20261005/before/source-optimized.ll
+lk-cpp-import-effects-20261005/before/commands.log,17,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-05pea1hx/manifest.json --component caller --entry first --input /tmp/lk-import-effects-05pea1hx/source-optimized.bc --out /tmp/lk-import-effects-05pea1hx/source-checked.bc --graph /tmp/lk-import-effects-05pea1hx/source-after.tsv
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,rows,2
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,counts.kind.component_entry_pending,1
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,counts.kind.compiled_direct,1
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,small_rows.length,2
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,small_rows[0][0],middle
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,small_rows[0][1],imported
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/before/source-after.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,counts.kind.component_entry_pending,1
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,small_rows[0][0],middle
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,small_rows[0][1],imported
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,small_rows[2][0],first
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,small_rows[2][1],middle
+lk-cpp-import-effects-20261005/after/source-before.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,counts.kind.component_entry_pending,1
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,small_rows[0][0],first
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,small_rows[0][1],middle
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,small_rows[2][0],middle
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,small_rows[2][1],imported
+lk-cpp-import-effects-20261005/after/cut-before.tsv,0,json,small_rows[2][2],component_entry_pending
+lk-cpp-import-effects-20261005/after/commands.log,6,repeated_observation,occurrences,17
+lk-cpp-import-effects-20261005/after/commands.log,6,repeated_observation,last_source_line,45
+lk-cpp-import-effects-20261005/after/commands.log,1,observation,text,COMMAND clang -g -O0 -Xclang -disable-O0-optnone -emit-llvm -c /tmp/lk-import-effects-kb_uo5xx/source.c -o /tmp/lk-import-effects-kb_uo5xx/source.bc
+lk-cpp-import-effects-20261005/after/commands.log,2,observation,text,/tmp/lk-import-effects-kb_uo5xx/source.c:5:5: warning: ignoring return value of function declared with const attribute [-Wunused-value]
+lk-cpp-import-effects-20261005/after/commands.log,3,observation,text,5 |     middle(x);
+lk-cpp-import-effects-20261005/after/commands.log,4,observation,text,|     ^~~~~~ ~
+lk-cpp-import-effects-20261005/after/commands.log,5,observation,text,1 warning generated.
+lk-cpp-import-effects-20261005/after/commands.log,7,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-kb_uo5xx/source.bc -o results/lk-cpp-import-effects-20261005/after/source.ll
+lk-cpp-import-effects-20261005/after/commands.log,9,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-kb_uo5xx/manifest.json --component caller --entry first --input /tmp/lk-import-effects-kb_uo5xx/source.bc --out /tmp/lk-import-effects-kb_uo5xx/source.bc --graph /tmp/lk-import-effects-kb_uo5xx/source-before.tsv
+lk-cpp-import-effects-20261005/after/commands.log,11,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-kb_uo5xx/source.bc -o results/lk-cpp-import-effects-20261005/after/source-linked.ll
+lk-cpp-import-effects-20261005/after/commands.log,13,observation,text,"COMMAND opt -passes=default<O2>,verify /tmp/lk-import-effects-kb_uo5xx/source.bc -o /tmp/lk-import-effects-kb_uo5xx/source-optimized.bc"
+lk-cpp-import-effects-20261005/after/commands.log,13,field,passes,"default<O2>,verify"
+lk-cpp-import-effects-20261005/after/commands.log,15,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-kb_uo5xx/source-optimized.bc -o results/lk-cpp-import-effects-20261005/after/source-optimized.ll
+lk-cpp-import-effects-20261005/after/commands.log,17,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-kb_uo5xx/manifest.json --component caller --entry first --input /tmp/lk-import-effects-kb_uo5xx/source-optimized.bc --out /tmp/lk-import-effects-kb_uo5xx/source-checked.bc --graph /tmp/lk-import-effects-kb_uo5xx/source-after.tsv
+lk-cpp-import-effects-20261005/after/commands.log,19,observation,text,COMMAND /workspaces/repository/.build/r-f696-route/unified-tools/split --input /tmp/lk-import-effects-kb_uo5xx/source.bc --out /tmp/lk-import-effects-kb_uo5xx/cut --count 2 --cut-native-callees --native-addresses /tmp/lk-import-effects-kb_uo5xx/addresses.tsv --native-btf-functions /tmp/lk-import-effects-kb_uo5xx/native.txt
+lk-cpp-import-effects-20261005/after/commands.log,20,observation,text,READY	0	/tmp/lk-import-effects-kb_uo5xx/cut/units/0.bc
+lk-cpp-import-effects-20261005/after/commands.log,21,observation,text,READY	1	/tmp/lk-import-effects-kb_uo5xx/cut/units/1.bc
+lk-cpp-import-effects-20261005/after/commands.log,22,observation,text,functions=2 requested=2
+lk-cpp-import-effects-20261005/after/commands.log,22,field,functions,2
+lk-cpp-import-effects-20261005/after/commands.log,22,field,requested,2
+lk-cpp-import-effects-20261005/after/commands.log,23,observation,text,parse_seconds=8.495380e-04
+lk-cpp-import-effects-20261005/after/commands.log,23,field,parse_seconds,8.495380e-04
+lk-cpp-import-effects-20261005/after/commands.log,24,observation,text,unit 0 seconds=5.341410e-04
+lk-cpp-import-effects-20261005/after/commands.log,24,field,seconds,5.341410e-04
+lk-cpp-import-effects-20261005/after/commands.log,25,observation,text,inventory 0/2
+lk-cpp-import-effects-20261005/after/commands.log,26,observation,text,unit 1 seconds=2.865060e-04
+lk-cpp-import-effects-20261005/after/commands.log,26,field,seconds,2.865060e-04
+lk-cpp-import-effects-20261005/after/commands.log,28,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-kb_uo5xx/manifest.json --component caller --entry first --units /tmp/lk-import-effects-kb_uo5xx/units.tsv --native-addresses /tmp/lk-import-effects-kb_uo5xx/addresses.tsv --native-btf-functions /tmp/lk-import-effects-kb_uo5xx/native.txt --out /tmp/lk-import-effects-kb_uo5xx/cut.bc --graph /tmp/lk-import-effects-kb_uo5xx/cut-before.tsv
+lk-cpp-import-effects-20261005/after/commands.log,30,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-kb_uo5xx/cut.bc -o results/lk-cpp-import-effects-20261005/after/cut-linked.ll
+lk-cpp-import-effects-20261005/after/commands.log,32,observation,text,"COMMAND opt -passes=default<O2>,verify /tmp/lk-import-effects-kb_uo5xx/cut.bc -o /tmp/lk-import-effects-kb_uo5xx/cut-optimized.bc"
+lk-cpp-import-effects-20261005/after/commands.log,32,field,passes,"default<O2>,verify"
+lk-cpp-import-effects-20261005/after/commands.log,34,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-kb_uo5xx/cut-optimized.bc -o results/lk-cpp-import-effects-20261005/after/cut-optimized.ll
+lk-cpp-import-effects-20261005/after/commands.log,36,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-kb_uo5xx/manifest.json --component caller --entry first --input /tmp/lk-import-effects-kb_uo5xx/cut-optimized.bc --out /tmp/lk-import-effects-kb_uo5xx/cut-checked.bc --graph /tmp/lk-import-effects-kb_uo5xx/cut-after.tsv
+lk-cpp-import-effects-20261005/after/commands.log,38,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-kb_uo5xx/manifest.json --component caller --entry first --input /tmp/lk-import-effects-kb_uo5xx/source.bc --out /tmp/lk-import-effects-kb_uo5xx/native.bc --graph /tmp/lk-import-effects-kb_uo5xx/native-before.tsv
+lk-cpp-import-effects-20261005/after/commands.log,40,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-kb_uo5xx/native.bc -o results/lk-cpp-import-effects-20261005/after/native-linked.ll
+lk-cpp-import-effects-20261005/after/commands.log,42,observation,text,"COMMAND opt -passes=default<O2>,verify /tmp/lk-import-effects-kb_uo5xx/native.bc -o /tmp/lk-import-effects-kb_uo5xx/native-optimized.bc"
+lk-cpp-import-effects-20261005/after/commands.log,42,field,passes,"default<O2>,verify"
+lk-cpp-import-effects-20261005/after/commands.log,44,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-kb_uo5xx/native-optimized.bc -o results/lk-cpp-import-effects-20261005/after/native-optimized.ll
+lk-cpp-import-effects-20261005/after/commands.log,46,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-kb_uo5xx/manifest.json --component caller --entry first --input /tmp/lk-import-effects-kb_uo5xx/native-optimized.bc --out /tmp/lk-import-effects-kb_uo5xx/native-checked.bc --graph /tmp/lk-import-effects-kb_uo5xx/native-after.tsv
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,counts.kind.component_entry_pending,1
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,small_rows[0][0],first
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,small_rows[0][1],middle
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,small_rows[2][0],middle
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,small_rows[2][1],imported
+lk-cpp-import-effects-20261005/after/cut-after.tsv,0,json,small_rows[2][2],component_entry_pending
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,counts.kind.component_entry_pending,1
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,small_rows[0][0],middle
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,small_rows[0][1],imported
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,small_rows[2][0],first
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,small_rows[2][1],middle
+lk-cpp-import-effects-20261005/after/source-after.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,counts.kind.component_entry_pending,1
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,small_rows[0][0],middle
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,small_rows[0][1],imported
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,small_rows[2][0],first
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,small_rows[2][1],middle
+lk-cpp-import-effects-20261005/after/native-before.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-import-effects-20261005/unit-controls/fields-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-cpp-import-effects-20261005/unit-controls/packed-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,rows,2
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,small_rows.length,2
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,small_rows[1][0],second
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-import-effects-20261005/unit-controls/cut-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/unit-controls/size-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-cpp-import-effects-20261005/unit-controls/commands.log,2,repeated_observation,occurrences,16
+lk-cpp-import-effects-20261005/unit-controls/commands.log,2,repeated_observation,last_source_line,44
+lk-cpp-import-effects-20261005/unit-controls/commands.log,3,repeated_observation,occurrences,5
+lk-cpp-import-effects-20261005/unit-controls/commands.log,3,repeated_observation,last_source_line,26
+lk-cpp-import-effects-20261005/unit-controls/commands.log,5,repeated_observation,occurrences,2
+lk-cpp-import-effects-20261005/unit-controls/commands.log,5,repeated_observation,last_source_line,41
+lk-cpp-import-effects-20261005/unit-controls/commands.log,11,repeated_observation,occurrences,3
+lk-cpp-import-effects-20261005/unit-controls/commands.log,11,repeated_observation,last_source_line,21
+lk-cpp-import-effects-20261005/unit-controls/commands.log,14,repeated_observation,occurrences,3
+lk-cpp-import-effects-20261005/unit-controls/commands.log,14,repeated_observation,last_source_line,24
+lk-cpp-import-effects-20261005/unit-controls/commands.log,1,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-unit-types-mdmqs5_e/source.c -o /tmp/lk-unit-types-mdmqs5_e/source.bc
+lk-cpp-import-effects-20261005/unit-controls/commands.log,3,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-types-mdmqs5_e/members.txt --units /tmp/lk-unit-types-mdmqs5_e/units.tsv --out /tmp/lk-unit-types-mdmqs5_e/linked.bc --graph /tmp/lk-unit-types-mdmqs5_e/calls.tsv
+lk-cpp-import-effects-20261005/unit-controls/commands.log,5,observation,text,COMMAND opt -passes=verify /tmp/lk-unit-types-mdmqs5_e/linked.bc -disable-output
+lk-cpp-import-effects-20261005/unit-controls/commands.log,5,field,passes,verify
+lk-cpp-import-effects-20261005/unit-controls/commands.log,7,observation,text,COMMAND llvm-dis /tmp/lk-unit-types-mdmqs5_e/linked.bc -o results/lk-cpp-import-effects-20261005/unit-controls/linked.ll
+lk-cpp-import-effects-20261005/unit-controls/commands.log,9,observation,text,COMMAND clang -shared -fPIC /tmp/lk-unit-types-mdmqs5_e/linked.bc -o /tmp/lk-unit-types-mdmqs5_e/linked.so
+lk-cpp-import-effects-20261005/unit-controls/commands.log,11,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-unit-types-mdmqs5_e/bad.c -o /tmp/lk-unit-types-mdmqs5_e/bad.bc
+lk-cpp-import-effects-20261005/unit-controls/commands.log,14,observation,text,component unit ABI mismatch: shared
+lk-cpp-import-effects-20261005/unit-controls/commands.log,28,observation,text,COMMAND /workspaces/repository/.build/r-f696-route/unified-tools/split --input /tmp/lk-unit-types-mdmqs5_e/source.bc --out /tmp/lk-unit-types-mdmqs5_e/cut --count 3 --cut-native-callees --native-addresses /tmp/lk-unit-types-mdmqs5_e/addresses.tsv --native-btf-functions /tmp/lk-unit-types-mdmqs5_e/native.txt
+lk-cpp-import-effects-20261005/unit-controls/commands.log,29,observation,text,READY	0	/tmp/lk-unit-types-mdmqs5_e/cut/units/0.bc
+lk-cpp-import-effects-20261005/unit-controls/commands.log,30,observation,text,READY	1	/tmp/lk-unit-types-mdmqs5_e/cut/units/1.bc
+lk-cpp-import-effects-20261005/unit-controls/commands.log,31,observation,text,READY	2	/tmp/lk-unit-types-mdmqs5_e/cut/units/2.bc
+lk-cpp-import-effects-20261005/unit-controls/commands.log,32,observation,text,functions=3 requested=3
+lk-cpp-import-effects-20261005/unit-controls/commands.log,32,field,functions,3
+lk-cpp-import-effects-20261005/unit-controls/commands.log,32,field,requested,3
+lk-cpp-import-effects-20261005/unit-controls/commands.log,33,observation,text,parse_seconds=1.085823e-03
+lk-cpp-import-effects-20261005/unit-controls/commands.log,33,field,parse_seconds,1.085823e-03
+lk-cpp-import-effects-20261005/unit-controls/commands.log,34,observation,text,unit 0 seconds=5.369310e-04
+lk-cpp-import-effects-20261005/unit-controls/commands.log,34,field,seconds,5.369310e-04
+lk-cpp-import-effects-20261005/unit-controls/commands.log,35,observation,text,inventory 0/3
+lk-cpp-import-effects-20261005/unit-controls/commands.log,36,observation,text,unit 1 seconds=4.222880e-04
+lk-cpp-import-effects-20261005/unit-controls/commands.log,36,field,seconds,4.222880e-04
+lk-cpp-import-effects-20261005/unit-controls/commands.log,37,observation,text,unit 2 seconds=4.065880e-04
+lk-cpp-import-effects-20261005/unit-controls/commands.log,37,field,seconds,4.065880e-04
+lk-cpp-import-effects-20261005/unit-controls/commands.log,39,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-types-mdmqs5_e/members.txt --units /tmp/lk-unit-types-mdmqs5_e/units.tsv --out /tmp/lk-unit-types-mdmqs5_e/linked.bc --graph /tmp/lk-unit-types-mdmqs5_e/calls.tsv --native-addresses /tmp/lk-unit-types-mdmqs5_e/addresses.tsv --native-btf-functions /tmp/lk-unit-types-mdmqs5_e/native.txt
+lk-cpp-import-effects-20261005/unit-controls/commands.log,43,observation,text,COMMAND llvm-dis /tmp/lk-unit-types-mdmqs5_e/linked.bc -o results/lk-cpp-import-effects-20261005/unit-controls/cut-linked.ll
+lk-cpp-import-effects-20261005/unit-controls/commands.log,45,observation,text,COMMAND clang -shared -fPIC /tmp/lk-unit-types-mdmqs5_e/linked.bc -o /tmp/lk-unit-types-mdmqs5_e/cut.so
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,rows,2
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,small_rows.length,2
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,small_rows[1][0],second
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-import-effects-20261005/unit-controls/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/abi-controls/extension-return-refused.log,1,observation,text,component cut import ABI mismatch: foo
+lk-cpp-import-effects-20261005/abi-controls/storage-alignment-refused.log,1,observation,text,component cut import ABI mismatch: foo
+lk-cpp-import-effects-20261005/abi-controls/storage-named-refused.log,1,observation,text,component import call ABI mismatch: foo
+lk-cpp-import-effects-20261005/abi-controls/extension-named-refused.log,1,observation,text,component import call ABI mismatch: foo
+lk-cpp-import-effects-20261005/abi-controls/controls.log,52,repeated_observation,occurrences,3
+lk-cpp-import-effects-20261005/abi-controls/controls.log,52,repeated_observation,last_source_line,222
+lk-cpp-import-effects-20261005/abi-controls/controls.log,53,repeated_observation,occurrences,3
+lk-cpp-import-effects-20261005/abi-controls/controls.log,53,repeated_observation,last_source_line,223
+lk-cpp-import-effects-20261005/abi-controls/controls.log,100,repeated_observation,occurrences,4
+lk-cpp-import-effects-20261005/abi-controls/controls.log,100,repeated_observation,last_source_line,631
+lk-cpp-import-effects-20261005/abi-controls/controls.log,109,repeated_observation,occurrences,2
+lk-cpp-import-effects-20261005/abi-controls/controls.log,109,repeated_observation,last_source_line,280
+lk-cpp-import-effects-20261005/abi-controls/controls.log,296,repeated_observation,occurrences,3
+lk-cpp-import-effects-20261005/abi-controls/controls.log,296,repeated_observation,last_source_line,660
+lk-cpp-import-effects-20261005/abi-controls/controls.log,302,repeated_observation,occurrences,2
+lk-cpp-import-effects-20261005/abi-controls/controls.log,302,repeated_observation,last_source_line,663
+lk-cpp-import-effects-20261005/abi-controls/controls.log,356,repeated_observation,occurrences,3
+lk-cpp-import-effects-20261005/abi-controls/controls.log,356,repeated_observation,last_source_line,575
+lk-cpp-import-effects-20261005/abi-controls/controls.log,357,repeated_observation,occurrences,3
+lk-cpp-import-effects-20261005/abi-controls/controls.log,357,repeated_observation,last_source_line,576
+lk-cpp-import-effects-20261005/abi-controls/controls.log,432,repeated_observation,occurrences,2
+lk-cpp-import-effects-20261005/abi-controls/controls.log,432,repeated_observation,last_source_line,639
+lk-cpp-import-effects-20261005/abi-controls/controls.log,52,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-import-effects-20261005/abi-controls/controls.log,53,observation,text,"!8 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-effects-20261005/abi-controls/controls.log,55,observation,text,"!10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-effects-20261005/abi-controls/controls.log,100,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-effects-20261005/abi-controls/controls.log,109,observation,text,"!9 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-import-effects-20261005/abi-controls/controls.log,296,observation,text,component cut import ABI mismatch: foo
+lk-cpp-import-effects-20261005/abi-controls/controls.log,302,observation,text,component import call ABI mismatch: foo
+lk-cpp-import-effects-20261005/abi-controls/controls.log,356,observation,text,"!6 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-import-effects-20261005/abi-controls/controls.log,357,observation,text,"!7 = distinct !DICompileUnit(language: DW_LANG_C11, file: !8, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-effects-20261005/abi-controls/controls.log,359,observation,text,"!9 = distinct !DICompileUnit(language: DW_LANG_C11, file: !8, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-effects-20261005/abi-controls/controls.log,432,observation,text,"!8 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-import-effects-20261005/abi-controls/extension-argument-refused.log,1,observation,text,component cut import ABI mismatch: foo
+lk-cpp-import-effects-20261005/cut-controls/return-abi.log,1,observation,text,component cut import ABI mismatch: foo
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,counts.kind.component_entry_pending,1
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,small_rows[0][0],middle
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,small_rows[0][1],imported
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,small_rows[2][0],first
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,small_rows[2][1],middle
+lk-cpp-import-effects-20261005/after-final/source-before.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,counts.kind.component_entry_pending,1
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,small_rows[0][0],first
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,small_rows[0][1],middle
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,small_rows[2][0],middle
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,small_rows[2][1],imported
+lk-cpp-import-effects-20261005/after-final/cut-before.tsv,0,json,small_rows[2][2],component_entry_pending
+lk-cpp-import-effects-20261005/after-final/commands.log,6,repeated_observation,occurrences,17
+lk-cpp-import-effects-20261005/after-final/commands.log,6,repeated_observation,last_source_line,45
+lk-cpp-import-effects-20261005/after-final/commands.log,1,observation,text,COMMAND clang -g -O0 -Xclang -disable-O0-optnone -emit-llvm -c /tmp/lk-import-effects-7c1zhkb9/source.c -o /tmp/lk-import-effects-7c1zhkb9/source.bc
+lk-cpp-import-effects-20261005/after-final/commands.log,2,observation,text,/tmp/lk-import-effects-7c1zhkb9/source.c:5:5: warning: ignoring return value of function declared with const attribute [-Wunused-value]
+lk-cpp-import-effects-20261005/after-final/commands.log,3,observation,text,5 |     middle(x);
+lk-cpp-import-effects-20261005/after-final/commands.log,4,observation,text,|     ^~~~~~ ~
+lk-cpp-import-effects-20261005/after-final/commands.log,5,observation,text,1 warning generated.
+lk-cpp-import-effects-20261005/after-final/commands.log,7,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-7c1zhkb9/source.bc -o results/lk-cpp-import-effects-20261005/after-final/source.ll
+lk-cpp-import-effects-20261005/after-final/commands.log,9,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-7c1zhkb9/manifest.json --component caller --entry first --input /tmp/lk-import-effects-7c1zhkb9/source.bc --out /tmp/lk-import-effects-7c1zhkb9/source-linked.bc --graph /tmp/lk-import-effects-7c1zhkb9/source-before.tsv
+lk-cpp-import-effects-20261005/after-final/commands.log,11,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-7c1zhkb9/source-linked.bc -o results/lk-cpp-import-effects-20261005/after-final/source-linked.ll
+lk-cpp-import-effects-20261005/after-final/commands.log,13,observation,text,"COMMAND opt -passes=default<O2>,verify /tmp/lk-import-effects-7c1zhkb9/source-linked.bc -o /tmp/lk-import-effects-7c1zhkb9/source-optimized.bc"
+lk-cpp-import-effects-20261005/after-final/commands.log,13,field,passes,"default<O2>,verify"
+lk-cpp-import-effects-20261005/after-final/commands.log,15,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-7c1zhkb9/source-optimized.bc -o results/lk-cpp-import-effects-20261005/after-final/source-optimized.ll
+lk-cpp-import-effects-20261005/after-final/commands.log,17,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-7c1zhkb9/manifest.json --component caller --entry first --input /tmp/lk-import-effects-7c1zhkb9/source-optimized.bc --out /tmp/lk-import-effects-7c1zhkb9/source-checked.bc --graph /tmp/lk-import-effects-7c1zhkb9/source-after.tsv
+lk-cpp-import-effects-20261005/after-final/commands.log,19,observation,text,COMMAND /workspaces/repository/.build/r-f696-route/unified-tools/split --input /tmp/lk-import-effects-7c1zhkb9/source.bc --out /tmp/lk-import-effects-7c1zhkb9/cut --count 2 --cut-native-callees --native-addresses /tmp/lk-import-effects-7c1zhkb9/addresses.tsv --native-btf-functions /tmp/lk-import-effects-7c1zhkb9/native.txt
+lk-cpp-import-effects-20261005/after-final/commands.log,20,observation,text,READY	0	/tmp/lk-import-effects-7c1zhkb9/cut/units/0.bc
+lk-cpp-import-effects-20261005/after-final/commands.log,21,observation,text,READY	1	/tmp/lk-import-effects-7c1zhkb9/cut/units/1.bc
+lk-cpp-import-effects-20261005/after-final/commands.log,22,observation,text,functions=2 requested=2
+lk-cpp-import-effects-20261005/after-final/commands.log,22,field,functions,2
+lk-cpp-import-effects-20261005/after-final/commands.log,22,field,requested,2
+lk-cpp-import-effects-20261005/after-final/commands.log,23,observation,text,parse_seconds=8.391680e-04
+lk-cpp-import-effects-20261005/after-final/commands.log,23,field,parse_seconds,8.391680e-04
+lk-cpp-import-effects-20261005/after-final/commands.log,24,observation,text,unit 0 seconds=4.840710e-04
+lk-cpp-import-effects-20261005/after-final/commands.log,24,field,seconds,4.840710e-04
+lk-cpp-import-effects-20261005/after-final/commands.log,25,observation,text,inventory 0/2
+lk-cpp-import-effects-20261005/after-final/commands.log,26,observation,text,unit 1 seconds=2.749560e-04
+lk-cpp-import-effects-20261005/after-final/commands.log,26,field,seconds,2.749560e-04
+lk-cpp-import-effects-20261005/after-final/commands.log,28,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-7c1zhkb9/manifest.json --component caller --entry first --units /tmp/lk-import-effects-7c1zhkb9/units.tsv --native-addresses /tmp/lk-import-effects-7c1zhkb9/addresses.tsv --native-btf-functions /tmp/lk-import-effects-7c1zhkb9/native.txt --out /tmp/lk-import-effects-7c1zhkb9/cut-linked.bc --graph /tmp/lk-import-effects-7c1zhkb9/cut-before.tsv
+lk-cpp-import-effects-20261005/after-final/commands.log,30,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-7c1zhkb9/cut-linked.bc -o results/lk-cpp-import-effects-20261005/after-final/cut-linked.ll
+lk-cpp-import-effects-20261005/after-final/commands.log,32,observation,text,"COMMAND opt -passes=default<O2>,verify /tmp/lk-import-effects-7c1zhkb9/cut-linked.bc -o /tmp/lk-import-effects-7c1zhkb9/cut-optimized.bc"
+lk-cpp-import-effects-20261005/after-final/commands.log,32,field,passes,"default<O2>,verify"
+lk-cpp-import-effects-20261005/after-final/commands.log,34,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-7c1zhkb9/cut-optimized.bc -o results/lk-cpp-import-effects-20261005/after-final/cut-optimized.ll
+lk-cpp-import-effects-20261005/after-final/commands.log,36,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-7c1zhkb9/manifest.json --component caller --entry first --input /tmp/lk-import-effects-7c1zhkb9/cut-optimized.bc --out /tmp/lk-import-effects-7c1zhkb9/cut-checked.bc --graph /tmp/lk-import-effects-7c1zhkb9/cut-after.tsv
+lk-cpp-import-effects-20261005/after-final/commands.log,38,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-7c1zhkb9/manifest.json --component caller --entry first --input /tmp/lk-import-effects-7c1zhkb9/source.bc --out /tmp/lk-import-effects-7c1zhkb9/native-linked.bc --graph /tmp/lk-import-effects-7c1zhkb9/native-before.tsv
+lk-cpp-import-effects-20261005/after-final/commands.log,40,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-7c1zhkb9/native-linked.bc -o results/lk-cpp-import-effects-20261005/after-final/native-linked.ll
+lk-cpp-import-effects-20261005/after-final/commands.log,42,observation,text,"COMMAND opt -passes=default<O2>,verify /tmp/lk-import-effects-7c1zhkb9/native-linked.bc -o /tmp/lk-import-effects-7c1zhkb9/native-optimized.bc"
+lk-cpp-import-effects-20261005/after-final/commands.log,42,field,passes,"default<O2>,verify"
+lk-cpp-import-effects-20261005/after-final/commands.log,44,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-7c1zhkb9/native-optimized.bc -o results/lk-cpp-import-effects-20261005/after-final/native-optimized.ll
+lk-cpp-import-effects-20261005/after-final/commands.log,46,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-7c1zhkb9/manifest.json --component caller --entry first --input /tmp/lk-import-effects-7c1zhkb9/native-optimized.bc --out /tmp/lk-import-effects-7c1zhkb9/native-checked.bc --graph /tmp/lk-import-effects-7c1zhkb9/native-after.tsv
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,counts.kind.component_entry_pending,1
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,small_rows[0][0],first
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,small_rows[0][1],middle
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,small_rows[2][0],middle
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,small_rows[2][1],imported
+lk-cpp-import-effects-20261005/after-final/cut-after.tsv,0,json,small_rows[2][2],component_entry_pending
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,counts.kind.component_entry_pending,1
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,small_rows[0][0],middle
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,small_rows[0][1],imported
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,small_rows[2][0],first
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,small_rows[2][1],middle
+lk-cpp-import-effects-20261005/after-final/source-after.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,counts.kind.import_boundary,1
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,small_rows[0][0],middle
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,small_rows[0][1],imported
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,small_rows[0][2],import_boundary
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,small_rows[2][0],first
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,small_rows[2][1],middle
+lk-cpp-import-effects-20261005/after-final/native-before.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,rows,2
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,counts.kind.import_boundary,1
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,counts.kind.compiled_direct,1
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,small_rows.length,2
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,small_rows[0][0],middle
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,small_rows[0][1],imported
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,small_rows[0][2],import_boundary
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/after-final/native-after.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/NOTE.md,9,observation,text,native-only control therefore inherited component metadata and failed its
+lk-cpp-import-effects-20261005/NOTE.md,10,observation,text,"assertion. This is a harness defect, not a native-resolution/compiler result."
+lk-cpp-import-effects-20261005/NOTE.md,15,observation,text,ABI/refusal/counting and aggregate-unit controls pass. All observations are
+lk-cpp-import-effects-20261005/NOTE.md,16,observation,text,host diagnostics; no new KVM programs/admitted functions/cost/composed result.
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,counts.kind.component_entry_pending,1
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,small_rows[0][0],middle
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,small_rows[0][1],imported
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,small_rows[2][0],first
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,small_rows[2][1],middle
+lk-cpp-import-effects-20261005/final/source-before.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,counts.kind.component_entry_pending,1
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,small_rows[0][0],first
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,small_rows[0][1],middle
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,small_rows[2][0],middle
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,small_rows[2][1],imported
+lk-cpp-import-effects-20261005/final/cut-before.tsv,0,json,small_rows[2][2],component_entry_pending
+lk-cpp-import-effects-20261005/final/commands.log,6,repeated_observation,occurrences,17
+lk-cpp-import-effects-20261005/final/commands.log,6,repeated_observation,last_source_line,45
+lk-cpp-import-effects-20261005/final/commands.log,1,observation,text,COMMAND clang -g -O0 -Xclang -disable-O0-optnone -emit-llvm -c /tmp/lk-import-effects-kk7qzy4n/source.c -o /tmp/lk-import-effects-kk7qzy4n/source.bc
+lk-cpp-import-effects-20261005/final/commands.log,2,observation,text,/tmp/lk-import-effects-kk7qzy4n/source.c:5:5: warning: ignoring return value of function declared with const attribute [-Wunused-value]
+lk-cpp-import-effects-20261005/final/commands.log,3,observation,text,5 |     middle(x);
+lk-cpp-import-effects-20261005/final/commands.log,4,observation,text,|     ^~~~~~ ~
+lk-cpp-import-effects-20261005/final/commands.log,5,observation,text,1 warning generated.
+lk-cpp-import-effects-20261005/final/commands.log,7,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-kk7qzy4n/source.bc -o results/lk-cpp-import-effects-20261005/final/source.ll
+lk-cpp-import-effects-20261005/final/commands.log,9,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-kk7qzy4n/manifest.json --component caller --entry first --input /tmp/lk-import-effects-kk7qzy4n/source.bc --out /tmp/lk-import-effects-kk7qzy4n/source-linked.bc --graph /tmp/lk-import-effects-kk7qzy4n/source-before.tsv
+lk-cpp-import-effects-20261005/final/commands.log,11,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-kk7qzy4n/source-linked.bc -o results/lk-cpp-import-effects-20261005/final/source-linked.ll
+lk-cpp-import-effects-20261005/final/commands.log,13,observation,text,"COMMAND opt -passes=default<O2>,verify /tmp/lk-import-effects-kk7qzy4n/source-linked.bc -o /tmp/lk-import-effects-kk7qzy4n/source-optimized.bc"
+lk-cpp-import-effects-20261005/final/commands.log,13,field,passes,"default<O2>,verify"
+lk-cpp-import-effects-20261005/final/commands.log,15,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-kk7qzy4n/source-optimized.bc -o results/lk-cpp-import-effects-20261005/final/source-optimized.ll
+lk-cpp-import-effects-20261005/final/commands.log,17,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-kk7qzy4n/manifest.json --component caller --entry first --input /tmp/lk-import-effects-kk7qzy4n/source-optimized.bc --out /tmp/lk-import-effects-kk7qzy4n/source-checked.bc --graph /tmp/lk-import-effects-kk7qzy4n/source-after.tsv
+lk-cpp-import-effects-20261005/final/commands.log,19,observation,text,COMMAND /workspaces/repository/.build/r-f696-route/unified-tools/split --input /tmp/lk-import-effects-kk7qzy4n/source.bc --out /tmp/lk-import-effects-kk7qzy4n/cut --count 2 --cut-native-callees --native-addresses /tmp/lk-import-effects-kk7qzy4n/addresses.tsv --native-btf-functions /tmp/lk-import-effects-kk7qzy4n/native.txt
+lk-cpp-import-effects-20261005/final/commands.log,20,observation,text,READY	0	/tmp/lk-import-effects-kk7qzy4n/cut/units/0.bc
+lk-cpp-import-effects-20261005/final/commands.log,21,observation,text,READY	1	/tmp/lk-import-effects-kk7qzy4n/cut/units/1.bc
+lk-cpp-import-effects-20261005/final/commands.log,22,observation,text,functions=2 requested=2
+lk-cpp-import-effects-20261005/final/commands.log,22,field,functions,2
+lk-cpp-import-effects-20261005/final/commands.log,22,field,requested,2
+lk-cpp-import-effects-20261005/final/commands.log,23,observation,text,parse_seconds=6.737940e-04
+lk-cpp-import-effects-20261005/final/commands.log,23,field,parse_seconds,6.737940e-04
+lk-cpp-import-effects-20261005/final/commands.log,24,observation,text,unit 0 seconds=4.462390e-04
+lk-cpp-import-effects-20261005/final/commands.log,24,field,seconds,4.462390e-04
+lk-cpp-import-effects-20261005/final/commands.log,25,observation,text,inventory 0/2
+lk-cpp-import-effects-20261005/final/commands.log,26,observation,text,unit 1 seconds=2.636260e-04
+lk-cpp-import-effects-20261005/final/commands.log,26,field,seconds,2.636260e-04
+lk-cpp-import-effects-20261005/final/commands.log,28,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-kk7qzy4n/manifest.json --component caller --entry first --units /tmp/lk-import-effects-kk7qzy4n/units.tsv --native-addresses /tmp/lk-import-effects-kk7qzy4n/addresses.tsv --native-btf-functions /tmp/lk-import-effects-kk7qzy4n/native.txt --out /tmp/lk-import-effects-kk7qzy4n/cut-linked.bc --graph /tmp/lk-import-effects-kk7qzy4n/cut-before.tsv
+lk-cpp-import-effects-20261005/final/commands.log,30,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-kk7qzy4n/cut-linked.bc -o results/lk-cpp-import-effects-20261005/final/cut-linked.ll
+lk-cpp-import-effects-20261005/final/commands.log,32,observation,text,"COMMAND opt -passes=default<O2>,verify /tmp/lk-import-effects-kk7qzy4n/cut-linked.bc -o /tmp/lk-import-effects-kk7qzy4n/cut-optimized.bc"
+lk-cpp-import-effects-20261005/final/commands.log,32,field,passes,"default<O2>,verify"
+lk-cpp-import-effects-20261005/final/commands.log,34,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-kk7qzy4n/cut-optimized.bc -o results/lk-cpp-import-effects-20261005/final/cut-optimized.ll
+lk-cpp-import-effects-20261005/final/commands.log,36,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-kk7qzy4n/manifest.json --component caller --entry first --input /tmp/lk-import-effects-kk7qzy4n/cut-optimized.bc --out /tmp/lk-import-effects-kk7qzy4n/cut-checked.bc --graph /tmp/lk-import-effects-kk7qzy4n/cut-after.tsv
+lk-cpp-import-effects-20261005/final/commands.log,38,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-kk7qzy4n/manifest.json --component caller --entry first --input /tmp/lk-import-effects-kk7qzy4n/source.bc --out /tmp/lk-import-effects-kk7qzy4n/native-linked.bc --graph /tmp/lk-import-effects-kk7qzy4n/native-before.tsv
+lk-cpp-import-effects-20261005/final/commands.log,40,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-kk7qzy4n/native-linked.bc -o results/lk-cpp-import-effects-20261005/final/native-linked.ll
+lk-cpp-import-effects-20261005/final/commands.log,42,observation,text,"COMMAND opt -passes=default<O2>,verify /tmp/lk-import-effects-kk7qzy4n/native-linked.bc -o /tmp/lk-import-effects-kk7qzy4n/native-optimized.bc"
+lk-cpp-import-effects-20261005/final/commands.log,42,field,passes,"default<O2>,verify"
+lk-cpp-import-effects-20261005/final/commands.log,44,observation,text,COMMAND llvm-dis /tmp/lk-import-effects-kk7qzy4n/native-optimized.bc -o results/lk-cpp-import-effects-20261005/final/native-optimized.ll
+lk-cpp-import-effects-20261005/final/commands.log,46,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-effects-kk7qzy4n/manifest.json --component caller --entry first --input /tmp/lk-import-effects-kk7qzy4n/native-optimized.bc --out /tmp/lk-import-effects-kk7qzy4n/native-checked.bc --graph /tmp/lk-import-effects-kk7qzy4n/native-after.tsv
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,counts.kind.component_entry_pending,1
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,small_rows[0][0],first
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,small_rows[0][1],middle
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,small_rows[2][0],middle
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,small_rows[2][1],imported
+lk-cpp-import-effects-20261005/final/cut-after.tsv,0,json,small_rows[2][2],component_entry_pending
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,counts.kind.component_entry_pending,1
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,small_rows[0][0],middle
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,small_rows[0][1],imported
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,small_rows[2][0],first
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,small_rows[2][1],middle
+lk-cpp-import-effects-20261005/final/source-after.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,rows,3
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,counts.kind.import_boundary,1
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,small_rows.length,3
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,small_rows[0][0],middle
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,small_rows[0][1],imported
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,small_rows[0][2],import_boundary
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,small_rows[2][0],first
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,small_rows[2][1],middle
+lk-cpp-import-effects-20261005/final/native-before.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,rows,2
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,columns.length,3
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,columns[0],caller
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,columns[1],callee
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,columns[2],kind
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,malformed_rows,0
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,header_recognized,true
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,schema_known,true
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,schema_source,named header
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,counts.kind.import_boundary,1
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,counts.kind.compiled_direct,1
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,outcomes.length,0
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,small_rows.length,2
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,small_rows[0][0],middle
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,small_rows[0][1],imported
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,small_rows[0][2],import_boundary
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,small_rows[1][1],middle
+lk-cpp-import-effects-20261005/final/native-after.tsv,0,json,small_rows[1][2],compiled_direct

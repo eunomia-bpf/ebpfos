@@ -1,0 +1,989 @@
+member,line_in_preview,record,key,value
+lk-entry-only-20261005/kvm-command.json,0,json,.length,7
+lk-entry-only-20261005/kvm-command.json,0,json,[0],sh
+lk-entry-only-20261005/kvm-command.json,0,json,[1],experiments/lk-component-linker/run-source-caller-kvm.sh
+lk-entry-only-20261005/kvm-command.json,0,json,[2],.build/p-loop-kernel/arch/x86/boot/bzImage
+lk-entry-only-20261005/kvm-command.json,0,json,[3],.build/lk-component-linker/entry-only/linked.o
+lk-entry-only-20261005/kvm-command.json,0,json,[4],.build/lk-component-linker/entry-only/runner
+lk-entry-only-20261005/kvm-command.json,0,json,[5],9
+lk-entry-only-20261005/kvm-command.json,0,json,[6],results/lk-entry-only-20261005/kvm
+lk-entry-only-20261005/public.tsv,0,json,rows,3
+lk-entry-only-20261005/public.tsv,0,json,columns.length,2
+lk-entry-only-20261005/public.tsv,0,json,columns[0],symbol
+lk-entry-only-20261005/public.tsv,0,json,columns[1],kind
+lk-entry-only-20261005/public.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/public.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/public.tsv,0,json,schema_known,true
+lk-entry-only-20261005/public.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/public.tsv,0,json,counts.kind.function,2
+lk-entry-only-20261005/public.tsv,0,json,counts.kind.license,1
+lk-entry-only-20261005/public.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/public.tsv,0,json,small_rows.length,3
+lk-entry-only-20261005/public.tsv,0,json,small_rows[0].length,2
+lk-entry-only-20261005/public.tsv,0,json,small_rows[0][0],ebpfos_entry_3caa91cff62e
+lk-entry-only-20261005/public.tsv,0,json,small_rows[0][1],function
+lk-entry-only-20261005/public.tsv,0,json,small_rows[1].length,2
+lk-entry-only-20261005/public.tsv,0,json,small_rows[1][0],ebpfos_entry_license
+lk-entry-only-20261005/public.tsv,0,json,small_rows[1][1],license
+lk-entry-only-20261005/public.tsv,0,json,small_rows[2].length,2
+lk-entry-only-20261005/public.tsv,0,json,small_rows[2][0],ebpfos_program_3caa91cff62e
+lk-entry-only-20261005/public.tsv,0,json,small_rows[2][1],function
+lk-entry-only-20261005/before-pairs.tsv,0,json,rows,1
+lk-entry-only-20261005/before-pairs.tsv,0,json,columns.length,4
+lk-entry-only-20261005/before-pairs.tsv,0,json,columns[0],symbol
+lk-entry-only-20261005/before-pairs.tsv,0,json,columns[1],entry
+lk-entry-only-20261005/before-pairs.tsv,0,json,columns[2],typed_entry
+lk-entry-only-20261005/before-pairs.tsv,0,json,columns[3],entry_mode
+lk-entry-only-20261005/before-pairs.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/before-pairs.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/before-pairs.tsv,0,json,schema_known,true
+lk-entry-only-20261005/before-pairs.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/before-pairs.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/before-pairs.tsv,0,json,small_rows.length,1
+lk-entry-only-20261005/before-pairs.tsv,0,json,small_rows[0].length,4
+lk-entry-only-20261005/before-pairs.tsv,0,json,small_rows[0][0],p_caller_pc
+lk-entry-only-20261005/before-pairs.tsv,0,json,small_rows[0][1],ebpfos_program_3caa91cff62e
+lk-entry-only-20261005/before-pairs.tsv,0,json,small_rows[0][2],ebpfos_entry_3caa91cff62e
+lk-entry-only-20261005/before-pairs.tsv,0,json,small_rows[0][3],typed-export
+lk-entry-only-20261005/native-context.log,1,observation,text,"LK_NATIVE_CONTEXT_HOST_PASS actual wide/byval/scalar C++ entries, static wide member, checked-root contracts and 8 host comparisons; KVM unmeasured"
+lk-entry-only-20261005/manifest.json,0,json,components.length,1
+lk-entry-only-20261005/manifest.json,0,json,components[0].exports.length,1
+lk-entry-only-20261005/manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-entry-only-20261005/manifest.json,0,json,components[0].exports[0].btf[0].btf_id,9
+lk-entry-only-20261005/manifest.json,0,json,components[0].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",[""[\""INT\"",\""unsigned long long\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
+lk-entry-only-20261005/manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""typedef u32(typedef __u32([\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]))"",[""typedef u64(typedef __u64([\""INT\"",\""unsigned long long\"",8,\""(none)\"",0,64]))"",""typedef u32(typedef __u32([\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]))"",""typedef u32(typedef __u32([\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]))""]]"
+lk-entry-only-20261005/manifest.json,0,json,components[0].exports[0].symbol,p_caller_pc
+lk-entry-only-20261005/manifest.json,0,json,components[0].id,cut:p_caller_pc
+lk-entry-only-20261005/manifest.json,0,json,components[0].imports.length,0
+lk-entry-only-20261005/manifest.json,0,json,components[0].member_functions.length,1
+lk-entry-only-20261005/manifest.json,0,json,components[0].member_functions[0],p_caller_pc
+lk-entry-only-20261005/manifest.json,0,json,components[0].ownership,unassigned_callgraph_diagnostic
+lk-entry-only-20261005/layout.tsv,0,json,rows,3
+lk-entry-only-20261005/layout.tsv,0,json,columns.length,4
+lk-entry-only-20261005/layout.tsv,0,json,columns[0],function
+lk-entry-only-20261005/layout.tsv,0,json,columns[1],entry_programs
+lk-entry-only-20261005/layout.tsv,0,json,columns[2],entry_users
+lk-entry-only-20261005/layout.tsv,0,json,columns[3],policy
+lk-entry-only-20261005/layout.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/layout.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/layout.tsv,0,json,schema_known,true
+lk-entry-only-20261005/layout.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/layout.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/layout.tsv,0,json,small_rows.length,3
+lk-entry-only-20261005/layout.tsv,0,json,small_rows[0].length,4
+lk-entry-only-20261005/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_3caa91cff62e
+lk-entry-only-20261005/layout.tsv,0,json,small_rows[0][1],1
+lk-entry-only-20261005/layout.tsv,0,json,small_rows[0][2],ebpfos_program_3caa91cff62e
+lk-entry-only-20261005/layout.tsv,0,json,small_rows[0][3],global
+lk-entry-only-20261005/layout.tsv,0,json,small_rows[1].length,4
+lk-entry-only-20261005/layout.tsv,0,json,small_rows[1][0],ebpfos_program_3caa91cff62e
+lk-entry-only-20261005/layout.tsv,0,json,small_rows[1][1],1
+lk-entry-only-20261005/layout.tsv,0,json,small_rows[1][2],ebpfos_program_3caa91cff62e
+lk-entry-only-20261005/layout.tsv,0,json,small_rows[1][3],global
+lk-entry-only-20261005/layout.tsv,0,json,small_rows[2].length,4
+lk-entry-only-20261005/layout.tsv,0,json,small_rows[2][0],p_caller_pc
+lk-entry-only-20261005/layout.tsv,0,json,small_rows[2][1],1
+lk-entry-only-20261005/layout.tsv,0,json,small_rows[2][2],ebpfos_program_3caa91cff62e
+lk-entry-only-20261005/layout.tsv,0,json,small_rows[2][3],inlined_entry
+lk-entry-only-20261005/kvm-original-entry/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Mon Oct  5 11:17:45 UTC 2026"
+lk-entry-only-20261005/kvm-original-entry/console.log,92,observation,text,"Unknown kernel command line parameters ""nokaslr"", will be passed to user space."
+lk-entry-only-20261005/kvm-original-entry/console.log,171,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-entry-only-20261005/kvm-original-entry/console.log,173,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-entry-only-20261005/kvm-original-entry/console.log,207,observation,text,stack depth 0+40
+lk-entry-only-20261005/kvm-original-entry/console.log,208,observation,text,processed 589 insns (limit 1000000) max_states_per_insn 4 total_states 15 peak_states 13 mark_read 0
+lk-entry-only-20261005/kvm-original-entry/console.log,212,observation,text,P_SOURCE_CALLER_KVM_PASS calls=10000 cpus=4 caller=original loops=complete fallbacks=0 leases=once
+lk-entry-only-20261005/kvm-original-entry/console.log,212,field,calls,10000
+lk-entry-only-20261005/kvm-original-entry/console.log,212,field,cpus,4
+lk-entry-only-20261005/kvm-original-entry/console.log,212,field,caller,original
+lk-entry-only-20261005/kvm-original-entry/console.log,212,field,loops,complete
+lk-entry-only-20261005/kvm-original-entry/console.log,212,field,fallbacks,0
+lk-entry-only-20261005/kvm-original-entry/console.log,212,field,leases,once
+lk-entry-only-20261005/kvm-original-entry/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-entry-only-20261005/host/other-steps.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/p-source-caller/compiler/loops.so -passes=p-loop-steps,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/other-slot.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/other.bc"
+lk-entry-only-20261005/host/other-steps.log,1,field,load-pass-plugin,/workspaces/repository/.build/p-source-caller/compiler/loops.so
+lk-entry-only-20261005/host/other-steps.log,1,field,passes,"p-loop-steps,verify"
+lk-entry-only-20261005/host/layout.tsv,0,json,rows,4
+lk-entry-only-20261005/host/layout.tsv,0,json,columns.length,4
+lk-entry-only-20261005/host/layout.tsv,0,json,columns[0],function
+lk-entry-only-20261005/host/layout.tsv,0,json,columns[1],entry_programs
+lk-entry-only-20261005/host/layout.tsv,0,json,columns[2],entry_users
+lk-entry-only-20261005/host/layout.tsv,0,json,columns[3],policy
+lk-entry-only-20261005/host/layout.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/host/layout.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/host/layout.tsv,0,json,schema_known,true
+lk-entry-only-20261005/host/layout.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/host/layout.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows.length,4
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[0].length,4
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_06b29bb31881
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[0][1],1
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_06b29bb31881
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[0][3],global
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[1].length,4
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_d9298a10d1b0
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[1][1],1
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_d9298a10d1b0
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[1][3],global
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[2].length,4
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[2][0],other
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[2][1],1
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_d9298a10d1b0
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[2][3],global
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[3].length,4
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[3][0],retry
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[3][1],1
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[3][2],ebpfos_entry_06b29bb31881
+lk-entry-only-20261005/host/layout.tsv,0,json,small_rows[3][3],inlined_entry
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,rows,2
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,columns.length,3
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,columns[0],caller
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,columns[1],callee
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,columns[2],kind
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,schema_known,true
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,counts.kind.import_boundary,2
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,small_rows.length,2
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,small_rows[0].length,3
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,small_rows[0][0],ebpfos_function_entry
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,small_rows[0][1],bpf_ebpfos_function_step_read
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,small_rows[1].length,3
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,small_rows[1][0],ebpfos_function_entry
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,small_rows[1][1],bpf_ebpfos_function_step_save
+lk-entry-only-20261005/host/whole-calls.tsv,0,json,small_rows[1][2],import_boundary
+lk-entry-only-20261005/host/caller-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/caller-entry.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/caller-slot.bc"
+lk-entry-only-20261005/host/caller-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_slot.so
+lk-entry-only-20261005/host/caller-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-entry-only-20261005/host/entries.tsv,0,json,rows,2
+lk-entry-only-20261005/host/entries.tsv,0,json,columns.length,3
+lk-entry-only-20261005/host/entries.tsv,0,json,columns[0],symbol
+lk-entry-only-20261005/host/entries.tsv,0,json,columns[1],entry
+lk-entry-only-20261005/host/entries.tsv,0,json,columns[2],policy
+lk-entry-only-20261005/host/entries.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/host/entries.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/host/entries.tsv,0,json,schema_known,true
+lk-entry-only-20261005/host/entries.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/host/entries.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/host/entries.tsv,0,json,small_rows.length,2
+lk-entry-only-20261005/host/entries.tsv,0,json,small_rows[0].length,3
+lk-entry-only-20261005/host/entries.tsv,0,json,small_rows[0][0],retry
+lk-entry-only-20261005/host/entries.tsv,0,json,small_rows[0][1],ebpfos_entry_06b29bb31881
+lk-entry-only-20261005/host/entries.tsv,0,json,small_rows[0][2],entry_context
+lk-entry-only-20261005/host/entries.tsv,0,json,small_rows[1].length,3
+lk-entry-only-20261005/host/entries.tsv,0,json,small_rows[1][0],other
+lk-entry-only-20261005/host/entries.tsv,0,json,small_rows[1][1],ebpfos_entry_d9298a10d1b0
+lk-entry-only-20261005/host/entries.tsv,0,json,small_rows[1][2],global
+lk-entry-only-20261005/host/oracle.log,2,observation,text,LK_RESUMABLE_NATIVE_PASS cases=224 result=final-only
+lk-entry-only-20261005/host/oracle.log,2,field,cases,224
+lk-entry-only-20261005/host/oracle.log,2,field,result,final-only
+lk-entry-only-20261005/host/other-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/source.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/other-entry.bc"
+lk-entry-only-20261005/host/other-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_entry.so
+lk-entry-only-20261005/host/other-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-entry-only-20261005/host/other-entry.log,2,observation,text,"{""other"":{""arguments"":[""i32""],""btf_func"":12,""btf_proto"":10,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-entry-only-20261005/host/validate.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_slot.so -passes=ebpfos-route-validate-slot,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/linked.bc -disable-output"
+lk-entry-only-20261005/host/validate.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_slot.so
+lk-entry-only-20261005/host/validate.log,1,field,passes,"ebpfos-route-validate-slot,verify"
+lk-entry-only-20261005/host/retry-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/source.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/retry-entry.bc"
+lk-entry-only-20261005/host/retry-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_entry.so
+lk-entry-only-20261005/host/retry-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-entry-only-20261005/host/retry-entry.log,2,observation,text,"{""retry"":{""arguments"":[""i32""],""btf_func"":11,""btf_proto"":10,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-entry-only-20261005/host/other-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/other-entry.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/other-slot.bc"
+lk-entry-only-20261005/host/other-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_slot.so
+lk-entry-only-20261005/host/other-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-entry-only-20261005/host/retry-steps.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/p-source-caller/compiler/loops.so -passes=p-loop-steps,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/retry-slot.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/retry.bc"
+lk-entry-only-20261005/host/retry-steps.log,1,field,load-pass-plugin,/workspaces/repository/.build/p-source-caller/compiler/loops.so
+lk-entry-only-20261005/host/retry-steps.log,1,field,passes,"p-loop-steps,verify"
+lk-entry-only-20261005/host/retry-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/retry-entry.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/retry-slot.bc"
+lk-entry-only-20261005/host/retry-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_slot.so
+lk-entry-only-20261005/host/retry-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-entry-only-20261005/host/caller-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/caller.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/caller-entry.bc"
+lk-entry-only-20261005/host/caller-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_entry.so
+lk-entry-only-20261005/host/caller-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-entry-only-20261005/host/caller-entry.log,2,observation,text,"{""other"":{""arguments"":[""i32""],""btf_func"":12,""btf_proto"":10,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-entry-only-20261005/host/calls.tsv,0,json,rows,3
+lk-entry-only-20261005/host/calls.tsv,0,json,columns.length,3
+lk-entry-only-20261005/host/calls.tsv,0,json,columns[0],caller
+lk-entry-only-20261005/host/calls.tsv,0,json,columns[1],callee
+lk-entry-only-20261005/host/calls.tsv,0,json,columns[2],kind
+lk-entry-only-20261005/host/calls.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/host/calls.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/host/calls.tsv,0,json,schema_known,true
+lk-entry-only-20261005/host/calls.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/host/calls.tsv,0,json,counts.kind.compiled_direct,1
+lk-entry-only-20261005/host/calls.tsv,0,json,counts.kind.import_boundary,2
+lk-entry-only-20261005/host/calls.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/host/calls.tsv,0,json,small_rows.length,3
+lk-entry-only-20261005/host/calls.tsv,0,json,small_rows[0].length,3
+lk-entry-only-20261005/host/calls.tsv,0,json,small_rows[0][0],ebpfos_entry_d9298a10d1b0
+lk-entry-only-20261005/host/calls.tsv,0,json,small_rows[0][1],other
+lk-entry-only-20261005/host/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-entry-only-20261005/host/calls.tsv,0,json,small_rows[1].length,3
+lk-entry-only-20261005/host/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_06b29bb31881
+lk-entry-only-20261005/host/calls.tsv,0,json,small_rows[1][1],bpf_ebpfos_function_step_read
+lk-entry-only-20261005/host/calls.tsv,0,json,small_rows[1][2],import_boundary
+lk-entry-only-20261005/host/calls.tsv,0,json,small_rows[2].length,3
+lk-entry-only-20261005/host/calls.tsv,0,json,small_rows[2][0],ebpfos_entry_06b29bb31881
+lk-entry-only-20261005/host/calls.tsv,0,json,small_rows[2][1],bpf_ebpfos_function_step_save
+lk-entry-only-20261005/host/calls.tsv,0,json,small_rows[2][2],import_boundary
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,rows,2
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,columns.length,4
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,columns[0],function
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,columns[1],entry_programs
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,columns[2],entry_users
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,columns[3],policy
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,schema_known,true
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,small_rows.length,2
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,small_rows[0].length,4
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,small_rows[0][0],ebpfos_function_entry
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,small_rows[0][1],1
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,small_rows[0][2],ebpfos_function_entry
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,small_rows[0][3],global
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,small_rows[1].length,4
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,small_rows[1][0],retry
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,small_rows[1][1],1
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,small_rows[1][2],ebpfos_function_entry
+lk-entry-only-20261005/host/whole-layout.tsv,0,json,small_rows[1][3],inlined_entry
+lk-entry-only-20261005/whole-calls.tsv,0,json,rows,4
+lk-entry-only-20261005/whole-calls.tsv,0,json,columns.length,3
+lk-entry-only-20261005/whole-calls.tsv,0,json,columns[0],caller
+lk-entry-only-20261005/whole-calls.tsv,0,json,columns[1],callee
+lk-entry-only-20261005/whole-calls.tsv,0,json,columns[2],kind
+lk-entry-only-20261005/whole-calls.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/whole-calls.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/whole-calls.tsv,0,json,schema_known,true
+lk-entry-only-20261005/whole-calls.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/whole-calls.tsv,0,json,counts.kind.import_boundary,3
+lk-entry-only-20261005/whole-calls.tsv,0,json,counts.kind.compiled_direct,1
+lk-entry-only-20261005/whole-calls.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows.length,4
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[0].length,3
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[0][0],ebpfos_function_entry
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[0][1],bpf_ebpfos_function_step_read
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[1].length,3
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[1][0],ebpfos_function_entry
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[1][1],bpf_ebpfos_component_caller
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[1][2],import_boundary
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[2].length,3
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[2][0],ebpfos_function_entry
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[2][1],bpf_ebpfos_function_step_save
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[2][2],import_boundary
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[3].length,3
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[3][0],ebpfos_program
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[3][1],ebpfos_function_entry
+lk-entry-only-20261005/whole-calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-entry-only-20261005/before-calls.tsv,0,json,rows,4
+lk-entry-only-20261005/before-calls.tsv,0,json,columns.length,3
+lk-entry-only-20261005/before-calls.tsv,0,json,columns[0],caller
+lk-entry-only-20261005/before-calls.tsv,0,json,columns[1],callee
+lk-entry-only-20261005/before-calls.tsv,0,json,columns[2],kind
+lk-entry-only-20261005/before-calls.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/before-calls.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/before-calls.tsv,0,json,schema_known,true
+lk-entry-only-20261005/before-calls.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/before-calls.tsv,0,json,counts.kind.import_boundary,3
+lk-entry-only-20261005/before-calls.tsv,0,json,counts.kind.compiled_direct,1
+lk-entry-only-20261005/before-calls.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows.length,4
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[0].length,3
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[0][0],ebpfos_entry_3caa91cff62e
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[0][1],bpf_ebpfos_function_step_read
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[1].length,3
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[1][0],ebpfos_entry_3caa91cff62e
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[1][1],bpf_ebpfos_component_caller
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[1][2],import_boundary
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[2].length,3
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[2][0],ebpfos_entry_3caa91cff62e
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[2][1],bpf_ebpfos_function_step_save
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[2][2],import_boundary
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[3].length,3
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[3][0],ebpfos_program_3caa91cff62e
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[3][1],ebpfos_entry_3caa91cff62e
+lk-entry-only-20261005/before-calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-entry-only-20261005/whole-public.tsv,0,json,rows,3
+lk-entry-only-20261005/whole-public.tsv,0,json,columns.length,2
+lk-entry-only-20261005/whole-public.tsv,0,json,columns[0],symbol
+lk-entry-only-20261005/whole-public.tsv,0,json,columns[1],kind
+lk-entry-only-20261005/whole-public.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/whole-public.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/whole-public.tsv,0,json,schema_known,true
+lk-entry-only-20261005/whole-public.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/whole-public.tsv,0,json,counts.kind.license,1
+lk-entry-only-20261005/whole-public.tsv,0,json,counts.kind.function,2
+lk-entry-only-20261005/whole-public.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/whole-public.tsv,0,json,small_rows.length,3
+lk-entry-only-20261005/whole-public.tsv,0,json,small_rows[0].length,2
+lk-entry-only-20261005/whole-public.tsv,0,json,small_rows[0][0],ebpfos_entry_license
+lk-entry-only-20261005/whole-public.tsv,0,json,small_rows[0][1],license
+lk-entry-only-20261005/whole-public.tsv,0,json,small_rows[1].length,2
+lk-entry-only-20261005/whole-public.tsv,0,json,small_rows[1][0],ebpfos_function_entry
+lk-entry-only-20261005/whole-public.tsv,0,json,small_rows[1][1],function
+lk-entry-only-20261005/whole-public.tsv,0,json,small_rows[2].length,2
+lk-entry-only-20261005/whole-public.tsv,0,json,small_rows[2][0],ebpfos_program
+lk-entry-only-20261005/whole-public.tsv,0,json,small_rows[2][1],function
+lk-entry-only-20261005/cut-plan.json,0,json,bindings.length,0
+lk-entry-only-20261005/cut-plan.json,0,json,components.length,1
+lk-entry-only-20261005/cut-plan.json,0,json,components[0].all_members.length,1
+lk-entry-only-20261005/cut-plan.json,0,json,components[0].all_members[0],p_caller_pc
+lk-entry-only-20261005/cut-plan.json,0,json,components[0].id,cut:p_caller_pc
+lk-entry-only-20261005/cut-plan.json,0,json,components[0].ownership,unassigned_callgraph_diagnostic
+lk-entry-only-20261005/cut-plan.json,0,json,components[0].per_function_admitted,1
+lk-entry-only-20261005/cut-plan.json,0,json,components[0].per_function_compiled,1
+lk-entry-only-20261005/cut-plan.json,0,json,components[0].selected_cohort_members.length,1
+lk-entry-only-20261005/cut-plan.json,0,json,components[0].selected_cohort_members[0],p_caller_pc
+lk-entry-only-20261005/cut-plan.json,0,json,dependency_order.length,1
+lk-entry-only-20261005/cut-plan.json,0,json,dependency_order[0].components.length,1
+lk-entry-only-20261005/cut-plan.json,0,json,dependency_order[0].components[0],cut:p_caller_pc
+lk-entry-only-20261005/cut-plan.json,0,json,dependency_order[0].stubs_first,false
+lk-entry-only-20261005/cut-plan.json,0,json,image_binding_check.accepted,0
+lk-entry-only-20261005/cut-plan.json,0,json,image_binding_check.refused,0
+lk-entry-only-20261005/cut-plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-entry-only-20261005/cut-plan.json,0,json,native_candidates.length,0
+lk-entry-only-20261005/cut-plan.json,0,json,refused_bindings.length,0
+lk-entry-only-20261005/cut-plan.json,0,json,replacement_importers.cut:p_caller_pc.length,0
+lk-entry-only-20261005/cut-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-entry-only-20261005/cut-plan.json,0,json,scope,static diagnostic
+lk-entry-only-20261005/cut-plan.json,0,json,summary.ambiguous,0
+lk-entry-only-20261005/cut-plan.json,0,json,summary.cohort,1
+lk-entry-only-20261005/cut-plan.json,0,json,summary.per_function_admitted,1
+lk-entry-only-20261005/cut-plan.json,0,json,summary.per_function_compiled,1
+lk-entry-only-20261005/cut-plan.json,0,json,summary.selected_component_candidates,1
+lk-entry-only-20261005/cut-plan.json,0,json,summary.unassigned,0
+lk-entry-only-20261005/cut-plan.json,0,json,summary.uniquely_assigned,1
+lk-entry-only-20261005/cut-plan.json,0,json,unassigned_members.length,0
+lk-entry-only-20261005/before-host.log,1,observation,text,LK_RESUMABLE_UNITS_HOST_PASS two actual slot entries; private step folded; 224 native cases; no KVM admission claim
+lk-entry-only-20261005/before-layout.tsv,0,json,rows,2
+lk-entry-only-20261005/before-layout.tsv,0,json,columns.length,4
+lk-entry-only-20261005/before-layout.tsv,0,json,columns[0],function
+lk-entry-only-20261005/before-layout.tsv,0,json,columns[1],entry_programs
+lk-entry-only-20261005/before-layout.tsv,0,json,columns[2],entry_users
+lk-entry-only-20261005/before-layout.tsv,0,json,columns[3],policy
+lk-entry-only-20261005/before-layout.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/before-layout.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/before-layout.tsv,0,json,schema_known,true
+lk-entry-only-20261005/before-layout.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/before-layout.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/before-layout.tsv,0,json,small_rows.length,2
+lk-entry-only-20261005/before-layout.tsv,0,json,small_rows[0].length,4
+lk-entry-only-20261005/before-layout.tsv,0,json,small_rows[0][0],ebpfos_entry_3caa91cff62e
+lk-entry-only-20261005/before-layout.tsv,0,json,small_rows[0][1],1
+lk-entry-only-20261005/before-layout.tsv,0,json,small_rows[0][2],ebpfos_program_3caa91cff62e
+lk-entry-only-20261005/before-layout.tsv,0,json,small_rows[0][3],global
+lk-entry-only-20261005/before-layout.tsv,0,json,small_rows[1].length,4
+lk-entry-only-20261005/before-layout.tsv,0,json,small_rows[1][0],ebpfos_program_3caa91cff62e
+lk-entry-only-20261005/before-layout.tsv,0,json,small_rows[1][1],1
+lk-entry-only-20261005/before-layout.tsv,0,json,small_rows[1][2],ebpfos_program_3caa91cff62e
+lk-entry-only-20261005/before-layout.tsv,0,json,small_rows[1][3],global
+lk-entry-only-20261005/host.log,1,observation,text,LK_RESUMABLE_UNITS_HOST_PASS two actual slot entries; private step folded; 224 native cases; no KVM admission claim
+lk-entry-only-20261005/entries.tsv,0,json,rows,1
+lk-entry-only-20261005/entries.tsv,0,json,columns.length,3
+lk-entry-only-20261005/entries.tsv,0,json,columns[0],symbol
+lk-entry-only-20261005/entries.tsv,0,json,columns[1],entry
+lk-entry-only-20261005/entries.tsv,0,json,columns[2],policy
+lk-entry-only-20261005/entries.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/entries.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/entries.tsv,0,json,schema_known,true
+lk-entry-only-20261005/entries.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/entries.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/entries.tsv,0,json,small_rows.length,1
+lk-entry-only-20261005/entries.tsv,0,json,small_rows[0].length,3
+lk-entry-only-20261005/entries.tsv,0,json,small_rows[0][0],p_caller_pc
+lk-entry-only-20261005/entries.tsv,0,json,small_rows[0][1],ebpfos_program_3caa91cff62e
+lk-entry-only-20261005/entries.tsv,0,json,small_rows[0][2],entry_context
+lk-entry-only-20261005/before-host/other-steps.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/p-source-caller/compiler/loops.so -passes=p-loop-steps,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/other-slot.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/other.bc"
+lk-entry-only-20261005/before-host/other-steps.log,1,field,load-pass-plugin,/workspaces/repository/.build/p-source-caller/compiler/loops.so
+lk-entry-only-20261005/before-host/other-steps.log,1,field,passes,"p-loop-steps,verify"
+lk-entry-only-20261005/before-host/layout.tsv,0,json,rows,3
+lk-entry-only-20261005/before-host/layout.tsv,0,json,columns.length,4
+lk-entry-only-20261005/before-host/layout.tsv,0,json,columns[0],function
+lk-entry-only-20261005/before-host/layout.tsv,0,json,columns[1],entry_programs
+lk-entry-only-20261005/before-host/layout.tsv,0,json,columns[2],entry_users
+lk-entry-only-20261005/before-host/layout.tsv,0,json,columns[3],policy
+lk-entry-only-20261005/before-host/layout.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/before-host/layout.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/before-host/layout.tsv,0,json,schema_known,true
+lk-entry-only-20261005/before-host/layout.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/before-host/layout.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows.length,3
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows[0].length,4
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_06b29bb31881
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows[0][1],1
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_06b29bb31881
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows[0][3],global
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows[1].length,4
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_d9298a10d1b0
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows[1][1],1
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_d9298a10d1b0
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows[1][3],global
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows[2].length,4
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows[2][0],other
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows[2][1],1
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_d9298a10d1b0
+lk-entry-only-20261005/before-host/layout.tsv,0,json,small_rows[2][3],global
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,rows,2
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,columns.length,3
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,columns[0],caller
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,columns[1],callee
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,columns[2],kind
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,schema_known,true
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,counts.kind.import_boundary,2
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,small_rows.length,2
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,small_rows[0].length,3
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,small_rows[0][0],ebpfos_function_entry
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,small_rows[0][1],bpf_ebpfos_function_step_read
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,small_rows[1].length,3
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,small_rows[1][0],ebpfos_function_entry
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,small_rows[1][1],bpf_ebpfos_function_step_save
+lk-entry-only-20261005/before-host/whole-calls.tsv,0,json,small_rows[1][2],import_boundary
+lk-entry-only-20261005/before-host/caller-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/caller-entry.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/caller-slot.bc"
+lk-entry-only-20261005/before-host/caller-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_slot.so
+lk-entry-only-20261005/before-host/caller-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-entry-only-20261005/before-host/entries.tsv,0,json,rows,2
+lk-entry-only-20261005/before-host/entries.tsv,0,json,columns.length,3
+lk-entry-only-20261005/before-host/entries.tsv,0,json,columns[0],symbol
+lk-entry-only-20261005/before-host/entries.tsv,0,json,columns[1],entry
+lk-entry-only-20261005/before-host/entries.tsv,0,json,columns[2],policy
+lk-entry-only-20261005/before-host/entries.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/before-host/entries.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/before-host/entries.tsv,0,json,schema_known,true
+lk-entry-only-20261005/before-host/entries.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/before-host/entries.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/before-host/entries.tsv,0,json,small_rows.length,2
+lk-entry-only-20261005/before-host/entries.tsv,0,json,small_rows[0].length,3
+lk-entry-only-20261005/before-host/entries.tsv,0,json,small_rows[0][0],retry
+lk-entry-only-20261005/before-host/entries.tsv,0,json,small_rows[0][1],ebpfos_entry_06b29bb31881
+lk-entry-only-20261005/before-host/entries.tsv,0,json,small_rows[0][2],entry_context
+lk-entry-only-20261005/before-host/entries.tsv,0,json,small_rows[1].length,3
+lk-entry-only-20261005/before-host/entries.tsv,0,json,small_rows[1][0],other
+lk-entry-only-20261005/before-host/entries.tsv,0,json,small_rows[1][1],ebpfos_entry_d9298a10d1b0
+lk-entry-only-20261005/before-host/entries.tsv,0,json,small_rows[1][2],global
+lk-entry-only-20261005/before-host/oracle.log,2,observation,text,LK_RESUMABLE_NATIVE_PASS cases=224 result=final-only
+lk-entry-only-20261005/before-host/oracle.log,2,field,cases,224
+lk-entry-only-20261005/before-host/oracle.log,2,field,result,final-only
+lk-entry-only-20261005/before-host/other-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/source.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/other-entry.bc"
+lk-entry-only-20261005/before-host/other-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_entry.so
+lk-entry-only-20261005/before-host/other-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-entry-only-20261005/before-host/other-entry.log,2,observation,text,"{""other"":{""arguments"":[""i32""],""btf_func"":12,""btf_proto"":10,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-entry-only-20261005/before-host/validate.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_slot.so -passes=ebpfos-route-validate-slot,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/linked.bc -disable-output"
+lk-entry-only-20261005/before-host/validate.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_slot.so
+lk-entry-only-20261005/before-host/validate.log,1,field,passes,"ebpfos-route-validate-slot,verify"
+lk-entry-only-20261005/before-host/retry-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/source.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/retry-entry.bc"
+lk-entry-only-20261005/before-host/retry-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_entry.so
+lk-entry-only-20261005/before-host/retry-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-entry-only-20261005/before-host/retry-entry.log,2,observation,text,"{""retry"":{""arguments"":[""i32""],""btf_func"":11,""btf_proto"":10,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-entry-only-20261005/before-host/other-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/other-entry.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/other-slot.bc"
+lk-entry-only-20261005/before-host/other-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_slot.so
+lk-entry-only-20261005/before-host/other-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-entry-only-20261005/before-host/retry-steps.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/p-source-caller/compiler/loops.so -passes=p-loop-steps,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/retry-slot.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/retry.bc"
+lk-entry-only-20261005/before-host/retry-steps.log,1,field,load-pass-plugin,/workspaces/repository/.build/p-source-caller/compiler/loops.so
+lk-entry-only-20261005/before-host/retry-steps.log,1,field,passes,"p-loop-steps,verify"
+lk-entry-only-20261005/before-host/retry-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/retry-entry.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/retry-slot.bc"
+lk-entry-only-20261005/before-host/retry-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_slot.so
+lk-entry-only-20261005/before-host/retry-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-entry-only-20261005/before-host/caller-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/caller.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/caller-entry.bc"
+lk-entry-only-20261005/before-host/caller-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_entry.so
+lk-entry-only-20261005/before-host/caller-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-entry-only-20261005/before-host/caller-entry.log,2,observation,text,"{""other"":{""arguments"":[""i32""],""btf_func"":12,""btf_proto"":10,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-entry-only-20261005/before-host/calls.tsv,0,json,rows,3
+lk-entry-only-20261005/before-host/calls.tsv,0,json,columns.length,3
+lk-entry-only-20261005/before-host/calls.tsv,0,json,columns[0],caller
+lk-entry-only-20261005/before-host/calls.tsv,0,json,columns[1],callee
+lk-entry-only-20261005/before-host/calls.tsv,0,json,columns[2],kind
+lk-entry-only-20261005/before-host/calls.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/before-host/calls.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/before-host/calls.tsv,0,json,schema_known,true
+lk-entry-only-20261005/before-host/calls.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/before-host/calls.tsv,0,json,counts.kind.compiled_direct,1
+lk-entry-only-20261005/before-host/calls.tsv,0,json,counts.kind.import_boundary,2
+lk-entry-only-20261005/before-host/calls.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/before-host/calls.tsv,0,json,small_rows.length,3
+lk-entry-only-20261005/before-host/calls.tsv,0,json,small_rows[0].length,3
+lk-entry-only-20261005/before-host/calls.tsv,0,json,small_rows[0][0],ebpfos_entry_d9298a10d1b0
+lk-entry-only-20261005/before-host/calls.tsv,0,json,small_rows[0][1],other
+lk-entry-only-20261005/before-host/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-entry-only-20261005/before-host/calls.tsv,0,json,small_rows[1].length,3
+lk-entry-only-20261005/before-host/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_06b29bb31881
+lk-entry-only-20261005/before-host/calls.tsv,0,json,small_rows[1][1],bpf_ebpfos_function_step_read
+lk-entry-only-20261005/before-host/calls.tsv,0,json,small_rows[1][2],import_boundary
+lk-entry-only-20261005/before-host/calls.tsv,0,json,small_rows[2].length,3
+lk-entry-only-20261005/before-host/calls.tsv,0,json,small_rows[2][0],ebpfos_entry_06b29bb31881
+lk-entry-only-20261005/before-host/calls.tsv,0,json,small_rows[2][1],bpf_ebpfos_function_step_save
+lk-entry-only-20261005/before-host/calls.tsv,0,json,small_rows[2][2],import_boundary
+lk-entry-only-20261005/kvm-unique-entry/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Mon Oct  5 11:17:45 UTC 2026"
+lk-entry-only-20261005/kvm-unique-entry/console.log,92,observation,text,"Unknown kernel command line parameters ""nokaslr"", will be passed to user space."
+lk-entry-only-20261005/kvm-unique-entry/console.log,171,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-entry-only-20261005/kvm-unique-entry/console.log,173,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-entry-only-20261005/kvm-unique-entry/console.log,207,observation,text,stack depth 0+40
+lk-entry-only-20261005/kvm-unique-entry/console.log,208,observation,text,processed 589 insns (limit 1000000) max_states_per_insn 4 total_states 15 peak_states 13 mark_read 0
+lk-entry-only-20261005/kvm-unique-entry/console.log,212,observation,text,I_TYPED_FAIL native differential result errno=22
+lk-entry-only-20261005/kvm-unique-entry/console.log,212,field,errno,22
+lk-entry-only-20261005/kvm-unique-entry/console.log,217,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 1675065 (timeout)
+lk-entry-only-20261005/kvm-unique-entry/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-entry-only-20261005/whole-entries.tsv,0,json,rows,1
+lk-entry-only-20261005/whole-entries.tsv,0,json,columns.length,3
+lk-entry-only-20261005/whole-entries.tsv,0,json,columns[0],symbol
+lk-entry-only-20261005/whole-entries.tsv,0,json,columns[1],entry
+lk-entry-only-20261005/whole-entries.tsv,0,json,columns[2],policy
+lk-entry-only-20261005/whole-entries.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/whole-entries.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/whole-entries.tsv,0,json,schema_known,true
+lk-entry-only-20261005/whole-entries.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/whole-entries.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/whole-entries.tsv,0,json,small_rows.length,1
+lk-entry-only-20261005/whole-entries.tsv,0,json,small_rows[0].length,3
+lk-entry-only-20261005/whole-entries.tsv,0,json,small_rows[0][0],p_caller_pc
+lk-entry-only-20261005/whole-entries.tsv,0,json,small_rows[0][1],ebpfos_program
+lk-entry-only-20261005/whole-entries.tsv,0,json,small_rows[0][2],entry_context
+lk-entry-only-20261005/before-public.tsv,0,json,rows,3
+lk-entry-only-20261005/before-public.tsv,0,json,columns.length,2
+lk-entry-only-20261005/before-public.tsv,0,json,columns[0],symbol
+lk-entry-only-20261005/before-public.tsv,0,json,columns[1],kind
+lk-entry-only-20261005/before-public.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/before-public.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/before-public.tsv,0,json,schema_known,true
+lk-entry-only-20261005/before-public.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/before-public.tsv,0,json,counts.kind.function,2
+lk-entry-only-20261005/before-public.tsv,0,json,counts.kind.license,1
+lk-entry-only-20261005/before-public.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/before-public.tsv,0,json,small_rows.length,3
+lk-entry-only-20261005/before-public.tsv,0,json,small_rows[0].length,2
+lk-entry-only-20261005/before-public.tsv,0,json,small_rows[0][0],ebpfos_entry_3caa91cff62e
+lk-entry-only-20261005/before-public.tsv,0,json,small_rows[0][1],function
+lk-entry-only-20261005/before-public.tsv,0,json,small_rows[1].length,2
+lk-entry-only-20261005/before-public.tsv,0,json,small_rows[1][0],ebpfos_entry_license
+lk-entry-only-20261005/before-public.tsv,0,json,small_rows[1][1],license
+lk-entry-only-20261005/before-public.tsv,0,json,small_rows[2].length,2
+lk-entry-only-20261005/before-public.tsv,0,json,small_rows[2][0],ebpfos_program_3caa91cff62e
+lk-entry-only-20261005/before-public.tsv,0,json,small_rows[2][1],function
+lk-entry-only-20261005/pairs.tsv,0,json,rows,1
+lk-entry-only-20261005/pairs.tsv,0,json,columns.length,4
+lk-entry-only-20261005/pairs.tsv,0,json,columns[0],symbol
+lk-entry-only-20261005/pairs.tsv,0,json,columns[1],entry
+lk-entry-only-20261005/pairs.tsv,0,json,columns[2],typed_entry
+lk-entry-only-20261005/pairs.tsv,0,json,columns[3],entry_mode
+lk-entry-only-20261005/pairs.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/pairs.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/pairs.tsv,0,json,schema_known,true
+lk-entry-only-20261005/pairs.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/pairs.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/pairs.tsv,0,json,small_rows.length,1
+lk-entry-only-20261005/pairs.tsv,0,json,small_rows[0].length,4
+lk-entry-only-20261005/pairs.tsv,0,json,small_rows[0][0],p_caller_pc
+lk-entry-only-20261005/pairs.tsv,0,json,small_rows[0][1],ebpfos_program_3caa91cff62e
+lk-entry-only-20261005/pairs.tsv,0,json,small_rows[0][2],ebpfos_entry_3caa91cff62e
+lk-entry-only-20261005/pairs.tsv,0,json,small_rows[0][3],typed-export
+lk-entry-only-20261005/before-entries.tsv,0,json,rows,1
+lk-entry-only-20261005/before-entries.tsv,0,json,columns.length,3
+lk-entry-only-20261005/before-entries.tsv,0,json,columns[0],symbol
+lk-entry-only-20261005/before-entries.tsv,0,json,columns[1],entry
+lk-entry-only-20261005/before-entries.tsv,0,json,columns[2],policy
+lk-entry-only-20261005/before-entries.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/before-entries.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/before-entries.tsv,0,json,schema_known,true
+lk-entry-only-20261005/before-entries.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/before-entries.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/before-entries.tsv,0,json,small_rows.length,1
+lk-entry-only-20261005/before-entries.tsv,0,json,small_rows[0].length,3
+lk-entry-only-20261005/before-entries.tsv,0,json,small_rows[0][0],p_caller_pc
+lk-entry-only-20261005/before-entries.tsv,0,json,small_rows[0][1],ebpfos_program_3caa91cff62e
+lk-entry-only-20261005/before-entries.tsv,0,json,small_rows[0][2],entry_context
+lk-entry-only-20261005/native-context/byvalue-publication.json,0,json,byvalue.argument_words,8
+lk-entry-only-20261005/native-context/byvalue-publication.json,0,json,byvalue.attach_btf_id,9
+lk-entry-only-20261005/native-context/byvalue-publication.json,0,json,byvalue.entry,ebpfos_program
+lk-entry-only-20261005/native-context/byvalue-publication.json,0,json,byvalue.entry_mode,typed-native-context
+lk-entry-only-20261005/native-context/byvalue-publication.json,0,json,byvalue.expected_attach_type,24
+lk-entry-only-20261005/native-context/byvalue-publication.json,0,json,byvalue.program_type,26
+lk-entry-only-20261005/native-context/byvalue-publication.json,0,json,byvalue.role,9
+lk-entry-only-20261005/native-context/byvalue-publication.json,0,json,byvalue.source,byvalue
+lk-entry-only-20261005/native-context/byvalue-publication.json,0,json,byvalue.typed_entry,
+lk-entry-only-20261005/native-context/layout.tsv,0,json,rows,7
+lk-entry-only-20261005/native-context/layout.tsv,0,json,columns.length,4
+lk-entry-only-20261005/native-context/layout.tsv,0,json,columns[0],function
+lk-entry-only-20261005/native-context/layout.tsv,0,json,columns[1],entry_programs
+lk-entry-only-20261005/native-context/layout.tsv,0,json,columns[2],entry_users
+lk-entry-only-20261005/native-context/layout.tsv,0,json,columns[3],policy
+lk-entry-only-20261005/native-context/layout.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/native-context/layout.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/native-context/layout.tsv,0,json,schema_known,true
+lk-entry-only-20261005/native-context/layout.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/native-context/layout.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows.length,7
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[0].length,4
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[0][0],byvalue
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[0][1],1
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_746b11a7e3bd
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[0][3],inlined_entry
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[1].length,4
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_0abaa40b1043
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[1][1],1
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_0abaa40b1043
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[1][3],global
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[2].length,4
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[2][0],ebpfos_entry_746b11a7e3bd
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[2][1],1
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_746b11a7e3bd
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[2][3],global
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[3].length,4
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[3][0],ebpfos_entry_da3a456ba70b
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[3][1],1
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[3][2],ebpfos_program_da3a456ba70b
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[3][3],global
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[4].length,4
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[4][0],ebpfos_program_da3a456ba70b
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[4][1],1
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[4][2],ebpfos_program_da3a456ba70b
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[4][3],global
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[5].length,4
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[5][0],scalar
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[5][1],1
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[5][2],ebpfos_program_da3a456ba70b
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[5][3],global
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[6].length,4
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[6][0],wide
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[6][1],1
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[6][2],ebpfos_entry_0abaa40b1043
+lk-entry-only-20261005/native-context/layout.tsv,0,json,small_rows[6][3],static
+lk-entry-only-20261005/native-context/commands.log,2,repeated_observation,occurrences,20
+lk-entry-only-20261005/native-context/commands.log,2,repeated_observation,last_source_line,57
+lk-entry-only-20261005/native-context/commands.log,40,repeated_observation,occurrences,5
+lk-entry-only-20261005/native-context/commands.log,40,repeated_observation,last_source_line,58
+lk-entry-only-20261005/native-context/commands.log,41,repeated_observation,occurrences,2
+lk-entry-only-20261005/native-context/commands.log,41,repeated_observation,last_source_line,59
+lk-entry-only-20261005/native-context/commands.log,42,repeated_observation,occurrences,3
+lk-entry-only-20261005/native-context/commands.log,42,repeated_observation,last_source_line,60
+lk-entry-only-20261005/native-context/commands.log,43,repeated_observation,occurrences,3
+lk-entry-only-20261005/native-context/commands.log,43,repeated_observation,last_source_line,61
+lk-entry-only-20261005/native-context/commands.log,1,observation,text,COMMAND clang -O1 -g -emit-llvm -c /workspaces/repository/.build/lk-component-linker/native-context/host/source.c -o /workspaces/repository/.build/lk-component-linker/native-context/host/source.bc
+lk-entry-only-20261005/native-context/commands.log,3,observation,text,COMMAND clang -O1 -g -c /workspaces/repository/.build/lk-component-linker/native-context/host/source.c -o /workspaces/repository/.build/lk-component-linker/native-context/host/image.o
+lk-entry-only-20261005/native-context/commands.log,5,observation,text,COMMAND pahole -J /workspaces/repository/.build/lk-component-linker/native-context/host/image.o
+lk-entry-only-20261005/native-context/commands.log,7,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/.build/lk-component-linker/native-context/host/image.o --out /workspaces/repository/.build/lk-component-linker/native-context/host/types.json
+lk-entry-only-20261005/native-context/commands.log,8,observation,text,BTF_TYPES 1 BTF_FUNCTIONS 3
+lk-entry-only-20261005/native-context/commands.log,10,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/source.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/wide.bc"
+lk-entry-only-20261005/native-context/commands.log,10,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-entry-only-20261005/native-context/commands.log,10,field,passes,"ebpfos-route-entry,verify"
+lk-entry-only-20261005/native-context/commands.log,11,observation,text,"{""wide"":{""arguments"":[""i8"",""i16"",""i64"",""i64"",""i64"",""i64""],""btf_func"":7,""btf_proto"":6,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-entry-only-20261005/native-context/commands.log,13,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/wide.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/wide.bc"
+lk-entry-only-20261005/native-context/commands.log,13,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-entry-only-20261005/native-context/commands.log,13,field,passes,"ebpfos-route-publish-entry,verify"
+lk-entry-only-20261005/native-context/commands.log,14,observation,text,"{""wide"":{""argument_words"":6,""attach_btf_id"":7,""entry"":""ebpfos_program"",""entry_mode"":""typed-native-context"",""expected_attach_type"":24,""program_type"":26,""role"":7,""source"":""wide"",""typed_entry"":""""}}"
+lk-entry-only-20261005/native-context/commands.log,16,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/source.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/byvalue.bc"
+lk-entry-only-20261005/native-context/commands.log,16,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-entry-only-20261005/native-context/commands.log,16,field,passes,"ebpfos-route-entry,verify"
+lk-entry-only-20261005/native-context/commands.log,17,observation,text,"{""byvalue"":{""arguments"":[""i64"",""i64"",""i64"",""i64"",""i64"",""ptr"",""i64""],""btf_func"":9,""btf_proto"":8,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-entry-only-20261005/native-context/commands.log,19,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/byvalue.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/byvalue.bc"
+lk-entry-only-20261005/native-context/commands.log,19,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-entry-only-20261005/native-context/commands.log,19,field,passes,"ebpfos-route-publish-entry,verify"
+lk-entry-only-20261005/native-context/commands.log,20,observation,text,"{""byvalue"":{""argument_words"":8,""attach_btf_id"":9,""entry"":""ebpfos_program"",""entry_mode"":""typed-native-context"",""expected_attach_type"":24,""program_type"":26,""role"":9,""source"":""byvalue"",""typed_entry"":""""}}"
+lk-entry-only-20261005/native-context/commands.log,22,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/source.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/scalar.bc"
+lk-entry-only-20261005/native-context/commands.log,22,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-entry-only-20261005/native-context/commands.log,22,field,passes,"ebpfos-route-entry,verify"
+lk-entry-only-20261005/native-context/commands.log,23,observation,text,"{""scalar"":{""arguments"":[""i64""],""btf_func"":11,""btf_proto"":10,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-entry-only-20261005/native-context/commands.log,25,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/scalar.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/scalar.bc"
+lk-entry-only-20261005/native-context/commands.log,25,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-entry-only-20261005/native-context/commands.log,25,field,passes,"ebpfos-route-publish-entry,verify"
+lk-entry-only-20261005/native-context/commands.log,26,observation,text,"{""scalar"":{""argument_words"":1,""attach_btf_id"":11,""entry"":""ebpfos_program"",""entry_mode"":""typed-export"",""expected_attach_type"":24,""program_type"":26,""role"":11,""source"":""scalar"",""typed_entry"":""ebpfos_function_entry""}}"
+lk-entry-only-20261005/native-context/commands.log,28,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/native-context/host/manifest.json --component selected --units /workspaces/repository/.build/lk-component-linker/native-context/host/units.tsv --compiled-entries --out /workspaces/repository/.build/lk-component-linker/native-context/host/linked.bc --graph /workspaces/repository/results/lk-entry-only-20261005/native-context/calls.tsv --layout /workspaces/repository/results/lk-entry-only-20261005/native-context/layout.tsv --entry-pairs-out /workspaces/repository/results/lk-entry-only-20261005/native-context/pairs.tsv --public-api-out /workspaces/repository/results/lk-entry-only-20261005/native-context/public-api.tsv
+lk-entry-only-20261005/native-context/commands.log,29,observation,text,LK_SCOPE_JOINS instances=0 analysis=explicit-kfunc-placement-only
+lk-entry-only-20261005/native-context/commands.log,29,field,instances,0
+lk-entry-only-20261005/native-context/commands.log,29,field,analysis,explicit-kfunc-placement-only
+lk-entry-only-20261005/native-context/commands.log,31,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/r-de109-route/compiler/abi.so -passes=ebpfos-pack-defined-return,ebpfos-pack-defined-abi,internalize,globaldce,verify -internalize-public-api-list=ebpfos_entry_0abaa40b1043,ebpfos_entry_746b11a7e3bd,ebpfos_entry_da3a456ba70b,ebpfos_entry_license,ebpfos_program_da3a456ba70b,scalar /workspaces/repository/.build/lk-component-linker/native-context/host/linked.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc"
+lk-entry-only-20261005/native-context/commands.log,31,field,load-pass-plugin,/workspaces/repository/.build/r-de109-route/compiler/abi.so
+lk-entry-only-20261005/native-context/commands.log,31,field,passes,"ebpfos-pack-defined-return,ebpfos-pack-defined-abi,internalize,globaldce,verify"
+lk-entry-only-20261005/native-context/commands.log,31,field,internalize-public-api-list,"ebpfos_entry_0abaa40b1043,ebpfos_entry_746b11a7e3bd,ebpfos_entry_da3a456ba70b,ebpfos_entry_license,ebpfos_program_da3a456ba70b,scalar"
+lk-entry-only-20261005/native-context/commands.log,32,observation,text,EBPFOS_ARGUMENT_FRAME_TYPES	wide	6
+lk-entry-only-20261005/native-context/commands.log,34,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc"
+lk-entry-only-20261005/native-context/commands.log,34,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-entry-only-20261005/native-context/commands.log,34,field,passes,"ebpfos-component-subprograms,verify"
+lk-entry-only-20261005/native-context/commands.log,36,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-validate-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc -disable-output"
+lk-entry-only-20261005/native-context/commands.log,36,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-entry-only-20261005/native-context/commands.log,36,field,passes,"ebpfos-route-validate-entry,verify"
+lk-entry-only-20261005/native-context/commands.log,38,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/linked.o
+lk-entry-only-20261005/native-context/commands.log,38,field,mtriple,bpf
+lk-entry-only-20261005/native-context/commands.log,38,field,mcpu,v3
+lk-entry-only-20261005/native-context/commands.log,38,field,filetype,obj
+lk-entry-only-20261005/native-context/commands.log,40,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/native-context/host/manifest.json --component selected --linked-object /workspaces/repository/.build/lk-component-linker/native-context/host/linked.o --entry-pairs /workspaces/repository/results/lk-entry-only-20261005/native-context/pairs.tsv --image-btf /workspaces/repository/.build/lk-component-linker/native-context/host/image.o --plan-out /workspaces/repository/results/lk-entry-only-20261005/native-context/object-plan.json
+lk-entry-only-20261005/native-context/commands.log,41,observation,text,"{""ambiguous"":0,""cohort"":0,""per_function_admitted"":0,""per_function_compiled"":0,""selected_component_candidates"":0,""unassigned"":0,""uniquely_assigned"":0}"
+lk-entry-only-20261005/native-context/commands.log,42,observation,text,libbpf: elf: skipping unrecognized data section(25) .eh_frame
+lk-entry-only-20261005/native-context/commands.log,43,observation,text,libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+lk-entry-only-20261005/native-context/commands.log,45,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc /workspaces/repository/.build/lk-component-linker/native-context/host/capture.c -o /workspaces/repository/.build/lk-component-linker/native-context/host/linked.so
+lk-entry-only-20261005/native-context/commands.log,48,observation,text,invalid or duplicate entry pair
+lk-entry-only-20261005/native-context/commands.log,53,observation,text,linked native context root ABI or attach target mismatch: wide
+lk-entry-only-20261005/native-context/commands.log,56,observation,text,linked export refused: wide: loading image BTF function type mismatch or unavailable
+lk-entry-only-20261005/native-context/scalar-publication.json,0,json,scalar.argument_words,1
+lk-entry-only-20261005/native-context/scalar-publication.json,0,json,scalar.attach_btf_id,11
+lk-entry-only-20261005/native-context/scalar-publication.json,0,json,scalar.entry,ebpfos_program
+lk-entry-only-20261005/native-context/scalar-publication.json,0,json,scalar.entry_mode,typed-export
+lk-entry-only-20261005/native-context/scalar-publication.json,0,json,scalar.expected_attach_type,24
+lk-entry-only-20261005/native-context/scalar-publication.json,0,json,scalar.program_type,26
+lk-entry-only-20261005/native-context/scalar-publication.json,0,json,scalar.role,11
+lk-entry-only-20261005/native-context/scalar-publication.json,0,json,scalar.source,scalar
+lk-entry-only-20261005/native-context/scalar-publication.json,0,json,scalar.typed_entry,ebpfos_function_entry
+lk-entry-only-20261005/native-context/wide-publication.json,0,json,wide.argument_words,6
+lk-entry-only-20261005/native-context/wide-publication.json,0,json,wide.attach_btf_id,7
+lk-entry-only-20261005/native-context/wide-publication.json,0,json,wide.entry,ebpfos_program
+lk-entry-only-20261005/native-context/wide-publication.json,0,json,wide.entry_mode,typed-native-context
+lk-entry-only-20261005/native-context/wide-publication.json,0,json,wide.expected_attach_type,24
+lk-entry-only-20261005/native-context/wide-publication.json,0,json,wide.program_type,26
+lk-entry-only-20261005/native-context/wide-publication.json,0,json,wide.role,7
+lk-entry-only-20261005/native-context/wide-publication.json,0,json,wide.source,wide
+lk-entry-only-20261005/native-context/wide-publication.json,0,json,wide.typed_entry,
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,rows,3
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,columns.length,4
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,columns[0],symbol
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,columns[1],entry
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,columns[2],typed_entry
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,columns[3],entry_mode
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,schema_known,true
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows.length,3
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows[0].length,4
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows[0][0],wide
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows[0][1],ebpfos_entry_0abaa40b1043
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows[0][2],
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows[0][3],typed-native-context
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows[1].length,4
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows[1][0],byvalue
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows[1][1],ebpfos_entry_746b11a7e3bd
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows[1][2],
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows[1][3],typed-native-context
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows[2].length,4
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows[2][0],scalar
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows[2][1],ebpfos_program_da3a456ba70b
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows[2][2],ebpfos_entry_da3a456ba70b
+lk-entry-only-20261005/native-context/pairs.tsv,0,json,small_rows[2][3],typed-export
+lk-entry-only-20261005/native-context/summary.json,0,json,exports,3
+lk-entry-only-20261005/native-context/summary.json,0,json,native_context_exports,2
+lk-entry-only-20261005/native-context/summary.json,0,json,native_host_comparisons,8
+lk-entry-only-20261005/native-context/summary.json,0,json,kvm,unmeasured
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,rows,6
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,columns.length,2
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,columns[0],symbol
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,columns[1],kind
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,schema_known,true
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,counts.kind.function,5
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,counts.kind.license,1
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows.length,6
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[0].length,2
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[0][0],ebpfos_entry_0abaa40b1043
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[0][1],function
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[1].length,2
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[1][0],ebpfos_entry_746b11a7e3bd
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[1][1],function
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[2].length,2
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[2][0],ebpfos_entry_da3a456ba70b
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[2][1],function
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[3].length,2
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[3][0],ebpfos_entry_license
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[3][1],license
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[4].length,2
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[4][0],ebpfos_program_da3a456ba70b
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[4][1],function
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[5].length,2
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[5][0],scalar
+lk-entry-only-20261005/native-context/public-api.tsv,0,json,small_rows[5][1],function
+lk-entry-only-20261005/native-context/object-plan.json,0,json,bindings.length,0
+lk-entry-only-20261005/native-context/object-plan.json,0,json,components.length,0
+lk-entry-only-20261005/native-context/object-plan.json,0,json,dependency_order.length,1
+lk-entry-only-20261005/native-context/object-plan.json,0,json,dependency_order[0].components.length,1
+lk-entry-only-20261005/native-context/object-plan.json,0,json,dependency_order[0].components[0],selected
+lk-entry-only-20261005/native-context/object-plan.json,0,json,dependency_order[0].stubs_first,false
+lk-entry-only-20261005/native-context/object-plan.json,0,json,image_binding_check.accepted,0
+lk-entry-only-20261005/native-context/object-plan.json,0,json,image_binding_check.refused,0
+lk-entry-only-20261005/native-context/object-plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-entry-only-20261005/native-context/object-plan.json,0,json,linked_object_check.component,selected
+lk-entry-only-20261005/native-context/object-plan.json,0,json,linked_object_check.exports,3
+lk-entry-only-20261005/native-context/object-plan.json,0,json,linked_object_check.native_context_exports,2
+lk-entry-only-20261005/native-context/object-plan.json,0,json,linked_object_check.pointer_context_exports,0
+lk-entry-only-20261005/native-context/object-plan.json,0,json,linked_object_check.scope,"actual compiled export/helper BTF or checked-context target/ABI, manifest and loading image; not verifier admission or execution"
+lk-entry-only-20261005/native-context/object-plan.json,0,json,native_candidates.length,0
+lk-entry-only-20261005/native-context/object-plan.json,0,json,refused_bindings.length,0
+lk-entry-only-20261005/native-context/object-plan.json,0,json,replacement_importers.selected.length,0
+lk-entry-only-20261005/native-context/object-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-entry-only-20261005/native-context/object-plan.json,0,json,scope,static diagnostic
+lk-entry-only-20261005/native-context/object-plan.json,0,json,summary.ambiguous,0
+lk-entry-only-20261005/native-context/object-plan.json,0,json,summary.cohort,0
+lk-entry-only-20261005/native-context/object-plan.json,0,json,summary.per_function_admitted,0
+lk-entry-only-20261005/native-context/object-plan.json,0,json,summary.per_function_compiled,0
+lk-entry-only-20261005/native-context/object-plan.json,0,json,summary.selected_component_candidates,0
+lk-entry-only-20261005/native-context/object-plan.json,0,json,summary.unassigned,0
+lk-entry-only-20261005/native-context/object-plan.json,0,json,summary.uniquely_assigned,0
+lk-entry-only-20261005/native-context/object-plan.json,0,json,unassigned_members.length,0
+lk-entry-only-20261005/native-context/calls.tsv,0,json,rows,5
+lk-entry-only-20261005/native-context/calls.tsv,0,json,columns.length,3
+lk-entry-only-20261005/native-context/calls.tsv,0,json,columns[0],caller
+lk-entry-only-20261005/native-context/calls.tsv,0,json,columns[1],callee
+lk-entry-only-20261005/native-context/calls.tsv,0,json,columns[2],kind
+lk-entry-only-20261005/native-context/calls.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/native-context/calls.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/native-context/calls.tsv,0,json,schema_known,true
+lk-entry-only-20261005/native-context/calls.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/native-context/calls.tsv,0,json,counts.kind.import_boundary,2
+lk-entry-only-20261005/native-context/calls.tsv,0,json,counts.kind.compiled_direct,3
+lk-entry-only-20261005/native-context/calls.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows.length,5
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[0].length,3
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[0][0],ebpfos_entry_746b11a7e3bd
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[0][1],bpf_ebpfos_component_result
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[1].length,3
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_da3a456ba70b
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[1][1],scalar
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[2].length,3
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[2][0],ebpfos_program_da3a456ba70b
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[2][1],ebpfos_entry_da3a456ba70b
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[3].length,3
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[3][0],ebpfos_entry_0abaa40b1043
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[3][1],wide
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[4].length,3
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[4][0],ebpfos_entry_0abaa40b1043
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[4][1],bpf_ebpfos_component_result
+lk-entry-only-20261005/native-context/calls.tsv,0,json,small_rows[4][2],import_boundary
+lk-entry-only-20261005/evidence.json,0,json,compiler,LLVM 18.1.3
+lk-entry-only-20261005/evidence.json,0,json,libbpf,1.8
+lk-entry-only-20261005/evidence.json,0,json,program_flags,1024
+lk-entry-only-20261005/evidence.json,0,json,cpus,4
+lk-entry-only-20261005/evidence.json,0,json,ram_gib,3
+lk-entry-only-20261005/evidence.json,0,json,kernel,7.1.8+ #15 diagnostic
+lk-entry-only-20261005/evidence.json,0,json,report_only_bitcode_equal,true
+lk-entry-only-20261005/evidence.json,0,json,program_loads_cumulative,2
+lk-entry-only-20261005/evidence.json,0,json,unique_fixture_sources_admitted,1
+lk-entry-only-20261005/evidence.json,0,json,verification_us.length,2
+lk-entry-only-20261005/evidence.json,0,json,verification_us[0],2129
+lk-entry-only-20261005/evidence.json,0,json,verification_us[1],3890
+lk-entry-only-20261005/evidence.json,0,json,object_load_wall_ns.length,2
+lk-entry-only-20261005/evidence.json,0,json,object_load_wall_ns[0],9034693
+lk-entry-only-20261005/evidence.json,0,json,object_load_wall_ns[1],45749588
+lk-entry-only-20261005/evidence.json,0,json,source_global,0
+lk-entry-only-20261005/evidence.json,0,json,source_static,0
+lk-entry-only-20261005/evidence.json,0,json,source_folded,1
+lk-entry-only-20261005/evidence.json,0,json,source_duplication,1.0
+lk-entry-only-20261005/evidence.json,0,json,scope_joins,0
+lk-entry-only-20261005/evidence.json,0,json,unit_assembly_native_oracle,failed
+lk-entry-only-20261005/evidence.json,0,json,whole_module_native_comparisons,10000
+lk-entry-only-20261005/evidence.json,0,json,whole_module_fallbacks,0
+lk-entry-only-20261005/evidence.json,0,json,fixture_composed_whole_module_only,1
+lk-entry-only-20261005/evidence.json,0,json,linked_busybox_composed,0
+lk-entry-only-20261005/evidence.json,0,json,per_call_cost_ns,null
+lk-entry-only-20261005/whole-pairs.tsv,0,json,rows,1
+lk-entry-only-20261005/whole-pairs.tsv,0,json,columns.length,4
+lk-entry-only-20261005/whole-pairs.tsv,0,json,columns[0],symbol
+lk-entry-only-20261005/whole-pairs.tsv,0,json,columns[1],entry
+lk-entry-only-20261005/whole-pairs.tsv,0,json,columns[2],typed_entry
+lk-entry-only-20261005/whole-pairs.tsv,0,json,columns[3],entry_mode
+lk-entry-only-20261005/whole-pairs.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/whole-pairs.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/whole-pairs.tsv,0,json,schema_known,true
+lk-entry-only-20261005/whole-pairs.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/whole-pairs.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/whole-pairs.tsv,0,json,small_rows.length,1
+lk-entry-only-20261005/whole-pairs.tsv,0,json,small_rows[0].length,4
+lk-entry-only-20261005/whole-pairs.tsv,0,json,small_rows[0][0],p_caller_pc
+lk-entry-only-20261005/whole-pairs.tsv,0,json,small_rows[0][1],ebpfos_program
+lk-entry-only-20261005/whole-pairs.tsv,0,json,small_rows[0][2],ebpfos_function_entry
+lk-entry-only-20261005/whole-pairs.tsv,0,json,small_rows[0][3],typed-export
+lk-entry-only-20261005/object-plan.json,0,json,bindings.length,0
+lk-entry-only-20261005/object-plan.json,0,json,components.length,0
+lk-entry-only-20261005/object-plan.json,0,json,dependency_order.length,1
+lk-entry-only-20261005/object-plan.json,0,json,dependency_order[0].components.length,1
+lk-entry-only-20261005/object-plan.json,0,json,dependency_order[0].components[0],cut:p_caller_pc
+lk-entry-only-20261005/object-plan.json,0,json,dependency_order[0].stubs_first,false
+lk-entry-only-20261005/object-plan.json,0,json,image_binding_check.accepted,0
+lk-entry-only-20261005/object-plan.json,0,json,image_binding_check.refused,0
+lk-entry-only-20261005/object-plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-entry-only-20261005/object-plan.json,0,json,linked_object_check.component,cut:p_caller_pc
+lk-entry-only-20261005/object-plan.json,0,json,linked_object_check.exports,1
+lk-entry-only-20261005/object-plan.json,0,json,linked_object_check.native_context_exports,0
+lk-entry-only-20261005/object-plan.json,0,json,linked_object_check.pointer_context_exports,0
+lk-entry-only-20261005/object-plan.json,0,json,linked_object_check.scope,"actual compiled export/helper BTF or checked-context target/ABI, manifest and loading image; not verifier admission or execution"
+lk-entry-only-20261005/object-plan.json,0,json,native_candidates.length,0
+lk-entry-only-20261005/object-plan.json,0,json,refused_bindings.length,0
+lk-entry-only-20261005/object-plan.json,0,json,replacement_importers.cut:p_caller_pc.length,0
+lk-entry-only-20261005/object-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-entry-only-20261005/object-plan.json,0,json,scope,static diagnostic
+lk-entry-only-20261005/object-plan.json,0,json,summary.ambiguous,0
+lk-entry-only-20261005/object-plan.json,0,json,summary.cohort,0
+lk-entry-only-20261005/object-plan.json,0,json,summary.per_function_admitted,0
+lk-entry-only-20261005/object-plan.json,0,json,summary.per_function_compiled,0
+lk-entry-only-20261005/object-plan.json,0,json,summary.selected_component_candidates,0
+lk-entry-only-20261005/object-plan.json,0,json,summary.unassigned,0
+lk-entry-only-20261005/object-plan.json,0,json,summary.uniquely_assigned,0
+lk-entry-only-20261005/object-plan.json,0,json,unassigned_members.length,0
+lk-entry-only-20261005/calls.tsv,0,json,rows,4
+lk-entry-only-20261005/calls.tsv,0,json,columns.length,3
+lk-entry-only-20261005/calls.tsv,0,json,columns[0],caller
+lk-entry-only-20261005/calls.tsv,0,json,columns[1],callee
+lk-entry-only-20261005/calls.tsv,0,json,columns[2],kind
+lk-entry-only-20261005/calls.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/calls.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/calls.tsv,0,json,schema_known,true
+lk-entry-only-20261005/calls.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/calls.tsv,0,json,counts.kind.import_boundary,3
+lk-entry-only-20261005/calls.tsv,0,json,counts.kind.compiled_direct,1
+lk-entry-only-20261005/calls.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/calls.tsv,0,json,small_rows.length,4
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[0].length,3
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[0][0],ebpfos_entry_3caa91cff62e
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[0][1],bpf_ebpfos_function_step_read
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[1].length,3
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_3caa91cff62e
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[1][1],bpf_ebpfos_component_caller
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[1][2],import_boundary
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[2].length,3
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[2][0],ebpfos_entry_3caa91cff62e
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[2][1],bpf_ebpfos_function_step_save
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[2][2],import_boundary
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[3].length,3
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[3][0],ebpfos_program_3caa91cff62e
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[3][1],ebpfos_entry_3caa91cff62e
+lk-entry-only-20261005/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-entry-only-20261005/whole-layout.tsv,0,json,rows,3
+lk-entry-only-20261005/whole-layout.tsv,0,json,columns.length,4
+lk-entry-only-20261005/whole-layout.tsv,0,json,columns[0],function
+lk-entry-only-20261005/whole-layout.tsv,0,json,columns[1],entry_programs
+lk-entry-only-20261005/whole-layout.tsv,0,json,columns[2],entry_users
+lk-entry-only-20261005/whole-layout.tsv,0,json,columns[3],policy
+lk-entry-only-20261005/whole-layout.tsv,0,json,malformed_rows,0
+lk-entry-only-20261005/whole-layout.tsv,0,json,header_recognized,true
+lk-entry-only-20261005/whole-layout.tsv,0,json,schema_known,true
+lk-entry-only-20261005/whole-layout.tsv,0,json,schema_source,named header
+lk-entry-only-20261005/whole-layout.tsv,0,json,outcomes.length,0
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows.length,3
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows[0].length,4
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows[0][0],ebpfos_function_entry
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows[0][1],1
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows[0][2],ebpfos_program
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows[0][3],global
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows[1].length,4
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows[1][0],ebpfos_program
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows[1][1],1
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows[1][2],ebpfos_program
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows[1][3],global
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows[2].length,4
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows[2][0],p_caller_pc
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows[2][1],1
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows[2][2],ebpfos_program
+lk-entry-only-20261005/whole-layout.tsv,0,json,small_rows[2][3],inlined_entry

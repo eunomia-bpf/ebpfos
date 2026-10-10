@@ -1,0 +1,1125 @@
+member,line_in_preview,record,key,value
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,rows,3
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,columns.length,2
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,columns[0],function
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,columns[1],unit
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,small_rows.length,3
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,small_rows[0].length,2
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,small_rows[0][1],context.bc
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,small_rows[1].length,2
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,small_rows[1][0],shared
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,small_rows[1][1],shared.bc
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,small_rows[2].length,2
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,small_rows[2][0],second
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,small_rows[2][1],second.bc
+lk-cpp-unit-constants-20261005/legacy/manifest.json,0,json,components.length,1
+lk-cpp-unit-constants-20261005/legacy/manifest.json,0,json,components[0].id,selected
+lk-cpp-unit-constants-20261005/legacy/manifest.json,0,json,components[0].member_functions.length,3
+lk-cpp-unit-constants-20261005/legacy/manifest.json,0,json,components[0].member_functions[0],first
+lk-cpp-unit-constants-20261005/legacy/manifest.json,0,json,components[0].member_functions[1],second
+lk-cpp-unit-constants-20261005/legacy/manifest.json,0,json,components[0].member_functions[2],shared
+lk-cpp-unit-constants-20261005/legacy/manifest.json,0,json,components[0].exports.length,1
+lk-cpp-unit-constants-20261005/legacy/manifest.json,0,json,components[0].exports[0].symbol,first
+lk-cpp-unit-constants-20261005/legacy/manifest.json,0,json,components[0].imports.length,0
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,rows,5
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,columns.length,4
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,columns[0],function
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,columns[2],entry_users
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,columns[3],policy
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows.length,5
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[0][0],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[0][2],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[1][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[2][0],first
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[2][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[3].length,4
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[3][0],second
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[3][1],1
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[3][2],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[3][3],global
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[4].length,4
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[4][0],shared
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[4][1],2
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[4][2],"ebpfos_entry_16367aacb67a,ebpfos_entry_a7937b64b8ca"
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,small_rows[4][3],global
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,rows,3
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,columns.length,4
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,columns[0],function
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,columns[2],entry_users
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,columns[3],policy
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows.length,3
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows[2][0],shared
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,rows,4
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,columns.length,2
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,columns[0],column_1
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,columns[1],column_2
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,header_recognized,false
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,schema_known,false
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,schema_source,unknown
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,small_rows.length,4
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,small_rows[0].length,2
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,small_rows[0][1],1000
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,small_rows[1].length,2
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,small_rows[1][0],second
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,small_rows[1][1],2000
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,small_rows[2].length,2
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,small_rows[2][0],shared
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,small_rows[2][1],3000
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,small_rows[3].length,2
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,small_rows[3][0],unrelated
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,small_rows[3][1],4000
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,rows,5
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,counts.kind.compiled_direct,5
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows.length,5
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[2][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[2][1],first
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[3][0],second
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[3][1],shared
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[4].length,3
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[4][0],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[4][1],second
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,rows,1
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,columns[0],symbol
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,columns[1],entry
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,columns[2],policy
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,small_rows.length,1
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,small_rows[0][1],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-unit-constants-20261005/legacy/controls.log,168,repeated_observation,occurrences,2
+lk-cpp-unit-constants-20261005/legacy/controls.log,168,repeated_observation,last_source_line,171
+lk-cpp-unit-constants-20261005/legacy/controls.log,20,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-cpp-units-qmxzwjyn/cut/units/0.bc -o /tmp/lk-cpp-units-qmxzwjyn/first.bc"
+lk-cpp-unit-constants-20261005/legacy/controls.log,20,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-unit-constants-20261005/legacy/controls.log,20,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-unit-constants-20261005/legacy/controls.log,21,observation,text,"{""first"":{""arguments"":[""i64""],""btf_func"":3,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-cpp-unit-constants-20261005/legacy/controls.log,23,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-cpp-units-qmxzwjyn/cut/units/1.bc -o /tmp/lk-cpp-units-qmxzwjyn/shared.bc"
+lk-cpp-unit-constants-20261005/legacy/controls.log,23,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-unit-constants-20261005/legacy/controls.log,23,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-unit-constants-20261005/legacy/controls.log,24,observation,text,"{""shared"":{""arguments"":[""i64""],""btf_func"":4,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":8}}"
+lk-cpp-unit-constants-20261005/legacy/controls.log,26,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-cpp-units-qmxzwjyn/cut/units/2.bc -o /tmp/lk-cpp-units-qmxzwjyn/second.bc"
+lk-cpp-unit-constants-20261005/legacy/controls.log,26,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-unit-constants-20261005/legacy/controls.log,26,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-unit-constants-20261005/legacy/controls.log,27,observation,text,"{""second"":{""arguments"":[""i64""],""btf_func"":5,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-cpp-unit-constants-20261005/legacy/controls.log,100,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-unit-constants-20261005/legacy/controls.log,101,observation,text,"!8 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-constants-20261005/legacy/controls.log,103,observation,text,"!10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-constants-20261005/legacy/controls.log,104,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-constants-20261005/legacy/controls.log,168,observation,text,component member address identity mismatch or unavailable: shared
+lk-cpp-unit-constants-20261005/legacy/controls.log,176,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-constants-20261005/legacy/controls.log,246,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-constants-20261005/legacy/controls.log,248,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-constants-20261005/legacy/controls.log,249,observation,text,"!3 = distinct !DICompileUnit(language: DW_LANG_C11, file: !4, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !5, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-constants-20261005/legacy/controls.log,261,observation,text,"!15 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,rows,2
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,columns[0],symbol
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,columns[1],entry
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,columns[2],policy
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,small_rows.length,2
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,small_rows[0][0],second
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,small_rows[0][1],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,small_rows[1][1],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,small_rows[1][2],global
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,rows,4
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,counts.kind.compiled_direct,4
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows.length,4
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[2][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[2][1],first
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[3][0],second
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[3][1],shared
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-unit-constants-20261005/before/commands.log,1,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-unit-constants-ytjxenjj/source.c -o /tmp/lk-unit-constants-ytjxenjj/source.bc
+lk-cpp-unit-constants-20261005/before/commands.log,3,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-constants-ytjxenjj/members.txt --units /tmp/lk-unit-constants-ytjxenjj/units.tsv --out /tmp/lk-unit-constants-ytjxenjj/linked.bc --graph results/lk-cpp-unit-constants-20261005/before/calls.tsv
+lk-cpp-unit-constants-20261005/before/commands.log,4,observation,text,component unit data type mismatch: settings
+lk-cpp-unit-constants-20261005/after/commands.log,2,repeated_observation,occurrences,4
+lk-cpp-unit-constants-20261005/after/commands.log,2,repeated_observation,last_source_line,8
+lk-cpp-unit-constants-20261005/after/commands.log,1,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-unit-constants-h5ujfrd2/source.c -o /tmp/lk-unit-constants-h5ujfrd2/source.bc
+lk-cpp-unit-constants-20261005/after/commands.log,3,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-constants-h5ujfrd2/members.txt --units /tmp/lk-unit-constants-h5ujfrd2/units.tsv --out /tmp/lk-unit-constants-h5ujfrd2/linked.bc --graph results/lk-cpp-unit-constants-20261005/after/calls.tsv
+lk-cpp-unit-constants-20261005/after/commands.log,5,observation,text,COMMAND opt -passes=verify /tmp/lk-unit-constants-h5ujfrd2/linked.bc -disable-output
+lk-cpp-unit-constants-20261005/after/commands.log,5,field,passes,verify
+lk-cpp-unit-constants-20261005/after/commands.log,7,observation,text,COMMAND llvm-dis /tmp/lk-unit-constants-h5ujfrd2/linked.bc -o results/lk-cpp-unit-constants-20261005/after/linked.ll
+lk-cpp-unit-constants-20261005/after/commands.log,9,observation,text,COMMAND clang -shared -fPIC /tmp/lk-unit-constants-h5ujfrd2/linked.bc -o /tmp/lk-unit-constants-h5ujfrd2/linked.so
+lk-cpp-unit-constants-20261005/after/commands.log,10,observation,text,/usr/bin/ld: /tmp/linked-4b30ef.o: warning: relocation against `settings' in read-only section `.text'
+lk-cpp-unit-constants-20261005/after/commands.log,11,observation,text,/usr/bin/ld: /tmp/linked-4b30ef.o: relocation R_X86_64_PC32 against symbol `settings' can not be used when making a shared object; recompile with -fPIC
+lk-cpp-unit-constants-20261005/after/commands.log,12,observation,text,/usr/bin/ld: final link failed: bad value
+lk-cpp-unit-constants-20261005/after/commands.log,13,observation,text,clang: error: linker command failed with exit code 1 (use -v to see invocation)
+lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,rows,0
+lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,small_rows.length,0
+lk-cpp-unit-constants-20261005/after-final/commands.log,2,repeated_observation,occurrences,17
+lk-cpp-unit-constants-20261005/after-final/commands.log,2,repeated_observation,last_source_line,46
+lk-cpp-unit-constants-20261005/after-final/commands.log,3,repeated_observation,occurrences,5
+lk-cpp-unit-constants-20261005/after-final/commands.log,3,repeated_observation,last_source_line,44
+lk-cpp-unit-constants-20261005/after-final/commands.log,5,repeated_observation,occurrences,2
+lk-cpp-unit-constants-20261005/after-final/commands.log,5,repeated_observation,last_source_line,22
+lk-cpp-unit-constants-20261005/after-final/commands.log,32,repeated_observation,occurrences,4
+lk-cpp-unit-constants-20261005/after-final/commands.log,32,repeated_observation,last_source_line,47
+lk-cpp-unit-constants-20261005/after-final/commands.log,35,repeated_observation,occurrences,3
+lk-cpp-unit-constants-20261005/after-final/commands.log,35,repeated_observation,last_source_line,45
+lk-cpp-unit-constants-20261005/after-final/commands.log,49,repeated_observation,occurrences,2
+lk-cpp-unit-constants-20261005/after-final/commands.log,49,repeated_observation,last_source_line,52
+lk-cpp-unit-constants-20261005/after-final/commands.log,1,observation,text,COMMAND clang -O1 -g -fPIC -emit-llvm -c /tmp/lk-unit-constants-rali51__/source.c -o /tmp/lk-unit-constants-rali51__/source.bc
+lk-cpp-unit-constants-20261005/after-final/commands.log,3,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-constants-rali51__/members.txt --units /tmp/lk-unit-constants-rali51__/units.tsv --out /tmp/lk-unit-constants-rali51__/linked.bc --graph results/lk-cpp-unit-constants-20261005/after-final/calls.tsv
+lk-cpp-unit-constants-20261005/after-final/commands.log,5,observation,text,COMMAND opt -passes=verify /tmp/lk-unit-constants-rali51__/linked.bc -disable-output
+lk-cpp-unit-constants-20261005/after-final/commands.log,5,field,passes,verify
+lk-cpp-unit-constants-20261005/after-final/commands.log,7,observation,text,COMMAND llvm-dis /tmp/lk-unit-constants-rali51__/linked.bc -o results/lk-cpp-unit-constants-20261005/after-final/linked.ll
+lk-cpp-unit-constants-20261005/after-final/commands.log,9,observation,text,COMMAND clang -shared -fPIC /tmp/lk-unit-constants-rali51__/linked.bc -o /tmp/lk-unit-constants-rali51__/linked.so
+lk-cpp-unit-constants-20261005/after-final/commands.log,11,observation,text,COMMAND /workspaces/repository/.build/r-f696-route/unified-tools/split --input /tmp/lk-unit-constants-rali51__/source.bc --out /tmp/lk-unit-constants-rali51__/cut --count 2 --cut-native-callees --native-addresses /tmp/lk-unit-constants-rali51__/addresses.tsv --native-btf-functions /tmp/lk-unit-constants-rali51__/native.txt
+lk-cpp-unit-constants-20261005/after-final/commands.log,12,observation,text,READY	0	/tmp/lk-unit-constants-rali51__/cut/units/0.bc
+lk-cpp-unit-constants-20261005/after-final/commands.log,13,observation,text,READY	1	/tmp/lk-unit-constants-rali51__/cut/units/1.bc
+lk-cpp-unit-constants-20261005/after-final/commands.log,14,observation,text,functions=2 requested=2
+lk-cpp-unit-constants-20261005/after-final/commands.log,14,field,functions,2
+lk-cpp-unit-constants-20261005/after-final/commands.log,14,field,requested,2
+lk-cpp-unit-constants-20261005/after-final/commands.log,15,observation,text,parse_seconds=9.156900e-04
+lk-cpp-unit-constants-20261005/after-final/commands.log,15,field,parse_seconds,9.156900e-04
+lk-cpp-unit-constants-20261005/after-final/commands.log,16,observation,text,unit 0 seconds=7.092650e-04
+lk-cpp-unit-constants-20261005/after-final/commands.log,16,field,seconds,7.092650e-04
+lk-cpp-unit-constants-20261005/after-final/commands.log,17,observation,text,inventory 0/2
+lk-cpp-unit-constants-20261005/after-final/commands.log,18,observation,text,unit 1 seconds=4.945000e-04
+lk-cpp-unit-constants-20261005/after-final/commands.log,18,field,seconds,4.945000e-04
+lk-cpp-unit-constants-20261005/after-final/commands.log,24,observation,text,COMMAND llvm-dis /tmp/lk-unit-constants-rali51__/linked.bc -o results/lk-cpp-unit-constants-20261005/after-final/cut-linked.ll
+lk-cpp-unit-constants-20261005/after-final/commands.log,26,observation,text,COMMAND clang -shared -fPIC /tmp/lk-unit-constants-rali51__/linked.bc -o /tmp/lk-unit-constants-rali51__/cut.so
+lk-cpp-unit-constants-20261005/after-final/commands.log,28,observation,text,COMMAND clang -c /tmp/lk-unit-constants-rali51__/linked.bc -o /tmp/lk-unit-constants-rali51__/linked.o
+lk-cpp-unit-constants-20261005/after-final/commands.log,30,observation,text,COMMAND llvm-readobj --elf-output-style=JSON --symbols /tmp/lk-unit-constants-rali51__/linked.o
+lk-cpp-unit-constants-20261005/after-final/commands.log,30,field,elf-output-style,JSON
+lk-cpp-unit-constants-20261005/after-final/commands.log,31,observation,text,"[{""FileSummary"":{""File"":""/tmp/lk-unit-constants-rali51__/linked.o"",""Format"":""elf64-x86-64"",""Arch"":""x86_64"",""AddressSize"":""64bit"",""LoadName"":""<Not found>""},""Symbols"":[{""Symbol"":{""Name"":{""Name"":"""",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""None"",""Value"":0},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""Undefined"",""Value"":0}}},{""Symbol"":{""Name"":{""Name"":""source.c"",""Value"":246},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""File"",""Value"":4},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""Absolute"",""Value"":65521}}},{""Symbol"":{""Name"":{""Name"":"".text"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":"".debug_loclists"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_loclists"",""Value"":7}}},{""Symbol"":{""Name"":{""Name"":"".debug_abbrev"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_abbrev"",""Value"":8}}},{""Symbol"":{""Name"":{""Name"":"".debug_info"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_info"",""Value"":9}}},{""Symbol"":{""Name"":{""Name"":"".debug_str_offsets"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_str_offsets"",""Value"":11}}},{""Symbol"":{""Name"":{""Name"":"".debug_str"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_str"",""Value"":13}}},{""Symbol"":{""Name"":{""Name"":"".debug_addr"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_addr"",""Value"":14}}},{""Symbol"":{""Name"":{""Name"":"".debug_line"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_line"",""Value"":20}}},{""Symbol"":{""Name"":{""Name"":"".debug_line_str"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_line_str"",""Value"":22}}},{""Symbol"":{""Name"":{""Name"":""first"",""Value"":26},""Value"":0,""Size"":14,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""settings"",""Value"":81},""Value"":0,""Size"":32,""Binding"":{""Name"":""Weak"",""Value"":2},""Type"":{""Name"":""Object"",""Value"":1},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".data.rel.ro"",""Value"":5}}},{""Symbol"":{""Name"":{""Name"":""second"",""Value"":239},""Value"":16,""Size"":19,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""choices"",""Value"":90},""Value"":0,""Size"":24,""Binding"":{""Name"":""Weak"",""Value"":2},""Type"":{""Name"":""Object"",""Value"":1},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".rodata"",""Value"":4}}}]}]"
+lk-cpp-unit-constants-20261005/after-final/commands.log,32,observation,text,COMMAND clang -O1 -g -fPIC -emit-llvm -c /tmp/lk-unit-constants-rali51__/bad.c -o /tmp/lk-unit-constants-rali51__/bad.bc
+lk-cpp-unit-constants-20261005/after-final/commands.log,35,observation,text,component unit duplicate state needs binding: settings
+lk-cpp-unit-constants-20261005/after-final/commands.log,48,observation,text,/tmp/lk-unit-constants-rali51__/bad.c:4:41: warning: excess elements in scalar initializer [-Wexcess-initializers]
+lk-cpp-unit-constants-20261005/after-final/commands.log,49,observation,text,"4 | const struct options settings = {7, {3, 5}, &choices[1]};"
+lk-cpp-unit-constants-20261005/after-final/commands.log,50,observation,text,|                                         ^
+lk-cpp-unit-constants-20261005/after-final/commands.log,51,observation,text,/tmp/lk-unit-constants-rali51__/bad.c:4:45: error: incompatible pointer to integer conversion initializing 'long' with an expression of type 'const long *' [-Wint-conversion]
+lk-cpp-unit-constants-20261005/after-final/commands.log,53,observation,text,|                                             ^~~~~~~~~~~
+lk-cpp-unit-constants-20261005/after-final/commands.log,54,observation,text,1 warning and 1 error generated.
+lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,rows,0
+lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,small_rows.length,0
+lk-cpp-unit-constants-20261005/NOTE.md,8,observation,text,"harness issue, not an initializer comparison result. after-final/ passed source"
+lk-cpp-unit-constants-20261005/NOTE.md,11,observation,text,Twenty native result cases pass across source and actual C++ U-cut units;
+lk-cpp-unit-constants-20261005/NOTE.md,14,observation,text,"Legacy ABI/state/entry, aggregate ABI and typed admission-root controls pass."
+lk-cpp-unit-constants-20261005/NOTE.md,16,observation,text,"No new KVM execution, programs loaded, admitted functions, costs or composed"
+lk-cpp-unit-constants-20261005/admission-current/programs.json,0,json,ebpfos_program_a7937b64b8ca,fentry/first
+lk-cpp-unit-constants-20261005/admission-current/programs.json,0,json,ebpfos_program_16367aacb67a,fentry/second
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,rows,7
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,columns.length,4
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,columns[0],function
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,columns[2],entry_users
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,columns[3],policy
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows.length,7
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[0][2],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[1][2],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[2][0],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[2][2],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[3].length,4
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[3][0],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[3][1],1
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[3][2],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[3][3],global
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[4].length,4
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[4][0],first
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[4][1],1
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[4][2],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[4][3],global
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[5].length,4
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[5][0],second
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[5][1],1
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[5][2],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[5][3],global
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[6].length,4
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[6][0],shared
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[6][1],2
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[6][2],"ebpfos_program_16367aacb67a,ebpfos_program_a7937b64b8ca"
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,small_rows[6][3],global
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,rows,2
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,columns[0],symbol
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,columns[1],entry
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,columns[2],policy
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,small_rows.length,2
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,small_rows[0][0],second
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,small_rows[0][1],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,small_rows[1][1],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,small_rows[1][2],static
+lk-cpp-unit-constants-20261005/admission-current/commands.log,2,repeated_observation,occurrences,31
+lk-cpp-unit-constants-20261005/admission-current/commands.log,2,repeated_observation,last_source_line,154
+lk-cpp-unit-constants-20261005/admission-current/commands.log,36,repeated_observation,occurrences,3
+lk-cpp-unit-constants-20261005/admission-current/commands.log,36,repeated_observation,last_source_line,155
+lk-cpp-unit-constants-20261005/admission-current/commands.log,73,repeated_observation,occurrences,3
+lk-cpp-unit-constants-20261005/admission-current/commands.log,73,repeated_observation,last_source_line,96
+lk-cpp-unit-constants-20261005/admission-current/commands.log,83,repeated_observation,occurrences,2
+lk-cpp-unit-constants-20261005/admission-current/commands.log,83,repeated_observation,last_source_line,90
+lk-cpp-unit-constants-20261005/admission-current/commands.log,1,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-admission-units-h0mfwcld/source.c -o /tmp/lk-admission-units-h0mfwcld/source.bc
+lk-cpp-unit-constants-20261005/admission-current/commands.log,3,observation,text,COMMAND clang -O1 -g -c /tmp/lk-admission-units-h0mfwcld/source.c -o /tmp/lk-admission-units-h0mfwcld/image.o
+lk-cpp-unit-constants-20261005/admission-current/commands.log,5,observation,text,COMMAND pahole -J /tmp/lk-admission-units-h0mfwcld/image.o
+lk-cpp-unit-constants-20261005/admission-current/commands.log,7,observation,text,COMMAND /workspaces/repository/.build/r-f696-route/unified-tools/split --input /tmp/lk-admission-units-h0mfwcld/source.bc --out /tmp/lk-admission-units-h0mfwcld/cut --count 3 --cut-native-callees --native-addresses /tmp/lk-admission-units-h0mfwcld/addresses.tsv --native-btf-functions /tmp/lk-admission-units-h0mfwcld/native.txt
+lk-cpp-unit-constants-20261005/admission-current/commands.log,8,observation,text,READY	0	/tmp/lk-admission-units-h0mfwcld/cut/units/0.bc
+lk-cpp-unit-constants-20261005/admission-current/commands.log,9,observation,text,READY	1	/tmp/lk-admission-units-h0mfwcld/cut/units/1.bc
+lk-cpp-unit-constants-20261005/admission-current/commands.log,10,observation,text,READY	2	/tmp/lk-admission-units-h0mfwcld/cut/units/2.bc
+lk-cpp-unit-constants-20261005/admission-current/commands.log,11,observation,text,functions=3 requested=3
+lk-cpp-unit-constants-20261005/admission-current/commands.log,11,field,functions,3
+lk-cpp-unit-constants-20261005/admission-current/commands.log,11,field,requested,3
+lk-cpp-unit-constants-20261005/admission-current/commands.log,12,observation,text,parse_seconds=6.646540e-04
+lk-cpp-unit-constants-20261005/admission-current/commands.log,12,field,parse_seconds,6.646540e-04
+lk-cpp-unit-constants-20261005/admission-current/commands.log,13,observation,text,unit 0 seconds=4.560190e-04
+lk-cpp-unit-constants-20261005/admission-current/commands.log,13,field,seconds,4.560190e-04
+lk-cpp-unit-constants-20261005/admission-current/commands.log,14,observation,text,inventory 0/3
+lk-cpp-unit-constants-20261005/admission-current/commands.log,15,observation,text,unit 1 seconds=2.225040e-04
+lk-cpp-unit-constants-20261005/admission-current/commands.log,15,field,seconds,2.225040e-04
+lk-cpp-unit-constants-20261005/admission-current/commands.log,16,observation,text,unit 2 seconds=2.230050e-04
+lk-cpp-unit-constants-20261005/admission-current/commands.log,16,field,seconds,2.230050e-04
+lk-cpp-unit-constants-20261005/admission-current/commands.log,18,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/plugins/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-admission-units-h0mfwcld/cut/units/0.bc -o /tmp/lk-admission-units-h0mfwcld/first.bc"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,18,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/plugins/route_entry.so
+lk-cpp-unit-constants-20261005/admission-current/commands.log,18,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,19,observation,text,"{""first"":{""arguments"":[""i64""],""btf_func"":3,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,21,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/plugins/route_publish.so -passes=ebpfos-route-publish-entry,verify /tmp/lk-admission-units-h0mfwcld/first.bc -o /tmp/lk-admission-units-h0mfwcld/first.bc"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,21,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/plugins/route_publish.so
+lk-cpp-unit-constants-20261005/admission-current/commands.log,21,field,passes,"ebpfos-route-publish-entry,verify"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,22,observation,text,"{""first"":{""argument_words"":1,""attach_btf_id"":3,""entry"":""ebpfos_program"",""entry_mode"":""typed-export"",""expected_attach_type"":24,""program_type"":26,""source"":""first"",""typed_entry"":""ebpfos_function_entry""}}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,24,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/plugins/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-admission-units-h0mfwcld/cut/units/1.bc -o /tmp/lk-admission-units-h0mfwcld/shared.bc"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,24,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/plugins/route_entry.so
+lk-cpp-unit-constants-20261005/admission-current/commands.log,24,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,25,observation,text,"{""shared"":{""arguments"":[""i64""],""btf_func"":4,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":8}}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,27,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/plugins/route_publish.so -passes=ebpfos-route-publish-entry,verify /tmp/lk-admission-units-h0mfwcld/shared.bc -o /tmp/lk-admission-units-h0mfwcld/shared.bc"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,27,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/plugins/route_publish.so
+lk-cpp-unit-constants-20261005/admission-current/commands.log,27,field,passes,"ebpfos-route-publish-entry,verify"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,28,observation,text,"{""shared"":{""argument_words"":1,""attach_btf_id"":4,""entry"":""ebpfos_program"",""entry_mode"":""typed-export"",""expected_attach_type"":24,""program_type"":26,""source"":""shared"",""typed_entry"":""ebpfos_function_entry""}}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,30,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/plugins/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-admission-units-h0mfwcld/cut/units/2.bc -o /tmp/lk-admission-units-h0mfwcld/second.bc"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,30,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/plugins/route_entry.so
+lk-cpp-unit-constants-20261005/admission-current/commands.log,30,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,31,observation,text,"{""second"":{""arguments"":[""i64""],""btf_func"":5,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,33,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/plugins/route_publish.so -passes=ebpfos-route-publish-entry,verify /tmp/lk-admission-units-h0mfwcld/second.bc -o /tmp/lk-admission-units-h0mfwcld/second.bc"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,33,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/plugins/route_publish.so
+lk-cpp-unit-constants-20261005/admission-current/commands.log,33,field,passes,"ebpfos-route-publish-entry,verify"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,34,observation,text,"{""second"":{""argument_words"":1,""attach_btf_id"":5,""entry"":""ebpfos_program"",""entry_mode"":""typed-export"",""expected_attach_type"":24,""program_type"":26,""source"":""second"",""typed_entry"":""ebpfos_function_entry""}}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,36,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-admission-units-h0mfwcld/manifest.json --component selected --units /tmp/lk-admission-units-h0mfwcld/units.tsv --compiled-entries --out /tmp/lk-admission-units-h0mfwcld/linked.bc --graph results/lk-cpp-unit-constants-20261005/admission-current/calls.tsv --layout results/lk-cpp-unit-constants-20261005/admission-current/layout.tsv --entries-out results/lk-cpp-unit-constants-20261005/admission-current/entries.tsv --entry-pairs-out results/lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv --native-addresses /tmp/lk-admission-units-h0mfwcld/addresses.tsv --native-btf-functions /tmp/lk-admission-units-h0mfwcld/native.txt
+lk-cpp-unit-constants-20261005/admission-current/commands.log,38,observation,text,COMMAND opt -passes=verify /tmp/lk-admission-units-h0mfwcld/linked.bc -disable-output
+lk-cpp-unit-constants-20261005/admission-current/commands.log,38,field,passes,verify
+lk-cpp-unit-constants-20261005/admission-current/commands.log,40,observation,text,COMMAND llvm-dis /tmp/lk-admission-units-h0mfwcld/linked.bc -o results/lk-cpp-unit-constants-20261005/admission-current/linked.ll
+lk-cpp-unit-constants-20261005/admission-current/commands.log,42,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/lk-admission-units-h0mfwcld/linked.bc -o /tmp/lk-admission-units-h0mfwcld/linked.o
+lk-cpp-unit-constants-20261005/admission-current/commands.log,42,field,mtriple,bpf
+lk-cpp-unit-constants-20261005/admission-current/commands.log,42,field,mcpu,v3
+lk-cpp-unit-constants-20261005/admission-current/commands.log,42,field,filetype,obj
+lk-cpp-unit-constants-20261005/admission-current/commands.log,44,observation,text,COMMAND llvm-readobj --elf-output-style=JSON --symbols /tmp/lk-admission-units-h0mfwcld/linked.o
+lk-cpp-unit-constants-20261005/admission-current/commands.log,44,field,elf-output-style,JSON
+lk-cpp-unit-constants-20261005/admission-current/commands.log,45,observation,text,"[{""FileSummary"":{""File"":""/tmp/lk-admission-units-h0mfwcld/linked.o"",""Format"":""elf64-bpf"",""Arch"":""bpfel"",""AddressSize"":""64bit"",""LoadName"":""<Not found>""},""Symbols"":[{""Symbol"":{""Name"":{""Name"":"""",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""None"",""Value"":0},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""Undefined"",""Value"":0}}},{""Symbol"":{""Name"":{""Name"":""source.c"",""Value"":245},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""File"",""Value"":4},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""Absolute"",""Value"":65521}}},{""Symbol"":{""Name"":{""Name"":"".text"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""fentry/first"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""fentry/first"",""Value"":4}}},{""Symbol"":{""Name"":{""Name"":""fentry/second"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""fentry/second"",""Value"":6}}},{""Symbol"":{""Name"":{""Name"":"".debug_loclists"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_loclists"",""Value"":9}}},{""Symbol"":{""Name"":{""Name"":"".debug_abbrev"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_abbrev"",""Value"":10}}},{""Symbol"":{""Name"":{""Name"":"".debug_info"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_info"",""Value"":11}}},{""Symbol"":{""Name"":{""Name"":"".debug_rnglists"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_rnglists"",""Value"":13}}},{""Symbol"":{""Name"":{""Name"":"".debug_str_offsets"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_str_offsets"",""Value"":14}}},{""Symbol"":{""Name"":{""Name"":"".debug_str"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_str"",""Value"":16}}},{""Symbol"":{""Name"":{""Name"":"".debug_addr"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_addr"",""Value"":17}}},{""Symbol"":{""Name"":{""Name"":"".debug_line"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_line"",""Value"":24}}},{""Symbol"":{""Name"":{""Name"":"".debug_line_str"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_line_str"",""Value"":26}}},{""Symbol"":{""Name"":{""Name"":""first"",""Value"":49},""Value"":0,""Size"":80,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""shared"",""Value"":238},""Value"":136,""Size"":24,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""ebpfos_entry_a7937b64b8ca"",""Value"":270},""Value"":80,""Size"":16,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""ebpfos_program_a7937b64b8ca"",""Value"":296},""Value"":0,""Size"":32,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""fentry/first"",""Value"":4}}},{""Symbol"":{""Name"":{""Name"":""second"",""Value"":231},""Value"":96,""Size"":24,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""ebpfos_entry_16367aacb67a"",""Value"":324},""Value"":120,""Size"":16,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""ebpfos_program_16367aacb67a"",""Value"":350},""Value"":0,""Size"":32,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""fentry/second"",""Value"":6}}},{""Symbol"":{""Name"":{""Name"":""ebpfos_entry_license"",""Value"":169},""Value"":0,""Size"":4,""Binding"":{""Name"":""Weak"",""Value"":2},""Type"":{""Name"":""Object"",""Value"":1},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""license"",""Value"":8}}}]}]"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,46,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-admission-units-h0mfwcld/manifest.json --component selected --units /tmp/lk-admission-units-h0mfwcld/units.tsv --compiled-entries --out /tmp/lk-admission-units-h0mfwcld/linked.bc --graph results/lk-cpp-unit-constants-20261005/admission-current/calls.tsv --layout results/lk-cpp-unit-constants-20261005/admission-current/layout.tsv --entries-out results/lk-cpp-unit-constants-20261005/admission-current/entries.tsv --entry-pairs-out results/lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv --native-addresses /tmp/lk-admission-units-h0mfwcld/addresses.tsv --native-btf-functions /tmp/lk-admission-units-h0mfwcld/native.txt --static-members /tmp/lk-admission-units-h0mfwcld/static.txt
+lk-cpp-unit-constants-20261005/admission-current/commands.log,48,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/lk-admission-units-h0mfwcld/linked.bc -o /tmp/lk-admission-units-h0mfwcld/static.o
+lk-cpp-unit-constants-20261005/admission-current/commands.log,48,field,mtriple,bpf
+lk-cpp-unit-constants-20261005/admission-current/commands.log,48,field,mcpu,v3
+lk-cpp-unit-constants-20261005/admission-current/commands.log,48,field,filetype,obj
+lk-cpp-unit-constants-20261005/admission-current/commands.log,52,observation,text,COMMAND clang -shared -fPIC /tmp/lk-admission-units-h0mfwcld/linked.bc -o /tmp/lk-admission-units-h0mfwcld/linked.so
+lk-cpp-unit-constants-20261005/admission-current/commands.log,54,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-admission-units-h0mfwcld/manifest.json --component selected --compiled-entries --input /tmp/lk-admission-units-h0mfwcld/linked.bc --out /tmp/lk-admission-units-h0mfwcld/whole.bc --graph results/lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv --entry-pairs-out results/lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv
+lk-cpp-unit-constants-20261005/admission-current/commands.log,56,observation,text,COMMAND llvm-dis /tmp/lk-admission-units-h0mfwcld/first.bc -o -
+lk-cpp-unit-constants-20261005/admission-current/commands.log,58,observation,text,"source_filename = ""/tmp/lk-admission-units-h0mfwcld/source.c"""
+lk-cpp-unit-constants-20261005/admission-current/commands.log,66,observation,text,"tail call void @llvm.dbg.value(metadata i64 %0, metadata !19, metadata !DIExpression()), !dbg !20"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,72,observation,text,"ret i64 %6, !dbg !28"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,73,observation,text,}
+lk-cpp-unit-constants-20261005/admission-current/commands.log,83,observation,text,entry:
+lk-cpp-unit-constants-20261005/admission-current/commands.log,85,observation,text,"ret i64 %0, !dbg !33"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,91,observation,text,"call void @llvm.dbg.value(metadata ptr %ctx, metadata !41, metadata !DIExpression()), !dbg !42"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,95,observation,text,"ret i32 0, !dbg !42"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,98,observation,text,"attributes #0 = { mustprogress nofree noinline norecurse nosync nounwind willreturn memory(none) uwtable ""min-legal-vector-width""=""0"" ""no-trapping-math""=""true"" ""stack-protector-buffer-size""=""8"" ""target-cpu""=""x86-64"" ""target-features""=""+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87"" ""tune-cpu""=""generic"" }"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,99,observation,text,attributes #1 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+lk-cpp-unit-constants-20261005/admission-current/commands.log,100,observation,text,attributes #2 = { noinline }
+lk-cpp-unit-constants-20261005/admission-current/commands.log,102,observation,text,"!llvm.module.flags = !{!0, !1, !2, !3, !4, !5, !6}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,103,observation,text,!llvm.ident = !{!7}
+lk-cpp-unit-constants-20261005/admission-current/commands.log,104,observation,text,"!llvm.dbg.cu = !{!8, !10}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,105,observation,text,!ebpfos.route.entries = !{!11}
+lk-cpp-unit-constants-20261005/admission-current/commands.log,107,observation,text,"!0 = !{i32 7, !""Dwarf Version"", i32 5}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,108,observation,text,"!1 = !{i32 2, !""Debug Info Version"", i32 3}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,109,observation,text,"!2 = !{i32 1, !""wchar_size"", i32 4}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,110,observation,text,"!3 = !{i32 8, !""PIC Level"", i32 2}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,111,observation,text,"!4 = !{i32 7, !""PIE Level"", i32 2}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,112,observation,text,"!5 = !{i32 7, !""uwtable"", i32 2}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,113,observation,text,"!6 = !{i32 7, !""debug-info-assignment-tracking"", i1 true}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,114,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,115,observation,text,"!8 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,116,observation,text,"!9 = !DIFile(filename: ""/tmp/lk-admission-units-h0mfwcld/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9c5286bc6462ee44ae377d8754338f5a"")"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,117,observation,text,"!10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,118,observation,text,"!11 = !{i64 1, !""ebpfos_function_entry"", !""first"", i64 3, i64 2, i64 0, !""i64"", !12, !""first""}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,119,observation,text,"!12 = !{!""i64""}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,120,observation,text,"!13 = distinct !DISubprogram(name: ""first"", scope: !14, file: !14, line: 3, type: !15, scopeLine: 3, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !10, retainedNodes: !18)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,121,observation,text,"!14 = !DIFile(filename: ""/tmp/lk-admission-units-h0mfwcld/source.c"", directory: """", checksumkind: CSK_MD5, checksum: ""9c5286bc6462ee44ae377d8754338f5a"")"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,122,observation,text,!15 = !DISubroutineType(types: !16)
+lk-cpp-unit-constants-20261005/admission-current/commands.log,123,observation,text,"!16 = !{!17, !17}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,124,observation,text,"!17 = !DIBasicType(name: ""long"", size: 64, encoding: DW_ATE_signed)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,125,observation,text,!18 = !{!19}
+lk-cpp-unit-constants-20261005/admission-current/commands.log,126,observation,text,"!19 = !DILocalVariable(name: ""x"", arg: 1, scope: !13, file: !14, line: 3, type: !17)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,127,observation,text,"!20 = !DILocation(line: 0, scope: !13)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,128,observation,text,"!21 = !DILocation(line: 3, column: 55, scope: !13)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,129,observation,text,"!22 = !{!""direct-native"", !23}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,130,observation,text,"!23 = !{!""shared"", !15}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,131,observation,text,"!24 = !DILocation(line: 3, column: 76, scope: !13)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,132,observation,text,"!25 = !DILocation(line: 3, column: 67, scope: !13)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,133,observation,text,"!26 = !DILocation(line: 3, column: 65, scope: !13)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,134,observation,text,"!27 = !DILocation(line: 3, column: 81, scope: !13)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,135,observation,text,"!28 = !DILocation(line: 3, column: 48, scope: !13)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,136,observation,text,"!29 = !DISubprogram(name: ""shared"", linkageName: ""shared"", scope: !14, file: !14, line: 2, type: !15, scopeLine: 2, flags: DIFlagPrototyped, spFlags: DISPFlagOptimized)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,137,observation,text,"!30 = distinct !DISubprogram(name: ""ebpfos_function_entry"", linkageName: ""ebpfos_function_entry"", scope: !14, file: !14, line: 3, type: !15, scopeLine: 3, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !10, retainedNodes: !31)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,138,observation,text,!31 = !{!32}
+lk-cpp-unit-constants-20261005/admission-current/commands.log,139,observation,text,"!32 = !DILocalVariable(name: ""arg0"", arg: 1, scope: !30, file: !14, line: 3, type: !17)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,140,observation,text,"!33 = !DILocation(line: 3, scope: !30)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,141,observation,text,"!34 = distinct !DISubprogram(name: ""ebpfos_program"", linkageName: ""ebpfos_program"", scope: !14, file: !14, line: 3, type: !35, scopeLine: 3, spFlags: DISPFlagDefinition, unit: !10, retainedNodes: !40)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,142,observation,text,!35 = !DISubroutineType(types: !36)
+lk-cpp-unit-constants-20261005/admission-current/commands.log,143,observation,text,"!36 = !{!37, !38}"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,144,observation,text,"!37 = !DIBasicType(name: ""int"", size: 32, encoding: DW_ATE_signed)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,145,observation,text,"!38 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !39, size: 64)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,146,observation,text,"!39 = !DIBasicType(name: ""unsigned long long"", size: 64, encoding: DW_ATE_unsigned)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,147,observation,text,!40 = !{!41}
+lk-cpp-unit-constants-20261005/admission-current/commands.log,148,observation,text,"!41 = !DILocalVariable(name: ""ctx"", arg: 1, scope: !34, file: !14, line: 3, type: !38)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,149,observation,text,"!42 = !DILocation(line: 3, scope: !34)"
+lk-cpp-unit-constants-20261005/admission-current/commands.log,151,observation,text,COMMAND llvm-as /tmp/lk-admission-units-h0mfwcld/stale.ll -o /tmp/lk-admission-units-h0mfwcld/stale.bc
+lk-cpp-unit-constants-20261005/admission-current/commands.log,153,observation,text,COMMAND opt -passes=verify /tmp/lk-admission-units-h0mfwcld/stale.bc -disable-output
+lk-cpp-unit-constants-20261005/admission-current/commands.log,153,field,passes,verify
+lk-cpp-unit-constants-20261005/admission-current/commands.log,156,observation,text,compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,rows,7
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,counts.kind.compiled_direct,7
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows.length,7
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[2][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[2][1],first
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[3][0],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[3][1],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[4].length,3
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[4][0],second
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[4][1],shared
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[5].length,3
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[5][0],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[5][1],second
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[5][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[6].length,3
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[6][0],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[6][1],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,small_rows[6][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,rows,2
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,columns[0],symbol
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,columns[1],entry
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,columns[2],typed_entry
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,small_rows.length,2
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,small_rows[0][0],second
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,small_rows[0][1],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,small_rows[0][2],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,small_rows[1][1],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,rows,2
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,columns[0],symbol
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,columns[1],entry
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,columns[2],policy
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,small_rows.length,2
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,small_rows[0][0],second
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,small_rows[0][1],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,small_rows[1][1],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,small_rows[1][2],global
+lk-cpp-unit-constants-20261005/admission-current/stale-refusal.log,1,observation,text,compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,rows,2
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,columns[0],symbol
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,columns[1],entry
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,columns[2],typed_entry
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,small_rows.length,2
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,small_rows[0][0],second
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,small_rows[0][1],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,small_rows[0][2],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,small_rows[1][1],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,rows,7
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,counts.kind.compiled_direct,7
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows.length,7
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[2][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[2][1],first
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[3][0],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[3][1],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[4].length,3
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[4][0],second
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[4][1],shared
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[5].length,3
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[5][0],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[5][1],second
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[5][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[6].length,3
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[6][0],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[6][1],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,small_rows[6][2],compiled_direct
+lk-cpp-unit-constants-20261005/types/fields-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-constants-20261005/types/packed-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,rows,2
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,small_rows.length,2
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,small_rows[1][0],second
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-unit-constants-20261005/types/size-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-constants-20261005/types/commands.log,2,repeated_observation,occurrences,16
+lk-cpp-unit-constants-20261005/types/commands.log,2,repeated_observation,last_source_line,44
+lk-cpp-unit-constants-20261005/types/commands.log,3,repeated_observation,occurrences,5
+lk-cpp-unit-constants-20261005/types/commands.log,3,repeated_observation,last_source_line,26
+lk-cpp-unit-constants-20261005/types/commands.log,5,repeated_observation,occurrences,2
+lk-cpp-unit-constants-20261005/types/commands.log,5,repeated_observation,last_source_line,41
+lk-cpp-unit-constants-20261005/types/commands.log,11,repeated_observation,occurrences,3
+lk-cpp-unit-constants-20261005/types/commands.log,11,repeated_observation,last_source_line,21
+lk-cpp-unit-constants-20261005/types/commands.log,14,repeated_observation,occurrences,3
+lk-cpp-unit-constants-20261005/types/commands.log,14,repeated_observation,last_source_line,24
+lk-cpp-unit-constants-20261005/types/commands.log,1,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-unit-types-143kov1k/source.c -o /tmp/lk-unit-types-143kov1k/source.bc
+lk-cpp-unit-constants-20261005/types/commands.log,3,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-types-143kov1k/members.txt --units /tmp/lk-unit-types-143kov1k/units.tsv --out /tmp/lk-unit-types-143kov1k/linked.bc --graph /tmp/lk-unit-types-143kov1k/calls.tsv
+lk-cpp-unit-constants-20261005/types/commands.log,5,observation,text,COMMAND opt -passes=verify /tmp/lk-unit-types-143kov1k/linked.bc -disable-output
+lk-cpp-unit-constants-20261005/types/commands.log,5,field,passes,verify
+lk-cpp-unit-constants-20261005/types/commands.log,7,observation,text,COMMAND llvm-dis /tmp/lk-unit-types-143kov1k/linked.bc -o results/lk-cpp-unit-constants-20261005/types/linked.ll
+lk-cpp-unit-constants-20261005/types/commands.log,9,observation,text,COMMAND clang -shared -fPIC /tmp/lk-unit-types-143kov1k/linked.bc -o /tmp/lk-unit-types-143kov1k/linked.so
+lk-cpp-unit-constants-20261005/types/commands.log,11,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-unit-types-143kov1k/bad.c -o /tmp/lk-unit-types-143kov1k/bad.bc
+lk-cpp-unit-constants-20261005/types/commands.log,14,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-constants-20261005/types/commands.log,28,observation,text,COMMAND /workspaces/repository/.build/r-f696-route/unified-tools/split --input /tmp/lk-unit-types-143kov1k/source.bc --out /tmp/lk-unit-types-143kov1k/cut --count 3 --cut-native-callees --native-addresses /tmp/lk-unit-types-143kov1k/addresses.tsv --native-btf-functions /tmp/lk-unit-types-143kov1k/native.txt
+lk-cpp-unit-constants-20261005/types/commands.log,29,observation,text,READY	0	/tmp/lk-unit-types-143kov1k/cut/units/0.bc
+lk-cpp-unit-constants-20261005/types/commands.log,30,observation,text,READY	1	/tmp/lk-unit-types-143kov1k/cut/units/1.bc
+lk-cpp-unit-constants-20261005/types/commands.log,31,observation,text,READY	2	/tmp/lk-unit-types-143kov1k/cut/units/2.bc
+lk-cpp-unit-constants-20261005/types/commands.log,32,observation,text,functions=3 requested=3
+lk-cpp-unit-constants-20261005/types/commands.log,32,field,functions,3
+lk-cpp-unit-constants-20261005/types/commands.log,32,field,requested,3
+lk-cpp-unit-constants-20261005/types/commands.log,33,observation,text,parse_seconds=8.808290e-04
+lk-cpp-unit-constants-20261005/types/commands.log,33,field,parse_seconds,8.808290e-04
+lk-cpp-unit-constants-20261005/types/commands.log,34,observation,text,unit 0 seconds=4.736200e-04
+lk-cpp-unit-constants-20261005/types/commands.log,34,field,seconds,4.736200e-04
+lk-cpp-unit-constants-20261005/types/commands.log,35,observation,text,inventory 0/3
+lk-cpp-unit-constants-20261005/types/commands.log,36,observation,text,unit 1 seconds=4.120580e-04
+lk-cpp-unit-constants-20261005/types/commands.log,36,field,seconds,4.120580e-04
+lk-cpp-unit-constants-20261005/types/commands.log,37,observation,text,unit 2 seconds=4.202490e-04
+lk-cpp-unit-constants-20261005/types/commands.log,37,field,seconds,4.202490e-04
+lk-cpp-unit-constants-20261005/types/commands.log,39,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-types-143kov1k/members.txt --units /tmp/lk-unit-types-143kov1k/units.tsv --out /tmp/lk-unit-types-143kov1k/linked.bc --graph /tmp/lk-unit-types-143kov1k/calls.tsv --native-addresses /tmp/lk-unit-types-143kov1k/addresses.tsv --native-btf-functions /tmp/lk-unit-types-143kov1k/native.txt
+lk-cpp-unit-constants-20261005/types/commands.log,43,observation,text,COMMAND llvm-dis /tmp/lk-unit-types-143kov1k/linked.bc -o results/lk-cpp-unit-constants-20261005/types/cut-linked.ll
+lk-cpp-unit-constants-20261005/types/commands.log,45,observation,text,COMMAND clang -shared -fPIC /tmp/lk-unit-types-143kov1k/linked.bc -o /tmp/lk-unit-types-143kov1k/cut.so
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,rows,2
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,small_rows.length,2
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,small_rows[1][0],second
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission/programs.json,0,json,ebpfos_program_a7937b64b8ca,fentry/first
+lk-cpp-unit-constants-20261005/admission/programs.json,0,json,ebpfos_program_16367aacb67a,fentry/second
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,rows,7
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,columns.length,4
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,columns[0],function
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,columns[2],entry_users
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,columns[3],policy
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows.length,7
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[0][2],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[1][2],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[2][0],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[2][2],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[3].length,4
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[3][0],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[3][1],1
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[3][2],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[3][3],global
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[4].length,4
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[4][0],first
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[4][1],1
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[4][2],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[4][3],global
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[5].length,4
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[5][0],second
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[5][1],1
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[5][2],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[5][3],global
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[6].length,4
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[6][0],shared
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[6][1],2
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[6][2],"ebpfos_program_16367aacb67a,ebpfos_program_a7937b64b8ca"
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,small_rows[6][3],global
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,rows,2
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,columns[0],symbol
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,columns[1],entry
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,columns[2],policy
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,small_rows.length,2
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,small_rows[0][0],second
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,small_rows[0][1],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,small_rows[1][1],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,small_rows[1][2],static
+lk-cpp-unit-constants-20261005/admission/commands.log,2,repeated_observation,occurrences,31
+lk-cpp-unit-constants-20261005/admission/commands.log,2,repeated_observation,last_source_line,154
+lk-cpp-unit-constants-20261005/admission/commands.log,36,repeated_observation,occurrences,3
+lk-cpp-unit-constants-20261005/admission/commands.log,36,repeated_observation,last_source_line,155
+lk-cpp-unit-constants-20261005/admission/commands.log,73,repeated_observation,occurrences,3
+lk-cpp-unit-constants-20261005/admission/commands.log,73,repeated_observation,last_source_line,96
+lk-cpp-unit-constants-20261005/admission/commands.log,83,repeated_observation,occurrences,2
+lk-cpp-unit-constants-20261005/admission/commands.log,83,repeated_observation,last_source_line,90
+lk-cpp-unit-constants-20261005/admission/commands.log,1,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-admission-units-88rynwsv/source.c -o /tmp/lk-admission-units-88rynwsv/source.bc
+lk-cpp-unit-constants-20261005/admission/commands.log,3,observation,text,COMMAND clang -O1 -g -c /tmp/lk-admission-units-88rynwsv/source.c -o /tmp/lk-admission-units-88rynwsv/image.o
+lk-cpp-unit-constants-20261005/admission/commands.log,5,observation,text,COMMAND pahole -J /tmp/lk-admission-units-88rynwsv/image.o
+lk-cpp-unit-constants-20261005/admission/commands.log,7,observation,text,COMMAND /workspaces/repository/.build/r-f696-route/unified-tools/split --input /tmp/lk-admission-units-88rynwsv/source.bc --out /tmp/lk-admission-units-88rynwsv/cut --count 3 --cut-native-callees --native-addresses /tmp/lk-admission-units-88rynwsv/addresses.tsv --native-btf-functions /tmp/lk-admission-units-88rynwsv/native.txt
+lk-cpp-unit-constants-20261005/admission/commands.log,8,observation,text,READY	0	/tmp/lk-admission-units-88rynwsv/cut/units/0.bc
+lk-cpp-unit-constants-20261005/admission/commands.log,9,observation,text,READY	1	/tmp/lk-admission-units-88rynwsv/cut/units/1.bc
+lk-cpp-unit-constants-20261005/admission/commands.log,10,observation,text,READY	2	/tmp/lk-admission-units-88rynwsv/cut/units/2.bc
+lk-cpp-unit-constants-20261005/admission/commands.log,11,observation,text,functions=3 requested=3
+lk-cpp-unit-constants-20261005/admission/commands.log,11,field,functions,3
+lk-cpp-unit-constants-20261005/admission/commands.log,11,field,requested,3
+lk-cpp-unit-constants-20261005/admission/commands.log,12,observation,text,parse_seconds=7.046450e-04
+lk-cpp-unit-constants-20261005/admission/commands.log,12,field,parse_seconds,7.046450e-04
+lk-cpp-unit-constants-20261005/admission/commands.log,13,observation,text,unit 0 seconds=4.980700e-04
+lk-cpp-unit-constants-20261005/admission/commands.log,13,field,seconds,4.980700e-04
+lk-cpp-unit-constants-20261005/admission/commands.log,14,observation,text,inventory 0/3
+lk-cpp-unit-constants-20261005/admission/commands.log,15,observation,text,unit 1 seconds=2.265950e-04
+lk-cpp-unit-constants-20261005/admission/commands.log,15,field,seconds,2.265950e-04
+lk-cpp-unit-constants-20261005/admission/commands.log,16,observation,text,unit 2 seconds=2.599850e-04
+lk-cpp-unit-constants-20261005/admission/commands.log,16,field,seconds,2.599850e-04
+lk-cpp-unit-constants-20261005/admission/commands.log,18,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-admission-units-88rynwsv/cut/units/0.bc -o /tmp/lk-admission-units-88rynwsv/first.bc"
+lk-cpp-unit-constants-20261005/admission/commands.log,18,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-unit-constants-20261005/admission/commands.log,18,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-unit-constants-20261005/admission/commands.log,19,observation,text,"{""first"":{""arguments"":[""i64""],""btf_func"":3,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-cpp-unit-constants-20261005/admission/commands.log,21,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_publish.so -passes=ebpfos-route-publish-entry,verify /tmp/lk-admission-units-88rynwsv/first.bc -o /tmp/lk-admission-units-88rynwsv/first.bc"
+lk-cpp-unit-constants-20261005/admission/commands.log,21,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_publish.so
+lk-cpp-unit-constants-20261005/admission/commands.log,21,field,passes,"ebpfos-route-publish-entry,verify"
+lk-cpp-unit-constants-20261005/admission/commands.log,22,observation,text,"{""first"":{""argument_words"":1,""attach_btf_id"":3,""entry"":""ebpfos_program"",""entry_mode"":""typed-export"",""expected_attach_type"":24,""program_type"":26,""source"":""first"",""typed_entry"":""ebpfos_function_entry""}}"
+lk-cpp-unit-constants-20261005/admission/commands.log,24,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-admission-units-88rynwsv/cut/units/1.bc -o /tmp/lk-admission-units-88rynwsv/shared.bc"
+lk-cpp-unit-constants-20261005/admission/commands.log,24,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-unit-constants-20261005/admission/commands.log,24,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-unit-constants-20261005/admission/commands.log,25,observation,text,"{""shared"":{""arguments"":[""i64""],""btf_func"":4,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":8}}"
+lk-cpp-unit-constants-20261005/admission/commands.log,27,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_publish.so -passes=ebpfos-route-publish-entry,verify /tmp/lk-admission-units-88rynwsv/shared.bc -o /tmp/lk-admission-units-88rynwsv/shared.bc"
+lk-cpp-unit-constants-20261005/admission/commands.log,27,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_publish.so
+lk-cpp-unit-constants-20261005/admission/commands.log,27,field,passes,"ebpfos-route-publish-entry,verify"
+lk-cpp-unit-constants-20261005/admission/commands.log,28,observation,text,"{""shared"":{""argument_words"":1,""attach_btf_id"":4,""entry"":""ebpfos_program"",""entry_mode"":""typed-export"",""expected_attach_type"":24,""program_type"":26,""source"":""shared"",""typed_entry"":""ebpfos_function_entry""}}"
+lk-cpp-unit-constants-20261005/admission/commands.log,30,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-admission-units-88rynwsv/cut/units/2.bc -o /tmp/lk-admission-units-88rynwsv/second.bc"
+lk-cpp-unit-constants-20261005/admission/commands.log,30,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-unit-constants-20261005/admission/commands.log,30,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-unit-constants-20261005/admission/commands.log,31,observation,text,"{""second"":{""arguments"":[""i64""],""btf_func"":5,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-cpp-unit-constants-20261005/admission/commands.log,33,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_publish.so -passes=ebpfos-route-publish-entry,verify /tmp/lk-admission-units-88rynwsv/second.bc -o /tmp/lk-admission-units-88rynwsv/second.bc"
+lk-cpp-unit-constants-20261005/admission/commands.log,33,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_publish.so
+lk-cpp-unit-constants-20261005/admission/commands.log,33,field,passes,"ebpfos-route-publish-entry,verify"
+lk-cpp-unit-constants-20261005/admission/commands.log,34,observation,text,"{""second"":{""argument_words"":1,""attach_btf_id"":5,""entry"":""ebpfos_program"",""entry_mode"":""typed-export"",""expected_attach_type"":24,""program_type"":26,""source"":""second"",""typed_entry"":""ebpfos_function_entry""}}"
+lk-cpp-unit-constants-20261005/admission/commands.log,36,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-admission-units-88rynwsv/manifest.json --component selected --units /tmp/lk-admission-units-88rynwsv/units.tsv --compiled-entries --out /tmp/lk-admission-units-88rynwsv/linked.bc --graph results/lk-cpp-unit-constants-20261005/admission/calls.tsv --layout results/lk-cpp-unit-constants-20261005/admission/layout.tsv --entries-out results/lk-cpp-unit-constants-20261005/admission/entries.tsv --entry-pairs-out results/lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv --native-addresses /tmp/lk-admission-units-88rynwsv/addresses.tsv --native-btf-functions /tmp/lk-admission-units-88rynwsv/native.txt
+lk-cpp-unit-constants-20261005/admission/commands.log,38,observation,text,COMMAND opt -passes=verify /tmp/lk-admission-units-88rynwsv/linked.bc -disable-output
+lk-cpp-unit-constants-20261005/admission/commands.log,38,field,passes,verify
+lk-cpp-unit-constants-20261005/admission/commands.log,40,observation,text,COMMAND llvm-dis /tmp/lk-admission-units-88rynwsv/linked.bc -o results/lk-cpp-unit-constants-20261005/admission/linked.ll
+lk-cpp-unit-constants-20261005/admission/commands.log,42,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/lk-admission-units-88rynwsv/linked.bc -o /tmp/lk-admission-units-88rynwsv/linked.o
+lk-cpp-unit-constants-20261005/admission/commands.log,42,field,mtriple,bpf
+lk-cpp-unit-constants-20261005/admission/commands.log,42,field,mcpu,v3
+lk-cpp-unit-constants-20261005/admission/commands.log,42,field,filetype,obj
+lk-cpp-unit-constants-20261005/admission/commands.log,44,observation,text,COMMAND llvm-readobj --elf-output-style=JSON --symbols /tmp/lk-admission-units-88rynwsv/linked.o
+lk-cpp-unit-constants-20261005/admission/commands.log,44,field,elf-output-style,JSON
+lk-cpp-unit-constants-20261005/admission/commands.log,45,observation,text,"[{""FileSummary"":{""File"":""/tmp/lk-admission-units-88rynwsv/linked.o"",""Format"":""elf64-bpf"",""Arch"":""bpfel"",""AddressSize"":""64bit"",""LoadName"":""<Not found>""},""Symbols"":[{""Symbol"":{""Name"":{""Name"":"""",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""None"",""Value"":0},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""Undefined"",""Value"":0}}},{""Symbol"":{""Name"":{""Name"":""source.c"",""Value"":245},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""File"",""Value"":4},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""Absolute"",""Value"":65521}}},{""Symbol"":{""Name"":{""Name"":"".text"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""fentry/first"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""fentry/first"",""Value"":4}}},{""Symbol"":{""Name"":{""Name"":""fentry/second"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""fentry/second"",""Value"":6}}},{""Symbol"":{""Name"":{""Name"":"".debug_loclists"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_loclists"",""Value"":9}}},{""Symbol"":{""Name"":{""Name"":"".debug_abbrev"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_abbrev"",""Value"":10}}},{""Symbol"":{""Name"":{""Name"":"".debug_info"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_info"",""Value"":11}}},{""Symbol"":{""Name"":{""Name"":"".debug_rnglists"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_rnglists"",""Value"":13}}},{""Symbol"":{""Name"":{""Name"":"".debug_str_offsets"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_str_offsets"",""Value"":14}}},{""Symbol"":{""Name"":{""Name"":"".debug_str"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_str"",""Value"":16}}},{""Symbol"":{""Name"":{""Name"":"".debug_addr"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_addr"",""Value"":17}}},{""Symbol"":{""Name"":{""Name"":"".debug_line"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_line"",""Value"":24}}},{""Symbol"":{""Name"":{""Name"":"".debug_line_str"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_line_str"",""Value"":26}}},{""Symbol"":{""Name"":{""Name"":""first"",""Value"":49},""Value"":0,""Size"":80,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""shared"",""Value"":238},""Value"":136,""Size"":24,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""ebpfos_entry_a7937b64b8ca"",""Value"":270},""Value"":80,""Size"":16,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""ebpfos_program_a7937b64b8ca"",""Value"":296},""Value"":0,""Size"":32,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""fentry/first"",""Value"":4}}},{""Symbol"":{""Name"":{""Name"":""second"",""Value"":231},""Value"":96,""Size"":24,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""ebpfos_entry_16367aacb67a"",""Value"":324},""Value"":120,""Size"":16,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""ebpfos_program_16367aacb67a"",""Value"":350},""Value"":0,""Size"":32,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""fentry/second"",""Value"":6}}},{""Symbol"":{""Name"":{""Name"":""ebpfos_entry_license"",""Value"":169},""Value"":0,""Size"":4,""Binding"":{""Name"":""Weak"",""Value"":2},""Type"":{""Name"":""Object"",""Value"":1},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""license"",""Value"":8}}}]}]"
+lk-cpp-unit-constants-20261005/admission/commands.log,46,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-admission-units-88rynwsv/manifest.json --component selected --units /tmp/lk-admission-units-88rynwsv/units.tsv --compiled-entries --out /tmp/lk-admission-units-88rynwsv/linked.bc --graph results/lk-cpp-unit-constants-20261005/admission/calls.tsv --layout results/lk-cpp-unit-constants-20261005/admission/layout.tsv --entries-out results/lk-cpp-unit-constants-20261005/admission/entries.tsv --entry-pairs-out results/lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv --native-addresses /tmp/lk-admission-units-88rynwsv/addresses.tsv --native-btf-functions /tmp/lk-admission-units-88rynwsv/native.txt --static-members /tmp/lk-admission-units-88rynwsv/static.txt
+lk-cpp-unit-constants-20261005/admission/commands.log,48,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/lk-admission-units-88rynwsv/linked.bc -o /tmp/lk-admission-units-88rynwsv/static.o
+lk-cpp-unit-constants-20261005/admission/commands.log,48,field,mtriple,bpf
+lk-cpp-unit-constants-20261005/admission/commands.log,48,field,mcpu,v3
+lk-cpp-unit-constants-20261005/admission/commands.log,48,field,filetype,obj
+lk-cpp-unit-constants-20261005/admission/commands.log,52,observation,text,COMMAND clang -shared -fPIC /tmp/lk-admission-units-88rynwsv/linked.bc -o /tmp/lk-admission-units-88rynwsv/linked.so
+lk-cpp-unit-constants-20261005/admission/commands.log,54,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-admission-units-88rynwsv/manifest.json --component selected --compiled-entries --input /tmp/lk-admission-units-88rynwsv/linked.bc --out /tmp/lk-admission-units-88rynwsv/whole.bc --graph results/lk-cpp-unit-constants-20261005/admission/whole-calls.tsv --entry-pairs-out results/lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv
+lk-cpp-unit-constants-20261005/admission/commands.log,56,observation,text,COMMAND llvm-dis /tmp/lk-admission-units-88rynwsv/first.bc -o -
+lk-cpp-unit-constants-20261005/admission/commands.log,58,observation,text,"source_filename = ""/tmp/lk-admission-units-88rynwsv/source.c"""
+lk-cpp-unit-constants-20261005/admission/commands.log,66,observation,text,"tail call void @llvm.dbg.value(metadata i64 %0, metadata !19, metadata !DIExpression()), !dbg !20"
+lk-cpp-unit-constants-20261005/admission/commands.log,72,observation,text,"ret i64 %6, !dbg !28"
+lk-cpp-unit-constants-20261005/admission/commands.log,73,observation,text,}
+lk-cpp-unit-constants-20261005/admission/commands.log,83,observation,text,entry:
+lk-cpp-unit-constants-20261005/admission/commands.log,85,observation,text,"ret i64 %0, !dbg !33"
+lk-cpp-unit-constants-20261005/admission/commands.log,91,observation,text,"call void @llvm.dbg.value(metadata ptr %ctx, metadata !41, metadata !DIExpression()), !dbg !42"
+lk-cpp-unit-constants-20261005/admission/commands.log,95,observation,text,"ret i32 0, !dbg !42"
+lk-cpp-unit-constants-20261005/admission/commands.log,98,observation,text,"attributes #0 = { mustprogress nofree noinline norecurse nosync nounwind willreturn memory(none) uwtable ""min-legal-vector-width""=""0"" ""no-trapping-math""=""true"" ""stack-protector-buffer-size""=""8"" ""target-cpu""=""x86-64"" ""target-features""=""+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87"" ""tune-cpu""=""generic"" }"
+lk-cpp-unit-constants-20261005/admission/commands.log,99,observation,text,attributes #1 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+lk-cpp-unit-constants-20261005/admission/commands.log,100,observation,text,attributes #2 = { noinline }
+lk-cpp-unit-constants-20261005/admission/commands.log,102,observation,text,"!llvm.module.flags = !{!0, !1, !2, !3, !4, !5, !6}"
+lk-cpp-unit-constants-20261005/admission/commands.log,103,observation,text,!llvm.ident = !{!7}
+lk-cpp-unit-constants-20261005/admission/commands.log,104,observation,text,"!llvm.dbg.cu = !{!8, !10}"
+lk-cpp-unit-constants-20261005/admission/commands.log,105,observation,text,!ebpfos.route.entries = !{!11}
+lk-cpp-unit-constants-20261005/admission/commands.log,107,observation,text,"!0 = !{i32 7, !""Dwarf Version"", i32 5}"
+lk-cpp-unit-constants-20261005/admission/commands.log,108,observation,text,"!1 = !{i32 2, !""Debug Info Version"", i32 3}"
+lk-cpp-unit-constants-20261005/admission/commands.log,109,observation,text,"!2 = !{i32 1, !""wchar_size"", i32 4}"
+lk-cpp-unit-constants-20261005/admission/commands.log,110,observation,text,"!3 = !{i32 8, !""PIC Level"", i32 2}"
+lk-cpp-unit-constants-20261005/admission/commands.log,111,observation,text,"!4 = !{i32 7, !""PIE Level"", i32 2}"
+lk-cpp-unit-constants-20261005/admission/commands.log,112,observation,text,"!5 = !{i32 7, !""uwtable"", i32 2}"
+lk-cpp-unit-constants-20261005/admission/commands.log,113,observation,text,"!6 = !{i32 7, !""debug-info-assignment-tracking"", i1 true}"
+lk-cpp-unit-constants-20261005/admission/commands.log,114,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-unit-constants-20261005/admission/commands.log,115,observation,text,"!8 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-constants-20261005/admission/commands.log,116,observation,text,"!9 = !DIFile(filename: ""/tmp/lk-admission-units-88rynwsv/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9c5286bc6462ee44ae377d8754338f5a"")"
+lk-cpp-unit-constants-20261005/admission/commands.log,117,observation,text,"!10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-constants-20261005/admission/commands.log,118,observation,text,"!11 = !{i64 1, !""ebpfos_function_entry"", !""first"", i64 3, i64 2, i64 0, !""i64"", !12, !""first""}"
+lk-cpp-unit-constants-20261005/admission/commands.log,119,observation,text,"!12 = !{!""i64""}"
+lk-cpp-unit-constants-20261005/admission/commands.log,120,observation,text,"!13 = distinct !DISubprogram(name: ""first"", scope: !14, file: !14, line: 3, type: !15, scopeLine: 3, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !10, retainedNodes: !18)"
+lk-cpp-unit-constants-20261005/admission/commands.log,121,observation,text,"!14 = !DIFile(filename: ""/tmp/lk-admission-units-88rynwsv/source.c"", directory: """", checksumkind: CSK_MD5, checksum: ""9c5286bc6462ee44ae377d8754338f5a"")"
+lk-cpp-unit-constants-20261005/admission/commands.log,122,observation,text,!15 = !DISubroutineType(types: !16)
+lk-cpp-unit-constants-20261005/admission/commands.log,123,observation,text,"!16 = !{!17, !17}"
+lk-cpp-unit-constants-20261005/admission/commands.log,124,observation,text,"!17 = !DIBasicType(name: ""long"", size: 64, encoding: DW_ATE_signed)"
+lk-cpp-unit-constants-20261005/admission/commands.log,125,observation,text,!18 = !{!19}
+lk-cpp-unit-constants-20261005/admission/commands.log,126,observation,text,"!19 = !DILocalVariable(name: ""x"", arg: 1, scope: !13, file: !14, line: 3, type: !17)"
+lk-cpp-unit-constants-20261005/admission/commands.log,127,observation,text,"!20 = !DILocation(line: 0, scope: !13)"
+lk-cpp-unit-constants-20261005/admission/commands.log,128,observation,text,"!21 = !DILocation(line: 3, column: 55, scope: !13)"
+lk-cpp-unit-constants-20261005/admission/commands.log,129,observation,text,"!22 = !{!""direct-native"", !23}"
+lk-cpp-unit-constants-20261005/admission/commands.log,130,observation,text,"!23 = !{!""shared"", !15}"
+lk-cpp-unit-constants-20261005/admission/commands.log,131,observation,text,"!24 = !DILocation(line: 3, column: 76, scope: !13)"
+lk-cpp-unit-constants-20261005/admission/commands.log,132,observation,text,"!25 = !DILocation(line: 3, column: 67, scope: !13)"
+lk-cpp-unit-constants-20261005/admission/commands.log,133,observation,text,"!26 = !DILocation(line: 3, column: 65, scope: !13)"
+lk-cpp-unit-constants-20261005/admission/commands.log,134,observation,text,"!27 = !DILocation(line: 3, column: 81, scope: !13)"
+lk-cpp-unit-constants-20261005/admission/commands.log,135,observation,text,"!28 = !DILocation(line: 3, column: 48, scope: !13)"
+lk-cpp-unit-constants-20261005/admission/commands.log,136,observation,text,"!29 = !DISubprogram(name: ""shared"", linkageName: ""shared"", scope: !14, file: !14, line: 2, type: !15, scopeLine: 2, flags: DIFlagPrototyped, spFlags: DISPFlagOptimized)"
+lk-cpp-unit-constants-20261005/admission/commands.log,137,observation,text,"!30 = distinct !DISubprogram(name: ""ebpfos_function_entry"", linkageName: ""ebpfos_function_entry"", scope: !14, file: !14, line: 3, type: !15, scopeLine: 3, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !10, retainedNodes: !31)"
+lk-cpp-unit-constants-20261005/admission/commands.log,138,observation,text,!31 = !{!32}
+lk-cpp-unit-constants-20261005/admission/commands.log,139,observation,text,"!32 = !DILocalVariable(name: ""arg0"", arg: 1, scope: !30, file: !14, line: 3, type: !17)"
+lk-cpp-unit-constants-20261005/admission/commands.log,140,observation,text,"!33 = !DILocation(line: 3, scope: !30)"
+lk-cpp-unit-constants-20261005/admission/commands.log,141,observation,text,"!34 = distinct !DISubprogram(name: ""ebpfos_program"", linkageName: ""ebpfos_program"", scope: !14, file: !14, line: 3, type: !35, scopeLine: 3, spFlags: DISPFlagDefinition, unit: !10, retainedNodes: !40)"
+lk-cpp-unit-constants-20261005/admission/commands.log,142,observation,text,!35 = !DISubroutineType(types: !36)
+lk-cpp-unit-constants-20261005/admission/commands.log,143,observation,text,"!36 = !{!37, !38}"
+lk-cpp-unit-constants-20261005/admission/commands.log,144,observation,text,"!37 = !DIBasicType(name: ""int"", size: 32, encoding: DW_ATE_signed)"
+lk-cpp-unit-constants-20261005/admission/commands.log,145,observation,text,"!38 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !39, size: 64)"
+lk-cpp-unit-constants-20261005/admission/commands.log,146,observation,text,"!39 = !DIBasicType(name: ""unsigned long long"", size: 64, encoding: DW_ATE_unsigned)"
+lk-cpp-unit-constants-20261005/admission/commands.log,147,observation,text,!40 = !{!41}
+lk-cpp-unit-constants-20261005/admission/commands.log,148,observation,text,"!41 = !DILocalVariable(name: ""ctx"", arg: 1, scope: !34, file: !14, line: 3, type: !38)"
+lk-cpp-unit-constants-20261005/admission/commands.log,149,observation,text,"!42 = !DILocation(line: 3, scope: !34)"
+lk-cpp-unit-constants-20261005/admission/commands.log,151,observation,text,COMMAND llvm-as /tmp/lk-admission-units-88rynwsv/stale.ll -o /tmp/lk-admission-units-88rynwsv/stale.bc
+lk-cpp-unit-constants-20261005/admission/commands.log,153,observation,text,COMMAND opt -passes=verify /tmp/lk-admission-units-88rynwsv/stale.bc -disable-output
+lk-cpp-unit-constants-20261005/admission/commands.log,153,field,passes,verify
+lk-cpp-unit-constants-20261005/admission/commands.log,156,observation,text,compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,rows,7
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,counts.kind.compiled_direct,7
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows.length,7
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[2][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[2][1],first
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[3][0],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[3][1],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[4].length,3
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[4][0],second
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[4][1],shared
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[5].length,3
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[5][0],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[5][1],second
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[5][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[6].length,3
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[6][0],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[6][1],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,small_rows[6][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,rows,2
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,columns[0],symbol
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,columns[1],entry
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,columns[2],typed_entry
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,small_rows.length,2
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,small_rows[0][0],second
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,small_rows[0][1],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,small_rows[0][2],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,small_rows[1][1],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,rows,2
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,columns[0],symbol
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,columns[1],entry
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,columns[2],policy
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,small_rows.length,2
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,small_rows[0][0],second
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,small_rows[0][1],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,small_rows[1][1],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,small_rows[1][2],global
+lk-cpp-unit-constants-20261005/admission/stale-refusal.log,1,observation,text,compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,rows,2
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,columns[0],symbol
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,columns[1],entry
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,columns[2],typed_entry
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,small_rows.length,2
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,small_rows[0][0],second
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,small_rows[0][1],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,small_rows[0][2],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,small_rows[1][1],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,rows,7
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,counts.kind.compiled_direct,7
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows.length,7
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[2][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[2][1],first
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[3][0],ebpfos_program_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[3][1],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[4].length,3
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[4][0],second
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[4][1],shared
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[5].length,3
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[5][0],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[5][1],second
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[5][2],compiled_direct
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[6].length,3
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[6][0],ebpfos_program_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[6][1],ebpfos_entry_16367aacb67a
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,small_rows[6][2],compiled_direct
+lk-cpp-unit-constants-20261005/final/commands.log,2,repeated_observation,occurrences,20
+lk-cpp-unit-constants-20261005/final/commands.log,2,repeated_observation,last_source_line,53
+lk-cpp-unit-constants-20261005/final/commands.log,3,repeated_observation,occurrences,7
+lk-cpp-unit-constants-20261005/final/commands.log,3,repeated_observation,last_source_line,54
+lk-cpp-unit-constants-20261005/final/commands.log,5,repeated_observation,occurrences,2
+lk-cpp-unit-constants-20261005/final/commands.log,5,repeated_observation,last_source_line,22
+lk-cpp-unit-constants-20261005/final/commands.log,32,repeated_observation,occurrences,5
+lk-cpp-unit-constants-20261005/final/commands.log,32,repeated_observation,last_source_line,52
+lk-cpp-unit-constants-20261005/final/commands.log,35,repeated_observation,occurrences,4
+lk-cpp-unit-constants-20261005/final/commands.log,35,repeated_observation,last_source_line,55
+lk-cpp-unit-constants-20261005/final/commands.log,1,observation,text,COMMAND clang -O1 -g -fPIC -emit-llvm -c /tmp/lk-unit-constants-mrfwmp3j/source.c -o /tmp/lk-unit-constants-mrfwmp3j/source.bc
+lk-cpp-unit-constants-20261005/final/commands.log,3,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-constants-mrfwmp3j/members.txt --units /tmp/lk-unit-constants-mrfwmp3j/units.tsv --out /tmp/lk-unit-constants-mrfwmp3j/linked.bc --graph results/lk-cpp-unit-constants-20261005/final/calls.tsv
+lk-cpp-unit-constants-20261005/final/commands.log,5,observation,text,COMMAND opt -passes=verify /tmp/lk-unit-constants-mrfwmp3j/linked.bc -disable-output
+lk-cpp-unit-constants-20261005/final/commands.log,5,field,passes,verify
+lk-cpp-unit-constants-20261005/final/commands.log,7,observation,text,COMMAND llvm-dis /tmp/lk-unit-constants-mrfwmp3j/linked.bc -o results/lk-cpp-unit-constants-20261005/final/linked.ll
+lk-cpp-unit-constants-20261005/final/commands.log,9,observation,text,COMMAND clang -shared -fPIC /tmp/lk-unit-constants-mrfwmp3j/linked.bc -o /tmp/lk-unit-constants-mrfwmp3j/linked.so
+lk-cpp-unit-constants-20261005/final/commands.log,11,observation,text,COMMAND /workspaces/repository/.build/r-f696-route/unified-tools/split --input /tmp/lk-unit-constants-mrfwmp3j/source.bc --out /tmp/lk-unit-constants-mrfwmp3j/cut --count 2 --cut-native-callees --native-addresses /tmp/lk-unit-constants-mrfwmp3j/addresses.tsv --native-btf-functions /tmp/lk-unit-constants-mrfwmp3j/native.txt
+lk-cpp-unit-constants-20261005/final/commands.log,12,observation,text,READY	0	/tmp/lk-unit-constants-mrfwmp3j/cut/units/0.bc
+lk-cpp-unit-constants-20261005/final/commands.log,13,observation,text,READY	1	/tmp/lk-unit-constants-mrfwmp3j/cut/units/1.bc
+lk-cpp-unit-constants-20261005/final/commands.log,14,observation,text,functions=2 requested=2
+lk-cpp-unit-constants-20261005/final/commands.log,14,field,functions,2
+lk-cpp-unit-constants-20261005/final/commands.log,14,field,requested,2
+lk-cpp-unit-constants-20261005/final/commands.log,15,observation,text,parse_seconds=7.537860e-04
+lk-cpp-unit-constants-20261005/final/commands.log,15,field,parse_seconds,7.537860e-04
+lk-cpp-unit-constants-20261005/final/commands.log,16,observation,text,unit 0 seconds=5.965520e-04
+lk-cpp-unit-constants-20261005/final/commands.log,16,field,seconds,5.965520e-04
+lk-cpp-unit-constants-20261005/final/commands.log,17,observation,text,inventory 0/2
+lk-cpp-unit-constants-20261005/final/commands.log,18,observation,text,unit 1 seconds=4.235790e-04
+lk-cpp-unit-constants-20261005/final/commands.log,18,field,seconds,4.235790e-04
+lk-cpp-unit-constants-20261005/final/commands.log,24,observation,text,COMMAND llvm-dis /tmp/lk-unit-constants-mrfwmp3j/linked.bc -o results/lk-cpp-unit-constants-20261005/final/cut-linked.ll
+lk-cpp-unit-constants-20261005/final/commands.log,26,observation,text,COMMAND clang -shared -fPIC /tmp/lk-unit-constants-mrfwmp3j/linked.bc -o /tmp/lk-unit-constants-mrfwmp3j/cut.so
+lk-cpp-unit-constants-20261005/final/commands.log,28,observation,text,COMMAND clang -c /tmp/lk-unit-constants-mrfwmp3j/linked.bc -o /tmp/lk-unit-constants-mrfwmp3j/linked.o
+lk-cpp-unit-constants-20261005/final/commands.log,30,observation,text,COMMAND llvm-readobj --elf-output-style=JSON --symbols /tmp/lk-unit-constants-mrfwmp3j/linked.o
+lk-cpp-unit-constants-20261005/final/commands.log,30,field,elf-output-style,JSON
+lk-cpp-unit-constants-20261005/final/commands.log,31,observation,text,"[{""FileSummary"":{""File"":""/tmp/lk-unit-constants-mrfwmp3j/linked.o"",""Format"":""elf64-x86-64"",""Arch"":""x86_64"",""AddressSize"":""64bit"",""LoadName"":""<Not found>""},""Symbols"":[{""Symbol"":{""Name"":{""Name"":"""",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""None"",""Value"":0},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""Undefined"",""Value"":0}}},{""Symbol"":{""Name"":{""Name"":""source.c"",""Value"":246},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""File"",""Value"":4},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":""Absolute"",""Value"":65521}}},{""Symbol"":{""Name"":{""Name"":"".text"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":"".debug_loclists"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_loclists"",""Value"":7}}},{""Symbol"":{""Name"":{""Name"":"".debug_abbrev"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_abbrev"",""Value"":8}}},{""Symbol"":{""Name"":{""Name"":"".debug_info"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_info"",""Value"":9}}},{""Symbol"":{""Name"":{""Name"":"".debug_str_offsets"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_str_offsets"",""Value"":11}}},{""Symbol"":{""Name"":{""Name"":"".debug_str"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_str"",""Value"":13}}},{""Symbol"":{""Name"":{""Name"":"".debug_addr"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_addr"",""Value"":14}}},{""Symbol"":{""Name"":{""Name"":"".debug_line"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_line"",""Value"":20}}},{""Symbol"":{""Name"":{""Name"":"".debug_line_str"",""Value"":0},""Value"":0,""Size"":0,""Binding"":{""Name"":""Local"",""Value"":0},""Type"":{""Name"":""Section"",""Value"":3},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".debug_line_str"",""Value"":22}}},{""Symbol"":{""Name"":{""Name"":""first"",""Value"":26},""Value"":0,""Size"":14,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""settings"",""Value"":81},""Value"":0,""Size"":32,""Binding"":{""Name"":""Weak"",""Value"":2},""Type"":{""Name"":""Object"",""Value"":1},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".data.rel.ro"",""Value"":5}}},{""Symbol"":{""Name"":{""Name"":""second"",""Value"":239},""Value"":16,""Size"":19,""Binding"":{""Name"":""Global"",""Value"":1},""Type"":{""Name"":""Function"",""Value"":2},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".text"",""Value"":2}}},{""Symbol"":{""Name"":{""Name"":""choices"",""Value"":90},""Value"":0,""Size"":24,""Binding"":{""Name"":""Weak"",""Value"":2},""Type"":{""Name"":""Object"",""Value"":1},""Other"":{""Value"":0,""Flags"":[]},""Section"":{""Name"":"".rodata"",""Value"":4}}}]}]"
+lk-cpp-unit-constants-20261005/final/commands.log,32,observation,text,COMMAND clang -O1 -g -fPIC -emit-llvm -c /tmp/lk-unit-constants-mrfwmp3j/bad.c -o /tmp/lk-unit-constants-mrfwmp3j/bad.bc
+lk-cpp-unit-constants-20261005/final/commands.log,35,observation,text,component unit duplicate state needs binding: settings
+lk-cpp-unit-constants-20261005/final/commands.log,50,observation,text,component unit data type mismatch: settings
+lk-cpp-unit-constants-20261005/final/layout-refusal.log,1,observation,text,component unit data type mismatch: settings
+lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,rows,0
+lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,columns.length,3
+lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,schema_known,true
+lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,small_rows.length,0

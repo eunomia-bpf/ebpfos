@@ -1,0 +1,561 @@
+member,line_in_preview,record,key,value
+lk-represented-imports-20261005/build-first.log,1,observation,text,/workspaces/repository/tools/componentizer/component_link/link.cpp:1150:30: error: no viable overloaded '='
+lk-represented-imports-20261005/build-first.log,10,observation,text,1 error generated.
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,bindings.length,2
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,bindings[0].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,bindings[0].exporter,z-callee
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,bindings[0].importer,a-caller
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,bindings[0].symbol,foo
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,bindings[1].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,bindings[1].exporter,a-caller
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,bindings[1].importer,z-callee
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,bindings[1].symbol,root
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,components.length,0
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,dependency_order.length,1
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,dependency_order[0].components.length,2
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,dependency_order[0].components[0],a-caller
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,dependency_order[0].components[1],z-callee
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,dependency_order[0].stubs_first,true
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,image_binding_check.accepted,2
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,image_binding_check.refused,0
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components.length,2
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].entry_pairs,/tmp/lk-collection-kgirvfrn/root-pairs.tsv
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.component,a-caller
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols.length,1
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols[0],foo
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.component_imports,1
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.exports,1
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.native_context_exports,0
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.pointer_context_exports,0
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].id,a-caller
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].inventory,/tmp/lk-collection-kgirvfrn/root-inventory.tsv
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].object,/tmp/lk-collection-kgirvfrn/root.o
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].entry_pairs,/tmp/lk-collection-kgirvfrn/foo-pairs.tsv
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.component,z-callee
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.component_import_symbols.length,1
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.component_import_symbols[0],root
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.component_imports,1
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.exports,1
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.native_context_exports,0
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.pointer_context_exports,0
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].id,z-callee
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].inventory,/tmp/lk-collection-kgirvfrn/foo-inventory.tsv
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].object,/tmp/lk-collection-kgirvfrn/foo.o
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.dependency_order.length,1
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.dependency_order[0].components.length,2
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.dependency_order[0].components[0],a-caller
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.dependency_order[0].components[1],z-callee
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.dependency_order[0].stubs_first,true
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,native_candidates.length,0
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,refused_bindings.length,0
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,replacement_importers.a-caller.length,1
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,replacement_importers.a-caller[0],z-callee
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,replacement_importers.z-callee.length,1
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,replacement_importers.z-callee[0],a-caller
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,scope,static diagnostic
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,summary.ambiguous,0
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,summary.cohort,0
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,summary.per_function_admitted,0
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,summary.per_function_compiled,0
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,summary.selected_component_candidates,0
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,summary.unassigned,0
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,summary.uniquely_assigned,0
+lk-represented-imports-20261005/collection/actual-cycle-plan.json,0,json,unassigned_members.length,0
+lk-represented-imports-20261005/collection/commands.log,1,repeated_observation,occurrences,2
+lk-represented-imports-20261005/collection/commands.log,1,repeated_observation,last_source_line,56
+lk-represented-imports-20261005/collection/commands.log,2,repeated_observation,occurrences,28
+lk-represented-imports-20261005/collection/commands.log,2,repeated_observation,last_source_line,71
+lk-represented-imports-20261005/collection/commands.log,3,repeated_observation,occurrences,2
+lk-represented-imports-20261005/collection/commands.log,3,repeated_observation,last_source_line,58
+lk-represented-imports-20261005/collection/commands.log,5,repeated_observation,occurrences,2
+lk-represented-imports-20261005/collection/commands.log,5,repeated_observation,last_source_line,60
+lk-represented-imports-20261005/collection/commands.log,8,repeated_observation,occurrences,4
+lk-represented-imports-20261005/collection/commands.log,8,repeated_observation,last_source_line,63
+lk-represented-imports-20261005/collection/commands.log,10,repeated_observation,occurrences,5
+lk-represented-imports-20261005/collection/commands.log,10,repeated_observation,last_source_line,70
+lk-represented-imports-20261005/collection/commands.log,12,repeated_observation,occurrences,13
+lk-represented-imports-20261005/collection/commands.log,12,repeated_observation,last_source_line,72
+lk-represented-imports-20261005/collection/commands.log,13,repeated_observation,occurrences,7
+lk-represented-imports-20261005/collection/commands.log,13,repeated_observation,last_source_line,68
+lk-represented-imports-20261005/collection/commands.log,1,observation,text,COMMAND clang -g -O1 -c /tmp/lk-collection-kgirvfrn/image.c -o /tmp/lk-collection-kgirvfrn/image.o
+lk-represented-imports-20261005/collection/commands.log,3,observation,text,COMMAND pahole -J /tmp/lk-collection-kgirvfrn/image.o
+lk-represented-imports-20261005/collection/commands.log,5,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /tmp/lk-collection-kgirvfrn/image.o --out /tmp/lk-collection-kgirvfrn/types.json
+lk-represented-imports-20261005/collection/commands.log,6,observation,text,BTF_TYPES 0 BTF_FUNCTIONS 3
+lk-represented-imports-20261005/collection/commands.log,8,observation,text,COMMAND clang -target bpf -g -O1 -c /tmp/lk-collection-kgirvfrn/foo.c -o /tmp/lk-collection-kgirvfrn/foo.o
+lk-represented-imports-20261005/collection/commands.log,10,observation,text,COMMAND clang -target bpf -g -O1 -c /tmp/lk-collection-kgirvfrn/root.c -o /tmp/lk-collection-kgirvfrn/root.o
+lk-represented-imports-20261005/collection/commands.log,12,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-collection-kgirvfrn/manifest.json --linked-components /tmp/lk-collection-kgirvfrn/components.tsv --image-btf /tmp/lk-collection-kgirvfrn/image.o --plan-out /tmp/lk-collection-kgirvfrn/plan.json
+lk-represented-imports-20261005/collection/commands.log,13,observation,text,"{""ambiguous"":0,""cohort"":0,""per_function_admitted"":0,""per_function_compiled"":0,""selected_component_candidates"":0,""unassigned"":0,""uniquely_assigned"":0}"
+lk-represented-imports-20261005/collection/commands.log,15,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link-before --manifest /tmp/lk-collection-kgirvfrn/manifest.json --linked-components /tmp/lk-collection-kgirvfrn/components.tsv --image-btf /tmp/lk-collection-kgirvfrn/image.o --plan-out /tmp/lk-collection-kgirvfrn/plan.json
+lk-represented-imports-20261005/collection/commands.log,16,observation,text,linked collection missing component dependency: a-caller -> unused-component
+lk-represented-imports-20261005/collection/commands.log,24,observation,text,actual linked import BTF function type mismatch: foo
+lk-represented-imports-20261005/collection/commands.log,32,observation,text,linked collection missing component dependency: a-caller -> z-callee
+lk-represented-imports-20261005/collection/commands.log,35,observation,text,unknown or duplicate linked component: a-caller
+lk-represented-imports-20261005/collection/commands.log,38,observation,text,linked collection import refused: foo: loading image BTF function type mismatch or unavailable
+lk-represented-imports-20261005/collection/commands.log,41,observation,text,linked export lacks global function BTF: missing
+lk-represented-imports-20261005/collection/commands.log,61,observation,text,BTF_TYPES 1 BTF_FUNCTIONS 2
+lk-represented-imports-20261005/collection/commands.log,73,observation,text,actual linked import interface type version mismatch: foo
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,bindings.length,2
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,bindings[0].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,bindings[0].exporter,z-callee
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,bindings[0].importer,a-caller
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,bindings[0].symbol,foo
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,bindings[1].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,bindings[1].exporter,a-caller
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,bindings[1].importer,z-callee
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,bindings[1].symbol,root
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,components.length,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,dependency_order.length,1
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,dependency_order[0].components.length,2
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,dependency_order[0].components[0],a-caller
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,dependency_order[0].components[1],z-callee
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,dependency_order[0].stubs_first,true
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,image_binding_check.accepted,2
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,image_binding_check.refused,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components.length,2
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].entry_pairs,/tmp/lk-collection-kgirvfrn/root-pairs.tsv
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.component,a-caller
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols.length,1
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols[0],foo
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.component_imports,1
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.exports,1
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.native_context_exports,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.pointer_context_exports,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].id,a-caller
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].inventory,/tmp/lk-collection-kgirvfrn/root-inventory.tsv
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].object,/tmp/lk-collection-kgirvfrn/root.o
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].entry_pairs,/tmp/lk-collection-kgirvfrn/foo-pairs.tsv
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].export_check.component,z-callee
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].export_check.component_import_symbols.length,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].export_check.component_imports,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].export_check.exports,1
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].export_check.native_context_exports,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].export_check.pointer_context_exports,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].id,z-callee
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].inventory,/tmp/lk-collection-kgirvfrn/foo-inventory.tsv
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].object,/tmp/lk-collection-kgirvfrn/foo.o
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.dependency_order.length,2
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.dependency_order[0].components.length,1
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.dependency_order[0].components[0],z-callee
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.dependency_order[0].stubs_first,false
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.dependency_order[1].components.length,1
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.dependency_order[1].components[0],a-caller
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.dependency_order[1].stubs_first,false
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,native_candidates.length,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,refused_bindings.length,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,replacement_importers.a-caller.length,1
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,replacement_importers.a-caller[0],z-callee
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,replacement_importers.z-callee.length,1
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,replacement_importers.z-callee[0],a-caller
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,scope,static diagnostic
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,summary.ambiguous,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,summary.cohort,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,summary.per_function_admitted,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,summary.per_function_compiled,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,summary.selected_component_candidates,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,summary.unassigned,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,summary.uniquely_assigned,0
+lk-represented-imports-20261005/collection/manifest-cycle-plan.json,0,json,unassigned_members.length,0
+lk-represented-imports-20261005/collection/plan.json,0,json,bindings.length,1
+lk-represented-imports-20261005/collection/plan.json,0,json,bindings[0].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-represented-imports-20261005/collection/plan.json,0,json,bindings[0].exporter,z-callee
+lk-represented-imports-20261005/collection/plan.json,0,json,bindings[0].importer,a-caller
+lk-represented-imports-20261005/collection/plan.json,0,json,bindings[0].symbol,foo
+lk-represented-imports-20261005/collection/plan.json,0,json,components.length,0
+lk-represented-imports-20261005/collection/plan.json,0,json,dependency_order.length,2
+lk-represented-imports-20261005/collection/plan.json,0,json,dependency_order[0].components.length,1
+lk-represented-imports-20261005/collection/plan.json,0,json,dependency_order[0].components[0],z-callee
+lk-represented-imports-20261005/collection/plan.json,0,json,dependency_order[0].stubs_first,false
+lk-represented-imports-20261005/collection/plan.json,0,json,dependency_order[1].components.length,1
+lk-represented-imports-20261005/collection/plan.json,0,json,dependency_order[1].components[0],a-caller
+lk-represented-imports-20261005/collection/plan.json,0,json,dependency_order[1].stubs_first,false
+lk-represented-imports-20261005/collection/plan.json,0,json,image_binding_check.accepted,1
+lk-represented-imports-20261005/collection/plan.json,0,json,image_binding_check.refused,0
+lk-represented-imports-20261005/collection/plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components.length,2
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[0].entry_pairs,/tmp/lk-collection-kgirvfrn/root-pairs.tsv
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[0].export_check.component,a-caller
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols.length,1
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols[0],foo
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[0].export_check.component_imports,1
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[0].export_check.exports,1
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[0].export_check.native_context_exports,0
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[0].export_check.pointer_context_exports,0
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[0].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[0].id,a-caller
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[0].inventory,/tmp/lk-collection-kgirvfrn/root-inventory.tsv
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[0].object,/tmp/lk-collection-kgirvfrn/root.o
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[1].entry_pairs,/tmp/lk-collection-kgirvfrn/foo-pairs.tsv
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[1].export_check.component,z-callee
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[1].export_check.component_import_symbols.length,0
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[1].export_check.component_imports,0
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[1].export_check.exports,1
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[1].export_check.native_context_exports,0
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[1].export_check.pointer_context_exports,0
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[1].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[1].id,z-callee
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[1].inventory,/tmp/lk-collection-kgirvfrn/foo-inventory.tsv
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.components[1].object,/tmp/lk-collection-kgirvfrn/foo.o
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.dependency_order.length,2
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.dependency_order[0].components.length,1
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.dependency_order[0].components[0],z-callee
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.dependency_order[0].stubs_first,false
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.dependency_order[1].components.length,1
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.dependency_order[1].components[0],a-caller
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.dependency_order[1].stubs_first,false
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-represented-imports-20261005/collection/plan.json,0,json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-represented-imports-20261005/collection/plan.json,0,json,native_candidates.length,0
+lk-represented-imports-20261005/collection/plan.json,0,json,refused_bindings.length,0
+lk-represented-imports-20261005/collection/plan.json,0,json,replacement_importers.a-caller.length,0
+lk-represented-imports-20261005/collection/plan.json,0,json,replacement_importers.z-callee.length,1
+lk-represented-imports-20261005/collection/plan.json,0,json,replacement_importers.z-callee[0],a-caller
+lk-represented-imports-20261005/collection/plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-represented-imports-20261005/collection/plan.json,0,json,scope,static diagnostic
+lk-represented-imports-20261005/collection/plan.json,0,json,summary.ambiguous,0
+lk-represented-imports-20261005/collection/plan.json,0,json,summary.cohort,0
+lk-represented-imports-20261005/collection/plan.json,0,json,summary.per_function_admitted,0
+lk-represented-imports-20261005/collection/plan.json,0,json,summary.per_function_compiled,0
+lk-represented-imports-20261005/collection/plan.json,0,json,summary.selected_component_candidates,0
+lk-represented-imports-20261005/collection/plan.json,0,json,summary.unassigned,0
+lk-represented-imports-20261005/collection/plan.json,0,json,summary.uniquely_assigned,0
+lk-represented-imports-20261005/collection/plan.json,0,json,unassigned_members.length,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,bindings.length,2
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,bindings[0].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,bindings[0].exporter,z-callee
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,bindings[0].importer,a-caller
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,bindings[0].symbol,foo
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,bindings[1].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,bindings[1].exporter,unused-component
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,bindings[1].importer,a-caller
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,bindings[1].symbol,unused
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,components.length,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,dependency_order.length,3
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,dependency_order[0].components.length,1
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,dependency_order[0].components[0],unused-component
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,dependency_order[0].stubs_first,false
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,dependency_order[1].components.length,1
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,dependency_order[1].components[0],z-callee
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,dependency_order[1].stubs_first,false
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,dependency_order[2].components.length,1
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,dependency_order[2].components[0],a-caller
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,dependency_order[2].stubs_first,false
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,image_binding_check.accepted,2
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,image_binding_check.refused,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components.length,2
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[0].entry_pairs,/tmp/lk-collection-kgirvfrn/root-pairs.tsv
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.component,a-caller
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols.length,1
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols[0],foo
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.component_imports,1
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.exports,1
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.native_context_exports,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.pointer_context_exports,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[0].id,a-caller
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[0].inventory,/tmp/lk-collection-kgirvfrn/root-inventory.tsv
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[0].object,/tmp/lk-collection-kgirvfrn/root.o
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[1].entry_pairs,/tmp/lk-collection-kgirvfrn/foo-pairs.tsv
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[1].export_check.component,z-callee
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[1].export_check.component_import_symbols.length,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[1].export_check.component_imports,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[1].export_check.exports,1
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[1].export_check.native_context_exports,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[1].export_check.pointer_context_exports,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[1].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[1].id,z-callee
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[1].inventory,/tmp/lk-collection-kgirvfrn/foo-inventory.tsv
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.components[1].object,/tmp/lk-collection-kgirvfrn/foo.o
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.dependency_order.length,2
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.dependency_order[0].components.length,1
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.dependency_order[0].components[0],z-callee
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.dependency_order[0].stubs_first,false
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.dependency_order[1].components.length,1
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.dependency_order[1].components[0],a-caller
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.dependency_order[1].stubs_first,false
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,native_candidates.length,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,refused_bindings.length,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,replacement_importers.a-caller.length,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,replacement_importers.unused-component.length,1
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,replacement_importers.unused-component[0],a-caller
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,replacement_importers.z-callee.length,1
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,replacement_importers.z-callee[0],a-caller
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,scope,static diagnostic
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,summary.ambiguous,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,summary.cohort,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,summary.per_function_admitted,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,summary.per_function_compiled,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,summary.selected_component_candidates,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,summary.unassigned,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,summary.uniquely_assigned,0
+lk-represented-imports-20261005/collection/subset-plan.json,0,json,unassigned_members.length,0
+lk-represented-imports-20261005/collection.log,1,observation,text,"LK_COLLECTION_HOST_PASS actual compiled export/import BTF, stale caller width/layout refused, represented-import dependency order, unused manifest edges omitted, actual SCC stub-first schedule, missing dependency and contract refusals; no runtime binding/execution"
+lk-represented-imports-20261005/contracts/commands.log,1,repeated_observation,occurrences,2
+lk-represented-imports-20261005/contracts/commands.log,1,repeated_observation,last_source_line,53
+lk-represented-imports-20261005/contracts/commands.log,2,repeated_observation,occurrences,26
+lk-represented-imports-20261005/contracts/commands.log,2,repeated_observation,last_source_line,66
+lk-represented-imports-20261005/contracts/commands.log,3,repeated_observation,occurrences,2
+lk-represented-imports-20261005/contracts/commands.log,3,repeated_observation,last_source_line,55
+lk-represented-imports-20261005/contracts/commands.log,5,repeated_observation,occurrences,2
+lk-represented-imports-20261005/contracts/commands.log,5,repeated_observation,last_source_line,57
+lk-represented-imports-20261005/contracts/commands.log,8,repeated_observation,occurrences,8
+lk-represented-imports-20261005/contracts/commands.log,8,repeated_observation,last_source_line,65
+lk-represented-imports-20261005/contracts/commands.log,10,repeated_observation,occurrences,13
+lk-represented-imports-20261005/contracts/commands.log,10,repeated_observation,last_source_line,67
+lk-represented-imports-20261005/contracts/commands.log,11,repeated_observation,occurrences,3
+lk-represented-imports-20261005/contracts/commands.log,11,repeated_observation,last_source_line,63
+lk-represented-imports-20261005/contracts/commands.log,24,repeated_observation,occurrences,2
+lk-represented-imports-20261005/contracts/commands.log,24,repeated_observation,last_source_line,29
+lk-represented-imports-20261005/contracts/commands.log,1,observation,text,COMMAND clang -g -O1 -c /tmp/lk-linked-btf-tsueyeah/image.c -o /tmp/lk-linked-btf-tsueyeah/image.o
+lk-represented-imports-20261005/contracts/commands.log,3,observation,text,COMMAND pahole -J /tmp/lk-linked-btf-tsueyeah/image.o
+lk-represented-imports-20261005/contracts/commands.log,5,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /tmp/lk-linked-btf-tsueyeah/image.o --out /tmp/lk-linked-btf-tsueyeah/types.json
+lk-represented-imports-20261005/contracts/commands.log,6,observation,text,BTF_TYPES 0 BTF_FUNCTIONS 1
+lk-represented-imports-20261005/contracts/commands.log,8,observation,text,COMMAND clang -target bpf -g -O1 -c /tmp/lk-linked-btf-tsueyeah/linked.c -o /tmp/lk-linked-btf-tsueyeah/linked.o
+lk-represented-imports-20261005/contracts/commands.log,10,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-linked-btf-tsueyeah/manifest.json --component selected --linked-object /tmp/lk-linked-btf-tsueyeah/linked.o --entry-pairs /tmp/lk-linked-btf-tsueyeah/pairs.tsv --image-btf /tmp/lk-linked-btf-tsueyeah/image.o --plan-out /tmp/lk-linked-btf-tsueyeah/checked.json
+lk-represented-imports-20261005/contracts/commands.log,11,observation,text,"{""ambiguous"":0,""cohort"":0,""per_function_admitted"":0,""per_function_compiled"":0,""selected_component_candidates"":0,""unassigned"":0,""uniquely_assigned"":0}"
+lk-represented-imports-20261005/contracts/commands.log,19,observation,text,linked typed export lacks publication marker: typed
+lk-represented-imports-20261005/contracts/commands.log,24,observation,text,actual linked export BTF function type mismatch: foo
+lk-represented-imports-20261005/contracts/commands.log,34,observation,text,linked export lacks global function BTF: typed
+lk-represented-imports-20261005/contracts/commands.log,37,observation,text,linked pointer context requires struct-pointer result: foo
+lk-represented-imports-20261005/contracts/commands.log,42,observation,text,linked export refused: foo: loading image BTF function type mismatch or unavailable
+lk-represented-imports-20261005/contracts/commands.log,45,observation,text,linked export lacks global function BTF: missing
+lk-represented-imports-20261005/contracts/commands.log,48,observation,text,invalid or duplicate entry pair
+lk-represented-imports-20261005/contracts/commands.log,51,observation,text,entry pair outside component exports
+lk-represented-imports-20261005/contracts/commands.log,58,observation,text,BTF_TYPES 1 BTF_FUNCTIONS 1
+lk-represented-imports-20261005/contracts/commands.log,68,observation,text,actual linked export interface type version mismatch: foo: changed or missing layout: object
+lk-represented-imports-20261005/contracts/manifest.json,0,json,components.length,1
+lk-represented-imports-20261005/contracts/manifest.json,0,json,components[0].id,selected
+lk-represented-imports-20261005/contracts/manifest.json,0,json,components[0].member_functions.length,2
+lk-represented-imports-20261005/contracts/manifest.json,0,json,components[0].member_functions[0],foo
+lk-represented-imports-20261005/contracts/manifest.json,0,json,components[0].member_functions[1],private
+lk-represented-imports-20261005/contracts/manifest.json,0,json,components[0].exports.length,1
+lk-represented-imports-20261005/contracts/manifest.json,0,json,components[0].exports[0].symbol,foo
+lk-represented-imports-20261005/contracts/manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-represented-imports-20261005/contracts/manifest.json,0,json,components[0].exports[0].btf[0].btf_id,5
+lk-represented-imports-20261005/contracts/manifest.json,0,json,components[0].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""ptr(struct object)""]]"
+lk-represented-imports-20261005/contracts/manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""ptr(struct object)""]]"
+lk-represented-imports-20261005/contracts/manifest.json,0,json,components[0].exports[0].btf[0].type_versions.object,8673b372dddbb9257e365dc17b1dec51327a1259c370e45e86370b4110da25c0
+lk-represented-imports-20261005/contracts/manifest.json,0,json,components[0].imports.length,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,bindings.length,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,components.length,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,dependency_order.length,1
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,dependency_order[0].components.length,1
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,dependency_order[0].components[0],selected
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,dependency_order[0].stubs_first,false
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,image_binding_check.accepted,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,image_binding_check.refused,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,linked_object_check.component,selected
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,linked_object_check.component_import_symbols.length,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,linked_object_check.component_imports,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,linked_object_check.exports,1
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,linked_object_check.native_context_exports,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,linked_object_check.pointer_context_exports,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,linked_object_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,native_candidates.length,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,refused_bindings.length,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,replacement_importers.selected.length,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,schema,ebpfos-component-link-plan-1
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,scope,static diagnostic
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,summary.ambiguous,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,summary.cohort,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,summary.per_function_admitted,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,summary.per_function_compiled,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,summary.selected_component_candidates,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,summary.unassigned,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,summary.uniquely_assigned,0
+lk-represented-imports-20261005/contracts/scalar-checked.json,0,json,unassigned_members.length,0
+lk-represented-imports-20261005/contracts.log,1,observation,text,"LK_LINKED_BTF_HOST_PASS actual ELF/image prototypes and layout versions; scalar width/signedness, static/missing export and stale contracts refused; object unchanged; KVM unmeasured"
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components.length,6
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].id,a
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].member_functions.length,2
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].member_functions[0],root
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].member_functions[1],member_only
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].ownership,fixture
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].imports.length,2
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].imports[0].symbol,foo
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].imports[0].btf[0].type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].imports[1].symbol,outside
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].imports[1].btf.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].imports[1].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].imports[1].btf[0].type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].exports.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].exports[0].symbol,root
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].exports[0].btf[0].type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].read_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[0].write_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].id,b
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].member_functions.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].member_functions[0],foo
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].ownership,fixture
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].imports.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].imports[0].symbol,bar
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].imports[0].btf.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].imports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].imports[0].btf[0].type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].exports.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].exports[0].symbol,foo
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].exports[0].btf.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].exports[0].btf[0].type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].read_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[1].write_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].id,c
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].member_functions.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].member_functions[0],bar
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].ownership,fixture
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].imports.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].imports[0].symbol,foo
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].imports[0].btf.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].imports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].imports[0].btf[0].type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].exports.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].exports[0].symbol,bar
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].exports[0].btf.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].exports[0].btf[0].type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].read_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[2].write_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[3].id,d
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[3].member_functions.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[3].member_functions[0],duplicate
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[3].ownership,fixture
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[3].imports.length,0
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[3].exports.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[3].exports[0].symbol,duplicate
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[3].exports[0].btf.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[3].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[3].exports[0].btf[0].type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[3].read_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[3].write_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[4].id,e
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[4].member_functions.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[4].member_functions[0],duplicate
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[4].ownership,fixture
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[4].imports.length,0
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[4].exports.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[4].exports[0].symbol,duplicate
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[4].exports[0].btf.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[4].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[4].exports[0].btf[0].type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[4].read_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[4].write_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[5].id,private-copy
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[5].member_functions.length,1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[5].member_functions[0],foo
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[5].ownership,fixture
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[5].imports.length,0
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[5].exports.length,0
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[5].read_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-manifest.json,0,json,components[5].write_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,ambiguous_members.duplicate.length,2
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,ambiguous_members.duplicate[0],d
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,ambiguous_members.duplicate[1],e
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,ambiguous_members.foo.length,2
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,ambiguous_members.foo[0],b
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,ambiguous_members.foo[1],private-copy
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings.length,3
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[0].btf_prototype,"[""fn"",""long"",[""long""]]"
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[0].exporter,b
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[0].importer,a
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[0].interface_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[0].shared_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[0].symbol,foo
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[1].btf_prototype,"[""fn"",""long"",[""long""]]"
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[1].exporter,c
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[1].importer,b
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[1].interface_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[1].shared_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[1].symbol,bar
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[2].btf_prototype,"[""fn"",""long"",[""long""]]"
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[2].exporter,b
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[2].importer,c
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[2].interface_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[2].shared_type_versions.object,v1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,bindings[2].symbol,foo
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,components.length,1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,components[0].all_members.length,2
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,components[0].all_members[0],root
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,components[0].all_members[1],member_only
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,components[0].id,a
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,components[0].ownership,fixture
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,components[0].per_function_admitted,1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,components[0].per_function_compiled,1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,components[0].selected_cohort_members.length,1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,components[0].selected_cohort_members[0],root
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order.length,5
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[0].components.length,2
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[0].components[0],b
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[0].components[1],c
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[0].stubs_first,true
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[1].components.length,1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[1].components[0],a
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[1].stubs_first,false
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[2].components.length,1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[2].components[0],d
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[2].stubs_first,false
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[3].components.length,1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[3].components[0],e
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[3].stubs_first,false
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[4].components.length,1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[4].components[0],private-copy
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,dependency_order[4].stubs_first,false
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,native_candidates.length,1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,native_candidates[0].importer,a
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,native_candidates[0].kind,native_candidate_requires_counted_U_binding
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,native_candidates[0].symbol,outside
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,refused_bindings.length,0
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,replacement_importers.a.length,0
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,replacement_importers.b.length,2
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,replacement_importers.b[0],a
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,replacement_importers.b[1],c
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,replacement_importers.c.length,1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,replacement_importers.c[0],b
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,replacement_importers.d.length,0
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,replacement_importers.e.length,0
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,replacement_importers.private-copy.length,0
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,scope,static diagnostic
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,summary.ambiguous,2
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,summary.cohort,4
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,summary.per_function_admitted,2
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,summary.per_function_compiled,3
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,summary.selected_component_candidates,1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,summary.unassigned,1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,summary.uniquely_assigned,1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,unassigned_members.length,1
+lk-represented-imports-20261005/manifest/private-copy-plan.json,0,json,unassigned_members[0],absent
+lk-represented-imports-20261005/manifest.log,1,observation,text,"LK_CPP_PLAN_HOST_PASS typed bindings, refusals, SCC order, members, counted-native separation"
+lk-represented-imports-20261005/summary.json,0,json,scope,host C++ compiled collection planning; KVM unmeasured
+lk-represented-imports-20261005/summary.json,0,json,llvm,18.1.3
+lk-represented-imports-20261005/summary.json,0,json,libbpf,v1.3
+lk-represented-imports-20261005/summary.json,0,json,observed_old_failure,unused manifest import required an unselected component
+lk-represented-imports-20261005/summary.json,0,json,unused_import_subset,pass; two actual component objects
+lk-represented-imports-20261005/summary.json,0,json,manifest_only_reverse_edge,acyclic compiled collection
+lk-represented-imports-20261005/summary.json,0,json,actual_reverse_import,two-component stubs_first SCC
+lk-represented-imports-20261005/summary.json,0,json,programs_loaded,0
+lk-represented-imports-20261005/summary.json,0,json,admitted_functions,0
+lk-represented-imports-20261005/summary.json,0,json,verification_time_us,null
+lk-represented-imports-20261005/summary.json,0,json,intra_component_call_ns,null
+lk-represented-imports-20261005/summary.json,0,json,cross_component_call_ns,null
+lk-represented-imports-20261005/summary.json,0,json,linked_busybox_composed_count,0
+lk-represented-imports-20261005/summary.json,0,json,runtime_binding_and_publication,unfinished

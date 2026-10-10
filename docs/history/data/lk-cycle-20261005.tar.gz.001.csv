@@ -1,0 +1,581 @@
+member,line_in_preview,record,key,value
+lk-cycle-20261005/bindings.json,0,json,bindings.length,2
+lk-cycle-20261005/bindings.json,0,json,bindings[0].importer,0
+lk-cycle-20261005/bindings.json,0,json,bindings[0].exporter,1
+lk-cycle-20261005/bindings.json,0,json,bindings[0].symbol,lk_cycle_b
+lk-cycle-20261005/bindings.json,0,json,bindings[0].btf_prototype,"s64(u64,u64)"
+lk-cycle-20261005/bindings.json,0,json,bindings[1].importer,1
+lk-cycle-20261005/bindings.json,0,json,bindings[1].exporter,0
+lk-cycle-20261005/bindings.json,0,json,bindings[1].symbol,lk_cycle_a
+lk-cycle-20261005/bindings.json,0,json,bindings[1].btf_prototype,"s64(u64,u64)"
+lk-cycle-20261005/bindings.json,0,json,dependency_order.length,1
+lk-cycle-20261005/bindings.json,0,json,dependency_order[0].components.length,2
+lk-cycle-20261005/bindings.json,0,json,dependency_order[0].components[0],0
+lk-cycle-20261005/bindings.json,0,json,dependency_order[0].components[1],1
+lk-cycle-20261005/bindings.json,0,json,dependency_order[0].stubs_first,true
+lk-cycle-20261005/bindings.json,0,json,load_order.length,2
+lk-cycle-20261005/bindings.json,0,json,load_order[0],0
+lk-cycle-20261005/bindings.json,0,json,load_order[1],1
+lk-cycle-20261005/bindings.json,0,json,cycle_stubs,generated native L1 entry stubs exist before publication; cycles unmeasured
+lk-cycle-20261005/bindings.json,0,json,replacement,rebind exporter handle; importer programs remain loaded
+lk-cycle-20261005/full-config/bindings.json,0,json,bindings.length,2
+lk-cycle-20261005/full-config/bindings.json,0,json,bindings[0].importer,0
+lk-cycle-20261005/full-config/bindings.json,0,json,bindings[0].exporter,1
+lk-cycle-20261005/full-config/bindings.json,0,json,bindings[0].symbol,lk_cycle_b
+lk-cycle-20261005/full-config/bindings.json,0,json,bindings[0].btf_prototype,"s64(u64,u64)"
+lk-cycle-20261005/full-config/bindings.json,0,json,bindings[1].importer,1
+lk-cycle-20261005/full-config/bindings.json,0,json,bindings[1].exporter,0
+lk-cycle-20261005/full-config/bindings.json,0,json,bindings[1].symbol,lk_cycle_a
+lk-cycle-20261005/full-config/bindings.json,0,json,bindings[1].btf_prototype,"s64(u64,u64)"
+lk-cycle-20261005/full-config/bindings.json,0,json,dependency_order.length,1
+lk-cycle-20261005/full-config/bindings.json,0,json,dependency_order[0].components.length,2
+lk-cycle-20261005/full-config/bindings.json,0,json,dependency_order[0].components[0],0
+lk-cycle-20261005/full-config/bindings.json,0,json,dependency_order[0].components[1],1
+lk-cycle-20261005/full-config/bindings.json,0,json,dependency_order[0].stubs_first,true
+lk-cycle-20261005/full-config/bindings.json,0,json,load_order.length,2
+lk-cycle-20261005/full-config/bindings.json,0,json,load_order[0],0
+lk-cycle-20261005/full-config/bindings.json,0,json,load_order[1],1
+lk-cycle-20261005/full-config/bindings.json,0,json,cycle_stubs,generated native L1 entry stubs exist before publication; cycles unmeasured
+lk-cycle-20261005/full-config/bindings.json,0,json,replacement,rebind exporter handle; importer programs remain loaded
+lk-cycle-20261005/full-config/console.log,674,repeated_observation,occurrences,5
+lk-cycle-20261005/full-config/console.log,674,repeated_observation,last_source_line,3980
+lk-cycle-20261005/full-config/console.log,675,repeated_observation,occurrences,5
+lk-cycle-20261005/full-config/console.log,675,repeated_observation,last_source_line,3981
+lk-cycle-20261005/full-config/console.log,674,observation,text,stack depth 0+360
+lk-cycle-20261005/full-config/console.log,675,observation,text,processed 152 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+lk-cycle-20261005/full-config/console.log,1963,observation,text,stack depth 360
+lk-cycle-20261005/full-config/console.log,1964,observation,text,processed 144 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-cycle-20261005/full-config/console.log,1968,observation,text,LK_CYCLE_PREBIND components=2 admitted=2 stubs=stable_L1_entry
+lk-cycle-20261005/full-config/console.log,1968,field,components,2
+lk-cycle-20261005/full-config/console.log,1968,field,admitted,2
+lk-cycle-20261005/full-config/console.log,1968,field,stubs,stable_L1_entry
+lk-cycle-20261005/full-config/console.log,1970,observation,text,LK_CYCLE_PUBLISH handle=5497561820796044545 expected=0 epoch=1 id=5 rc=0 errno=0
+lk-cycle-20261005/full-config/console.log,1970,field,handle,5497561820796044545
+lk-cycle-20261005/full-config/console.log,1970,field,expected,0
+lk-cycle-20261005/full-config/console.log,1970,field,epoch,1
+lk-cycle-20261005/full-config/console.log,1970,field,id,5
+lk-cycle-20261005/full-config/console.log,1970,field,rc,0
+lk-cycle-20261005/full-config/console.log,1970,field,errno,0
+lk-cycle-20261005/full-config/console.log,1972,observation,text,LK_CYCLE_PUBLISH handle=5497561820796044546 expected=0 epoch=1 id=7 rc=0 errno=0
+lk-cycle-20261005/full-config/console.log,1972,field,handle,5497561820796044546
+lk-cycle-20261005/full-config/console.log,1972,field,expected,0
+lk-cycle-20261005/full-config/console.log,1972,field,epoch,1
+lk-cycle-20261005/full-config/console.log,1972,field,id,7
+lk-cycle-20261005/full-config/console.log,1972,field,rc,0
+lk-cycle-20261005/full-config/console.log,1972,field,errno,0
+lk-cycle-20261005/full-config/console.log,2644,observation,text,LK_CYCLE_PUBLISH handle=5497561820796044546 expected=1 epoch=2 id=11 rc=0 errno=0
+lk-cycle-20261005/full-config/console.log,2644,field,handle,5497561820796044546
+lk-cycle-20261005/full-config/console.log,2644,field,expected,1
+lk-cycle-20261005/full-config/console.log,2644,field,epoch,2
+lk-cycle-20261005/full-config/console.log,2644,field,id,11
+lk-cycle-20261005/full-config/console.log,2644,field,rc,0
+lk-cycle-20261005/full-config/console.log,2644,field,errno,0
+lk-cycle-20261005/full-config/console.log,3315,observation,text,LK_CYCLE_PUBLISH handle=5497561820796044546 expected=0 epoch=3 id=13 rc=-1 errno=116
+lk-cycle-20261005/full-config/console.log,3315,field,handle,5497561820796044546
+lk-cycle-20261005/full-config/console.log,3315,field,expected,0
+lk-cycle-20261005/full-config/console.log,3315,field,epoch,3
+lk-cycle-20261005/full-config/console.log,3315,field,id,13
+lk-cycle-20261005/full-config/console.log,3315,field,rc,-1
+lk-cycle-20261005/full-config/console.log,3315,field,errno,116
+lk-cycle-20261005/full-config/console.log,3985,observation,text,LK_CYCLE_PUBLISH handle=5497561820796044546 expected=2 epoch=3 id=15 rc=0 errno=0
+lk-cycle-20261005/full-config/console.log,3985,field,handle,5497561820796044546
+lk-cycle-20261005/full-config/console.log,3985,field,expected,2
+lk-cycle-20261005/full-config/console.log,3985,field,epoch,3
+lk-cycle-20261005/full-config/console.log,3985,field,id,15
+lk-cycle-20261005/full-config/console.log,3985,field,rc,0
+lk-cycle-20261005/full-config/console.log,3985,field,errno,0
+lk-cycle-20261005/full-config/console.log,3988,observation,text,LK_CYCLE_PASS scc_components=2 global_members=2 static_members=0 copies=2 duplication=1.0 finite_paths=1 importers_reloaded=0
+lk-cycle-20261005/full-config/console.log,3988,field,scc_components,2
+lk-cycle-20261005/full-config/console.log,3988,field,global_members,2
+lk-cycle-20261005/full-config/console.log,3988,field,static_members,0
+lk-cycle-20261005/full-config/console.log,3988,field,copies,2
+lk-cycle-20261005/full-config/console.log,3988,field,duplication,1.0
+lk-cycle-20261005/full-config/console.log,3988,field,finite_paths,1
+lk-cycle-20261005/full-config/console.log,3988,field,importers_reloaded,0
+lk-cycle-20261005/full-config/package-0/entries.tsv,0,json,rows,1
+lk-cycle-20261005/full-config/package-0/entries.tsv,0,json,columns.length,3
+lk-cycle-20261005/full-config/package-0/entries.tsv,0,json,columns[0],symbol
+lk-cycle-20261005/full-config/package-0/entries.tsv,0,json,columns[1],entry
+lk-cycle-20261005/full-config/package-0/entries.tsv,0,json,columns[2],policy
+lk-cycle-20261005/full-config/package-0/entries.tsv,0,json,malformed_rows,0
+lk-cycle-20261005/full-config/package-0/entries.tsv,0,json,header_recognized,true
+lk-cycle-20261005/full-config/package-0/entries.tsv,0,json,schema_known,true
+lk-cycle-20261005/full-config/package-0/entries.tsv,0,json,schema_source,named header
+lk-cycle-20261005/full-config/package-0/entries.tsv,0,json,outcomes.length,0
+lk-cycle-20261005/full-config/package-0/entries.tsv,0,json,small_rows.length,1
+lk-cycle-20261005/full-config/package-0/entries.tsv,0,json,small_rows[0].length,3
+lk-cycle-20261005/full-config/package-0/entries.tsv,0,json,small_rows[0][0],lk_cycle_a
+lk-cycle-20261005/full-config/package-0/entries.tsv,0,json,small_rows[0][1],lk_cycle_entry
+lk-cycle-20261005/full-config/package-0/entries.tsv,0,json,small_rows[0][2],global
+lk-cycle-20261005/full-config/package-0/interfaces.json,0,json,exports.length,1
+lk-cycle-20261005/full-config/package-0/interfaces.json,0,json,exports[0].symbol,lk_cycle_a
+lk-cycle-20261005/full-config/package-0/interfaces.json,0,json,exports[0].btf.length,1
+lk-cycle-20261005/full-config/package-0/interfaces.json,0,json,exports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/full-config/package-0/interfaces.json,0,json,imports.length,1
+lk-cycle-20261005/full-config/package-0/interfaces.json,0,json,imports[0].symbol,lk_cycle_b
+lk-cycle-20261005/full-config/package-0/interfaces.json,0,json,imports[0].btf.length,1
+lk-cycle-20261005/full-config/package-0/interfaces.json,0,json,imports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/full-config/package-1/entries.tsv,0,json,rows,1
+lk-cycle-20261005/full-config/package-1/entries.tsv,0,json,columns.length,3
+lk-cycle-20261005/full-config/package-1/entries.tsv,0,json,columns[0],symbol
+lk-cycle-20261005/full-config/package-1/entries.tsv,0,json,columns[1],entry
+lk-cycle-20261005/full-config/package-1/entries.tsv,0,json,columns[2],policy
+lk-cycle-20261005/full-config/package-1/entries.tsv,0,json,malformed_rows,0
+lk-cycle-20261005/full-config/package-1/entries.tsv,0,json,header_recognized,true
+lk-cycle-20261005/full-config/package-1/entries.tsv,0,json,schema_known,true
+lk-cycle-20261005/full-config/package-1/entries.tsv,0,json,schema_source,named header
+lk-cycle-20261005/full-config/package-1/entries.tsv,0,json,outcomes.length,0
+lk-cycle-20261005/full-config/package-1/entries.tsv,0,json,small_rows.length,1
+lk-cycle-20261005/full-config/package-1/entries.tsv,0,json,small_rows[0].length,3
+lk-cycle-20261005/full-config/package-1/entries.tsv,0,json,small_rows[0][0],lk_cycle_b
+lk-cycle-20261005/full-config/package-1/entries.tsv,0,json,small_rows[0][1],lk_cycle_entry
+lk-cycle-20261005/full-config/package-1/entries.tsv,0,json,small_rows[0][2],global
+lk-cycle-20261005/full-config/package-1/interfaces.json,0,json,exports.length,1
+lk-cycle-20261005/full-config/package-1/interfaces.json,0,json,exports[0].symbol,lk_cycle_b
+lk-cycle-20261005/full-config/package-1/interfaces.json,0,json,exports[0].btf.length,1
+lk-cycle-20261005/full-config/package-1/interfaces.json,0,json,exports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/full-config/package-1/interfaces.json,0,json,imports.length,1
+lk-cycle-20261005/full-config/package-1/interfaces.json,0,json,imports[0].symbol,lk_cycle_a
+lk-cycle-20261005/full-config/package-1/interfaces.json,0,json,imports[0].btf.length,1
+lk-cycle-20261005/full-config/package-1/interfaces.json,0,json,imports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/full-config/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-cycle-20261005/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-cycle-20261005/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-cycle-20261005/console.log,18,observation,text,LK_CYCLE_FAIL stock verifier load errno=16 Device or resource busy
+lk-cycle-20261005/console.log,18,field,errno,16
+lk-cycle-20261005/header-retry/bindings.json,0,json,bindings.length,2
+lk-cycle-20261005/header-retry/bindings.json,0,json,bindings[0].importer,0
+lk-cycle-20261005/header-retry/bindings.json,0,json,bindings[0].exporter,1
+lk-cycle-20261005/header-retry/bindings.json,0,json,bindings[0].symbol,lk_cycle_b
+lk-cycle-20261005/header-retry/bindings.json,0,json,bindings[0].btf_prototype,"s64(u64,u64)"
+lk-cycle-20261005/header-retry/bindings.json,0,json,bindings[1].importer,1
+lk-cycle-20261005/header-retry/bindings.json,0,json,bindings[1].exporter,0
+lk-cycle-20261005/header-retry/bindings.json,0,json,bindings[1].symbol,lk_cycle_a
+lk-cycle-20261005/header-retry/bindings.json,0,json,bindings[1].btf_prototype,"s64(u64,u64)"
+lk-cycle-20261005/header-retry/bindings.json,0,json,dependency_order.length,1
+lk-cycle-20261005/header-retry/bindings.json,0,json,dependency_order[0].components.length,2
+lk-cycle-20261005/header-retry/bindings.json,0,json,dependency_order[0].components[0],0
+lk-cycle-20261005/header-retry/bindings.json,0,json,dependency_order[0].components[1],1
+lk-cycle-20261005/header-retry/bindings.json,0,json,dependency_order[0].stubs_first,true
+lk-cycle-20261005/header-retry/bindings.json,0,json,load_order.length,2
+lk-cycle-20261005/header-retry/bindings.json,0,json,load_order[0],0
+lk-cycle-20261005/header-retry/bindings.json,0,json,load_order[1],1
+lk-cycle-20261005/header-retry/bindings.json,0,json,cycle_stubs,generated native L1 entry stubs exist before publication; cycles unmeasured
+lk-cycle-20261005/header-retry/bindings.json,0,json,replacement,rebind exporter handle; importer programs remain loaded
+lk-cycle-20261005/header-retry/console.log,677,repeated_observation,occurrences,2
+lk-cycle-20261005/header-retry/console.log,677,repeated_observation,last_source_line,1345
+lk-cycle-20261005/header-retry/console.log,678,repeated_observation,occurrences,2
+lk-cycle-20261005/header-retry/console.log,678,repeated_observation,last_source_line,1346
+lk-cycle-20261005/header-retry/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-cycle-20261005/header-retry/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-cycle-20261005/header-retry/console.log,677,observation,text,stack depth 0+360
+lk-cycle-20261005/header-retry/console.log,678,observation,text,processed 152 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+lk-cycle-20261005/header-retry/console.log,1966,observation,text,stack depth 360
+lk-cycle-20261005/header-retry/console.log,1967,observation,text,processed 144 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-cycle-20261005/header-retry/console.log,1971,observation,text,LK_CYCLE_PREBIND components=2 admitted=2 stubs=stable_L1_entry
+lk-cycle-20261005/header-retry/console.log,1971,field,components,2
+lk-cycle-20261005/header-retry/console.log,1971,field,admitted,2
+lk-cycle-20261005/header-retry/console.log,1971,field,stubs,stable_L1_entry
+lk-cycle-20261005/header-retry/console.log,1972,observation,text,LK_CYCLE_FAIL ordinary syscall caller test-run errno=524 Unknown error 524
+lk-cycle-20261005/header-retry/console.log,1972,field,errno,524
+lk-cycle-20261005/header-retry/package-0/entries.tsv,0,json,rows,1
+lk-cycle-20261005/header-retry/package-0/entries.tsv,0,json,columns.length,3
+lk-cycle-20261005/header-retry/package-0/entries.tsv,0,json,columns[0],symbol
+lk-cycle-20261005/header-retry/package-0/entries.tsv,0,json,columns[1],entry
+lk-cycle-20261005/header-retry/package-0/entries.tsv,0,json,columns[2],policy
+lk-cycle-20261005/header-retry/package-0/entries.tsv,0,json,malformed_rows,0
+lk-cycle-20261005/header-retry/package-0/entries.tsv,0,json,header_recognized,true
+lk-cycle-20261005/header-retry/package-0/entries.tsv,0,json,schema_known,true
+lk-cycle-20261005/header-retry/package-0/entries.tsv,0,json,schema_source,named header
+lk-cycle-20261005/header-retry/package-0/entries.tsv,0,json,outcomes.length,0
+lk-cycle-20261005/header-retry/package-0/entries.tsv,0,json,small_rows.length,1
+lk-cycle-20261005/header-retry/package-0/entries.tsv,0,json,small_rows[0].length,3
+lk-cycle-20261005/header-retry/package-0/entries.tsv,0,json,small_rows[0][0],lk_cycle_a
+lk-cycle-20261005/header-retry/package-0/entries.tsv,0,json,small_rows[0][1],lk_cycle_entry
+lk-cycle-20261005/header-retry/package-0/entries.tsv,0,json,small_rows[0][2],global
+lk-cycle-20261005/header-retry/package-0/interfaces.json,0,json,exports.length,1
+lk-cycle-20261005/header-retry/package-0/interfaces.json,0,json,exports[0].symbol,lk_cycle_a
+lk-cycle-20261005/header-retry/package-0/interfaces.json,0,json,exports[0].btf.length,1
+lk-cycle-20261005/header-retry/package-0/interfaces.json,0,json,exports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/header-retry/package-0/interfaces.json,0,json,imports.length,1
+lk-cycle-20261005/header-retry/package-0/interfaces.json,0,json,imports[0].symbol,lk_cycle_b
+lk-cycle-20261005/header-retry/package-0/interfaces.json,0,json,imports[0].btf.length,1
+lk-cycle-20261005/header-retry/package-0/interfaces.json,0,json,imports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/header-retry/package-1/entries.tsv,0,json,rows,1
+lk-cycle-20261005/header-retry/package-1/entries.tsv,0,json,columns.length,3
+lk-cycle-20261005/header-retry/package-1/entries.tsv,0,json,columns[0],symbol
+lk-cycle-20261005/header-retry/package-1/entries.tsv,0,json,columns[1],entry
+lk-cycle-20261005/header-retry/package-1/entries.tsv,0,json,columns[2],policy
+lk-cycle-20261005/header-retry/package-1/entries.tsv,0,json,malformed_rows,0
+lk-cycle-20261005/header-retry/package-1/entries.tsv,0,json,header_recognized,true
+lk-cycle-20261005/header-retry/package-1/entries.tsv,0,json,schema_known,true
+lk-cycle-20261005/header-retry/package-1/entries.tsv,0,json,schema_source,named header
+lk-cycle-20261005/header-retry/package-1/entries.tsv,0,json,outcomes.length,0
+lk-cycle-20261005/header-retry/package-1/entries.tsv,0,json,small_rows.length,1
+lk-cycle-20261005/header-retry/package-1/entries.tsv,0,json,small_rows[0].length,3
+lk-cycle-20261005/header-retry/package-1/entries.tsv,0,json,small_rows[0][0],lk_cycle_b
+lk-cycle-20261005/header-retry/package-1/entries.tsv,0,json,small_rows[0][1],lk_cycle_entry
+lk-cycle-20261005/header-retry/package-1/entries.tsv,0,json,small_rows[0][2],global
+lk-cycle-20261005/header-retry/package-1/interfaces.json,0,json,exports.length,1
+lk-cycle-20261005/header-retry/package-1/interfaces.json,0,json,exports[0].symbol,lk_cycle_b
+lk-cycle-20261005/header-retry/package-1/interfaces.json,0,json,exports[0].btf.length,1
+lk-cycle-20261005/header-retry/package-1/interfaces.json,0,json,exports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/header-retry/package-1/interfaces.json,0,json,imports.length,1
+lk-cycle-20261005/header-retry/package-1/interfaces.json,0,json,imports[0].symbol,lk_cycle_a
+lk-cycle-20261005/header-retry/package-1/interfaces.json,0,json,imports[0].btf.length,1
+lk-cycle-20261005/header-retry/package-1/interfaces.json,0,json,imports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/header-retry/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-cycle-20261005/package-0/entries.tsv,0,json,rows,1
+lk-cycle-20261005/package-0/entries.tsv,0,json,columns.length,3
+lk-cycle-20261005/package-0/entries.tsv,0,json,columns[0],symbol
+lk-cycle-20261005/package-0/entries.tsv,0,json,columns[1],entry
+lk-cycle-20261005/package-0/entries.tsv,0,json,columns[2],policy
+lk-cycle-20261005/package-0/entries.tsv,0,json,malformed_rows,0
+lk-cycle-20261005/package-0/entries.tsv,0,json,header_recognized,true
+lk-cycle-20261005/package-0/entries.tsv,0,json,schema_known,true
+lk-cycle-20261005/package-0/entries.tsv,0,json,schema_source,named header
+lk-cycle-20261005/package-0/entries.tsv,0,json,outcomes.length,0
+lk-cycle-20261005/package-0/entries.tsv,0,json,small_rows.length,1
+lk-cycle-20261005/package-0/entries.tsv,0,json,small_rows[0].length,3
+lk-cycle-20261005/package-0/entries.tsv,0,json,small_rows[0][0],lk_cycle_a
+lk-cycle-20261005/package-0/entries.tsv,0,json,small_rows[0][1],lk_cycle_entry
+lk-cycle-20261005/package-0/entries.tsv,0,json,small_rows[0][2],global
+lk-cycle-20261005/package-0/interfaces.json,0,json,exports.length,1
+lk-cycle-20261005/package-0/interfaces.json,0,json,exports[0].symbol,lk_cycle_a
+lk-cycle-20261005/package-0/interfaces.json,0,json,exports[0].btf.length,1
+lk-cycle-20261005/package-0/interfaces.json,0,json,exports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/package-0/interfaces.json,0,json,imports.length,1
+lk-cycle-20261005/package-0/interfaces.json,0,json,imports[0].symbol,lk_cycle_b
+lk-cycle-20261005/package-0/interfaces.json,0,json,imports[0].btf.length,1
+lk-cycle-20261005/package-0/interfaces.json,0,json,imports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/final-driver.log,106,observation,text,LK_CYCLE_KVM_PASS /workspaces/repository/results/lk-cycle-20261005/final
+lk-cycle-20261005/api-retry/bindings.json,0,json,bindings.length,2
+lk-cycle-20261005/api-retry/bindings.json,0,json,bindings[0].importer,0
+lk-cycle-20261005/api-retry/bindings.json,0,json,bindings[0].exporter,1
+lk-cycle-20261005/api-retry/bindings.json,0,json,bindings[0].symbol,lk_cycle_b
+lk-cycle-20261005/api-retry/bindings.json,0,json,bindings[0].btf_prototype,"s64(u64,u64)"
+lk-cycle-20261005/api-retry/bindings.json,0,json,bindings[1].importer,1
+lk-cycle-20261005/api-retry/bindings.json,0,json,bindings[1].exporter,0
+lk-cycle-20261005/api-retry/bindings.json,0,json,bindings[1].symbol,lk_cycle_a
+lk-cycle-20261005/api-retry/bindings.json,0,json,bindings[1].btf_prototype,"s64(u64,u64)"
+lk-cycle-20261005/api-retry/bindings.json,0,json,dependency_order.length,1
+lk-cycle-20261005/api-retry/bindings.json,0,json,dependency_order[0].components.length,2
+lk-cycle-20261005/api-retry/bindings.json,0,json,dependency_order[0].components[0],0
+lk-cycle-20261005/api-retry/bindings.json,0,json,dependency_order[0].components[1],1
+lk-cycle-20261005/api-retry/bindings.json,0,json,dependency_order[0].stubs_first,true
+lk-cycle-20261005/api-retry/bindings.json,0,json,load_order.length,2
+lk-cycle-20261005/api-retry/bindings.json,0,json,load_order[0],0
+lk-cycle-20261005/api-retry/bindings.json,0,json,load_order[1],1
+lk-cycle-20261005/api-retry/bindings.json,0,json,cycle_stubs,generated native L1 entry stubs exist before publication; cycles unmeasured
+lk-cycle-20261005/api-retry/bindings.json,0,json,replacement,rebind exporter handle; importer programs remain loaded
+lk-cycle-20261005/api-retry/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-cycle-20261005/api-retry/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-cycle-20261005/api-retry/console.log,18,observation,text,LK_CYCLE_FAIL stock verifier load errno=22 Invalid argument
+lk-cycle-20261005/api-retry/console.log,18,field,errno,22
+lk-cycle-20261005/api-retry/package-0/entries.tsv,0,json,rows,1
+lk-cycle-20261005/api-retry/package-0/entries.tsv,0,json,columns.length,3
+lk-cycle-20261005/api-retry/package-0/entries.tsv,0,json,columns[0],symbol
+lk-cycle-20261005/api-retry/package-0/entries.tsv,0,json,columns[1],entry
+lk-cycle-20261005/api-retry/package-0/entries.tsv,0,json,columns[2],policy
+lk-cycle-20261005/api-retry/package-0/entries.tsv,0,json,malformed_rows,0
+lk-cycle-20261005/api-retry/package-0/entries.tsv,0,json,header_recognized,true
+lk-cycle-20261005/api-retry/package-0/entries.tsv,0,json,schema_known,true
+lk-cycle-20261005/api-retry/package-0/entries.tsv,0,json,schema_source,named header
+lk-cycle-20261005/api-retry/package-0/entries.tsv,0,json,outcomes.length,0
+lk-cycle-20261005/api-retry/package-0/entries.tsv,0,json,small_rows.length,1
+lk-cycle-20261005/api-retry/package-0/entries.tsv,0,json,small_rows[0].length,3
+lk-cycle-20261005/api-retry/package-0/entries.tsv,0,json,small_rows[0][0],lk_cycle_a
+lk-cycle-20261005/api-retry/package-0/entries.tsv,0,json,small_rows[0][1],lk_cycle_entry
+lk-cycle-20261005/api-retry/package-0/entries.tsv,0,json,small_rows[0][2],global
+lk-cycle-20261005/api-retry/package-0/interfaces.json,0,json,exports.length,1
+lk-cycle-20261005/api-retry/package-0/interfaces.json,0,json,exports[0].symbol,lk_cycle_a
+lk-cycle-20261005/api-retry/package-0/interfaces.json,0,json,exports[0].btf.length,1
+lk-cycle-20261005/api-retry/package-0/interfaces.json,0,json,exports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/api-retry/package-0/interfaces.json,0,json,imports.length,1
+lk-cycle-20261005/api-retry/package-0/interfaces.json,0,json,imports[0].symbol,lk_cycle_b
+lk-cycle-20261005/api-retry/package-0/interfaces.json,0,json,imports[0].btf.length,1
+lk-cycle-20261005/api-retry/package-0/interfaces.json,0,json,imports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/api-retry/package-1/entries.tsv,0,json,rows,1
+lk-cycle-20261005/api-retry/package-1/entries.tsv,0,json,columns.length,3
+lk-cycle-20261005/api-retry/package-1/entries.tsv,0,json,columns[0],symbol
+lk-cycle-20261005/api-retry/package-1/entries.tsv,0,json,columns[1],entry
+lk-cycle-20261005/api-retry/package-1/entries.tsv,0,json,columns[2],policy
+lk-cycle-20261005/api-retry/package-1/entries.tsv,0,json,malformed_rows,0
+lk-cycle-20261005/api-retry/package-1/entries.tsv,0,json,header_recognized,true
+lk-cycle-20261005/api-retry/package-1/entries.tsv,0,json,schema_known,true
+lk-cycle-20261005/api-retry/package-1/entries.tsv,0,json,schema_source,named header
+lk-cycle-20261005/api-retry/package-1/entries.tsv,0,json,outcomes.length,0
+lk-cycle-20261005/api-retry/package-1/entries.tsv,0,json,small_rows.length,1
+lk-cycle-20261005/api-retry/package-1/entries.tsv,0,json,small_rows[0].length,3
+lk-cycle-20261005/api-retry/package-1/entries.tsv,0,json,small_rows[0][0],lk_cycle_b
+lk-cycle-20261005/api-retry/package-1/entries.tsv,0,json,small_rows[0][1],lk_cycle_entry
+lk-cycle-20261005/api-retry/package-1/entries.tsv,0,json,small_rows[0][2],global
+lk-cycle-20261005/api-retry/package-1/interfaces.json,0,json,exports.length,1
+lk-cycle-20261005/api-retry/package-1/interfaces.json,0,json,exports[0].symbol,lk_cycle_b
+lk-cycle-20261005/api-retry/package-1/interfaces.json,0,json,exports[0].btf.length,1
+lk-cycle-20261005/api-retry/package-1/interfaces.json,0,json,exports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/api-retry/package-1/interfaces.json,0,json,imports.length,1
+lk-cycle-20261005/api-retry/package-1/interfaces.json,0,json,imports[0].symbol,lk_cycle_a
+lk-cycle-20261005/api-retry/package-1/interfaces.json,0,json,imports[0].btf.length,1
+lk-cycle-20261005/api-retry/package-1/interfaces.json,0,json,imports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/api-retry/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-cycle-20261005/package-1/entries.tsv,0,json,rows,1
+lk-cycle-20261005/package-1/entries.tsv,0,json,columns.length,3
+lk-cycle-20261005/package-1/entries.tsv,0,json,columns[0],symbol
+lk-cycle-20261005/package-1/entries.tsv,0,json,columns[1],entry
+lk-cycle-20261005/package-1/entries.tsv,0,json,columns[2],policy
+lk-cycle-20261005/package-1/entries.tsv,0,json,malformed_rows,0
+lk-cycle-20261005/package-1/entries.tsv,0,json,header_recognized,true
+lk-cycle-20261005/package-1/entries.tsv,0,json,schema_known,true
+lk-cycle-20261005/package-1/entries.tsv,0,json,schema_source,named header
+lk-cycle-20261005/package-1/entries.tsv,0,json,outcomes.length,0
+lk-cycle-20261005/package-1/entries.tsv,0,json,small_rows.length,1
+lk-cycle-20261005/package-1/entries.tsv,0,json,small_rows[0].length,3
+lk-cycle-20261005/package-1/entries.tsv,0,json,small_rows[0][0],lk_cycle_b
+lk-cycle-20261005/package-1/entries.tsv,0,json,small_rows[0][1],lk_cycle_entry
+lk-cycle-20261005/package-1/entries.tsv,0,json,small_rows[0][2],global
+lk-cycle-20261005/package-1/interfaces.json,0,json,exports.length,1
+lk-cycle-20261005/package-1/interfaces.json,0,json,exports[0].symbol,lk_cycle_b
+lk-cycle-20261005/package-1/interfaces.json,0,json,exports[0].btf.length,1
+lk-cycle-20261005/package-1/interfaces.json,0,json,exports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/package-1/interfaces.json,0,json,imports.length,1
+lk-cycle-20261005/package-1/interfaces.json,0,json,imports[0].symbol,lk_cycle_a
+lk-cycle-20261005/package-1/interfaces.json,0,json,imports[0].btf.length,1
+lk-cycle-20261005/package-1/interfaces.json,0,json,imports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-cycle-20261005/full-config-driver.log,106,observation,text,LK_CYCLE_KVM_PASS /workspaces/repository/results/lk-cycle-20261005/full-config
+lk-cycle-20261005/host-imports.log,1,observation,text,"LK_IMPORT_HOST_PASS bool-width, pointer lifetime, prototype/version refusals, dependency order"
+lk-cycle-20261005/final/bindings.json,0,json,bindings.length,2
+lk-cycle-20261005/final/bindings.json,0,json,bindings[0].importer,0
+lk-cycle-20261005/final/bindings.json,0,json,bindings[0].exporter,1
+lk-cycle-20261005/final/bindings.json,0,json,bindings[0].symbol,lk_cycle_b
+lk-cycle-20261005/final/bindings.json,0,json,bindings[0].btf_prototype,"s64(u64,u64)"
+lk-cycle-20261005/final/bindings.json,0,json,bindings[1].importer,1
+lk-cycle-20261005/final/bindings.json,0,json,bindings[1].exporter,0
+lk-cycle-20261005/final/bindings.json,0,json,bindings[1].symbol,lk_cycle_a
+lk-cycle-20261005/final/bindings.json,0,json,bindings[1].btf_prototype,"s64(u64,u64)"
+lk-cycle-20261005/final/bindings.json,0,json,dependency_order.length,1
+lk-cycle-20261005/final/bindings.json,0,json,dependency_order[0].components.length,2
+lk-cycle-20261005/final/bindings.json,0,json,dependency_order[0].components[0],0
+lk-cycle-20261005/final/bindings.json,0,json,dependency_order[0].components[1],1
+lk-cycle-20261005/final/bindings.json,0,json,dependency_order[0].stubs_first,true
+lk-cycle-20261005/final/bindings.json,0,json,load_order.length,2
+lk-cycle-20261005/final/bindings.json,0,json,load_order[0],0
+lk-cycle-20261005/final/bindings.json,0,json,load_order[1],1
+lk-cycle-20261005/final/bindings.json,0,json,cycle_stubs,stable native L1 entry stubs precede publication; load every object before binding export handles
+lk-cycle-20261005/final/bindings.json,0,json,replacement,rebind exporter handle; importer programs remain loaded
+lk-cycle-20261005/final/console.log,674,repeated_observation,occurrences,5
+lk-cycle-20261005/final/console.log,674,repeated_observation,last_source_line,3984
+lk-cycle-20261005/final/console.log,675,repeated_observation,occurrences,5
+lk-cycle-20261005/final/console.log,675,repeated_observation,last_source_line,3985
+lk-cycle-20261005/final/console.log,674,observation,text,stack depth 0+360
+lk-cycle-20261005/final/console.log,675,observation,text,processed 152 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+lk-cycle-20261005/final/console.log,1965,observation,text,stack depth 360
+lk-cycle-20261005/final/console.log,1966,observation,text,processed 144 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-cycle-20261005/final/console.log,1970,observation,text,LK_CYCLE_PREBIND components=2 admitted=2 stubs=stable_L1_entry
+lk-cycle-20261005/final/console.log,1970,field,components,2
+lk-cycle-20261005/final/console.log,1970,field,admitted,2
+lk-cycle-20261005/final/console.log,1970,field,stubs,stable_L1_entry
+lk-cycle-20261005/final/console.log,1972,observation,text,LK_CYCLE_PUBLISH handle=5497561820796044545 expected=0 epoch=1 id=5 rc=0 errno=0
+lk-cycle-20261005/final/console.log,1972,field,handle,5497561820796044545
+lk-cycle-20261005/final/console.log,1972,field,expected,0
+lk-cycle-20261005/final/console.log,1972,field,epoch,1
+lk-cycle-20261005/final/console.log,1972,field,id,5
+lk-cycle-20261005/final/console.log,1972,field,rc,0
+lk-cycle-20261005/final/console.log,1972,field,errno,0
+lk-cycle-20261005/final/console.log,1974,observation,text,LK_CYCLE_PUBLISH handle=5497561820796044546 expected=0 epoch=1 id=7 rc=0 errno=0
+lk-cycle-20261005/final/console.log,1974,field,handle,5497561820796044546
+lk-cycle-20261005/final/console.log,1974,field,expected,0
+lk-cycle-20261005/final/console.log,1974,field,epoch,1
+lk-cycle-20261005/final/console.log,1974,field,id,7
+lk-cycle-20261005/final/console.log,1974,field,rc,0
+lk-cycle-20261005/final/console.log,1974,field,errno,0
+lk-cycle-20261005/final/console.log,2647,observation,text,LK_CYCLE_PUBLISH handle=5497561820796044546 expected=1 epoch=2 id=11 rc=0 errno=0
+lk-cycle-20261005/final/console.log,2647,field,handle,5497561820796044546
+lk-cycle-20261005/final/console.log,2647,field,expected,1
+lk-cycle-20261005/final/console.log,2647,field,epoch,2
+lk-cycle-20261005/final/console.log,2647,field,id,11
+lk-cycle-20261005/final/console.log,2647,field,rc,0
+lk-cycle-20261005/final/console.log,2647,field,errno,0
+lk-cycle-20261005/final/console.log,3319,observation,text,LK_CYCLE_PUBLISH handle=5497561820796044546 expected=0 epoch=3 id=13 rc=-1 errno=116
+lk-cycle-20261005/final/console.log,3319,field,handle,5497561820796044546
+lk-cycle-20261005/final/console.log,3319,field,expected,0
+lk-cycle-20261005/final/console.log,3319,field,epoch,3
+lk-cycle-20261005/final/console.log,3319,field,id,13
+lk-cycle-20261005/final/console.log,3319,field,rc,-1
+lk-cycle-20261005/final/console.log,3319,field,errno,116
+lk-cycle-20261005/final/console.log,3990,observation,text,LK_CYCLE_PUBLISH handle=5497561820796044546 expected=2 epoch=3 id=15 rc=0 errno=0
+lk-cycle-20261005/final/console.log,3990,field,handle,5497561820796044546
+lk-cycle-20261005/final/console.log,3990,field,expected,2
+lk-cycle-20261005/final/console.log,3990,field,epoch,3
+lk-cycle-20261005/final/console.log,3990,field,id,15
+lk-cycle-20261005/final/console.log,3990,field,rc,0
+lk-cycle-20261005/final/console.log,3990,field,errno,0
+lk-cycle-20261005/final/console.log,3993,observation,text,LK_CYCLE_PASS scc_components=2 global_members=2 static_members=0 copies=2 duplication=1.000 finite_paths=1 importers_reloaded=0
+lk-cycle-20261005/final/console.log,3993,field,scc_components,2
+lk-cycle-20261005/final/console.log,3993,field,global_members,2
+lk-cycle-20261005/final/console.log,3993,field,static_members,0
+lk-cycle-20261005/final/console.log,3993,field,copies,2
+lk-cycle-20261005/final/console.log,3993,field,duplication,1.000
+lk-cycle-20261005/final/console.log,3993,field,finite_paths,1
+lk-cycle-20261005/final/console.log,3993,field,importers_reloaded,0
+lk-cycle-20261005/final/package-0/entries.tsv,0,json,rows,1
+lk-cycle-20261005/final/package-0/entries.tsv,0,json,columns.length,3
+lk-cycle-20261005/final/package-0/entries.tsv,0,json,columns[0],symbol
+lk-cycle-20261005/final/package-0/entries.tsv,0,json,columns[1],entry
+lk-cycle-20261005/final/package-0/entries.tsv,0,json,columns[2],policy
+lk-cycle-20261005/final/package-0/entries.tsv,0,json,malformed_rows,0
+lk-cycle-20261005/final/package-0/entries.tsv,0,json,header_recognized,true
+lk-cycle-20261005/final/package-0/entries.tsv,0,json,schema_known,true
+lk-cycle-20261005/final/package-0/entries.tsv,0,json,schema_source,named header
+lk-cycle-20261005/final/package-0/entries.tsv,0,json,outcomes.length,0
+lk-cycle-20261005/final/package-0/entries.tsv,0,json,small_rows.length,1
+lk-cycle-20261005/final/package-0/entries.tsv,0,json,small_rows[0].length,3
+lk-cycle-20261005/final/package-0/entries.tsv,0,json,small_rows[0][0],lk_cycle_a
+lk-cycle-20261005/final/package-0/entries.tsv,0,json,small_rows[0][1],lk_cycle_entry
+lk-cycle-20261005/final/package-0/entries.tsv,0,json,small_rows[0][2],global
+lk-cycle-20261005/final/package-0/interfaces.json,0,json,exports.length,1
+lk-cycle-20261005/final/package-0/interfaces.json,0,json,exports[0].symbol,lk_cycle_a
+lk-cycle-20261005/final/package-0/interfaces.json,0,json,exports[0].btf.length,1
+lk-cycle-20261005/final/package-0/interfaces.json,0,json,exports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/final/package-0/interfaces.json,0,json,imports.length,1
+lk-cycle-20261005/final/package-0/interfaces.json,0,json,imports[0].symbol,lk_cycle_b
+lk-cycle-20261005/final/package-0/interfaces.json,0,json,imports[0].btf.length,1
+lk-cycle-20261005/final/package-0/interfaces.json,0,json,imports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/final/package-1/entries.tsv,0,json,rows,1
+lk-cycle-20261005/final/package-1/entries.tsv,0,json,columns.length,3
+lk-cycle-20261005/final/package-1/entries.tsv,0,json,columns[0],symbol
+lk-cycle-20261005/final/package-1/entries.tsv,0,json,columns[1],entry
+lk-cycle-20261005/final/package-1/entries.tsv,0,json,columns[2],policy
+lk-cycle-20261005/final/package-1/entries.tsv,0,json,malformed_rows,0
+lk-cycle-20261005/final/package-1/entries.tsv,0,json,header_recognized,true
+lk-cycle-20261005/final/package-1/entries.tsv,0,json,schema_known,true
+lk-cycle-20261005/final/package-1/entries.tsv,0,json,schema_source,named header
+lk-cycle-20261005/final/package-1/entries.tsv,0,json,outcomes.length,0
+lk-cycle-20261005/final/package-1/entries.tsv,0,json,small_rows.length,1
+lk-cycle-20261005/final/package-1/entries.tsv,0,json,small_rows[0].length,3
+lk-cycle-20261005/final/package-1/entries.tsv,0,json,small_rows[0][0],lk_cycle_b
+lk-cycle-20261005/final/package-1/entries.tsv,0,json,small_rows[0][1],lk_cycle_entry
+lk-cycle-20261005/final/package-1/entries.tsv,0,json,small_rows[0][2],global
+lk-cycle-20261005/final/package-1/interfaces.json,0,json,exports.length,1
+lk-cycle-20261005/final/package-1/interfaces.json,0,json,exports[0].symbol,lk_cycle_b
+lk-cycle-20261005/final/package-1/interfaces.json,0,json,exports[0].btf.length,1
+lk-cycle-20261005/final/package-1/interfaces.json,0,json,exports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/final/package-1/interfaces.json,0,json,imports.length,1
+lk-cycle-20261005/final/package-1/interfaces.json,0,json,imports[0].symbol,lk_cycle_a
+lk-cycle-20261005/final/package-1/interfaces.json,0,json,imports[0].btf.length,1
+lk-cycle-20261005/final/package-1/interfaces.json,0,json,imports[0].btf[0].prototype,"s64(u64,u64)"
+lk-cycle-20261005/final/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-cycle-20261005/final/summary.json,0,json,guest,Linux (none) 7.1.8-00292-g38d069e71fc3-dirty #102 SMP PREEMPT_DYNAMIC Mon Oct  5 00:19:39 UTC 2026 x86_64 GNU/Linux
+lk-cycle-20261005/final/summary.json,0,json,image_sha256,5920014e53e358b3f7152deb9ce4db2998ae52705a9611934f8cae9fcb99c97d
+lk-cycle-20261005/final/summary.json,0,json,cpus,4
+lk-cycle-20261005/final/summary.json,0,json,loads.length,6
+lk-cycle-20261005/final/summary.json,0,json,loads[0].load,path=/a.o rc=0
+lk-cycle-20261005/final/summary.json,0,json,loads[0].verification_us,10878
+lk-cycle-20261005/final/summary.json,0,json,loads[1].load,path=/b.o rc=0
+lk-cycle-20261005/final/summary.json,0,json,loads[1].verification_us,3072
+lk-cycle-20261005/final/summary.json,0,json,loads[2].load,path=/caller.o rc=0
+lk-cycle-20261005/final/summary.json,0,json,loads[2].verification_us,4028
+lk-cycle-20261005/final/summary.json,0,json,loads[3].load,path=/b-new.o rc=0
+lk-cycle-20261005/final/summary.json,0,json,loads[3].verification_us,2487
+lk-cycle-20261005/final/summary.json,0,json,loads[4].load,path=/b.o rc=0
+lk-cycle-20261005/final/summary.json,0,json,loads[4].verification_us,3769
+lk-cycle-20261005/final/summary.json,0,json,loads[5].load,path=/b.o rc=0
+lk-cycle-20261005/final/summary.json,0,json,loads[5].verification_us,3452
+lk-cycle-20261005/final/summary.json,0,json,programs_loaded,6
+lk-cycle-20261005/final/summary.json,0,json,active_component_programs,2
+lk-cycle-20261005/final/summary.json,0,json,active_controller_programs,1
+lk-cycle-20261005/final/summary.json,0,json,initial_component_verification_us,13950
+lk-cycle-20261005/final/summary.json,0,json,initial_controller_verification_us,4028
+lk-cycle-20261005/final/summary.json,0,json,total_verification_us,27686
+lk-cycle-20261005/final/summary.json,0,json,calls.length,10
+lk-cycle-20261005/final/summary.json,0,json,calls[0].phase,unbound
+lk-cycle-20261005/final/summary.json,0,json,calls[0].handle,5497561820796044545
+lk-cycle-20261005/final/summary.json,0,json,calls[0].input,35
+lk-cycle-20261005/final/summary.json,0,json,calls[0].hop,1
+lk-cycle-20261005/final/summary.json,0,json,calls[0].status,-2
+lk-cycle-20261005/final/summary.json,0,json,calls[0].output,0
+lk-cycle-20261005/final/summary.json,0,json,calls[0].epoch,0
+lk-cycle-20261005/final/summary.json,0,json,calls[0].id,0
+lk-cycle-20261005/final/summary.json,0,json,calls[1].phase,peer-unbound
+lk-cycle-20261005/final/summary.json,0,json,calls[1].handle,5497561820796044545
+lk-cycle-20261005/final/summary.json,0,json,calls[1].input,35
+lk-cycle-20261005/final/summary.json,0,json,calls[1].hop,1
+lk-cycle-20261005/final/summary.json,0,json,calls[1].status,-2
+lk-cycle-20261005/final/summary.json,0,json,calls[1].output,0
+lk-cycle-20261005/final/summary.json,0,json,calls[1].epoch,0
+lk-cycle-20261005/final/summary.json,0,json,calls[1].id,0
+lk-cycle-20261005/final/summary.json,0,json,calls[2].phase,bound-A
+lk-cycle-20261005/final/summary.json,0,json,calls[2].handle,5497561820796044545
+lk-cycle-20261005/final/summary.json,0,json,calls[2].input,35
+lk-cycle-20261005/final/summary.json,0,json,calls[2].hop,1
+lk-cycle-20261005/final/summary.json,0,json,calls[2].status,0
+lk-cycle-20261005/final/summary.json,0,json,calls[2].output,38
+lk-cycle-20261005/final/summary.json,0,json,calls[2].epoch,1
+lk-cycle-20261005/final/summary.json,0,json,calls[2].id,5
+lk-cycle-20261005/final/summary.json,0,json,calls[3].phase,bound-B
+lk-cycle-20261005/final/summary.json,0,json,calls[3].handle,5497561820796044546
+lk-cycle-20261005/final/summary.json,0,json,calls[3].input,100
+lk-cycle-20261005/final/summary.json,0,json,calls[3].hop,1
+lk-cycle-20261005/final/summary.json,0,json,calls[3].status,0
+lk-cycle-20261005/final/summary.json,0,json,calls[3].output,103
+lk-cycle-20261005/final/summary.json,0,json,calls[3].epoch,1
+lk-cycle-20261005/final/summary.json,0,json,calls[3].id,7
+lk-cycle-20261005/final/summary.json,0,json,calls[4].phase,leaf-A
+lk-cycle-20261005/final/summary.json,0,json,calls[4].handle,5497561820796044545
+lk-cycle-20261005/final/summary.json,0,json,calls[4].input,100
+lk-cycle-20261005/final/summary.json,0,json,calls[4].hop,0
+lk-cycle-20261005/final/summary.json,0,json,calls[4].status,0
+lk-cycle-20261005/final/summary.json,0,json,calls[4].output,101
+lk-cycle-20261005/final/summary.json,0,json,calls[4].epoch,1
+lk-cycle-20261005/final/summary.json,0,json,calls[4].id,5
+lk-cycle-20261005/final/summary.json,0,json,calls[5].phase,replaced-importer-A
+lk-cycle-20261005/final/summary.json,0,json,calls[5].handle,5497561820796044545
+lk-cycle-20261005/final/summary.json,0,json,calls[5].input,35
+lk-cycle-20261005/final/summary.json,0,json,calls[5].hop,1
+lk-cycle-20261005/final/summary.json,0,json,calls[5].status,0
+lk-cycle-20261005/final/summary.json,0,json,calls[5].output,45
+lk-cycle-20261005/final/summary.json,0,json,calls[5].epoch,1
+lk-cycle-20261005/final/summary.json,0,json,calls[5].id,5
+lk-cycle-20261005/final/summary.json,0,json,calls[6].phase,replaced-B
+lk-cycle-20261005/final/summary.json,0,json,calls[6].handle,5497561820796044546
+lk-cycle-20261005/final/summary.json,0,json,calls[6].input,100
+lk-cycle-20261005/final/summary.json,0,json,calls[6].hop,1
+lk-cycle-20261005/final/summary.json,0,json,calls[6].status,0
+lk-cycle-20261005/final/summary.json,0,json,calls[6].output,110
+lk-cycle-20261005/final/summary.json,0,json,calls[6].epoch,2
+lk-cycle-20261005/final/summary.json,0,json,calls[6].id,11
+lk-cycle-20261005/final/summary.json,0,json,calls[7].phase,stale-refused
+lk-cycle-20261005/final/summary.json,0,json,calls[7].handle,5497561820796044545
+lk-cycle-20261005/final/summary.json,0,json,calls[7].input,35
+lk-cycle-20261005/final/summary.json,0,json,calls[7].hop,1
+lk-cycle-20261005/final/summary.json,0,json,calls[7].status,0
+lk-cycle-20261005/final/summary.json,0,json,calls[7].output,45
+lk-cycle-20261005/final/summary.json,0,json,calls[7].epoch,1
+lk-cycle-20261005/final/summary.json,0,json,calls[7].id,5
+lk-cycle-20261005/final/summary.json,0,json,calls[8].phase,rollback-importer-A
+lk-cycle-20261005/final/summary.json,0,json,calls[8].handle,5497561820796044545
+lk-cycle-20261005/final/summary.json,0,json,calls[8].input,35
+lk-cycle-20261005/final/summary.json,0,json,calls[8].hop,1
+lk-cycle-20261005/final/summary.json,0,json,calls[8].status,0
+lk-cycle-20261005/final/summary.json,0,json,calls[8].output,38
+lk-cycle-20261005/final/summary.json,0,json,calls[8].epoch,1
+lk-cycle-20261005/final/summary.json,0,json,calls[8].id,5
+lk-cycle-20261005/final/summary.json,0,json,calls[9].phase,rollback-B
+lk-cycle-20261005/final/summary.json,0,json,calls[9].handle,5497561820796044546
+lk-cycle-20261005/final/summary.json,0,json,calls[9].input,100
+lk-cycle-20261005/final/summary.json,0,json,calls[9].hop,1
+lk-cycle-20261005/final/summary.json,0,json,calls[9].status,0
+lk-cycle-20261005/final/summary.json,0,json,calls[9].output,103
+lk-cycle-20261005/final/summary.json,0,json,calls[9].epoch,3
+lk-cycle-20261005/final/summary.json,0,json,calls[9].id,15
+lk-cycle-20261005/final/summary.json,0,json,successful_calls,8
+lk-cycle-20261005/final/summary.json,0,json,unbound_refusals,2
+lk-cycle-20261005/final/summary.json,0,json,initial_global_members,2
+lk-cycle-20261005/final/summary.json,0,json,static_members,0
+lk-cycle-20261005/final/summary.json,0,json,copies,2
+lk-cycle-20261005/final/summary.json,0,json,duplication,1.0
+lk-cycle-20261005/final/summary.json,0,json,importers_reloaded,0
+lk-cycle-20261005/final/summary.json,0,json,linux_member_gain,0
+lk-cycle-20261005/final/summary.json,0,json,fresh_call_cost_ns,null
+lk-cycle-20261005/final/summary.json,0,json,fresh_busybox_composed_count,null

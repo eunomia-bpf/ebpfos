@@ -1,0 +1,753 @@
+member,line_in_preview,record,key,value
+lk-cpp-unified-tsv-20261005/commands.json,0,json,.length,3
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[0].length,7
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[0][0],.build/lk-component-linker/link
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[0][1],--manifest
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[0][2],results/lk-cpp-unified-tsv-20261005/empty-manifest.json
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[0][3],--coverage
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[0][4],results/lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[0][5],--plan-out
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[0][6],results/lk-cpp-unified-tsv-20261005/r-c58-plan.json
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[1].length,7
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[1][0],.build/lk-component-linker/link
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[1][1],--manifest
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[1][2],results/lk-cpp-unified-tsv-20261005/empty-manifest.json
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[1][3],--coverage
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[1][4],results/lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[1][5],--plan-out
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[1][6],results/lk-cpp-unified-tsv-20261005/i-c58-plan.json
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[2].length,7
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[2][0],.build/lk-component-linker/link
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[2][1],--manifest
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[2][2],results/lk-cpp-unified-tsv-20261005/empty-manifest.json
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[2][3],--coverage
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[2][4],results/lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[2][5],--plan-out
+lk-cpp-unified-tsv-20261005/commands.json,0,json,[2][6],results/lk-cpp-unified-tsv-20261005/current-projection-plan.json
+lk-cpp-unified-tsv-20261005/cut.log,1,observation,text,"LK_CUT_COMPONENTS_HOST_PASS actual native-cut graph, complete source group, native boundary, image BTF exports, unified admission selection, M3 membership retention; KVM unmeasured"
+lk-cpp-unified-tsv-20261005/before-r-plan.json,0,json,bindings.length,0
+lk-cpp-unified-tsv-20261005/before-r-plan.json,0,json,components.length,0
+lk-cpp-unified-tsv-20261005/before-r-plan.json,0,json,dependency_order.length,0
+lk-cpp-unified-tsv-20261005/before-r-plan.json,0,json,native_candidates.length,0
+lk-cpp-unified-tsv-20261005/before-r-plan.json,0,json,refused_bindings.length,0
+lk-cpp-unified-tsv-20261005/before-r-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-cpp-unified-tsv-20261005/before-r-plan.json,0,json,scope,static diagnostic
+lk-cpp-unified-tsv-20261005/before-r-plan.json,0,json,summary.ambiguous,0
+lk-cpp-unified-tsv-20261005/before-r-plan.json,0,json,summary.cohort,1016
+lk-cpp-unified-tsv-20261005/before-r-plan.json,0,json,summary.per_function_admitted,10
+lk-cpp-unified-tsv-20261005/before-r-plan.json,0,json,summary.per_function_compiled,787
+lk-cpp-unified-tsv-20261005/before-r-plan.json,0,json,summary.selected_component_candidates,0
+lk-cpp-unified-tsv-20261005/before-r-plan.json,0,json,summary.unassigned,1016
+lk-cpp-unified-tsv-20261005/before-r-plan.json,0,json,summary.uniquely_assigned,0
+lk-cpp-unified-tsv-20261005/before-r-plan.json,0,json,unassigned_members.length,1016
+lk-cpp-unified-tsv-20261005/initial-empty-emission-refusal.log,1,observation,text,invalid compiler_emitted coverage value:
+lk-cpp-unified-tsv-20261005/r-c58-plan.json,0,json,bindings.length,0
+lk-cpp-unified-tsv-20261005/r-c58-plan.json,0,json,components.length,0
+lk-cpp-unified-tsv-20261005/r-c58-plan.json,0,json,dependency_order.length,0
+lk-cpp-unified-tsv-20261005/r-c58-plan.json,0,json,native_candidates.length,0
+lk-cpp-unified-tsv-20261005/r-c58-plan.json,0,json,refused_bindings.length,0
+lk-cpp-unified-tsv-20261005/r-c58-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-cpp-unified-tsv-20261005/r-c58-plan.json,0,json,scope,static diagnostic
+lk-cpp-unified-tsv-20261005/r-c58-plan.json,0,json,summary.ambiguous,0
+lk-cpp-unified-tsv-20261005/r-c58-plan.json,0,json,summary.cohort,1016
+lk-cpp-unified-tsv-20261005/r-c58-plan.json,0,json,summary.per_function_admitted,10
+lk-cpp-unified-tsv-20261005/r-c58-plan.json,0,json,summary.per_function_compiled,743
+lk-cpp-unified-tsv-20261005/r-c58-plan.json,0,json,summary.selected_component_candidates,0
+lk-cpp-unified-tsv-20261005/r-c58-plan.json,0,json,summary.unassigned,1016
+lk-cpp-unified-tsv-20261005/r-c58-plan.json,0,json,summary.uniquely_assigned,0
+lk-cpp-unified-tsv-20261005/r-c58-plan.json,0,json,unassigned_members.length,1016
+lk-cpp-unified-tsv-20261005/i-c58-plan.json,0,json,bindings.length,0
+lk-cpp-unified-tsv-20261005/i-c58-plan.json,0,json,components.length,0
+lk-cpp-unified-tsv-20261005/i-c58-plan.json,0,json,dependency_order.length,0
+lk-cpp-unified-tsv-20261005/i-c58-plan.json,0,json,native_candidates.length,0
+lk-cpp-unified-tsv-20261005/i-c58-plan.json,0,json,refused_bindings.length,0
+lk-cpp-unified-tsv-20261005/i-c58-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-cpp-unified-tsv-20261005/i-c58-plan.json,0,json,scope,static diagnostic
+lk-cpp-unified-tsv-20261005/i-c58-plan.json,0,json,summary.ambiguous,0
+lk-cpp-unified-tsv-20261005/i-c58-plan.json,0,json,summary.cohort,1016
+lk-cpp-unified-tsv-20261005/i-c58-plan.json,0,json,summary.per_function_admitted,10
+lk-cpp-unified-tsv-20261005/i-c58-plan.json,0,json,summary.per_function_compiled,766
+lk-cpp-unified-tsv-20261005/i-c58-plan.json,0,json,summary.selected_component_candidates,0
+lk-cpp-unified-tsv-20261005/i-c58-plan.json,0,json,summary.unassigned,1016
+lk-cpp-unified-tsv-20261005/i-c58-plan.json,0,json,summary.uniquely_assigned,0
+lk-cpp-unified-tsv-20261005/i-c58-plan.json,0,json,unassigned_members.length,1016
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,rows,1016
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,columns.length,5
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,columns[0],function
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,columns[1],first_failure_stage
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,columns[2],first_failure
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,columns[3],detail
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,columns[4],compiler_emitted
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,malformed_rows,0
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,header_recognized,true
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,schema_known,true
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,schema_source,named header
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure_stage.load,371
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure_stage.codegen,151
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure_stage.entry,65
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure_stage.open,85
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure_stage.,10
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure_stage.resolve,276
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure_stage.extract,11
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure_stage.link,45
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure_stage.lower,2
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.native_kfunc_permission,181
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.other_verifier_or_interleaved,72
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.native_argument_count,15
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.missing_object_btf,79
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.,10
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.typed_container_offset,57
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.missing_extern_variable_btf,268
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.unavailable_native_import,11
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.LLVM ERROR: missing native address for indirect target: event_function.11303,8
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.<inline asm>:1:2: error: invalid register/token name,32
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.bounds_or_loop,6
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.native_parameter_type,4
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i32 (i32, ptr, i32, ptr, ptr, ptr, ptr): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.LLVM ERROR: missing native address for indirect target: device_create_release.22623,16
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.opt: /workspaces/repository/.build/r-c58-route/unified/units/units/11168.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.[other values],16
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.native_btf_function_count_0,18
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.unsupported_call_abi,10
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64): stack arguments are not supported",4
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i32, ptr, ptr): stack arguments are not supported",2
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_typed_body ptr (i64, i64, i64, i64, i64, i64, i32, i32, ptr): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.btf_argument_type_incomplete,7
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.extern_btf_type_mismatch,8
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2158858041,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.native_readonly_access,10
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2150934800,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.LLVM ERROR: unimplemented opcode: 22,9
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/exec.c:1080:2: in function __set_task_comm void (ptr, ptr, i1, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.pointer_integer_operation,6
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.LLVM ERROR: missing native address for indirect target: btf_id_cmp_func.10397,14
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5d80e43c0070: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x635629446690: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{cx}' at line 5089020,11
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, i32, i64, i32, i32, i64): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/drivers/char/random.c:403:4: in function _get_random_bytes void (ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.nullable_pointer_access,2
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_typed_body ptr (i64, i64, i64, i64, i32, i32, i64, ptr): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.scalar_dereference,7
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.scalar_for_pointer_argument,6
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.LLVM ERROR: missing native address for indirect target: btf_field_cmp.10642,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{cx}' at line 1746616,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function copy_process void (ptr, i32, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.libbpf_call_relocation,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/drivers/char/random.c:319:2: in function crng_make_state void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr): aggregate returns are not supported",2
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,3
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.LLVM ERROR: missing native address for indirect target: c_stop.15794,5
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64, i64, ptr, ptr): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, ptr, ptr, ptr, i64, i32, ptr): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function dup_fd void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function dup_task_struct void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, ptr, i32, i32, i64): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.bad_native_data_relocation,6
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function filename_create void (i32, ptr, ptr, i32, ptr): 0x64fc954e57a0: i64 = GlobalAddress<ptr @__filename_parentat> 0 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.native_return_type,2
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.koperation_permission,2
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.unknown_effect_pointer,4
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{ax}' at line 2158938769,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{cx}' at line 5861942,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, ptr, ptr, i32, i32, i32): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function get_arg_page void (ptr, i64, i32, ptr): 0x57d7f42fd410: i64 = GlobalAddress<ptr @get_user_pages_remote> 0 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function get_page_from_freelist void (i32, i32, i32, ptr, ptr): 0x5e4f074a6260: i64 = GlobalAddress<ptr @__zone_watermark_ok> 0 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function gup_vma_lookup void (ptr, i64, ptr): 0x557147fdd600: i64 = GlobalAddress<ptr @_printk> 0 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.global_argument_type_unsupported,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr, i64, i64): aggregate returns are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/mm/slub.c:2650:4: in function kmem_cache_free_bulk void (ptr, i64, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (i64, i64, i64, i64, i64, i64): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{cx}' at line 3823699,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x580a59ca7a70: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.opt: /workspaces/repository/.build/r-c58-route/unified/units/units/11176.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x57514a981c10: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.error: <unknown>:0:0: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, ptr): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, ptr, ptr, i64, i64, i64): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/events/internal.h:182:2: in function perf_event_exit_event void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",2
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function pgd_alloc void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{cx}' at line 3376852,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{ax}' at line 2158923941,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2151017354,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x5d9ef4f0ff00: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_typed_body ptr (ptr, ptr, ptr, i16, i32, i64): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x58b0bc3e38d0: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2149121590,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/inode.c:2792:0: in function ebpfos_function_entry { i64, i64 } (i64, i64, ptr): aggregate returns are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2149604675,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{ax}' at line 2386096,1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5c1a5a500ab0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_typed_body ptr (ptr, ptr, ptr, i64, i64, ptr): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,outcomes.length,1016
+lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv,0,json,small_rows.length,0
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,rows,1020
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,columns.length,6
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,columns[0],function
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,columns[1],first_failure_stage
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,columns[2],first_failure
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,columns[3],detail
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,columns[4],compiler_emitted
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,columns[5],pending_stage
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,malformed_rows,0
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,header_recognized,true
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,schema_known,true
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,schema_source,named header
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure_stage.extract,825
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure_stage.codegen,21
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure_stage.,25
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure_stage.load,85
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure_stage.resolve,48
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure_stage.entry,15
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure_stage.lower,1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.unavailable_native_import,825
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,"counts.first_failure.error: invalid operand in inline asm: 'shrl $$12,${0:k}",2
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.,25
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.typed_container_offset,34
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.missing_extern_variable_btf,48
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.nullable_pointer_access,1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.native_btf_function_count_0,7
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.btf_argument_type_incomplete,5
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2158858041,3
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.native_readonly_access,3
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.other_verifier_or_interleaved,19
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.native_argument_count,5
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,"counts.first_failure.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5fafb82fe5c0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, i32, i64, i32, i32, i64): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.<inline asm>:1:2: error: invalid register/token name,5
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.scalar_for_pointer_argument,9
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.unsupported_call_abi,1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{cx}' at line 5089020,2
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,"counts.first_failure.error: kernel-src/fs/inode.c:2371:0: in function ebpfos_function_entry { i64, i64 } (ptr): aggregate returns are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.LLVM ERROR: publish_entry_nonstruct_pointer_result,1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.scalar_dereference,1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.bounds_or_loop,3
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,"counts.first_failure.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5a8f69892240: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.koperation_permission,2
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.global_argument_type_unsupported,1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.native_return_type,1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.native_kfunc_permission,4
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{cx}' at line 3823699,1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,"counts.first_failure.error: kernel-src/fs/d_path.c:51:3: in function prepend i1 (ptr, ptr, i32): A call to built-in function 'memset' is not supported.",2
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.unknown_effect_pointer,2
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{ax}' at line 2158923941,1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.native_parameter_type,1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,"counts.first_failure.error: kernel-src/fs/inode.c:2792:0: in function ebpfos_function_entry { i64, i64 } (i64, i64, ptr): aggregate returns are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.first_failure.LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations,1
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.pending_stage.,995
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.pending_stage.substitute,13
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,counts.pending_stage.build,12
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,outcomes.length,1020
+lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv,0,json,small_rows.length,0
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,rows,1016
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,columns.length,5
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,columns[0],function
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,columns[1],first_failure_stage
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,columns[2],first_failure
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,columns[3],detail
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,columns[4],compiler_emitted
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,malformed_rows,0
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,header_recognized,true
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,schema_known,true
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,schema_source,named header
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure_stage.load,371
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure_stage.codegen,172
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure_stage.entry,65
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure_stage.open,88
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure_stage.,10
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure_stage.resolve,296
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure_stage.extract,11
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure_stage.lower,2
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure_stage.link,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.native_kfunc_permission,181
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.other_verifier_or_interleaved,72
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.native_argument_count,15
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.missing_object_btf,81
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.,10
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.typed_container_offset,57
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.missing_extern_variable_btf,276
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.unavailable_native_import,11
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function __d_alloc void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.<inline asm>:1:2: error: invalid register/token name,33
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.bounds_or_loop,6
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.native_parameter_type,4
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i32 (i32, ptr, i32, ptr, ptr, ptr, ptr): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.opt: /workspaces/repository/.build/r-c58-route/unified/units/units/11168.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.[other values],32
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.native_btf_function_count_0,18
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.unsupported_call_abi,10
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64): stack arguments are not supported",4
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i32, ptr, ptr): stack arguments are not supported",2
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_typed_body ptr (i64, i64, i64, i64, i64, i64, i32, i32, ptr): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.btf_argument_type_incomplete,7
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.extern_btf_type_mismatch,9
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2158858041,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.native_readonly_access,10
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2150934800,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.LLVM ERROR: unimplemented opcode: 22,9
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/exec.c:1080:2: in function __set_task_comm void (ptr, ptr, i1, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.missing_extern_function_btf,11
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.pointer_integer_operation,6
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5d80e43c0070: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x635629446690: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{cx}' at line 5089020,12
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, i32, i64, i32, i32, i64): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/drivers/char/random.c:403:4: in function _get_random_bytes void (ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.nullable_pointer_access,2
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_typed_body ptr (i64, i64, i64, i64, i32, i32, i64, ptr): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.scalar_dereference,7
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.scalar_for_pointer_argument,6
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{cx}' at line 1746616,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function copy_process void (ptr, i32, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.libbpf_call_relocation,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/drivers/char/random.c:319:2: in function crng_make_state void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr): aggregate returns are not supported",2
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,3
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64, i64, ptr, ptr): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, i32, i32, ptr, ptr): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, ptr, ptr, ptr, i64, i32, ptr): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function dup_fd void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function dup_task_struct void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, ptr, i32, i32, i64): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.bad_native_data_relocation,6
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function filename_create void (i32, ptr, ptr, i32, ptr): 0x64fc954e57a0: i64 = GlobalAddress<ptr @__filename_parentat> 0 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.native_return_type,2
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.koperation_permission,2
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.unknown_effect_pointer,4
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{ax}' at line 2158938769,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{cx}' at line 5861942,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, ptr, ptr, i32, i32, i32): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function get_arg_page void (ptr, i64, i32, ptr): 0x57d7f42fd410: i64 = GlobalAddress<ptr @get_user_pages_remote> 0 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function get_page_from_freelist void (i32, i32, i32, ptr, ptr): 0x5e4f074a6260: i64 = GlobalAddress<ptr @__zone_watermark_ok> 0 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function gup_vma_lookup void (ptr, i64, ptr): 0x557147fdd600: i64 = GlobalAddress<ptr @_printk> 0 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.missing_extern_btf,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.global_argument_type_unsupported,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr, i64, i64): aggregate returns are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/mm/slub.c:2650:4: in function kmem_cache_free_bulk void (ptr, i64, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (i64, i64, i64, i64, i64, i64): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{cx}' at line 3823699,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x580a59ca7a70: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.opt: /workspaces/repository/.build/r-c58-route/unified/units/units/11176.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x57514a981c10: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: <unknown>:0:0: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, ptr): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, ptr, ptr, i64, i64, i64): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/events/internal.h:182:2: in function perf_event_exit_event void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",2
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function pgd_alloc void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{cx}' at line 3376852,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{ax}' at line 2149592721,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{ax}' at line 2158923941,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2151017354,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x5d9ef4f0ff00: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_typed_body ptr (ptr, ptr, ptr, i16, i32, i64): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x58b0bc3e38d0: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2149121590,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/inode.c:2792:0: in function ebpfos_function_entry { i64, i64 } (i64, i64, ptr): aggregate returns are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2149604675,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{ax}' at line 2386096,1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5c1a5a500ab0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_typed_body ptr (ptr, ptr, ptr, i64, i64, ptr): stack arguments are not supported",1
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,outcomes.length,1016
+lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv,0,json,small_rows.length,0
+lk-cpp-unified-tsv-20261005/current-projection-plan.json,0,json,bindings.length,0
+lk-cpp-unified-tsv-20261005/current-projection-plan.json,0,json,components.length,0
+lk-cpp-unified-tsv-20261005/current-projection-plan.json,0,json,dependency_order.length,0
+lk-cpp-unified-tsv-20261005/current-projection-plan.json,0,json,native_candidates.length,0
+lk-cpp-unified-tsv-20261005/current-projection-plan.json,0,json,refused_bindings.length,0
+lk-cpp-unified-tsv-20261005/current-projection-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-cpp-unified-tsv-20261005/current-projection-plan.json,0,json,scope,static diagnostic
+lk-cpp-unified-tsv-20261005/current-projection-plan.json,0,json,summary.ambiguous,0
+lk-cpp-unified-tsv-20261005/current-projection-plan.json,0,json,summary.cohort,1020
+lk-cpp-unified-tsv-20261005/current-projection-plan.json,0,json,summary.per_function_admitted,13
+lk-cpp-unified-tsv-20261005/current-projection-plan.json,0,json,summary.per_function_compiled,146
+lk-cpp-unified-tsv-20261005/current-projection-plan.json,0,json,summary.selected_component_candidates,0
+lk-cpp-unified-tsv-20261005/current-projection-plan.json,0,json,summary.unassigned,1020
+lk-cpp-unified-tsv-20261005/current-projection-plan.json,0,json,summary.uniquely_assigned,0
+lk-cpp-unified-tsv-20261005/current-projection-plan.json,0,json,unassigned_members.length,1020
+lk-cpp-unified-tsv-20261005/before-i-plan.json,0,json,bindings.length,0
+lk-cpp-unified-tsv-20261005/before-i-plan.json,0,json,components.length,0
+lk-cpp-unified-tsv-20261005/before-i-plan.json,0,json,dependency_order.length,0
+lk-cpp-unified-tsv-20261005/before-i-plan.json,0,json,native_candidates.length,0
+lk-cpp-unified-tsv-20261005/before-i-plan.json,0,json,refused_bindings.length,0
+lk-cpp-unified-tsv-20261005/before-i-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-cpp-unified-tsv-20261005/before-i-plan.json,0,json,scope,static diagnostic
+lk-cpp-unified-tsv-20261005/before-i-plan.json,0,json,summary.ambiguous,0
+lk-cpp-unified-tsv-20261005/before-i-plan.json,0,json,summary.cohort,1016
+lk-cpp-unified-tsv-20261005/before-i-plan.json,0,json,summary.per_function_admitted,10
+lk-cpp-unified-tsv-20261005/before-i-plan.json,0,json,summary.per_function_compiled,766
+lk-cpp-unified-tsv-20261005/before-i-plan.json,0,json,summary.selected_component_candidates,0
+lk-cpp-unified-tsv-20261005/before-i-plan.json,0,json,summary.unassigned,1016
+lk-cpp-unified-tsv-20261005/before-i-plan.json,0,json,summary.uniquely_assigned,0
+lk-cpp-unified-tsv-20261005/before-i-plan.json,0,json,unassigned_members.length,1016
+lk-cpp-unified-tsv-20261005/summary.json,0,json,r-c58.input,results/r-unified-c58-20261005/composed/composed-outcomes.tsv
+lk-cpp-unified-tsv-20261005/summary.json,0,json,r-c58.frozen_input,results/lk-cpp-unified-tsv-20261005/inputs/r-c58.tsv
+lk-cpp-unified-tsv-20261005/summary.json,0,json,r-c58.summary.ambiguous,0
+lk-cpp-unified-tsv-20261005/summary.json,0,json,r-c58.summary.cohort,1016
+lk-cpp-unified-tsv-20261005/summary.json,0,json,r-c58.summary.per_function_admitted,10
+lk-cpp-unified-tsv-20261005/summary.json,0,json,r-c58.summary.per_function_compiled,743
+lk-cpp-unified-tsv-20261005/summary.json,0,json,r-c58.summary.selected_component_candidates,0
+lk-cpp-unified-tsv-20261005/summary.json,0,json,r-c58.summary.unassigned,1016
+lk-cpp-unified-tsv-20261005/summary.json,0,json,r-c58.summary.uniquely_assigned,0
+lk-cpp-unified-tsv-20261005/summary.json,0,json,r-c58.explicit_emissions,743
+lk-cpp-unified-tsv-20261005/summary.json,0,json,i-c58.input,results/i-native-identity-20261005/composed/composed-outcomes.tsv
+lk-cpp-unified-tsv-20261005/summary.json,0,json,i-c58.frozen_input,results/lk-cpp-unified-tsv-20261005/inputs/i-c58.tsv
+lk-cpp-unified-tsv-20261005/summary.json,0,json,i-c58.summary.ambiguous,0
+lk-cpp-unified-tsv-20261005/summary.json,0,json,i-c58.summary.cohort,1016
+lk-cpp-unified-tsv-20261005/summary.json,0,json,i-c58.summary.per_function_admitted,10
+lk-cpp-unified-tsv-20261005/summary.json,0,json,i-c58.summary.per_function_compiled,766
+lk-cpp-unified-tsv-20261005/summary.json,0,json,i-c58.summary.selected_component_candidates,0
+lk-cpp-unified-tsv-20261005/summary.json,0,json,i-c58.summary.unassigned,1016
+lk-cpp-unified-tsv-20261005/summary.json,0,json,i-c58.summary.uniquely_assigned,0
+lk-cpp-unified-tsv-20261005/summary.json,0,json,i-c58.explicit_emissions,766
+lk-cpp-unified-tsv-20261005/summary.json,0,json,current-projection.input,results/m2-repin-6566-20261005/projection/report/end-to-end.tsv
+lk-cpp-unified-tsv-20261005/summary.json,0,json,current-projection.frozen_input,results/lk-cpp-unified-tsv-20261005/inputs/current-projection.tsv
+lk-cpp-unified-tsv-20261005/summary.json,0,json,current-projection.summary.ambiguous,0
+lk-cpp-unified-tsv-20261005/summary.json,0,json,current-projection.summary.cohort,1020
+lk-cpp-unified-tsv-20261005/summary.json,0,json,current-projection.summary.per_function_admitted,13
+lk-cpp-unified-tsv-20261005/summary.json,0,json,current-projection.summary.per_function_compiled,146
+lk-cpp-unified-tsv-20261005/summary.json,0,json,current-projection.summary.selected_component_candidates,0
+lk-cpp-unified-tsv-20261005/summary.json,0,json,current-projection.summary.unassigned,1020
+lk-cpp-unified-tsv-20261005/summary.json,0,json,current-projection.summary.uniquely_assigned,0
+lk-cpp-unified-tsv-20261005/summary.json,0,json,current-projection.explicit_emissions,146
+lk-cpp-unified-tsv-20261005/empty-manifest.json,0,json,components.length,0
+lk-cpp-unified-tsv-20261005/planner.log,1,observation,text,"LK_CPP_PLAN_HOST_PASS typed bindings, refusals, SCC order, members, counted-native separation"
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components.length,1
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].exports.length,2
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].exports[0].btf.length,1
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].exports[0].btf[0].btf_id,3
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].exports[0].symbol,foo
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].exports[1].btf.length,1
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].exports[1].btf[0].btf_id,5
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].exports[1].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].exports[1].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].exports[1].symbol,root
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].id,cut:foo
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].imports.length,1
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].imports[0].btf.length,1
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].imports[0].btf[0].btf_id,4
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].imports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].imports[0].symbol,outside
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].member_functions.length,2
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].member_functions[0],foo
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].member_functions[1],root
+lk-cpp-unified-tsv-20261005/cut/derived.json,0,json,components[0].ownership,unassigned_callgraph_diagnostic
+lk-cpp-unified-tsv-20261005/cut/commands.log,2,repeated_observation,occurrences,11
+lk-cpp-unified-tsv-20261005/cut/commands.log,2,repeated_observation,last_source_line,41
+lk-cpp-unified-tsv-20261005/cut/commands.log,21,repeated_observation,occurrences,5
+lk-cpp-unified-tsv-20261005/cut/commands.log,21,repeated_observation,last_source_line,42
+lk-cpp-unified-tsv-20261005/cut/commands.log,31,repeated_observation,occurrences,2
+lk-cpp-unified-tsv-20261005/cut/commands.log,31,repeated_observation,last_source_line,35
+lk-cpp-unified-tsv-20261005/cut/commands.log,32,repeated_observation,occurrences,2
+lk-cpp-unified-tsv-20261005/cut/commands.log,32,repeated_observation,last_source_line,36
+lk-cpp-unified-tsv-20261005/cut/commands.log,1,observation,text,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cut-components-9jg80i18/source.c -o /tmp/lk-cut-components-9jg80i18/source.bc
+lk-cpp-unified-tsv-20261005/cut/commands.log,3,observation,text,COMMAND clang -g -O1 -c /tmp/lk-cut-components-9jg80i18/source.c -o /tmp/lk-cut-components-9jg80i18/image.o
+lk-cpp-unified-tsv-20261005/cut/commands.log,5,observation,text,COMMAND pahole -J /tmp/lk-cut-components-9jg80i18/image.o
+lk-cpp-unified-tsv-20261005/cut/commands.log,7,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /tmp/lk-cut-components-9jg80i18/image.o --out /tmp/lk-cut-components-9jg80i18/types.json
+lk-cpp-unified-tsv-20261005/cut/commands.log,8,observation,text,BTF_TYPES 0 BTF_FUNCTIONS 3
+lk-cpp-unified-tsv-20261005/cut/commands.log,10,observation,text,COMMAND /workspaces/repository/.build/u-provider-cpp/split --input /tmp/lk-cut-components-9jg80i18/source.bc --out /tmp/lk-cut-components-9jg80i18/units --count 3 --cut-native-callees --native-addresses /tmp/lk-cut-components-9jg80i18/addresses.tsv --native-btf-functions /tmp/lk-cut-components-9jg80i18/native.txt
+lk-cpp-unified-tsv-20261005/cut/commands.log,11,observation,text,READY	0	/tmp/lk-cut-components-9jg80i18/units/units/0.bc
+lk-cpp-unified-tsv-20261005/cut/commands.log,12,observation,text,READY	1	/tmp/lk-cut-components-9jg80i18/units/units/1.bc
+lk-cpp-unified-tsv-20261005/cut/commands.log,13,observation,text,READY	2	/tmp/lk-cut-components-9jg80i18/units/units/2.bc
+lk-cpp-unified-tsv-20261005/cut/commands.log,14,observation,text,functions=3 requested=3
+lk-cpp-unified-tsv-20261005/cut/commands.log,14,field,functions,3
+lk-cpp-unified-tsv-20261005/cut/commands.log,14,field,requested,3
+lk-cpp-unified-tsv-20261005/cut/commands.log,15,observation,text,parse_seconds=8.562560e-04
+lk-cpp-unified-tsv-20261005/cut/commands.log,15,field,parse_seconds,8.562560e-04
+lk-cpp-unified-tsv-20261005/cut/commands.log,16,observation,text,unit 0 seconds=4.672450e-04
+lk-cpp-unified-tsv-20261005/cut/commands.log,16,field,seconds,4.672450e-04
+lk-cpp-unified-tsv-20261005/cut/commands.log,17,observation,text,inventory 0/3
+lk-cpp-unified-tsv-20261005/cut/commands.log,18,observation,text,unit 1 seconds=2.506280e-04
+lk-cpp-unified-tsv-20261005/cut/commands.log,18,field,seconds,2.506280e-04
+lk-cpp-unified-tsv-20261005/cut/commands.log,19,observation,text,unit 2 seconds=2.696480e-04
+lk-cpp-unified-tsv-20261005/cut/commands.log,19,field,seconds,2.696480e-04
+lk-cpp-unified-tsv-20261005/cut/commands.log,21,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-cut-components-9jg80i18/manifest.json --units /tmp/lk-cut-components-9jg80i18/units/functions.tsv --coverage /tmp/lk-cut-components-9jg80i18/coverage.tsv --image-btf /tmp/lk-cut-components-9jg80i18/image.o --derive-cut-components --cut-manifest-out /tmp/lk-cut-components-9jg80i18/derived.json --plan-out /tmp/lk-cut-components-9jg80i18/plan.json
+lk-cpp-unified-tsv-20261005/cut/commands.log,22,observation,text,"{""ambiguous"":0,""cohort"":3,""per_function_admitted"":2,""per_function_compiled"":3,""selected_component_candidates"":1,""unassigned"":1,""uniquely_assigned"":2}"
+lk-cpp-unified-tsv-20261005/cut/commands.log,23,observation,text,LK_CUT_GROUPS groups=1 admitted_unassigned_members=2 ownership=unproved admission=per-function-census-only
+lk-cpp-unified-tsv-20261005/cut/commands.log,23,field,groups,1
+lk-cpp-unified-tsv-20261005/cut/commands.log,23,field,admitted_unassigned_members,2
+lk-cpp-unified-tsv-20261005/cut/commands.log,23,field,ownership,unproved
+lk-cpp-unified-tsv-20261005/cut/commands.log,23,field,admission,per-function-census-only
+lk-cpp-unified-tsv-20261005/cut/commands.log,25,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-cut-components-9jg80i18/derived.json --component cut:foo --units /tmp/lk-cut-components-9jg80i18/units/functions.tsv --native-addresses /tmp/lk-cut-components-9jg80i18/addresses.tsv --native-btf-functions /tmp/lk-cut-components-9jg80i18/native.txt --out /tmp/lk-cut-components-9jg80i18/linked.bc --graph results/lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv
+lk-cpp-unified-tsv-20261005/cut/commands.log,26,observation,text,LK_SCOPE_JOINS instances=0 analysis=explicit-kfunc-placement-only
+lk-cpp-unified-tsv-20261005/cut/commands.log,26,field,instances,0
+lk-cpp-unified-tsv-20261005/cut/commands.log,26,field,analysis,explicit-kfunc-placement-only
+lk-cpp-unified-tsv-20261005/cut/commands.log,28,observation,text,COMMAND opt -passes=verify /tmp/lk-cut-components-9jg80i18/linked.bc -disable-output
+lk-cpp-unified-tsv-20261005/cut/commands.log,28,field,passes,verify
+lk-cpp-unified-tsv-20261005/cut/commands.log,31,observation,text,"{""ambiguous"":0,""cohort"":3,""per_function_admitted"":1,""per_function_compiled"":3,""selected_component_candidates"":1,""unassigned"":2,""uniquely_assigned"":1}"
+lk-cpp-unified-tsv-20261005/cut/commands.log,32,observation,text,LK_CUT_GROUPS groups=1 admitted_unassigned_members=1 ownership=unproved admission=per-function-census-only
+lk-cpp-unified-tsv-20261005/cut/commands.log,32,field,groups,1
+lk-cpp-unified-tsv-20261005/cut/commands.log,32,field,admitted_unassigned_members,1
+lk-cpp-unified-tsv-20261005/cut/commands.log,32,field,ownership,unproved
+lk-cpp-unified-tsv-20261005/cut/commands.log,32,field,admission,per-function-census-only
+lk-cpp-unified-tsv-20261005/cut/commands.log,39,observation,text,"{""ambiguous"":0,""cohort"":3,""per_function_admitted"":1,""per_function_compiled"":3,""selected_component_candidates"":1,""unassigned"":1,""uniquely_assigned"":2}"
+lk-cpp-unified-tsv-20261005/cut/commands.log,40,observation,text,LK_CUT_GROUPS groups=0 admitted_unassigned_members=0 ownership=unproved admission=per-function-census-only
+lk-cpp-unified-tsv-20261005/cut/commands.log,40,field,groups,0
+lk-cpp-unified-tsv-20261005/cut/commands.log,40,field,admitted_unassigned_members,0
+lk-cpp-unified-tsv-20261005/cut/commands.log,40,field,ownership,unproved
+lk-cpp-unified-tsv-20261005/cut/commands.log,40,field,admission,per-function-census-only
+lk-cpp-unified-tsv-20261005/cut/commands.log,43,observation,text,missing admitted cut unit: foo
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,rows,2
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,columns.length,3
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,columns[0],caller
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,columns[1],callee
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,columns[2],kind
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,malformed_rows,0
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,header_recognized,true
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,schema_known,true
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,schema_source,named header
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,counts.kind.compiled_direct,1
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,counts.kind.indirect_or_machine,1
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,outcomes.length,0
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,small_rows.length,2
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,small_rows[0][0],root
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,small_rows[0][1],foo
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,small_rows[1][0],root
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,small_rows[1][1],?
+lk-cpp-unified-tsv-20261005/cut/linked-calls.tsv,0,json,small_rows[1][2],indirect_or_machine
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,bindings.length,0
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,components.length,1
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,components[0].all_members.length,2
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,components[0].all_members[0],foo
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,components[0].all_members[1],root
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,components[0].id,cut:foo
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,components[0].ownership,unassigned_callgraph_diagnostic
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,components[0].per_function_admitted,2
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,components[0].per_function_compiled,2
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,components[0].selected_cohort_members.length,2
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,components[0].selected_cohort_members[0],foo
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,components[0].selected_cohort_members[1],root
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,dependency_order.length,1
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,dependency_order[0].components.length,1
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,dependency_order[0].components[0],cut:foo
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,dependency_order[0].stubs_first,false
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,image_binding_check.accepted,0
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,image_binding_check.refused,0
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,native_candidates.length,1
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,native_candidates[0].importer,cut:foo
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,native_candidates[0].kind,native_candidate_requires_counted_U_binding
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,native_candidates[0].symbol,outside
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,refused_bindings.length,0
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,replacement_importers.cut:foo.length,0
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,scope,static diagnostic
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,summary.ambiguous,0
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,summary.cohort,3
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,summary.per_function_admitted,2
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,summary.per_function_compiled,3
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,summary.selected_component_candidates,1
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,summary.unassigned,1
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,summary.uniquely_assigned,2
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,unassigned_members.length,1
+lk-cpp-unified-tsv-20261005/cut/plan.json,0,json,unassigned_members[0],outside
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,ambiguous_members.duplicate.length,2
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,ambiguous_members.duplicate[0],d
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,ambiguous_members.duplicate[1],e
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,ambiguous_members.foo.length,2
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,ambiguous_members.foo[0],b
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,ambiguous_members.foo[1],private-copy
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings.length,3
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[0].btf_prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[0].exporter,b
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[0].importer,a
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[0].interface_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[0].shared_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[0].symbol,foo
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[1].btf_prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[1].exporter,c
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[1].importer,b
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[1].interface_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[1].shared_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[1].symbol,bar
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[2].btf_prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[2].exporter,b
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[2].importer,c
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[2].interface_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[2].shared_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,bindings[2].symbol,foo
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,components.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,components[0].all_members.length,2
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,components[0].all_members[0],root
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,components[0].all_members[1],member_only
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,components[0].id,a
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,components[0].ownership,fixture
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,components[0].per_function_admitted,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,components[0].per_function_compiled,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,components[0].selected_cohort_members.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,components[0].selected_cohort_members[0],root
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order.length,5
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[0].components.length,2
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[0].components[0],b
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[0].components[1],c
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[0].stubs_first,true
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[1].components.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[1].components[0],a
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[1].stubs_first,false
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[2].components.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[2].components[0],d
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[2].stubs_first,false
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[3].components.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[3].components[0],e
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[3].stubs_first,false
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[4].components.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[4].components[0],private-copy
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,dependency_order[4].stubs_first,false
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,native_candidates.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,native_candidates[0].importer,a
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,native_candidates[0].kind,native_candidate_requires_counted_U_binding
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,native_candidates[0].symbol,outside
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,refused_bindings.length,0
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,replacement_importers.a.length,0
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,replacement_importers.b.length,2
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,replacement_importers.b[0],a
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,replacement_importers.b[1],c
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,replacement_importers.c.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,replacement_importers.c[0],b
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,replacement_importers.d.length,0
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,replacement_importers.e.length,0
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,replacement_importers.private-copy.length,0
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,scope,static diagnostic
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,summary.ambiguous,2
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,summary.cohort,4
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,summary.per_function_admitted,2
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,summary.per_function_compiled,3
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,summary.selected_component_candidates,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,summary.unassigned,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,summary.uniquely_assigned,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,unassigned_members.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-plan.json,0,json,unassigned_members[0],absent
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components.length,6
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].id,a
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].member_functions.length,2
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].member_functions[0],root
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].member_functions[1],member_only
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].ownership,fixture
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].imports.length,2
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[0].symbol,foo
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[0].btf[0].type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[1].symbol,outside
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[1].btf.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[1].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[1].btf[0].type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].exports.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].exports[0].symbol,root
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].exports[0].btf[0].type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].read_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[0].write_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].id,b
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].member_functions.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].member_functions[0],foo
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].ownership,fixture
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].imports.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].imports[0].symbol,bar
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].imports[0].btf.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].imports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].imports[0].btf[0].type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].exports.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].exports[0].symbol,foo
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].exports[0].btf.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].exports[0].btf[0].type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].read_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[1].write_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].id,c
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].member_functions.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].member_functions[0],bar
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].ownership,fixture
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].imports.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].imports[0].symbol,foo
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].imports[0].btf.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].imports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].imports[0].btf[0].type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].exports.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].exports[0].symbol,bar
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].exports[0].btf.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].exports[0].btf[0].type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].read_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[2].write_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[3].id,d
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[3].member_functions.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[3].member_functions[0],duplicate
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[3].ownership,fixture
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[3].imports.length,0
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[3].exports.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[3].exports[0].symbol,duplicate
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[3].exports[0].btf.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[3].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[3].exports[0].btf[0].type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[3].read_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[3].write_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[4].id,e
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[4].member_functions.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[4].member_functions[0],duplicate
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[4].ownership,fixture
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[4].imports.length,0
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[4].exports.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[4].exports[0].symbol,duplicate
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[4].exports[0].btf.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[4].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[4].exports[0].btf[0].type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[4].read_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[4].write_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[5].id,private-copy
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[5].member_functions.length,1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[5].member_functions[0],foo
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[5].ownership,fixture
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[5].imports.length,0
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[5].exports.length,0
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[5].read_type_versions.object,v1
+lk-cpp-unified-tsv-20261005/planner/private-copy-manifest.json,0,json,components[5].write_type_versions.object,v1

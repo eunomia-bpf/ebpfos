@@ -1,0 +1,1191 @@
+member,line_in_preview,record,key,value
+lk-cpp-slots-20261005/kvm-final/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #43 SMP PREEMPT Mon Oct  5 04:44:33 UTC 2026"
+lk-cpp-slots-20261005/kvm-final/console.log,169,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-cpp-slots-20261005/kvm-final/console.log,171,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-cpp-slots-20261005/kvm-final/console.log,203,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-final/console.log,208,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-final/console.log,320,observation,text,LK_SLOT_FAIL publish errno=114
+lk-cpp-slots-20261005/kvm-final/console.log,320,field,errno,114
+lk-cpp-slots-20261005/kvm-final/host/manifest.json,0,json,components.length,1
+lk-cpp-slots-20261005/kvm-final/host/manifest.json,0,json,components[0].id,slot-fixture
+lk-cpp-slots-20261005/kvm-final/host/manifest.json,0,json,components[0].member_functions.length,3
+lk-cpp-slots-20261005/kvm-final/host/manifest.json,0,json,components[0].member_functions[0],lk_slot_first
+lk-cpp-slots-20261005/kvm-final/host/manifest.json,0,json,components[0].member_functions[1],lk_slot_second
+lk-cpp-slots-20261005/kvm-final/host/manifest.json,0,json,components[0].member_functions[2],s_slot_mix
+lk-cpp-slots-20261005/kvm-final/host/manifest.json,0,json,components[0].exports.length,2
+lk-cpp-slots-20261005/kvm-final/host/manifest.json,0,json,components[0].exports[0].symbol,lk_slot_first
+lk-cpp-slots-20261005/kvm-final/host/manifest.json,0,json,components[0].exports[1].symbol,lk_slot_second
+lk-cpp-slots-20261005/kvm-final/host/manifest.json,0,json,components[0].imports.length,0
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,rows,5
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,columns.length,4
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,columns[0],function
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,columns[2],entry_users
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,columns[3],policy
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[2][0],lk_slot_first
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[3].length,4
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[3][0],lk_slot_second
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[3][1],1
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[3][2],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[3][3],global
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[4].length,4
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[4][0],s_slot_mix
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[4][1],2
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[4][2],"ebpfos_entry_2a44c3a98004,ebpfos_entry_aca55e58c9d0"
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,small_rows[4][3],global
+lk-cpp-slots-20261005/kvm-final/host/lk_slot_first-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/0.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-entry.bc"
+lk-cpp-slots-20261005/kvm-final/host/lk_slot_first-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/kvm-final/host/lk_slot_first-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/kvm-final/host/lk_slot_first-entry.log,2,observation,text,"{""lk_slot_first"":{""arguments"":[""i64""],""btf_func"":8,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/kvm-final/host/lk_slot_second-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-slot.bc"
+lk-cpp-slots-20261005/kvm-final/host/lk_slot_second-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/kvm-final/host/lk_slot_second-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/kvm-final/host/s_slot_mix-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/1.bc -o /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-entry.bc"
+lk-cpp-slots-20261005/kvm-final/host/s_slot_mix-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/kvm-final/host/s_slot_mix-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/kvm-final/host/s_slot_mix-entry.log,2,observation,text,"{""s_slot_mix"":{""arguments"":[""i64""],""btf_func"":10,""btf_proto"":9,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":8}}"
+lk-cpp-slots-20261005/kvm-final/host/lk_slot_second-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/2.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-entry.bc"
+lk-cpp-slots-20261005/kvm-final/host/lk_slot_second-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/kvm-final/host/lk_slot_second-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/kvm-final/host/lk_slot_second-entry.log,2,observation,text,"{""lk_slot_second"":{""arguments"":[""i64""],""btf_func"":11,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,rows,2
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,columns[0],symbol
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,columns[1],entry
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,columns[2],policy
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,small_rows.length,2
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,small_rows[0][0],lk_slot_first
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,small_rows[0][1],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,small_rows[1][0],lk_slot_second
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,small_rows[1][1],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,small_rows[1][2],global
+lk-cpp-slots-20261005/kvm-final/host/lk_slot_first-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-slot.bc"
+lk-cpp-slots-20261005/kvm-final/host/lk_slot_first-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/kvm-final/host/lk_slot_first-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/kvm-final/host/host.json,0,json,programs_in_object,2
+lk-cpp-slots-20261005/kvm-final/host/host.json,0,json,license,GPL
+lk-cpp-slots-20261005/kvm-final/host/host.json,0,json,admitted,null
+lk-cpp-slots-20261005/kvm-final/host/host.json,0,json,executed,null
+lk-cpp-slots-20261005/kvm-final/host/host.json,0,json,composed_busybox,null
+lk-cpp-slots-20261005/kvm-final/host/s_slot_mix-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-slot.bc"
+lk-cpp-slots-20261005/kvm-final/host/s_slot_mix-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/kvm-final/host/s_slot_mix-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,rows,5
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,columns[0],caller
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,columns[1],callee
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,columns[2],kind
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,counts.kind.compiled_direct,4
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,counts.kind.indirect_or_machine,1
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[0][0],lk_slot_first
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[0][1],s_slot_mix
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[1][1],lk_slot_first
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[2][0],lk_slot_second
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[2][1],s_slot_mix
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[3][0],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[3][1],lk_slot_second
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[4].length,3
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[4][0],s_slot_mix
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[4][1],?
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,small_rows[4][2],indirect_or_machine
+lk-cpp-slots-20261005/kvm-final/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-cpp-slots-20261005/kvm-final/host-control.log,3,observation,text,"LK_CPP_SLOTS_HOST_PASS two real context entries, GPL license, one member set; no KVM admission claim"
+lk-cpp-slots-20261005/kvm-reload/console.log,213,repeated_observation,occurrences,6
+lk-cpp-slots-20261005/kvm-reload/console.log,213,repeated_observation,last_source_line,362
+lk-cpp-slots-20261005/kvm-reload/console.log,214,repeated_observation,occurrences,3
+lk-cpp-slots-20261005/kvm-reload/console.log,214,repeated_observation,last_source_line,356
+lk-cpp-slots-20261005/kvm-reload/console.log,221,repeated_observation,occurrences,3
+lk-cpp-slots-20261005/kvm-reload/console.log,221,repeated_observation,last_source_line,363
+lk-cpp-slots-20261005/kvm-reload/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #43 SMP PREEMPT Mon Oct  5 04:44:33 UTC 2026"
+lk-cpp-slots-20261005/kvm-reload/console.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-cpp-slots-20261005/kvm-reload/console.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-cpp-slots-20261005/kvm-reload/console.log,213,observation,text,stack depth 0+0+0
+lk-cpp-slots-20261005/kvm-reload/console.log,214,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-reload/console.log,221,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-reload/console.log,367,observation,text,LK_SLOT_PASS programs_active=2 programs_loaded=6 admitted_fixture_members=3 executed_fixture_members=3 composed_busybox=0 native_imports=0 replacement=pass rollback=pass
+lk-cpp-slots-20261005/kvm-reload/console.log,367,field,programs_active,2
+lk-cpp-slots-20261005/kvm-reload/console.log,367,field,programs_loaded,6
+lk-cpp-slots-20261005/kvm-reload/console.log,367,field,admitted_fixture_members,3
+lk-cpp-slots-20261005/kvm-reload/console.log,367,field,executed_fixture_members,3
+lk-cpp-slots-20261005/kvm-reload/console.log,367,field,composed_busybox,0
+lk-cpp-slots-20261005/kvm-reload/console.log,367,field,native_imports,0
+lk-cpp-slots-20261005/kvm-reload/console.log,367,field,replacement,pass
+lk-cpp-slots-20261005/kvm-reload/console.log,367,field,rollback,pass
+lk-cpp-slots-20261005/kvm-reload/host/manifest.json,0,json,components.length,1
+lk-cpp-slots-20261005/kvm-reload/host/manifest.json,0,json,components[0].id,slot-fixture
+lk-cpp-slots-20261005/kvm-reload/host/manifest.json,0,json,components[0].member_functions.length,3
+lk-cpp-slots-20261005/kvm-reload/host/manifest.json,0,json,components[0].member_functions[0],lk_slot_first
+lk-cpp-slots-20261005/kvm-reload/host/manifest.json,0,json,components[0].member_functions[1],lk_slot_second
+lk-cpp-slots-20261005/kvm-reload/host/manifest.json,0,json,components[0].member_functions[2],s_slot_mix
+lk-cpp-slots-20261005/kvm-reload/host/manifest.json,0,json,components[0].exports.length,2
+lk-cpp-slots-20261005/kvm-reload/host/manifest.json,0,json,components[0].exports[0].symbol,lk_slot_first
+lk-cpp-slots-20261005/kvm-reload/host/manifest.json,0,json,components[0].exports[1].symbol,lk_slot_second
+lk-cpp-slots-20261005/kvm-reload/host/manifest.json,0,json,components[0].imports.length,0
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,rows,5
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,columns.length,4
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,columns[0],function
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,columns[2],entry_users
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,columns[3],policy
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[2][0],lk_slot_first
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[3].length,4
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[3][0],lk_slot_second
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[3][1],1
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[3][2],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[3][3],global
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[4].length,4
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[4][0],s_slot_mix
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[4][1],2
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[4][2],"ebpfos_entry_2a44c3a98004,ebpfos_entry_aca55e58c9d0"
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,small_rows[4][3],global
+lk-cpp-slots-20261005/kvm-reload/host/lk_slot_first-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/0.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-entry.bc"
+lk-cpp-slots-20261005/kvm-reload/host/lk_slot_first-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/kvm-reload/host/lk_slot_first-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/kvm-reload/host/lk_slot_first-entry.log,2,observation,text,"{""lk_slot_first"":{""arguments"":[""i64""],""btf_func"":8,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/kvm-reload/host/lk_slot_second-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-slot.bc"
+lk-cpp-slots-20261005/kvm-reload/host/lk_slot_second-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/kvm-reload/host/lk_slot_second-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/kvm-reload/host/s_slot_mix-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/1.bc -o /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-entry.bc"
+lk-cpp-slots-20261005/kvm-reload/host/s_slot_mix-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/kvm-reload/host/s_slot_mix-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/kvm-reload/host/s_slot_mix-entry.log,2,observation,text,"{""s_slot_mix"":{""arguments"":[""i64""],""btf_func"":10,""btf_proto"":9,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":8}}"
+lk-cpp-slots-20261005/kvm-reload/host/lk_slot_second-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/2.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-entry.bc"
+lk-cpp-slots-20261005/kvm-reload/host/lk_slot_second-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/kvm-reload/host/lk_slot_second-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/kvm-reload/host/lk_slot_second-entry.log,2,observation,text,"{""lk_slot_second"":{""arguments"":[""i64""],""btf_func"":11,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,rows,2
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,columns[0],symbol
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,columns[1],entry
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,columns[2],policy
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,small_rows.length,2
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,small_rows[0][0],lk_slot_first
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,small_rows[0][1],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,small_rows[1][0],lk_slot_second
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,small_rows[1][1],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,small_rows[1][2],global
+lk-cpp-slots-20261005/kvm-reload/host/lk_slot_first-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-slot.bc"
+lk-cpp-slots-20261005/kvm-reload/host/lk_slot_first-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/kvm-reload/host/lk_slot_first-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/kvm-reload/host/host.json,0,json,programs_in_object,2
+lk-cpp-slots-20261005/kvm-reload/host/host.json,0,json,license,GPL
+lk-cpp-slots-20261005/kvm-reload/host/host.json,0,json,admitted,null
+lk-cpp-slots-20261005/kvm-reload/host/host.json,0,json,executed,null
+lk-cpp-slots-20261005/kvm-reload/host/host.json,0,json,composed_busybox,null
+lk-cpp-slots-20261005/kvm-reload/host/s_slot_mix-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-slot.bc"
+lk-cpp-slots-20261005/kvm-reload/host/s_slot_mix-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/kvm-reload/host/s_slot_mix-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,rows,5
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,columns[0],caller
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,columns[1],callee
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,columns[2],kind
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,counts.kind.compiled_direct,4
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,counts.kind.indirect_or_machine,1
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[0][0],lk_slot_first
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[0][1],s_slot_mix
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[1][1],lk_slot_first
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[2][0],lk_slot_second
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[2][1],s_slot_mix
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[3][0],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[3][1],lk_slot_second
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[4].length,3
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[4][0],s_slot_mix
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[4][1],?
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,small_rows[4][2],indirect_or_machine
+lk-cpp-slots-20261005/kvm-reload/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,clock.length,2
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,clock[0],hpet
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,clock[1],hpet
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,medians_ns_per_call.0,18.4375
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,medians_ns_per_call.2,34.658203125
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,medians_ns_per_call.3,34.4921875
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,programs_active,2
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,programs_loaded,6
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,fixture_members_admitted,3
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,fixture_members_global,3
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,fixture_members_static,0
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,fixture_members_executed,3
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,copies_per_live_object,4
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,duplication_factor,1.3333333333333333
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,verification_usec.length,6
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,verification_usec[0],163
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,verification_usec[1],136
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,verification_usec[2],143
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,verification_usec[3],137
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,verification_usec[4],153
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,verification_usec[5],117
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,composed_busybox,0
+lk-cpp-slots-20261005/kvm-reload/summary.json,0,json,note,Fixture only; calls include source/helper and kernel loop/clock amortization. Cross-component calls and isolated in-program call cost unmeasured.
+lk-cpp-slots-20261005/kvm-reload/host-control.log,3,observation,text,"LK_CPP_SLOTS_HOST_PASS two real context entries, GPL license, one member set; no KVM admission claim"
+lk-cpp-slots-20261005/host/manifest.json,0,json,components.length,1
+lk-cpp-slots-20261005/host/manifest.json,0,json,components[0].id,slot-fixture
+lk-cpp-slots-20261005/host/manifest.json,0,json,components[0].member_functions.length,3
+lk-cpp-slots-20261005/host/manifest.json,0,json,components[0].member_functions[0],lk_slot_first
+lk-cpp-slots-20261005/host/manifest.json,0,json,components[0].member_functions[1],lk_slot_second
+lk-cpp-slots-20261005/host/manifest.json,0,json,components[0].member_functions[2],s_slot_mix
+lk-cpp-slots-20261005/host/manifest.json,0,json,components[0].exports.length,2
+lk-cpp-slots-20261005/host/manifest.json,0,json,components[0].exports[0].symbol,lk_slot_first
+lk-cpp-slots-20261005/host/manifest.json,0,json,components[0].exports[1].symbol,lk_slot_second
+lk-cpp-slots-20261005/host/manifest.json,0,json,components[0].imports.length,0
+lk-cpp-slots-20261005/host/layout.tsv,0,json,rows,5
+lk-cpp-slots-20261005/host/layout.tsv,0,json,columns.length,4
+lk-cpp-slots-20261005/host/layout.tsv,0,json,columns[0],function
+lk-cpp-slots-20261005/host/layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-slots-20261005/host/layout.tsv,0,json,columns[2],entry_users
+lk-cpp-slots-20261005/host/layout.tsv,0,json,columns[3],policy
+lk-cpp-slots-20261005/host/layout.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/host/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/host/layout.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/host/layout.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/host/layout.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[2][0],lk_slot_first
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[3].length,4
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[3][0],lk_slot_second
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[3][1],1
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[3][2],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[3][3],global
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[4].length,4
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[4][0],s_slot_mix
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[4][1],2
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[4][2],"ebpfos_entry_2a44c3a98004,ebpfos_entry_aca55e58c9d0"
+lk-cpp-slots-20261005/host/layout.tsv,0,json,small_rows[4][3],global
+lk-cpp-slots-20261005/host/lk_slot_first-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/0.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-entry.bc"
+lk-cpp-slots-20261005/host/lk_slot_first-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/host/lk_slot_first-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/host/lk_slot_first-entry.log,2,observation,text,"{""lk_slot_first"":{""arguments"":[""i64""],""btf_func"":8,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/host/lk_slot_second-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-slot.bc"
+lk-cpp-slots-20261005/host/lk_slot_second-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/host/lk_slot_second-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/host/s_slot_mix-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/1.bc -o /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-entry.bc"
+lk-cpp-slots-20261005/host/s_slot_mix-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/host/s_slot_mix-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/host/s_slot_mix-entry.log,2,observation,text,"{""s_slot_mix"":{""arguments"":[""i64""],""btf_func"":10,""btf_proto"":9,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":8}}"
+lk-cpp-slots-20261005/host/lk_slot_second-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/2.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-entry.bc"
+lk-cpp-slots-20261005/host/lk_slot_second-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/host/lk_slot_second-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/host/lk_slot_second-entry.log,2,observation,text,"{""lk_slot_second"":{""arguments"":[""i64""],""btf_func"":11,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/host/entries.tsv,0,json,rows,2
+lk-cpp-slots-20261005/host/entries.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/host/entries.tsv,0,json,columns[0],symbol
+lk-cpp-slots-20261005/host/entries.tsv,0,json,columns[1],entry
+lk-cpp-slots-20261005/host/entries.tsv,0,json,columns[2],policy
+lk-cpp-slots-20261005/host/entries.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/host/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/host/entries.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/host/entries.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/host/entries.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/host/entries.tsv,0,json,small_rows.length,2
+lk-cpp-slots-20261005/host/entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/host/entries.tsv,0,json,small_rows[0][0],lk_slot_first
+lk-cpp-slots-20261005/host/entries.tsv,0,json,small_rows[0][1],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/host/entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-slots-20261005/host/entries.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/host/entries.tsv,0,json,small_rows[1][0],lk_slot_second
+lk-cpp-slots-20261005/host/entries.tsv,0,json,small_rows[1][1],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/host/entries.tsv,0,json,small_rows[1][2],global
+lk-cpp-slots-20261005/host/lk_slot_first-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-slot.bc"
+lk-cpp-slots-20261005/host/lk_slot_first-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/host/lk_slot_first-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/host/host.json,0,json,programs_in_object,2
+lk-cpp-slots-20261005/host/host.json,0,json,license,GPL
+lk-cpp-slots-20261005/host/host.json,0,json,admitted,null
+lk-cpp-slots-20261005/host/host.json,0,json,executed,null
+lk-cpp-slots-20261005/host/host.json,0,json,composed_busybox,null
+lk-cpp-slots-20261005/host/s_slot_mix-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-slot.bc"
+lk-cpp-slots-20261005/host/s_slot_mix-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/host/s_slot_mix-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/host/calls.tsv,0,json,rows,5
+lk-cpp-slots-20261005/host/calls.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/host/calls.tsv,0,json,columns[0],caller
+lk-cpp-slots-20261005/host/calls.tsv,0,json,columns[1],callee
+lk-cpp-slots-20261005/host/calls.tsv,0,json,columns[2],kind
+lk-cpp-slots-20261005/host/calls.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/host/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/host/calls.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/host/calls.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/host/calls.tsv,0,json,counts.kind.compiled_direct,4
+lk-cpp-slots-20261005/host/calls.tsv,0,json,counts.kind.indirect_or_machine,1
+lk-cpp-slots-20261005/host/calls.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[0][0],lk_slot_first
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[0][1],s_slot_mix
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[1][1],lk_slot_first
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[2][0],lk_slot_second
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[2][1],s_slot_mix
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[3][0],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[3][1],lk_slot_second
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[4].length,3
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[4][0],s_slot_mix
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[4][1],?
+lk-cpp-slots-20261005/host/calls.tsv,0,json,small_rows[4][2],indirect_or_machine
+lk-cpp-slots-20261005/kvm-epochs/console.log,210,repeated_observation,occurrences,2
+lk-cpp-slots-20261005/kvm-epochs/console.log,210,repeated_observation,last_source_line,217
+lk-cpp-slots-20261005/kvm-epochs/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #43 SMP PREEMPT Mon Oct  5 04:44:33 UTC 2026"
+lk-cpp-slots-20261005/kvm-epochs/console.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-cpp-slots-20261005/kvm-epochs/console.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-cpp-slots-20261005/kvm-epochs/console.log,210,observation,text,stack depth 0+0+0
+lk-cpp-slots-20261005/kvm-epochs/console.log,211,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-epochs/console.log,218,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-epochs/console.log,330,observation,text,LK_SLOT_FAIL fresh seal errno=114
+lk-cpp-slots-20261005/kvm-epochs/console.log,330,field,errno,114
+lk-cpp-slots-20261005/kvm-epochs/host/manifest.json,0,json,components.length,1
+lk-cpp-slots-20261005/kvm-epochs/host/manifest.json,0,json,components[0].id,slot-fixture
+lk-cpp-slots-20261005/kvm-epochs/host/manifest.json,0,json,components[0].member_functions.length,3
+lk-cpp-slots-20261005/kvm-epochs/host/manifest.json,0,json,components[0].member_functions[0],lk_slot_first
+lk-cpp-slots-20261005/kvm-epochs/host/manifest.json,0,json,components[0].member_functions[1],lk_slot_second
+lk-cpp-slots-20261005/kvm-epochs/host/manifest.json,0,json,components[0].member_functions[2],s_slot_mix
+lk-cpp-slots-20261005/kvm-epochs/host/manifest.json,0,json,components[0].exports.length,2
+lk-cpp-slots-20261005/kvm-epochs/host/manifest.json,0,json,components[0].exports[0].symbol,lk_slot_first
+lk-cpp-slots-20261005/kvm-epochs/host/manifest.json,0,json,components[0].exports[1].symbol,lk_slot_second
+lk-cpp-slots-20261005/kvm-epochs/host/manifest.json,0,json,components[0].imports.length,0
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,rows,5
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,columns.length,4
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,columns[0],function
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,columns[2],entry_users
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,columns[3],policy
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[2][0],lk_slot_first
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[3].length,4
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[3][0],lk_slot_second
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[3][1],1
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[3][2],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[3][3],global
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[4].length,4
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[4][0],s_slot_mix
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[4][1],2
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[4][2],"ebpfos_entry_2a44c3a98004,ebpfos_entry_aca55e58c9d0"
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,small_rows[4][3],global
+lk-cpp-slots-20261005/kvm-epochs/host/lk_slot_first-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/0.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-entry.bc"
+lk-cpp-slots-20261005/kvm-epochs/host/lk_slot_first-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/kvm-epochs/host/lk_slot_first-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/kvm-epochs/host/lk_slot_first-entry.log,2,observation,text,"{""lk_slot_first"":{""arguments"":[""i64""],""btf_func"":8,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/kvm-epochs/host/lk_slot_second-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-slot.bc"
+lk-cpp-slots-20261005/kvm-epochs/host/lk_slot_second-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/kvm-epochs/host/lk_slot_second-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/kvm-epochs/host/s_slot_mix-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/1.bc -o /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-entry.bc"
+lk-cpp-slots-20261005/kvm-epochs/host/s_slot_mix-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/kvm-epochs/host/s_slot_mix-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/kvm-epochs/host/s_slot_mix-entry.log,2,observation,text,"{""s_slot_mix"":{""arguments"":[""i64""],""btf_func"":10,""btf_proto"":9,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":8}}"
+lk-cpp-slots-20261005/kvm-epochs/host/lk_slot_second-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/2.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-entry.bc"
+lk-cpp-slots-20261005/kvm-epochs/host/lk_slot_second-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/kvm-epochs/host/lk_slot_second-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/kvm-epochs/host/lk_slot_second-entry.log,2,observation,text,"{""lk_slot_second"":{""arguments"":[""i64""],""btf_func"":11,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,rows,2
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,columns[0],symbol
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,columns[1],entry
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,columns[2],policy
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,small_rows.length,2
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,small_rows[0][0],lk_slot_first
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,small_rows[0][1],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,small_rows[1][0],lk_slot_second
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,small_rows[1][1],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,small_rows[1][2],global
+lk-cpp-slots-20261005/kvm-epochs/host/lk_slot_first-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-slot.bc"
+lk-cpp-slots-20261005/kvm-epochs/host/lk_slot_first-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/kvm-epochs/host/lk_slot_first-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/kvm-epochs/host/host.json,0,json,programs_in_object,2
+lk-cpp-slots-20261005/kvm-epochs/host/host.json,0,json,license,GPL
+lk-cpp-slots-20261005/kvm-epochs/host/host.json,0,json,admitted,null
+lk-cpp-slots-20261005/kvm-epochs/host/host.json,0,json,executed,null
+lk-cpp-slots-20261005/kvm-epochs/host/host.json,0,json,composed_busybox,null
+lk-cpp-slots-20261005/kvm-epochs/host/s_slot_mix-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-slot.bc"
+lk-cpp-slots-20261005/kvm-epochs/host/s_slot_mix-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/kvm-epochs/host/s_slot_mix-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,rows,5
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,columns[0],caller
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,columns[1],callee
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,columns[2],kind
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,counts.kind.compiled_direct,4
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,counts.kind.indirect_or_machine,1
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[0][0],lk_slot_first
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[0][1],s_slot_mix
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[1][1],lk_slot_first
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[2][0],lk_slot_second
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[2][1],s_slot_mix
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[3][0],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[3][1],lk_slot_second
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[4].length,3
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[4][0],s_slot_mix
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[4][1],?
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,small_rows[4][2],indirect_or_machine
+lk-cpp-slots-20261005/kvm-epochs/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-cpp-slots-20261005/kvm-epochs/host-control.log,3,observation,text,"LK_CPP_SLOTS_HOST_PASS two real context entries, GPL license, one member set; no KVM admission claim"
+lk-cpp-slots-20261005/kvm/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #41 SMP PREEMPT Mon Oct  5 04:27:57 UTC 2026"
+lk-cpp-slots-20261005/kvm/console.log,171,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-cpp-slots-20261005/kvm/console.log,173,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-cpp-slots-20261005/kvm/console.log,203,observation,text,libbpf: BTF loading error: -EINVAL
+lk-cpp-slots-20261005/kvm/console.log,228,observation,text,[8] FUNC ebpfos_entry_2a44c3a98004 type_id=5 Invalid arg#1
+lk-cpp-slots-20261005/kvm/console.log,228,field,type_id,5
+lk-cpp-slots-20261005/kvm/console.log,231,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+lk-cpp-slots-20261005/kvm/console.log,233,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-cpp-slots-20261005/kvm/console.log,237,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-cpp-slots-20261005/kvm/console.log,241,observation,text,LK_SLOT_FAIL function info errno=14
+lk-cpp-slots-20261005/kvm/console.log,241,field,errno,14
+lk-cpp-slots-20261005/kvm/host/manifest.json,0,json,components.length,1
+lk-cpp-slots-20261005/kvm/host/manifest.json,0,json,components[0].id,slot-fixture
+lk-cpp-slots-20261005/kvm/host/manifest.json,0,json,components[0].member_functions.length,3
+lk-cpp-slots-20261005/kvm/host/manifest.json,0,json,components[0].member_functions[0],lk_slot_first
+lk-cpp-slots-20261005/kvm/host/manifest.json,0,json,components[0].member_functions[1],lk_slot_second
+lk-cpp-slots-20261005/kvm/host/manifest.json,0,json,components[0].member_functions[2],s_slot_mix
+lk-cpp-slots-20261005/kvm/host/manifest.json,0,json,components[0].exports.length,2
+lk-cpp-slots-20261005/kvm/host/manifest.json,0,json,components[0].exports[0].symbol,lk_slot_first
+lk-cpp-slots-20261005/kvm/host/manifest.json,0,json,components[0].exports[1].symbol,lk_slot_second
+lk-cpp-slots-20261005/kvm/host/manifest.json,0,json,components[0].imports.length,0
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,rows,5
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,columns.length,4
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,columns[0],function
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,columns[2],entry_users
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,columns[3],policy
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[2][0],lk_slot_first
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[3].length,4
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[3][0],lk_slot_second
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[3][1],1
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[3][2],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[3][3],global
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[4].length,4
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[4][0],s_slot_mix
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[4][1],2
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[4][2],"ebpfos_entry_2a44c3a98004,ebpfos_entry_aca55e58c9d0"
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,small_rows[4][3],global
+lk-cpp-slots-20261005/kvm/host/lk_slot_first-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/0.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-entry.bc"
+lk-cpp-slots-20261005/kvm/host/lk_slot_first-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/kvm/host/lk_slot_first-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/kvm/host/lk_slot_first-entry.log,2,observation,text,"{""lk_slot_first"":{""arguments"":[""i64""],""btf_func"":8,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/kvm/host/lk_slot_second-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-slot.bc"
+lk-cpp-slots-20261005/kvm/host/lk_slot_second-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/kvm/host/lk_slot_second-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/kvm/host/s_slot_mix-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/1.bc -o /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-entry.bc"
+lk-cpp-slots-20261005/kvm/host/s_slot_mix-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/kvm/host/s_slot_mix-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/kvm/host/s_slot_mix-entry.log,2,observation,text,"{""s_slot_mix"":{""arguments"":[""i64""],""btf_func"":10,""btf_proto"":9,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":8}}"
+lk-cpp-slots-20261005/kvm/host/lk_slot_second-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/2.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-entry.bc"
+lk-cpp-slots-20261005/kvm/host/lk_slot_second-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/kvm/host/lk_slot_second-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/kvm/host/lk_slot_second-entry.log,2,observation,text,"{""lk_slot_second"":{""arguments"":[""i64""],""btf_func"":11,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,rows,2
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,columns[0],symbol
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,columns[1],entry
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,columns[2],policy
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,small_rows.length,2
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,small_rows[0][0],lk_slot_first
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,small_rows[0][1],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,small_rows[1][0],lk_slot_second
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,small_rows[1][1],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,small_rows[1][2],global
+lk-cpp-slots-20261005/kvm/host/lk_slot_first-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-slot.bc"
+lk-cpp-slots-20261005/kvm/host/lk_slot_first-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/kvm/host/lk_slot_first-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/kvm/host/host.json,0,json,programs_in_object,2
+lk-cpp-slots-20261005/kvm/host/host.json,0,json,license,GPL
+lk-cpp-slots-20261005/kvm/host/host.json,0,json,admitted,null
+lk-cpp-slots-20261005/kvm/host/host.json,0,json,executed,null
+lk-cpp-slots-20261005/kvm/host/host.json,0,json,composed_busybox,null
+lk-cpp-slots-20261005/kvm/host/s_slot_mix-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-slot.bc"
+lk-cpp-slots-20261005/kvm/host/s_slot_mix-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/kvm/host/s_slot_mix-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,rows,5
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,columns[0],caller
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,columns[1],callee
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,columns[2],kind
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,counts.kind.compiled_direct,4
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,counts.kind.indirect_or_machine,1
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[0][0],lk_slot_first
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[0][1],s_slot_mix
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[1][1],lk_slot_first
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[2][0],lk_slot_second
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[2][1],s_slot_mix
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[3][0],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[3][1],lk_slot_second
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[4].length,3
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[4][0],s_slot_mix
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[4][1],?
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,small_rows[4][2],indirect_or_machine
+lk-cpp-slots-20261005/kvm/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-cpp-slots-20261005/kvm/host-control.log,3,observation,text,"LK_CPP_SLOTS_HOST_PASS two real context entries, GPL license, one member set; no KVM admission claim"
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,rows,5
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,columns.length,4
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,columns[0],function
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,columns[2],entry_users
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,columns[3],policy
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[2][0],lk_slot_first
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[3].length,4
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[3][0],lk_slot_second
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[3][1],1
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[3][2],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[3][3],global
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[4].length,4
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[4][0],s_slot_mix
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[4][1],2
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[4][2],"ebpfos_entry_2a44c3a98004,ebpfos_entry_aca55e58c9d0"
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,small_rows[4][3],global
+lk-cpp-slots-20261005/host-before/lk_slot_first-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/0.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-entry.bc"
+lk-cpp-slots-20261005/host-before/lk_slot_first-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/host-before/lk_slot_first-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/host-before/lk_slot_first-entry.log,2,observation,text,"{""lk_slot_first"":{""arguments"":[""i64""],""btf_func"":8,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/host-before/lk_slot_second-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-slot.bc"
+lk-cpp-slots-20261005/host-before/lk_slot_second-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/host-before/lk_slot_second-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/host-before/s_slot_mix-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/1.bc -o /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-entry.bc"
+lk-cpp-slots-20261005/host-before/s_slot_mix-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/host-before/s_slot_mix-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/host-before/s_slot_mix-entry.log,2,observation,text,"{""s_slot_mix"":{""arguments"":[""i64""],""btf_func"":10,""btf_proto"":9,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":8}}"
+lk-cpp-slots-20261005/host-before/lk_slot_second-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/2.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-entry.bc"
+lk-cpp-slots-20261005/host-before/lk_slot_second-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/host-before/lk_slot_second-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/host-before/lk_slot_second-entry.log,2,observation,text,"{""lk_slot_second"":{""arguments"":[""i64""],""btf_func"":11,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,rows,2
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,columns[0],symbol
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,columns[1],entry
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,columns[2],policy
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,small_rows.length,2
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,small_rows[0][0],lk_slot_first
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,small_rows[0][1],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,small_rows[1][0],lk_slot_second
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,small_rows[1][1],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,small_rows[1][2],global
+lk-cpp-slots-20261005/host-before/lk_slot_first-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-slot.bc"
+lk-cpp-slots-20261005/host-before/lk_slot_first-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/host-before/lk_slot_first-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/host-before/host.json,0,json,programs_in_object,2
+lk-cpp-slots-20261005/host-before/host.json,0,json,license,null
+lk-cpp-slots-20261005/host-before/host.json,0,json,admitted,null
+lk-cpp-slots-20261005/host-before/host.json,0,json,executed,null
+lk-cpp-slots-20261005/host-before/host.json,0,json,composed_busybox,null
+lk-cpp-slots-20261005/host-before/s_slot_mix-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-slot.bc"
+lk-cpp-slots-20261005/host-before/s_slot_mix-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/host-before/s_slot_mix-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,rows,5
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,columns[0],caller
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,columns[1],callee
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,columns[2],kind
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,counts.kind.compiled_direct,4
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,counts.kind.indirect_or_machine,1
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[0][0],lk_slot_first
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[0][1],s_slot_mix
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[1][1],lk_slot_first
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[2][0],lk_slot_second
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[2][1],s_slot_mix
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[3][0],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[3][1],lk_slot_second
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[4].length,3
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[4][0],s_slot_mix
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[4][1],?
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,small_rows[4][2],indirect_or_machine
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,rows,3
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,columns.length,2
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,columns[0],function
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,columns[1],unit
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,small_rows.length,3
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,small_rows[0].length,2
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,small_rows[0][0],first
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,small_rows[0][1],context.bc
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,small_rows[1].length,2
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,small_rows[1][0],shared
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,small_rows[1][1],shared.bc
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,small_rows[2].length,2
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,small_rows[2][0],second
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,small_rows[2][1],second.bc
+lk-cpp-slots-20261005/unit-regression/manifest.json,0,json,components.length,1
+lk-cpp-slots-20261005/unit-regression/manifest.json,0,json,components[0].id,selected
+lk-cpp-slots-20261005/unit-regression/manifest.json,0,json,components[0].member_functions.length,3
+lk-cpp-slots-20261005/unit-regression/manifest.json,0,json,components[0].member_functions[0],first
+lk-cpp-slots-20261005/unit-regression/manifest.json,0,json,components[0].member_functions[1],second
+lk-cpp-slots-20261005/unit-regression/manifest.json,0,json,components[0].member_functions[2],shared
+lk-cpp-slots-20261005/unit-regression/manifest.json,0,json,components[0].exports.length,1
+lk-cpp-slots-20261005/unit-regression/manifest.json,0,json,components[0].exports[0].symbol,first
+lk-cpp-slots-20261005/unit-regression/manifest.json,0,json,components[0].imports.length,0
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,rows,5
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,columns.length,4
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,columns[0],function
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,columns[2],entry_users
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,columns[3],policy
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[0][0],ebpfos_entry_16367aacb67a
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[0][2],ebpfos_entry_16367aacb67a
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[1][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[2][0],first
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[2][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[3].length,4
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[3][0],second
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[3][1],1
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[3][2],ebpfos_entry_16367aacb67a
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[3][3],global
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[4].length,4
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[4][0],shared
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[4][1],2
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[4][2],"ebpfos_entry_16367aacb67a,ebpfos_entry_a7937b64b8ca"
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,small_rows[4][3],global
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,rows,3
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,columns.length,4
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,columns[0],function
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,columns[2],entry_users
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,columns[3],policy
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows.length,3
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows[1][0],first
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows[2][0],shared
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,rows,4
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,columns.length,2
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,columns[0],column_1
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,columns[1],column_2
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,header_recognized,false
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,schema_known,false
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,schema_source,unknown
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,small_rows.length,4
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,small_rows[0].length,2
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,small_rows[0][0],first
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,small_rows[0][1],1000
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,small_rows[1].length,2
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,small_rows[1][0],second
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,small_rows[1][1],2000
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,small_rows[2].length,2
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,small_rows[2][0],shared
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,small_rows[2][1],3000
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,small_rows[3].length,2
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,small_rows[3][0],unrelated
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,small_rows[3][1],4000
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,rows,5
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,columns[0],caller
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,columns[1],callee
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,columns[2],kind
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,counts.kind.compiled_direct,5
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[1][0],first
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[2][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[2][1],first
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[3][0],second
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[3][1],shared
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[4].length,3
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[4][0],ebpfos_entry_16367aacb67a
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[4][1],second
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,rows,1
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,columns[0],symbol
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,columns[1],entry
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,columns[2],policy
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,small_rows.length,1
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,small_rows[0][0],first
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,small_rows[0][1],ebpfos_entry_a7937b64b8ca
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-slots-20261005/unit-regression/controls.log,164,repeated_observation,occurrences,2
+lk-cpp-slots-20261005/unit-regression/controls.log,164,repeated_observation,last_source_line,167
+lk-cpp-slots-20261005/unit-regression/controls.log,20,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-cpp-units-9vkgd7sk/cut/units/0.bc -o /tmp/lk-cpp-units-9vkgd7sk/first.bc"
+lk-cpp-slots-20261005/unit-regression/controls.log,20,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/unit-regression/controls.log,20,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/unit-regression/controls.log,21,observation,text,"{""first"":{""arguments"":[""i64""],""btf_func"":3,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/unit-regression/controls.log,23,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-cpp-units-9vkgd7sk/cut/units/1.bc -o /tmp/lk-cpp-units-9vkgd7sk/shared.bc"
+lk-cpp-slots-20261005/unit-regression/controls.log,23,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/unit-regression/controls.log,23,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/unit-regression/controls.log,24,observation,text,"{""shared"":{""arguments"":[""i64""],""btf_func"":4,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":8}}"
+lk-cpp-slots-20261005/unit-regression/controls.log,26,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-cpp-units-9vkgd7sk/cut/units/2.bc -o /tmp/lk-cpp-units-9vkgd7sk/second.bc"
+lk-cpp-slots-20261005/unit-regression/controls.log,26,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/unit-regression/controls.log,26,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/unit-regression/controls.log,27,observation,text,"{""second"":{""arguments"":[""i64""],""btf_func"":5,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/unit-regression/controls.log,100,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-slots-20261005/unit-regression/controls.log,101,observation,text,"!8 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-slots-20261005/unit-regression/controls.log,103,observation,text,"!10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-slots-20261005/unit-regression/controls.log,104,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-slots-20261005/unit-regression/controls.log,164,observation,text,component member address identity mismatch or unavailable: shared
+lk-cpp-slots-20261005/unit-regression/controls.log,172,observation,text,component unit ABI mismatch: shared
+lk-cpp-slots-20261005/unit-regression/controls.log,242,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-slots-20261005/unit-regression/controls.log,244,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-slots-20261005/unit-regression/controls.log,245,observation,text,"!3 = distinct !DICompileUnit(language: DW_LANG_C11, file: !4, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !5, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-slots-20261005/unit-regression/controls.log,257,observation,text,"!15 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,rows,2
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,columns[0],symbol
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,columns[1],entry
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,columns[2],policy
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,small_rows.length,2
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,small_rows[0][0],second
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,small_rows[0][1],ebpfos_entry_16367aacb67a
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,small_rows[1][0],first
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,small_rows[1][1],ebpfos_entry_a7937b64b8ca
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,small_rows[1][2],global
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,rows,4
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,columns[0],caller
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,columns[1],callee
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,columns[2],kind
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,counts.kind.compiled_direct,4
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows.length,4
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[1][0],first
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[2][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[2][1],first
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[3][0],second
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[3][1],shared
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-slots-20261005/kvm-fixed/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #42 SMP PREEMPT Mon Oct  5 04:41:15 UTC 2026"
+lk-cpp-slots-20261005/kvm-fixed/console.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-cpp-slots-20261005/kvm-fixed/console.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-cpp-slots-20261005/kvm-fixed/console.log,202,observation,text,libbpf: BTF loading error: -EINVAL
+lk-cpp-slots-20261005/kvm-fixed/console.log,227,observation,text,[8] FUNC ebpfos_entry_2a44c3a98004 type_id=5 Invalid arg#1
+lk-cpp-slots-20261005/kvm-fixed/console.log,227,field,type_id,5
+lk-cpp-slots-20261005/kvm-fixed/console.log,230,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+lk-cpp-slots-20261005/kvm-fixed/console.log,232,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-cpp-slots-20261005/kvm-fixed/console.log,236,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-cpp-slots-20261005/kvm-fixed/console.log,240,observation,text,LK_SLOT_FAIL kernel accepted member BTF errno=22
+lk-cpp-slots-20261005/kvm-fixed/console.log,240,field,errno,22
+lk-cpp-slots-20261005/kvm-fixed/host/manifest.json,0,json,components.length,1
+lk-cpp-slots-20261005/kvm-fixed/host/manifest.json,0,json,components[0].id,slot-fixture
+lk-cpp-slots-20261005/kvm-fixed/host/manifest.json,0,json,components[0].member_functions.length,3
+lk-cpp-slots-20261005/kvm-fixed/host/manifest.json,0,json,components[0].member_functions[0],lk_slot_first
+lk-cpp-slots-20261005/kvm-fixed/host/manifest.json,0,json,components[0].member_functions[1],lk_slot_second
+lk-cpp-slots-20261005/kvm-fixed/host/manifest.json,0,json,components[0].member_functions[2],s_slot_mix
+lk-cpp-slots-20261005/kvm-fixed/host/manifest.json,0,json,components[0].exports.length,2
+lk-cpp-slots-20261005/kvm-fixed/host/manifest.json,0,json,components[0].exports[0].symbol,lk_slot_first
+lk-cpp-slots-20261005/kvm-fixed/host/manifest.json,0,json,components[0].exports[1].symbol,lk_slot_second
+lk-cpp-slots-20261005/kvm-fixed/host/manifest.json,0,json,components[0].imports.length,0
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,rows,5
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,columns.length,4
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,columns[0],function
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,columns[2],entry_users
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,columns[3],policy
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[2][0],lk_slot_first
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[3].length,4
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[3][0],lk_slot_second
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[3][1],1
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[3][2],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[3][3],global
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[4].length,4
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[4][0],s_slot_mix
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[4][1],2
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[4][2],"ebpfos_entry_2a44c3a98004,ebpfos_entry_aca55e58c9d0"
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,small_rows[4][3],global
+lk-cpp-slots-20261005/kvm-fixed/host/lk_slot_first-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/0.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-entry.bc"
+lk-cpp-slots-20261005/kvm-fixed/host/lk_slot_first-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/kvm-fixed/host/lk_slot_first-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/kvm-fixed/host/lk_slot_first-entry.log,2,observation,text,"{""lk_slot_first"":{""arguments"":[""i64""],""btf_func"":8,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/kvm-fixed/host/lk_slot_second-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-slot.bc"
+lk-cpp-slots-20261005/kvm-fixed/host/lk_slot_second-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/kvm-fixed/host/lk_slot_second-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/kvm-fixed/host/s_slot_mix-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/1.bc -o /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-entry.bc"
+lk-cpp-slots-20261005/kvm-fixed/host/s_slot_mix-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/kvm-fixed/host/s_slot_mix-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/kvm-fixed/host/s_slot_mix-entry.log,2,observation,text,"{""s_slot_mix"":{""arguments"":[""i64""],""btf_func"":10,""btf_proto"":9,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":8}}"
+lk-cpp-slots-20261005/kvm-fixed/host/lk_slot_second-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/slots/cut/units/2.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_second-entry.bc"
+lk-cpp-slots-20261005/kvm-fixed/host/lk_slot_second-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-slots-20261005/kvm-fixed/host/lk_slot_second-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-slots-20261005/kvm-fixed/host/lk_slot_second-entry.log,2,observation,text,"{""lk_slot_second"":{""arguments"":[""i64""],""btf_func"":11,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,rows,2
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,columns[0],symbol
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,columns[1],entry
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,columns[2],policy
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,small_rows.length,2
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,small_rows[0][0],lk_slot_first
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,small_rows[0][1],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,small_rows[1][0],lk_slot_second
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,small_rows[1][1],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,small_rows[1][2],global
+lk-cpp-slots-20261005/kvm-fixed/host/lk_slot_first-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/lk_slot_first-slot.bc"
+lk-cpp-slots-20261005/kvm-fixed/host/lk_slot_first-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/kvm-fixed/host/lk_slot_first-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/kvm-fixed/host/host.json,0,json,programs_in_object,2
+lk-cpp-slots-20261005/kvm-fixed/host/host.json,0,json,license,GPL
+lk-cpp-slots-20261005/kvm-fixed/host/host.json,0,json,admitted,null
+lk-cpp-slots-20261005/kvm-fixed/host/host.json,0,json,executed,null
+lk-cpp-slots-20261005/kvm-fixed/host/host.json,0,json,composed_busybox,null
+lk-cpp-slots-20261005/kvm-fixed/host/s_slot_mix-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-entry.bc -o /workspaces/repository/.build/lk-component-linker/slots/s_slot_mix-slot.bc"
+lk-cpp-slots-20261005/kvm-fixed/host/s_slot_mix-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_slot.so
+lk-cpp-slots-20261005/kvm-fixed/host/s_slot_mix-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,rows,5
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,columns.length,3
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,columns[0],caller
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,columns[1],callee
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,columns[2],kind
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,malformed_rows,0
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,schema_known,true
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,schema_source,named header
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,counts.kind.compiled_direct,4
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,counts.kind.indirect_or_machine,1
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,outcomes.length,0
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows.length,5
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[0][0],lk_slot_first
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[0][1],s_slot_mix
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_2a44c3a98004
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[1][1],lk_slot_first
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[2][0],lk_slot_second
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[2][1],s_slot_mix
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[3][0],ebpfos_entry_aca55e58c9d0
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[3][1],lk_slot_second
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[4].length,3
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[4][0],s_slot_mix
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[4][1],?
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,small_rows[4][2],indirect_or_machine
+lk-cpp-slots-20261005/kvm-fixed/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-cpp-slots-20261005/kvm-fixed/host-control.log,3,observation,text,"LK_CPP_SLOTS_HOST_PASS two real context entries, GPL license, one member set; no KVM admission claim"

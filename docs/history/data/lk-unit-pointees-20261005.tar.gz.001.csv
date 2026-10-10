@@ -1,0 +1,910 @@
+member,line_in_preview,record,key,value
+lk-unit-pointees-20261005/context/byvalue-publication.json,0,json,byvalue.argument_words,8
+lk-unit-pointees-20261005/context/byvalue-publication.json,0,json,byvalue.attach_btf_id,9
+lk-unit-pointees-20261005/context/byvalue-publication.json,0,json,byvalue.entry,ebpfos_program
+lk-unit-pointees-20261005/context/byvalue-publication.json,0,json,byvalue.entry_mode,typed-native-context
+lk-unit-pointees-20261005/context/byvalue-publication.json,0,json,byvalue.expected_attach_type,24
+lk-unit-pointees-20261005/context/byvalue-publication.json,0,json,byvalue.program_type,26
+lk-unit-pointees-20261005/context/byvalue-publication.json,0,json,byvalue.role,9
+lk-unit-pointees-20261005/context/byvalue-publication.json,0,json,byvalue.source,byvalue
+lk-unit-pointees-20261005/context/byvalue-publication.json,0,json,byvalue.typed_entry,
+lk-unit-pointees-20261005/context/calls.tsv,0,json,rows,5
+lk-unit-pointees-20261005/context/calls.tsv,0,json,columns.length,3
+lk-unit-pointees-20261005/context/calls.tsv,0,json,columns[0],caller
+lk-unit-pointees-20261005/context/calls.tsv,0,json,columns[1],callee
+lk-unit-pointees-20261005/context/calls.tsv,0,json,columns[2],kind
+lk-unit-pointees-20261005/context/calls.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/context/calls.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/context/calls.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/context/calls.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/context/calls.tsv,0,json,counts.kind.import_boundary,2
+lk-unit-pointees-20261005/context/calls.tsv,0,json,counts.kind.compiled_direct,3
+lk-unit-pointees-20261005/context/calls.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows.length,5
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[0].length,3
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[0][0],ebpfos_entry_746b11a7e3bd
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[0][1],bpf_ebpfos_component_result
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[1].length,3
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_da3a456ba70b
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[1][1],scalar
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[2].length,3
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[2][0],ebpfos_program_da3a456ba70b
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[2][1],ebpfos_entry_da3a456ba70b
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[3].length,3
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[3][0],ebpfos_entry_0abaa40b1043
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[3][1],wide
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[4].length,3
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[4][0],ebpfos_entry_0abaa40b1043
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[4][1],bpf_ebpfos_component_result
+lk-unit-pointees-20261005/context/calls.tsv,0,json,small_rows[4][2],import_boundary
+lk-unit-pointees-20261005/context/commands.log,2,repeated_observation,occurrences,20
+lk-unit-pointees-20261005/context/commands.log,2,repeated_observation,last_source_line,57
+lk-unit-pointees-20261005/context/commands.log,40,repeated_observation,occurrences,5
+lk-unit-pointees-20261005/context/commands.log,40,repeated_observation,last_source_line,58
+lk-unit-pointees-20261005/context/commands.log,41,repeated_observation,occurrences,2
+lk-unit-pointees-20261005/context/commands.log,41,repeated_observation,last_source_line,59
+lk-unit-pointees-20261005/context/commands.log,42,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/context/commands.log,42,repeated_observation,last_source_line,60
+lk-unit-pointees-20261005/context/commands.log,43,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/context/commands.log,43,repeated_observation,last_source_line,61
+lk-unit-pointees-20261005/context/commands.log,1,observation,text,COMMAND clang -O1 -g -emit-llvm -c /workspaces/repository/.build/lk-component-linker/host-test/source.c -o /workspaces/repository/.build/lk-component-linker/host-test/source.bc
+lk-unit-pointees-20261005/context/commands.log,3,observation,text,COMMAND clang -O1 -g -c /workspaces/repository/.build/lk-component-linker/host-test/source.c -o /workspaces/repository/.build/lk-component-linker/host-test/image.o
+lk-unit-pointees-20261005/context/commands.log,5,observation,text,COMMAND pahole -J /workspaces/repository/.build/lk-component-linker/host-test/image.o
+lk-unit-pointees-20261005/context/commands.log,7,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/.build/lk-component-linker/host-test/image.o --out /workspaces/repository/.build/lk-component-linker/host-test/types.json
+lk-unit-pointees-20261005/context/commands.log,8,observation,text,BTF_TYPES 1 BTF_FUNCTIONS 3
+lk-unit-pointees-20261005/context/commands.log,10,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/host-test/source.bc -o /workspaces/repository/.build/lk-component-linker/host-test/wide.bc"
+lk-unit-pointees-20261005/context/commands.log,10,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-unit-pointees-20261005/context/commands.log,10,field,passes,"ebpfos-route-entry,verify"
+lk-unit-pointees-20261005/context/commands.log,11,observation,text,"{""wide"":{""arguments"":[""i8"",""i16"",""i64"",""i64"",""i64"",""i64""],""btf_func"":7,""btf_proto"":6,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-unit-pointees-20261005/context/commands.log,13,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/host-test/wide.bc -o /workspaces/repository/.build/lk-component-linker/host-test/wide.bc"
+lk-unit-pointees-20261005/context/commands.log,13,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-unit-pointees-20261005/context/commands.log,13,field,passes,"ebpfos-route-publish-entry,verify"
+lk-unit-pointees-20261005/context/commands.log,14,observation,text,"{""wide"":{""argument_words"":6,""attach_btf_id"":7,""entry"":""ebpfos_program"",""entry_mode"":""typed-native-context"",""expected_attach_type"":24,""program_type"":26,""role"":7,""source"":""wide"",""typed_entry"":""""}}"
+lk-unit-pointees-20261005/context/commands.log,16,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/host-test/source.bc -o /workspaces/repository/.build/lk-component-linker/host-test/byvalue.bc"
+lk-unit-pointees-20261005/context/commands.log,16,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-unit-pointees-20261005/context/commands.log,16,field,passes,"ebpfos-route-entry,verify"
+lk-unit-pointees-20261005/context/commands.log,17,observation,text,"{""byvalue"":{""arguments"":[""i64"",""i64"",""i64"",""i64"",""i64"",""ptr"",""i64""],""btf_func"":9,""btf_proto"":8,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-unit-pointees-20261005/context/commands.log,19,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/host-test/byvalue.bc -o /workspaces/repository/.build/lk-component-linker/host-test/byvalue.bc"
+lk-unit-pointees-20261005/context/commands.log,19,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-unit-pointees-20261005/context/commands.log,19,field,passes,"ebpfos-route-publish-entry,verify"
+lk-unit-pointees-20261005/context/commands.log,20,observation,text,"{""byvalue"":{""argument_words"":8,""attach_btf_id"":9,""entry"":""ebpfos_program"",""entry_mode"":""typed-native-context"",""expected_attach_type"":24,""program_type"":26,""role"":9,""source"":""byvalue"",""typed_entry"":""""}}"
+lk-unit-pointees-20261005/context/commands.log,22,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/host-test/source.bc -o /workspaces/repository/.build/lk-component-linker/host-test/scalar.bc"
+lk-unit-pointees-20261005/context/commands.log,22,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-unit-pointees-20261005/context/commands.log,22,field,passes,"ebpfos-route-entry,verify"
+lk-unit-pointees-20261005/context/commands.log,23,observation,text,"{""scalar"":{""arguments"":[""i64""],""btf_func"":11,""btf_proto"":10,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-unit-pointees-20261005/context/commands.log,25,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/host-test/scalar.bc -o /workspaces/repository/.build/lk-component-linker/host-test/scalar.bc"
+lk-unit-pointees-20261005/context/commands.log,25,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-unit-pointees-20261005/context/commands.log,25,field,passes,"ebpfos-route-publish-entry,verify"
+lk-unit-pointees-20261005/context/commands.log,26,observation,text,"{""scalar"":{""argument_words"":1,""attach_btf_id"":11,""entry"":""ebpfos_program"",""entry_mode"":""typed-export"",""expected_attach_type"":24,""program_type"":26,""role"":11,""source"":""scalar"",""typed_entry"":""ebpfos_function_entry""}}"
+lk-unit-pointees-20261005/context/commands.log,28,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/host-test/manifest.json --component selected --units /workspaces/repository/.build/lk-component-linker/host-test/units.tsv --compiled-entries --out /workspaces/repository/.build/lk-component-linker/host-test/linked.bc --graph /workspaces/repository/results/lk-unit-pointees-20261005/context/calls.tsv --layout /workspaces/repository/results/lk-unit-pointees-20261005/context/layout.tsv --entry-pairs-out /workspaces/repository/results/lk-unit-pointees-20261005/context/pairs.tsv --public-api-out /workspaces/repository/results/lk-unit-pointees-20261005/context/public-api.tsv
+lk-unit-pointees-20261005/context/commands.log,29,observation,text,LK_SCOPE_JOINS instances=0 analysis=explicit-kfunc-placement-only
+lk-unit-pointees-20261005/context/commands.log,29,field,instances,0
+lk-unit-pointees-20261005/context/commands.log,29,field,analysis,explicit-kfunc-placement-only
+lk-unit-pointees-20261005/context/commands.log,31,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/r-de109-route/compiler/abi.so -passes=ebpfos-pack-defined-return,ebpfos-pack-defined-abi,internalize,globaldce,verify -internalize-public-api-list=ebpfos_entry_0abaa40b1043,ebpfos_entry_746b11a7e3bd,ebpfos_entry_da3a456ba70b,ebpfos_entry_license,ebpfos_program_da3a456ba70b,scalar /workspaces/repository/.build/lk-component-linker/host-test/linked.bc -o /workspaces/repository/.build/lk-component-linker/host-test/final.bc"
+lk-unit-pointees-20261005/context/commands.log,31,field,load-pass-plugin,/workspaces/repository/.build/r-de109-route/compiler/abi.so
+lk-unit-pointees-20261005/context/commands.log,31,field,passes,"ebpfos-pack-defined-return,ebpfos-pack-defined-abi,internalize,globaldce,verify"
+lk-unit-pointees-20261005/context/commands.log,31,field,internalize-public-api-list,"ebpfos_entry_0abaa40b1043,ebpfos_entry_746b11a7e3bd,ebpfos_entry_da3a456ba70b,ebpfos_entry_license,ebpfos_program_da3a456ba70b,scalar"
+lk-unit-pointees-20261005/context/commands.log,32,observation,text,EBPFOS_ARGUMENT_FRAME_TYPES	wide	6
+lk-unit-pointees-20261005/context/commands.log,34,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/host-test/final.bc -o /workspaces/repository/.build/lk-component-linker/host-test/final.bc"
+lk-unit-pointees-20261005/context/commands.log,34,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-unit-pointees-20261005/context/commands.log,34,field,passes,"ebpfos-component-subprograms,verify"
+lk-unit-pointees-20261005/context/commands.log,36,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-validate-entry,verify /workspaces/repository/.build/lk-component-linker/host-test/final.bc -disable-output"
+lk-unit-pointees-20261005/context/commands.log,36,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-unit-pointees-20261005/context/commands.log,36,field,passes,"ebpfos-route-validate-entry,verify"
+lk-unit-pointees-20261005/context/commands.log,38,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/host-test/final.bc -o /workspaces/repository/.build/lk-component-linker/host-test/linked.o
+lk-unit-pointees-20261005/context/commands.log,38,field,mtriple,bpf
+lk-unit-pointees-20261005/context/commands.log,38,field,mcpu,v3
+lk-unit-pointees-20261005/context/commands.log,38,field,filetype,obj
+lk-unit-pointees-20261005/context/commands.log,40,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/host-test/manifest.json --component selected --linked-object /workspaces/repository/.build/lk-component-linker/host-test/linked.o --entry-pairs /workspaces/repository/results/lk-unit-pointees-20261005/context/pairs.tsv --image-btf /workspaces/repository/.build/lk-component-linker/host-test/image.o --plan-out /workspaces/repository/results/lk-unit-pointees-20261005/context/object-plan.json
+lk-unit-pointees-20261005/context/commands.log,41,observation,text,"{""ambiguous"":0,""cohort"":0,""per_function_admitted"":0,""per_function_compiled"":0,""selected_component_candidates"":0,""unassigned"":0,""uniquely_assigned"":0}"
+lk-unit-pointees-20261005/context/commands.log,42,observation,text,libbpf: elf: skipping unrecognized data section(25) .eh_frame
+lk-unit-pointees-20261005/context/commands.log,43,observation,text,libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+lk-unit-pointees-20261005/context/commands.log,45,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/host-test/final.bc /workspaces/repository/.build/lk-component-linker/host-test/capture.c -o /workspaces/repository/.build/lk-component-linker/host-test/linked.so
+lk-unit-pointees-20261005/context/commands.log,48,observation,text,invalid or duplicate entry pair
+lk-unit-pointees-20261005/context/commands.log,53,observation,text,linked native context root ABI or attach target mismatch: wide
+lk-unit-pointees-20261005/context/commands.log,56,observation,text,linked export refused: wide: loading image BTF function type mismatch or unavailable
+lk-unit-pointees-20261005/context/layout.tsv,0,json,rows,7
+lk-unit-pointees-20261005/context/layout.tsv,0,json,columns.length,4
+lk-unit-pointees-20261005/context/layout.tsv,0,json,columns[0],function
+lk-unit-pointees-20261005/context/layout.tsv,0,json,columns[1],entry_programs
+lk-unit-pointees-20261005/context/layout.tsv,0,json,columns[2],entry_users
+lk-unit-pointees-20261005/context/layout.tsv,0,json,columns[3],policy
+lk-unit-pointees-20261005/context/layout.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/context/layout.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/context/layout.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/context/layout.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/context/layout.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows.length,7
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[0].length,4
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[0][0],byvalue
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[0][1],1
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_746b11a7e3bd
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[0][3],inlined_entry
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[1].length,4
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_0abaa40b1043
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[1][1],1
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_0abaa40b1043
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[1][3],global
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[2].length,4
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[2][0],ebpfos_entry_746b11a7e3bd
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[2][1],1
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_746b11a7e3bd
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[2][3],global
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[3].length,4
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[3][0],ebpfos_entry_da3a456ba70b
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[3][1],1
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[3][2],ebpfos_program_da3a456ba70b
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[3][3],global
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[4].length,4
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[4][0],ebpfos_program_da3a456ba70b
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[4][1],1
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[4][2],ebpfos_program_da3a456ba70b
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[4][3],global
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[5].length,4
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[5][0],scalar
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[5][1],1
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[5][2],ebpfos_program_da3a456ba70b
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[5][3],global
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[6].length,4
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[6][0],wide
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[6][1],1
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[6][2],ebpfos_entry_0abaa40b1043
+lk-unit-pointees-20261005/context/layout.tsv,0,json,small_rows[6][3],static
+lk-unit-pointees-20261005/context/object-plan.json,0,json,bindings.length,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,components.length,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,dependency_order.length,1
+lk-unit-pointees-20261005/context/object-plan.json,0,json,dependency_order[0].components.length,1
+lk-unit-pointees-20261005/context/object-plan.json,0,json,dependency_order[0].components[0],selected
+lk-unit-pointees-20261005/context/object-plan.json,0,json,dependency_order[0].stubs_first,false
+lk-unit-pointees-20261005/context/object-plan.json,0,json,image_binding_check.accepted,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,image_binding_check.refused,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-unit-pointees-20261005/context/object-plan.json,0,json,linked_object_check.component,selected
+lk-unit-pointees-20261005/context/object-plan.json,0,json,linked_object_check.component_import_symbols.length,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,linked_object_check.component_imports,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,linked_object_check.exports,3
+lk-unit-pointees-20261005/context/object-plan.json,0,json,linked_object_check.native_context_exports,2
+lk-unit-pointees-20261005/context/object-plan.json,0,json,linked_object_check.pointer_context_exports,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,linked_object_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-unit-pointees-20261005/context/object-plan.json,0,json,native_candidates.length,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,refused_bindings.length,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,replacement_importers.selected.length,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-unit-pointees-20261005/context/object-plan.json,0,json,scope,static diagnostic
+lk-unit-pointees-20261005/context/object-plan.json,0,json,summary.ambiguous,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,summary.cohort,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,summary.per_function_admitted,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,summary.per_function_compiled,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,summary.selected_component_candidates,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,summary.unassigned,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,summary.uniquely_assigned,0
+lk-unit-pointees-20261005/context/object-plan.json,0,json,unassigned_members.length,0
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,rows,3
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,columns.length,4
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,columns[0],symbol
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,columns[1],entry
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,columns[2],typed_entry
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,columns[3],entry_mode
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows.length,3
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows[0].length,4
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows[0][0],wide
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows[0][1],ebpfos_entry_0abaa40b1043
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows[0][2],
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows[0][3],typed-native-context
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows[1].length,4
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows[1][0],byvalue
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows[1][1],ebpfos_entry_746b11a7e3bd
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows[1][2],
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows[1][3],typed-native-context
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows[2].length,4
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows[2][0],scalar
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows[2][1],ebpfos_program_da3a456ba70b
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows[2][2],ebpfos_entry_da3a456ba70b
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,small_rows[2][3],typed-export
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,rows,6
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,columns.length,2
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,columns[0],symbol
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,columns[1],kind
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,counts.kind.function,5
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,counts.kind.license,1
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows.length,6
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[0].length,2
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[0][0],ebpfos_entry_0abaa40b1043
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[0][1],function
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[1].length,2
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[1][0],ebpfos_entry_746b11a7e3bd
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[1][1],function
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[2].length,2
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[2][0],ebpfos_entry_da3a456ba70b
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[2][1],function
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[3].length,2
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[3][0],ebpfos_entry_license
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[3][1],license
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[4].length,2
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[4][0],ebpfos_program_da3a456ba70b
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[4][1],function
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[5].length,2
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[5][0],scalar
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,small_rows[5][1],function
+lk-unit-pointees-20261005/context/scalar-publication.json,0,json,scalar.argument_words,1
+lk-unit-pointees-20261005/context/scalar-publication.json,0,json,scalar.attach_btf_id,11
+lk-unit-pointees-20261005/context/scalar-publication.json,0,json,scalar.entry,ebpfos_program
+lk-unit-pointees-20261005/context/scalar-publication.json,0,json,scalar.entry_mode,typed-export
+lk-unit-pointees-20261005/context/scalar-publication.json,0,json,scalar.expected_attach_type,24
+lk-unit-pointees-20261005/context/scalar-publication.json,0,json,scalar.program_type,26
+lk-unit-pointees-20261005/context/scalar-publication.json,0,json,scalar.role,11
+lk-unit-pointees-20261005/context/scalar-publication.json,0,json,scalar.source,scalar
+lk-unit-pointees-20261005/context/scalar-publication.json,0,json,scalar.typed_entry,ebpfos_function_entry
+lk-unit-pointees-20261005/context/summary.json,0,json,exports,3
+lk-unit-pointees-20261005/context/summary.json,0,json,native_context_exports,2
+lk-unit-pointees-20261005/context/summary.json,0,json,native_host_comparisons,8
+lk-unit-pointees-20261005/context/summary.json,0,json,kvm,unmeasured
+lk-unit-pointees-20261005/context/wide-publication.json,0,json,wide.argument_words,6
+lk-unit-pointees-20261005/context/wide-publication.json,0,json,wide.attach_btf_id,7
+lk-unit-pointees-20261005/context/wide-publication.json,0,json,wide.entry,ebpfos_program
+lk-unit-pointees-20261005/context/wide-publication.json,0,json,wide.entry_mode,typed-native-context
+lk-unit-pointees-20261005/context/wide-publication.json,0,json,wide.expected_attach_type,24
+lk-unit-pointees-20261005/context/wide-publication.json,0,json,wide.program_type,26
+lk-unit-pointees-20261005/context/wide-publication.json,0,json,wide.role,7
+lk-unit-pointees-20261005/context/wide-publication.json,0,json,wide.source,wide
+lk-unit-pointees-20261005/context/wide-publication.json,0,json,wide.typed_entry,
+lk-unit-pointees-20261005/context.log,1,observation,text,"LK_NATIVE_CONTEXT_HOST_PASS actual wide/byval/scalar C++ entries, static wide member, checked-root contracts and 8 host comparisons; KVM unmeasured"
+lk-unit-pointees-20261005/pointees/array-refusal.log,1,observation,text,component unit source type mismatch: foo
+lk-unit-pointees-20261005/pointees/commands.log,1,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/pointees/commands.log,1,repeated_observation,last_source_line,77
+lk-unit-pointees-20261005/pointees/commands.log,2,repeated_observation,occurrences,42
+lk-unit-pointees-20261005/pointees/commands.log,2,repeated_observation,last_source_line,106
+lk-unit-pointees-20261005/pointees/commands.log,3,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/pointees/commands.log,3,repeated_observation,last_source_line,79
+lk-unit-pointees-20261005/pointees/commands.log,5,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/pointees/commands.log,5,repeated_observation,last_source_line,81
+lk-unit-pointees-20261005/pointees/commands.log,7,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/pointees/commands.log,7,repeated_observation,last_source_line,83
+lk-unit-pointees-20261005/pointees/commands.log,8,repeated_observation,occurrences,7
+lk-unit-pointees-20261005/pointees/commands.log,8,repeated_observation,last_source_line,108
+lk-unit-pointees-20261005/pointees/commands.log,10,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/pointees/commands.log,10,repeated_observation,last_source_line,86
+lk-unit-pointees-20261005/pointees/commands.log,11,repeated_observation,occurrences,10
+lk-unit-pointees-20261005/pointees/commands.log,11,repeated_observation,last_source_line,101
+lk-unit-pointees-20261005/pointees/commands.log,13,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/pointees/commands.log,13,repeated_observation,last_source_line,89
+lk-unit-pointees-20261005/pointees/commands.log,15,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/pointees/commands.log,15,repeated_observation,last_source_line,91
+lk-unit-pointees-20261005/pointees/commands.log,16,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/pointees/commands.log,16,repeated_observation,last_source_line,92
+lk-unit-pointees-20261005/pointees/commands.log,18,repeated_observation,occurrences,10
+lk-unit-pointees-20261005/pointees/commands.log,18,repeated_observation,last_source_line,100
+lk-unit-pointees-20261005/pointees/commands.log,19,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/pointees/commands.log,19,repeated_observation,last_source_line,95
+lk-unit-pointees-20261005/pointees/commands.log,27,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/pointees/commands.log,27,repeated_observation,last_source_line,103
+lk-unit-pointees-20261005/pointees/commands.log,29,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/pointees/commands.log,29,repeated_observation,last_source_line,105
+lk-unit-pointees-20261005/pointees/commands.log,31,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/pointees/commands.log,31,repeated_observation,last_source_line,107
+lk-unit-pointees-20261005/pointees/commands.log,1,observation,text,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-unit-pointees-s84i3gi7/source.c -o /tmp/lk-unit-pointees-s84i3gi7/source.bc
+lk-unit-pointees-20261005/pointees/commands.log,3,observation,text,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-unit-pointees-s84i3gi7/changed.c -o /tmp/lk-unit-pointees-s84i3gi7/changed.bc
+lk-unit-pointees-20261005/pointees/commands.log,5,observation,text,COMMAND clang /tmp/lk-unit-pointees-s84i3gi7/oracle.c /tmp/lk-unit-pointees-s84i3gi7/source.bc -o /tmp/lk-unit-pointees-s84i3gi7/source-oracle
+lk-unit-pointees-20261005/pointees/commands.log,7,observation,text,COMMAND /tmp/lk-unit-pointees-s84i3gi7/source-oracle
+lk-unit-pointees-20261005/pointees/commands.log,8,observation,text,LK_POINTEE_HOST_DIFFERENTIAL cases=6
+lk-unit-pointees-20261005/pointees/commands.log,8,field,cases,6
+lk-unit-pointees-20261005/pointees/commands.log,10,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link-before --members /tmp/lk-unit-pointees-s84i3gi7/members --units /tmp/lk-unit-pointees-s84i3gi7/units.tsv --out /tmp/lk-unit-pointees-s84i3gi7/linked.bc --graph /tmp/lk-unit-pointees-s84i3gi7/calls.tsv
+lk-unit-pointees-20261005/pointees/commands.log,11,observation,text,LK_SCOPE_JOINS instances=0 analysis=explicit-kfunc-placement-only
+lk-unit-pointees-20261005/pointees/commands.log,11,field,instances,0
+lk-unit-pointees-20261005/pointees/commands.log,11,field,analysis,explicit-kfunc-placement-only
+lk-unit-pointees-20261005/pointees/commands.log,13,observation,text,COMMAND clang -DSTALE /tmp/lk-unit-pointees-s84i3gi7/oracle.c /tmp/lk-unit-pointees-s84i3gi7/linked.bc -o /tmp/lk-unit-pointees-s84i3gi7/stale-oracle
+lk-unit-pointees-20261005/pointees/commands.log,15,observation,text,COMMAND /tmp/lk-unit-pointees-s84i3gi7/stale-oracle
+lk-unit-pointees-20261005/pointees/commands.log,16,observation,text,LK_STALE_POINTEE observed=100 source_expected=7
+lk-unit-pointees-20261005/pointees/commands.log,16,field,observed,100
+lk-unit-pointees-20261005/pointees/commands.log,16,field,source_expected,7
+lk-unit-pointees-20261005/pointees/commands.log,18,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-pointees-s84i3gi7/members --units /tmp/lk-unit-pointees-s84i3gi7/units.tsv --out /tmp/lk-unit-pointees-s84i3gi7/linked.bc --graph /tmp/lk-unit-pointees-s84i3gi7/calls.tsv
+lk-unit-pointees-20261005/pointees/commands.log,19,observation,text,component unit source type mismatch: foo
+lk-unit-pointees-20261005/pointees/commands.log,27,observation,text,COMMAND opt -passes=verify /tmp/lk-unit-pointees-s84i3gi7/linked.bc -disable-output
+lk-unit-pointees-20261005/pointees/commands.log,27,field,passes,verify
+lk-unit-pointees-20261005/pointees/commands.log,29,observation,text,COMMAND clang /tmp/lk-unit-pointees-s84i3gi7/oracle.c /tmp/lk-unit-pointees-s84i3gi7/linked.bc -o /tmp/lk-unit-pointees-s84i3gi7/matching-oracle
+lk-unit-pointees-20261005/pointees/commands.log,31,observation,text,COMMAND /tmp/lk-unit-pointees-s84i3gi7/matching-oracle
+lk-unit-pointees-20261005/pointees/commands.log,34,observation,text,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-unit-pointees-s84i3gi7/alias.c -o /tmp/lk-unit-pointees-s84i3gi7/alias.bc
+lk-unit-pointees-20261005/pointees/commands.log,39,observation,text,COMMAND clang /tmp/lk-unit-pointees-s84i3gi7/oracle.c /tmp/lk-unit-pointees-s84i3gi7/linked.bc -o /tmp/lk-unit-pointees-s84i3gi7/alias-oracle
+lk-unit-pointees-20261005/pointees/commands.log,41,observation,text,COMMAND /tmp/lk-unit-pointees-s84i3gi7/alias-oracle
+lk-unit-pointees-20261005/pointees/fields-refusal.log,1,observation,text,component unit source type mismatch: foo
+lk-unit-pointees-20261005/pointees/recursive-refusal.log,1,observation,text,component unit source type mismatch: foo
+lk-unit-pointees-20261005/pointees.log,1,observation,text,"LK_UNIT_POINTEES_HOST_PASS changed same-size fields, recursive pointees and array dimensions refused; matching layouts/typedef aliases pass 24 host comparisons; input order stable; cached inputs unchanged; KVM unmeasured"
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,rows,10
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,columns.length,3
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,columns[0],caller
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,columns[1],callee
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,columns[2],kind
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,counts.kind.compiled_direct,4
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,counts.kind.indirect_or_machine,2
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,counts.kind.import_boundary,4
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows.length,10
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[0].length,3
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[0][0],ebpfos_entry_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[0][1],first
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[1].length,3
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[1][0],ebpfos_program_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[1][1],?
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[1][2],indirect_or_machine
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[2].length,3
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[2][0],ebpfos_program_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[2][1],ebpfos_entry_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[3].length,3
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[3][0],ebpfos_program_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[3][1],bpf_ebpfos_component_pointer_result
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[3][2],import_boundary
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[4].length,3
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[4][0],ebpfos_program_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[4][1],bpf_ebpfos_component_fault
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[4][2],import_boundary
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[5].length,3
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[5][0],ebpfos_entry_16367aacb67a
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[5][1],second
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[5][2],compiled_direct
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[6].length,3
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[6][0],ebpfos_program_16367aacb67a
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[6][1],?
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[6][2],indirect_or_machine
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[7].length,3
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[7][0],ebpfos_program_16367aacb67a
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[7][1],ebpfos_entry_16367aacb67a
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[7][2],compiled_direct
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[8].length,3
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[8][0],ebpfos_program_16367aacb67a
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[8][1],bpf_ebpfos_component_pointer_result
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[8][2],import_boundary
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[9].length,3
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[9][0],ebpfos_program_16367aacb67a
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[9][1],bpf_ebpfos_component_fault
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,small_rows[9][2],import_boundary
+lk-unit-pointees-20261005/pointer/commands.log,2,repeated_observation,occurrences,13
+lk-unit-pointees-20261005/pointer/commands.log,2,repeated_observation,last_source_line,34
+lk-unit-pointees-20261005/pointer/commands.log,22,repeated_observation,occurrences,2
+lk-unit-pointees-20261005/pointer/commands.log,22,repeated_observation,last_source_line,37
+lk-unit-pointees-20261005/pointer/commands.log,23,repeated_observation,occurrences,2
+lk-unit-pointees-20261005/pointer/commands.log,23,repeated_observation,last_source_line,38
+lk-unit-pointees-20261005/pointer/commands.log,1,observation,text,COMMAND clang -g -O1 -emit-llvm -c /workspaces/repository/.build/lk-component-linker/host-test/source.c -o /workspaces/repository/.build/lk-component-linker/host-test/source.bc
+lk-unit-pointees-20261005/pointer/commands.log,3,observation,text,COMMAND clang -g -O1 -c /workspaces/repository/.build/lk-component-linker/host-test/source.c -o /workspaces/repository/.build/lk-component-linker/host-test/image.o
+lk-unit-pointees-20261005/pointer/commands.log,5,observation,text,COMMAND pahole -J /workspaces/repository/.build/lk-component-linker/host-test/image.o
+lk-unit-pointees-20261005/pointer/commands.log,7,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/.build/lk-component-linker/host-test/image.o --out /workspaces/repository/.build/lk-component-linker/host-test/types.json
+lk-unit-pointees-20261005/pointer/commands.log,8,observation,text,BTF_TYPES 2 BTF_FUNCTIONS 2
+lk-unit-pointees-20261005/pointer/commands.log,10,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/host-test/source.bc -o /workspaces/repository/.build/lk-component-linker/host-test/first.bc"
+lk-unit-pointees-20261005/pointer/commands.log,10,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-unit-pointees-20261005/pointer/commands.log,10,field,passes,"ebpfos-route-entry,verify"
+lk-unit-pointees-20261005/pointer/commands.log,11,observation,text,"{""first"":{""arguments"":[""ptr"",""i32""],""btf_func"":10,""btf_proto"":9,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""ptr"",""source_calling_convention"":0}}"
+lk-unit-pointees-20261005/pointer/commands.log,13,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/host-test/first.bc -o /workspaces/repository/.build/lk-component-linker/host-test/first.bc"
+lk-unit-pointees-20261005/pointer/commands.log,13,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-unit-pointees-20261005/pointer/commands.log,13,field,passes,"ebpfos-route-publish-entry,verify"
+lk-unit-pointees-20261005/pointer/commands.log,14,observation,text,"{""first"":{""argument_words"":2,""attach_btf_id"":10,""entry"":""ebpfos_program"",""entry_mode"":""typed-pointer-context"",""expected_attach_type"":24,""program_type"":26,""role"":10,""source"":""first"",""typed_entry"":""ebpfos_typed_body""}}"
+lk-unit-pointees-20261005/pointer/commands.log,16,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/host-test/source.bc -o /workspaces/repository/.build/lk-component-linker/host-test/second.bc"
+lk-unit-pointees-20261005/pointer/commands.log,16,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-unit-pointees-20261005/pointer/commands.log,16,field,passes,"ebpfos-route-entry,verify"
+lk-unit-pointees-20261005/pointer/commands.log,17,observation,text,"{""second"":{""arguments"":[""ptr"",""i32""],""btf_func"":12,""btf_proto"":11,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""ptr"",""source_calling_convention"":0}}"
+lk-unit-pointees-20261005/pointer/commands.log,19,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/host-test/second.bc -o /workspaces/repository/.build/lk-component-linker/host-test/second.bc"
+lk-unit-pointees-20261005/pointer/commands.log,19,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-unit-pointees-20261005/pointer/commands.log,19,field,passes,"ebpfos-route-publish-entry,verify"
+lk-unit-pointees-20261005/pointer/commands.log,20,observation,text,"{""second"":{""argument_words"":2,""attach_btf_id"":12,""entry"":""ebpfos_program"",""entry_mode"":""typed-pointer-context"",""expected_attach_type"":24,""program_type"":26,""role"":12,""source"":""second"",""typed_entry"":""ebpfos_typed_body""}}"
+lk-unit-pointees-20261005/pointer/commands.log,22,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/host-test/manifest.json --component selected --units /workspaces/repository/.build/lk-component-linker/host-test/units.tsv --compiled-entries --out /workspaces/repository/.build/lk-component-linker/host-test/linked.bc --graph /workspaces/repository/results/lk-unit-pointees-20261005/pointer/calls.tsv --layout /workspaces/repository/results/lk-unit-pointees-20261005/pointer/layout.tsv --entry-pairs-out /workspaces/repository/results/lk-unit-pointees-20261005/pointer/pairs.tsv --public-api-out /workspaces/repository/results/lk-unit-pointees-20261005/pointer/public.tsv
+lk-unit-pointees-20261005/pointer/commands.log,23,observation,text,LK_SCOPE_JOINS instances=0 analysis=explicit-kfunc-placement-only
+lk-unit-pointees-20261005/pointer/commands.log,23,field,instances,0
+lk-unit-pointees-20261005/pointer/commands.log,23,field,analysis,explicit-kfunc-placement-only
+lk-unit-pointees-20261005/pointer/commands.log,25,observation,text,"COMMAND opt -passes=internalize,globaldce,verify -internalize-public-api-list=ebpfos_entry_license,ebpfos_program_16367aacb67a,ebpfos_program_a7937b64b8ca,ebpfos_result_16367aacb67a,ebpfos_result_a7937b64b8ca /workspaces/repository/.build/lk-component-linker/host-test/linked.bc -o /workspaces/repository/.build/lk-component-linker/host-test/final.bc"
+lk-unit-pointees-20261005/pointer/commands.log,25,field,passes,"internalize,globaldce,verify"
+lk-unit-pointees-20261005/pointer/commands.log,25,field,internalize-public-api-list,"ebpfos_entry_license,ebpfos_program_16367aacb67a,ebpfos_program_a7937b64b8ca,ebpfos_result_16367aacb67a,ebpfos_result_a7937b64b8ca"
+lk-unit-pointees-20261005/pointer/commands.log,27,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/host-test/final.bc -o /workspaces/repository/.build/lk-component-linker/host-test/linked.o
+lk-unit-pointees-20261005/pointer/commands.log,27,field,mtriple,bpf
+lk-unit-pointees-20261005/pointer/commands.log,27,field,mcpu,v3
+lk-unit-pointees-20261005/pointer/commands.log,27,field,filetype,obj
+lk-unit-pointees-20261005/pointer/commands.log,29,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/host-test/manifest.json --component selected --linked-object /workspaces/repository/.build/lk-component-linker/host-test/linked.o --entry-pairs /workspaces/repository/results/lk-unit-pointees-20261005/pointer/pairs.tsv --image-btf /workspaces/repository/.build/lk-component-linker/host-test/image.o --plan-out /workspaces/repository/results/lk-unit-pointees-20261005/pointer/object-plan.json
+lk-unit-pointees-20261005/pointer/commands.log,30,observation,text,"{""ambiguous"":0,""cohort"":0,""per_function_admitted"":0,""per_function_compiled"":0,""selected_component_candidates"":0,""unassigned"":0,""uniquely_assigned"":0}"
+lk-unit-pointees-20261005/pointer/commands.log,32,observation,text,COMMAND .build/tools/s-bpftool/bpftool -j btf dump file /workspaces/repository/.build/lk-component-linker/host-test/linked.o format raw
+lk-unit-pointees-20261005/pointer/commands.log,33,observation,text,"{""types"":[{""id"":1,""kind"":""PTR"",""name"":""(anon)"",""type_id"":3},{""id"":2,""kind"":""INT"",""name"":""unsigned int"",""size"":4,""bits_offset"":0,""nr_bits"":32,""encoding"":""(none)""},{""id"":3,""kind"":""ARRAY"",""name"":""(anon)"",""type_id"":2,""index_type_id"":4,""nr_elems"":6},{""id"":4,""kind"":""INT"",""name"":""__ARRAY_SIZE_TYPE__"",""size"":4,""bits_offset"":0,""nr_bits"":32,""encoding"":""(none)""},{""id"":5,""kind"":""PTR"",""name"":""(anon)"",""type_id"":6},{""id"":6,""kind"":""ARRAY"",""name"":""(anon)"",""type_id"":2,""index_type_id"":4,""nr_elems"":1},{""id"":7,""kind"":""PTR"",""name"":""(anon)"",""type_id"":2},{""id"":8,""kind"":""PTR"",""name"":""(anon)"",""type_id"":9},{""id"":9,""kind"":""STRUCT"",""name"":""ebpfos_pointer_result"",""size"":8,""vlen"":1,""members"":[{""name"":""value"",""type_id"":10,""bits_offset"":0}]},{""id"":10,""kind"":""PTR"",""name"":""(anon)"",""type_id"":61},{""id"":11,""kind"":""STRUCT"",""name"":""ebpfos_pointer_result_map"",""size"":32,""vlen"":4,""members"":[{""name"":""type"",""type_id"":1,""bits_offset"":0},{""name"":""max_entries"",""type_id"":5,""bits_offset"":64},{""name"":""key"",""type_id"":7,""bits_offset"":128},{""name"":""value"",""type_id"":8,""bits_offset"":192}]},{""id"":12,""kind"":""VAR"",""name"":""ebpfos_result_a7937b64b8ca"",""type_id"":11,""linkage"":""global""},{""id"":13,""kind"":""PTR"",""name"":""(anon)"",""type_id"":14},{""id"":14,""kind"":""STRUCT"",""name"":""ebpfos_pointer_result"",""size"":8,""vlen"":1,""members"":[{""name"":""value"",""type_id"":15,""bits_offset"":0}]},{""id"":15,""kind"":""PTR"",""name"":""(anon)"",""type_id"":62},{""id"":16,""kind"":""STRUCT"",""name"":""ebpfos_pointer_result_map"",""size"":32,""vlen"":4,""members"":[{""name"":""type"",""type_id"":1,""bits_offset"":0},{""name"":""max_entries"",""type_id"":5,""bits_offset"":64},{""name"":""key"",""type_id"":7,""bits_offset"":128},{""name"":""value"",""type_id"":13,""bits_offset"":192}]},{""id"":17,""kind"":""VAR"",""name"":""ebpfos_result_16367aacb67a"",""type_id"":16,""linkage"":""global""},{""id"":18,""kind"":""PTR"",""name"":""(anon)"",""type_id"":19},{""id"":19,""kind"":""STRUCT"",""name"":""node"",""size"":16,""vlen"":2,""members"":[{""name"":""value"",""type_id"":20,""bits_offset"":0},{""name"":""next"",""type_id"":18,""bits_offset"":64}]},{""id"":20,""kind"":""INT"",""name"":""unsigned long"",""size"":8,""bits_offset"":0,""nr_bits"":64,""encoding"":""(none)""},{""id"":21,""kind"":""INT"",""name"":""int"",""size"":4,""bits_offset"":0,""nr_bits"":32,""encoding"":""SIGNED""},{""id"":22,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":23,""vlen"":2,""params"":[{""name"":""p"",""type_id"":23},{""name"":""choose"",""type_id"":21}]},{""id"":23,""kind"":""PTR"",""name"":""(anon)"",""type_id"":24},{""id"":24,""kind"":""STRUCT"",""name"":""node"",""size"":16,""vlen"":2,""members"":[{""name"":""value"",""type_id"":20,""bits_offset"":0},{""name"":""next"",""type_id"":23,""bits_offset"":64}]},{""id"":25,""kind"":""FUNC"",""name"":""first"",""type_id"":22,""linkage"":""static""},{""id"":26,""kind"":""PTR"",""name"":""(anon)"",""type_id"":27},{""id"":27,""kind"":""STRUCT"",""name"":""node"",""size"":16,""vlen"":2,""members"":[{""name"":""value"",""type_id"":20,""bits_offset"":0},{""name"":""next"",""type_id"":26,""bits_offset"":64}]},{""id"":28,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":23,""vlen"":2,""params"":[{""name"":""arg0"",""type_id"":23},{""name"":""arg1"",""type_id"":21}]},{""id"":29,""kind"":""FUNC"",""name"":""ebpfos_entry_a7937b64b8ca"",""type_id"":28,""linkage"":""static""},{""id"":30,""kind"":""PTR"",""name"":""(anon)"",""type_id"":31},{""id"":31,""kind"":""INT"",""name"":""unsigned long long"",""size"":8,""bits_offset"":0,""nr_bits"":64,""encoding"":""(none)""},{""id"":32,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":21,""vlen"":1,""params"":[{""name"":""ctx"",""type_id"":30}]},{""id"":33,""kind"":""FUNC"",""name"":""ebpfos_program_a7937b64b8ca"",""type_id"":32,""linkage"":""global""},{""id"":34,""kind"":""STRUCT"",""name"":""node"",""size"":16,""vlen"":2,""members"":[{""name"":""value"",""type_id"":20,""bits_offset"":0},{""name"":""next"",""type_id"":35,""bits_offset"":64}]},{""id"":35,""kind"":""PTR"",""name"":""(anon)"",""type_id"":19},{""id"":36,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":0,""vlen"":2,""params"":[{""name"":""(anon)"",""type_id"":37},{""name"":""(anon)"",""type_id"":39}]},{""id"":37,""kind"":""PTR"",""name"":""(anon)"",""type_id"":38},{""id"":38,""kind"":""STRUCT"",""name"":""bpf_map"",""size"":0,""vlen"":0,""members"":[]},{""id"":39,""kind"":""PTR"",""name"":""(anon)"",""type_id"":40},{""id"":40,""kind"":""STRUCT"",""name"":""bpf_prog_aux"",""size"":0,""vlen"":0,""members"":[]},{""id"":41,""kind"":""FUNC"",""name"":""bpf_ebpfos_component_pointer_result"",""type_id"":36,""linkage"":""extern""},{""id"":42,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":0,""vlen"":1,""params"":[{""name"":""(anon)"",""type_id"":21}]},{""id"":43,""kind"":""FUNC"",""name"":""bpf_ebpfos_component_fault"",""type_id"":42,""linkage"":""extern""},{""id"":44,""kind"":""PTR"",""name"":""(anon)"",""type_id"":45},{""id"":45,""kind"":""STRUCT"",""name"":""other"",""size"":24,""vlen"":1,""members"":[{""name"":""values"",""type_id"":46,""bits_offset"":0}]},{""id"":46,""kind"":""ARRAY"",""name"":""(anon)"",""type_id"":20,""index_type_id"":4,""nr_elems"":3},{""id"":47,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":48,""vlen"":2,""params"":[{""name"":""p"",""type_id"":48},{""name"":""choose"",""type_id"":21}]},{""id"":48,""kind"":""PTR"",""name"":""(anon)"",""type_id"":49},{""id"":49,""kind"":""STRUCT"",""name"":""other"",""size"":24,""vlen"":1,""members"":[{""name"":""values"",""type_id"":46,""bits_offset"":0}]},{""id"":50,""kind"":""FUNC"",""name"":""second"",""type_id"":47,""linkage"":""static""},{""id"":51,""kind"":""PTR"",""name"":""(anon)"",""type_id"":52},{""id"":52,""kind"":""STRUCT"",""name"":""other"",""size"":24,""vlen"":1,""members"":[{""name"":""values"",""type_id"":46,""bits_offset"":0}]},{""id"":53,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":48,""vlen"":2,""params"":[{""name"":""arg0"",""type_id"":48},{""name"":""arg1"",""type_id"":21}]},{""id"":54,""kind"":""FUNC"",""name"":""ebpfos_entry_16367aacb67a"",""type_id"":53,""linkage"":""static""},{""id"":55,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":21,""vlen"":1,""params"":[{""name"":""ctx"",""type_id"":30}]},{""id"":56,""kind"":""FUNC"",""name"":""ebpfos_program_16367aacb67a"",""type_id"":55,""linkage"":""global""},{""id"":57,""kind"":""STRUCT"",""name"":""other"",""size"":24,""vlen"":1,""members"":[{""name"":""values"",""type_id"":58,""bits_offset"":0}]},{""id"":58,""kind"":""ARRAY"",""name"":""(anon)"",""type_id"":20,""index_type_id"":4,""nr_elems"":3},{""id"":59,""kind"":""DATASEC"",""name"":"".ksyms"",""size"":0,""vlen"":2,""vars"":[{""type_id"":41,""offset"":0,""size"":0},{""type_id"":43,""offset"":0,""size"":0}]},{""id"":60,""kind"":""DATASEC"",""name"":"".maps"",""size"":0,""vlen"":2,""vars"":[{""type_id"":12,""offset"":0,""size"":32},{""type_id"":17,""offset"":0,""size"":32}]},{""id"":61,""kind"":""TYPE_TAG"",""name"":""kptr_untrusted"",""type_id"":19},{""id"":62,""kind"":""TYPE_TAG"",""name"":""kptr_untrusted"",""type_id"":45}]}"
+lk-unit-pointees-20261005/pointer/commands.log,35,observation,text,COMMAND llvm-readobj --elf-output-style=JSON --sections /workspaces/repository/.build/lk-component-linker/host-test/linked.o
+lk-unit-pointees-20261005/pointer/commands.log,35,field,elf-output-style,JSON
+lk-unit-pointees-20261005/pointer/commands.log,36,observation,text,"[{""FileSummary"":{""File"":""/workspaces/repository/.build/lk-component-linker/host-test/linked.o"",""Format"":""elf64-bpf"",""Arch"":""bpfel"",""AddressSize"":""64bit"",""LoadName"":""<Not found>""},""Sections"":[{""Section"":{""Index"":0,""Name"":{""Name"":"""",""Value"":0},""Type"":{""Name"":""SHT_NULL"",""Value"":0},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":0,""Size"":0,""Link"":0,""Info"":0,""AddressAlignment"":0,""EntrySize"":0}},{""Section"":{""Index"":1,""Name"":{""Name"":"".strtab"",""Value"":312},""Type"":{""Name"":""SHT_STRTAB"",""Value"":3},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":7424,""Size"":527,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":2,""Name"":{""Name"":"".text"",""Value"":15},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":6,""Flags"":[{""Name"":""SHF_ALLOC"",""Value"":2},{""Name"":""SHF_EXECINSTR"",""Value"":4}]},""Address"":0,""Offset"":64,""Size"":96,""Link"":0,""Info"":0,""AddressAlignment"":8,""EntrySize"":0}},{""Section"":{""Index"":3,""Name"":{""Name"":""fentry/first"",""Value"":38},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":6,""Flags"":[{""Name"":""SHF_ALLOC"",""Value"":2},{""Name"":""SHF_EXECINSTR"",""Value"":4}]},""Address"":0,""Offset"":160,""Size"":216,""Link"":0,""Info"":0,""AddressAlignment"":8,""EntrySize"":0}},{""Section"":{""Index"":4,""Name"":{""Name"":"".relfentry/first"",""Value"":34},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":5824,""Size"":80,""Link"":28,""Info"":3,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":5,""Name"":{""Name"":""fentry/second"",""Value"":289},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":6,""Flags"":[{""Name"":""SHF_ALLOC"",""Value"":2},{""Name"":""SHF_EXECINSTR"",""Value"":4}]},""Address"":0,""Offset"":376,""Size"":216,""Link"":0,""Info"":0,""AddressAlignment"":8,""EntrySize"":0}},{""Section"":{""Index"":6,""Name"":{""Name"":"".relfentry/second"",""Value"":285},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":5904,""Size"":80,""Link"":28,""Info"":5,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":7,""Name"":{""Name"":"".maps"",""Value"":169},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":3,""Flags"":[{""Name"":""SHF_ALLOC"",""Value"":2},{""Name"":""SHF_WRITE"",""Value"":1}]},""Address"":0,""Offset"":592,""Size"":64,""Link"":0,""Info"":0,""AddressAlignment"":8,""EntrySize"":0}},{""Section"":{""Index"":8,""Name"":{""Name"":""license"",""Value"":247},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":2,""Flags"":[{""Name"":""SHF_ALLOC"",""Value"":2}]},""Address"":0,""Offset"":656,""Size"":4,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":9,""Name"":{""Name"":"".debug_loclists"",""Value"":130},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":660,""Size"":65,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":10,""Name"":{""Name"":"".debug_abbrev"",""Value"":1},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":725,""Size"":268,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":11,""Name"":{""Name"":"".debug_info"",""Value"":222},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":993,""Size"":479,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":12,""Name"":{""Name"":"".rel.debug_info"",""Value"":218},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":5984,""Size"":272,""Link"":28,""Info"":11,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":13,""Name"":{""Name"":"".debug_rnglists"",""Value"":114},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":1472,""Size"":38,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":14,""Name"":{""Name"":"".debug_str_offsets"",""Value"":150},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":1510,""Size"":100,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":15,""Name"":{""Name"":"".rel.debug_str_offsets"",""Value"":146},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":6256,""Size"":368,""Link"":28,""Info"":14,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":16,""Name"":{""Name"":"".debug_str"",""Value"":175},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":48,""Flags"":[{""Name"":""SHF_MERGE"",""Value"":16},{""Name"":""SHF_STRINGS"",""Value"":32}]},""Address"":0,""Offset"":1610,""Size"":361,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":1}},{""Section"":{""Index"":17,""Name"":{""Name"":"".debug_addr"",""Value"":206},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":1971,""Size"":72,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":18,""Name"":{""Name"":"".rel.debug_addr"",""Value"":202},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":6624,""Size"":128,""Link"":28,""Info"":17,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":19,""Name"":{""Name"":"".BTF"",""Value"":494},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":2044,""Size"":2066,""Link"":0,""Info"":0,""AddressAlignment"":4,""EntrySize"":0}},{""Section"":{""Index"":20,""Name"":{""Name"":"".rel.BTF"",""Value"":490},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":6752,""Size"":64,""Link"":28,""Info"":19,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":21,""Name"":{""Name"":"".BTF.ext"",""Value"":25},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":4112,""Size"":380,""Link"":0,""Info"":0,""AddressAlignment"":4,""EntrySize"":0}},{""Section"":{""Index"":22,""Name"":{""Name"":"".rel.BTF.ext"",""Value"":21},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":6816,""Size"":320,""Link"":28,""Info"":21,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":23,""Name"":{""Name"":"".eh_frame"",""Value"":275},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":2,""Flags"":[{""Name"":""SHF_ALLOC"",""Value"":2}]},""Address"":0,""Offset"":4496,""Size"":208,""Link"":0,""Info"":0,""AddressAlignment"":8,""EntrySize"":0}},{""Section"":{""Index"":24,""Name"":{""Name"":"".rel.eh_frame"",""Value"":271},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":7136,""Size"":96,""Link"":28,""Info"":23,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":25,""Name"":{""Name"":"".debug_line"",""Value"":259},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":4704,""Size"":286,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":26,""Name"":{""Name"":"".rel.debug_line"",""Value"":255},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":7232,""Size"":192,""Link"":28,""Info"":25,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":27,""Name"":{""Name"":"".debug_line_str"",""Value"":186},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":48,""Flags"":[{""Name"":""SHF_MERGE"",""Value"":16},{""Name"":""SHF_STRINGS"",""Value"":32}]},""Address"":0,""Offset"":4990,""Size"":138,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":1}},{""Section"":{""Index"":28,""Name"":{""Name"":"".symtab"",""Value"":320},""Type"":{""Name"":""SHT_SYMTAB"",""Value"":2},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":5128,""Size"":696,""Link"":1,""Info"":22,""AddressAlignment"":8,""EntrySize"":24}}]}]"
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,rows,6
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,columns.length,4
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,columns[0],function
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,columns[1],entry_programs
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,columns[2],entry_users
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,columns[3],policy
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows.length,6
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[0].length,4
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_16367aacb67a
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[0][1],1
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[0][2],ebpfos_program_16367aacb67a
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[0][3],static
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[1].length,4
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[1][1],1
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[1][2],ebpfos_program_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[1][3],static
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[2].length,4
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[2][0],ebpfos_program_16367aacb67a
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[2][1],1
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[2][2],ebpfos_program_16367aacb67a
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[2][3],global
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[3].length,4
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[3][0],ebpfos_program_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[3][1],1
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[3][2],ebpfos_program_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[3][3],global
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[4].length,4
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[4][0],first
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[4][1],1
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[4][2],ebpfos_program_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[4][3],static
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[5].length,4
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[5][0],second
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[5][1],1
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[5][2],ebpfos_program_16367aacb67a
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,small_rows[5][3],static
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,bindings.length,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,components.length,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,dependency_order.length,1
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,dependency_order[0].components.length,1
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,dependency_order[0].components[0],selected
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,dependency_order[0].stubs_first,false
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,image_binding_check.accepted,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,image_binding_check.refused,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,linked_object_check.component,selected
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,linked_object_check.component_import_symbols.length,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,linked_object_check.component_imports,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,linked_object_check.exports,2
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,linked_object_check.native_context_exports,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,linked_object_check.pointer_context_exports,2
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,linked_object_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,native_candidates.length,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,refused_bindings.length,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,replacement_importers.selected.length,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,scope,static diagnostic
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,summary.ambiguous,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,summary.cohort,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,summary.per_function_admitted,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,summary.per_function_compiled,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,summary.selected_component_candidates,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,summary.unassigned,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,summary.uniquely_assigned,0
+lk-unit-pointees-20261005/pointer/object-plan.json,0,json,unassigned_members.length,0
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,rows,2
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,columns.length,4
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,columns[0],symbol
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,columns[1],entry
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,columns[2],typed_entry
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,columns[3],entry_mode
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,small_rows.length,2
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,small_rows[0].length,4
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,small_rows[0][0],second
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,small_rows[0][1],ebpfos_program_16367aacb67a
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,small_rows[0][2],ebpfos_entry_16367aacb67a
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,small_rows[0][3],typed-pointer-context
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,small_rows[1].length,4
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,small_rows[1][0],first
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,small_rows[1][1],ebpfos_program_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,small_rows[1][3],typed-pointer-context
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,rows,5
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,columns.length,2
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,columns[0],symbol
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,columns[1],kind
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,counts.kind.license,1
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,counts.kind.function,2
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,counts.kind..maps,2
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows.length,5
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows[0].length,2
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows[0][0],ebpfos_entry_license
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows[0][1],license
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows[1].length,2
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows[1][0],ebpfos_program_16367aacb67a
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows[1][1],function
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows[2].length,2
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows[2][0],ebpfos_program_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows[2][1],function
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows[3].length,2
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows[3][0],ebpfos_result_16367aacb67a
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows[3][1],.maps
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows[4].length,2
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows[4][0],ebpfos_result_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,small_rows[4][1],.maps
+lk-unit-pointees-20261005/pointer/summary.json,0,json,maps.length,2
+lk-unit-pointees-20261005/pointer/summary.json,0,json,maps[0],ebpfos_result_16367aacb67a
+lk-unit-pointees-20261005/pointer/summary.json,0,json,maps[1],ebpfos_result_a7937b64b8ca
+lk-unit-pointees-20261005/pointer/summary.json,0,json,pointees.length,2
+lk-unit-pointees-20261005/pointer/summary.json,0,json,pointees[0].length,2
+lk-unit-pointees-20261005/pointer/summary.json,0,json,pointees[0][0],other
+lk-unit-pointees-20261005/pointer/summary.json,0,json,pointees[0][1],24
+lk-unit-pointees-20261005/pointer/summary.json,0,json,pointees[1].length,2
+lk-unit-pointees-20261005/pointer/summary.json,0,json,pointees[1][0],node
+lk-unit-pointees-20261005/pointer/summary.json,0,json,pointees[1][1],16
+lk-unit-pointees-20261005/pointer/summary.json,0,json,opened_programs,2
+lk-unit-pointees-20261005/pointer/summary.json,0,json,global_members,0
+lk-unit-pointees-20261005/pointer/summary.json,0,json,static_members,2
+lk-unit-pointees-20261005/pointer/summary.json,0,json,planned_duplication,1.0
+lk-unit-pointees-20261005/pointer/summary.json,0,json,scope_joins,0
+lk-unit-pointees-20261005/pointer/summary.json,0,json,programs_loaded,0
+lk-unit-pointees-20261005/pointer/summary.json,0,json,admitted_functions,0
+lk-unit-pointees-20261005/pointer/summary.json,0,json,per_call_cost,null
+lk-unit-pointees-20261005/pointer/summary.json,0,json,composed_count,0
+lk-unit-pointees-20261005/pointer.log,3,observation,text,"LK_PRIVATE_STORAGE_HOST_PASS two pointer entries/maps, different pointees, one .maps section, stable order; programs_loaded=0 admitted=0 costs=unmeasured composed=0"
+lk-unit-pointees-20261005/pointer.log,3,field,programs_loaded,0
+lk-unit-pointees-20261005/pointer.log,3,field,admitted,0
+lk-unit-pointees-20261005/pointer.log,3,field,costs,unmeasured
+lk-unit-pointees-20261005/pointer.log,3,field,composed,0
+lk-unit-pointees-20261005/summary.json,0,json,scope,C++ cached-unit type contracts; host diagnostics; no KVM run
+lk-unit-pointees-20261005/summary.json,0,json,llvm,18.1.3
+lk-unit-pointees-20261005/summary.json,0,json,host_libbpf,v1.3
+lk-unit-pointees-20261005/summary.json,0,json,previous_cpp_commit,9b7c3141
+lk-unit-pointees-20261005/summary.json,0,json,old_linked_results.fields,100
+lk-unit-pointees-20261005/summary.json,0,json,old_linked_results.recursive,100
+lk-unit-pointees-20261005/summary.json,0,json,old_linked_results.array,100
+lk-unit-pointees-20261005/summary.json,0,json,source_result_each,7
+lk-unit-pointees-20261005/summary.json,0,json,new_stale_cases,all refused before LLVM unit merge
+lk-unit-pointees-20261005/summary.json,0,json,matching_linked_host_comparisons,24
+lk-unit-pointees-20261005/summary.json,0,json,regressions.length,4
+lk-unit-pointees-20261005/summary.json,0,json,regressions[0],actual U/R assembly
+lk-unit-pointees-20261005/summary.json,0,json,regressions[1],aggregate/byval layouts
+lk-unit-pointees-20261005/summary.json,0,json,regressions[2],two pointer entries/private storage
+lk-unit-pointees-20261005/summary.json,0,json,regressions[3],wide/byval/context entries
+lk-unit-pointees-20261005/summary.json,0,json,programs_loaded,0
+lk-unit-pointees-20261005/summary.json,0,json,admitted_functions,0
+lk-unit-pointees-20261005/summary.json,0,json,verification_time_us,null
+lk-unit-pointees-20261005/summary.json,0,json,intra_component_call_ns,null
+lk-unit-pointees-20261005/summary.json,0,json,cross_component_call_ns,null
+lk-unit-pointees-20261005/summary.json,0,json,linked_busybox_composed_count,0
+lk-unit-pointees-20261005/summary.json,0,json,limits,missing debug types/forward declarations are incomplete evidence; L1 import emission/publication unfinished
+lk-unit-pointees-20261005/types/calls.tsv,0,json,rows,2
+lk-unit-pointees-20261005/types/calls.tsv,0,json,columns.length,3
+lk-unit-pointees-20261005/types/calls.tsv,0,json,columns[0],caller
+lk-unit-pointees-20261005/types/calls.tsv,0,json,columns[1],callee
+lk-unit-pointees-20261005/types/calls.tsv,0,json,columns[2],kind
+lk-unit-pointees-20261005/types/calls.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/types/calls.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/types/calls.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/types/calls.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/types/calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-unit-pointees-20261005/types/calls.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/types/calls.tsv,0,json,small_rows.length,2
+lk-unit-pointees-20261005/types/calls.tsv,0,json,small_rows[0].length,3
+lk-unit-pointees-20261005/types/calls.tsv,0,json,small_rows[0][0],first
+lk-unit-pointees-20261005/types/calls.tsv,0,json,small_rows[0][1],shared
+lk-unit-pointees-20261005/types/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-unit-pointees-20261005/types/calls.tsv,0,json,small_rows[1].length,3
+lk-unit-pointees-20261005/types/calls.tsv,0,json,small_rows[1][0],second
+lk-unit-pointees-20261005/types/calls.tsv,0,json,small_rows[1][1],shared
+lk-unit-pointees-20261005/types/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-unit-pointees-20261005/types/commands.log,2,repeated_observation,occurrences,16
+lk-unit-pointees-20261005/types/commands.log,2,repeated_observation,last_source_line,47
+lk-unit-pointees-20261005/types/commands.log,3,repeated_observation,occurrences,5
+lk-unit-pointees-20261005/types/commands.log,3,repeated_observation,last_source_line,27
+lk-unit-pointees-20261005/types/commands.log,4,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/types/commands.log,4,repeated_observation,last_source_line,42
+lk-unit-pointees-20261005/types/commands.log,6,repeated_observation,occurrences,2
+lk-unit-pointees-20261005/types/commands.log,6,repeated_observation,last_source_line,44
+lk-unit-pointees-20261005/types/commands.log,12,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/types/commands.log,12,repeated_observation,last_source_line,22
+lk-unit-pointees-20261005/types/commands.log,15,repeated_observation,occurrences,3
+lk-unit-pointees-20261005/types/commands.log,15,repeated_observation,last_source_line,25
+lk-unit-pointees-20261005/types/commands.log,1,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-unit-types-a7374um1/source.c -o /tmp/lk-unit-types-a7374um1/source.bc
+lk-unit-pointees-20261005/types/commands.log,3,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-types-a7374um1/members.txt --units /tmp/lk-unit-types-a7374um1/units.tsv --out /tmp/lk-unit-types-a7374um1/linked.bc --graph /tmp/lk-unit-types-a7374um1/calls.tsv
+lk-unit-pointees-20261005/types/commands.log,4,observation,text,LK_SCOPE_JOINS instances=0 analysis=explicit-kfunc-placement-only
+lk-unit-pointees-20261005/types/commands.log,4,field,instances,0
+lk-unit-pointees-20261005/types/commands.log,4,field,analysis,explicit-kfunc-placement-only
+lk-unit-pointees-20261005/types/commands.log,6,observation,text,COMMAND opt -passes=verify /tmp/lk-unit-types-a7374um1/linked.bc -disable-output
+lk-unit-pointees-20261005/types/commands.log,6,field,passes,verify
+lk-unit-pointees-20261005/types/commands.log,8,observation,text,COMMAND llvm-dis /tmp/lk-unit-types-a7374um1/linked.bc -o results/lk-unit-pointees-20261005/types/linked.ll
+lk-unit-pointees-20261005/types/commands.log,10,observation,text,COMMAND clang -shared -fPIC /tmp/lk-unit-types-a7374um1/linked.bc -o /tmp/lk-unit-types-a7374um1/linked.so
+lk-unit-pointees-20261005/types/commands.log,12,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-unit-types-a7374um1/bad.c -o /tmp/lk-unit-types-a7374um1/bad.bc
+lk-unit-pointees-20261005/types/commands.log,15,observation,text,component unit ABI mismatch: shared
+lk-unit-pointees-20261005/types/commands.log,30,observation,text,COMMAND /workspaces/repository/.build/u-closure-cut/split --input /tmp/lk-unit-types-a7374um1/source.bc --out /tmp/lk-unit-types-a7374um1/cut --count 3 --cut-native-callees --native-addresses /tmp/lk-unit-types-a7374um1/addresses.tsv --native-btf-functions /tmp/lk-unit-types-a7374um1/native.txt
+lk-unit-pointees-20261005/types/commands.log,31,observation,text,READY	0	/tmp/lk-unit-types-a7374um1/cut/units/0.bc
+lk-unit-pointees-20261005/types/commands.log,32,observation,text,READY	1	/tmp/lk-unit-types-a7374um1/cut/units/1.bc
+lk-unit-pointees-20261005/types/commands.log,33,observation,text,READY	2	/tmp/lk-unit-types-a7374um1/cut/units/2.bc
+lk-unit-pointees-20261005/types/commands.log,34,observation,text,functions=3 requested=3
+lk-unit-pointees-20261005/types/commands.log,34,field,functions,3
+lk-unit-pointees-20261005/types/commands.log,34,field,requested,3
+lk-unit-pointees-20261005/types/commands.log,35,observation,text,parse_seconds=8.567590e-04
+lk-unit-pointees-20261005/types/commands.log,35,field,parse_seconds,8.567590e-04
+lk-unit-pointees-20261005/types/commands.log,36,observation,text,unit 0 seconds=4.514300e-04
+lk-unit-pointees-20261005/types/commands.log,36,field,seconds,4.514300e-04
+lk-unit-pointees-20261005/types/commands.log,37,observation,text,inventory 0/3
+lk-unit-pointees-20261005/types/commands.log,38,observation,text,unit 1 seconds=4.512900e-04
+lk-unit-pointees-20261005/types/commands.log,38,field,seconds,4.512900e-04
+lk-unit-pointees-20261005/types/commands.log,39,observation,text,unit 2 seconds=3.895980e-04
+lk-unit-pointees-20261005/types/commands.log,39,field,seconds,3.895980e-04
+lk-unit-pointees-20261005/types/commands.log,41,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-types-a7374um1/members.txt --units /tmp/lk-unit-types-a7374um1/units.tsv --out /tmp/lk-unit-types-a7374um1/linked.bc --graph /tmp/lk-unit-types-a7374um1/calls.tsv --native-addresses /tmp/lk-unit-types-a7374um1/addresses.tsv --native-btf-functions /tmp/lk-unit-types-a7374um1/native.txt
+lk-unit-pointees-20261005/types/commands.log,46,observation,text,COMMAND llvm-dis /tmp/lk-unit-types-a7374um1/linked.bc -o results/lk-unit-pointees-20261005/types/cut-linked.ll
+lk-unit-pointees-20261005/types/commands.log,48,observation,text,COMMAND clang -shared -fPIC /tmp/lk-unit-types-a7374um1/linked.bc -o /tmp/lk-unit-types-a7374um1/cut.so
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,rows,2
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,columns.length,3
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,columns[0],caller
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,columns[1],callee
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,columns[2],kind
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,small_rows.length,2
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,small_rows[0].length,3
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,small_rows[0][0],first
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,small_rows[0][1],shared
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,small_rows[1].length,3
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,small_rows[1][0],second
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,small_rows[1][1],shared
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-unit-pointees-20261005/types/fields-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-unit-pointees-20261005/types/packed-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-unit-pointees-20261005/types/size-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-unit-pointees-20261005/types.log,1,observation,text,LK_UNIT_TYPES_HOST_PASS equivalent Clang byval and actual U-cut units merged; 20 native result cases; incompatible fields/packing/size refused; KVM unmeasured
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,rows,4
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,columns.length,2
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,columns[0],column_1
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,columns[1],column_2
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,header_recognized,false
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,schema_known,false
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,schema_source,unknown
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,small_rows.length,4
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,small_rows[0].length,2
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,small_rows[0][0],first
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,small_rows[0][1],1000
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,small_rows[1].length,2
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,small_rows[1][0],second
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,small_rows[1][1],2000
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,small_rows[2].length,2
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,small_rows[2][0],shared
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,small_rows[2][1],3000
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,small_rows[3].length,2
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,small_rows[3][0],unrelated
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,small_rows[3][1],4000
+lk-unit-pointees-20261005/units/calls.tsv,0,json,rows,4
+lk-unit-pointees-20261005/units/calls.tsv,0,json,columns.length,3
+lk-unit-pointees-20261005/units/calls.tsv,0,json,columns[0],caller
+lk-unit-pointees-20261005/units/calls.tsv,0,json,columns[1],callee
+lk-unit-pointees-20261005/units/calls.tsv,0,json,columns[2],kind
+lk-unit-pointees-20261005/units/calls.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/units/calls.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/units/calls.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/units/calls.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/units/calls.tsv,0,json,counts.kind.compiled_direct,4
+lk-unit-pointees-20261005/units/calls.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows.length,4
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[0].length,3
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[0][0],first
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[0][1],shared
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[1].length,3
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[1][0],first
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[1][1],shared
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[2].length,3
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[2][0],ebpfos_entry_a7937b64b8ca
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[2][1],first
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[3].length,3
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[3][0],second
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[3][1],shared
+lk-unit-pointees-20261005/units/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-unit-pointees-20261005/units/controls.log,171,repeated_observation,occurrences,2
+lk-unit-pointees-20261005/units/controls.log,171,repeated_observation,last_source_line,174
+lk-unit-pointees-20261005/units/controls.log,20,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-cpp-units-ujfmonn5/cut/units/0.bc -o /tmp/lk-cpp-units-ujfmonn5/first.bc"
+lk-unit-pointees-20261005/units/controls.log,20,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-unit-pointees-20261005/units/controls.log,20,field,passes,"ebpfos-route-entry,verify"
+lk-unit-pointees-20261005/units/controls.log,21,observation,text,"{""first"":{""arguments"":[""i64""],""btf_func"":3,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-unit-pointees-20261005/units/controls.log,23,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-cpp-units-ujfmonn5/cut/units/1.bc -o /tmp/lk-cpp-units-ujfmonn5/shared.bc"
+lk-unit-pointees-20261005/units/controls.log,23,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-unit-pointees-20261005/units/controls.log,23,field,passes,"ebpfos-route-entry,verify"
+lk-unit-pointees-20261005/units/controls.log,24,observation,text,"{""shared"":{""arguments"":[""i64""],""btf_func"":4,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":8}}"
+lk-unit-pointees-20261005/units/controls.log,26,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-cpp-units-ujfmonn5/cut/units/2.bc -o /tmp/lk-cpp-units-ujfmonn5/second.bc"
+lk-unit-pointees-20261005/units/controls.log,26,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-unit-pointees-20261005/units/controls.log,26,field,passes,"ebpfos-route-entry,verify"
+lk-unit-pointees-20261005/units/controls.log,27,observation,text,"{""second"":{""arguments"":[""i64""],""btf_func"":5,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-unit-pointees-20261005/units/controls.log,101,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-unit-pointees-20261005/units/controls.log,102,observation,text,"!8 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-unit-pointees-20261005/units/controls.log,104,observation,text,"!10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-unit-pointees-20261005/units/controls.log,105,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-unit-pointees-20261005/units/controls.log,171,observation,text,component member address identity mismatch or unavailable: shared
+lk-unit-pointees-20261005/units/controls.log,179,observation,text,component unit ABI mismatch: shared
+lk-unit-pointees-20261005/units/controls.log,251,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-unit-pointees-20261005/units/controls.log,253,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, splitDebugInlining: false, nameTableKind: None)"
+lk-unit-pointees-20261005/units/controls.log,258,observation,text,"!7 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-unit-pointees-20261005/units/controls.log,266,observation,text,"!15 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-unit-pointees-20261005/units/entries.tsv,0,json,rows,1
+lk-unit-pointees-20261005/units/entries.tsv,0,json,columns.length,3
+lk-unit-pointees-20261005/units/entries.tsv,0,json,columns[0],symbol
+lk-unit-pointees-20261005/units/entries.tsv,0,json,columns[1],entry
+lk-unit-pointees-20261005/units/entries.tsv,0,json,columns[2],policy
+lk-unit-pointees-20261005/units/entries.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/units/entries.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/units/entries.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/units/entries.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/units/entries.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/units/entries.tsv,0,json,small_rows.length,1
+lk-unit-pointees-20261005/units/entries.tsv,0,json,small_rows[0].length,3
+lk-unit-pointees-20261005/units/entries.tsv,0,json,small_rows[0][0],first
+lk-unit-pointees-20261005/units/entries.tsv,0,json,small_rows[0][1],ebpfos_entry_a7937b64b8ca
+lk-unit-pointees-20261005/units/entries.tsv,0,json,small_rows[0][2],global
+lk-unit-pointees-20261005/units/layout.tsv,0,json,rows,3
+lk-unit-pointees-20261005/units/layout.tsv,0,json,columns.length,4
+lk-unit-pointees-20261005/units/layout.tsv,0,json,columns[0],function
+lk-unit-pointees-20261005/units/layout.tsv,0,json,columns[1],entry_programs
+lk-unit-pointees-20261005/units/layout.tsv,0,json,columns[2],entry_users
+lk-unit-pointees-20261005/units/layout.tsv,0,json,columns[3],policy
+lk-unit-pointees-20261005/units/layout.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/units/layout.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/units/layout.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/units/layout.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/units/layout.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows.length,3
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows[0].length,4
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_a7937b64b8ca
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows[0][1],1
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_a7937b64b8ca
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows[0][3],global
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows[1].length,4
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows[1][0],first
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows[1][1],1
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows[1][3],global
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows[2].length,4
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows[2][0],shared
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows[2][1],1
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_a7937b64b8ca
+lk-unit-pointees-20261005/units/layout.tsv,0,json,small_rows[2][3],global
+lk-unit-pointees-20261005/units/manifest.json,0,json,components.length,1
+lk-unit-pointees-20261005/units/manifest.json,0,json,components[0].id,selected
+lk-unit-pointees-20261005/units/manifest.json,0,json,components[0].member_functions.length,3
+lk-unit-pointees-20261005/units/manifest.json,0,json,components[0].member_functions[0],first
+lk-unit-pointees-20261005/units/manifest.json,0,json,components[0].member_functions[1],second
+lk-unit-pointees-20261005/units/manifest.json,0,json,components[0].member_functions[2],shared
+lk-unit-pointees-20261005/units/manifest.json,0,json,components[0].exports.length,1
+lk-unit-pointees-20261005/units/manifest.json,0,json,components[0].exports[0].symbol,first
+lk-unit-pointees-20261005/units/manifest.json,0,json,components[0].imports.length,0
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,rows,5
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,columns.length,3
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,columns[0],caller
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,columns[1],callee
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,columns[2],kind
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,counts.kind.compiled_direct,5
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows.length,5
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[0].length,3
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[0][0],first
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[0][1],shared
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[1].length,3
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[1][0],first
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[1][1],shared
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[2].length,3
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[2][0],ebpfos_entry_a7937b64b8ca
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[2][1],first
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[3].length,3
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[3][0],second
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[3][1],shared
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[4].length,3
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[4][0],ebpfos_entry_16367aacb67a
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[4][1],second
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,rows,2
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,columns.length,3
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,columns[0],symbol
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,columns[1],entry
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,columns[2],policy
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,small_rows.length,2
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,small_rows[0].length,3
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,small_rows[0][0],second
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,small_rows[0][1],ebpfos_entry_16367aacb67a
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,small_rows[0][2],global
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,small_rows[1].length,3
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,small_rows[1][0],first
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,small_rows[1][1],ebpfos_entry_a7937b64b8ca
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,small_rows[1][2],global
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,rows,5
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,columns.length,4
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,columns[0],function
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,columns[1],entry_programs
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,columns[2],entry_users
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,columns[3],policy
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows.length,5
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[0].length,4
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[0][0],ebpfos_entry_16367aacb67a
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[0][1],1
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[0][2],ebpfos_entry_16367aacb67a
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[0][3],global
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[1].length,4
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[1][0],ebpfos_entry_a7937b64b8ca
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[1][1],1
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[1][3],global
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[2].length,4
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[2][0],first
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[2][1],1
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[2][2],ebpfos_entry_a7937b64b8ca
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[2][3],global
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[3].length,4
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[3][0],second
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[3][1],1
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[3][2],ebpfos_entry_16367aacb67a
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[3][3],global
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[4].length,4
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[4][0],shared
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[4][1],2
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[4][2],"ebpfos_entry_16367aacb67a,ebpfos_entry_a7937b64b8ca"
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,small_rows[4][3],global
+lk-unit-pointees-20261005/units/units.tsv,0,json,rows,3
+lk-unit-pointees-20261005/units/units.tsv,0,json,columns.length,2
+lk-unit-pointees-20261005/units/units.tsv,0,json,columns[0],function
+lk-unit-pointees-20261005/units/units.tsv,0,json,columns[1],unit
+lk-unit-pointees-20261005/units/units.tsv,0,json,malformed_rows,0
+lk-unit-pointees-20261005/units/units.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/units/units.tsv,0,json,schema_known,true
+lk-unit-pointees-20261005/units/units.tsv,0,json,schema_source,named header
+lk-unit-pointees-20261005/units/units.tsv,0,json,outcomes.length,0
+lk-unit-pointees-20261005/units/units.tsv,0,json,small_rows.length,3
+lk-unit-pointees-20261005/units/units.tsv,0,json,small_rows[0].length,2
+lk-unit-pointees-20261005/units/units.tsv,0,json,small_rows[0][0],first
+lk-unit-pointees-20261005/units/units.tsv,0,json,small_rows[0][1],context.bc
+lk-unit-pointees-20261005/units/units.tsv,0,json,small_rows[1].length,2
+lk-unit-pointees-20261005/units/units.tsv,0,json,small_rows[1][0],shared
+lk-unit-pointees-20261005/units/units.tsv,0,json,small_rows[1][1],shared.bc
+lk-unit-pointees-20261005/units/units.tsv,0,json,small_rows[2].length,2
+lk-unit-pointees-20261005/units/units.tsv,0,json,small_rows[2][0],second
+lk-unit-pointees-20261005/units/units.tsv,0,json,small_rows[2][1],second.bc
+lk-unit-pointees-20261005/units.log,1,observation,text,"LK_CPP_UNITS_HOST_PASS actual per-function U/R units; 3 members, 2 entries, one shared ELF body; native ABI preserved; stale identity/ABI/state refused"

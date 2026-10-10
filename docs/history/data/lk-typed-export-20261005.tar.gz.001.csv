@@ -1,0 +1,1489 @@
+member,line_in_preview,record,key,value
+lk-typed-export-20261005/object-plan-final.json,0,json,bindings.length,0
+lk-typed-export-20261005/object-plan-final.json,0,json,components.length,0
+lk-typed-export-20261005/object-plan-final.json,0,json,dependency_order.length,1
+lk-typed-export-20261005/object-plan-final.json,0,json,dependency_order[0].components.length,1
+lk-typed-export-20261005/object-plan-final.json,0,json,dependency_order[0].components[0],cut:p_caller_pc
+lk-typed-export-20261005/object-plan-final.json,0,json,dependency_order[0].stubs_first,false
+lk-typed-export-20261005/object-plan-final.json,0,json,image_binding_check.accepted,0
+lk-typed-export-20261005/object-plan-final.json,0,json,image_binding_check.refused,0
+lk-typed-export-20261005/object-plan-final.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-typed-export-20261005/object-plan-final.json,0,json,linked_object_check.component,cut:p_caller_pc
+lk-typed-export-20261005/object-plan-final.json,0,json,linked_object_check.exports,1
+lk-typed-export-20261005/object-plan-final.json,0,json,linked_object_check.native_context_exports,0
+lk-typed-export-20261005/object-plan-final.json,0,json,linked_object_check.pointer_context_exports,0
+lk-typed-export-20261005/object-plan-final.json,0,json,linked_object_check.scope,"actual compiled export/helper BTF or checked-context target/ABI, manifest and loading image; not verifier admission or execution"
+lk-typed-export-20261005/object-plan-final.json,0,json,native_candidates.length,0
+lk-typed-export-20261005/object-plan-final.json,0,json,refused_bindings.length,0
+lk-typed-export-20261005/object-plan-final.json,0,json,replacement_importers.cut:p_caller_pc.length,0
+lk-typed-export-20261005/object-plan-final.json,0,json,schema,ebpfos-component-link-plan-1
+lk-typed-export-20261005/object-plan-final.json,0,json,scope,static diagnostic
+lk-typed-export-20261005/object-plan-final.json,0,json,summary.ambiguous,0
+lk-typed-export-20261005/object-plan-final.json,0,json,summary.cohort,0
+lk-typed-export-20261005/object-plan-final.json,0,json,summary.per_function_admitted,0
+lk-typed-export-20261005/object-plan-final.json,0,json,summary.per_function_compiled,0
+lk-typed-export-20261005/object-plan-final.json,0,json,summary.selected_component_candidates,0
+lk-typed-export-20261005/object-plan-final.json,0,json,summary.unassigned,0
+lk-typed-export-20261005/object-plan-final.json,0,json,summary.uniquely_assigned,0
+lk-typed-export-20261005/object-plan-final.json,0,json,unassigned_members.length,0
+lk-typed-export-20261005/public.tsv,0,json,rows,3
+lk-typed-export-20261005/public.tsv,0,json,columns.length,2
+lk-typed-export-20261005/public.tsv,0,json,columns[0],symbol
+lk-typed-export-20261005/public.tsv,0,json,columns[1],kind
+lk-typed-export-20261005/public.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/public.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/public.tsv,0,json,schema_known,true
+lk-typed-export-20261005/public.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/public.tsv,0,json,counts.kind.function,2
+lk-typed-export-20261005/public.tsv,0,json,counts.kind.license,1
+lk-typed-export-20261005/public.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/public.tsv,0,json,small_rows.length,3
+lk-typed-export-20261005/public.tsv,0,json,small_rows[0].length,2
+lk-typed-export-20261005/public.tsv,0,json,small_rows[0][0],ebpfos_entry_3caa91cff62e
+lk-typed-export-20261005/public.tsv,0,json,small_rows[0][1],function
+lk-typed-export-20261005/public.tsv,0,json,small_rows[1].length,2
+lk-typed-export-20261005/public.tsv,0,json,small_rows[1][0],ebpfos_entry_license
+lk-typed-export-20261005/public.tsv,0,json,small_rows[1][1],license
+lk-typed-export-20261005/public.tsv,0,json,small_rows[2].length,2
+lk-typed-export-20261005/public.tsv,0,json,small_rows[2][0],ebpfos_program_3caa91cff62e
+lk-typed-export-20261005/public.tsv,0,json,small_rows[2][1],function
+lk-typed-export-20261005/manifest.json,0,json,components.length,1
+lk-typed-export-20261005/manifest.json,0,json,components[0].exports.length,1
+lk-typed-export-20261005/manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-typed-export-20261005/manifest.json,0,json,components[0].exports[0].btf[0].btf_id,9
+lk-typed-export-20261005/manifest.json,0,json,components[0].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",[""[\""INT\"",\""unsigned long long\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
+lk-typed-export-20261005/manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""typedef u32(typedef __u32([\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]))"",[""typedef u64(typedef __u64([\""INT\"",\""unsigned long long\"",8,\""(none)\"",0,64]))"",""typedef u32(typedef __u32([\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]))"",""typedef u32(typedef __u32([\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]))""]]"
+lk-typed-export-20261005/manifest.json,0,json,components[0].exports[0].symbol,p_caller_pc
+lk-typed-export-20261005/manifest.json,0,json,components[0].id,cut:p_caller_pc
+lk-typed-export-20261005/manifest.json,0,json,components[0].imports.length,0
+lk-typed-export-20261005/manifest.json,0,json,components[0].member_functions.length,1
+lk-typed-export-20261005/manifest.json,0,json,components[0].member_functions[0],p_caller_pc
+lk-typed-export-20261005/manifest.json,0,json,components[0].ownership,unassigned_callgraph_diagnostic
+lk-typed-export-20261005/kvm-controls-fixed-root/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #17 SMP PREEMPT Mon Oct  5 13:34:26 UTC 2026"
+lk-typed-export-20261005/kvm-controls-fixed-root/console.log,92,observation,text,"Unknown kernel command line parameters ""nokaslr"", will be passed to user space."
+lk-typed-export-20261005/kvm-controls-fixed-root/console.log,171,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-typed-export-20261005/kvm-controls-fixed-root/console.log,173,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-typed-export-20261005/kvm-controls-fixed-root/console.log,199,observation,text,libbpf: prog 'root': BPF program load failed: -EBUSY
+lk-typed-export-20261005/kvm-controls-fixed-root/console.log,200,observation,text,libbpf: prog 'root': failed to load: -EBUSY
+lk-typed-export-20261005/kvm-controls-fixed-root/console.log,201,observation,text,libbpf: failed to load object '/ambiguous.o'
+lk-typed-export-20261005/kvm-controls-fixed-root/console.log,206,observation,text,stack depth 0+0+0
+lk-typed-export-20261005/kvm-controls-fixed-root/console.log,207,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-typed-export-20261005/kvm-controls-fixed-root/console.log,210,observation,text,I_TYPED_FAIL stock verifier errno=16
+lk-typed-export-20261005/kvm-controls-fixed-root/console.log,210,field,errno,16
+lk-typed-export-20261005/kvm-controls-fixed-root/console.log,211,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+lk-typed-export-20261005/kvm-controls-fixed-root/console.log,211,field,exitcode,0x00000100
+lk-typed-export-20261005/kvm-controls-fixed-root/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-typed-export-20261005/layout.tsv,0,json,rows,3
+lk-typed-export-20261005/layout.tsv,0,json,columns.length,4
+lk-typed-export-20261005/layout.tsv,0,json,columns[0],function
+lk-typed-export-20261005/layout.tsv,0,json,columns[1],entry_programs
+lk-typed-export-20261005/layout.tsv,0,json,columns[2],entry_users
+lk-typed-export-20261005/layout.tsv,0,json,columns[3],policy
+lk-typed-export-20261005/layout.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/layout.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/layout.tsv,0,json,schema_known,true
+lk-typed-export-20261005/layout.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/layout.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/layout.tsv,0,json,small_rows.length,3
+lk-typed-export-20261005/layout.tsv,0,json,small_rows[0].length,4
+lk-typed-export-20261005/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_3caa91cff62e
+lk-typed-export-20261005/layout.tsv,0,json,small_rows[0][1],1
+lk-typed-export-20261005/layout.tsv,0,json,small_rows[0][2],ebpfos_program_3caa91cff62e
+lk-typed-export-20261005/layout.tsv,0,json,small_rows[0][3],global
+lk-typed-export-20261005/layout.tsv,0,json,small_rows[1].length,4
+lk-typed-export-20261005/layout.tsv,0,json,small_rows[1][0],ebpfos_program_3caa91cff62e
+lk-typed-export-20261005/layout.tsv,0,json,small_rows[1][1],1
+lk-typed-export-20261005/layout.tsv,0,json,small_rows[1][2],ebpfos_program_3caa91cff62e
+lk-typed-export-20261005/layout.tsv,0,json,small_rows[1][3],global
+lk-typed-export-20261005/layout.tsv,0,json,small_rows[2].length,4
+lk-typed-export-20261005/layout.tsv,0,json,small_rows[2][0],p_caller_pc
+lk-typed-export-20261005/layout.tsv,0,json,small_rows[2][1],1
+lk-typed-export-20261005/layout.tsv,0,json,small_rows[2][2],ebpfos_program_3caa91cff62e
+lk-typed-export-20261005/layout.tsv,0,json,small_rows[2][3],inlined_entry
+lk-typed-export-20261005/native-context-final/byvalue-publication.json,0,json,byvalue.argument_words,8
+lk-typed-export-20261005/native-context-final/byvalue-publication.json,0,json,byvalue.attach_btf_id,9
+lk-typed-export-20261005/native-context-final/byvalue-publication.json,0,json,byvalue.entry,ebpfos_program
+lk-typed-export-20261005/native-context-final/byvalue-publication.json,0,json,byvalue.entry_mode,typed-native-context
+lk-typed-export-20261005/native-context-final/byvalue-publication.json,0,json,byvalue.expected_attach_type,24
+lk-typed-export-20261005/native-context-final/byvalue-publication.json,0,json,byvalue.program_type,26
+lk-typed-export-20261005/native-context-final/byvalue-publication.json,0,json,byvalue.role,9
+lk-typed-export-20261005/native-context-final/byvalue-publication.json,0,json,byvalue.source,byvalue
+lk-typed-export-20261005/native-context-final/byvalue-publication.json,0,json,byvalue.typed_entry,
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,rows,7
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,columns.length,4
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,columns[0],function
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,columns[1],entry_programs
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,columns[2],entry_users
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,columns[3],policy
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,schema_known,true
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows.length,7
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[0].length,4
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[0][0],byvalue
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[0][1],1
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_746b11a7e3bd
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[0][3],inlined_entry
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[1].length,4
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_0abaa40b1043
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[1][1],1
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_0abaa40b1043
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[1][3],global
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[2].length,4
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[2][0],ebpfos_entry_746b11a7e3bd
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[2][1],1
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_746b11a7e3bd
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[2][3],global
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[3].length,4
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[3][0],ebpfos_entry_da3a456ba70b
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[3][1],1
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[3][2],ebpfos_program_da3a456ba70b
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[3][3],global
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[4].length,4
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[4][0],ebpfos_program_da3a456ba70b
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[4][1],1
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[4][2],ebpfos_program_da3a456ba70b
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[4][3],global
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[5].length,4
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[5][0],scalar
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[5][1],1
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[5][2],ebpfos_program_da3a456ba70b
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[5][3],global
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[6].length,4
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[6][0],wide
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[6][1],1
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[6][2],ebpfos_entry_0abaa40b1043
+lk-typed-export-20261005/native-context-final/layout.tsv,0,json,small_rows[6][3],static
+lk-typed-export-20261005/native-context-final/commands.log,2,repeated_observation,occurrences,20
+lk-typed-export-20261005/native-context-final/commands.log,2,repeated_observation,last_source_line,57
+lk-typed-export-20261005/native-context-final/commands.log,40,repeated_observation,occurrences,5
+lk-typed-export-20261005/native-context-final/commands.log,40,repeated_observation,last_source_line,58
+lk-typed-export-20261005/native-context-final/commands.log,41,repeated_observation,occurrences,2
+lk-typed-export-20261005/native-context-final/commands.log,41,repeated_observation,last_source_line,59
+lk-typed-export-20261005/native-context-final/commands.log,42,repeated_observation,occurrences,3
+lk-typed-export-20261005/native-context-final/commands.log,42,repeated_observation,last_source_line,60
+lk-typed-export-20261005/native-context-final/commands.log,43,repeated_observation,occurrences,3
+lk-typed-export-20261005/native-context-final/commands.log,43,repeated_observation,last_source_line,61
+lk-typed-export-20261005/native-context-final/commands.log,1,observation,text,COMMAND clang -O1 -g -emit-llvm -c /workspaces/repository/.build/lk-component-linker/native-context/host/source.c -o /workspaces/repository/.build/lk-component-linker/native-context/host/source.bc
+lk-typed-export-20261005/native-context-final/commands.log,3,observation,text,COMMAND clang -O1 -g -c /workspaces/repository/.build/lk-component-linker/native-context/host/source.c -o /workspaces/repository/.build/lk-component-linker/native-context/host/image.o
+lk-typed-export-20261005/native-context-final/commands.log,5,observation,text,COMMAND pahole -J /workspaces/repository/.build/lk-component-linker/native-context/host/image.o
+lk-typed-export-20261005/native-context-final/commands.log,7,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/.build/lk-component-linker/native-context/host/image.o --out /workspaces/repository/.build/lk-component-linker/native-context/host/types.json
+lk-typed-export-20261005/native-context-final/commands.log,8,observation,text,BTF_TYPES 1 BTF_FUNCTIONS 3
+lk-typed-export-20261005/native-context-final/commands.log,10,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/source.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/wide.bc"
+lk-typed-export-20261005/native-context-final/commands.log,10,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-typed-export-20261005/native-context-final/commands.log,10,field,passes,"ebpfos-route-entry,verify"
+lk-typed-export-20261005/native-context-final/commands.log,11,observation,text,"{""wide"":{""arguments"":[""i8"",""i16"",""i64"",""i64"",""i64"",""i64""],""btf_func"":7,""btf_proto"":6,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-typed-export-20261005/native-context-final/commands.log,13,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/wide.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/wide.bc"
+lk-typed-export-20261005/native-context-final/commands.log,13,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-typed-export-20261005/native-context-final/commands.log,13,field,passes,"ebpfos-route-publish-entry,verify"
+lk-typed-export-20261005/native-context-final/commands.log,14,observation,text,"{""wide"":{""argument_words"":6,""attach_btf_id"":7,""entry"":""ebpfos_program"",""entry_mode"":""typed-native-context"",""expected_attach_type"":24,""program_type"":26,""role"":7,""source"":""wide"",""typed_entry"":""""}}"
+lk-typed-export-20261005/native-context-final/commands.log,16,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/source.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/byvalue.bc"
+lk-typed-export-20261005/native-context-final/commands.log,16,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-typed-export-20261005/native-context-final/commands.log,16,field,passes,"ebpfos-route-entry,verify"
+lk-typed-export-20261005/native-context-final/commands.log,17,observation,text,"{""byvalue"":{""arguments"":[""i64"",""i64"",""i64"",""i64"",""i64"",""ptr"",""i64""],""btf_func"":9,""btf_proto"":8,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-typed-export-20261005/native-context-final/commands.log,19,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/byvalue.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/byvalue.bc"
+lk-typed-export-20261005/native-context-final/commands.log,19,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-typed-export-20261005/native-context-final/commands.log,19,field,passes,"ebpfos-route-publish-entry,verify"
+lk-typed-export-20261005/native-context-final/commands.log,20,observation,text,"{""byvalue"":{""argument_words"":8,""attach_btf_id"":9,""entry"":""ebpfos_program"",""entry_mode"":""typed-native-context"",""expected_attach_type"":24,""program_type"":26,""role"":9,""source"":""byvalue"",""typed_entry"":""""}}"
+lk-typed-export-20261005/native-context-final/commands.log,22,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/source.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/scalar.bc"
+lk-typed-export-20261005/native-context-final/commands.log,22,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-typed-export-20261005/native-context-final/commands.log,22,field,passes,"ebpfos-route-entry,verify"
+lk-typed-export-20261005/native-context-final/commands.log,23,observation,text,"{""scalar"":{""arguments"":[""i64""],""btf_func"":11,""btf_proto"":10,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-typed-export-20261005/native-context-final/commands.log,25,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/scalar.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/scalar.bc"
+lk-typed-export-20261005/native-context-final/commands.log,25,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-typed-export-20261005/native-context-final/commands.log,25,field,passes,"ebpfos-route-publish-entry,verify"
+lk-typed-export-20261005/native-context-final/commands.log,26,observation,text,"{""scalar"":{""argument_words"":1,""attach_btf_id"":11,""entry"":""ebpfos_program"",""entry_mode"":""typed-export"",""expected_attach_type"":24,""program_type"":26,""role"":11,""source"":""scalar"",""typed_entry"":""ebpfos_function_entry""}}"
+lk-typed-export-20261005/native-context-final/commands.log,28,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/native-context/host/manifest.json --component selected --units /workspaces/repository/.build/lk-component-linker/native-context/host/units.tsv --compiled-entries --out /workspaces/repository/.build/lk-component-linker/native-context/host/linked.bc --graph /workspaces/repository/results/lk-typed-export-20261005/native-context-final/calls.tsv --layout /workspaces/repository/results/lk-typed-export-20261005/native-context-final/layout.tsv --entry-pairs-out /workspaces/repository/results/lk-typed-export-20261005/native-context-final/pairs.tsv --public-api-out /workspaces/repository/results/lk-typed-export-20261005/native-context-final/public-api.tsv
+lk-typed-export-20261005/native-context-final/commands.log,29,observation,text,LK_SCOPE_JOINS instances=0 analysis=explicit-kfunc-placement-only
+lk-typed-export-20261005/native-context-final/commands.log,29,field,instances,0
+lk-typed-export-20261005/native-context-final/commands.log,29,field,analysis,explicit-kfunc-placement-only
+lk-typed-export-20261005/native-context-final/commands.log,31,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/r-de109-route/compiler/abi.so -passes=ebpfos-pack-defined-return,ebpfos-pack-defined-abi,internalize,globaldce,verify -internalize-public-api-list=ebpfos_entry_0abaa40b1043,ebpfos_entry_746b11a7e3bd,ebpfos_entry_da3a456ba70b,ebpfos_entry_license,ebpfos_program_da3a456ba70b,scalar /workspaces/repository/.build/lk-component-linker/native-context/host/linked.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc"
+lk-typed-export-20261005/native-context-final/commands.log,31,field,load-pass-plugin,/workspaces/repository/.build/r-de109-route/compiler/abi.so
+lk-typed-export-20261005/native-context-final/commands.log,31,field,passes,"ebpfos-pack-defined-return,ebpfos-pack-defined-abi,internalize,globaldce,verify"
+lk-typed-export-20261005/native-context-final/commands.log,31,field,internalize-public-api-list,"ebpfos_entry_0abaa40b1043,ebpfos_entry_746b11a7e3bd,ebpfos_entry_da3a456ba70b,ebpfos_entry_license,ebpfos_program_da3a456ba70b,scalar"
+lk-typed-export-20261005/native-context-final/commands.log,32,observation,text,EBPFOS_ARGUMENT_FRAME_TYPES	wide	6
+lk-typed-export-20261005/native-context-final/commands.log,34,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc"
+lk-typed-export-20261005/native-context-final/commands.log,34,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-typed-export-20261005/native-context-final/commands.log,34,field,passes,"ebpfos-component-subprograms,verify"
+lk-typed-export-20261005/native-context-final/commands.log,36,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-validate-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc -disable-output"
+lk-typed-export-20261005/native-context-final/commands.log,36,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-typed-export-20261005/native-context-final/commands.log,36,field,passes,"ebpfos-route-validate-entry,verify"
+lk-typed-export-20261005/native-context-final/commands.log,38,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/linked.o
+lk-typed-export-20261005/native-context-final/commands.log,38,field,mtriple,bpf
+lk-typed-export-20261005/native-context-final/commands.log,38,field,mcpu,v3
+lk-typed-export-20261005/native-context-final/commands.log,38,field,filetype,obj
+lk-typed-export-20261005/native-context-final/commands.log,40,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/native-context/host/manifest.json --component selected --linked-object /workspaces/repository/.build/lk-component-linker/native-context/host/linked.o --entry-pairs /workspaces/repository/results/lk-typed-export-20261005/native-context-final/pairs.tsv --image-btf /workspaces/repository/.build/lk-component-linker/native-context/host/image.o --plan-out /workspaces/repository/results/lk-typed-export-20261005/native-context-final/object-plan.json
+lk-typed-export-20261005/native-context-final/commands.log,41,observation,text,"{""ambiguous"":0,""cohort"":0,""per_function_admitted"":0,""per_function_compiled"":0,""selected_component_candidates"":0,""unassigned"":0,""uniquely_assigned"":0}"
+lk-typed-export-20261005/native-context-final/commands.log,42,observation,text,libbpf: elf: skipping unrecognized data section(25) .eh_frame
+lk-typed-export-20261005/native-context-final/commands.log,43,observation,text,libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+lk-typed-export-20261005/native-context-final/commands.log,45,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc /workspaces/repository/.build/lk-component-linker/native-context/host/capture.c -o /workspaces/repository/.build/lk-component-linker/native-context/host/linked.so
+lk-typed-export-20261005/native-context-final/commands.log,48,observation,text,invalid or duplicate entry pair
+lk-typed-export-20261005/native-context-final/commands.log,53,observation,text,linked native context root ABI or attach target mismatch: wide
+lk-typed-export-20261005/native-context-final/commands.log,56,observation,text,linked export refused: wide: loading image BTF function type mismatch or unavailable
+lk-typed-export-20261005/native-context-final/scalar-publication.json,0,json,scalar.argument_words,1
+lk-typed-export-20261005/native-context-final/scalar-publication.json,0,json,scalar.attach_btf_id,11
+lk-typed-export-20261005/native-context-final/scalar-publication.json,0,json,scalar.entry,ebpfos_program
+lk-typed-export-20261005/native-context-final/scalar-publication.json,0,json,scalar.entry_mode,typed-export
+lk-typed-export-20261005/native-context-final/scalar-publication.json,0,json,scalar.expected_attach_type,24
+lk-typed-export-20261005/native-context-final/scalar-publication.json,0,json,scalar.program_type,26
+lk-typed-export-20261005/native-context-final/scalar-publication.json,0,json,scalar.role,11
+lk-typed-export-20261005/native-context-final/scalar-publication.json,0,json,scalar.source,scalar
+lk-typed-export-20261005/native-context-final/scalar-publication.json,0,json,scalar.typed_entry,ebpfos_function_entry
+lk-typed-export-20261005/native-context-final/wide-publication.json,0,json,wide.argument_words,6
+lk-typed-export-20261005/native-context-final/wide-publication.json,0,json,wide.attach_btf_id,7
+lk-typed-export-20261005/native-context-final/wide-publication.json,0,json,wide.entry,ebpfos_program
+lk-typed-export-20261005/native-context-final/wide-publication.json,0,json,wide.entry_mode,typed-native-context
+lk-typed-export-20261005/native-context-final/wide-publication.json,0,json,wide.expected_attach_type,24
+lk-typed-export-20261005/native-context-final/wide-publication.json,0,json,wide.program_type,26
+lk-typed-export-20261005/native-context-final/wide-publication.json,0,json,wide.role,7
+lk-typed-export-20261005/native-context-final/wide-publication.json,0,json,wide.source,wide
+lk-typed-export-20261005/native-context-final/wide-publication.json,0,json,wide.typed_entry,
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,rows,3
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,columns.length,4
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,columns[0],symbol
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,columns[1],entry
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,columns[2],typed_entry
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,columns[3],entry_mode
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,schema_known,true
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows.length,3
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows[0].length,4
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows[0][0],wide
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows[0][1],ebpfos_entry_0abaa40b1043
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows[0][2],
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows[0][3],typed-native-context
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows[1].length,4
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows[1][0],byvalue
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows[1][1],ebpfos_entry_746b11a7e3bd
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows[1][2],
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows[1][3],typed-native-context
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows[2].length,4
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows[2][0],scalar
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows[2][1],ebpfos_program_da3a456ba70b
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows[2][2],ebpfos_entry_da3a456ba70b
+lk-typed-export-20261005/native-context-final/pairs.tsv,0,json,small_rows[2][3],typed-export
+lk-typed-export-20261005/native-context-final/summary.json,0,json,exports,3
+lk-typed-export-20261005/native-context-final/summary.json,0,json,native_context_exports,2
+lk-typed-export-20261005/native-context-final/summary.json,0,json,native_host_comparisons,8
+lk-typed-export-20261005/native-context-final/summary.json,0,json,kvm,unmeasured
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,rows,6
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,columns.length,2
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,columns[0],symbol
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,columns[1],kind
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,schema_known,true
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,counts.kind.function,5
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,counts.kind.license,1
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows.length,6
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[0].length,2
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[0][0],ebpfos_entry_0abaa40b1043
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[0][1],function
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[1].length,2
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[1][0],ebpfos_entry_746b11a7e3bd
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[1][1],function
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[2].length,2
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[2][0],ebpfos_entry_da3a456ba70b
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[2][1],function
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[3].length,2
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[3][0],ebpfos_entry_license
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[3][1],license
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[4].length,2
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[4][0],ebpfos_program_da3a456ba70b
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[4][1],function
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[5].length,2
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[5][0],scalar
+lk-typed-export-20261005/native-context-final/public-api.tsv,0,json,small_rows[5][1],function
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,bindings.length,0
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,components.length,0
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,dependency_order.length,1
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,dependency_order[0].components.length,1
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,dependency_order[0].components[0],selected
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,dependency_order[0].stubs_first,false
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,image_binding_check.accepted,0
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,image_binding_check.refused,0
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,linked_object_check.component,selected
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,linked_object_check.exports,3
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,linked_object_check.native_context_exports,2
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,linked_object_check.pointer_context_exports,0
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,linked_object_check.scope,"actual compiled export/helper BTF or checked-context target/ABI, manifest and loading image; not verifier admission or execution"
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,native_candidates.length,0
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,refused_bindings.length,0
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,replacement_importers.selected.length,0
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,scope,static diagnostic
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,summary.ambiguous,0
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,summary.cohort,0
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,summary.per_function_admitted,0
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,summary.per_function_compiled,0
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,summary.selected_component_candidates,0
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,summary.unassigned,0
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,summary.uniquely_assigned,0
+lk-typed-export-20261005/native-context-final/object-plan.json,0,json,unassigned_members.length,0
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,rows,5
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,columns.length,3
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,columns[0],caller
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,columns[1],callee
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,columns[2],kind
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,schema_known,true
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,counts.kind.import_boundary,2
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,counts.kind.compiled_direct,3
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows.length,5
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[0].length,3
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[0][0],ebpfos_entry_746b11a7e3bd
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[0][1],bpf_ebpfos_component_result
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[1].length,3
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_da3a456ba70b
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[1][1],scalar
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[2].length,3
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[2][0],ebpfos_program_da3a456ba70b
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[2][1],ebpfos_entry_da3a456ba70b
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[3].length,3
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[3][0],ebpfos_entry_0abaa40b1043
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[3][1],wide
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[4].length,3
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[4][0],ebpfos_entry_0abaa40b1043
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[4][1],bpf_ebpfos_component_result
+lk-typed-export-20261005/native-context-final/calls.tsv,0,json,small_rows[4][2],import_boundary
+lk-typed-export-20261005/host/other-steps.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/p-source-caller/compiler/loops.so -passes=p-loop-steps,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/other-slot.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/other.bc"
+lk-typed-export-20261005/host/other-steps.log,1,field,load-pass-plugin,/workspaces/repository/.build/p-source-caller/compiler/loops.so
+lk-typed-export-20261005/host/other-steps.log,1,field,passes,"p-loop-steps,verify"
+lk-typed-export-20261005/host/layout.tsv,0,json,rows,4
+lk-typed-export-20261005/host/layout.tsv,0,json,columns.length,4
+lk-typed-export-20261005/host/layout.tsv,0,json,columns[0],function
+lk-typed-export-20261005/host/layout.tsv,0,json,columns[1],entry_programs
+lk-typed-export-20261005/host/layout.tsv,0,json,columns[2],entry_users
+lk-typed-export-20261005/host/layout.tsv,0,json,columns[3],policy
+lk-typed-export-20261005/host/layout.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/host/layout.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/host/layout.tsv,0,json,schema_known,true
+lk-typed-export-20261005/host/layout.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/host/layout.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows.length,4
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[0].length,4
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_06b29bb31881
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[0][1],1
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_06b29bb31881
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[0][3],global
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[1].length,4
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_d9298a10d1b0
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[1][1],1
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_d9298a10d1b0
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[1][3],global
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[2].length,4
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[2][0],other
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[2][1],1
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_d9298a10d1b0
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[2][3],global
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[3].length,4
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[3][0],retry
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[3][1],1
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[3][2],ebpfos_entry_06b29bb31881
+lk-typed-export-20261005/host/layout.tsv,0,json,small_rows[3][3],inlined_entry
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,rows,2
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,columns.length,3
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,columns[0],caller
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,columns[1],callee
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,columns[2],kind
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,schema_known,true
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,counts.kind.import_boundary,2
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,small_rows.length,2
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,small_rows[0].length,3
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,small_rows[0][0],ebpfos_function_entry
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,small_rows[0][1],bpf_ebpfos_function_step_read
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,small_rows[1].length,3
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,small_rows[1][0],ebpfos_function_entry
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,small_rows[1][1],bpf_ebpfos_function_step_save
+lk-typed-export-20261005/host/whole-calls.tsv,0,json,small_rows[1][2],import_boundary
+lk-typed-export-20261005/host/caller-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/caller-entry.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/caller-slot.bc"
+lk-typed-export-20261005/host/caller-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_slot.so
+lk-typed-export-20261005/host/caller-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-typed-export-20261005/host/entries.tsv,0,json,rows,2
+lk-typed-export-20261005/host/entries.tsv,0,json,columns.length,3
+lk-typed-export-20261005/host/entries.tsv,0,json,columns[0],symbol
+lk-typed-export-20261005/host/entries.tsv,0,json,columns[1],entry
+lk-typed-export-20261005/host/entries.tsv,0,json,columns[2],policy
+lk-typed-export-20261005/host/entries.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/host/entries.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/host/entries.tsv,0,json,schema_known,true
+lk-typed-export-20261005/host/entries.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/host/entries.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/host/entries.tsv,0,json,small_rows.length,2
+lk-typed-export-20261005/host/entries.tsv,0,json,small_rows[0].length,3
+lk-typed-export-20261005/host/entries.tsv,0,json,small_rows[0][0],retry
+lk-typed-export-20261005/host/entries.tsv,0,json,small_rows[0][1],ebpfos_entry_06b29bb31881
+lk-typed-export-20261005/host/entries.tsv,0,json,small_rows[0][2],entry_context
+lk-typed-export-20261005/host/entries.tsv,0,json,small_rows[1].length,3
+lk-typed-export-20261005/host/entries.tsv,0,json,small_rows[1][0],other
+lk-typed-export-20261005/host/entries.tsv,0,json,small_rows[1][1],ebpfos_entry_d9298a10d1b0
+lk-typed-export-20261005/host/entries.tsv,0,json,small_rows[1][2],global
+lk-typed-export-20261005/host/oracle.log,2,observation,text,LK_RESUMABLE_NATIVE_PASS cases=224 result=final-only
+lk-typed-export-20261005/host/oracle.log,2,field,cases,224
+lk-typed-export-20261005/host/oracle.log,2,field,result,final-only
+lk-typed-export-20261005/host/other-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/source.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/other-entry.bc"
+lk-typed-export-20261005/host/other-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_entry.so
+lk-typed-export-20261005/host/other-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-typed-export-20261005/host/other-entry.log,2,observation,text,"{""other"":{""arguments"":[""i32""],""btf_func"":12,""btf_proto"":10,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-typed-export-20261005/host/validate.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_slot.so -passes=ebpfos-route-validate-slot,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/linked.bc -disable-output"
+lk-typed-export-20261005/host/validate.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_slot.so
+lk-typed-export-20261005/host/validate.log,1,field,passes,"ebpfos-route-validate-slot,verify"
+lk-typed-export-20261005/host/retry-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/source.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/retry-entry.bc"
+lk-typed-export-20261005/host/retry-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_entry.so
+lk-typed-export-20261005/host/retry-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-typed-export-20261005/host/retry-entry.log,2,observation,text,"{""retry"":{""arguments"":[""i32""],""btf_func"":11,""btf_proto"":10,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-typed-export-20261005/host/other-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/other-entry.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/other-slot.bc"
+lk-typed-export-20261005/host/other-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_slot.so
+lk-typed-export-20261005/host/other-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-typed-export-20261005/host/retry-steps.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/p-source-caller/compiler/loops.so -passes=p-loop-steps,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/retry-slot.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/retry.bc"
+lk-typed-export-20261005/host/retry-steps.log,1,field,load-pass-plugin,/workspaces/repository/.build/p-source-caller/compiler/loops.so
+lk-typed-export-20261005/host/retry-steps.log,1,field,passes,"p-loop-steps,verify"
+lk-typed-export-20261005/host/retry-slot.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/retry-entry.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/retry-slot.bc"
+lk-typed-export-20261005/host/retry-slot.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_slot.so
+lk-typed-export-20261005/host/retry-slot.log,1,field,passes,"ebpfos-route-slot-program,verify"
+lk-typed-export-20261005/host/caller-entry.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/typed-live/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/entry-only/host/caller.bc -o /workspaces/repository/.build/lk-component-linker/entry-only/host/caller-entry.bc"
+lk-typed-export-20261005/host/caller-entry.log,1,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/typed-live/route_entry.so
+lk-typed-export-20261005/host/caller-entry.log,1,field,passes,"ebpfos-route-entry,verify"
+lk-typed-export-20261005/host/caller-entry.log,2,observation,text,"{""other"":{""arguments"":[""i32""],""btf_func"":12,""btf_proto"":10,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i32"",""source_calling_convention"":0}}"
+lk-typed-export-20261005/host/calls.tsv,0,json,rows,3
+lk-typed-export-20261005/host/calls.tsv,0,json,columns.length,3
+lk-typed-export-20261005/host/calls.tsv,0,json,columns[0],caller
+lk-typed-export-20261005/host/calls.tsv,0,json,columns[1],callee
+lk-typed-export-20261005/host/calls.tsv,0,json,columns[2],kind
+lk-typed-export-20261005/host/calls.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/host/calls.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/host/calls.tsv,0,json,schema_known,true
+lk-typed-export-20261005/host/calls.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/host/calls.tsv,0,json,counts.kind.compiled_direct,1
+lk-typed-export-20261005/host/calls.tsv,0,json,counts.kind.import_boundary,2
+lk-typed-export-20261005/host/calls.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/host/calls.tsv,0,json,small_rows.length,3
+lk-typed-export-20261005/host/calls.tsv,0,json,small_rows[0].length,3
+lk-typed-export-20261005/host/calls.tsv,0,json,small_rows[0][0],ebpfos_entry_d9298a10d1b0
+lk-typed-export-20261005/host/calls.tsv,0,json,small_rows[0][1],other
+lk-typed-export-20261005/host/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-typed-export-20261005/host/calls.tsv,0,json,small_rows[1].length,3
+lk-typed-export-20261005/host/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_06b29bb31881
+lk-typed-export-20261005/host/calls.tsv,0,json,small_rows[1][1],bpf_ebpfos_function_step_read
+lk-typed-export-20261005/host/calls.tsv,0,json,small_rows[1][2],import_boundary
+lk-typed-export-20261005/host/calls.tsv,0,json,small_rows[2].length,3
+lk-typed-export-20261005/host/calls.tsv,0,json,small_rows[2][0],ebpfos_entry_06b29bb31881
+lk-typed-export-20261005/host/calls.tsv,0,json,small_rows[2][1],bpf_ebpfos_function_step_save
+lk-typed-export-20261005/host/calls.tsv,0,json,small_rows[2][2],import_boundary
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,rows,2
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,columns.length,4
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,columns[0],function
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,columns[1],entry_programs
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,columns[2],entry_users
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,columns[3],policy
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,schema_known,true
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,small_rows.length,2
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,small_rows[0].length,4
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,small_rows[0][0],ebpfos_function_entry
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,small_rows[0][1],1
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,small_rows[0][2],ebpfos_function_entry
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,small_rows[0][3],global
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,small_rows[1].length,4
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,small_rows[1][0],retry
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,small_rows[1][1],1
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,small_rows[1][2],ebpfos_function_entry
+lk-typed-export-20261005/host/whole-layout.tsv,0,json,small_rows[1][3],inlined_entry
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,bindings.length,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,components.length,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,dependency_order.length,1
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,dependency_order[0].components.length,1
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,dependency_order[0].components[0],selected
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,dependency_order[0].stubs_first,false
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,image_binding_check.accepted,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,image_binding_check.refused,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,linked_object_check.component,selected
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,linked_object_check.exports,1
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,linked_object_check.native_context_exports,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,linked_object_check.pointer_context_exports,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,linked_object_check.scope,"actual compiled export/helper BTF or checked-context target/ABI, manifest and loading image; not verifier admission or execution"
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,native_candidates.length,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,refused_bindings.length,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,replacement_importers.selected.length,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,schema,ebpfos-component-link-plan-1
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,scope,static diagnostic
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,summary.ambiguous,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,summary.cohort,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,summary.per_function_admitted,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,summary.per_function_compiled,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,summary.selected_component_candidates,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,summary.unassigned,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,summary.uniquely_assigned,0
+lk-typed-export-20261005/binary-controls/scalar-checked.json,0,json,unassigned_members.length,0
+lk-typed-export-20261005/binary-controls/commands.log,2,repeated_observation,occurrences,7
+lk-typed-export-20261005/binary-controls/commands.log,2,repeated_observation,last_source_line,17
+lk-typed-export-20261005/binary-controls/commands.log,8,repeated_observation,occurrences,2
+lk-typed-export-20261005/binary-controls/commands.log,8,repeated_observation,last_source_line,16
+lk-typed-export-20261005/binary-controls/commands.log,10,repeated_observation,occurrences,3
+lk-typed-export-20261005/binary-controls/commands.log,10,repeated_observation,last_source_line,18
+lk-typed-export-20261005/binary-controls/commands.log,11,repeated_observation,occurrences,3
+lk-typed-export-20261005/binary-controls/commands.log,11,repeated_observation,last_source_line,19
+lk-typed-export-20261005/binary-controls/commands.log,1,observation,text,COMMAND clang -g -O1 -c /tmp/lk-linked-btf-ima_vys7/image.c -o /tmp/lk-linked-btf-ima_vys7/image.o
+lk-typed-export-20261005/binary-controls/commands.log,3,observation,text,COMMAND pahole -J /tmp/lk-linked-btf-ima_vys7/image.o
+lk-typed-export-20261005/binary-controls/commands.log,5,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /tmp/lk-linked-btf-ima_vys7/image.o --out /tmp/lk-linked-btf-ima_vys7/types.json
+lk-typed-export-20261005/binary-controls/commands.log,6,observation,text,BTF_TYPES 0 BTF_FUNCTIONS 1
+lk-typed-export-20261005/binary-controls/commands.log,8,observation,text,COMMAND clang -target bpf -g -O1 -c /tmp/lk-linked-btf-ima_vys7/linked.c -o /tmp/lk-linked-btf-ima_vys7/linked.o
+lk-typed-export-20261005/binary-controls/commands.log,10,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-linked-btf-ima_vys7/manifest.json --component selected --linked-object /tmp/lk-linked-btf-ima_vys7/linked.o --entry-pairs /tmp/lk-linked-btf-ima_vys7/pairs.tsv --image-btf /tmp/lk-linked-btf-ima_vys7/image.o --plan-out /tmp/lk-linked-btf-ima_vys7/checked.json
+lk-typed-export-20261005/binary-controls/commands.log,11,observation,text,"{""ambiguous"":0,""cohort"":0,""per_function_admitted"":0,""per_function_compiled"":0,""selected_component_candidates"":0,""unassigned"":0,""uniquely_assigned"":0}"
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,rows,5
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,columns.length,2
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,columns[0],symbol
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,columns[1],kind
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,schema_known,true
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,counts.kind.license,1
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,counts.kind.function,2
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,counts.kind..maps,2
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows.length,5
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows[0].length,2
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows[0][0],ebpfos_entry_license
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows[0][1],license
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows[1].length,2
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows[1][0],ebpfos_program_16367aacb67a
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows[1][1],function
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows[2].length,2
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows[2][0],ebpfos_program_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows[2][1],function
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows[3].length,2
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows[3][0],ebpfos_result_16367aacb67a
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows[3][1],.maps
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows[4].length,2
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows[4][0],ebpfos_result_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/public.tsv,0,json,small_rows[4][1],.maps
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,rows,6
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,columns.length,4
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,columns[0],function
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,columns[1],entry_programs
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,columns[2],entry_users
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,columns[3],policy
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,schema_known,true
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows.length,6
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[0].length,4
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_16367aacb67a
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[0][1],1
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[0][2],ebpfos_program_16367aacb67a
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[0][3],static
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[1].length,4
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[1][1],1
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[1][2],ebpfos_program_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[1][3],static
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[2].length,4
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[2][0],ebpfos_program_16367aacb67a
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[2][1],1
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[2][2],ebpfos_program_16367aacb67a
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[2][3],global
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[3].length,4
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[3][0],ebpfos_program_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[3][1],1
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[3][2],ebpfos_program_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[3][3],global
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[4].length,4
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[4][0],first
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[4][1],1
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[4][2],ebpfos_program_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[4][3],static
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[5].length,4
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[5][0],second
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[5][1],1
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[5][2],ebpfos_program_16367aacb67a
+lk-typed-export-20261005/pointer-context/layout.tsv,0,json,small_rows[5][3],static
+lk-typed-export-20261005/pointer-context/commands.log,2,repeated_observation,occurrences,13
+lk-typed-export-20261005/pointer-context/commands.log,2,repeated_observation,last_source_line,34
+lk-typed-export-20261005/pointer-context/commands.log,22,repeated_observation,occurrences,2
+lk-typed-export-20261005/pointer-context/commands.log,22,repeated_observation,last_source_line,37
+lk-typed-export-20261005/pointer-context/commands.log,23,repeated_observation,occurrences,2
+lk-typed-export-20261005/pointer-context/commands.log,23,repeated_observation,last_source_line,38
+lk-typed-export-20261005/pointer-context/commands.log,1,observation,text,COMMAND clang -g -O1 -emit-llvm -c /workspaces/repository/.build/lk-component-linker/pointer-storage/host/source.c -o /workspaces/repository/.build/lk-component-linker/pointer-storage/host/source.bc
+lk-typed-export-20261005/pointer-context/commands.log,3,observation,text,COMMAND clang -g -O1 -c /workspaces/repository/.build/lk-component-linker/pointer-storage/host/source.c -o /workspaces/repository/.build/lk-component-linker/pointer-storage/host/image.o
+lk-typed-export-20261005/pointer-context/commands.log,5,observation,text,COMMAND pahole -J /workspaces/repository/.build/lk-component-linker/pointer-storage/host/image.o
+lk-typed-export-20261005/pointer-context/commands.log,7,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/.build/lk-component-linker/pointer-storage/host/image.o --out /workspaces/repository/.build/lk-component-linker/pointer-storage/host/types.json
+lk-typed-export-20261005/pointer-context/commands.log,8,observation,text,BTF_TYPES 2 BTF_FUNCTIONS 2
+lk-typed-export-20261005/pointer-context/commands.log,10,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/pointer-storage/host/source.bc -o /workspaces/repository/.build/lk-component-linker/pointer-storage/host/first.bc"
+lk-typed-export-20261005/pointer-context/commands.log,10,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-typed-export-20261005/pointer-context/commands.log,10,field,passes,"ebpfos-route-entry,verify"
+lk-typed-export-20261005/pointer-context/commands.log,11,observation,text,"{""first"":{""arguments"":[""ptr"",""i32""],""btf_func"":10,""btf_proto"":9,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""ptr"",""source_calling_convention"":0}}"
+lk-typed-export-20261005/pointer-context/commands.log,13,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/pointer-storage/host/first.bc -o /workspaces/repository/.build/lk-component-linker/pointer-storage/host/first.bc"
+lk-typed-export-20261005/pointer-context/commands.log,13,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-typed-export-20261005/pointer-context/commands.log,13,field,passes,"ebpfos-route-publish-entry,verify"
+lk-typed-export-20261005/pointer-context/commands.log,14,observation,text,"{""first"":{""argument_words"":2,""attach_btf_id"":10,""entry"":""ebpfos_program"",""entry_mode"":""typed-pointer-context"",""expected_attach_type"":24,""program_type"":26,""role"":10,""source"":""first"",""typed_entry"":""ebpfos_typed_body""}}"
+lk-typed-export-20261005/pointer-context/commands.log,16,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/pointer-storage/host/source.bc -o /workspaces/repository/.build/lk-component-linker/pointer-storage/host/second.bc"
+lk-typed-export-20261005/pointer-context/commands.log,16,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-typed-export-20261005/pointer-context/commands.log,16,field,passes,"ebpfos-route-entry,verify"
+lk-typed-export-20261005/pointer-context/commands.log,17,observation,text,"{""second"":{""arguments"":[""ptr"",""i32""],""btf_func"":12,""btf_proto"":11,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""ptr"",""source_calling_convention"":0}}"
+lk-typed-export-20261005/pointer-context/commands.log,19,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/pointer-storage/host/second.bc -o /workspaces/repository/.build/lk-component-linker/pointer-storage/host/second.bc"
+lk-typed-export-20261005/pointer-context/commands.log,19,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-typed-export-20261005/pointer-context/commands.log,19,field,passes,"ebpfos-route-publish-entry,verify"
+lk-typed-export-20261005/pointer-context/commands.log,20,observation,text,"{""second"":{""argument_words"":2,""attach_btf_id"":12,""entry"":""ebpfos_program"",""entry_mode"":""typed-pointer-context"",""expected_attach_type"":24,""program_type"":26,""role"":12,""source"":""second"",""typed_entry"":""ebpfos_typed_body""}}"
+lk-typed-export-20261005/pointer-context/commands.log,22,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/pointer-storage/host/manifest.json --component selected --units /workspaces/repository/.build/lk-component-linker/pointer-storage/host/units.tsv --compiled-entries --out /workspaces/repository/.build/lk-component-linker/pointer-storage/host/linked.bc --graph /workspaces/repository/results/lk-typed-export-20261005/pointer-context/calls.tsv --layout /workspaces/repository/results/lk-typed-export-20261005/pointer-context/layout.tsv --entry-pairs-out /workspaces/repository/results/lk-typed-export-20261005/pointer-context/pairs.tsv --public-api-out /workspaces/repository/results/lk-typed-export-20261005/pointer-context/public.tsv
+lk-typed-export-20261005/pointer-context/commands.log,23,observation,text,LK_SCOPE_JOINS instances=0 analysis=explicit-kfunc-placement-only
+lk-typed-export-20261005/pointer-context/commands.log,23,field,instances,0
+lk-typed-export-20261005/pointer-context/commands.log,23,field,analysis,explicit-kfunc-placement-only
+lk-typed-export-20261005/pointer-context/commands.log,25,observation,text,"COMMAND opt -passes=internalize,globaldce,verify -internalize-public-api-list=ebpfos_entry_license,ebpfos_program_16367aacb67a,ebpfos_program_a7937b64b8ca,ebpfos_result_16367aacb67a,ebpfos_result_a7937b64b8ca /workspaces/repository/.build/lk-component-linker/pointer-storage/host/linked.bc -o /workspaces/repository/.build/lk-component-linker/pointer-storage/host/final.bc"
+lk-typed-export-20261005/pointer-context/commands.log,25,field,passes,"internalize,globaldce,verify"
+lk-typed-export-20261005/pointer-context/commands.log,25,field,internalize-public-api-list,"ebpfos_entry_license,ebpfos_program_16367aacb67a,ebpfos_program_a7937b64b8ca,ebpfos_result_16367aacb67a,ebpfos_result_a7937b64b8ca"
+lk-typed-export-20261005/pointer-context/commands.log,27,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/pointer-storage/host/final.bc -o /workspaces/repository/.build/lk-component-linker/pointer-storage/host/linked.o
+lk-typed-export-20261005/pointer-context/commands.log,27,field,mtriple,bpf
+lk-typed-export-20261005/pointer-context/commands.log,27,field,mcpu,v3
+lk-typed-export-20261005/pointer-context/commands.log,27,field,filetype,obj
+lk-typed-export-20261005/pointer-context/commands.log,29,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/pointer-storage/host/manifest.json --component selected --linked-object /workspaces/repository/.build/lk-component-linker/pointer-storage/host/linked.o --entry-pairs /workspaces/repository/results/lk-typed-export-20261005/pointer-context/pairs.tsv --image-btf /workspaces/repository/.build/lk-component-linker/pointer-storage/host/image.o --plan-out /workspaces/repository/results/lk-typed-export-20261005/pointer-context/object-plan.json
+lk-typed-export-20261005/pointer-context/commands.log,30,observation,text,"{""ambiguous"":0,""cohort"":0,""per_function_admitted"":0,""per_function_compiled"":0,""selected_component_candidates"":0,""unassigned"":0,""uniquely_assigned"":0}"
+lk-typed-export-20261005/pointer-context/commands.log,32,observation,text,COMMAND .build/tools/s-bpftool/bpftool -j btf dump file /workspaces/repository/.build/lk-component-linker/pointer-storage/host/linked.o format raw
+lk-typed-export-20261005/pointer-context/commands.log,33,observation,text,"{""types"":[{""id"":1,""kind"":""PTR"",""name"":""(anon)"",""type_id"":3},{""id"":2,""kind"":""INT"",""name"":""unsigned int"",""size"":4,""bits_offset"":0,""nr_bits"":32,""encoding"":""(none)""},{""id"":3,""kind"":""ARRAY"",""name"":""(anon)"",""type_id"":2,""index_type_id"":4,""nr_elems"":6},{""id"":4,""kind"":""INT"",""name"":""__ARRAY_SIZE_TYPE__"",""size"":4,""bits_offset"":0,""nr_bits"":32,""encoding"":""(none)""},{""id"":5,""kind"":""PTR"",""name"":""(anon)"",""type_id"":6},{""id"":6,""kind"":""ARRAY"",""name"":""(anon)"",""type_id"":2,""index_type_id"":4,""nr_elems"":1},{""id"":7,""kind"":""PTR"",""name"":""(anon)"",""type_id"":2},{""id"":8,""kind"":""PTR"",""name"":""(anon)"",""type_id"":9},{""id"":9,""kind"":""STRUCT"",""name"":""ebpfos_pointer_result"",""size"":8,""vlen"":1,""members"":[{""name"":""value"",""type_id"":10,""bits_offset"":0}]},{""id"":10,""kind"":""PTR"",""name"":""(anon)"",""type_id"":61},{""id"":11,""kind"":""STRUCT"",""name"":""ebpfos_pointer_result_map"",""size"":32,""vlen"":4,""members"":[{""name"":""type"",""type_id"":1,""bits_offset"":0},{""name"":""max_entries"",""type_id"":5,""bits_offset"":64},{""name"":""key"",""type_id"":7,""bits_offset"":128},{""name"":""value"",""type_id"":8,""bits_offset"":192}]},{""id"":12,""kind"":""VAR"",""name"":""ebpfos_result_a7937b64b8ca"",""type_id"":11,""linkage"":""global""},{""id"":13,""kind"":""PTR"",""name"":""(anon)"",""type_id"":14},{""id"":14,""kind"":""STRUCT"",""name"":""ebpfos_pointer_result"",""size"":8,""vlen"":1,""members"":[{""name"":""value"",""type_id"":15,""bits_offset"":0}]},{""id"":15,""kind"":""PTR"",""name"":""(anon)"",""type_id"":62},{""id"":16,""kind"":""STRUCT"",""name"":""ebpfos_pointer_result_map"",""size"":32,""vlen"":4,""members"":[{""name"":""type"",""type_id"":1,""bits_offset"":0},{""name"":""max_entries"",""type_id"":5,""bits_offset"":64},{""name"":""key"",""type_id"":7,""bits_offset"":128},{""name"":""value"",""type_id"":13,""bits_offset"":192}]},{""id"":17,""kind"":""VAR"",""name"":""ebpfos_result_16367aacb67a"",""type_id"":16,""linkage"":""global""},{""id"":18,""kind"":""PTR"",""name"":""(anon)"",""type_id"":19},{""id"":19,""kind"":""STRUCT"",""name"":""node"",""size"":16,""vlen"":2,""members"":[{""name"":""value"",""type_id"":20,""bits_offset"":0},{""name"":""next"",""type_id"":18,""bits_offset"":64}]},{""id"":20,""kind"":""INT"",""name"":""unsigned long"",""size"":8,""bits_offset"":0,""nr_bits"":64,""encoding"":""(none)""},{""id"":21,""kind"":""INT"",""name"":""int"",""size"":4,""bits_offset"":0,""nr_bits"":32,""encoding"":""SIGNED""},{""id"":22,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":23,""vlen"":2,""params"":[{""name"":""p"",""type_id"":23},{""name"":""choose"",""type_id"":21}]},{""id"":23,""kind"":""PTR"",""name"":""(anon)"",""type_id"":24},{""id"":24,""kind"":""STRUCT"",""name"":""node"",""size"":16,""vlen"":2,""members"":[{""name"":""value"",""type_id"":20,""bits_offset"":0},{""name"":""next"",""type_id"":23,""bits_offset"":64}]},{""id"":25,""kind"":""FUNC"",""name"":""first"",""type_id"":22,""linkage"":""static""},{""id"":26,""kind"":""PTR"",""name"":""(anon)"",""type_id"":27},{""id"":27,""kind"":""STRUCT"",""name"":""node"",""size"":16,""vlen"":2,""members"":[{""name"":""value"",""type_id"":20,""bits_offset"":0},{""name"":""next"",""type_id"":26,""bits_offset"":64}]},{""id"":28,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":23,""vlen"":2,""params"":[{""name"":""arg0"",""type_id"":23},{""name"":""arg1"",""type_id"":21}]},{""id"":29,""kind"":""FUNC"",""name"":""ebpfos_entry_a7937b64b8ca"",""type_id"":28,""linkage"":""static""},{""id"":30,""kind"":""PTR"",""name"":""(anon)"",""type_id"":31},{""id"":31,""kind"":""INT"",""name"":""unsigned long long"",""size"":8,""bits_offset"":0,""nr_bits"":64,""encoding"":""(none)""},{""id"":32,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":21,""vlen"":1,""params"":[{""name"":""ctx"",""type_id"":30}]},{""id"":33,""kind"":""FUNC"",""name"":""ebpfos_program_a7937b64b8ca"",""type_id"":32,""linkage"":""global""},{""id"":34,""kind"":""STRUCT"",""name"":""node"",""size"":16,""vlen"":2,""members"":[{""name"":""value"",""type_id"":20,""bits_offset"":0},{""name"":""next"",""type_id"":35,""bits_offset"":64}]},{""id"":35,""kind"":""PTR"",""name"":""(anon)"",""type_id"":19},{""id"":36,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":0,""vlen"":2,""params"":[{""name"":""(anon)"",""type_id"":37},{""name"":""(anon)"",""type_id"":39}]},{""id"":37,""kind"":""PTR"",""name"":""(anon)"",""type_id"":38},{""id"":38,""kind"":""STRUCT"",""name"":""bpf_map"",""size"":0,""vlen"":0,""members"":[]},{""id"":39,""kind"":""PTR"",""name"":""(anon)"",""type_id"":40},{""id"":40,""kind"":""STRUCT"",""name"":""bpf_prog_aux"",""size"":0,""vlen"":0,""members"":[]},{""id"":41,""kind"":""FUNC"",""name"":""bpf_ebpfos_component_pointer_result"",""type_id"":36,""linkage"":""extern""},{""id"":42,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":0,""vlen"":1,""params"":[{""name"":""(anon)"",""type_id"":21}]},{""id"":43,""kind"":""FUNC"",""name"":""bpf_ebpfos_component_fault"",""type_id"":42,""linkage"":""extern""},{""id"":44,""kind"":""PTR"",""name"":""(anon)"",""type_id"":45},{""id"":45,""kind"":""STRUCT"",""name"":""other"",""size"":24,""vlen"":1,""members"":[{""name"":""values"",""type_id"":46,""bits_offset"":0}]},{""id"":46,""kind"":""ARRAY"",""name"":""(anon)"",""type_id"":20,""index_type_id"":4,""nr_elems"":3},{""id"":47,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":48,""vlen"":2,""params"":[{""name"":""p"",""type_id"":48},{""name"":""choose"",""type_id"":21}]},{""id"":48,""kind"":""PTR"",""name"":""(anon)"",""type_id"":49},{""id"":49,""kind"":""STRUCT"",""name"":""other"",""size"":24,""vlen"":1,""members"":[{""name"":""values"",""type_id"":46,""bits_offset"":0}]},{""id"":50,""kind"":""FUNC"",""name"":""second"",""type_id"":47,""linkage"":""static""},{""id"":51,""kind"":""PTR"",""name"":""(anon)"",""type_id"":52},{""id"":52,""kind"":""STRUCT"",""name"":""other"",""size"":24,""vlen"":1,""members"":[{""name"":""values"",""type_id"":46,""bits_offset"":0}]},{""id"":53,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":48,""vlen"":2,""params"":[{""name"":""arg0"",""type_id"":48},{""name"":""arg1"",""type_id"":21}]},{""id"":54,""kind"":""FUNC"",""name"":""ebpfos_entry_16367aacb67a"",""type_id"":53,""linkage"":""static""},{""id"":55,""kind"":""FUNC_PROTO"",""name"":""(anon)"",""ret_type_id"":21,""vlen"":1,""params"":[{""name"":""ctx"",""type_id"":30}]},{""id"":56,""kind"":""FUNC"",""name"":""ebpfos_program_16367aacb67a"",""type_id"":55,""linkage"":""global""},{""id"":57,""kind"":""STRUCT"",""name"":""other"",""size"":24,""vlen"":1,""members"":[{""name"":""values"",""type_id"":58,""bits_offset"":0}]},{""id"":58,""kind"":""ARRAY"",""name"":""(anon)"",""type_id"":20,""index_type_id"":4,""nr_elems"":3},{""id"":59,""kind"":""DATASEC"",""name"":"".ksyms"",""size"":0,""vlen"":2,""vars"":[{""type_id"":41,""offset"":0,""size"":0},{""type_id"":43,""offset"":0,""size"":0}]},{""id"":60,""kind"":""DATASEC"",""name"":"".maps"",""size"":0,""vlen"":2,""vars"":[{""type_id"":12,""offset"":0,""size"":32},{""type_id"":17,""offset"":0,""size"":32}]},{""id"":61,""kind"":""TYPE_TAG"",""name"":""kptr_untrusted"",""type_id"":19},{""id"":62,""kind"":""TYPE_TAG"",""name"":""kptr_untrusted"",""type_id"":45}]}"
+lk-typed-export-20261005/pointer-context/commands.log,35,observation,text,COMMAND llvm-readobj --elf-output-style=JSON --sections /workspaces/repository/.build/lk-component-linker/pointer-storage/host/linked.o
+lk-typed-export-20261005/pointer-context/commands.log,35,field,elf-output-style,JSON
+lk-typed-export-20261005/pointer-context/commands.log,36,observation,text,"[{""FileSummary"":{""File"":""/workspaces/repository/.build/lk-component-linker/pointer-storage/host/linked.o"",""Format"":""elf64-bpf"",""Arch"":""bpfel"",""AddressSize"":""64bit"",""LoadName"":""<Not found>""},""Sections"":[{""Section"":{""Index"":0,""Name"":{""Name"":"""",""Value"":0},""Type"":{""Name"":""SHT_NULL"",""Value"":0},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":0,""Size"":0,""Link"":0,""Info"":0,""AddressAlignment"":0,""EntrySize"":0}},{""Section"":{""Index"":1,""Name"":{""Name"":"".strtab"",""Value"":312},""Type"":{""Name"":""SHT_STRTAB"",""Value"":3},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":7472,""Size"":527,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":2,""Name"":{""Name"":"".text"",""Value"":15},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":6,""Flags"":[{""Name"":""SHF_ALLOC"",""Value"":2},{""Name"":""SHF_EXECINSTR"",""Value"":4}]},""Address"":0,""Offset"":64,""Size"":96,""Link"":0,""Info"":0,""AddressAlignment"":8,""EntrySize"":0}},{""Section"":{""Index"":3,""Name"":{""Name"":""fentry/first"",""Value"":38},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":6,""Flags"":[{""Name"":""SHF_ALLOC"",""Value"":2},{""Name"":""SHF_EXECINSTR"",""Value"":4}]},""Address"":0,""Offset"":160,""Size"":216,""Link"":0,""Info"":0,""AddressAlignment"":8,""EntrySize"":0}},{""Section"":{""Index"":4,""Name"":{""Name"":"".relfentry/first"",""Value"":34},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":5872,""Size"":80,""Link"":28,""Info"":3,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":5,""Name"":{""Name"":""fentry/second"",""Value"":289},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":6,""Flags"":[{""Name"":""SHF_ALLOC"",""Value"":2},{""Name"":""SHF_EXECINSTR"",""Value"":4}]},""Address"":0,""Offset"":376,""Size"":216,""Link"":0,""Info"":0,""AddressAlignment"":8,""EntrySize"":0}},{""Section"":{""Index"":6,""Name"":{""Name"":"".relfentry/second"",""Value"":285},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":5952,""Size"":80,""Link"":28,""Info"":5,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":7,""Name"":{""Name"":"".maps"",""Value"":169},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":3,""Flags"":[{""Name"":""SHF_ALLOC"",""Value"":2},{""Name"":""SHF_WRITE"",""Value"":1}]},""Address"":0,""Offset"":592,""Size"":64,""Link"":0,""Info"":0,""AddressAlignment"":8,""EntrySize"":0}},{""Section"":{""Index"":8,""Name"":{""Name"":""license"",""Value"":247},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":2,""Flags"":[{""Name"":""SHF_ALLOC"",""Value"":2}]},""Address"":0,""Offset"":656,""Size"":4,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":9,""Name"":{""Name"":"".debug_loclists"",""Value"":130},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":660,""Size"":65,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":10,""Name"":{""Name"":"".debug_abbrev"",""Value"":1},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":725,""Size"":268,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":11,""Name"":{""Name"":"".debug_info"",""Value"":222},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":993,""Size"":479,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":12,""Name"":{""Name"":"".rel.debug_info"",""Value"":218},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":6032,""Size"":272,""Link"":28,""Info"":11,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":13,""Name"":{""Name"":"".debug_rnglists"",""Value"":114},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":1472,""Size"":38,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":14,""Name"":{""Name"":"".debug_str_offsets"",""Value"":150},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":1510,""Size"":100,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":15,""Name"":{""Name"":"".rel.debug_str_offsets"",""Value"":146},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":6304,""Size"":368,""Link"":28,""Info"":14,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":16,""Name"":{""Name"":"".debug_str"",""Value"":175},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":48,""Flags"":[{""Name"":""SHF_MERGE"",""Value"":16},{""Name"":""SHF_STRINGS"",""Value"":32}]},""Address"":0,""Offset"":1610,""Size"":372,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":1}},{""Section"":{""Index"":17,""Name"":{""Name"":"".debug_addr"",""Value"":206},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":1982,""Size"":72,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":18,""Name"":{""Name"":"".rel.debug_addr"",""Value"":202},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":6672,""Size"":128,""Link"":28,""Info"":17,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":19,""Name"":{""Name"":"".BTF"",""Value"":494},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":2056,""Size"":2077,""Link"":0,""Info"":0,""AddressAlignment"":4,""EntrySize"":0}},{""Section"":{""Index"":20,""Name"":{""Name"":"".rel.BTF"",""Value"":490},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":6800,""Size"":64,""Link"":28,""Info"":19,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":21,""Name"":{""Name"":"".BTF.ext"",""Value"":25},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":4136,""Size"":380,""Link"":0,""Info"":0,""AddressAlignment"":4,""EntrySize"":0}},{""Section"":{""Index"":22,""Name"":{""Name"":"".rel.BTF.ext"",""Value"":21},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":6864,""Size"":320,""Link"":28,""Info"":21,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":23,""Name"":{""Name"":"".eh_frame"",""Value"":275},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":2,""Flags"":[{""Name"":""SHF_ALLOC"",""Value"":2}]},""Address"":0,""Offset"":4520,""Size"":208,""Link"":0,""Info"":0,""AddressAlignment"":8,""EntrySize"":0}},{""Section"":{""Index"":24,""Name"":{""Name"":"".rel.eh_frame"",""Value"":271},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":7184,""Size"":96,""Link"":28,""Info"":23,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":25,""Name"":{""Name"":"".debug_line"",""Value"":259},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":4728,""Size"":286,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":0}},{""Section"":{""Index"":26,""Name"":{""Name"":"".rel.debug_line"",""Value"":255},""Type"":{""Name"":""SHT_REL"",""Value"":9},""Flags"":{""Value"":64,""Flags"":[{""Name"":""SHF_INFO_LINK"",""Value"":64}]},""Address"":0,""Offset"":7280,""Size"":192,""Link"":28,""Info"":25,""AddressAlignment"":8,""EntrySize"":16}},{""Section"":{""Index"":27,""Name"":{""Name"":"".debug_line_str"",""Value"":186},""Type"":{""Name"":""SHT_PROGBITS"",""Value"":1},""Flags"":{""Value"":48,""Flags"":[{""Name"":""SHF_MERGE"",""Value"":16},{""Name"":""SHF_STRINGS"",""Value"":32}]},""Address"":0,""Offset"":5014,""Size"":160,""Link"":0,""Info"":0,""AddressAlignment"":1,""EntrySize"":1}},{""Section"":{""Index"":28,""Name"":{""Name"":"".symtab"",""Value"":320},""Type"":{""Name"":""SHT_SYMTAB"",""Value"":2},""Flags"":{""Value"":0,""Flags"":[]},""Address"":0,""Offset"":5176,""Size"":696,""Link"":1,""Info"":22,""AddressAlignment"":8,""EntrySize"":24}}]}]"
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,rows,2
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,columns.length,4
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,columns[0],symbol
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,columns[1],entry
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,columns[2],typed_entry
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,columns[3],entry_mode
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,schema_known,true
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,small_rows.length,2
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,small_rows[0].length,4
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,small_rows[0][0],second
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,small_rows[0][1],ebpfos_program_16367aacb67a
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,small_rows[0][2],ebpfos_entry_16367aacb67a
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,small_rows[0][3],typed-pointer-context
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,small_rows[1].length,4
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,small_rows[1][0],first
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,small_rows[1][1],ebpfos_program_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/pairs.tsv,0,json,small_rows[1][3],typed-pointer-context
+lk-typed-export-20261005/pointer-context/summary.json,0,json,maps.length,2
+lk-typed-export-20261005/pointer-context/summary.json,0,json,maps[0],ebpfos_result_16367aacb67a
+lk-typed-export-20261005/pointer-context/summary.json,0,json,maps[1],ebpfos_result_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/summary.json,0,json,pointees.length,2
+lk-typed-export-20261005/pointer-context/summary.json,0,json,pointees[0].length,2
+lk-typed-export-20261005/pointer-context/summary.json,0,json,pointees[0][0],other
+lk-typed-export-20261005/pointer-context/summary.json,0,json,pointees[0][1],24
+lk-typed-export-20261005/pointer-context/summary.json,0,json,pointees[1].length,2
+lk-typed-export-20261005/pointer-context/summary.json,0,json,pointees[1][0],node
+lk-typed-export-20261005/pointer-context/summary.json,0,json,pointees[1][1],16
+lk-typed-export-20261005/pointer-context/summary.json,0,json,opened_programs,2
+lk-typed-export-20261005/pointer-context/summary.json,0,json,global_members,0
+lk-typed-export-20261005/pointer-context/summary.json,0,json,static_members,2
+lk-typed-export-20261005/pointer-context/summary.json,0,json,planned_duplication,1.0
+lk-typed-export-20261005/pointer-context/summary.json,0,json,scope_joins,0
+lk-typed-export-20261005/pointer-context/summary.json,0,json,programs_loaded,0
+lk-typed-export-20261005/pointer-context/summary.json,0,json,admitted_functions,0
+lk-typed-export-20261005/pointer-context/summary.json,0,json,per_call_cost,null
+lk-typed-export-20261005/pointer-context/summary.json,0,json,composed_count,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,bindings.length,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,components.length,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,dependency_order.length,1
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,dependency_order[0].components.length,1
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,dependency_order[0].components[0],selected
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,dependency_order[0].stubs_first,false
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,image_binding_check.accepted,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,image_binding_check.refused,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,linked_object_check.component,selected
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,linked_object_check.exports,2
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,linked_object_check.native_context_exports,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,linked_object_check.pointer_context_exports,2
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,linked_object_check.scope,"actual compiled export/helper BTF or checked-context target/ABI, manifest and loading image; not verifier admission or execution"
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,native_candidates.length,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,refused_bindings.length,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,replacement_importers.selected.length,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,scope,static diagnostic
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,summary.ambiguous,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,summary.cohort,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,summary.per_function_admitted,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,summary.per_function_compiled,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,summary.selected_component_candidates,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,summary.unassigned,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,summary.uniquely_assigned,0
+lk-typed-export-20261005/pointer-context/object-plan.json,0,json,unassigned_members.length,0
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,rows,10
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,columns.length,3
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,columns[0],caller
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,columns[1],callee
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,columns[2],kind
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,schema_known,true
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,counts.kind.compiled_direct,4
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,counts.kind.indirect_or_machine,2
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,counts.kind.import_boundary,4
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows.length,10
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[0].length,3
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[0][0],ebpfos_entry_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[0][1],first
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[1].length,3
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[1][0],ebpfos_program_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[1][1],?
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[1][2],indirect_or_machine
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[2].length,3
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[2][0],ebpfos_program_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[2][1],ebpfos_entry_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[3].length,3
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[3][0],ebpfos_program_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[3][1],bpf_ebpfos_component_pointer_result
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[3][2],import_boundary
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[4].length,3
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[4][0],ebpfos_program_a7937b64b8ca
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[4][1],bpf_ebpfos_component_fault
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[4][2],import_boundary
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[5].length,3
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[5][0],ebpfos_entry_16367aacb67a
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[5][1],second
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[5][2],compiled_direct
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[6].length,3
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[6][0],ebpfos_program_16367aacb67a
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[6][1],?
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[6][2],indirect_or_machine
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[7].length,3
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[7][0],ebpfos_program_16367aacb67a
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[7][1],ebpfos_entry_16367aacb67a
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[7][2],compiled_direct
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[8].length,3
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[8][0],ebpfos_program_16367aacb67a
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[8][1],bpf_ebpfos_component_pointer_result
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[8][2],import_boundary
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[9].length,3
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[9][0],ebpfos_program_16367aacb67a
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[9][1],bpf_ebpfos_component_fault
+lk-typed-export-20261005/pointer-context/calls.tsv,0,json,small_rows[9][2],import_boundary
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,bindings.length,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,components.length,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,dependency_order.length,1
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,dependency_order[0].components.length,1
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,dependency_order[0].components[0],selected
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,dependency_order[0].stubs_first,false
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,image_binding_check.accepted,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,image_binding_check.refused,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,linked_object_check.component,selected
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,linked_object_check.exports,1
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,linked_object_check.native_context_exports,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,linked_object_check.pointer_context_exports,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,linked_object_check.scope,"actual compiled export/helper BTF or checked-context target/ABI, manifest and loading image; not verifier admission or execution"
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,native_candidates.length,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,refused_bindings.length,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,replacement_importers.selected.length,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,schema,ebpfos-component-link-plan-1
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,scope,static diagnostic
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,summary.ambiguous,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,summary.cohort,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,summary.per_function_admitted,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,summary.per_function_compiled,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,summary.selected_component_candidates,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,summary.unassigned,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,summary.uniquely_assigned,0
+lk-typed-export-20261005/binary-controls-final/scalar-checked.json,0,json,unassigned_members.length,0
+lk-typed-export-20261005/binary-controls-final/manifest.json,0,json,components.length,1
+lk-typed-export-20261005/binary-controls-final/manifest.json,0,json,components[0].id,selected
+lk-typed-export-20261005/binary-controls-final/manifest.json,0,json,components[0].member_functions.length,2
+lk-typed-export-20261005/binary-controls-final/manifest.json,0,json,components[0].member_functions[0],foo
+lk-typed-export-20261005/binary-controls-final/manifest.json,0,json,components[0].member_functions[1],private
+lk-typed-export-20261005/binary-controls-final/manifest.json,0,json,components[0].exports.length,1
+lk-typed-export-20261005/binary-controls-final/manifest.json,0,json,components[0].exports[0].symbol,foo
+lk-typed-export-20261005/binary-controls-final/manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-typed-export-20261005/binary-controls-final/manifest.json,0,json,components[0].exports[0].btf[0].btf_id,5
+lk-typed-export-20261005/binary-controls-final/manifest.json,0,json,components[0].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""ptr(struct object)""]]"
+lk-typed-export-20261005/binary-controls-final/manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""ptr(struct object)""]]"
+lk-typed-export-20261005/binary-controls-final/manifest.json,0,json,components[0].exports[0].btf[0].type_versions.object,8673b372dddbb9257e365dc17b1dec51327a1259c370e45e86370b4110da25c0
+lk-typed-export-20261005/binary-controls-final/manifest.json,0,json,components[0].imports.length,0
+lk-typed-export-20261005/binary-controls-final/commands.log,1,repeated_observation,occurrences,2
+lk-typed-export-20261005/binary-controls-final/commands.log,1,repeated_observation,last_source_line,53
+lk-typed-export-20261005/binary-controls-final/commands.log,2,repeated_observation,occurrences,26
+lk-typed-export-20261005/binary-controls-final/commands.log,2,repeated_observation,last_source_line,66
+lk-typed-export-20261005/binary-controls-final/commands.log,3,repeated_observation,occurrences,2
+lk-typed-export-20261005/binary-controls-final/commands.log,3,repeated_observation,last_source_line,55
+lk-typed-export-20261005/binary-controls-final/commands.log,5,repeated_observation,occurrences,2
+lk-typed-export-20261005/binary-controls-final/commands.log,5,repeated_observation,last_source_line,57
+lk-typed-export-20261005/binary-controls-final/commands.log,8,repeated_observation,occurrences,8
+lk-typed-export-20261005/binary-controls-final/commands.log,8,repeated_observation,last_source_line,65
+lk-typed-export-20261005/binary-controls-final/commands.log,10,repeated_observation,occurrences,13
+lk-typed-export-20261005/binary-controls-final/commands.log,10,repeated_observation,last_source_line,67
+lk-typed-export-20261005/binary-controls-final/commands.log,11,repeated_observation,occurrences,3
+lk-typed-export-20261005/binary-controls-final/commands.log,11,repeated_observation,last_source_line,63
+lk-typed-export-20261005/binary-controls-final/commands.log,24,repeated_observation,occurrences,2
+lk-typed-export-20261005/binary-controls-final/commands.log,24,repeated_observation,last_source_line,29
+lk-typed-export-20261005/binary-controls-final/commands.log,1,observation,text,COMMAND clang -g -O1 -c /tmp/lk-linked-btf-yctbrjze/image.c -o /tmp/lk-linked-btf-yctbrjze/image.o
+lk-typed-export-20261005/binary-controls-final/commands.log,3,observation,text,COMMAND pahole -J /tmp/lk-linked-btf-yctbrjze/image.o
+lk-typed-export-20261005/binary-controls-final/commands.log,5,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /tmp/lk-linked-btf-yctbrjze/image.o --out /tmp/lk-linked-btf-yctbrjze/types.json
+lk-typed-export-20261005/binary-controls-final/commands.log,6,observation,text,BTF_TYPES 0 BTF_FUNCTIONS 1
+lk-typed-export-20261005/binary-controls-final/commands.log,8,observation,text,COMMAND clang -target bpf -g -O1 -c /tmp/lk-linked-btf-yctbrjze/linked.c -o /tmp/lk-linked-btf-yctbrjze/linked.o
+lk-typed-export-20261005/binary-controls-final/commands.log,10,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-linked-btf-yctbrjze/manifest.json --component selected --linked-object /tmp/lk-linked-btf-yctbrjze/linked.o --entry-pairs /tmp/lk-linked-btf-yctbrjze/pairs.tsv --image-btf /tmp/lk-linked-btf-yctbrjze/image.o --plan-out /tmp/lk-linked-btf-yctbrjze/checked.json
+lk-typed-export-20261005/binary-controls-final/commands.log,11,observation,text,"{""ambiguous"":0,""cohort"":0,""per_function_admitted"":0,""per_function_compiled"":0,""selected_component_candidates"":0,""unassigned"":0,""uniquely_assigned"":0}"
+lk-typed-export-20261005/binary-controls-final/commands.log,19,observation,text,linked typed export lacks publication marker: typed
+lk-typed-export-20261005/binary-controls-final/commands.log,24,observation,text,actual linked export BTF function type mismatch: foo
+lk-typed-export-20261005/binary-controls-final/commands.log,34,observation,text,linked export lacks global function BTF: typed
+lk-typed-export-20261005/binary-controls-final/commands.log,37,observation,text,linked pointer context requires struct-pointer result: foo
+lk-typed-export-20261005/binary-controls-final/commands.log,42,observation,text,linked export refused: foo: loading image BTF function type mismatch or unavailable
+lk-typed-export-20261005/binary-controls-final/commands.log,45,observation,text,linked export lacks global function BTF: missing
+lk-typed-export-20261005/binary-controls-final/commands.log,48,observation,text,invalid or duplicate entry pair
+lk-typed-export-20261005/binary-controls-final/commands.log,51,observation,text,entry pair outside component exports
+lk-typed-export-20261005/binary-controls-final/commands.log,58,observation,text,BTF_TYPES 1 BTF_FUNCTIONS 1
+lk-typed-export-20261005/binary-controls-final/commands.log,68,observation,text,actual linked export interface type version mismatch: foo: changed or missing layout: object
+lk-typed-export-20261005/kvm-legacy/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #17 SMP PREEMPT Mon Oct  5 13:34:26 UTC 2026"
+lk-typed-export-20261005/kvm-legacy/console.log,92,observation,text,"Unknown kernel command line parameters ""nokaslr"", will be passed to user space."
+lk-typed-export-20261005/kvm-legacy/console.log,171,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-typed-export-20261005/kvm-legacy/console.log,173,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-typed-export-20261005/kvm-legacy/console.log,207,observation,text,stack depth 0+40
+lk-typed-export-20261005/kvm-legacy/console.log,208,observation,text,processed 589 insns (limit 1000000) max_states_per_insn 4 total_states 15 peak_states 13 mark_read 0
+lk-typed-export-20261005/kvm-legacy/console.log,212,observation,text,P_SOURCE_CALLER_KVM_PASS calls=10000 cpus=4 caller=original loops=complete fallbacks=0 leases=once
+lk-typed-export-20261005/kvm-legacy/console.log,212,field,calls,10000
+lk-typed-export-20261005/kvm-legacy/console.log,212,field,cpus,4
+lk-typed-export-20261005/kvm-legacy/console.log,212,field,caller,original
+lk-typed-export-20261005/kvm-legacy/console.log,212,field,loops,complete
+lk-typed-export-20261005/kvm-legacy/console.log,212,field,fallbacks,0
+lk-typed-export-20261005/kvm-legacy/console.log,212,field,leases,once
+lk-typed-export-20261005/kvm-legacy/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-typed-export-20261005/kvm-controls-stack/console.log,218,repeated_observation,occurrences,4
+lk-typed-export-20261005/kvm-controls-stack/console.log,218,repeated_observation,last_source_line,256
+lk-typed-export-20261005/kvm-controls-stack/console.log,219,repeated_observation,occurrences,4
+lk-typed-export-20261005/kvm-controls-stack/console.log,219,repeated_observation,last_source_line,257
+lk-typed-export-20261005/kvm-controls-stack/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #17 SMP PREEMPT Mon Oct  5 13:34:26 UTC 2026"
+lk-typed-export-20261005/kvm-controls-stack/console.log,91,observation,text,"Unknown kernel command line parameters ""nokaslr"", will be passed to user space."
+lk-typed-export-20261005/kvm-controls-stack/console.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-typed-export-20261005/kvm-controls-stack/console.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-typed-export-20261005/kvm-controls-stack/console.log,205,observation,text,stack depth 8+0+0
+lk-typed-export-20261005/kvm-controls-stack/console.log,206,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+lk-typed-export-20261005/kvm-controls-stack/console.log,218,observation,text,stack depth 8+0
+lk-typed-export-20261005/kvm-controls-stack/console.log,219,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-typed-export-20261005/kvm-controls-stack/console.log,262,observation,text,LK_TYPED_EXPORT_REFUSALS_PASS controls=5
+lk-typed-export-20261005/kvm-controls-stack/console.log,262,field,controls,5
+lk-typed-export-20261005/kvm-controls-stack/console.log,272,observation,text,stack depth 0+40
+lk-typed-export-20261005/kvm-controls-stack/console.log,273,observation,text,processed 589 insns (limit 1000000) max_states_per_insn 4 total_states 15 peak_states 13 mark_read 0
+lk-typed-export-20261005/kvm-controls-stack/console.log,277,observation,text,P_SOURCE_CALLER_KVM_PASS calls=10000 cpus=4 caller=original loops=complete fallbacks=0 leases=once
+lk-typed-export-20261005/kvm-controls-stack/console.log,277,field,calls,10000
+lk-typed-export-20261005/kvm-controls-stack/console.log,277,field,cpus,4
+lk-typed-export-20261005/kvm-controls-stack/console.log,277,field,caller,original
+lk-typed-export-20261005/kvm-controls-stack/console.log,277,field,loops,complete
+lk-typed-export-20261005/kvm-controls-stack/console.log,277,field,fallbacks,0
+lk-typed-export-20261005/kvm-controls-stack/console.log,277,field,leases,once
+lk-typed-export-20261005/kvm-controls-stack/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-typed-export-20261005/kvm/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #17 SMP PREEMPT Mon Oct  5 13:34:26 UTC 2026"
+lk-typed-export-20261005/kvm/console.log,91,observation,text,"Unknown kernel command line parameters ""nokaslr"", will be passed to user space."
+lk-typed-export-20261005/kvm/console.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-typed-export-20261005/kvm/console.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-typed-export-20261005/kvm/console.log,206,observation,text,stack depth 0+40
+lk-typed-export-20261005/kvm/console.log,207,observation,text,processed 589 insns (limit 1000000) max_states_per_insn 4 total_states 15 peak_states 13 mark_read 0
+lk-typed-export-20261005/kvm/console.log,211,observation,text,P_SOURCE_CALLER_KVM_PASS calls=10000 cpus=4 caller=original loops=complete fallbacks=0 leases=once
+lk-typed-export-20261005/kvm/console.log,211,field,calls,10000
+lk-typed-export-20261005/kvm/console.log,211,field,cpus,4
+lk-typed-export-20261005/kvm/console.log,211,field,caller,original
+lk-typed-export-20261005/kvm/console.log,211,field,loops,complete
+lk-typed-export-20261005/kvm/console.log,211,field,fallbacks,0
+lk-typed-export-20261005/kvm/console.log,211,field,leases,once
+lk-typed-export-20261005/kvm/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-typed-export-20261005/binary-controls-retry/commands.log,2,repeated_observation,occurrences,4
+lk-typed-export-20261005/binary-controls-retry/commands.log,2,repeated_observation,last_source_line,9
+lk-typed-export-20261005/binary-controls-retry/commands.log,1,observation,text,COMMAND clang -g -O1 -c /tmp/lk-linked-btf-i6ebixbr/image.c -o /tmp/lk-linked-btf-i6ebixbr/image.o
+lk-typed-export-20261005/binary-controls-retry/commands.log,3,observation,text,COMMAND pahole -J /tmp/lk-linked-btf-i6ebixbr/image.o
+lk-typed-export-20261005/binary-controls-retry/commands.log,5,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /tmp/lk-linked-btf-i6ebixbr/image.o --out /tmp/lk-linked-btf-i6ebixbr/types.json
+lk-typed-export-20261005/binary-controls-retry/commands.log,6,observation,text,BTF_TYPES 0 BTF_FUNCTIONS 1
+lk-typed-export-20261005/binary-controls-retry/commands.log,8,observation,text,COMMAND clang -target bpf -g -O1 -c /tmp/lk-linked-btf-i6ebixbr/linked.c -o /tmp/lk-linked-btf-i6ebixbr/linked.o
+lk-typed-export-20261005/binary-controls-retry/commands.log,10,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-linked-btf-i6ebixbr/manifest.json --component selected --linked-object /tmp/lk-linked-btf-i6ebixbr/linked.o --entry-pairs /tmp/lk-linked-btf-i6ebixbr/pairs.tsv --image-btf /tmp/lk-linked-btf-i6ebixbr/image.o --plan-out /tmp/lk-linked-btf-i6ebixbr/checked.json
+lk-typed-export-20261005/binary-controls-retry/commands.log,11,observation,text,LLVM ERROR: missing BTF type 10
+lk-typed-export-20261005/pairs.tsv,0,json,rows,1
+lk-typed-export-20261005/pairs.tsv,0,json,columns.length,4
+lk-typed-export-20261005/pairs.tsv,0,json,columns[0],symbol
+lk-typed-export-20261005/pairs.tsv,0,json,columns[1],entry
+lk-typed-export-20261005/pairs.tsv,0,json,columns[2],typed_entry
+lk-typed-export-20261005/pairs.tsv,0,json,columns[3],entry_mode
+lk-typed-export-20261005/pairs.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/pairs.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/pairs.tsv,0,json,schema_known,true
+lk-typed-export-20261005/pairs.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/pairs.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/pairs.tsv,0,json,small_rows.length,1
+lk-typed-export-20261005/pairs.tsv,0,json,small_rows[0].length,4
+lk-typed-export-20261005/pairs.tsv,0,json,small_rows[0][0],p_caller_pc
+lk-typed-export-20261005/pairs.tsv,0,json,small_rows[0][1],ebpfos_program_3caa91cff62e
+lk-typed-export-20261005/pairs.tsv,0,json,small_rows[0][2],ebpfos_entry_3caa91cff62e
+lk-typed-export-20261005/pairs.tsv,0,json,small_rows[0][3],typed-export
+lk-typed-export-20261005/native-context/byvalue-publication.json,0,json,byvalue.argument_words,8
+lk-typed-export-20261005/native-context/byvalue-publication.json,0,json,byvalue.attach_btf_id,9
+lk-typed-export-20261005/native-context/byvalue-publication.json,0,json,byvalue.entry,ebpfos_program
+lk-typed-export-20261005/native-context/byvalue-publication.json,0,json,byvalue.entry_mode,typed-native-context
+lk-typed-export-20261005/native-context/byvalue-publication.json,0,json,byvalue.expected_attach_type,24
+lk-typed-export-20261005/native-context/byvalue-publication.json,0,json,byvalue.program_type,26
+lk-typed-export-20261005/native-context/byvalue-publication.json,0,json,byvalue.role,9
+lk-typed-export-20261005/native-context/byvalue-publication.json,0,json,byvalue.source,byvalue
+lk-typed-export-20261005/native-context/byvalue-publication.json,0,json,byvalue.typed_entry,
+lk-typed-export-20261005/native-context/layout.tsv,0,json,rows,7
+lk-typed-export-20261005/native-context/layout.tsv,0,json,columns.length,4
+lk-typed-export-20261005/native-context/layout.tsv,0,json,columns[0],function
+lk-typed-export-20261005/native-context/layout.tsv,0,json,columns[1],entry_programs
+lk-typed-export-20261005/native-context/layout.tsv,0,json,columns[2],entry_users
+lk-typed-export-20261005/native-context/layout.tsv,0,json,columns[3],policy
+lk-typed-export-20261005/native-context/layout.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/native-context/layout.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/native-context/layout.tsv,0,json,schema_known,true
+lk-typed-export-20261005/native-context/layout.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/native-context/layout.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows.length,7
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[0].length,4
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[0][0],byvalue
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[0][1],1
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_746b11a7e3bd
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[0][3],inlined_entry
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[1].length,4
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[1][0],ebpfos_entry_0abaa40b1043
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[1][1],1
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_0abaa40b1043
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[1][3],global
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[2].length,4
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[2][0],ebpfos_entry_746b11a7e3bd
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[2][1],1
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_746b11a7e3bd
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[2][3],global
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[3].length,4
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[3][0],ebpfos_entry_da3a456ba70b
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[3][1],1
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[3][2],ebpfos_program_da3a456ba70b
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[3][3],global
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[4].length,4
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[4][0],ebpfos_program_da3a456ba70b
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[4][1],1
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[4][2],ebpfos_program_da3a456ba70b
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[4][3],global
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[5].length,4
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[5][0],scalar
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[5][1],1
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[5][2],ebpfos_program_da3a456ba70b
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[5][3],global
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[6].length,4
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[6][0],wide
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[6][1],1
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[6][2],ebpfos_entry_0abaa40b1043
+lk-typed-export-20261005/native-context/layout.tsv,0,json,small_rows[6][3],static
+lk-typed-export-20261005/native-context/commands.log,2,repeated_observation,occurrences,15
+lk-typed-export-20261005/native-context/commands.log,2,repeated_observation,last_source_line,39
+lk-typed-export-20261005/native-context/commands.log,1,observation,text,COMMAND clang -O1 -g -emit-llvm -c /workspaces/repository/.build/lk-component-linker/native-context/host/source.c -o /workspaces/repository/.build/lk-component-linker/native-context/host/source.bc
+lk-typed-export-20261005/native-context/commands.log,3,observation,text,COMMAND clang -O1 -g -c /workspaces/repository/.build/lk-component-linker/native-context/host/source.c -o /workspaces/repository/.build/lk-component-linker/native-context/host/image.o
+lk-typed-export-20261005/native-context/commands.log,5,observation,text,COMMAND pahole -J /workspaces/repository/.build/lk-component-linker/native-context/host/image.o
+lk-typed-export-20261005/native-context/commands.log,7,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/.build/lk-component-linker/native-context/host/image.o --out /workspaces/repository/.build/lk-component-linker/native-context/host/types.json
+lk-typed-export-20261005/native-context/commands.log,8,observation,text,BTF_TYPES 1 BTF_FUNCTIONS 3
+lk-typed-export-20261005/native-context/commands.log,10,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/source.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/wide.bc"
+lk-typed-export-20261005/native-context/commands.log,10,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-typed-export-20261005/native-context/commands.log,10,field,passes,"ebpfos-route-entry,verify"
+lk-typed-export-20261005/native-context/commands.log,11,observation,text,"{""wide"":{""arguments"":[""i8"",""i16"",""i64"",""i64"",""i64"",""i64""],""btf_func"":7,""btf_proto"":6,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-typed-export-20261005/native-context/commands.log,13,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/wide.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/wide.bc"
+lk-typed-export-20261005/native-context/commands.log,13,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-typed-export-20261005/native-context/commands.log,13,field,passes,"ebpfos-route-publish-entry,verify"
+lk-typed-export-20261005/native-context/commands.log,14,observation,text,"{""wide"":{""argument_words"":6,""attach_btf_id"":7,""entry"":""ebpfos_program"",""entry_mode"":""typed-native-context"",""expected_attach_type"":24,""program_type"":26,""role"":7,""source"":""wide"",""typed_entry"":""""}}"
+lk-typed-export-20261005/native-context/commands.log,16,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/source.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/byvalue.bc"
+lk-typed-export-20261005/native-context/commands.log,16,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-typed-export-20261005/native-context/commands.log,16,field,passes,"ebpfos-route-entry,verify"
+lk-typed-export-20261005/native-context/commands.log,17,observation,text,"{""byvalue"":{""arguments"":[""i64"",""i64"",""i64"",""i64"",""i64"",""ptr"",""i64""],""btf_func"":9,""btf_proto"":8,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-typed-export-20261005/native-context/commands.log,19,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/byvalue.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/byvalue.bc"
+lk-typed-export-20261005/native-context/commands.log,19,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-typed-export-20261005/native-context/commands.log,19,field,passes,"ebpfos-route-publish-entry,verify"
+lk-typed-export-20261005/native-context/commands.log,20,observation,text,"{""byvalue"":{""argument_words"":8,""attach_btf_id"":9,""entry"":""ebpfos_program"",""entry_mode"":""typed-native-context"",""expected_attach_type"":24,""program_type"":26,""role"":9,""source"":""byvalue"",""typed_entry"":""""}}"
+lk-typed-export-20261005/native-context/commands.log,22,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/source.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/scalar.bc"
+lk-typed-export-20261005/native-context/commands.log,22,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-typed-export-20261005/native-context/commands.log,22,field,passes,"ebpfos-route-entry,verify"
+lk-typed-export-20261005/native-context/commands.log,23,observation,text,"{""scalar"":{""arguments"":[""i64""],""btf_func"":11,""btf_proto"":10,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-typed-export-20261005/native-context/commands.log,25,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/scalar.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/scalar.bc"
+lk-typed-export-20261005/native-context/commands.log,25,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_publish.so
+lk-typed-export-20261005/native-context/commands.log,25,field,passes,"ebpfos-route-publish-entry,verify"
+lk-typed-export-20261005/native-context/commands.log,26,observation,text,"{""scalar"":{""argument_words"":1,""attach_btf_id"":11,""entry"":""ebpfos_program"",""entry_mode"":""typed-export"",""expected_attach_type"":24,""program_type"":26,""role"":11,""source"":""scalar"",""typed_entry"":""ebpfos_function_entry""}}"
+lk-typed-export-20261005/native-context/commands.log,28,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/native-context/host/manifest.json --component selected --units /workspaces/repository/.build/lk-component-linker/native-context/host/units.tsv --compiled-entries --out /workspaces/repository/.build/lk-component-linker/native-context/host/linked.bc --graph /workspaces/repository/results/lk-typed-export-20261005/native-context/calls.tsv --layout /workspaces/repository/results/lk-typed-export-20261005/native-context/layout.tsv --entry-pairs-out /workspaces/repository/results/lk-typed-export-20261005/native-context/pairs.tsv --public-api-out /workspaces/repository/results/lk-typed-export-20261005/native-context/public-api.tsv
+lk-typed-export-20261005/native-context/commands.log,29,observation,text,LK_SCOPE_JOINS instances=0 analysis=explicit-kfunc-placement-only
+lk-typed-export-20261005/native-context/commands.log,29,field,instances,0
+lk-typed-export-20261005/native-context/commands.log,29,field,analysis,explicit-kfunc-placement-only
+lk-typed-export-20261005/native-context/commands.log,31,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/r-de109-route/compiler/abi.so -passes=ebpfos-pack-defined-return,ebpfos-pack-defined-abi,internalize,globaldce,verify -internalize-public-api-list=ebpfos_entry_0abaa40b1043,ebpfos_entry_746b11a7e3bd,ebpfos_entry_da3a456ba70b,ebpfos_entry_license,ebpfos_program_da3a456ba70b,scalar /workspaces/repository/.build/lk-component-linker/native-context/host/linked.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc"
+lk-typed-export-20261005/native-context/commands.log,31,field,load-pass-plugin,/workspaces/repository/.build/r-de109-route/compiler/abi.so
+lk-typed-export-20261005/native-context/commands.log,31,field,passes,"ebpfos-pack-defined-return,ebpfos-pack-defined-abi,internalize,globaldce,verify"
+lk-typed-export-20261005/native-context/commands.log,31,field,internalize-public-api-list,"ebpfos_entry_0abaa40b1043,ebpfos_entry_746b11a7e3bd,ebpfos_entry_da3a456ba70b,ebpfos_entry_license,ebpfos_program_da3a456ba70b,scalar"
+lk-typed-export-20261005/native-context/commands.log,32,observation,text,EBPFOS_ARGUMENT_FRAME_TYPES	wide	6
+lk-typed-export-20261005/native-context/commands.log,34,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc"
+lk-typed-export-20261005/native-context/commands.log,34,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-typed-export-20261005/native-context/commands.log,34,field,passes,"ebpfos-component-subprograms,verify"
+lk-typed-export-20261005/native-context/commands.log,36,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so -passes=ebpfos-route-validate-entry,verify /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc -disable-output"
+lk-typed-export-20261005/native-context/commands.log,36,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/private-storage/route_entry.so
+lk-typed-export-20261005/native-context/commands.log,36,field,passes,"ebpfos-route-validate-entry,verify"
+lk-typed-export-20261005/native-context/commands.log,38,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/native-context/host/final.bc -o /workspaces/repository/.build/lk-component-linker/native-context/host/linked.o
+lk-typed-export-20261005/native-context/commands.log,38,field,mtriple,bpf
+lk-typed-export-20261005/native-context/commands.log,38,field,mcpu,v3
+lk-typed-export-20261005/native-context/commands.log,38,field,filetype,obj
+lk-typed-export-20261005/native-context/commands.log,40,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/native-context/host/manifest.json --component selected --linked-object /workspaces/repository/.build/lk-component-linker/native-context/host/linked.o --entry-pairs /workspaces/repository/results/lk-typed-export-20261005/native-context/pairs.tsv --image-btf /workspaces/repository/.build/lk-component-linker/native-context/host/image.o --plan-out /workspaces/repository/results/lk-typed-export-20261005/native-context/object-plan.json
+lk-typed-export-20261005/native-context/commands.log,41,observation,text,libbpf: elf: skipping unrecognized data section(25) .eh_frame
+lk-typed-export-20261005/native-context/commands.log,42,observation,text,libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+lk-typed-export-20261005/native-context/commands.log,43,observation,text,LLVM ERROR: missing BTF type 28
+lk-typed-export-20261005/native-context/scalar-publication.json,0,json,scalar.argument_words,1
+lk-typed-export-20261005/native-context/scalar-publication.json,0,json,scalar.attach_btf_id,11
+lk-typed-export-20261005/native-context/scalar-publication.json,0,json,scalar.entry,ebpfos_program
+lk-typed-export-20261005/native-context/scalar-publication.json,0,json,scalar.entry_mode,typed-export
+lk-typed-export-20261005/native-context/scalar-publication.json,0,json,scalar.expected_attach_type,24
+lk-typed-export-20261005/native-context/scalar-publication.json,0,json,scalar.program_type,26
+lk-typed-export-20261005/native-context/scalar-publication.json,0,json,scalar.role,11
+lk-typed-export-20261005/native-context/scalar-publication.json,0,json,scalar.source,scalar
+lk-typed-export-20261005/native-context/scalar-publication.json,0,json,scalar.typed_entry,ebpfos_function_entry
+lk-typed-export-20261005/native-context/wide-publication.json,0,json,wide.argument_words,6
+lk-typed-export-20261005/native-context/wide-publication.json,0,json,wide.attach_btf_id,7
+lk-typed-export-20261005/native-context/wide-publication.json,0,json,wide.entry,ebpfos_program
+lk-typed-export-20261005/native-context/wide-publication.json,0,json,wide.entry_mode,typed-native-context
+lk-typed-export-20261005/native-context/wide-publication.json,0,json,wide.expected_attach_type,24
+lk-typed-export-20261005/native-context/wide-publication.json,0,json,wide.program_type,26
+lk-typed-export-20261005/native-context/wide-publication.json,0,json,wide.role,7
+lk-typed-export-20261005/native-context/wide-publication.json,0,json,wide.source,wide
+lk-typed-export-20261005/native-context/wide-publication.json,0,json,wide.typed_entry,
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,rows,3
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,columns.length,4
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,columns[0],symbol
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,columns[1],entry
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,columns[2],typed_entry
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,columns[3],entry_mode
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,schema_known,true
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows.length,3
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows[0].length,4
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows[0][0],wide
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows[0][1],ebpfos_entry_0abaa40b1043
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows[0][2],
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows[0][3],typed-native-context
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows[1].length,4
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows[1][0],byvalue
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows[1][1],ebpfos_entry_746b11a7e3bd
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows[1][2],
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows[1][3],typed-native-context
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows[2].length,4
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows[2][0],scalar
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows[2][1],ebpfos_program_da3a456ba70b
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows[2][2],ebpfos_entry_da3a456ba70b
+lk-typed-export-20261005/native-context/pairs.tsv,0,json,small_rows[2][3],typed-export
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,rows,6
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,columns.length,2
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,columns[0],symbol
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,columns[1],kind
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,schema_known,true
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,counts.kind.function,5
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,counts.kind.license,1
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows.length,6
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[0].length,2
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[0][0],ebpfos_entry_0abaa40b1043
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[0][1],function
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[1].length,2
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[1][0],ebpfos_entry_746b11a7e3bd
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[1][1],function
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[2].length,2
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[2][0],ebpfos_entry_da3a456ba70b
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[2][1],function
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[3].length,2
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[3][0],ebpfos_entry_license
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[3][1],license
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[4].length,2
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[4][0],ebpfos_program_da3a456ba70b
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[4][1],function
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[5].length,2
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[5][0],scalar
+lk-typed-export-20261005/native-context/public-api.tsv,0,json,small_rows[5][1],function
+lk-typed-export-20261005/native-context/calls.tsv,0,json,rows,5
+lk-typed-export-20261005/native-context/calls.tsv,0,json,columns.length,3
+lk-typed-export-20261005/native-context/calls.tsv,0,json,columns[0],caller
+lk-typed-export-20261005/native-context/calls.tsv,0,json,columns[1],callee
+lk-typed-export-20261005/native-context/calls.tsv,0,json,columns[2],kind
+lk-typed-export-20261005/native-context/calls.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/native-context/calls.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/native-context/calls.tsv,0,json,schema_known,true
+lk-typed-export-20261005/native-context/calls.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/native-context/calls.tsv,0,json,counts.kind.import_boundary,2
+lk-typed-export-20261005/native-context/calls.tsv,0,json,counts.kind.compiled_direct,3
+lk-typed-export-20261005/native-context/calls.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows.length,5
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[0].length,3
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[0][0],ebpfos_entry_746b11a7e3bd
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[0][1],bpf_ebpfos_component_result
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[1].length,3
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_da3a456ba70b
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[1][1],scalar
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[2].length,3
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[2][0],ebpfos_program_da3a456ba70b
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[2][1],ebpfos_entry_da3a456ba70b
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[3].length,3
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[3][0],ebpfos_entry_0abaa40b1043
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[3][1],wide
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[4].length,3
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[4][0],ebpfos_entry_0abaa40b1043
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[4][1],bpf_ebpfos_component_result
+lk-typed-export-20261005/native-context/calls.tsv,0,json,small_rows[4][2],import_boundary
+lk-typed-export-20261005/controls-build.log,1,repeated_observation,occurrences,2
+lk-typed-export-20261005/controls-build.log,1,repeated_observation,last_source_line,3
+lk-typed-export-20261005/controls-build.log,1,observation,text,error: symbol 'license' is already defined
+lk-typed-export-20261005/controls-build.log,2,observation,text,error: license changed binding to STB_GLOBAL
+lk-typed-export-20261005/summary.json,0,json,programs_loaded,8
+lk-typed-export-20261005/summary.json,0,json,source_provider_loads,3
+lk-typed-export-20261005/summary.json,0,json,publication_refusal_control_loads,5
+lk-typed-export-20261005/summary.json,0,json,unique_fixture_sources_admitted,1
+lk-typed-export-20261005/summary.json,0,json,native_comparisons,30000
+lk-typed-export-20261005/summary.json,0,json,source_global,0
+lk-typed-export-20261005/summary.json,0,json,source_static,0
+lk-typed-export-20261005/summary.json,0,json,source_folded,1
+lk-typed-export-20261005/summary.json,0,json,duplication_factor,1.0
+lk-typed-export-20261005/summary.json,0,json,scope_joins,0
+lk-typed-export-20261005/summary.json,0,json,verification_us.length,8
+lk-typed-export-20261005/summary.json,0,json,verification_us[0],5849
+lk-typed-export-20261005/summary.json,0,json,verification_us[1],843
+lk-typed-export-20261005/summary.json,0,json,verification_us[2],283
+lk-typed-export-20261005/summary.json,0,json,verification_us[3],289
+lk-typed-export-20261005/summary.json,0,json,verification_us[4],879
+lk-typed-export-20261005/summary.json,0,json,verification_us[5],273
+lk-typed-export-20261005/summary.json,0,json,verification_us[6],5330
+lk-typed-export-20261005/summary.json,0,json,verification_us[7],4345
+lk-typed-export-20261005/summary.json,0,json,verification_total_us,18091
+lk-typed-export-20261005/summary.json,0,json,object_load_wall_ns.length,8
+lk-typed-export-20261005/summary.json,0,json,object_load_wall_ns[0],52206690
+lk-typed-export-20261005/summary.json,0,json,object_load_wall_ns[1],55951816
+lk-typed-export-20261005/summary.json,0,json,object_load_wall_ns[2],2248753
+lk-typed-export-20261005/summary.json,0,json,object_load_wall_ns[3],2376961
+lk-typed-export-20261005/summary.json,0,json,object_load_wall_ns[4],2738949
+lk-typed-export-20261005/summary.json,0,json,object_load_wall_ns[5],2115393
+lk-typed-export-20261005/summary.json,0,json,object_load_wall_ns[6],7542566
+lk-typed-export-20261005/summary.json,0,json,object_load_wall_ns[7],13769400
+lk-typed-export-20261005/summary.json,0,json,object_load_wall_total_ns,138950528
+lk-typed-export-20261005/summary.json,0,json,per_call_cost_ns,null
+lk-typed-export-20261005/summary.json,0,json,fixture_composed,1
+lk-typed-export-20261005/summary.json,0,json,linked_busybox_composed,0
+lk-typed-export-20261005/summary.json,0,json,kernel_change,26081f95a
+lk-typed-export-20261005/summary.json,0,json,compiler,LLVM 18.1.3
+lk-typed-export-20261005/summary.json,0,json,libbpf,1.8
+lk-typed-export-20261005/summary.json,0,json,image_sha256,2c04986c810baeeece35fac94276789097998b39653c9e655b4dc1e590ee844d
+lk-typed-export-20261005/kvm-controls/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #17 SMP PREEMPT Mon Oct  5 13:34:26 UTC 2026"
+lk-typed-export-20261005/kvm-controls/console.log,92,observation,text,"Unknown kernel command line parameters ""nokaslr"", will be passed to user space."
+lk-typed-export-20261005/kvm-controls/console.log,173,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-typed-export-20261005/kvm-controls/console.log,175,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-typed-export-20261005/kvm-controls/console.log,202,observation,text,libbpf: prog 'root': BPF program load failed: -EINVAL
+lk-typed-export-20261005/kvm-controls/console.log,203,observation,text,libbpf: prog 'root': failKernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+lk-typed-export-20261005/kvm-controls/console.log,203,field,exitcode,0x00000100
+lk-typed-export-20261005/kvm-controls/console.log,205,observation,text,libbpf: failed to load object '/ambiguous.o'
+lk-typed-export-20261005/kvm-controls/console.log,232,observation,text,stack depth 0+0+0
+lk-typed-export-20261005/kvm-controls/console.log,233,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-typed-export-20261005/kvm-controls/console.log,236,observation,text,I_TYPED_FAIL stock verifier errno=22
+lk-typed-export-20261005/kvm-controls/console.log,236,field,errno,22
+lk-typed-export-20261005/kvm-controls/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-typed-export-20261005/linker-build.log,1,observation,text,/workspaces/repository/tools/componentizer/component_link/link.cpp:1056:54: error: 'data' is a private member of 'e2::BtfModel'
+lk-typed-export-20261005/linker-build.log,7,observation,text,1 error generated.
+lk-typed-export-20261005/image-build.log,120,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#17)
+lk-typed-export-20261005/collection/commands.log,2,repeated_observation,occurrences,12
+lk-typed-export-20261005/collection/commands.log,2,repeated_observation,last_source_line,32
+lk-typed-export-20261005/collection/commands.log,12,repeated_observation,occurrences,8
+lk-typed-export-20261005/collection/commands.log,12,repeated_observation,last_source_line,33
+lk-typed-export-20261005/collection/commands.log,13,repeated_observation,occurrences,4
+lk-typed-export-20261005/collection/commands.log,13,repeated_observation,last_source_line,34
+lk-typed-export-20261005/collection/commands.log,1,observation,text,COMMAND clang -g -O1 -c /tmp/lk-collection-zanf4g6z/image.c -o /tmp/lk-collection-zanf4g6z/image.o
+lk-typed-export-20261005/collection/commands.log,3,observation,text,COMMAND pahole -J /tmp/lk-collection-zanf4g6z/image.o
+lk-typed-export-20261005/collection/commands.log,5,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /tmp/lk-collection-zanf4g6z/image.o --out /tmp/lk-collection-zanf4g6z/types.json
+lk-typed-export-20261005/collection/commands.log,6,observation,text,BTF_TYPES 0 BTF_FUNCTIONS 2
+lk-typed-export-20261005/collection/commands.log,8,observation,text,COMMAND clang -target bpf -g -O1 -c /tmp/lk-collection-zanf4g6z/foo.c -o /tmp/lk-collection-zanf4g6z/foo.o
+lk-typed-export-20261005/collection/commands.log,10,observation,text,COMMAND clang -target bpf -g -O1 -c /tmp/lk-collection-zanf4g6z/root.c -o /tmp/lk-collection-zanf4g6z/root.o
+lk-typed-export-20261005/collection/commands.log,12,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-collection-zanf4g6z/manifest.json --linked-components /tmp/lk-collection-zanf4g6z/components.tsv --image-btf /tmp/lk-collection-zanf4g6z/image.o --plan-out /tmp/lk-collection-zanf4g6z/plan.json
+lk-typed-export-20261005/collection/commands.log,13,observation,text,"{""ambiguous"":0,""cohort"":0,""per_function_admitted"":0,""per_function_compiled"":0,""selected_component_candidates"":0,""unassigned"":0,""uniquely_assigned"":0}"
+lk-typed-export-20261005/collection/commands.log,19,observation,text,linked collection missing component dependency: a-caller -> z-callee
+lk-typed-export-20261005/collection/commands.log,22,observation,text,unknown or duplicate linked component: a-caller
+lk-typed-export-20261005/collection/commands.log,25,observation,text,linked collection import refused: foo: loading image BTF function type mismatch or unavailable
+lk-typed-export-20261005/collection/commands.log,28,observation,text,linked export lacks global function BTF: missing
+lk-typed-export-20261005/collection/plan.json,0,json,bindings.length,1
+lk-typed-export-20261005/collection/plan.json,0,json,bindings[0].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-typed-export-20261005/collection/plan.json,0,json,bindings[0].exporter,z-callee
+lk-typed-export-20261005/collection/plan.json,0,json,bindings[0].importer,a-caller
+lk-typed-export-20261005/collection/plan.json,0,json,bindings[0].symbol,foo
+lk-typed-export-20261005/collection/plan.json,0,json,components.length,0
+lk-typed-export-20261005/collection/plan.json,0,json,dependency_order.length,2
+lk-typed-export-20261005/collection/plan.json,0,json,dependency_order[0].components.length,1
+lk-typed-export-20261005/collection/plan.json,0,json,dependency_order[0].components[0],z-callee
+lk-typed-export-20261005/collection/plan.json,0,json,dependency_order[0].stubs_first,false
+lk-typed-export-20261005/collection/plan.json,0,json,dependency_order[1].components.length,1
+lk-typed-export-20261005/collection/plan.json,0,json,dependency_order[1].components[0],a-caller
+lk-typed-export-20261005/collection/plan.json,0,json,dependency_order[1].stubs_first,false
+lk-typed-export-20261005/collection/plan.json,0,json,image_binding_check.accepted,1
+lk-typed-export-20261005/collection/plan.json,0,json,image_binding_check.refused,0
+lk-typed-export-20261005/collection/plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components.length,2
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[0].entry_pairs,/tmp/lk-collection-zanf4g6z/root-pairs.tsv
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[0].export_check.component,a-caller
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[0].export_check.exports,1
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[0].export_check.native_context_exports,0
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[0].export_check.pointer_context_exports,0
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[0].export_check.scope,"actual compiled export/helper BTF or checked-context target/ABI, manifest and loading image; not verifier admission or execution"
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[0].id,a-caller
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[0].inventory,/tmp/lk-collection-zanf4g6z/root-inventory.tsv
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[0].object,/tmp/lk-collection-zanf4g6z/root.o
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[1].entry_pairs,/tmp/lk-collection-zanf4g6z/foo-pairs.tsv
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[1].export_check.component,z-callee
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[1].export_check.exports,1
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[1].export_check.native_context_exports,0
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[1].export_check.pointer_context_exports,0
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[1].export_check.scope,"actual compiled export/helper BTF or checked-context target/ABI, manifest and loading image; not verifier admission or execution"
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[1].id,z-callee
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[1].inventory,/tmp/lk-collection-zanf4g6z/foo-inventory.tsv
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.components[1].object,/tmp/lk-collection-zanf4g6z/foo.o
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.dependency_order.length,2
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.dependency_order[0].components.length,1
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.dependency_order[0].components[0],z-callee
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.dependency_order[0].stubs_first,false
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.dependency_order[1].components.length,1
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.dependency_order[1].components[0],a-caller
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.dependency_order[1].stubs_first,false
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-typed-export-20261005/collection/plan.json,0,json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-typed-export-20261005/collection/plan.json,0,json,native_candidates.length,0
+lk-typed-export-20261005/collection/plan.json,0,json,refused_bindings.length,0
+lk-typed-export-20261005/collection/plan.json,0,json,replacement_importers.a-caller.length,0
+lk-typed-export-20261005/collection/plan.json,0,json,replacement_importers.z-callee.length,1
+lk-typed-export-20261005/collection/plan.json,0,json,replacement_importers.z-callee[0],a-caller
+lk-typed-export-20261005/collection/plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-typed-export-20261005/collection/plan.json,0,json,scope,static diagnostic
+lk-typed-export-20261005/collection/plan.json,0,json,summary.ambiguous,0
+lk-typed-export-20261005/collection/plan.json,0,json,summary.cohort,0
+lk-typed-export-20261005/collection/plan.json,0,json,summary.per_function_admitted,0
+lk-typed-export-20261005/collection/plan.json,0,json,summary.per_function_compiled,0
+lk-typed-export-20261005/collection/plan.json,0,json,summary.selected_component_candidates,0
+lk-typed-export-20261005/collection/plan.json,0,json,summary.unassigned,0
+lk-typed-export-20261005/collection/plan.json,0,json,summary.uniquely_assigned,0
+lk-typed-export-20261005/collection/plan.json,0,json,unassigned_members.length,0
+lk-typed-export-20261005/calls.tsv,0,json,rows,4
+lk-typed-export-20261005/calls.tsv,0,json,columns.length,3
+lk-typed-export-20261005/calls.tsv,0,json,columns[0],caller
+lk-typed-export-20261005/calls.tsv,0,json,columns[1],callee
+lk-typed-export-20261005/calls.tsv,0,json,columns[2],kind
+lk-typed-export-20261005/calls.tsv,0,json,malformed_rows,0
+lk-typed-export-20261005/calls.tsv,0,json,header_recognized,true
+lk-typed-export-20261005/calls.tsv,0,json,schema_known,true
+lk-typed-export-20261005/calls.tsv,0,json,schema_source,named header
+lk-typed-export-20261005/calls.tsv,0,json,counts.kind.import_boundary,3
+lk-typed-export-20261005/calls.tsv,0,json,counts.kind.compiled_direct,1
+lk-typed-export-20261005/calls.tsv,0,json,outcomes.length,0
+lk-typed-export-20261005/calls.tsv,0,json,small_rows.length,4
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[0].length,3
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[0][0],ebpfos_entry_3caa91cff62e
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[0][1],bpf_ebpfos_function_step_read
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[1].length,3
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[1][0],ebpfos_entry_3caa91cff62e
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[1][1],bpf_ebpfos_component_caller
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[1][2],import_boundary
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[2].length,3
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[2][0],ebpfos_entry_3caa91cff62e
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[2][1],bpf_ebpfos_function_step_save
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[2][2],import_boundary
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[3].length,3
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[3][0],ebpfos_program_3caa91cff62e
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[3][1],ebpfos_entry_3caa91cff62e
+lk-typed-export-20261005/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,ambiguous_members.duplicate.length,2
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,ambiguous_members.duplicate[0],d
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,ambiguous_members.duplicate[1],e
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,ambiguous_members.foo.length,2
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,ambiguous_members.foo[0],b
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,ambiguous_members.foo[1],private-copy
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings.length,3
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[0].btf_prototype,"[""fn"",""long"",[""long""]]"
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[0].exporter,b
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[0].importer,a
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[0].interface_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[0].shared_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[0].symbol,foo
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[1].btf_prototype,"[""fn"",""long"",[""long""]]"
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[1].exporter,c
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[1].importer,b
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[1].interface_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[1].shared_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[1].symbol,bar
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[2].btf_prototype,"[""fn"",""long"",[""long""]]"
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[2].exporter,b
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[2].importer,c
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[2].interface_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[2].shared_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,bindings[2].symbol,foo
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,components.length,1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,components[0].all_members.length,2
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,components[0].all_members[0],root
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,components[0].all_members[1],member_only
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,components[0].id,a
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,components[0].ownership,fixture
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,components[0].per_function_admitted,1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,components[0].per_function_compiled,1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,components[0].selected_cohort_members.length,1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,components[0].selected_cohort_members[0],root
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order.length,5
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[0].components.length,2
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[0].components[0],b
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[0].components[1],c
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[0].stubs_first,true
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[1].components.length,1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[1].components[0],a
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[1].stubs_first,false
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[2].components.length,1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[2].components[0],d
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[2].stubs_first,false
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[3].components.length,1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[3].components[0],e
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[3].stubs_first,false
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[4].components.length,1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[4].components[0],private-copy
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,dependency_order[4].stubs_first,false
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,native_candidates.length,1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,native_candidates[0].importer,a
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,native_candidates[0].kind,native_candidate_requires_counted_U_binding
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,native_candidates[0].symbol,outside
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,refused_bindings.length,0
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,replacement_importers.a.length,0
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,replacement_importers.b.length,2
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,replacement_importers.b[0],a
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,replacement_importers.b[1],c
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,replacement_importers.c.length,1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,replacement_importers.c[0],b
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,replacement_importers.d.length,0
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,replacement_importers.e.length,0
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,replacement_importers.private-copy.length,0
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,scope,static diagnostic
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,summary.ambiguous,2
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,summary.cohort,4
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,summary.per_function_admitted,2
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,summary.per_function_compiled,3
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,summary.selected_component_candidates,1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,summary.unassigned,1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,summary.uniquely_assigned,1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,unassigned_members.length,1
+lk-typed-export-20261005/planner/private-copy-plan.json,0,json,unassigned_members[0],absent
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components.length,6
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].id,a
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].member_functions.length,2
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].member_functions[0],root
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].member_functions[1],member_only
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].ownership,fixture
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].imports.length,2
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[0].symbol,foo
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[0].btf[0].type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[1].symbol,outside
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[1].btf.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[1].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].imports[1].btf[0].type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].exports.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].exports[0].symbol,root
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].exports[0].btf[0].type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].read_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[0].write_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].id,b
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].member_functions.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].member_functions[0],foo
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].ownership,fixture
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].imports.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].imports[0].symbol,bar
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].imports[0].btf.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].imports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].imports[0].btf[0].type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].exports.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].exports[0].symbol,foo
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].exports[0].btf.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].exports[0].btf[0].type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].read_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[1].write_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].id,c
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].member_functions.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].member_functions[0],bar
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].ownership,fixture
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].imports.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].imports[0].symbol,foo
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].imports[0].btf.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].imports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].imports[0].btf[0].type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].exports.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].exports[0].symbol,bar
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].exports[0].btf.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].exports[0].btf[0].type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].read_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[2].write_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[3].id,d
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[3].member_functions.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[3].member_functions[0],duplicate
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[3].ownership,fixture
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[3].imports.length,0
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[3].exports.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[3].exports[0].symbol,duplicate
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[3].exports[0].btf.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[3].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[3].exports[0].btf[0].type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[3].read_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[3].write_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[4].id,e
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[4].member_functions.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[4].member_functions[0],duplicate
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[4].ownership,fixture
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[4].imports.length,0
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[4].exports.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[4].exports[0].symbol,duplicate
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[4].exports[0].btf.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[4].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[4].exports[0].btf[0].type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[4].read_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[4].write_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[5].id,private-copy
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[5].member_functions.length,1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[5].member_functions[0],foo
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[5].ownership,fixture
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[5].imports.length,0
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[5].exports.length,0
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[5].read_type_versions.object,v1
+lk-typed-export-20261005/planner/private-copy-manifest.json,0,json,components[5].write_type_versions.object,v1
+lk-typed-export-20261005/object-plan.log,1,observation,text,LLVM ERROR: missing BTF type 24

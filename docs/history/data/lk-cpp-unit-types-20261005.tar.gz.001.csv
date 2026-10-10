@@ -1,0 +1,427 @@
+member,line_in_preview,record,key,value
+lk-cpp-unit-types-20261005/before/commands.log,1,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-unit-types-l18eanid/source.c -o /tmp/lk-unit-types-l18eanid/source.bc
+lk-cpp-unit-types-20261005/before/commands.log,3,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-types-l18eanid/members.txt --units /tmp/lk-unit-types-l18eanid/units.tsv --out /tmp/lk-unit-types-l18eanid/linked.bc --graph /tmp/lk-unit-types-l18eanid/calls.tsv
+lk-cpp-unit-types-20261005/before/commands.log,4,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-types-20261005/actual-final/fields-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-types-20261005/actual-final/packed-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,rows,2
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,columns.length,3
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,schema_known,true
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,small_rows.length,2
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,small_rows[1][0],second
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-unit-types-20261005/actual-final/cut-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-unit-types-20261005/actual-final/size-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-types-20261005/actual-final/commands.log,2,repeated_observation,occurrences,16
+lk-cpp-unit-types-20261005/actual-final/commands.log,2,repeated_observation,last_source_line,44
+lk-cpp-unit-types-20261005/actual-final/commands.log,3,repeated_observation,occurrences,5
+lk-cpp-unit-types-20261005/actual-final/commands.log,3,repeated_observation,last_source_line,26
+lk-cpp-unit-types-20261005/actual-final/commands.log,5,repeated_observation,occurrences,2
+lk-cpp-unit-types-20261005/actual-final/commands.log,5,repeated_observation,last_source_line,41
+lk-cpp-unit-types-20261005/actual-final/commands.log,11,repeated_observation,occurrences,3
+lk-cpp-unit-types-20261005/actual-final/commands.log,11,repeated_observation,last_source_line,21
+lk-cpp-unit-types-20261005/actual-final/commands.log,14,repeated_observation,occurrences,3
+lk-cpp-unit-types-20261005/actual-final/commands.log,14,repeated_observation,last_source_line,24
+lk-cpp-unit-types-20261005/actual-final/commands.log,1,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-unit-types-51luyb5y/source.c -o /tmp/lk-unit-types-51luyb5y/source.bc
+lk-cpp-unit-types-20261005/actual-final/commands.log,3,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-types-51luyb5y/members.txt --units /tmp/lk-unit-types-51luyb5y/units.tsv --out /tmp/lk-unit-types-51luyb5y/linked.bc --graph /tmp/lk-unit-types-51luyb5y/calls.tsv
+lk-cpp-unit-types-20261005/actual-final/commands.log,5,observation,text,COMMAND opt -passes=verify /tmp/lk-unit-types-51luyb5y/linked.bc -disable-output
+lk-cpp-unit-types-20261005/actual-final/commands.log,5,field,passes,verify
+lk-cpp-unit-types-20261005/actual-final/commands.log,7,observation,text,COMMAND llvm-dis /tmp/lk-unit-types-51luyb5y/linked.bc -o results/lk-cpp-unit-types-20261005/actual-final/linked.ll
+lk-cpp-unit-types-20261005/actual-final/commands.log,9,observation,text,COMMAND clang -shared -fPIC /tmp/lk-unit-types-51luyb5y/linked.bc -o /tmp/lk-unit-types-51luyb5y/linked.so
+lk-cpp-unit-types-20261005/actual-final/commands.log,11,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-unit-types-51luyb5y/bad.c -o /tmp/lk-unit-types-51luyb5y/bad.bc
+lk-cpp-unit-types-20261005/actual-final/commands.log,14,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-types-20261005/actual-final/commands.log,28,observation,text,COMMAND /workspaces/repository/.build/r-f696-route/unified-tools/split --input /tmp/lk-unit-types-51luyb5y/source.bc --out /tmp/lk-unit-types-51luyb5y/cut --count 3 --cut-native-callees --native-addresses /tmp/lk-unit-types-51luyb5y/addresses.tsv --native-btf-functions /tmp/lk-unit-types-51luyb5y/native.txt
+lk-cpp-unit-types-20261005/actual-final/commands.log,29,observation,text,READY	0	/tmp/lk-unit-types-51luyb5y/cut/units/0.bc
+lk-cpp-unit-types-20261005/actual-final/commands.log,30,observation,text,READY	1	/tmp/lk-unit-types-51luyb5y/cut/units/1.bc
+lk-cpp-unit-types-20261005/actual-final/commands.log,31,observation,text,READY	2	/tmp/lk-unit-types-51luyb5y/cut/units/2.bc
+lk-cpp-unit-types-20261005/actual-final/commands.log,32,observation,text,functions=3 requested=3
+lk-cpp-unit-types-20261005/actual-final/commands.log,32,field,functions,3
+lk-cpp-unit-types-20261005/actual-final/commands.log,32,field,requested,3
+lk-cpp-unit-types-20261005/actual-final/commands.log,33,observation,text,parse_seconds=1.066532e-03
+lk-cpp-unit-types-20261005/actual-final/commands.log,33,field,parse_seconds,1.066532e-03
+lk-cpp-unit-types-20261005/actual-final/commands.log,34,observation,text,unit 0 seconds=4.725500e-04
+lk-cpp-unit-types-20261005/actual-final/commands.log,34,field,seconds,4.725500e-04
+lk-cpp-unit-types-20261005/actual-final/commands.log,35,observation,text,inventory 0/3
+lk-cpp-unit-types-20261005/actual-final/commands.log,36,observation,text,unit 1 seconds=4.276780e-04
+lk-cpp-unit-types-20261005/actual-final/commands.log,36,field,seconds,4.276780e-04
+lk-cpp-unit-types-20261005/actual-final/commands.log,37,observation,text,unit 2 seconds=3.716680e-04
+lk-cpp-unit-types-20261005/actual-final/commands.log,37,field,seconds,3.716680e-04
+lk-cpp-unit-types-20261005/actual-final/commands.log,39,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-types-51luyb5y/members.txt --units /tmp/lk-unit-types-51luyb5y/units.tsv --out /tmp/lk-unit-types-51luyb5y/linked.bc --graph /tmp/lk-unit-types-51luyb5y/calls.tsv --native-addresses /tmp/lk-unit-types-51luyb5y/addresses.tsv --native-btf-functions /tmp/lk-unit-types-51luyb5y/native.txt
+lk-cpp-unit-types-20261005/actual-final/commands.log,43,observation,text,COMMAND llvm-dis /tmp/lk-unit-types-51luyb5y/linked.bc -o results/lk-cpp-unit-types-20261005/actual-final/cut-linked.ll
+lk-cpp-unit-types-20261005/actual-final/commands.log,45,observation,text,COMMAND clang -shared -fPIC /tmp/lk-unit-types-51luyb5y/linked.bc -o /tmp/lk-unit-types-51luyb5y/cut.so
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,rows,2
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,columns.length,3
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,schema_known,true
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,small_rows.length,2
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,small_rows[1][0],second
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-unit-types-20261005/actual-final/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-unit-types-20261005/after/fields-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-types-20261005/after/commands.log,2,repeated_observation,occurrences,8
+lk-cpp-unit-types-20261005/after/commands.log,2,repeated_observation,last_source_line,17
+lk-cpp-unit-types-20261005/after/commands.log,3,repeated_observation,occurrences,3
+lk-cpp-unit-types-20261005/after/commands.log,3,repeated_observation,last_source_line,18
+lk-cpp-unit-types-20261005/after/commands.log,11,repeated_observation,occurrences,2
+lk-cpp-unit-types-20261005/after/commands.log,11,repeated_observation,last_source_line,16
+lk-cpp-unit-types-20261005/after/commands.log,1,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-unit-types-0_ka3jb9/source.c -o /tmp/lk-unit-types-0_ka3jb9/source.bc
+lk-cpp-unit-types-20261005/after/commands.log,3,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-types-0_ka3jb9/members.txt --units /tmp/lk-unit-types-0_ka3jb9/units.tsv --out /tmp/lk-unit-types-0_ka3jb9/linked.bc --graph /tmp/lk-unit-types-0_ka3jb9/calls.tsv
+lk-cpp-unit-types-20261005/after/commands.log,5,observation,text,COMMAND opt -passes=verify /tmp/lk-unit-types-0_ka3jb9/linked.bc -disable-output
+lk-cpp-unit-types-20261005/after/commands.log,5,field,passes,verify
+lk-cpp-unit-types-20261005/after/commands.log,7,observation,text,COMMAND llvm-dis /tmp/lk-unit-types-0_ka3jb9/linked.bc -o results/lk-cpp-unit-types-20261005/after/linked.ll
+lk-cpp-unit-types-20261005/after/commands.log,9,observation,text,COMMAND clang -shared -fPIC /tmp/lk-unit-types-0_ka3jb9/linked.bc -o /tmp/lk-unit-types-0_ka3jb9/linked.so
+lk-cpp-unit-types-20261005/after/commands.log,11,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-unit-types-0_ka3jb9/bad.c -o /tmp/lk-unit-types-0_ka3jb9/bad.bc
+lk-cpp-unit-types-20261005/after/commands.log,14,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,rows,2
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,columns.length,3
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,schema_known,true
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,small_rows.length,2
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,small_rows[1][0],second
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-unit-types-20261005/after/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-unit-types-20261005/import-abi/extension-return-refused.log,1,observation,text,component cut import ABI mismatch: foo
+lk-cpp-unit-types-20261005/import-abi/storage-alignment-refused.log,1,observation,text,component cut import ABI mismatch: foo
+lk-cpp-unit-types-20261005/import-abi/storage-named-refused.log,1,observation,text,component import call ABI mismatch: foo
+lk-cpp-unit-types-20261005/import-abi/extension-named-refused.log,1,observation,text,component import call ABI mismatch: foo
+lk-cpp-unit-types-20261005/import-abi/controls.log,52,repeated_observation,occurrences,3
+lk-cpp-unit-types-20261005/import-abi/controls.log,52,repeated_observation,last_source_line,222
+lk-cpp-unit-types-20261005/import-abi/controls.log,53,repeated_observation,occurrences,3
+lk-cpp-unit-types-20261005/import-abi/controls.log,53,repeated_observation,last_source_line,223
+lk-cpp-unit-types-20261005/import-abi/controls.log,100,repeated_observation,occurrences,4
+lk-cpp-unit-types-20261005/import-abi/controls.log,100,repeated_observation,last_source_line,631
+lk-cpp-unit-types-20261005/import-abi/controls.log,109,repeated_observation,occurrences,2
+lk-cpp-unit-types-20261005/import-abi/controls.log,109,repeated_observation,last_source_line,280
+lk-cpp-unit-types-20261005/import-abi/controls.log,296,repeated_observation,occurrences,3
+lk-cpp-unit-types-20261005/import-abi/controls.log,296,repeated_observation,last_source_line,660
+lk-cpp-unit-types-20261005/import-abi/controls.log,302,repeated_observation,occurrences,2
+lk-cpp-unit-types-20261005/import-abi/controls.log,302,repeated_observation,last_source_line,663
+lk-cpp-unit-types-20261005/import-abi/controls.log,356,repeated_observation,occurrences,3
+lk-cpp-unit-types-20261005/import-abi/controls.log,356,repeated_observation,last_source_line,575
+lk-cpp-unit-types-20261005/import-abi/controls.log,357,repeated_observation,occurrences,3
+lk-cpp-unit-types-20261005/import-abi/controls.log,357,repeated_observation,last_source_line,576
+lk-cpp-unit-types-20261005/import-abi/controls.log,432,repeated_observation,occurrences,2
+lk-cpp-unit-types-20261005/import-abi/controls.log,432,repeated_observation,last_source_line,639
+lk-cpp-unit-types-20261005/import-abi/controls.log,52,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-unit-types-20261005/import-abi/controls.log,53,observation,text,"!8 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-types-20261005/import-abi/controls.log,55,observation,text,"!10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-types-20261005/import-abi/controls.log,100,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-types-20261005/import-abi/controls.log,109,observation,text,"!9 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-unit-types-20261005/import-abi/controls.log,296,observation,text,component cut import ABI mismatch: foo
+lk-cpp-unit-types-20261005/import-abi/controls.log,302,observation,text,component import call ABI mismatch: foo
+lk-cpp-unit-types-20261005/import-abi/controls.log,356,observation,text,"!6 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-unit-types-20261005/import-abi/controls.log,357,observation,text,"!7 = distinct !DICompileUnit(language: DW_LANG_C11, file: !8, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-types-20261005/import-abi/controls.log,359,observation,text,"!9 = distinct !DICompileUnit(language: DW_LANG_C11, file: !8, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-types-20261005/import-abi/controls.log,432,observation,text,"!8 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-unit-types-20261005/import-abi/extension-argument-refused.log,1,observation,text,component cut import ABI mismatch: foo
+lk-cpp-unit-types-20261005/after-final/fields-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-types-20261005/after-final/packed-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-types-20261005/after-final/size-refusal.log,1,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-types-20261005/after-final/commands.log,2,repeated_observation,occurrences,11
+lk-cpp-unit-types-20261005/after-final/commands.log,2,repeated_observation,last_source_line,25
+lk-cpp-unit-types-20261005/after-final/commands.log,3,repeated_observation,occurrences,5
+lk-cpp-unit-types-20261005/after-final/commands.log,3,repeated_observation,last_source_line,26
+lk-cpp-unit-types-20261005/after-final/commands.log,11,repeated_observation,occurrences,3
+lk-cpp-unit-types-20261005/after-final/commands.log,11,repeated_observation,last_source_line,21
+lk-cpp-unit-types-20261005/after-final/commands.log,14,repeated_observation,occurrences,3
+lk-cpp-unit-types-20261005/after-final/commands.log,14,repeated_observation,last_source_line,24
+lk-cpp-unit-types-20261005/after-final/commands.log,1,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-unit-types-dupv89h7/source.c -o /tmp/lk-unit-types-dupv89h7/source.bc
+lk-cpp-unit-types-20261005/after-final/commands.log,3,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --members /tmp/lk-unit-types-dupv89h7/members.txt --units /tmp/lk-unit-types-dupv89h7/units.tsv --out /tmp/lk-unit-types-dupv89h7/linked.bc --graph /tmp/lk-unit-types-dupv89h7/calls.tsv
+lk-cpp-unit-types-20261005/after-final/commands.log,5,observation,text,COMMAND opt -passes=verify /tmp/lk-unit-types-dupv89h7/linked.bc -disable-output
+lk-cpp-unit-types-20261005/after-final/commands.log,5,field,passes,verify
+lk-cpp-unit-types-20261005/after-final/commands.log,7,observation,text,COMMAND llvm-dis /tmp/lk-unit-types-dupv89h7/linked.bc -o results/lk-cpp-unit-types-20261005/after-final/linked.ll
+lk-cpp-unit-types-20261005/after-final/commands.log,9,observation,text,COMMAND clang -shared -fPIC /tmp/lk-unit-types-dupv89h7/linked.bc -o /tmp/lk-unit-types-dupv89h7/linked.so
+lk-cpp-unit-types-20261005/after-final/commands.log,11,observation,text,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-unit-types-dupv89h7/bad.c -o /tmp/lk-unit-types-dupv89h7/bad.bc
+lk-cpp-unit-types-20261005/after-final/commands.log,14,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,rows,2
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,columns.length,3
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,schema_known,true
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,small_rows.length,2
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,small_rows[1][0],second
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-unit-types-20261005/after-final/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,rows,3
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,columns.length,2
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,columns[0],function
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,columns[1],unit
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,malformed_rows,0
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,header_recognized,true
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,schema_known,true
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,schema_source,named header
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,outcomes.length,0
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,small_rows.length,3
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,small_rows[0].length,2
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,small_rows[0][1],context.bc
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,small_rows[1].length,2
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,small_rows[1][0],shared
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,small_rows[1][1],shared.bc
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,small_rows[2].length,2
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,small_rows[2][0],second
+lk-cpp-unit-types-20261005/units/units.tsv,0,json,small_rows[2][1],second.bc
+lk-cpp-unit-types-20261005/units/manifest.json,0,json,components.length,1
+lk-cpp-unit-types-20261005/units/manifest.json,0,json,components[0].id,selected
+lk-cpp-unit-types-20261005/units/manifest.json,0,json,components[0].member_functions.length,3
+lk-cpp-unit-types-20261005/units/manifest.json,0,json,components[0].member_functions[0],first
+lk-cpp-unit-types-20261005/units/manifest.json,0,json,components[0].member_functions[1],second
+lk-cpp-unit-types-20261005/units/manifest.json,0,json,components[0].member_functions[2],shared
+lk-cpp-unit-types-20261005/units/manifest.json,0,json,components[0].exports.length,1
+lk-cpp-unit-types-20261005/units/manifest.json,0,json,components[0].exports[0].symbol,first
+lk-cpp-unit-types-20261005/units/manifest.json,0,json,components[0].imports.length,0
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,rows,5
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,columns.length,4
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,columns[0],function
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,columns[2],entry_users
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,columns[3],policy
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,malformed_rows,0
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,header_recognized,true
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,schema_known,true
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,schema_source,named header
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,outcomes.length,0
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows.length,5
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[0][0],ebpfos_entry_16367aacb67a
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[0][2],ebpfos_entry_16367aacb67a
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[1][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[2][0],first
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[2][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[3].length,4
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[3][0],second
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[3][1],1
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[3][2],ebpfos_entry_16367aacb67a
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[3][3],global
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[4].length,4
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[4][0],shared
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[4][1],2
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[4][2],"ebpfos_entry_16367aacb67a,ebpfos_entry_a7937b64b8ca"
+lk-cpp-unit-types-20261005/units/typed-layout.tsv,0,json,small_rows[4][3],global
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,rows,3
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,columns.length,4
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,columns[0],function
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,columns[2],entry_users
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,columns[3],policy
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,malformed_rows,0
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,header_recognized,true
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,schema_known,true
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,schema_source,named header
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,outcomes.length,0
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows.length,3
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows[2][0],shared
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-types-20261005/units/layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,rows,4
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,columns.length,2
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,columns[0],column_1
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,columns[1],column_2
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,malformed_rows,0
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,header_recognized,false
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,schema_known,false
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,schema_source,unknown
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,outcomes.length,0
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,small_rows.length,4
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,small_rows[0].length,2
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,small_rows[0][1],1000
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,small_rows[1].length,2
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,small_rows[1][0],second
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,small_rows[1][1],2000
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,small_rows[2].length,2
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,small_rows[2][0],shared
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,small_rows[2][1],3000
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,small_rows[3].length,2
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,small_rows[3][0],unrelated
+lk-cpp-unit-types-20261005/units/addresses.tsv,0,json,small_rows[3][1],4000
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,rows,5
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,columns.length,3
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,schema_known,true
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,counts.kind.compiled_direct,5
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows.length,5
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[2][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[2][1],first
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[3][0],second
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[3][1],shared
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[4].length,3
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[4][0],ebpfos_entry_16367aacb67a
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[4][1],second
+lk-cpp-unit-types-20261005/units/typed-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-cpp-unit-types-20261005/units/entries.tsv,0,json,rows,1
+lk-cpp-unit-types-20261005/units/entries.tsv,0,json,columns.length,3
+lk-cpp-unit-types-20261005/units/entries.tsv,0,json,columns[0],symbol
+lk-cpp-unit-types-20261005/units/entries.tsv,0,json,columns[1],entry
+lk-cpp-unit-types-20261005/units/entries.tsv,0,json,columns[2],policy
+lk-cpp-unit-types-20261005/units/entries.tsv,0,json,malformed_rows,0
+lk-cpp-unit-types-20261005/units/entries.tsv,0,json,header_recognized,true
+lk-cpp-unit-types-20261005/units/entries.tsv,0,json,schema_known,true
+lk-cpp-unit-types-20261005/units/entries.tsv,0,json,schema_source,named header
+lk-cpp-unit-types-20261005/units/entries.tsv,0,json,outcomes.length,0
+lk-cpp-unit-types-20261005/units/entries.tsv,0,json,small_rows.length,1
+lk-cpp-unit-types-20261005/units/entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-types-20261005/units/entries.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-types-20261005/units/entries.tsv,0,json,small_rows[0][1],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-types-20261005/units/entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-unit-types-20261005/units/controls.log,168,repeated_observation,occurrences,2
+lk-cpp-unit-types-20261005/units/controls.log,168,repeated_observation,last_source_line,171
+lk-cpp-unit-types-20261005/units/controls.log,20,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-cpp-units-91iflvz9/cut/units/0.bc -o /tmp/lk-cpp-units-91iflvz9/first.bc"
+lk-cpp-unit-types-20261005/units/controls.log,20,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-unit-types-20261005/units/controls.log,20,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-unit-types-20261005/units/controls.log,21,observation,text,"{""first"":{""arguments"":[""i64""],""btf_func"":3,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-cpp-unit-types-20261005/units/controls.log,23,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-cpp-units-91iflvz9/cut/units/1.bc -o /tmp/lk-cpp-units-91iflvz9/shared.bc"
+lk-cpp-unit-types-20261005/units/controls.log,23,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-unit-types-20261005/units/controls.log,23,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-unit-types-20261005/units/controls.log,24,observation,text,"{""shared"":{""arguments"":[""i64""],""btf_func"":4,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":8}}"
+lk-cpp-unit-types-20261005/units/controls.log,26,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-cpp-units-91iflvz9/cut/units/2.bc -o /tmp/lk-cpp-units-91iflvz9/second.bc"
+lk-cpp-unit-types-20261005/units/controls.log,26,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-unit-types-20261005/units/controls.log,26,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-unit-types-20261005/units/controls.log,27,observation,text,"{""second"":{""arguments"":[""i64""],""btf_func"":5,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-cpp-unit-types-20261005/units/controls.log,100,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-unit-types-20261005/units/controls.log,101,observation,text,"!8 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-types-20261005/units/controls.log,103,observation,text,"!10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-types-20261005/units/controls.log,104,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-types-20261005/units/controls.log,168,observation,text,component member address identity mismatch or unavailable: shared
+lk-cpp-unit-types-20261005/units/controls.log,176,observation,text,component unit ABI mismatch: shared
+lk-cpp-unit-types-20261005/units/controls.log,246,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-types-20261005/units/controls.log,248,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-types-20261005/units/controls.log,249,observation,text,"!3 = distinct !DICompileUnit(language: DW_LANG_C11, file: !4, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !5, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-unit-types-20261005/units/controls.log,261,observation,text,"!15 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,rows,2
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,columns.length,3
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,columns[0],symbol
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,columns[1],entry
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,columns[2],policy
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,malformed_rows,0
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,header_recognized,true
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,schema_known,true
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,schema_source,named header
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,outcomes.length,0
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,small_rows.length,2
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,small_rows[0][0],second
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,small_rows[0][1],ebpfos_entry_16367aacb67a
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,small_rows[1][1],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-types-20261005/units/typed-entries.tsv,0,json,small_rows[1][2],global
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,rows,4
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,columns.length,3
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,columns[0],caller
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,columns[1],callee
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,columns[2],kind
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,malformed_rows,0
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,schema_known,true
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,schema_source,named header
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,counts.kind.compiled_direct,4
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,outcomes.length,0
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows.length,4
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[1][0],first
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[2][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[2][1],first
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[3][0],second
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[3][1],shared
+lk-cpp-unit-types-20261005/units/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-unit-types-20261005/NOTE.md,4,observation,text,with `component unit ABI mismatch: shared`. Its original payload was three longs;
+lk-cpp-unit-types-20261005/NOTE.md,9,observation,text,that failed assertion. after-final/ uses actual padding; actual-final/ also runs
+lk-cpp-unit-types-20261005/NOTE.md,11,observation,text,"pass, including twenty native result cases and field/packing/size refusals."
