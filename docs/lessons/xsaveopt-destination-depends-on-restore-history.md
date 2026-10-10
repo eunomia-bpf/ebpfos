@@ -179,3 +179,38 @@ saves and restoration; no cause is established for its maximum. As before,
 only AVX extends legacy state, with coincident standard/compacted offsets.
 No larger-layout conversion, altered-image restore, interrupt-side ownership,
 fault-atomicity, stock admission or boot result is claimed.
+
+## Partial-mask restore follow-up
+
+The [partial-restore prototype](../../experiments/proto/xsaveopt-partial-restore/README.md),
+[analysis](../../experiments/proto/xsaveopt-partial-restore/analysis.md) and
+[CSV](../../experiments/proto/xsaveopt-partial-restore/measurements.csv) cite
+`results/px3-xsaveopt-partial-restore-20261010-01/`: one AMD/KVM guest, 480
+native task pairs / 960 studied saves, zero state/register/flag/context failures.
+Standard/compacted seeds are restored with masks 0/2/4/6/7 before saved vector
+words are overwritten; physical YMM0/MXCSR remain equal across matched modes.
+Altered images are never restored, and valid originals are restored before C.
+
+After standard restore, all 192 selected vector-component instances selected
+by restore retain overwritten words; all 128 excluded by restore refresh
+current values. A zero-mask restore refreshes selected payload in all 48
+standard pairs. SSE-only/AVX-only restore yields 32 full-save images with one
+current component and one filler component, both marked present. All 320
+selected component instances after compacted restore refresh payload across
+240 pairs. These are measured image differences, not failed original-state
+checks or guarantees that other processors omit the same writes.
+
+Intel specifies modified tracking for unselected restore components and permits
+unmodified tracking for selected ones. This extends the same history problem:
+a last-restore event cannot be treated as marking all components unchanged;
+its mask matters along with format/address. Preserve source masks and memory
+history rather than replacing that dependency with equal register values.
+[Intel SDM volume 1, §§13.8.3–13.9](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-1-manual.pdf)
+
+No warning, watchdog or failed attempt was observed. The paired-window
+500/530/1,590 ns minimum/median/maximum includes setup, copying, saves and
+restoration; no cause is established for the maximum. Only AVX extends legacy
+state, with coincident format offsets. No larger-layout conversion, altered-
+image restore, isolated opcode price, interrupt-side ownership, admission or
+boot result was established. This is an existing lesson extension, with no
+product rule or duplicate file.
