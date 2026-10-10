@@ -36,9 +36,9 @@ No IR/BTF/image copy, compiler or verifier batch.
 | `struct wait_queue_entry.func` | 1,486 | 14,349 |
 | `__SCK__apic_call_read` | 1,485 | 14,368 |
 
-**First priority:** APIC read blocks **8,915 compiled closures**;
-`ktime_get_with_offset` blocks **8,910** through open clock read.
-No SC-owned admission regressions in completed WK `035509`.
+**First priority:** completed WK `073245` ranks APIC read at **8,922 compiled
+closures**; `ktime_get_with_offset` at **8,917** through open clock read.
+No SC-owned admission regressions. [Current counts and named barriers](wk-073245-summary.csv).
 
 | Observed target | WK 035509 next barrier |
 | --- | --- |
@@ -65,10 +65,10 @@ alternatives, source bounds and empty intervals constrain effects; unknown
 inputs, changed layouts/strides, overruns and unguarded NULL arms supply no
 pointer authority. Both leading target sets remain open.
 
-Completed WK `035509`: **2,840 own-body / 2,639 closure-complete**. The
-2,168 indirect and 134 binding barrier members are identical to `001808`;
-all three admission losses belong to U/V. [Counts](wk-035509-summary.csv),
-[losses](wk-035509-losses.csv), [targets](wk-035509-targets.csv), and [analysis](STATUS.md).
+Completed WK `073245`: **2,856 own-body / 2,650 closure-complete**. The
+2,168 indirect and 134 binding barrier members are identical to `035509`;
+the one admission loss belongs to V. [Counts and loss](wk-073245-summary.csv),
+earlier [target verdicts](wk-035509-targets.csv), and [analysis](STATUS.md).
 Earlier replay: `results/sc-wk-hubs-20261010.tar.gz` (`001808` summary, losses, targets).
 
 Two RCU callback stores in the tracepoint registration writer now resolve to

@@ -33,22 +33,20 @@ closure gain is predicted. [Ranking](PRIORITY.md); no SC-owned regression.
 
 [Source-effect prerequisites](effect-prerequisites.md): WK already lifts assembly before SC, but `__switch_to_asm` still lacks its stack-register binding (8,639 closures blocked). Its unavailable effects cannot be discarded. APIC/clock remain open; no product or admission change.
 
-Latest completed WK `035509`: **2,840 own-body / 2,639 closure-complete**
-(net **+27 / +34**, no per-rule attribution). Both the counts and named members
-of the **2,168 indirect / 134 binding** barriers are unchanged from `001808`.
-No SC-owned admission losses. APIC blocks **8,915** compiled closures; clock
-read blocks **8,910** (both +20 as compilation grows by 24). The ten checked
-target/producer verdicts are unchanged. No SC rule earns new admission credit
-from this run; the next single-plugin WK replay supplies further attribution.
-No SC full run or KVM execution.
+Latest completed WK `073245`: **2,856 own-body / 2,650 closure-complete**
+(net **+16 / +11**, no per-rule attribution). The **2,168 indirect / 134
+binding** barrier members are identical to `035509`. No SC-owned admission
+losses; `init_scattered_cpuid_features` loses admission to a pointer bitwise
+operation (V). APIC blocks **8,922** compiled closures; clock read **8,917**.
+This run predates `71bd6151c`'s memory-domain correction; its acceptance is pending.
 
-Saved-table review only, using WK's cause/owner classifier:
-[counts and named-set comparison](wk-035509-summary.csv),
-[target verdicts](wk-035509-targets.csv), [three admission losses](wk-035509-losses.csv).
-Two losses stop before their bodies at budgets (U); the map-bounds rejection
-is V. Raw: `results/wk-20261010T{001808,035509}Z/{summary.json,per-function.jsonl}.gz`;
-WK's [completed audit and delta](../../docs/history/wk-runs/wk-20261010T035509Z-delta.md)
-retains the stock KVM scope. No new results directory or compilation.
+Saved-table review with WK's cause/owner classifier:
+[counts, named-set comparison, hubs and loss](wk-073245-summary.csv).
+Raw: `results/wk-history/wk-20261010T035509Z.tar.gz` and
+`results/wk-20261010T073245Z/{summary.json,per-function.jsonl}.gz`;
+WK's [audit and delta](../../docs/history/wk-runs/wk-20261010T073245Z-delta.md).
+Earlier [target verdicts](wk-035509-targets.csv) retain their stated scope.
+No new results directory, compilation or KVM run.
 
 Raw: `results/sc-hub-source-20261010.tar.gz` (`delta.json`, `summary.json`,
 `check.py`, paired canonical store rows, compiler-control logs, frozen sources).

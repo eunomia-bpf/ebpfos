@@ -1,0 +1,15 @@
+metric,previous,current,delta,detail
+denominator,20965,20965,0,
+compiled,13875,13885,10,
+own_body_admitted,2840,2856,16,
+closure_complete,2639,2650,11,
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2168,2168,0,
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation removed members,0,0,0,
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation added members,0,0,0,
+dependency binding unresolved,134,134,0,
+dependency binding unresolved removed members,0,0,0,
+dependency binding unresolved added members,0,0,0,
+__ebpfos_bound_apic_call_read,8915,8922,7,
+ktime_get_with_offset,8910,8917,7,
+admission loss: init_scattered_cpuid_features,1,0,-1,V; pointer_provenance: # bitwise operator |= on pointer prohibited
+SC-owned admission losses,0,0,0,
