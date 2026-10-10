@@ -1,41 +1,13 @@
-# sc-lifted-source-20261010
+# Private helper writes become local data in host source analysis
 
-Recorded 2026-10-10 from `results/sc-lifted-source-20261010`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/sc-lifted-source-20261010/`. LLVM 18.1.3 C++ queries materialize two SHA source functions and their private computational helper from prepared IR read in place, with canonical BTF. [Commands](sc-lifted-source-20261010.commands.csv) retain actual references, host control exits and explicit absence of KVM or a whole-image round. The initial live `query.txt` checks only `nonCodeAccess`; frozen before/after queries also check `privateDataAccess` and explicitly materialize the helper. Their [store queries](sc-lifted-source-20261010.store-queries.csv) and [summaries](sc-lifted-source-20261010.store-summary.csv) remain separate rather than summing overlapping stores.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc lifted source 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The final [classification comparison](sc-lifted-source-20261010.store-classification.csv) changes scratch and helper writes to data-only while preserving unresolved source writes and unchanged nominal authority. The source body's emitted text remains identical before/after in the [controls](sc-lifted-source-20261010.controls.csv). This is classification of existing stores, with no added calls, closed target set or admitted memory authority. The rule follows complete bounded uses of private objects, native views, remaining extents and scalar dependencies; a private name or nocapture attribute alone is insufficient.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+[Build and control observations](sc-lifted-source-20261010.build-and-control-observations.csv) retain the failed lambda predicate return deduction, corrected builds, plugin warnings and passing static/indirect suites. The [lambda lesson](../../lessons/inferred-lambda-predicate-return.md) records the first host failure. Positive private-writer variants remain distinct from raw-observer, prototype-mismatch, overrun and unknown-input refusals; final observer/mismatch controls preserve those boundaries. Empty retry build logs alone are not execution records; the saved command/control exits provide host completion.
 
-Observed results (source statements, including failed attempts):
+Current assessment: the [producer report](../../../experiments/sc-static-calls/PRIVATE-WRITER-EFFECTS-20261010.md) documents conservative source-effect recovery with target sets still open. Its [existing local-effects lesson](../../lessons/read-only-merge-local-effects.md) carries the same confinement obligation. Earlier WK priorities are selection evidence from their producing lane, not a new admission total. This supplies no guest execution, verifier gain, Linux closure, runtime binding or compiled boot claim. Raw being archived by its producer remains distinct from DA retirement.
 
-- `sc-lifted-source-20261010/control-build.log`: tools/componentizer/indirect_calls/../static_calls/indirect_calls.h:1593:47: error: return type 'size_type' (aka 'unsigned long') must match previous return type 'bool' when lambda expression has unspecified explicit return type
-- `sc-lifted-source-20261010/control-build.log`: tools/componentizer/indirect_calls/../static_calls/indirect_calls.h:1588:34: error: no viable conversion from '(lambda at tools/componentizer/indirect_calls/../static_calls/indirect_calls.h:1588:41)' to 'std::function<bool (Value *)>'
-- `sc-lifted-source-20261010/control-build.log`: In file included from tools/componentizer/indirect_calls/../static_calls/pass.cpp:2091:
-- `sc-lifted-source-20261010/source-before/migrate/README.md`: match 768 cases per caller, including complete post-states and invalid requests.
-- `sc-lifted-source-20261010/source-before/migrate/README.md`: reverse projections,224 invalid extent/null/overlap requests and80
-- `sc-lifted-source-20261010/source-before/migrate/README.md`: invalid requests with unchanged target. The report independently reconstructs
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 1,389 regular files and read 45 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- sc-lifted-source-20261010/source-after/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- sc-lifted-source-20261010/source-after/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- sc-lifted-source-20261010/source-before/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- sc-lifted-source-20261010/source-before/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-CSV extracts: [sc-lifted-source-20261010.001.csv](sc-lifted-source-20261010.001.csv), [sc-lifted-source-20261010.002.csv](sc-lifted-source-20261010.002.csv), [sc-lifted-source-20261010.003.csv](sc-lifted-source-20261010.003.csv), [sc-lifted-source-20261010.004.csv](sc-lifted-source-20261010.004.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

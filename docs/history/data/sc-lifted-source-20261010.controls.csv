@@ -1,0 +1,8 @@
+source,dispatch_lowered,fields,mode,nominal_authority_unchanged,overrun_refused,prototype_refused,raw_observer_refused,targets,unknown_input_refused,bounded_private_writer_variants,selected_bodies,sha256,equal,scope
+control.json,True,2,control,True,True,False,False,3,True,,,,,
+observer.json,False,2,observer,True,True,False,True,3,True,,,,,
+mismatch.json,False,2,mismatch,True,True,True,False,1,True,,,,,
+control-final.json,True,2,control,True,True,False,False,3,True,15,,,,
+observer-final.json,False,2,observer,True,True,False,True,3,True,15,,,,
+mismatch-final.json,False,2,mismatch,True,True,True,False,1,True,15,,,,
+ir-equality.json,,,,,,,,,,,3,c58072538a311a36a70b0713000ae952bef28f7956d427c2abadb4334029cf8f,True,function text emitted by source query; no canonical module copy

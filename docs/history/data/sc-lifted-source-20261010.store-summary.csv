@@ -1,0 +1,9 @@
+source,function,data_only,other_store
+query.txt,sha256_ni_transform,4,324
+query.txt,sha256_transform_rorx,0,272
+before.txt,sha256_ni_transform,4,324
+before.txt,sha256_transform_rorx,0,272
+before.txt,__ebpfos_mc_sha256rnds2,0,4
+after.txt,sha256_ni_transform,324,4
+after.txt,sha256_transform_rorx,0,272
+after.txt,__ebpfos_mc_sha256rnds2,4,0
