@@ -3,6 +3,8 @@
 **Decision, 2026-10-10: do not adopt the candidate.** Tracing-style BTF reads
 work, but field permission alone admits pointer corruption. Compiler bindings
 are held; the current-task-only binding was removed before publication.
+The [memory-model options and recommendation](memory-model.md) are now before
+the operator; they do not change the current design or authorize implementation.
 
 ## Candidate and complete verdicts
 

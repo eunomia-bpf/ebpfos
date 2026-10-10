@@ -16,6 +16,13 @@ The prototype report records that scope instead of counting new root admissions.
 
 U's 2026-10-10 [84fbdb97](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97) retained a concrete cause of a repeated fallback: the generated global lacked a named BTF parameter. The [parameter lesson](unnamed-btf-function-parameters.md) records its repair. Corrected `results/u-typed-memory-20261010.tar.gz` controls require usable BTF rather than crediting the fallback load. This diagnostic requirement catches the observed change of verification mode; it is not a product identity gate.
 
+The memory-model review re-read those corrected archived logs: they explicitly
+say `Validating device_is_bound() func#1...` and `Validating task_prio() func#1...`,
+with distinct trusted/untrusted argument states. Those global read contracts
+are tested; PX2's later optional-BTF fallback remains a separate, static-context
+result. The [options and decisive control](../idioms/memory-model.md) and its
+adjacent CSV preserve that distinction; no new KVM run or extension is claimed.
+
 ## Root cause
 
 libbpf’s optional BTF fallback changed the verification mode. The recorded writer lacked usable ownership metadata and rejected; the successful reader cases used caller-context checks.

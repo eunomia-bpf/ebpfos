@@ -1,5 +1,8 @@
 # Per-CPU pointers
 
+The unresolved typing/writes are part of the operator's
+[memory-model decision](memory-model.md); no alternative representation is adopted.
+
 ## Rule and stock control, 2026-10-10
 
 Linux's areas, layouts, template addresses and dynamic allocations stay put.
