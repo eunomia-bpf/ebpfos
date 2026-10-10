@@ -1,0 +1,81 @@
+import gzip
+import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+import kernel_transition
+
+
+class Transition(unittest.TestCase):
+    def setup(self, directory, alternate=False):
+        root = Path(directory)
+        baseline = root / 'results/stock'
+        baseline.mkdir(parents=True)
+        canonical = root / 'canonical'
+        canonical.mkdir()
+        (canonical / 'kernel.config').write_text('CONFIG_BPF=y\nCONFIG_SMP=y\n')
+        image = root / 'image'
+        (image / 'arch/x86/boot').mkdir(parents=True)
+        (image / '.config').write_text((canonical / 'kernel.config').read_text())
+        (image / 'vmlinux').write_bytes(b'btf')
+        (image / 'arch/x86/boot/bzImage').write_bytes(b'image')
+        marker = root / '.build/wk-whole-kernel/kernel-transition.json'
+        marker.parent.mkdir(parents=True)
+        marker.write_text(json.dumps(dict(kernel_build=str(image))))
+        with gzip.open(baseline / 'identity.json.gz', 'wt') as stream:
+            json.dump(dict(kernel_build=str(image) if alternate else None), stream)
+        with gzip.open(baseline / 'whole-run-audit.json.gz', 'wt') as stream:
+            json.dump(dict(saved_loads=3), stream)
+        runner = SimpleNamespace(ROOT=root, HERE=root / 'experiments/wk-whole-kernel',
+                                 CANONICAL=canonical, CACHE=SimpleNamespace(run=baseline))
+        args = SimpleNamespace(limit=0, jobs=16, batch_size=128, load_jobs=6, publish=False)
+        return runner, args, baseline, image, marker
+
+    def test_completed_stock_handoff_freezes_exact_arm_and_keeps_limits(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner, args, baseline, image, marker = self.setup(directory)
+            with patch.object(kernel_transition.os, 'execv') as execute:
+                kernel_transition.pending(args, runner)
+            executable, argv = execute.call_args.args
+            self.assertEqual(argv[argv.index('--compare-stock') + 1], str(baseline))
+            self.assertEqual(argv[argv.index('--kernel-build') + 1], str(image))
+            self.assertEqual(argv[argv.index('--load-jobs') + 1], '6')
+            self.assertIn('--watch', argv)
+            self.assertNotIn('--limit', argv)
+            self.assertNotIn('--resume-verification', argv)
+            self.assertFalse(marker.exists())
+            self.assertTrue(marker.with_suffix('.running.json').exists())
+
+    def test_incomplete_stock_never_claims_transition(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner, args, baseline, image, marker = self.setup(directory)
+            (baseline / 'whole-run-audit.json.gz').unlink()
+            with patch.object(kernel_transition.os, 'execv') as execute:
+                with self.assertRaises(FileNotFoundError):
+                    kernel_transition.pending(args, runner)
+                execute.assert_not_called()
+            self.assertTrue(marker.exists())
+
+    def test_configuration_change_retains_stock_and_request(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner, args, baseline, image, marker = self.setup(directory)
+            (image / '.config').write_text('CONFIG_BPF=y\n# CONFIG_SMP is not set\n')
+            with patch.object(kernel_transition.os, 'execv') as execute:
+                with self.assertRaisesRegex(RuntimeError, 'unchanged configuration'):
+                    kernel_transition.pending(args, runner)
+                execute.assert_not_called()
+            self.assertTrue(marker.exists())
+
+    def test_l1_round_does_not_freeze_another_stock_arm(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner, args, baseline, image, marker = self.setup(directory, alternate=True)
+            with patch.object(kernel_transition.os, 'execv') as execute:
+                kernel_transition.pending(args, runner)
+                execute.assert_not_called()
+            self.assertTrue(marker.exists())
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -59,6 +59,18 @@ The failed-candidate/question stage remains historical evidence at [f299940e](ht
 
 The later [strict-destination retry](../../experiments/u-imports/typed-store-nullable-destination-20261010.md), published in [e2039bcf8](https://github.com/eunomia-bpf/ebpfos/commit/e2039bcf8), supplies 48 diagnostic KVM verdicts: twelve admit, 36 reject, with two prerequisites unmeasured. The former NULL-reload write now rejects; the explicitly source-checked insertion admits and matches 64/64 native topology/effect snapshots. Two-level reads separately match 64/64. Canonical LRU now rejects at an unchecked nullable destination, hlist deletion has no verdict because `kfree` is unresolved, and rbtree integer parent pointers retain scalar refusals. These distinctions prevent carrying the earlier LRU admission into the stricter rule. The image-wide facts and construction/publication analysis remain unfinished; the private execution fixture must not land as L1. This is diagnostic safety evidence, with no canonical source guard insertion, product rollout or WK gain. Raw: `results/u-nullable-store-20261010/`; [key verdict CSV](../../experiments/u-imports/typed-store-nullable-destination-20261010.csv).
 
+The generic rule subsequently lands in kernel `094d11884` on 2026-10-10 while
+the shared kernel checkout still contains uncommitted private execution-fixture
+changes. The [WK committed-image preparation/CSV](../history/wk-runs/wk-typed-store-image-094d11884.md)
+builds the pushed archive, excluding `memory_control.c` without changing those
+foreign edits; canonical configuration has no difference after olddefconfig.
+This is host preparation, with no new L1 verdict. The sole-controller handoff
+waits for the current complete stock named audit, freezes that compiler, then
+freshly compiles against matching L1 descriptor BTF for the paired measurement.
+121 host tests include completed/incomplete-arm, configuration-change and
+already-L1 controls. A generic commit alone does not make an existing private
+fixture image the corresponding product image.
+
 ## Notice it early
 
 When another contract repeats the same bounds/provenance shape, compare the actual stock pointer kind against the intended kernel object model. Do not count a prepared fixture as execution.

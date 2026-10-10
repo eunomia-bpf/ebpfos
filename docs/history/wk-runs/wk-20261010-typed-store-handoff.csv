@@ -1,0 +1,13 @@
+key,value,raw_evidence
+generic_kernel_pin,094d11884c9d6c038aa5d55c0b821d88e0166aa5,state.json.gz
+host_tests_passed,121,handoff-tests.log.gz
+host_test_seconds,0.730,handoff-tests.log.gz
+new_handoff_controls,4,handoff-tests.log.gz
+configuration_difference_count,0,state.json.gz
+new_kvm_calls,0,handoff-tests.log.gz
+whole_image_l1_verdicts_available,0,state.json.gz
+stock_arm,results/wk-20261010T181917Z,commands.json.gz
+compiler_snapshot,completed current stock arm,kernel_transition.py
+canonical_assets_copied,0,state.json.gz
+private_fixture_source,0,state.json.gz
+budget_change,0,kernel_transition.py

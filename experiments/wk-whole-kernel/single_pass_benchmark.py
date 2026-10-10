@@ -135,6 +135,8 @@ def pending(args, runner=None):
             return pending(args, current)
         finally:
             run.CACHE = current.CACHE
+    from kernel_transition import pending as kernel_pending
+    kernel_pending(args, run)
     marker=run.ROOT/'.build/wk-whole-kernel/single-pass-benchmark.json'
     if args.limit or run.CACHE is None or not marker.exists():return
     baseline=run.CACHE.run

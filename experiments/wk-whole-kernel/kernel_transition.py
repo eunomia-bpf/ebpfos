@@ -1,0 +1,41 @@
+"""Switch the sole controller at a completed stock boundary, freezing that arm."""
+import gzip
+import json
+import os
+from pathlib import Path
+import sys
+
+
+def pending(args, runner):
+    marker = runner.ROOT / '.build/wk-whole-kernel/kernel-transition.json'
+    if args.limit or runner.CACHE is None or not marker.exists():
+        return
+    baseline = runner.CACHE.run
+    with gzip.open(baseline / 'identity.json.gz', 'rt') as stream:
+        identity = json.load(stream)
+    if identity.get('kernel_build'):
+        return
+    # The comparison consumes a completed named-verdict audit, not an early
+    # compiler or selected-subset checkpoint.
+    with gzip.open(baseline / 'whole-run-audit.json.gz', 'rt') as stream:
+        json.load(stream)
+    request = json.loads(marker.read_text())
+    build = Path(request['kernel_build']).resolve()
+    from kernel_comparison import configuration_delta
+    changes = configuration_delta(runner.CANONICAL / 'kernel.config', build / '.config')
+    if changes:
+        raise RuntimeError('approved guest transition requires unchanged configuration: ' + str(changes))
+    for path in [build / 'vmlinux', build / 'arch/x86/boot/bzImage']:
+        if not path.is_file():
+            raise RuntimeError('guest transition image build is incomplete: ' + str(path))
+    argv = [sys.executable, str(runner.HERE / 'run.py'), '--jobs', str(args.jobs),
+            '--batch-size', str(args.batch_size), '--watch', '--kernel-build', str(build),
+            '--compare-stock', str(baseline)]
+    if args.load_jobs is not None:
+        argv.extend(['--load-jobs', str(args.load_jobs)])
+    if args.publish:
+        argv.append('--publish')
+    marker.rename(marker.with_suffix('.running.json'))
+    print('completed stock arm; switching sole controller to matching L1 compilation: ' + str(build), flush=True)
+    os.execv(sys.executable, argv)
+

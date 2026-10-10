@@ -1,0 +1,15 @@
+key,value,raw_evidence
+scope,"""host-only committed-kernel image preparation; no KVM or whole-image verdict""",state.json.gz
+pin,"""094d11884c9d6c038aa5d55c0b821d88e0166aa5""",state.json.gz
+source,"""/workspaces/repository/.build/wk-typed-store-094d11884/source""",state.json.gz
+kernel_build,"""/workspaces/repository/.build/wk-typed-store-094d11884/image""",state.json.gz
+jobs,4,state.json.gz
+canonical_configuration,"""/workspaces/canonical/20261006-2d3e88d9f/kernel.config""",state.json.gz
+configuration_delta,{},state.json.gz
+state,"""building""",state.json.gz
+queued,false,state.json.gz
+canonical_assets_copied,false,state.json.gz
+private_fixture_source,false,state.json.gz
+command_0,"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""094d11884c9d6c038aa5d55c0b821d88e0166aa5""]",commands.json.gz
+command_1,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-094d11884/source"", ""O=/workspaces/repository/.build/wk-typed-store-094d11884/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""olddefconfig""]",commands.json.gz
+command_2,"[""make"", ""-C"", ""/workspaces/repository/.build/wk-typed-store-094d11884/source"", ""O=/workspaces/repository/.build/wk-typed-store-094d11884/image"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole"", ""-j4"", ""bzImage""]",commands.json.gz
