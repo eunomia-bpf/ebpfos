@@ -6,6 +6,8 @@ A loader test can pass while some of its dependency objects come from the origin
 
 The [July 29 Spindle review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-29-spindle-hpc-staging-plan-review.md), round 2, found the proposed 27-object inventory omitted libtls1.so through libtls20.so explicitly opened by checkTlsSum, which requires sum 210. The plan expanded to 47 distinct regular payloads and required mapping and application selection for each, including dependency, exception and ORIGIN chains. Symlink aliases and startup/non-focal fixtures remained separately scoped. The repaired guest experiment still failed before a completed namei condition, so 47 planned groups are not 47 observed successful guest selections.
 
+The August 2 [formal W6 review](https://github.com/eunomia-bpf/ebpfos/blob/945b68c9/docs/tmp/2026-08-02-w6-spindle-formal01-result-review.md) subsequently validates all 47 focal payloads in each of three KVM boots: 141 per-object selection rows and 204 aggregate selections, with positive engagement for every target. Raw: results/experiments/spindle-staging/20260802T114220Z-w6-formal01/. The repaired slice is observed, but production loader breadth, distributed staging and complete Linux compilation remain outside that result.
+
 ## Root cause
 
 The inventory followed prominent test objects rather than the actual executed dependency graph and dynamic dlopen calls.

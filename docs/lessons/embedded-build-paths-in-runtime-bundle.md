@@ -6,6 +6,8 @@ An executable bundle is not necessarily relocatable. Embedded RUNPATH, library p
 
 The [July 29 Spindle review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-29-spindle-hpc-staging-plan-review.md) and [implementation](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-29-spindle-hpc-staging-implementation.md) record incomplete executable/environment packaging. Spindle and its test driver embed absolute build/prefix roots. The repaired guest extracted a per-boot build/prefix tree and bind-mounted it at the compile-time root, checked private-library ldd resolution and helper paths, and removed the mount afterward. These repairs made the package contract explicit; subsequent failed preflights still supply no completed staging result.
 
+The August 2 [formal W6 review](https://github.com/eunomia-bpf/ebpfos/blob/945b68c9/docs/tmp/2026-08-02-w6-spindle-formal01-result-review.md) subsequently records three successful guest executions from the packaged environment and complete teardown of temporary mounts at results/experiments/spindle-staging/20260802T114220Z-w6-formal01/. This supplies bounded evidence that the repaired package worked for that pinned loader; it does not establish general ELF relocation or stock kernel compilation.
+
 ## Root cause
 
 The package copied selected files while the actual ELF/helper contracts referred to the larger original absolute-path tree.

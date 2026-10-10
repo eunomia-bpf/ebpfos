@@ -6,6 +6,8 @@ Manually copying a testsuite to local storage does not establish that the source
 
 The [July 29 Spindle review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-29-spindle-hpc-staging-plan-review.md), round 1, rejected copying the whole tree to tmpfs. Spindle uses generated cache names and its own population protocol. Revision 2 required original-to-local first-party mappings under --noclean=yes and --strip=no, distinct tmpfs object identities and exact source/cache bytes. The [implementation](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-29-spindle-hpc-staging-implementation.md) retained the failed three guest preflights; no completed namei staging condition resulted. This is a rejected experiment design, not executed source-cache evidence.
 
+The August 2 [formal W6 review](https://github.com/eunomia-bpf/ebpfos/blob/945b68c9/docs/tmp/2026-08-02-w6-spindle-formal01-result-review.md) subsequently records a repaired result at results/experiments/spindle-staging/20260802T114220Z-w6-formal01/: three fresh modified-kernel KVM boots each produced 47 first-party mappings to Spindle-created tmpfs objects with equal final source/cache bytes and distinct identities. This closes source-population engagement for the bounded loader slice, without transferring cache discovery/distribution to namei_ext or establishing stock whole-kernel compilation.
+
 ## Root cause
 
 The proposed fixture reproduced local placement but replaced the very source population step being claimed and left source fallback available.
