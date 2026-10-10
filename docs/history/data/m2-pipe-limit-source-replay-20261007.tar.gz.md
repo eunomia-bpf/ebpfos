@@ -19,7 +19,7 @@ Host source-replay comparison for the pipe-limit leaves: selected closure bodies
 | `m2-pipe-limit-source-replay-20261007/source-closure.tsv` | `rows` | 2 |
 
 
-[Key extract](m2-pipe-limit-source-replay-20261007.tar.gz.key.csv): 68 rows, 6,583 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-pipe-limit-source-replay-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
@@ -27,5 +27,4 @@ Inspection streamed 11 regular members; 6 selected text observations. Images, IR
 
 ## Retention
 
-Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
-
+Raw removed after this analysis and its CSV were pushed (commit `7ffdb3a0`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
