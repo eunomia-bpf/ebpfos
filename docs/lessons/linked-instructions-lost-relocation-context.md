@@ -33,15 +33,10 @@ the build removed that context before the consuming batch used it. The
 [retained-object comparison](../../experiments/p-asm-files/assembly-inputs-20261010.csv)
 supports this input-lifetime diagnosis, rather than a new instruction rule.
 
-The [required-object control/CSV](../../experiments/p-asm-files/required-objects-20261010.csv),
-raw `results/p-required-objects-20261010.tar.gz`, reproduced another way to
-lose that context: `prepare-batch.py` returned success when its source-object
-archive was absent, silently selecting linked-image recovery. The resulting
-all-120 MC run lifted 19 bodies rather than the restored input's 29. Normal
-old/new catalogs are identical; three host controls check missing/empty
-archives, preserved catalogs and original-image comparisons. Normal preparation
-now requires the archive or an explicit object build; `--linked-only` keeps the
-diagnostic fallback explicit. No new instruction semantics or KVM run is claimed.
+The later silent mode change on a missing archive has its own
+[preparation lesson](missing-source-object-fallback.md), with its three host
+controls and unchanged supplied-input catalog. It supplies no additional KVM
+or instruction-semantics result.
 
 ## Options and trade-offs
 
@@ -74,5 +69,6 @@ separate. The retained family test exercises the actual restored-input path.
 ## Related lessons
 
 [Retired object recovery](retired-assembly-object-image-recovery.md),
+[missing source-object fallback](missing-source-object-fallback.md),
 [rebinding to the wrong image](assembly-rebind-used-rebuilt-image.md),
 [literal read spans](mc-literal-needs-complete-access-span.md).
