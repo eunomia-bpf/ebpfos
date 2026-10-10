@@ -20,7 +20,8 @@ IR helper. No stock load, differential execution or whole-image compile run.
 Constant propagation queries masks with arguments and architectural unknowns
 overdefined; it does not rewrite native branches. Raw retains failed builds,
 the erased-builder-anchor crash and corrected candidates. Latest WK `132432`
-has no admission losses. Its core hubs still fail at protected MOV64/type 20
+has no admission losses. Raw also retains the CSV whitespace failure and
+LF repair (515 parsed records unchanged). Its core hubs still fail at protected MOV64/type 20
 (`sized_strscpy`, missing configured instruction binding), GS MOV64
 (`copy_from_kernel_nofault`, U), and GS MOV32 (`_prb_read_valid`, U).
 
