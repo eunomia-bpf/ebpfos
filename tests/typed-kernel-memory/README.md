@@ -50,7 +50,7 @@ analysis, BTF checks and limits are unchanged. Both guests report four CPUs.
 | `task->group_leader` into trusted / untrusted global `task_prio` | Admitted (9 each); trusted variant's loaded pointer is `rcu_ptr_task_struct` |
 | Original LRU writer, eight recovered source fields | Rejected: `R1 is ptr_bpf_lru_list invalid variable offset: off=48, var_off=(0x0; 0x4)` |
 | Same LRU writer without field table | Rejected: `field missing from write table type=28731 off=56 size=8` |
-| Original `sched_idle_set_state(NULL)`, one source field | Admitted (7); field identity is `rq.idle_state`, offset 2864, width 8 |
+| Original `sched_idle_set_state(NULL)`, one source field | Admitted (6); field identity is `rq.idle_state`, offset 2864, width 8 |
 | Original `rcu_is_cpu_rrupt_from_idle` | Admitted (20); full-width source reads preserved |
 | Raw list write with allowed field | Admitted (5) |
 | Raw list write with omitted / wrong field | Rejected (3 each): `field missing from write table type=37345 off=8 size=8` |
@@ -74,9 +74,9 @@ exception handling returns zero where native source can fault.
 
 Exported JIT bytes call `this_cpu_ptr`; the helper's native body uses a GS
 load plus add. **No single-GS per-CPU KOperation emission is proved here.**
-Likewise, current-task typing used the standard helper contract; its dedicated
-single-GS emitter was not exercised by this control. These stay open rather
-than silently counting a helper call as an end-state machine operation.
+That first control used the standard current-task helper contract; the
+follow-up below tests the existing single-GS emitter explicitly. General
+per-CPU single-instruction selection remains open.
 
 Raw archive: `results/u-typed-memory-20261010.tar.gz`; retained
 `results/u-typed-memory-20261010/summary.json`. The archive contains complete
@@ -84,3 +84,48 @@ serial/verifier output, source/image identities, commands, the selected BPF
 objects and JIT bytes, field tables and failed setup attempts. No canonical
 IR, BTF or image is copied. `wk-reach.json` records 4,036 disjoint first-failure
 rows potentially relevant to this model, not a predicted admission gain.
+
+
+## Current-task emission and execution follow-up
+
+The compiler binding for a single current-task pattern is held and removed.
+This is a direct diagnostic using the **existing** KOperation emitter and the
+unchanged canonical `task_prio` body, not a product lowering. Kernel
+`ac2b96f21` moves the unchanged syscall test-run implementation into BPF core
+so the matching CONFIG_NET=n configuration can execute it; verifier analysis
+and limits are unchanged. It does not install the unsafe field hook.
+
+```sh
+python3 tests/typed-kernel-memory/run_current_task.py \
+  --bpf-image .build/u-endstate-kernel/arch/x86/boot/bzImage \
+  --btf .build/u-endstate-kernel/vmlinux \
+  --out results/u-current-task-control-20261010/core-test-run
+```
+
+Canonical native image hash is unchanged above; the follow-up image SHA256 is
+`75fbd5d403be282215979348837e673c047eae4cf8a7dd75704af9770156ae5d`.
+Both use canonical configuration SHA256
+`758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906`.
+Four-vCPU KVM admits the inlined body in **four processed instructions**:
+`R0=trusted_ptr_task_struct()`, then `*(u32 *)(r0 +108)` and subtract 100.
+Exported JIT bytes contain one GS-relative MOV and the source field read;
+there is no native helper call for this producer.
+
+All **five** test-run invocations succeed with outputs 20,21,25,30,39 for nice
+0,1,5,10,19. The separate canonical native guest runs original `task_prio` IR
+on a private source-layout object populated using `getpriority`; the BPF guest
+reads its live calling task. This is a bounded valid-priority comparison,
+not native kernel function substitution or a general ownership proof.
+
+The earlier canonical global-call variant failed at the typed argument:
+`arg#0 reference type('STRUCT task_struct') is ambiguous`, followed by
+`Caller passes invalid args into func#1 ('task_prio')`. Its negative log is
+retained; it is not relabeled as the inlined admission. The earlier canonical
+inlined load admitted but test-run returned -524 with CONFIG_NET=n; only the
+matching core-test-run image produced the five execution results.
+
+[All memory-model verdicts and the negative decision](../../docs/idioms/kernel-writes.md)
+are reported together. Raw follow-up archive:
+`results/u-current-task-control-20261010.tar.gz`; retained
+`results/u-current-task-control-20261010/core-test-run/summary.json`.
+No canonical IR/BTF/image is copied; no WK gain is claimed.

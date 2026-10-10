@@ -6,6 +6,16 @@ An admitted BPF object may lack a usable execution method on the configured gues
 
 The 2026-10-05 [explicit-relocation archive](../history/2026-10-10-p-planner-kop-opcodes-rounds.md), raw `results/q-kop-explicit-reloc-20261005/`, records canonical/development comparison: syscall test-run returned `-524` with CONFIG_NET=n after admission. The [inline archive](../history/2026-10-10-p-inline-asm-rounds.md) and [U history](../history/2026-10-10-u-imports-rounds.md) retain later canonical load successes and alternate matching-L1 execution attempts without reclassifying the unsupported result.
 
+The 2026-10-10 current-task control reproduced that exact failure after four
+instructions were admitted. Source inspection found the syscall test-run
+implementation in `net/bpf/test_run.c` and its CONFIG_NET=n `-ENOTSUPP` stub
+in `include/linux/bpf.h`. Kernel `ac2b96f21` moves the unchanged routine into
+`kernel/bpf/syscall.c`, with no verifier change. On the identical NET-disabled
+configuration, four-vCPU KVM then executes all five priority cases, matching
+the separately run native IR oracle. Raw before/after verdicts and JIT bytes:
+`results/u-current-task-control-20261010.tar.gz`; retained
+`results/u-current-task-control-20261010/core-test-run/summary.json`.
+
 ## Root cause
 
 The configured test-run facility differed from the admission path. Inference: one success flag could conceal that the body never ran.

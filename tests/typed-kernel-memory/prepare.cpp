@@ -15,6 +15,7 @@
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/Local.h"
 #include "../../tools/componentizer/btf_image_types.h"
+#include "../../tools/componentizer/plan/koperation_emitter.h"
 #include <fstream>
 using namespace llvm;
 
@@ -125,7 +126,7 @@ int main(int argc,char **argv) {
   }
   auto *ptr=PointerType::getUnqual(c);auto *u64=Type::getInt64Ty(c);
   auto *u32=Type::getInt32Ty(c);IRBuilder<> b(c);
-  if(mode=="native") {
+  if(mode=="native" || mode=="native-task") {
     // Kernel IR overrides the stack alignment to eight bytes. The separate
     // user-space oracle calls libc, whose SysV ABI requires sixteen.
     auto *flags=m->getNamedMetadata("llvm.module.flags");
@@ -133,6 +134,36 @@ int main(int argc,char **argv) {
     for(auto *n:flags->operands())
       if(cast<MDString>(n->getOperand(1))->getString()!="override-stack-alignment")kept.push_back(n);
     flags->clearOperands();for(auto *n:kept)flags->addOperand(n);
+    if(mode=="native-task") {
+      auto *task=StructType::getTypeByName(c,"struct.task_struct");
+      auto types=f->getSubprogram()->getType()->getTypeArray();
+      DIType *type=cast<DIType>(types[1]);
+      while(auto *d=dyn_cast<DIDerivedType>(type))type=d->getBaseType();
+      unsigned offset=0;bool found=false;
+      for(auto *n:cast<DICompositeType>(type)->getElements())
+        if(auto *d=dyn_cast<DIDerivedType>(n))if(d->getName()=="prio") {
+          offset=d->getOffsetInBits()/8;found=d->getSizeInBits()==32;
+        }
+      if(!task || !found)return 2;
+      auto *main=Function::Create(FunctionType::get(u32,false),GlobalValue::ExternalLinkage,"main",*m);
+      b.SetInsertPoint(BasicBlock::Create(c,"entry",main));
+      auto *object=b.CreateAlloca(task);
+      auto get=m->getOrInsertFunction("getpriority",FunctionType::get(u32,{u32,u32},false));
+      auto set=m->getOrInsertFunction("setpriority",FunctionType::get(u32,{u32,u32,u32},false));
+      auto print=m->getOrInsertFunction("printf",FunctionType::get(u32,{ptr},true));
+      auto *format=b.CreateGlobalStringPtr("NATIVE nice=%d result=%u rc=%d\n");
+      for(unsigned nice:{0u,1u,5u,10u,19u}) {
+        auto *rc=b.CreateCall(set,{b.getInt32(0),b.getInt32(0),b.getInt32(nice)});
+        auto *observed=b.CreateCall(get,{b.getInt32(0),b.getInt32(0)});
+        // SCHED_OTHER: Linux static priority is MAX_RT_PRIO+20+nice.
+        // Populate only the source field read by unchanged task_prio IR.
+        b.CreateStore(b.CreateAdd(observed,b.getInt32(120)),
+            b.CreateGEP(b.getInt8Ty(),object,b.getInt64(offset)));
+        auto *value=b.CreateCall(f,{object});value->setCallingConv(f->getCallingConv());
+        b.CreateCall(print,{format,observed,value,rc});
+      }
+      b.CreateRet(b.getInt32(0));
+    } else {
     // Four possible object topologies, each repeated sixteen times.
     auto *dev=StructType::getTypeByName(c,"struct.device");
     auto *priv=StructType::getTypeByName(c,"struct.device_private");
@@ -151,6 +182,7 @@ int main(int argc,char **argv) {
       b.CreateCall(printfn,{format,b.getInt32(i),b.CreateZExtOrTrunc(call,u32)});
     }
     b.CreateRet(b.getInt32(0));
+    }
   } else {
     auto *entry=Function::Create(FunctionType::get(u64,{ptr},false),GlobalValue::ExternalLinkage,"control",*m);
     entry->setSection("memory_control");
@@ -174,9 +206,18 @@ int main(int argc,char **argv) {
         args.push_back(b.CreateLoad(ptr,b.CreateGEP(b.getInt8Ty(),entry->getArg(0),b.getInt64(offset))));
       }else args.push_back(ConstantInt::get(a.getType(),0));
     }
-    if(mode=="current") {
+    if(mode=="current" || mode=="current-kop" || mode=="current-kop-inline") {
       auto *helper=ConstantExpr::getIntToPtr(b.getInt64(158),ptr);
-      args[0]=b.CreateCall(FunctionType::get(ptr,false),helper);
+      if(mode=="current") args[0]=b.CreateCall(FunctionType::get(ptr,false),helper);
+      else {
+        const char *path=std::getenv("EBPFOS_TYPE_BTF");
+        if(!path)return 2;
+        ebpfos::BTF image(path);
+        auto ids=image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_current_task");
+        if(ids.size()!=1)return 2;
+        auto *bits=koperation_data::emitKoperation(b,ids.front(),ids.front(),{},64,true);
+        args[0]=b.CreateIntToPtr(bits,ptr);
+      }
     }
     if(mode=="walk-global" || mode=="walk-untrusted") {
       auto *task=StructType::getTypeByName(c,"struct.task_struct");
@@ -194,10 +235,10 @@ int main(int argc,char **argv) {
     if(f->getReturnType()->isVoidTy())b.CreateRet(b.getInt64(0));
     else if(f->getReturnType()->isPointerTy())b.CreateRet(b.CreatePtrToInt(call,u64));
     else b.CreateRet(b.CreateZExtOrTrunc(call,u64));
-    if(mode=="trusted" || mode=="current" || mode=="walk-global")tag(*f,"arg:trusted");
+    if(mode=="trusted" || mode=="current" || mode=="current-kop" || mode=="current-kop-inline" || mode=="walk-global")tag(*f,"arg:trusted");
     else tag(*f,"arg:untrusted");
     f->setLinkage(GlobalValue::ExternalLinkage);f->addFnAttr(Attribute::NoInline);
-    if(mode=="inline" || mode=="percpu") {
+    if(mode=="inline" || mode=="percpu" || mode=="current-kop-inline") {
       if(mode=="percpu") {
         DenseSet<GlobalVariable *> symbols;
         auto expose=[&](GlobalVariable *symbol) {
