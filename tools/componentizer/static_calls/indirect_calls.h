@@ -882,6 +882,7 @@ struct IndirectAnalysis {
   bool visitSpanDomains(Value *address,uint64_t bytes,int64_t displacement,Instruction *use,const SpanVisitor &visit) {
     if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace() ||
        a.conflictingLocal(address) || mayHaveErasedStorageOrigin(address))return false;
+    if(!a.recordAddressSafe(address,[&](Value *index){return integerRange(index,true,use);},bytes,displacement))return false;
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
     if(a.mergeValue(base)) {
@@ -1002,6 +1003,7 @@ struct IndirectAnalysis {
       if(!gep->collectOffset(layout,64,indices,constant) || indices.size()!=1 ||
          indices.front().first!=gep->idx_begin()->get() ||
          indices.front().second!=APInt(64,extent.getFixedValue()))return {};
+      if(!a.recordAddressSafe(base,[&](Value *index){return integerRange(index,true,use);},bytes,displacement))return false;
       offsets.push_back(constant.getSExtValue());
     } else {
       // A native array member has the same field producers in each element.
@@ -1188,6 +1190,7 @@ struct IndirectAnalysis {
   }
   bool nonCodeSpan(Value *address,uint64_t bytes,int64_t displacement=0,Instruction *use=nullptr) {
     if(a.conflictingLocal(address) || mayHaveErasedStorageOrigin(address))return false;
+    if(!a.recordAddressSafe(address,[&](Value *index){return integerRange(index,true,use);},bytes,displacement))return false;
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
     if(erasedCodeObjects.count(base))return false;

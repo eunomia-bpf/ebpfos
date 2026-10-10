@@ -1,0 +1,23 @@
+method,check,observed,verdict
+host,old-new-controls-build,0,pass
+host,old-new-controls-run,1,pass
+host,candidate-final-build,0,pass
+host,candidate-final-run,0,pass
+host,unbounded_field,0,pass
+host,bounded_member,8,pass
+host,exact_wrapped_member,16,pass
+host,unbounded,0,pass
+host,unbounded_scope,0,pass
+host,inbounds_unbounded,0,pass
+host,narrow_data,1,pass
+host,power_data,1,pass
+host,power_callback_data,0,pass
+host,power_callback_scope,1,pass
+host,wrapped_callback_data,0,pass
+host,wrapped_callback_scope,1,pass
+host,product_plugin_build_exit,0,pass
+host,product_plugin_lower_verify_exit,0,pass
+host,plugin_control_calls_lowered,10,pass
+host,plugin_control_unresolved_calls,0,pass
+WK,newly_admitted,pending,not measured
+KVM,native_BPF_differential,not run,not measured

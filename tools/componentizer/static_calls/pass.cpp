@@ -722,9 +722,38 @@ struct Analysis {
     }
     return {type,offset};
   }
+  bool recordAddressSafe(Value *address,const std::function<ConstantRange(Value *)> &range={},
+                         uint64_t bytes=8,int64_t displacement=0) {
+    int64_t offset=0;auto &layout=m.getDataLayout();
+    auto *base=GetPointerBaseWithConstantOffset(address,offset,layout);
+    auto *gep=dyn_cast<GEPOperator>(base);
+    if(!gep || !isa<StructType>(gep->getSourceElementType()) ||
+       isa<ConstantInt>(gep->idx_begin()->get()))return true;
+    auto extent=layout.getTypeAllocSize(gep->getSourceElementType());
+    if(extent.isScalable() || !extent.getFixedValue() || extent.getFixedValue()>INT64_MAX ||
+       layout.getIndexTypeSizeInBits(gep->getType())!=64)return false;
+    // Multiplication modulo 2^64 preserves a power-of-two record stride.
+    // Other strides can move an apparent member onto a different field.
+    if(isPowerOf2_64(extent.getFixedValue()))return true;
+    MapVector<Value *,APInt> indices;APInt constant(64,0);
+    if(!gep->collectOffset(layout,64,indices,constant) || indices.size()!=1 ||
+       indices.front().first!=gep->idx_begin()->get() ||
+       indices.front().second!=APInt(64,extent.getFixedValue()))return false;
+    auto *index=indices.front().first;
+    if(!index->getType()->isIntegerTy() || index->getType()->getIntegerBitWidth()>64)return false;
+    auto values=(range ? range(index) : computeConstantRange(index,true)).sextOrTrunc(64);
+    if(values.isEmptySet())return false;
+    auto stride=APInt(128,extent.getFixedValue());
+    auto at=constant.sext(128)+APInt(64,offset).sext(128)+APInt(64,displacement).sext(128);
+    auto low=values.getSignedMin().sext(128)*stride+at;
+    auto high=values.getSignedMax().sext(128)*stride+at+APInt(128,bytes ? bytes-1 : 0);
+    return !low.slt(APInt::getSignedMinValue(64).sext(128)) &&
+           !high.sgt(APInt::getSignedMaxValue(64).sext(128));
+  }
   Field addressField(Value *address,unsigned depth=0,Instruction *use=nullptr) {
     if(depth>24)return {0,0};
     if(conflictingLocal(address))return {0,0};
+    if(!recordAddressSafe(address))return {0,0};
     if(auto field=unionCodeStore(address,use))return *field;
     int64_t offset=0;Value *base=GetPointerBaseWithConstantOffset(address,offset,m.getDataLayout());
     if(auto cpu=currentCpuSource(base,depth)) {

@@ -2028,6 +2028,15 @@ int main(int argc,char **argv) {
   int instanceAlternative=btf__add_struct(types.data,"merge_native_parent",24);
   if(instanceAlternative<0 || btf__add_field(types.data,"prefix",word,0,0)<0 ||
      btf__add_field(types.data,"storage",mergeUnion,64,0)<0)return 2;
+  int powerRecord=btf__add_struct(types.data,"power_of_two_effect_record",32);
+  if(powerRecord<0 || btf__add_field(types.data,"prefix",word,0,0)<0 ||
+     btf__add_field(types.data,"storage",mergeUnion,64,0)<0 ||
+     btf__add_field(types.data,"tail",word,192,0)<0)return 2;
+  int strideCallbacks=btf__add_struct(types.data,"strided_callback_members",24);
+  unsigned stridePointer=btf_members(types.type(unionCallback))[1].type;
+  if(strideCallbacks<0 || btf__add_field(types.data,"prefix",word,0,0)<0 ||
+     btf__add_field(types.data,"first",stridePointer,64,0)<0 ||
+     btf__add_field(types.data,"second",stridePointer,128,0)<0)return 2;
   uint32_t instanceBTFSize=0;auto *instanceBTF=btf__raw_data(types.data,&instanceBTFSize);
   if(!instanceBTF)return 2;
   auto instancePath=std::string(argv[2])+".instances.btf";
@@ -2037,10 +2046,52 @@ int main(int argc,char **argv) {
   auto *instanceLayout=StructType::get(builder.getInt64Ty(),
     StructType::get(builder.getInt64Ty(),builder.getInt64Ty()));
   IRBuilder<> instanceBuilder(identityWrite);
-  auto *instanceData=instanceBuilder.CreateGEP(instanceLayout,identityPhi,
+  // 24 * 1537228672809129302 wraps to byte 16: the callback overlay,
+  // although the source GEP's final member index names the data prefix.
+  auto wrappedIndex=APInt(64,1537228672809129302ULL);
+  if(wrappedIndex*APInt(64,24)!=APInt(64,16))return 1;
+  auto *instanceNarrow=instanceBuilder.CreateGEP(instanceLayout,identityPhi,
+    {instanceBuilder.CreateTrunc(identityFunction->getArg(3),builder.getInt32Ty()),builder.getInt32(0)});
+  if(!identityEffects.nonCodeSpan(instanceNarrow,8,0,identityWrite)) {
+    errs()<<"narrow signed native record index lost its no-wrap interval\n";return 1;
+  }
+  auto *powerLayout=StructType::get(builder.getInt64Ty(),StructType::get(instanceLayout->getElementType(1)),builder.getInt64Ty());
+  auto *powerObject=new GlobalVariable(*module,powerLayout,false,GlobalValue::InternalLinkage,
+    ConstantAggregateZero::get(powerLayout),"power_of_two_effect_object");
+  recovered.sourceStorage[powerObject]={unsigned(powerRecord),0};
+  auto *powerData=instanceBuilder.CreateGEP(powerLayout,powerObject,
     {identityFunction->getArg(3),builder.getInt32(0)});
+  auto *powerCode=instanceBuilder.CreateGEP(powerLayout,powerObject,
+    {identityFunction->getArg(3),builder.getInt32(1),builder.getInt32(0),builder.getInt32(1)});
+  json::Object powerRow;
+  if(!identityEffects.nonCodeSpan(powerData,8,0,identityWrite) ||
+     identityEffects.nonCodeSpan(powerCode,8,0,identityWrite) ||
+     !identityEffects.scopeUnknownWrite(powerCode,8,identityWrite,powerRow)) {
+    errs()<<"power-of-two record stride lost data/callback effect domains\n";return 1;
+  }
+  auto *strideLayout=StructType::get(builder.getInt64Ty(),add->getType(),add->getType());
+  auto *strideObject=new GlobalVariable(*module,strideLayout,false,GlobalValue::InternalLinkage,
+    ConstantAggregateZero::get(strideLayout),"strided_callback_member_object");
+  recovered.sourceStorage[strideObject]={unsigned(strideCallbacks),0};
+  auto *strideUnknown=instanceBuilder.CreateGEP(strideLayout,strideObject,
+    {identityFunction->getArg(3),builder.getInt32(1)});
+  auto *strideBounded=instanceBuilder.CreateGEP(strideLayout,strideObject,
+    {instanceBuilder.CreateAnd(identityFunction->getArg(3),builder.getInt64(1)),builder.getInt32(1)});
+  auto *strideWrapped=instanceBuilder.CreateGEP(strideLayout,strideObject,
+    {builder.getInt64(768614336404564651ULL),builder.getInt32(1)});
+  auto unknownMember=recovered.addressField(strideUnknown,0,identityWrite);
+  auto boundedMember=recovered.addressField(strideBounded,0,identityWrite);
+  auto wrappedMember=recovered.addressField(strideWrapped,0,identityWrite);
+  if(unknownMember.first || boundedMember!=Analysis::Field{unsigned(strideCallbacks),8} ||
+     wrappedMember!=Analysis::Field{unsigned(strideCallbacks),16}) {
+    errs()<<"unbounded native record stride erased a wrapped callback write (field identity)\n";return 1;
+  }
+  errs()<<"record_address_wrap_controls unbounded_field=0 bounded_member=8 exact_wrapped_member=16\n";
+  auto *instanceIndex=instanceBuilder.CreateAnd(identityFunction->getArg(3),builder.getInt64(1));
+  auto *instanceData=instanceBuilder.CreateGEP(instanceLayout,identityPhi,
+    {instanceIndex,builder.getInt32(0)});
   auto *instanceCode=instanceBuilder.CreateGEP(instanceLayout,identityPhi,
-    {identityFunction->getArg(3),builder.getInt32(1),builder.getInt32(1)});
+    {instanceIndex,builder.getInt32(1),builder.getInt32(1)});
   auto *instanceWrongStride=instanceBuilder.CreateGEP(StructType::get(builder.getInt64Ty(),builder.getInt64Ty()),
     identityPhi,{identityFunction->getArg(3),builder.getInt32(0)});
   if(!identityEffects.nonCodeSpan(instanceData,8,0,identityWrite) ||
@@ -2069,14 +2120,32 @@ int main(int argc,char **argv) {
   auto *instanceUnionLayout=StructType::get(builder.getInt64Ty(),StructType::get(
     StructType::get(builder.getInt64Ty(),builder.getInt64Ty())));
   auto *instanceUnionData=instanceBuilder.CreateGEP(instanceUnionLayout,identityPhi,
-    {identityFunction->getArg(3),builder.getInt32(0)});
+    {instanceIndex,builder.getInt32(0)});
   auto *instanceUnionCode=instanceBuilder.CreateGEP(instanceUnionLayout,identityPhi,
-    {identityFunction->getArg(3),builder.getInt32(1),builder.getInt32(0),builder.getInt32(1)});
+    {instanceIndex,builder.getInt32(1),builder.getInt32(0),builder.getInt32(1)});
   if(!identityEffects.nonCodeSpan(instanceUnionData,8,0,identityWrite) ||
      identityEffects.nonCodeSpan(instanceUnionCode,1,0,identityWrite) ||
      !identityEffects.scopeUnknownWrite(instanceUnionCode,1,identityWrite,instanceRow)) {
     errs()<<"indexed native union lost data/callback field distinction\n";return 1;
   }
+  auto *wrappedObject=new GlobalVariable(*module,instanceUnionLayout,false,GlobalValue::InternalLinkage,
+    ConstantAggregateZero::get(instanceUnionLayout),"wrapped_callback_effect_object");
+  recovered.sourceStorage[wrappedObject]={unsigned(mergeParent),0};
+  auto *instanceUnbounded=instanceBuilder.CreateGEP(instanceUnionLayout,wrappedObject,
+    {identityFunction->getArg(3),builder.getInt32(0)});
+  auto *instanceWrapped=instanceBuilder.CreateGEP(instanceUnionLayout,wrappedObject,
+    {ConstantInt::get(builder.getInt64Ty(),wrappedIndex),builder.getInt32(0)});
+  json::Object unboundedRow,wrappedRow;
+  if(identityEffects.nonCodeSpan(instanceUnbounded,8,0,identityWrite) ||
+     identityEffects.scopeUnknownWrite(instanceUnbounded,8,identityWrite,unboundedRow) ||
+     identityEffects.nonCodeSpan(instanceWrapped,8,0,identityWrite) ||
+     !identityEffects.scopeUnknownWrite(instanceWrapped,8,identityWrite,wrappedRow)) {
+    errs()<<"unbounded native record stride erased a wrapped callback write\n";return 1;
+  }
+  cast<GetElementPtrInst>(instanceUnbounded)->setIsInBounds(true);
+  if(identityEffects.nonCodeSpan(instanceUnbounded,8,0,identityWrite))return 1;
+  cast<GetElementPtrInst>(instanceUnbounded)->setIsInBounds(false);
+  errs()<<"record_instance_wrap_controls unbounded=0 unbounded_scope=0 inbounds_unbounded=0 narrow_data=1 power_data=1 power_callback_data=0 power_callback_scope=1 wrapped_callback_data=0 wrapped_callback_scope=1\n";
   // Code addresses transported in an ordinary indexed scalar field remain
   // code storage under every native alternative, without a guessed prototype.
   auto *instanceErasedWrite=instanceBuilder.CreateStore(instanceBuilder.CreatePtrToInt(firstCallback,builder.getInt64Ty()),instanceUnionData);

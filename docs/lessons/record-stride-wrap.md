@@ -18,6 +18,19 @@ Selecting rows without the complete offset is simple but changes a defined sourc
 
 [finite_global_loads.h](../../tools/componentizer/idioms/finite_global_loads.h) normalizes supported power-of-two strides and requires a no-wrap bound for other strides. The [idiom](../idioms/constant-tables.md) records the complete-offset obligation; [negative controls](../../tools/componentizer/idioms/test_finite_record_loads.py) keep this case unlowered. Focused record success does not establish a whole-image admission gain.
 
+The same trap applies to source callback discovery and write effects. SC's
+existing analysis projected an unknown 24-byte record index onto its nominal
+member. Index `(2^64 + 8) / 24` plus member offset eight instead addresses
+another callback at byte 16; index `(2^65 + 16) / 24` names the data prefix but
+addresses a callback overlay. The old compiler fails the retained negative
+control. [The repair](../../experiments/sc-static-calls/record-effect-wrap.md)
+shares the stride/no-wrap proof between field identity and write exclusions;
+exact constants still identify the actual member. Narrow and bounded indices
+and power-of-two strides retain their supported effects, with the existing
+native-view and span checks. This is field-position preservation, not a proof
+of allocation extent. [Key data](../../experiments/sc-static-calls/record-effect-wrap-20261010.csv)
+records host compiler diagnostics; KVM and WK acceptance remain pending.
+
 ## Notice it early
 
 Test a padded or mixed record with a non-power-of-two stride, then choose a large non-inbounds index that wraps to a different valid field. Compare byte addresses and loaded values through updates. A dimension-by-dimension range check misses the counterexample retained in `dbee6e03`.
