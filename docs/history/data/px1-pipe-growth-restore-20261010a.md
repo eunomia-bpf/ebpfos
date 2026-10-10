@@ -1,33 +1,9 @@
-# px1-pipe-growth-restore-20261010a
+# Pipe restoration observer stops at the native frame limit
 
-Recorded 2026-10-10 from `results/px1-pipe-growth-restore-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px1-pipe-growth-restore-20261010a/`. GCC 13.3 native Kbuild rejects `control_ioctl` because its local multi-snapshot input record exceeds the unchanged kernel frame limit. [Build failure](px1-pipe-growth-restore-20261010a.build-failure.csv) retains actual command, failed return and frame/limit values; [outcomes](px1-pipe-growth-restore-20261010a.outcomes.csv) identifies this as a host diagnostic with no guest. Frozen probe/Makefile preserve the failing source. Current assessment: the later repair uses static observer storage under the existing control mutex, without relaxing warnings. This attempt supplies no pipe state, BPF verifier or execution result.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 pipe growth restore 20261010a. The commands, tables and diagnostics below define the recoverable scope.
+The [producer analysis](../../../experiments/proto/pipe-growth-restore/analysis.md) separates these attempts and their repairs.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `px1-pipe-growth-restore-20261010a/build.log.gz`: probe.c:200:1: error: the frame size of 2280 bytes is larger than 2048 bytes [-Werror=frame-larger-than=]
-- `px1-pipe-growth-restore-20261010a/build.log.gz`: make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: probe.o] Error 1
-- `px1-pipe-growth-restore-20261010a/build.log.gz`: make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
-- `px1-pipe-growth-restore-20261010a/build.log.gz`: make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
-- `px1-pipe-growth-restore-20261010a/build.log.gz`: make: *** [Makefile:248: __sub-make] Error 2
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 5 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px1-pipe-growth-restore-20261010a.001.csv](px1-pipe-growth-restore-20261010a.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

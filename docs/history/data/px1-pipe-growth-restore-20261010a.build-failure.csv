@@ -1,0 +1,2 @@
+stage,command,returncode,frame_bytes,limit_bytes,guest_ran
+native-module-build,"[""make"", ""-s"", ""-C"", ""/workspaces/repository/kernel"", ""O=/workspaces/repository/.build/kvm-test-kernel-x86_64"", ""M=/workspaces/repository/results/px1-pipe-growth-restore-20261010a/px1-2r2298jc/module"", ""-j2"", ""modules""]",2,2280,2048,False
