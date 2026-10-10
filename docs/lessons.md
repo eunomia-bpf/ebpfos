@@ -307,6 +307,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Measurement
 
+- [Trace shutdown raced with a marked writer operation](lessons/tracer-shutdown-versus-writer-operation.md) — Stopping instrumentation while the measured writer continues can leave an update in the raw trace without its required association markers.
 - [A live KCSAN gauge was counted as cumulative activity](lessons/live-gauge-versus-cumulative-engagement.md) — A resource gauge can start and end at zero despite substantial intervening activity.
 - [The staged-object inventory omitted twenty TLS libraries](lessons/staged-object-inventory-omitted-loader-dependencies.md) — A loader test can pass while some of its dependency objects come from the original source tree.
 - [A copied testsuite was mistaken for a Spindle cache](lessons/copied-test-tree-versus-source-created-cache.md) — Manually copying a testsuite to local storage does not establish that the source staging system populated or selected those objects.
@@ -473,6 +474,8 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Infrastructure
 
+- [The completion check required an event the runner never emitted](lessons/completion-event-name-drift.md) — Updating an evidence producer without updating its completion check can make the supported entrypoint fail after valid work.
+- [A successful open was emitted with the wrong result fields](lessons/history-event-field-order.md) — An operation can succeed while its evidence record assigns the result, device and inode to the wrong fields.
 - [A conditional subshell suppressed Bash failure exit](lessons/conditional-subshell-errexit.md) — A script can enable set -e yet continue past a failed command when its subshell is evaluated as the condition of an OR list.
 - [Forked children updated private error counters](lessons/fork-private-error-accounting.md) — A child can record a real output failure while the parent still sees zero errors.
 - [Runtime packaging did not preserve compiled absolute paths](lessons/embedded-build-paths-in-runtime-bundle.md) — An executable bundle is not necessarily relocatable.

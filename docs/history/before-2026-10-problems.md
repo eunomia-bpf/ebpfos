@@ -105,6 +105,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-13:** [A Make dry-run executed recursive recipes](../lessons/recursive-make-dry-run.md) — Dry-run execution behavior recorded; the diagnostic supplied no guest result.
 - **07-13:** [Selected children worked while their directory root failed](../lessons/selected-directory-final-operation-gap.md) — Final-directory operations repaired in the retired selection prototype.
 - **07-14:** [Aggregate operation latency included sample output](../lessons/sample-output-inside-operation-timer.md) — Both historical runners repaired aggregate latency; broad performance remained unproven.
+- **07-21:** [The completion check required an event the runner never emitted](../lessons/completion-event-name-drift.md) — Producer and completion names aligned; three scoped KVM runs completed.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-26:** [Each experiment copied its privileged lifecycle](../lessons/copied-privileged-experiment-lifecycle.md) — Shared lifecycle repaired in the historical experiments; no unsafe detach established.
 - **07-26:** [Old workload numbers named different current cases](../lessons/reused-workload-numbering.md) — Legacy identifiers separated from formal cases; raw evidence retained.
@@ -187,6 +188,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-31:** [Forked children updated private error counters](../lessons/fork-private-error-accounting.md) — Host accounting repair; no executed false-success guest claimed.
 - **07-31:** [A conditional subshell suppressed Bash failure exit](../lessons/conditional-subshell-errexit.md) — Host failure propagation repaired with a missing-image injection.
 - **07-31:** [A live KCSAN gauge was counted as cumulative activity](../lessons/live-gauge-versus-cumulative-engagement.md) — Gauge and cumulative activity separated; sanitizer proof remains open.
+- **07-31:** [A successful open was emitted with the wrong result fields](../lessons/history-event-field-order.md) — Raw field order repaired before KVM admission.
+- **07-31:** [Trace shutdown raced with a marked writer operation](../lessons/tracer-shutdown-versus-writer-operation.md) — Observer shutdown serialized; review supplies no race-freedom result.
 - **08-01:** [Recording teardown did not establish when it happened](../lessons/continuation-teardown-event-order.md) — Fixed in the recorded scope.
 - **08-01:** [Internal device numbers did not match the userspace map-key ABI](../lessons/device-number-abi-encoding.md) — Fixed in the recorded scope.
 - **08-01:** [The guest root did not provide a writable mountpoint parent](../lessons/guest-mountpoint-parent.md) — Fixed in the recorded scope.
