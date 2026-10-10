@@ -1,0 +1,31 @@
+# m2-assembly-dependencies-20261007.tar.gz
+
+Reviewed 2026-10-10 from `results/m2-assembly-dependencies-20261007.tar.gz`; named run date 2026-10-07. No new execution.
+
+## Scope
+
+Retained m2 assembly dependencies 20261007 experiment output.
+Original experiment context: [2026-10-10-m2-busybox-set-rounds.md](../../../docs/history/2026-10-10-m2-busybox-set-rounds.md), [m2-closure-measurement-rounds.md](../../../docs/history/m2-closure-measurement-rounds.md), [ASSEMBLY-CALLS.md](../../../experiments/m2-busybox-set/ASSEMBLY-CALLS.md).
+
+No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
+
+## Observations
+
+| Raw member | Recorded field | Value |
+|---|---|---|
+| `m2-assembly-dependencies-20261007/canonical.json` | `count` | 1012 |
+| `m2-assembly-dependencies-20261007/ASSEMBLY-CALLS.md` | `diagnostic` | **2150 inline sites in 1515 functions expose 11 named control-transfer dependencies.** These are additional static obligations, not admitted calls or exact dynamic closures. |
+| `m2-assembly-dependencies-20261007/ASSEMBLY-CALLS.md` | `diagnostic` | Its transfer records and parser/data flags are retained in the raw report. They are not attributed to individual IR entries or omitted from a claimed complete decoded closure. No new KVM or switching result is claimed. |
+| `m2-assembly-dependencies-20261007/fixture-controls.log` | `diagnostic` | 16 inline cases + module call, unknown/partial/data controls, deterministic output and unchanged input: pass |
+| `m2-assembly-dependencies-20261007/assembly-calls-summary.json` | `module_assembly.instruction_count` | 281 |
+
+[Key extract](m2-assembly-dependencies-20261007.tar.gz.key.csv): 273 rows, 31,303 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+
+Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
+
+Inspection streamed 16 regular members; 9 selected text observations. Images, IR/BTF and objects were not copied. Logs up to 2 MB were inspected; larger text remains unreviewed. Line coordinates refer to the inspected text after ANSI removal and CR-to-newline normalization, not raw byte positions.
+
+## Retention
+
+Raw retained: 1 extraction limitations. m2-assembly-dependencies-20261007/assembly-calls.json: 14698532 Full limitation fields are in the CSV.
+
