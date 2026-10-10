@@ -44,3 +44,6 @@ remains in Git. Repeated logs keep counts/coordinates, not repetition order.
 Artifact/ELF classifications are build diagnostics. No canonical IR/BTF/image
 or objects were copied, and no equivalence, concurrency, current closure or
 BusyBox result is claimed.
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `cfee251c`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

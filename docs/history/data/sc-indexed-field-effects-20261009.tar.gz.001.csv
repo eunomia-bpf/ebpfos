@@ -8991,3 +8991,5 @@ sc-indexed-field-effects-20261009/global-scoped_unknown_writes-added.json,0,json
 sc-indexed-field-effects-20261009/global-scoped_unknown_writes-added.json,0,json,[38].fields[20].name,struct uart_port.rs485_config
 sc-indexed-field-effects-20261009/global-scoped_unknown_writes-added.json,0,json,[38].fields[20].record,57370
 sc-indexed-field-effects-20261009/global-scoped_unknown_writes-added.json,0,json,[38].fields[21].member,19
+sc-indexed-field-effects-20261009.tar.gz,0,retention,freed_allocated_bytes,47411200
+sc-indexed-field-effects-20261009.tar.gz,0,retention,deleted_after_pushed_commit,cfee251c83835fd45dbddd2cdbb6d3642f2d69ed
