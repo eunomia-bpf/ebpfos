@@ -1,35 +1,9 @@
-# v-singleword-bounds-20261010
+# Single-word preparation was archived by its producing lane
 
-Recorded 2026-10-10 from `results/v-singleword-bounds-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from the indexed `results/v-singleword-bounds-20261010/` snapshot. Its raw directory had disappeared before this reader inspection; no guest/log outcome was reconstructed from that missing path. The [snapshot observation](v-singleword-bounds-20261010.001.csv) records that absence. The producer's completed raw is separately recorded as [the archive](v-singleword-bounds-20261010.tar.gz.md), with [scope outcomes](v-singleword-bounds-20261010.tar.gz.scope-outcomes.csv) and [restricted native/eBPF pairs](v-singleword-bounds-20261010.tar.gz.restricted-pairs.csv).
 
-The existing committed document records experiment context and inputs:
+Current assessment: archived completion resolves the earlier missing-outcome hold, while the directory itself supplies no independent execution. The scalar-index candidate is withdrawn because memory BTQ may select neighboring words; restricted bits 0–63 do not validate wider behavior. The archive analysis retains actual stock rejection/admission, distinct guests and failed preparation. Producer directory removal receives no DA freed-space credit.
 
-From [experiments/v-verifier/SINGLE-WORD-BOUNDS-CONTROL-20261010.md](../../../experiments/v-verifier/SINGLE-WORD-BOUNDS-CONTROL-20261010.md):
+Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
 
-> Key data and archive audit,
-> all restricted paired cases.
-> Raw: `results/v-singleword-bounds-20261010/`, compressed as
-> `results/v-singleword-bounds-20261010.tar.gz`. It retains the initial premature
-> constant-fold assertion and the scoped assembly attempt missing the required
-> BTF environment. Final compiler stages, host checks and all three KVM guests
-> complete. Canonical IR/BTF/images are referenced in place.
-
-Recorded command/input/tool observations:
-
-- Inspection scope: `raw absent at inspection; no output reconstructed`.
-
-No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
-
-Key-data format revision: 2.
-
-Reader inspection version: 1.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- No regular raw files were inspected; excluded targets and absent raw supply no execution evidence.
-
-CSV extracts: [v-singleword-bounds-20261010.001.csv](v-singleword-bounds-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
