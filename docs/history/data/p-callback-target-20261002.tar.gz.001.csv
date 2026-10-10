@@ -1,0 +1,205 @@
+member,line_in_preview,record,key,value
+p-callback-target-20261002/fixture/layouts.tsv,0,json,rows,1
+p-callback-target-20261002/fixture/layouts.tsv,0,json,columns.length,5
+p-callback-target-20261002/fixture/layouts.tsv,0,json,columns[0],consumer
+p-callback-target-20261002/fixture/layouts.tsv,0,json,columns[1],provider
+p-callback-target-20261002/fixture/layouts.tsv,0,json,columns[2],callee
+p-callback-target-20261002/fixture/layouts.tsv,0,json,columns[3],pointee
+p-callback-target-20261002/fixture/layouts.tsv,0,json,columns[4],status
+p-callback-target-20261002/fixture/layouts.tsv,0,json,malformed_rows,0
+p-callback-target-20261002/fixture/layouts.tsv,0,json,counts.status.aggregate_layout_match,1
+p-callback-target-20261002/fixture/layouts.tsv,0,json,outcomes.length,0
+p-callback-target-20261002/fixture/layouts.tsv,0,json,small_rows.length,1
+p-callback-target-20261002/fixture/layouts.tsv,0,json,small_rows[0].consumer,left.c
+p-callback-target-20261002/fixture/layouts.tsv,0,json,small_rows[0].provider,right.c
+p-callback-target-20261002/fixture/layouts.tsv,0,json,small_rows[0].callee,fixture
+p-callback-target-20261002/fixture/layouts.tsv,0,json,small_rows[0].pointee,root
+p-callback-target-20261002/fixture/layouts.tsv,0,json,small_rows[0].status,aggregate_layout_match
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,rows,1
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,columns.length,12
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,columns[0],consumer
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,columns[1],provider
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,columns[2],callee
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,columns[3],pointee
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,columns[4],member
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,columns[5],alias
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,columns[6],kind
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,columns[7],target
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,columns[8],depth
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,columns[9],status
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,columns[10],consumer_sha256
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,columns[11],provider_sha256
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,malformed_rows,0
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,counts.kind.struct,1
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,counts.status.definition_mismatch,1
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,outcomes.length,0
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,small_rows.length,1
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,small_rows[0].consumer,left.c
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,small_rows[0].provider,right.c
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,small_rows[0].callee,fixture
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,small_rows[0].pointee,root
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,small_rows[0].member,cb
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,small_rows[0].alias,cb_t
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,small_rows[0].kind,struct
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,small_rows[0].target,item
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,small_rows[0].depth,1
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,small_rows[0].status,definition_mismatch
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,small_rows[0].consumer_sha256,eb0d4afc7585f495bf8d70509d974aafc2f2fc7c90c287b6a01994203935d2bc
+p-callback-target-20261002/fixture/targets/callback-target-checks.tsv,0,json,small_rows[0].provider_sha256,f895e2d3c853be07be67f41410ebe0c711a40461da606359461d8c97283038f2
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,rows,1
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,columns.length,9
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,columns[0],consumer
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,columns[1],provider
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,columns[2],callee
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,columns[3],pointee
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,columns[4],member
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,columns[5],alias
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,columns[6],status
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,columns[7],consumer_type
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,columns[8],provider_type
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,malformed_rows,0
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,counts.status.typedef_match,1
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,outcomes.length,0
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,small_rows.length,1
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,small_rows[0].consumer,left.c
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,small_rows[0].provider,right.c
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,small_rows[0].callee,fixture
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,small_rows[0].pointee,root
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,small_rows[0].member,cb
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,small_rows[0].alias,cb_t
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,small_rows[0].status,typedef_match
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,small_rows[0].consumer_type,typedef void (cb_t)(struct item *);
+p-callback-target-20261002/fixture/audit/typedef-member-checks.tsv,0,json,small_rows[0].provider_type,typedef void (cb_t)(struct item *);
+p-callback-target-20261002/dumps/drivers_net_dummy.c__drivers_net_loopback.c__dev_lstats_read__rx_handler_func_t__rx_handler_result_t.provider.txt,1,observation,text,typedef enum rx_handler_result rx_handler_result_t;
+p-callback-target-20261002/dumps/drivers_net_dummy.c__net_ethernet_eth.c__ether_setup__rx_handler_func_t__rx_handler_result.consumer.txt,1,observation,text,enum rx_handler_result {
+p-callback-target-20261002/dumps/drivers_net_dummy.c__net_ethernet_eth.c__ether_setup__rx_handler_func_t__rx_handler_result.consumer.txt,2,observation,text,"RX_HANDLER_CONSUMED = 0,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__net_ethernet_eth.c__ether_setup__rx_handler_func_t__rx_handler_result.consumer.txt,3,observation,text,"RX_HANDLER_ANOTHER  = 1,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__net_ethernet_eth.c__ether_setup__rx_handler_func_t__rx_handler_result.consumer.txt,4,observation,text,"RX_HANDLER_EXACT    = 2,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__net_ethernet_eth.c__ether_setup__rx_handler_func_t__rx_handler_result.consumer.txt,5,observation,text,"RX_HANDLER_PASS     = 3,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__net_ethernet_eth.c__ether_setup__rx_handler_func_t__rx_handler_result.consumer.txt,6,observation,text,};
+p-callback-target-20261002/dumps/drivers_net_dummy.c__net_ethernet_eth.c__ether_setup__rx_handler_func_t__rx_handler_result_t.provider.txt,1,observation,text,typedef enum rx_handler_result rx_handler_result_t;
+p-callback-target-20261002/dumps/drivers_net_dummy.c__drivers_net_loopback.c__dev_lstats_read__rx_handler_func_t__rx_handler_result.provider.txt,1,observation,text,enum rx_handler_result {
+p-callback-target-20261002/dumps/drivers_net_dummy.c__drivers_net_loopback.c__dev_lstats_read__rx_handler_func_t__rx_handler_result.provider.txt,2,observation,text,"RX_HANDLER_CONSUMED = 0,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__drivers_net_loopback.c__dev_lstats_read__rx_handler_func_t__rx_handler_result.provider.txt,3,observation,text,"RX_HANDLER_ANOTHER  = 1,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__drivers_net_loopback.c__dev_lstats_read__rx_handler_func_t__rx_handler_result.provider.txt,4,observation,text,"RX_HANDLER_EXACT    = 2,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__drivers_net_loopback.c__dev_lstats_read__rx_handler_func_t__rx_handler_result.provider.txt,5,observation,text,"RX_HANDLER_PASS     = 3,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__drivers_net_loopback.c__dev_lstats_read__rx_handler_func_t__rx_handler_result.provider.txt,6,observation,text,};
+p-callback-target-20261002/dumps/drivers_net_dummy.c__net_ethernet_eth.c__ether_setup__rx_handler_func_t__rx_handler_result.provider.txt,1,observation,text,enum rx_handler_result {
+p-callback-target-20261002/dumps/drivers_net_dummy.c__net_ethernet_eth.c__ether_setup__rx_handler_func_t__rx_handler_result.provider.txt,2,observation,text,"RX_HANDLER_CONSUMED = 0,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__net_ethernet_eth.c__ether_setup__rx_handler_func_t__rx_handler_result.provider.txt,3,observation,text,"RX_HANDLER_ANOTHER  = 1,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__net_ethernet_eth.c__ether_setup__rx_handler_func_t__rx_handler_result.provider.txt,4,observation,text,"RX_HANDLER_EXACT    = 2,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__net_ethernet_eth.c__ether_setup__rx_handler_func_t__rx_handler_result.provider.txt,5,observation,text,"RX_HANDLER_PASS     = 3,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__net_ethernet_eth.c__ether_setup__rx_handler_func_t__rx_handler_result.provider.txt,6,observation,text,};
+p-callback-target-20261002/dumps/drivers_net_dummy.c__drivers_net_loopback.c__dev_lstats_read__rx_handler_func_t__rx_handler_result.consumer.txt,1,observation,text,enum rx_handler_result {
+p-callback-target-20261002/dumps/drivers_net_dummy.c__drivers_net_loopback.c__dev_lstats_read__rx_handler_func_t__rx_handler_result.consumer.txt,2,observation,text,"RX_HANDLER_CONSUMED = 0,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__drivers_net_loopback.c__dev_lstats_read__rx_handler_func_t__rx_handler_result.consumer.txt,3,observation,text,"RX_HANDLER_ANOTHER  = 1,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__drivers_net_loopback.c__dev_lstats_read__rx_handler_func_t__rx_handler_result.consumer.txt,4,observation,text,"RX_HANDLER_EXACT    = 2,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__drivers_net_loopback.c__dev_lstats_read__rx_handler_func_t__rx_handler_result.consumer.txt,5,observation,text,"RX_HANDLER_PASS     = 3,"
+p-callback-target-20261002/dumps/drivers_net_dummy.c__drivers_net_loopback.c__dev_lstats_read__rx_handler_func_t__rx_handler_result.consumer.txt,6,observation,text,};
+p-callback-target-20261002/dumps/drivers_net_dummy.c__drivers_net_loopback.c__dev_lstats_read__rx_handler_func_t__rx_handler_result_t.consumer.txt,1,observation,text,typedef enum rx_handler_result rx_handler_result_t;
+p-callback-target-20261002/dumps/drivers_net_dummy.c__net_ethernet_eth.c__ether_setup__rx_handler_func_t__rx_handler_result_t.consumer.txt,1,observation,text,typedef enum rx_handler_result rx_handler_result_t;
+p-callback-target-20261002/callback-target-checks.tsv,0,json,rows,7
+p-callback-target-20261002/callback-target-checks.tsv,0,json,columns.length,12
+p-callback-target-20261002/callback-target-checks.tsv,0,json,columns[0],consumer
+p-callback-target-20261002/callback-target-checks.tsv,0,json,columns[1],provider
+p-callback-target-20261002/callback-target-checks.tsv,0,json,columns[2],callee
+p-callback-target-20261002/callback-target-checks.tsv,0,json,columns[3],pointee
+p-callback-target-20261002/callback-target-checks.tsv,0,json,columns[4],member
+p-callback-target-20261002/callback-target-checks.tsv,0,json,columns[5],alias
+p-callback-target-20261002/callback-target-checks.tsv,0,json,columns[6],kind
+p-callback-target-20261002/callback-target-checks.tsv,0,json,columns[7],target
+p-callback-target-20261002/callback-target-checks.tsv,0,json,columns[8],depth
+p-callback-target-20261002/callback-target-checks.tsv,0,json,columns[9],status
+p-callback-target-20261002/callback-target-checks.tsv,0,json,columns[10],consumer_sha256
+p-callback-target-20261002/callback-target-checks.tsv,0,json,columns[11],provider_sha256
+p-callback-target-20261002/callback-target-checks.tsv,0,json,malformed_rows,0
+p-callback-target-20261002/callback-target-checks.tsv,0,json,counts.kind.struct,3
+p-callback-target-20261002/callback-target-checks.tsv,0,json,counts.kind.typedef,2
+p-callback-target-20261002/callback-target-checks.tsv,0,json,counts.kind.enum,2
+p-callback-target-20261002/callback-target-checks.tsv,0,json,counts.status.definition_match,7
+p-callback-target-20261002/callback-target-checks.tsv,0,json,outcomes.length,0
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows.length,7
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[0].consumer,drivers/block/brd.c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[0].provider,block/bio.c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[0].callee,bio_endio
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[0].pointee,bio
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[0].member,bi_end_io
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[0].alias,bio_end_io_t
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[0].kind,struct
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[0].target,bio
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[0].depth,1
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[0].status,definition_match
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[0].consumer_sha256,81d98379e28338fccb574d9feafea1f33fe2feb31879105ef3e4f58232235c1b
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[0].provider_sha256,81d98379e28338fccb574d9feafea1f33fe2feb31879105ef3e4f58232235c1b
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[1].consumer,drivers/net/dummy.c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[1].provider,drivers/net/loopback.c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[1].callee,dev_lstats_read
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[1].pointee,net_device
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[1].member,rx_handler
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[1].alias,rx_handler_func_t
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[1].kind,struct
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[1].target,sk_buff
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[1].depth,1
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[1].status,definition_match
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[1].consumer_sha256,ba24e51f2ff4cc89ed8cc55948f1b0e3f465feff3a96623cf1bd059e95d216f7
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[1].provider_sha256,ba24e51f2ff4cc89ed8cc55948f1b0e3f465feff3a96623cf1bd059e95d216f7
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[2].consumer,drivers/net/dummy.c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[2].provider,drivers/net/loopback.c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[2].callee,dev_lstats_read
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[2].pointee,net_device
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[2].member,rx_handler
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[2].alias,rx_handler_func_t
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[2].kind,typedef
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[2].target,rx_handler_result_t
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[2].depth,1
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[2].status,definition_match
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[2].consumer_sha256,8cba09df7789b9cd4d85472df8afc4e0a4f74ea1e20092c69a230cf776347d6c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[2].provider_sha256,8cba09df7789b9cd4d85472df8afc4e0a4f74ea1e20092c69a230cf776347d6c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[3].consumer,drivers/net/dummy.c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[3].provider,drivers/net/loopback.c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[3].callee,dev_lstats_read
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[3].pointee,net_device
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[3].member,rx_handler
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[3].alias,rx_handler_func_t
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[3].kind,enum
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[3].target,rx_handler_result
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[3].depth,2
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[3].status,definition_match
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[3].consumer_sha256,198a5d995d5895e5a8a582a064b034e08769204d70c08659d90591ec17a5997e
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[3].provider_sha256,198a5d995d5895e5a8a582a064b034e08769204d70c08659d90591ec17a5997e
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[4].consumer,drivers/net/dummy.c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[4].provider,net/ethernet/eth.c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[4].callee,ether_setup
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[4].pointee,net_device
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[4].member,rx_handler
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[4].alias,rx_handler_func_t
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[4].kind,struct
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[4].target,sk_buff
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[4].depth,1
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[4].status,definition_match
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[4].consumer_sha256,ba24e51f2ff4cc89ed8cc55948f1b0e3f465feff3a96623cf1bd059e95d216f7
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[4].provider_sha256,ba24e51f2ff4cc89ed8cc55948f1b0e3f465feff3a96623cf1bd059e95d216f7
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[5].consumer,drivers/net/dummy.c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[5].provider,net/ethernet/eth.c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[5].callee,ether_setup
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[5].pointee,net_device
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[5].member,rx_handler
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[5].alias,rx_handler_func_t
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[5].kind,typedef
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[5].target,rx_handler_result_t
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[5].depth,1
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[5].status,definition_match
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[5].consumer_sha256,8cba09df7789b9cd4d85472df8afc4e0a4f74ea1e20092c69a230cf776347d6c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[5].provider_sha256,8cba09df7789b9cd4d85472df8afc4e0a4f74ea1e20092c69a230cf776347d6c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[6].consumer,drivers/net/dummy.c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[6].provider,net/ethernet/eth.c
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[6].callee,ether_setup
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[6].pointee,net_device
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[6].member,rx_handler
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[6].alias,rx_handler_func_t
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[6].kind,enum
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[6].target,rx_handler_result
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[6].depth,2
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[6].status,definition_match
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[6].consumer_sha256,198a5d995d5895e5a8a582a064b034e08769204d70c08659d90591ec17a5997e
+p-callback-target-20261002/callback-target-checks.tsv,0,json,small_rows[6].provider_sha256,198a5d995d5895e5a8a582a064b034e08769204d70c08659d90591ec17a5997e

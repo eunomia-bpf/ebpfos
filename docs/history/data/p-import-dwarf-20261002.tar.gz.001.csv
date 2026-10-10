@@ -1,0 +1,147 @@
+member,line_in_preview,record,key,value
+p-import-dwarf-20261002/fixture-imports.tsv,0,json,rows,1
+p-import-dwarf-20261002/fixture-imports.tsv,0,json,columns.length,4
+p-import-dwarf-20261002/fixture-imports.tsv,0,json,columns[0],consumer
+p-import-dwarf-20261002/fixture-imports.tsv,0,json,columns[1],provider
+p-import-dwarf-20261002/fixture-imports.tsv,0,json,columns[2],callee
+p-import-dwarf-20261002/fixture-imports.tsv,0,json,columns[3],status
+p-import-dwarf-20261002/fixture-imports.tsv,0,json,malformed_rows,0
+p-import-dwarf-20261002/fixture-imports.tsv,0,json,counts.status.coarse_abi_match,1
+p-import-dwarf-20261002/fixture-imports.tsv,0,json,outcomes.length,0
+p-import-dwarf-20261002/fixture-imports.tsv,0,json,small_rows.length,1
+p-import-dwarf-20261002/fixture-imports.tsv,0,json,small_rows[0].consumer,consumer.c
+p-import-dwarf-20261002/fixture-imports.tsv,0,json,small_rows[0].provider,provider.c
+p-import-dwarf-20261002/fixture-imports.tsv,0,json,small_rows[0].callee,probe
+p-import-dwarf-20261002/fixture-imports.tsv,0,json,small_rows[0].status,coarse_abi_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,rows,9
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,columns.length,8
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,columns[0],consumer
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,columns[1],provider
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,columns[2],callee
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,columns[3],sites
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,columns[4],consumer_c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,columns[5],provider_c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,columns[6],btf_abi_status
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,columns[7],status
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,malformed_rows,0
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,counts.btf_abi_status.coarse_abi_match,9
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,counts.status.c_prototype_match,9
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,outcomes.length,0
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows.length,9
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[0].consumer,drivers/block/brd.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[0].provider,block/bio.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[0].callee,bio_endio
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[0].sites,4
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[0].consumer_c,void (bio *)
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[0].provider_c,void (bio *)
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[0].btf_abi_status,coarse_abi_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[0].status,c_prototype_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[1].consumer,drivers/block/brd.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[1].provider,mm/mempolicy.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[1].callee,alloc_pages_noprof
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[1].sites,2
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[1].consumer_c,"page * (gfp_t, unsigned int)"
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[1].provider_c,"page * (gfp_t, unsigned int)"
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[1].btf_abi_status,coarse_abi_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[1].status,c_prototype_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[2].consumer,drivers/net/dummy.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[2].provider,drivers/net/loopback.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[2].callee,dev_lstats_read
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[2].sites,2
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[2].consumer_c,"void (net_device *, u64 *, u64 *)"
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[2].provider_c,"void (net_device *, u64 *, u64 *)"
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[2].btf_abi_status,coarse_abi_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[2].status,c_prototype_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[3].consumer,drivers/net/dummy.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[3].provider,net/ethernet/eth.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[3].callee,ether_setup
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[3].sites,2
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[3].consumer_c,void (net_device *)
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[3].provider_c,void (net_device *)
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[3].btf_abi_status,coarse_abi_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[3].status,c_prototype_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[4].consumer,fs/eventfd.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[4].provider,kernel/sched/core.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[4].callee,__trace_set_current_state
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[4].sites,4
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[4].consumer_c,void (int)
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[4].provider_c,void (int)
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[4].btf_abi_status,coarse_abi_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[4].status,c_prototype_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[5].consumer,fs/pipe.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[5].provider,kernel/capability.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[5].callee,capable
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[5].sites,4
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[5].consumer_c,bool (int)
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[5].provider_c,bool (int)
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[5].btf_abi_status,coarse_abi_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[5].status,c_prototype_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[6].consumer,fs/pipe.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[6].provider,mm/mempolicy.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[6].callee,alloc_pages_noprof
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[6].sites,2
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[6].consumer_c,"page * (gfp_t, unsigned int)"
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[6].provider_c,"page * (gfp_t, unsigned int)"
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[6].btf_abi_status,coarse_abi_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[6].status,c_prototype_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[7].consumer,fs/pipe.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[7].provider,mm/slub.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[7].callee,kfree
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[7].sites,6
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[7].consumer_c,void (const void *)
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[7].provider_c,void (const void *)
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[7].btf_abi_status,coarse_abi_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[7].status,c_prototype_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[8].consumer,fs/splice.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[8].provider,mm/slub.c
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[8].callee,kfree
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[8].sites,2
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[8].consumer_c,void (const void *)
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[8].provider_c,void (const void *)
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[8].btf_abi_status,coarse_abi_match
+p-import-dwarf-20261002/import-dwarf-checks.tsv,0,json,small_rows[8].status,c_prototype_match
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,rows,1
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,columns.length,8
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,columns[0],consumer
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,columns[1],provider
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,columns[2],callee
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,columns[3],sites
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,columns[4],consumer_c
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,columns[5],provider_c
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,columns[6],btf_abi_status
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,columns[7],status
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,malformed_rows,0
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,counts.btf_abi_status.coarse_abi_match,1
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,counts.status.c_prototype_mismatch,1
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,outcomes.length,0
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,small_rows.length,1
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,small_rows[0].consumer,consumer.c
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,small_rows[0].provider,provider.c
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,small_rows[0].callee,probe
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,small_rows[0].sites,1
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,small_rows[0].consumer_c,void (int *)
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,small_rows[0].provider_c,void (long *)
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,small_rows[0].btf_abi_status,coarse_abi_match
+p-import-dwarf-20261002/fixture-result/import-dwarf-checks.tsv,0,json,small_rows[0].status,c_prototype_mismatch
+p-import-dwarf-20261002/fixture-result/counts.tsv,0,json,rows,2
+p-import-dwarf-20261002/fixture-result/counts.tsv,0,json,columns.length,2
+p-import-dwarf-20261002/fixture-result/counts.tsv,0,json,columns[0],pairs
+p-import-dwarf-20261002/fixture-result/counts.tsv,0,json,columns[1],1
+p-import-dwarf-20261002/fixture-result/counts.tsv,0,json,malformed_rows,0
+p-import-dwarf-20261002/fixture-result/counts.tsv,0,json,outcomes.length,0
+p-import-dwarf-20261002/fixture-result/counts.tsv,0,json,small_rows.length,2
+p-import-dwarf-20261002/fixture-result/counts.tsv,0,json,small_rows[0].pairs,sites
+p-import-dwarf-20261002/fixture-result/counts.tsv,0,json,small_rows[0].1,1
+p-import-dwarf-20261002/fixture-result/counts.tsv,0,json,small_rows[1].pairs,c_prototype_mismatch
+p-import-dwarf-20261002/fixture-result/counts.tsv,0,json,small_rows[1].1,1
+p-import-dwarf-20261002/counts.tsv,0,json,rows,2
+p-import-dwarf-20261002/counts.tsv,0,json,columns.length,2
+p-import-dwarf-20261002/counts.tsv,0,json,columns[0],pairs
+p-import-dwarf-20261002/counts.tsv,0,json,columns[1],9
+p-import-dwarf-20261002/counts.tsv,0,json,malformed_rows,0
+p-import-dwarf-20261002/counts.tsv,0,json,outcomes.length,0
+p-import-dwarf-20261002/counts.tsv,0,json,small_rows.length,2
+p-import-dwarf-20261002/counts.tsv,0,json,small_rows[0].pairs,sites
+p-import-dwarf-20261002/counts.tsv,0,json,small_rows[0].9,28
+p-import-dwarf-20261002/counts.tsv,0,json,small_rows[1].pairs,c_prototype_match
+p-import-dwarf-20261002/counts.tsv,0,json,small_rows[1].9,9

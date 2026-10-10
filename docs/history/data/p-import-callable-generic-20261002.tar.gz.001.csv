@@ -1,0 +1,160 @@
+member,line_in_preview,record,key,value
+p-import-callable-generic-20261002/qemu-exit-code.txt,1,observation,text,1
+p-import-callable-generic-20261002/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00193-g72237ebe70b9-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #65 SMP PREEMPT_DYNAMIC Thu Oct  1 23:04:35 UTC 2026"
+p-import-callable-generic-20261002/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+p-import-callable-generic-20261002/guest.log,16,field,console,ttyS0
+p-import-callable-generic-20261002/guest.log,16,field,init,/init
+p-import-callable-generic-20261002/guest.log,16,field,panic,-1
+p-import-callable-generic-20261002/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+p-import-callable-generic-20261002/guest.log,74,observation,text,[    0.002450] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+p-import-callable-generic-20261002/guest.log,210,observation,text,[    0.660011] Kernel command line: console=ttyS0 init=/init panic=-1
+p-import-callable-generic-20261002/guest.log,210,field,console,ttyS0
+p-import-callable-generic-20261002/guest.log,210,field,init,/init
+p-import-callable-generic-20261002/guest.log,210,field,panic,-1
+p-import-callable-generic-20261002/guest.log,214,observation,text,[    0.660177] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+p-import-callable-generic-20261002/guest.log,228,observation,text,"[    0.745742] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+p-import-callable-generic-20261002/guest.log,228,field,HWalign,"64,"
+p-import-callable-generic-20261002/guest.log,228,field,Order,"0-3,"
+p-import-callable-generic-20261002/guest.log,228,field,MinObjects,"0,"
+p-import-callable-generic-20261002/guest.log,228,field,CPUs,"4,"
+p-import-callable-generic-20261002/guest.log,228,field,Nodes,1
+p-import-callable-generic-20261002/guest.log,236,observation,text,[    0.753963] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+p-import-callable-generic-20261002/guest.log,236,field,NR_CPUS,64
+p-import-callable-generic-20261002/guest.log,236,field,nr_cpu_ids,4.
+p-import-callable-generic-20261002/guest.log,244,observation,text,"[    0.753967] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+p-import-callable-generic-20261002/guest.log,244,field,rcu_fanout_leaf,"16,"
+p-import-callable-generic-20261002/guest.log,244,field,nr_cpu_ids,4
+p-import-callable-generic-20261002/guest.log,246,observation,text,[    0.754206] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+p-import-callable-generic-20261002/guest.log,246,field,rcu_task_cb_adjust,1
+p-import-callable-generic-20261002/guest.log,246,field,rcu_task_cpu_ids,4.
+p-import-callable-generic-20261002/guest.log,274,observation,text,[    1.165731] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+p-import-callable-generic-20261002/guest.log,274,field,vector,0x30
+p-import-callable-generic-20261002/guest.log,274,field,apic1,0
+p-import-callable-generic-20261002/guest.log,274,field,pin1,2
+p-import-callable-generic-20261002/guest.log,274,field,apic2,-1
+p-import-callable-generic-20261002/guest.log,274,field,pin2,-1
+p-import-callable-generic-20261002/guest.log,278,observation,text,[    1.173612] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+p-import-callable-generic-20261002/guest.log,278,field,lpj,2200000)
+p-import-callable-generic-20261002/guest.log,378,observation,text,[    1.325709] audit: type=2000 audit(1790913333.869:1): state=initialized audit_enabled=0 res=1
+p-import-callable-generic-20261002/guest.log,378,field,type,2000
+p-import-callable-generic-20261002/guest.log,378,field,state,initialized
+p-import-callable-generic-20261002/guest.log,378,field,audit_enabled,0
+p-import-callable-generic-20261002/guest.log,378,field,res,1
+p-import-callable-generic-20261002/guest.log,416,observation,text,"[    1.383688] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+p-import-callable-generic-20261002/guest.log,416,field,pci,"nocrs"""
+p-import-callable-generic-20261002/guest.log,530,observation,text,[    1.526623] NetLabel:  domain hash size = 128
+p-import-callable-generic-20261002/guest.log,532,observation,text,[    1.527622] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+p-import-callable-generic-20261002/guest.log,546,observation,text,"[    1.759608] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+p-import-callable-generic-20261002/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+p-import-callable-generic-20261002/guest.log,616,observation,text,[    2.160363] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+p-import-callable-generic-20261002/guest.log,616,field,timestamp_bits,56
+p-import-callable-generic-20261002/guest.log,616,field,max_order,19
+p-import-callable-generic-20261002/guest.log,616,field,bucket_order,0
+p-import-callable-generic-20261002/guest.log,646,observation,text,"[    2.263811] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+p-import-callable-generic-20261002/guest.log,734,observation,text,"[    2.612598]   ""trace_clock=local"""
+p-import-callable-generic-20261002/guest.log,734,field,trace_clock,"local"""
+p-import-callable-generic-20261002/guest.log,784,observation,text,CALLABLE_GUEST kernel=7.1.8-00193-g72237ebe70b9-dirty
+p-import-callable-generic-20261002/guest.log,784,field,kernel,7.1.8-00193-g72237ebe70b9-dirty
+p-import-callable-generic-20261002/guest.log,786,observation,text,CALLABLE name=__trace_set_current_state id=53551 load=-1 errno=13
+p-import-callable-generic-20261002/guest.log,786,field,name,__trace_set_current_state
+p-import-callable-generic-20261002/guest.log,786,field,id,53551
+p-import-callable-generic-20261002/guest.log,786,field,load,-1
+p-import-callable-generic-20261002/guest.log,786,field,errno,13
+p-import-callable-generic-20261002/guest.log,790,observation,text,0: R1=ctx() R10=fp0
+p-import-callable-generic-20261002/guest.log,790,field,R1,ctx()
+p-import-callable-generic-20261002/guest.log,790,field,R10,fp0
+p-import-callable-generic-20261002/guest.log,792,observation,text,0: (b7) r0 = 0                        ; R0=0
+p-import-callable-generic-20261002/guest.log,792,field,R0,0
+p-import-callable-generic-20261002/guest.log,796,observation,text,calling kernel function __trace_set_current_state is not allowed
+p-import-callable-generic-20261002/guest.log,798,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-import-callable-generic-20261002/guest.log,804,observation,text,CALLABLE name=alloc_pages_noprof id=58181 load=-1 errno=13
+p-import-callable-generic-20261002/guest.log,804,field,name,alloc_pages_noprof
+p-import-callable-generic-20261002/guest.log,804,field,id,58181
+p-import-callable-generic-20261002/guest.log,804,field,load,-1
+p-import-callable-generic-20261002/guest.log,804,field,errno,13
+p-import-callable-generic-20261002/guest.log,808,observation,text,0: R1=ctx() R10=fp0
+p-import-callable-generic-20261002/guest.log,808,field,R1,ctx()
+p-import-callable-generic-20261002/guest.log,808,field,R10,fp0
+p-import-callable-generic-20261002/guest.log,810,observation,text,0: (b7) r0 = 0                        ; R0=0
+p-import-callable-generic-20261002/guest.log,810,field,R0,0
+p-import-callable-generic-20261002/guest.log,814,observation,text,calling kernel function alloc_pages_noprof is not allowed
+p-import-callable-generic-20261002/guest.log,816,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-import-callable-generic-20261002/guest.log,822,observation,text,CALLABLE name=bio_endio id=60221 load=-1 errno=13
+p-import-callable-generic-20261002/guest.log,822,field,name,bio_endio
+p-import-callable-generic-20261002/guest.log,822,field,id,60221
+p-import-callable-generic-20261002/guest.log,822,field,load,-1
+p-import-callable-generic-20261002/guest.log,822,field,errno,13
+p-import-callable-generic-20261002/guest.log,826,observation,text,0: R1=ctx() R10=fp0
+p-import-callable-generic-20261002/guest.log,826,field,R1,ctx()
+p-import-callable-generic-20261002/guest.log,826,field,R10,fp0
+p-import-callable-generic-20261002/guest.log,828,observation,text,0: (b7) r0 = 0                        ; R0=0
+p-import-callable-generic-20261002/guest.log,828,field,R0,0
+p-import-callable-generic-20261002/guest.log,832,observation,text,calling kernel function bio_endio is not allowed
+p-import-callable-generic-20261002/guest.log,834,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-import-callable-generic-20261002/guest.log,840,observation,text,CALLABLE name=capable id=64879 load=-1 errno=13
+p-import-callable-generic-20261002/guest.log,840,field,name,capable
+p-import-callable-generic-20261002/guest.log,840,field,id,64879
+p-import-callable-generic-20261002/guest.log,840,field,load,-1
+p-import-callable-generic-20261002/guest.log,840,field,errno,13
+p-import-callable-generic-20261002/guest.log,844,observation,text,0: R1=ctx() R10=fp0
+p-import-callable-generic-20261002/guest.log,844,field,R1,ctx()
+p-import-callable-generic-20261002/guest.log,844,field,R10,fp0
+p-import-callable-generic-20261002/guest.log,846,observation,text,0: (b7) r0 = 0                        ; R0=0
+p-import-callable-generic-20261002/guest.log,846,field,R0,0
+p-import-callable-generic-20261002/guest.log,850,observation,text,calling kernel function capable is not allowed
+p-import-callable-generic-20261002/guest.log,852,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-import-callable-generic-20261002/guest.log,858,observation,text,CALLABLE name=dev_lstats_read id=68367 load=-1 errno=13
+p-import-callable-generic-20261002/guest.log,858,field,name,dev_lstats_read
+p-import-callable-generic-20261002/guest.log,858,field,id,68367
+p-import-callable-generic-20261002/guest.log,858,field,load,-1
+p-import-callable-generic-20261002/guest.log,858,field,errno,13
+p-import-callable-generic-20261002/guest.log,862,observation,text,0: R1=ctx() R10=fp0
+p-import-callable-generic-20261002/guest.log,862,field,R1,ctx()
+p-import-callable-generic-20261002/guest.log,862,field,R10,fp0
+p-import-callable-generic-20261002/guest.log,864,observation,text,0: (b7) r0 = 0                        ; R0=0
+p-import-callable-generic-20261002/guest.log,864,field,R0,0
+p-import-callable-generic-20261002/guest.log,868,observation,text,calling kernel function dev_lstats_read is not allowed
+p-import-callable-generic-20261002/guest.log,870,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-import-callable-generic-20261002/guest.log,876,observation,text,CALLABLE name=ether_setup id=71538 load=-1 errno=13
+p-import-callable-generic-20261002/guest.log,876,field,name,ether_setup
+p-import-callable-generic-20261002/guest.log,876,field,id,71538
+p-import-callable-generic-20261002/guest.log,876,field,load,-1
+p-import-callable-generic-20261002/guest.log,876,field,errno,13
+p-import-callable-generic-20261002/guest.log,880,observation,text,0: R1=ctx() R10=fp0
+p-import-callable-generic-20261002/guest.log,880,field,R1,ctx()
+p-import-callable-generic-20261002/guest.log,880,field,R10,fp0
+p-import-callable-generic-20261002/guest.log,882,observation,text,0: (b7) r0 = 0                        ; R0=0
+p-import-callable-generic-20261002/guest.log,882,field,R0,0
+p-import-callable-generic-20261002/guest.log,886,observation,text,calling kernel function ether_setup is not allowed
+p-import-callable-generic-20261002/guest.log,888,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-import-callable-generic-20261002/guest.log,894,observation,text,CALLABLE name=kfree id=80823 load=-1 errno=13
+p-import-callable-generic-20261002/guest.log,894,field,name,kfree
+p-import-callable-generic-20261002/guest.log,894,field,id,80823
+p-import-callable-generic-20261002/guest.log,894,field,load,-1
+p-import-callable-generic-20261002/guest.log,894,field,errno,13
+p-import-callable-generic-20261002/guest.log,898,observation,text,0: R1=ctx() R10=fp0
+p-import-callable-generic-20261002/guest.log,898,field,R1,ctx()
+p-import-callable-generic-20261002/guest.log,898,field,R10,fp0
+p-import-callable-generic-20261002/guest.log,900,observation,text,0: (b7) r0 = 0                        ; R0=0
+p-import-callable-generic-20261002/guest.log,900,field,R0,0
+p-import-callable-generic-20261002/guest.log,904,observation,text,calling kernel function kfree is not allowed
+p-import-callable-generic-20261002/guest.log,906,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-import-callable-generic-20261002/guest.log,912,observation,text,CONTROL name=bpf_arena_alloc_pages id=61002 load=-1 errno=22
+p-import-callable-generic-20261002/guest.log,912,field,name,bpf_arena_alloc_pages
+p-import-callable-generic-20261002/guest.log,912,field,id,61002
+p-import-callable-generic-20261002/guest.log,912,field,load,-1
+p-import-callable-generic-20261002/guest.log,912,field,errno,22
+p-import-callable-generic-20261002/guest.log,916,observation,text,0: R1=ctx() R10=fp0
+p-import-callable-generic-20261002/guest.log,916,field,R1,ctx()
+p-import-callable-generic-20261002/guest.log,916,field,R10,fp0
+p-import-callable-generic-20261002/guest.log,918,observation,text,0: (b7) r0 = 0                        ; R0=0
+p-import-callable-generic-20261002/guest.log,918,field,R0,0
+p-import-callable-generic-20261002/guest.log,924,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-import-callable-generic-20261002/guest.log,930,observation,text,CALLABLE_SUMMARY attempted=7 missing=0 admitted=0 not_allowed=7 control_reached_args=1
+p-import-callable-generic-20261002/guest.log,930,field,attempted,7
+p-import-callable-generic-20261002/guest.log,930,field,missing,0
+p-import-callable-generic-20261002/guest.log,930,field,admitted,0
+p-import-callable-generic-20261002/guest.log,930,field,not_allowed,7
+p-import-callable-generic-20261002/guest.log,930,field,control_reached_args,1
+p-import-callable-generic-20261002/guest.log,932,observation,text,CALLABLE_GUEST_RC=0
+p-import-callable-generic-20261002/guest.log,932,field,CALLABLE_GUEST_RC,0

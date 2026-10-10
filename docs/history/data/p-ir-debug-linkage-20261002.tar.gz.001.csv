@@ -1,0 +1,954 @@
+member,line_in_preview,record,key,value
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,rows,1
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,columns.length,2
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,columns[0],results/p-ir-debug-linkage-20261002/xfrm-build/root.o
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,columns[1],FUNC id=61 linkage=0 proto=48
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,malformed_rows,0
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,counts.results/p-ir-debug-linkage-20261002/xfrm-build/root.o.results/p-entry-root-local-20261002/root.o,1
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,outcomes.length,0
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,small_rows.length,1
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,small_rows[0].results/p-ir-debug-linkage-20261002/xfrm-build/root.o,results/p-entry-root-local-20261002/root.o
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,small_rows[0].FUNC id=61 linkage=0 proto=48,FUNC id=61 linkage=0 proto=48
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,rows,3
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,columns.length,2
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,columns[0],results/p-ir-debug-linkage-20261002/timer-build/root.o
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,columns[1],FUNC id=47 linkage=1 proto=45
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,malformed_rows,0
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,counts.results/p-ir-debug-linkage-20261002/timer-build/root.o.results/p-timer-root-internal-20261002/root.o,1
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,counts.results/p-ir-debug-linkage-20261002/timer-build/root.o.results/p-ir-debug-linkage-20261002/xfrm-build/root.o,1
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,counts.results/p-ir-debug-linkage-20261002/timer-build/root.o.results/p-entry-root-local-20261002/root.o,1
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,outcomes.length,0
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,small_rows.length,3
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,small_rows[0].results/p-ir-debug-linkage-20261002/timer-build/root.o,results/p-timer-root-internal-20261002/root.o
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,small_rows[0].FUNC id=47 linkage=1 proto=45,FUNC id=47 linkage=1 proto=45
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,small_rows[1].results/p-ir-debug-linkage-20261002/timer-build/root.o,results/p-ir-debug-linkage-20261002/xfrm-build/root.o
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,small_rows[1].FUNC id=47 linkage=1 proto=45,FUNC id=72 linkage=1 proto=70
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,small_rows[2].results/p-ir-debug-linkage-20261002/timer-build/root.o,results/p-entry-root-local-20261002/root.o
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,small_rows[2].FUNC id=47 linkage=1 proto=45,FUNC id=72 linkage=1 proto=70
+p-ir-debug-linkage-20261002/timer-build/qemu-exit-code.txt,1,observation,text,1
+p-ir-debug-linkage-20261002/timer-build/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT_DYNAMIC Fri Oct  2 04:42:15 UTC 2026"
+p-ir-debug-linkage-20261002/timer-build/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+p-ir-debug-linkage-20261002/timer-build/guest.log,16,field,console,ttyS0
+p-ir-debug-linkage-20261002/timer-build/guest.log,16,field,init,/init
+p-ir-debug-linkage-20261002/timer-build/guest.log,16,field,panic,-1
+p-ir-debug-linkage-20261002/timer-build/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+p-ir-debug-linkage-20261002/timer-build/guest.log,74,observation,text,[    0.002474] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+p-ir-debug-linkage-20261002/timer-build/guest.log,210,observation,text,[    0.029234] Kernel command line: console=ttyS0 init=/init panic=-1
+p-ir-debug-linkage-20261002/timer-build/guest.log,210,field,console,ttyS0
+p-ir-debug-linkage-20261002/timer-build/guest.log,210,field,init,/init
+p-ir-debug-linkage-20261002/timer-build/guest.log,210,field,panic,-1
+p-ir-debug-linkage-20261002/timer-build/guest.log,214,observation,text,[    0.029272] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+p-ir-debug-linkage-20261002/timer-build/guest.log,228,observation,text,"[    0.034966] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+p-ir-debug-linkage-20261002/timer-build/guest.log,228,field,HWalign,"64,"
+p-ir-debug-linkage-20261002/timer-build/guest.log,228,field,Order,"0-3,"
+p-ir-debug-linkage-20261002/timer-build/guest.log,228,field,MinObjects,"0,"
+p-ir-debug-linkage-20261002/timer-build/guest.log,228,field,CPUs,"4,"
+p-ir-debug-linkage-20261002/timer-build/guest.log,228,field,Nodes,1
+p-ir-debug-linkage-20261002/timer-build/guest.log,236,observation,text,[    0.036075] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+p-ir-debug-linkage-20261002/timer-build/guest.log,236,field,NR_CPUS,64
+p-ir-debug-linkage-20261002/timer-build/guest.log,236,field,nr_cpu_ids,4.
+p-ir-debug-linkage-20261002/timer-build/guest.log,244,observation,text,"[    0.036078] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+p-ir-debug-linkage-20261002/timer-build/guest.log,244,field,rcu_fanout_leaf,"16,"
+p-ir-debug-linkage-20261002/timer-build/guest.log,244,field,nr_cpu_ids,4
+p-ir-debug-linkage-20261002/timer-build/guest.log,246,observation,text,[    0.036096] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+p-ir-debug-linkage-20261002/timer-build/guest.log,246,field,rcu_task_cb_adjust,1
+p-ir-debug-linkage-20261002/timer-build/guest.log,246,field,rcu_task_cpu_ids,4.
+p-ir-debug-linkage-20261002/timer-build/guest.log,274,observation,text,[    0.431777] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+p-ir-debug-linkage-20261002/timer-build/guest.log,274,field,vector,0x30
+p-ir-debug-linkage-20261002/timer-build/guest.log,274,field,apic1,0
+p-ir-debug-linkage-20261002/timer-build/guest.log,274,field,pin1,2
+p-ir-debug-linkage-20261002/timer-build/guest.log,274,field,apic2,-1
+p-ir-debug-linkage-20261002/timer-build/guest.log,274,field,pin2,-1
+p-ir-debug-linkage-20261002/timer-build/guest.log,278,observation,text,[    0.439464] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+p-ir-debug-linkage-20261002/timer-build/guest.log,278,field,lpj,2200000)
+p-ir-debug-linkage-20261002/timer-build/guest.log,378,observation,text,[    0.529972] audit: type=2000 audit(1790971048.965:1): state=initialized audit_enabled=0 res=1
+p-ir-debug-linkage-20261002/timer-build/guest.log,378,field,type,2000
+p-ir-debug-linkage-20261002/timer-build/guest.log,378,field,state,initialized
+p-ir-debug-linkage-20261002/timer-build/guest.log,378,field,audit_enabled,0
+p-ir-debug-linkage-20261002/timer-build/guest.log,378,field,res,1
+p-ir-debug-linkage-20261002/timer-build/guest.log,416,observation,text,"[    0.557522] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+p-ir-debug-linkage-20261002/timer-build/guest.log,416,field,pci,"nocrs"""
+p-ir-debug-linkage-20261002/timer-build/guest.log,530,observation,text,[    0.642477] NetLabel:  domain hash size = 128
+p-ir-debug-linkage-20261002/timer-build/guest.log,532,observation,text,[    0.643474] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+p-ir-debug-linkage-20261002/timer-build/guest.log,546,observation,text,"[    0.911460] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+p-ir-debug-linkage-20261002/timer-build/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+p-ir-debug-linkage-20261002/timer-build/guest.log,616,observation,text,[    1.052284] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+p-ir-debug-linkage-20261002/timer-build/guest.log,616,field,timestamp_bits,56
+p-ir-debug-linkage-20261002/timer-build/guest.log,616,field,max_order,19
+p-ir-debug-linkage-20261002/timer-build/guest.log,616,field,bucket_order,0
+p-ir-debug-linkage-20261002/timer-build/guest.log,646,observation,text,"[    1.095624] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+p-ir-debug-linkage-20261002/timer-build/guest.log,734,observation,text,"[    1.251002]   ""trace_clock=local"""
+p-ir-debug-linkage-20261002/timer-build/guest.log,734,field,trace_clock,"local"""
+p-ir-debug-linkage-20261002/timer-build/guest.log,794,observation,text,"libbpf: elf: section(2) .text, size 224, link 0, flags 6, type=1"
+p-ir-debug-linkage-20261002/timer-build/guest.log,794,field,type,1
+p-ir-debug-linkage-20261002/timer-build/guest.log,798,observation,text,"libbpf: elf: section(3) syscall, size 112, link 0, flags 6, type=1"
+p-ir-debug-linkage-20261002/timer-build/guest.log,798,field,type,1
+p-ir-debug-linkage-20261002/timer-build/guest.log,802,observation,text,"libbpf: elf: section(4) .relsyscall, size 32, link 25, flags 40, type=9"
+p-ir-debug-linkage-20261002/timer-build/guest.log,802,field,type,9
+p-ir-debug-linkage-20261002/timer-build/guest.log,804,observation,text,"libbpf: elf: section(5) license, size 4, link 0, flags 2, type=1"
+p-ir-debug-linkage-20261002/timer-build/guest.log,804,field,type,1
+p-ir-debug-linkage-20261002/timer-build/guest.log,808,observation,text,"libbpf: elf: section(6) .maps, size 56, link 0, flags 3, type=1"
+p-ir-debug-linkage-20261002/timer-build/guest.log,808,field,type,1
+p-ir-debug-linkage-20261002/timer-build/guest.log,810,observation,text,"libbpf: elf: section(16) .BTF, size 1727, link 0, flags 0, type=1"
+p-ir-debug-linkage-20261002/timer-build/guest.log,810,field,type,1
+p-ir-debug-linkage-20261002/timer-build/guest.log,812,observation,text,"libbpf: elf: section(18) .BTF.ext, size 136, link 0, flags 0, type=1"
+p-ir-debug-linkage-20261002/timer-build/guest.log,812,field,type,1
+p-ir-debug-linkage-20261002/timer-build/guest.log,814,observation,text,"libbpf: elf: section(20) .eh_frame, size 80, link 0, flags 2, type=1"
+p-ir-debug-linkage-20261002/timer-build/guest.log,814,field,type,1
+p-ir-debug-linkage-20261002/timer-build/guest.log,818,observation,text,"libbpf: elf: section(21) .rel.eh_frame, size 32, link 25, flags 40, type=9"
+p-ir-debug-linkage-20261002/timer-build/guest.log,818,field,type,9
+p-ir-debug-linkage-20261002/timer-build/guest.log,822,observation,text,"libbpf: elf: section(25) .symtab, size 528, link 1, flags 0, type=2"
+p-ir-debug-linkage-20261002/timer-build/guest.log,822,field,type,2
+p-ir-debug-linkage-20261002/timer-build/guest.log,830,observation,text,libbpf: map 'ebpfos_component_arena': found type = 33.
+p-ir-debug-linkage-20261002/timer-build/guest.log,832,observation,text,libbpf: map 'ebpfos_component_arena': found max_entries = 64.
+p-ir-debug-linkage-20261002/timer-build/guest.log,834,observation,text,libbpf: map 'ebpfos_component_arena': found map_flags = 0x400.
+p-ir-debug-linkage-20261002/timer-build/guest.log,838,observation,text,libbpf: map 'p_entry_root': found type = 2.
+p-ir-debug-linkage-20261002/timer-build/guest.log,840,observation,text,"libbpf: map 'p_entry_root': found key [2], sz = 4."
+p-ir-debug-linkage-20261002/timer-build/guest.log,842,observation,text,"libbpf: map 'p_entry_root': found value [17], sz = 80."
+p-ir-debug-linkage-20261002/timer-build/guest.log,844,observation,text,libbpf: map 'p_entry_root': found max_entries = 1.
+p-ir-debug-linkage-20261002/timer-build/guest.log,854,observation,text,"libbpf: map 'ebpfos_component_arena': created successfully, fd=4"
+p-ir-debug-linkage-20261002/timer-build/guest.log,854,field,fd,4
+p-ir-debug-linkage-20261002/timer-build/guest.log,856,observation,text,"libbpf: map 'p_entry_root': created successfully, fd=5"
+p-ir-debug-linkage-20261002/timer-build/guest.log,856,field,fd,5
+p-ir-debug-linkage-20261002/timer-build/guest.log,874,observation,text,topo_order[0] = hrtimer_active
+p-ir-debug-linkage-20261002/timer-build/guest.log,876,observation,text,topo_order[1] = f_probe_entry
+p-ir-debug-linkage-20261002/timer-build/guest.log,880,observation,text,2: (bf) r2 = r10	r2: _ -> fp0+0
+p-ir-debug-linkage-20261002/timer-build/guest.log,882,observation,text,3: (07) r2 += -4	r2: fp0+0 -> fp0-4
+p-ir-debug-linkage-20261002/timer-build/guest.log,886,observation,text,2: (bf) r2 = r10	r2: _ -> fp0+0
+p-ir-debug-linkage-20261002/timer-build/guest.log,888,observation,text,3: (07) r2 += -4	r2: fp0+0 -> fp0-4
+p-ir-debug-linkage-20261002/timer-build/guest.log,894,observation,text,0: (b4) w1 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,896,observation,text,1: (63) *(u32 *)(r10 -4) = r1
+p-ir-debug-linkage-20261002/timer-build/guest.log,898,observation,text,2: (bf) r2 = r10
+p-ir-debug-linkage-20261002/timer-build/guest.log,900,observation,text,3: (07) r2 += -4
+p-ir-debug-linkage-20261002/timer-build/guest.log,902,observation,text,4: (18) r1 = 0xffff9af5c1366600
+p-ir-debug-linkage-20261002/timer-build/guest.log,904,observation,text,6: (85) call bpf_map_lookup_elem#1 // r2=fp0-4
+p-ir-debug-linkage-20261002/timer-build/guest.log,904,field,r2,fp0-4
+p-ir-debug-linkage-20261002/timer-build/guest.log,906,observation,text,7: (15) if r0 == 0x0 goto pc+4
+p-ir-debug-linkage-20261002/timer-build/guest.log,908,observation,text,8: (bf) r1 = r0
+p-ir-debug-linkage-20261002/timer-build/guest.log,912,observation,text,10: (b4) w0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,916,observation,text,12: (b4) w0 = -1
+p-ir-debug-linkage-20261002/timer-build/guest.log,924,observation,text,14: (79) r2 = *(u64 *)(r1 +48)
+p-ir-debug-linkage-20261002/timer-build/guest.log,926,observation,text,15: (61) r3 = *(u32 *)(r2 +16)
+p-ir-debug-linkage-20261002/timer-build/guest.log,928,observation,text,16: (b7) r0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,930,observation,text,17: (bc) w4 = w3
+p-ir-debug-linkage-20261002/timer-build/guest.log,932,observation,text,18: (54) w4 &= 1
+p-ir-debug-linkage-20261002/timer-build/guest.log,934,observation,text,19: (16) if w4 == 0x0 goto pc+6
+p-ir-debug-linkage-20261002/timer-build/guest.log,936,observation,text,20: (b7) r0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,938,observation,text,21: (61) r3 = *(u32 *)(r2 +16)
+p-ir-debug-linkage-20261002/timer-build/guest.log,940,observation,text,22: (b7) r0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,942,observation,text,23: (bc) w4 = w3
+p-ir-debug-linkage-20261002/timer-build/guest.log,944,observation,text,24: (54) w4 &= 1
+p-ir-debug-linkage-20261002/timer-build/guest.log,946,observation,text,25: (56) if w4 != 0x0 goto pc-6
+p-ir-debug-linkage-20261002/timer-build/guest.log,948,observation,text,26: (b4) w0 = 1
+p-ir-debug-linkage-20261002/timer-build/guest.log,950,observation,text,27: (71) r4 = *(u8 *)(r1 +56)
+p-ir-debug-linkage-20261002/timer-build/guest.log,952,observation,text,28: (56) if w4 != 0x0 goto pc+8
+p-ir-debug-linkage-20261002/timer-build/guest.log,954,observation,text,29: (79) r4 = *(u64 *)(r2 +32)
+p-ir-debug-linkage-20261002/timer-build/guest.log,956,observation,text,30: (1d) if r4 == r1 goto pc+6
+p-ir-debug-linkage-20261002/timer-build/guest.log,958,observation,text,31: (b7) r0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,960,observation,text,32: (61) r4 = *(u32 *)(r2 +16)
+p-ir-debug-linkage-20261002/timer-build/guest.log,962,observation,text,33: (5e) if w4 != w3 goto pc-20
+p-ir-debug-linkage-20261002/timer-build/guest.log,964,observation,text,34: (b4) w0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,966,observation,text,35: (79) r3 = *(u64 *)(r1 +48)
+p-ir-debug-linkage-20261002/timer-build/guest.log,968,observation,text,36: (5d) if r2 != r3 goto pc-23
+p-ir-debug-linkage-20261002/timer-build/guest.log,974,observation,text,0: (b4) w1 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,976,observation,text,1: (63) *(u32 *)(r10 -4) = r1        ; def: fp0-4h
+p-ir-debug-linkage-20261002/timer-build/guest.log,978,observation,text,2: (bf) r2 = r10
+p-ir-debug-linkage-20261002/timer-build/guest.log,980,observation,text,3: (07) r2 += -4
+p-ir-debug-linkage-20261002/timer-build/guest.log,982,observation,text,4: (18) r1 = 0xffff9af5c1366600
+p-ir-debug-linkage-20261002/timer-build/guest.log,986,observation,text,7: (15) if r0 == 0x0 goto pc+4
+p-ir-debug-linkage-20261002/timer-build/guest.log,988,observation,text,8: (bf) r1 = r0
+p-ir-debug-linkage-20261002/timer-build/guest.log,992,observation,text,10: (b4) w0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,996,observation,text,12: (b4) w0 = -1
+p-ir-debug-linkage-20261002/timer-build/guest.log,1002,observation,text,14: (79) r2 = *(u64 *)(r1 +48)
+p-ir-debug-linkage-20261002/timer-build/guest.log,1004,observation,text,15: (61) r3 = *(u32 *)(r2 +16)
+p-ir-debug-linkage-20261002/timer-build/guest.log,1006,observation,text,16: (b7) r0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1008,observation,text,17: (bc) w4 = w3
+p-ir-debug-linkage-20261002/timer-build/guest.log,1010,observation,text,18: (54) w4 &= 1
+p-ir-debug-linkage-20261002/timer-build/guest.log,1012,observation,text,19: (16) if w4 == 0x0 goto pc+6
+p-ir-debug-linkage-20261002/timer-build/guest.log,1014,observation,text,20: (b7) r0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1016,observation,text,21: (61) r3 = *(u32 *)(r2 +16)
+p-ir-debug-linkage-20261002/timer-build/guest.log,1018,observation,text,22: (b7) r0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1020,observation,text,23: (bc) w4 = w3
+p-ir-debug-linkage-20261002/timer-build/guest.log,1022,observation,text,24: (54) w4 &= 1
+p-ir-debug-linkage-20261002/timer-build/guest.log,1024,observation,text,25: (56) if w4 != 0x0 goto pc-6
+p-ir-debug-linkage-20261002/timer-build/guest.log,1026,observation,text,26: (b4) w0 = 1
+p-ir-debug-linkage-20261002/timer-build/guest.log,1028,observation,text,27: (71) r4 = *(u8 *)(r1 +56)
+p-ir-debug-linkage-20261002/timer-build/guest.log,1030,observation,text,28: (56) if w4 != 0x0 goto pc+8
+p-ir-debug-linkage-20261002/timer-build/guest.log,1032,observation,text,29: (79) r4 = *(u64 *)(r2 +32)
+p-ir-debug-linkage-20261002/timer-build/guest.log,1034,observation,text,30: (1d) if r4 == r1 goto pc+6
+p-ir-debug-linkage-20261002/timer-build/guest.log,1036,observation,text,31: (b7) r0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1038,observation,text,32: (61) r4 = *(u32 *)(r2 +16)
+p-ir-debug-linkage-20261002/timer-build/guest.log,1040,observation,text,33: (5e) if w4 != w3 goto pc-20
+p-ir-debug-linkage-20261002/timer-build/guest.log,1042,observation,text,34: (b4) w0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1044,observation,text,35: (79) r3 = *(u64 *)(r1 +48)
+p-ir-debug-linkage-20261002/timer-build/guest.log,1046,observation,text,36: (5d) if r2 != r3 goto pc-23
+p-ir-debug-linkage-20261002/timer-build/guest.log,1052,observation,text,0: .......... (b4) w1 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1054,observation,text,1: .1........ (63) *(u32 *)(r10 -4) = r1
+p-ir-debug-linkage-20261002/timer-build/guest.log,1056,observation,text,2: .......... (bf) r2 = r10
+p-ir-debug-linkage-20261002/timer-build/guest.log,1058,observation,text,3: ..2....... (07) r2 += -4
+p-ir-debug-linkage-20261002/timer-build/guest.log,1060,observation,text,4: ..2....... (18) r1 = 0xffff9af5c1366600
+p-ir-debug-linkage-20261002/timer-build/guest.log,1064,observation,text,7: 0.2345.... (15) if r0 == 0x0 goto pc+4
+p-ir-debug-linkage-20261002/timer-build/guest.log,1066,observation,text,8: 0.2345.... (bf) r1 = r0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1070,observation,text,10: .......... (b4) w0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1074,observation,text,12: .......... (b4) w0 = -1
+p-ir-debug-linkage-20261002/timer-build/guest.log,1078,observation,text,1  14: .1........ (79) r2 = *(u64 *)(r1 +48)
+p-ir-debug-linkage-20261002/timer-build/guest.log,1080,observation,text,1  15: .12....... (61) r3 = *(u32 *)(r2 +16)
+p-ir-debug-linkage-20261002/timer-build/guest.log,1082,observation,text,1  16: .123...... (b7) r0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1084,observation,text,1  17: .123...... (bc) w4 = w3
+p-ir-debug-linkage-20261002/timer-build/guest.log,1088,observation,text,4 &= 1
+p-ir-debug-linkage-20261002/timer-build/guest.log,1090,observation,text,1  19: .1234..... (16) if w4 == 0x0 goto pc+6
+p-ir-debug-linkage-20261002/timer-build/guest.log,1092,observation,text,1  20: .12....... (b7) r0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1094,observation,text,1  21: .12....... (61) r3 = *(u32 *)(r2 +16)
+p-ir-debug-linkage-20261002/timer-build/guest.log,1096,observation,text,1  22: .123...... (b7) r0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1098,observation,text,1  23: .123...... (bc) w4 = w3
+p-ir-debug-linkage-20261002/timer-build/guest.log,1100,observation,text,1  24: .1234..... (54) w4 &= 1
+p-ir-debug-linkage-20261002/timer-build/guest.log,1102,observation,text,1  25: .1234..... (56) if w4 != 0x0 goto pc-6
+p-ir-debug-linkage-20261002/timer-build/guest.log,1104,observation,text,1  26: .123...... (b4) w0 = 1
+p-ir-debug-linkage-20261002/timer-build/guest.log,1106,observation,text,1  27: 0123...... (71) r4 = *(u8 *)(r1 +56)
+p-ir-debug-linkage-20261002/timer-build/guest.log,1108,observation,text,1  28: 01234..... (56) if w4 != 0x0 goto pc+8
+p-ir-debug-linkage-20261002/timer-build/guest.log,1110,observation,text,1  29: 0123...... (79) r4 = *(u64 *)(r2 +32)
+p-ir-debug-linkage-20261002/timer-build/guest.log,1112,observation,text,1  30: 01234..... (1d) if r4 == r1 goto pc+6
+p-ir-debug-linkage-20261002/timer-build/guest.log,1114,observation,text,1  31: .123...... (b7) r0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1116,observation,text,1  32: .123...... (61) r4 = *(u32 *)(r2 +16)
+p-ir-debug-linkage-20261002/timer-build/guest.log,1118,observation,text,1  33: .1234..... (5e) if w4 != w3 goto pc-20
+p-ir-debug-linkage-20261002/timer-build/guest.log,1120,observation,text,1  34: .12....... (b4) w0 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1122,observation,text,1  35: 012....... (79) r3 = *(u64 *)(r1 +48)
+p-ir-debug-linkage-20261002/timer-build/guest.log,1124,observation,text,1  36: 0123...... (5d) if r2 != r3 goto pc-23
+p-ir-debug-linkage-20261002/timer-build/guest.log,1130,observation,text,0: R1=ctx() R10=fp0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1130,field,R1,ctx()
+p-ir-debug-linkage-20261002/timer-build/guest.log,1130,field,R10,fp0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1134,observation,text,0: (b4) w1 = 0                        ; R1=0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1134,field,R1,0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1136,observation,text,1: (63) *(u32 *)(r10 -4) = r1
+p-ir-debug-linkage-20261002/timer-build/guest.log,1140,observation,text,mark_precise: frame0: regs=r1 stack= before 0: (b4) w1 = 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1140,field,regs,r1
+p-ir-debug-linkage-20261002/timer-build/guest.log,1142,observation,text,2: R1=0 R10=fp0 fp-8=0000????
+p-ir-debug-linkage-20261002/timer-build/guest.log,1142,field,R1,0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1142,field,R10,fp0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1142,field,fp-8,0000????
+p-ir-debug-linkage-20261002/timer-build/guest.log,1144,observation,text,2: (bf) r2 = r10                      ; R2=fp0 R10=fp0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1144,field,R2,fp0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1144,field,R10,fp0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1146,observation,text,3: (07) r2 += -4                      ; R2=fp-4
+p-ir-debug-linkage-20261002/timer-build/guest.log,1146,field,R2,fp-4
+p-ir-debug-linkage-20261002/timer-build/guest.log,1148,observation,text,"4: (18) r1 = 0xffff9af5c1366600       ; R1=map_ptr(map=p_entry_root,ks=4,vs=80)"
+p-ir-debug-linkage-20261002/timer-build/guest.log,1148,field,R1,"map_ptr(map=p_entry_root,ks=4,vs=80)"
+p-ir-debug-linkage-20261002/timer-build/guest.log,1152,observation,text,"ap_lookup_elem#1    ; R0=map_value(map=p_entry_root,ks=4,vs=80)"
+p-ir-debug-linkage-20261002/timer-build/guest.log,1152,field,R0,"map_value(map=p_entry_root,ks=4,vs=80)"
+p-ir-debug-linkage-20261002/timer-build/guest.log,1154,observation,text,"7: (15) if r0 == 0x0 goto pc+4        ; R0=map_value(map=p_entry_root,ks=4,vs=80)"
+p-ir-debug-linkage-20261002/timer-build/guest.log,1154,field,R0,"map_value(map=p_entry_root,ks=4,vs=80)"
+p-ir-debug-linkage-20261002/timer-build/guest.log,1156,observation,text,"8: (bf) r1 = r0                       ; R1=map_value(map=p_entry_root,ks=4,vs=80)"
+p-ir-debug-linkage-20261002/timer-build/guest.log,1156,field,R1,"map_value(map=p_entry_root,ks=4,vs=80)"
+p-ir-debug-linkage-20261002/timer-build/guest.log,1162,observation,text,R10=fp0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1162,field,R10,fp0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1166,observation,text,"frame1: R1=map_value(map=p_entry_root,ks=4,vs=80) R10=fp0"
+p-ir-debug-linkage-20261002/timer-build/guest.log,1166,field,R1,"map_value(map=p_entry_root,ks=4,vs=80)"
+p-ir-debug-linkage-20261002/timer-build/guest.log,1166,field,R10,fp0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1168,observation,text,"14: frame1: R1=map_value(map=p_entry_root,ks=4,vs=80) R10=fp0"
+p-ir-debug-linkage-20261002/timer-build/guest.log,1168,field,R1,"map_value(map=p_entry_root,ks=4,vs=80)"
+p-ir-debug-linkage-20261002/timer-build/guest.log,1168,field,R10,fp0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1170,observation,text,; if (timer->is_queued || base->running == timer) @ hrtimer.c:1862
+p-ir-debug-linkage-20261002/timer-build/guest.log,1172,observation,text,"14: (79) r2 = *(u64 *)(r1 +48)        ; frame1: R1=map_value(map=p_entry_root,ks=4,vs=80) R2=scalar()"
+p-ir-debug-linkage-20261002/timer-build/guest.log,1172,field,R1,"map_value(map=p_entry_root,ks=4,vs=80)"
+p-ir-debug-linkage-20261002/timer-build/guest.log,1172,field,R2,scalar()
+p-ir-debug-linkage-20261002/timer-build/guest.log,1174,observation,text,15: (61) r3 = *(u32 *)(r2 +16)
+p-ir-debug-linkage-20261002/timer-build/guest.log,1178,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-ir-debug-linkage-20261002/timer-build/guest.log,1184,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+p-ir-debug-linkage-20261002/timer-build/guest.log,1184,field,fd,-2
+p-ir-debug-linkage-20261002/timer-build/guest.log,1186,observation,text,LOAD_RESULT -13
+p-ir-debug-linkage-20261002/xfrm-build/qemu-exit-code.txt,1,observation,text,1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,13,observation,text,"[    0.000000] Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT_DYNAMIC Fri Oct  2 04:42:15 UTC 2026"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,15,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,15,field,console,ttyS0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,15,field,init,/init
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,15,field,panic,-1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,63,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,73,observation,text,[    0.003206] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,209,observation,text,[    0.031781] Kernel command line: console=ttyS0 init=/init panic=-1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,209,field,console,ttyS0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,209,field,init,/init
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,209,field,panic,-1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,213,observation,text,[    0.031818] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,227,observation,text,"[    0.037471] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,227,field,HWalign,"64,"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,227,field,Order,"0-3,"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,227,field,MinObjects,"0,"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,227,field,CPUs,"4,"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,227,field,Nodes,1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,235,observation,text,[    0.038519] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,235,field,NR_CPUS,64
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,235,field,nr_cpu_ids,4.
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,243,observation,text,"[    0.038522] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,243,field,rcu_fanout_leaf,"16,"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,243,field,nr_cpu_ids,4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,245,observation,text,[    0.038541] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,245,field,rcu_task_cb_adjust,1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,245,field,rcu_task_cpu_ids,4.
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,273,observation,text,[    0.437603] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,273,field,vector,0x30
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,273,field,apic1,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,273,field,pin1,2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,273,field,apic2,-1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,273,field,pin2,-1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,277,observation,text,[    0.445239] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,277,field,lpj,2200000)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,377,observation,text,[    0.545259] audit: type=2000 audit(1790971059.153:1): state=initialized audit_enabled=0 res=1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,377,field,type,2000
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,377,field,state,initialized
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,377,field,audit_enabled,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,377,field,res,1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,415,observation,text,"[    0.572293] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,415,field,pci,"nocrs"""
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,529,observation,text,[    0.659249] NetLabel:  domain hash size = 128
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,531,observation,text,[    0.660247] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,545,observation,text,"[    0.926234] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,545,field,decodes,"io+mem,owns=io+mem,locks=none"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,615,observation,text,[    1.127627] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,615,field,timestamp_bits,56
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,615,field,max_order,19
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,615,field,bucket_order,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,645,observation,text,"[    1.195473] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,733,observation,text,"[    1.409745]   ""trace_clock=local"""
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,733,field,trace_clock,"local"""
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,791,observation,text,"libbpf: elf: section(2) .text, size 1272, link 0, flags 6, type=1"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,791,field,type,1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,797,observation,text,"libbpf: elf: section(3) .rel.text, size 16, link 27, flags 40, type=9"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,797,field,type,9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,799,observation,text,"libbpf: elf: section(4) syscall, size 136, link 0, flags 6, type=1"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,799,field,type,1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,803,observation,text,"libbpf: elf: section(5) .relsyscall, size 32, link 27, flags 40, type=9"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,803,field,type,9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,805,observation,text,"libbpf: elf: section(6) license, size 4, link 0, flags 2, type=1"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,805,field,type,1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,809,observation,text,"libbpf: elf: section(7) .maps, size 56, link 0, flags 3, type=1"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,809,field,type,1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,811,observation,text,"libbpf: elf: section(18) .BTF, size 2283, link 0, flags 0, type=1"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,811,field,type,1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,813,observation,text,"libbpf: elf: section(20) .BTF.ext, size 208, link 0, flags 0, type=1"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,813,field,type,1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,815,observation,text,"libbpf: elf: section(22) .eh_frame, size 112, link 0, flags 2, type=1"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,815,field,type,1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,819,observation,text,"libbpf: elf: section(23) .rel.eh_frame, size 48, link 27, flags 40, type=9"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,819,field,type,9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,823,observation,text,"libbpf: elf: section(27) .symtab, size 864, link 1, flags 0, type=2"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,823,field,type,2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,831,observation,text,libbpf: map 'ebpfos_component_arena': found type = 33.
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,833,observation,text,libbpf: map 'ebpfos_component_arena': found max_entries = 64.
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,835,observation,text,libbpf: map 'ebpfos_component_arena': found map_flags = 0x400.
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,839,observation,text,libbpf: map 'p_entry_root': found type = 2.
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,841,observation,text,"libbpf: map 'p_entry_root': found key [2], sz = 4."
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,843,observation,text,"libbpf: map 'p_entry_root': found value [17], sz = 4."
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,845,observation,text,libbpf: map 'p_entry_root': found max_entries = 1.
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,859,observation,text,"libbpf: map 'ebpfos_component_arena': created successfully, fd=4"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,859,field,fd,4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,861,observation,text,"libbpf: map 'p_entry_root': created successfully, fd=5"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,861,field,fd,5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,885,observation,text,topo_order[0] = memcmp
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,887,observation,text,topo_order[1] = xfrm_policy_lookup_inexact_addr
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,889,observation,text,topo_order[2] = f_probe_entry
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,893,observation,text,2: (bf) r2 = r10	r2: _ -> fp0+0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,895,observation,text,3: (07) r2 += -4	r2: fp0+0 -> fp0-4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,899,observation,text,2: (bf) r2 = r10	r2: _ -> fp0+0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,901,observation,text,3: (07) r2 += -4	r2: fp0+0 -> fp0-4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,907,observation,text,0: (b4) w1 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,909,observation,text,1: (63) *(u32 *)(r10 -4) = r1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,911,observation,text,2: (bf) r2 = r10
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,913,observation,text,3: (07) r2 += -4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,915,observation,text,4: (18) r1 = 0xffff9c6a011d2a00
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,917,observation,text,6: (85) call bpf_map_lookup_elem#1 // r2=fp0-4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,917,field,r2,fp0-4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,919,observation,text,7: (15) if r0 == 0x0 goto pc+7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,921,observation,text,8: (b7) r1 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,923,observation,text,9: (bf) r2 = r0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,925,observation,text,10: (b7) r3 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,927,observation,text,11: (b4) w4 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,931,observation,text,13: (b4) w0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,935,observation,text,15: (b4) w0 = -1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,943,observation,text,17: (7b) *(u64 *)(r10 -8) = r3
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,945,observation,text,18: (7b) *(u64 *)(r10 -32) = r2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,947,observation,text,19: (7b) *(u64 *)(r10 -48) = r1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,949,observation,text,20: (63) *(u32 *)(r10 -24) = r4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,955,observation,text,23: (07) r9 += 16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,957,observation,text,24: (79) r9 = *(u64 *)(r9 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,959,observation,text,25: (55) if r9 != 0x0 goto pc+8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,961,observation,text,26: (b7) r1 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,963,observation,text,27: (b7) r0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,965,observation,text,28: (79) r2 = *(u64 *)(r10 -32)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,967,observation,text,29: (61) r2 = *(u32 *)(r2 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,969,observation,text,30: (61) r3 = *(u32 *)(r10 -40)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,971,observation,text,31: (5e) if w2 != w3 goto pc+57
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,973,observation,text,32: (bf) r0 = r1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,977,observation,text,34: (71) r7 = *(u8 *)(r9 +40)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,979,observation,text,35: (bf) r8 = r9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,981,observation,text,36: (07) r8 += 24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,983,observation,text,37: (16) if w4 == 0xa goto pc+20
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,985,observation,text,38: (79) r1 = *(u64 *)(r10 -16)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,987,observation,text,39: (56) if w4 != 0x2 goto pc-8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,989,observation,text,40: (bf) r1 = r9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,991,observation,text,41: (16) if w7 == 0x0 goto pc-10
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,993,observation,text,42: (b4) w1 = 32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,995,observation,text,43: (1c) w1 -= w7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,997,observation,text,44: (b4) w5 = -1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,999,observation,text,45: (6c) w5 <<= w1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1001,observation,text,46: (61) r2 = *(u32 *)(r8 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1003,observation,text,47: (dc) r2 = be32 r2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1005,observation,text,48: (5c) w2 &= w5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1007,observation,text,49: (79) r1 = *(u64 *)(r10 -8)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1009,observation,text,50: (61) r3 = *(u32 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1011,observation,text,51: (dc) r3 = be32 r3
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1013,observation,text,52: (5c) w3 &= w5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1017,observation,text,54: (bf) r1 = r9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1019,observation,text,55: (be) if w3 <= w2 goto pc-24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1021,observation,text,56: (07) r9 += 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1025,observation,text,58: (bc) w6 = w7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1027,observation,text,59: (74) w6 >>= 5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1031,observation,text,61: (bc) w3 = w6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1033,observation,text,62: (64) w3 <<= 2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1035,observation,text,63: (79) r1 = *(u64 *)(r10 -8)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1037,observation,text,64: (bf) r2 = r8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1041,observation,text,66: (61) r4 = *(u32 *)(r10 -24)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1043,observation,text,67: (56) if w0 != 0x0 goto pc-46
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1045,observation,text,68: (54) w7 &= 31
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1047,observation,text,69: (bf) r1 = r9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1049,observation,text,70: (16) if w7 == 0x0 goto pc-39
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1051,observation,text,71: (b4) w2 = 32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1053,observation,text,72: (1c) w2 -= w7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1055,observation,text,73: (b4) w1 = -1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1057,observation,text,74: (6c) w1 <<= w2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1059,observation,text,75: (67) r6 <<= 2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1061,observation,text,76: (79) r3 = *(u64 *)(r10 -8)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1063,observation,text,77: (0f) r3 += r6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1065,observation,text,78: (0f) r8 += r6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1067,observation,text,79: (61) r2 = *(u32 *)(r8 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1069,observation,text,80: (dc) r2 = be32 r2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1071,observation,text,81: (5c) w2 &= w1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1073,observation,text,82: (61) r3 = *(u32 *)(r3 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1075,observation,text,83: (dc) r3 = be32 r3
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1077,observation,text,84: (5c) w3 &= w1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1081,observation,text,86: (bf) r1 = r9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1087,observation,text,89: (79) r1 = *(u64 *)(r10 -32)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1089,observation,text,90: (61) r2 = *(u32 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1091,observation,text,91: (b7) r0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1093,observation,text,92: (bc) w1 = w2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1095,observation,text,93: (54) w1 &= 1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1097,observation,text,94: (16) if w1 == 0x0 goto pc+8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1099,observation,text,95: (b7) r0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1101,observation,text,96: (79) r1 = *(u64 *)(r10 -32)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1103,observation,text,97: (61) r2 = *(u32 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1105,observation,text,98: (b7) r0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1107,observation,text,99: (bc) w1 = w2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1109,observation,text,100: (54) w1 &= 1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1111,observation,text,101: (16) if w1 == 0x0 goto pc+1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1115,observation,text,103: (63) *(u32 *)(r10 -40) = r2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1117,observation,text,104: (79) r1 = *(u64 *)(r10 -48)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1119,observation,text,105: (79) r1 = *(u64 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1121,observation,text,106: (7b) *(u64 *)(r10 -16) = r1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1123,observation,text,107: (15) if r1 == 0x0 goto pc-82
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1125,observation,text,108: (79) r9 = *(u64 *)(r10 -16)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1135,observation,text,111: (71) r5 = *(u8 *)(r2 +5)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1137,observation,text,112: (64) w5 <<= 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1139,observation,text,113: (71) r4 = *(u8 *)(r2 +4)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1141,observation,text,114: (4c) w5 |= w4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1143,observation,text,115: (71) r0 = *(u8 *)(r2 +6)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1145,observation,text,116: (64) w0 <<= 16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1147,observation,text,117: (71) r4 = *(u8 *)(r2 +7)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1149,observation,text,118: (64) w4 <<= 24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1151,observation,text,119: (4c) w4 |= w0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1153,observation,text,120: (71) r0 = *(u8 *)(r2 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1155,observation,text,121: (71) r6 = *(u8 *)(r2 +1)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1157,observation,text,122: (67) r6 <<= 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1159,observation,text,123: (4f) r6 |= r0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1161,observation,text,124: (71) r7 = *(u8 *)(r2 +2)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1163,observation,text,125: (67) r7 <<= 16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1165,observation,text,126: (71) r0 = *(u8 *)(r2 +3)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1167,observation,text,127: (67) r0 <<= 24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1169,observation,text,128: (4f) r0 |= r7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1171,observation,text,129: (4f) r0 |= r6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1173,observation,text,130: (4c) w4 |= w5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1175,observation,text,131: (71) r5 = *(u8 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1177,observation,text,132: (71) r6 = *(u8 *)(r1 +1)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1179,observation,text,133: (67) r6 <<= 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1181,observation,text,134: (4f) r6 |= r5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1183,observation,text,135: (71) r7 = *(u8 *)(r1 +2)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1185,observation,text,136: (67) r7 <<= 16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1187,observation,text,137: (71) r5 = *(u8 *)(r1 +3)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1189,observation,text,138: (67) r5 <<= 24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1191,observation,text,139: (4f) r5 |= r7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1193,observation,text,140: (67) r4 <<= 32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1195,observation,text,141: (4f) r4 |= r0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1197,observation,text,142: (4f) r5 |= r6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1199,observation,text,143: (71) r0 = *(u8 *)(r1 +5)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1201,observation,text,144: (64) w0 <<= 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1203,observation,text,145: (71) r6 = *(u8 *)(r1 +4)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1205,observation,text,146: (4c) w0 |= w6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1207,observation,text,147: (71) r6 = *(u8 *)(r1 +6)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1209,observation,text,148: (64) w6 <<= 16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1211,observation,text,149: (71) r7 = *(u8 *)(r1 +7)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1213,observation,text,150: (64) w7 <<= 24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1215,observation,text,151: (4c) w7 |= w6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1217,observation,text,152: (4c) w7 |= w0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1219,observation,text,153: (67) r7 <<= 32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1221,observation,text,154: (4f) r7 |= r5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1223,observation,text,155: (5d) if r7 != r4 goto pc+6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1225,observation,text,156: (07) r2 += 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1227,observation,text,157: (07) r1 += 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1229,observation,text,158: (07) r3 += -8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1233,observation,text,160: (b4) w0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1235,observation,text,161: (15) if r3 == 0x0 goto pc+9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1237,observation,text,162: (71) r4 = *(u8 *)(r2 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1239,observation,text,163: (71) r0 = *(u8 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1241,observation,text,164: (1c) w0 -= w4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1243,observation,text,165: (56) if w0 != 0x0 goto pc+5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1245,observation,text,166: (b4) w0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1247,observation,text,167: (07) r2 += 1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1249,observation,text,168: (07) r1 += 1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1251,observation,text,169: (07) r3 += -1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1253,observation,text,170: (55) if r3 != 0x0 goto pc-9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1259,observation,text,0: (b4) w1 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1261,observation,text,1: (63) *(u32 *)(r10 -4) = r1        ; def: fp0-4h
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1263,observation,text,2: (bf) r2 = r10
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1265,observation,text,3: (07) r2 += -4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1267,observation,text,4: (18) r1 = 0xffff9c6a011d2a00
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1271,observation,text,7: (15) if r0 == 0x0 goto pc+7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1273,observation,text,8: (b7) r1 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1275,observation,text,9: (bf) r2 = r0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1277,observation,text,10: (b7) r3 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1279,observation,text,11: (b4) w4 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1283,observation,text,13: (b4) w0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1287,observation,text,15: (b4) w0 = -1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1293,observation,text,17: (7b) *(u64 *)(r10 -8) = r3        ; def: fp0-8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1295,observation,text,18: (7b) *(u64 *)(r10 -32) = r2       ; def: fp0-32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1297,observation,text,19: (7b) *(u64 *)(r10 -48) = r1       ; def: fp0-48
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1299,observation,text,20: (63) *(u32 *)(r10 -24) = r4       ; def: fp0-24h
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1305,observation,text,23: (07) r9 += 16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1307,observation,text,24: (79) r9 = *(u64 *)(r9 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1309,observation,text,25: (55) if r9 != 0x0 goto pc+8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1311,observation,text,26: (b7) r1 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1313,observation,text,27: (b7) r0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1315,observation,text,28: (79) r2 = *(u64 *)(r10 -32)       ; use: fp0-32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1317,observation,text,29: (61) r2 = *(u32 *)(r2 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1319,observation,text,30: (61) r3 = *(u32 *)(r10 -40)       ; use: fp0-40h
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1321,observation,text,31: (5e) if w2 != w3 goto pc+57
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1323,observation,text,32: (bf) r0 = r1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1327,observation,text,34: (71) r7 = *(u8 *)(r9 +40)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1329,observation,text,35: (bf) r8 = r9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1331,observation,text,36: (07) r8 += 24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1333,observation,text,37: (16) if w4 == 0xa goto pc+20
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1335,observation,text,38: (79) r1 = *(u64 *)(r10 -16)       ; use: fp0-16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1337,observation,text,39: (56) if w4 != 0x2 goto pc-8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1339,observation,text,40: (bf) r1 = r9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1341,observation,text,41: (16) if w7 == 0x0 goto pc-10
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1343,observation,text,42: (b4) w1 = 32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1345,observation,text,43: (1c) w1 -= w7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1347,observation,text,44: (b4) w5 = -1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1349,observation,text,45: (6c) w5 <<= w1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1351,observation,text,46: (61) r2 = *(u32 *)(r8 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1353,observation,text,47: (dc) r2 = be32 r2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1355,observation,text,48: (5c) w2 &= w5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1357,observation,text,49: (79) r1 = *(u64 *)(r10 -8)        ; use: fp0-8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1359,observation,text,50: (61) r3 = *(u32 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1361,observation,text,51: (dc) r3 = be32 r3
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1363,observation,text,52: (5c) w3 &= w5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1367,observation,text,54: (bf) r1 = r9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1369,observation,text,55: (be) if w3 <= w2 goto pc-24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1371,observation,text,56: (07) r9 += 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1375,observation,text,58: (bc) w6 = w7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1377,observation,text,59: (74) w6 >>= 5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1381,observation,text,61: (bc) w3 = w6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1383,observation,text,62: (64) w3 <<= 2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1385,observation,text,63: (79) r1 = *(u64 *)(r10 -8)        ; use: fp0-8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1387,observation,text,64: (bf) r2 = r8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1391,observation,text,66: (61) r4 = *(u32 *)(r10 -24)       ; use: fp0-24h
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1393,observation,text,67: (56) if w0 != 0x0 goto pc-46
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1395,observation,text,68: (54) w7 &= 31
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1397,observation,text,69: (bf) r1 = r9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1399,observation,text,70: (16) if w7 == 0x0 goto pc-39
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1401,observation,text,71: (b4) w2 = 32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1403,observation,text,72: (1c) w2 -= w7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1405,observation,text,73: (b4) w1 = -1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1407,observation,text,74: (6c) w1 <<= w2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1409,observation,text,75: (67) r6 <<= 2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1411,observation,text,76: (79) r3 = *(u64 *)(r10 -8)        ; use: fp0-8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1413,observation,text,77: (0f) r3 += r6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1415,observation,text,78: (0f) r8 += r6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1417,observation,text,79: (61) r2 = *(u32 *)(r8 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1419,observation,text,80: (dc) r2 = be32 r2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1421,observation,text,81: (5c) w2 &= w1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1423,observation,text,82: (61) r3 = *(u32 *)(r3 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1425,observation,text,83: (dc) r3 = be32 r3
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1427,observation,text,84: (5c) w3 &= w1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1431,observation,text,86: (bf) r1 = r9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1437,observation,text,89: (79) r1 = *(u64 *)(r10 -32)       ; use: fp0-32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1439,observation,text,90: (61) r2 = *(u32 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1441,observation,text,91: (b7) r0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1443,observation,text,92: (bc) w1 = w2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1445,observation,text,93: (54) w1 &= 1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1447,observation,text,94: (16) if w1 == 0x0 goto pc+8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1449,observation,text,95: (b7) r0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1451,observation,text,96: (79) r1 = *(u64 *)(r10 -32)       ; use: fp0-32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1453,observation,text,97: (61) r2 = *(u32 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1455,observation,text,98: (b7) r0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1457,observation,text,99: (bc) w1 = w2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1459,observation,text,100: (54) w1 &= 1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1461,observation,text,101: (16) if w1 == 0x0 goto pc+1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1465,observation,text,103: (63) *(u32 *)(r10 -40) = r2       ; def: fp0-40h
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1467,observation,text,104: (79) r1 = *(u64 *)(r10 -48)       ; use: fp0-48
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1469,observation,text,105: (79) r1 = *(u64 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1471,observation,text,106: (7b) *(u64 *)(r10 -16) = r1       ; def: fp0-16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1473,observation,text,107: (15) if r1 == 0x0 goto pc-82
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1475,observation,text,108: (79) r9 = *(u64 *)(r10 -16)       ; use: fp0-16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1483,observation,text,111: (71) r5 = *(u8 *)(r2 +5)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1485,observation,text,112: (64) w5 <<= 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1487,observation,text,113: (71) r4 = *(u8 *)(r2 +4)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1489,observation,text,114: (4c) w5 |= w4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1491,observation,text,115: (71) r0 = *(u8 *)(r2 +6)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1493,observation,text,116: (64) w0 <<= 16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1495,observation,text,117: (71) r4 = *(u8 *)(r2 +7)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1497,observation,text,118: (64) w4 <<= 24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1499,observation,text,119: (4c) w4 |= w0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1501,observation,text,120: (71) r0 = *(u8 *)(r2 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1503,observation,text,121: (71) r6 = *(u8 *)(r2 +1)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1505,observation,text,122: (67) r6 <<= 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1507,observation,text,123: (4f) r6 |= r0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1509,observation,text,124: (71) r7 = *(u8 *)(r2 +2)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1511,observation,text,125: (67) r7 <<= 16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1513,observation,text,126: (71) r0 = *(u8 *)(r2 +3)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1515,observation,text,127: (67) r0 <<= 24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1517,observation,text,128: (4f) r0 |= r7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1519,observation,text,129: (4f) r0 |= r6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1521,observation,text,130: (4c) w4 |= w5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1523,observation,text,131: (71) r5 = *(u8 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1525,observation,text,132: (71) r6 = *(u8 *)(r1 +1)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1527,observation,text,133: (67) r6 <<= 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1529,observation,text,134: (4f) r6 |= r5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1531,observation,text,135: (71) r7 = *(u8 *)(r1 +2)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1533,observation,text,136: (67) r7 <<= 16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1535,observation,text,137: (71) r5 = *(u8 *)(r1 +3)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1537,observation,text,138: (67) r5 <<= 24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1539,observation,text,139: (4f) r5 |= r7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1541,observation,text,140: (67) r4 <<= 32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1543,observation,text,141: (4f) r4 |= r0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1545,observation,text,142: (4f) r5 |= r6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1547,observation,text,143: (71) r0 = *(u8 *)(r1 +5)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1549,observation,text,144: (64) w0 <<= 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1551,observation,text,145: (71) r6 = *(u8 *)(r1 +4)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1553,observation,text,146: (4c) w0 |= w6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1555,observation,text,147: (71) r6 = *(u8 *)(r1 +6)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1557,observation,text,148: (64) w6 <<= 16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1559,observation,text,149: (71) r7 = *(u8 *)(r1 +7)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1561,observation,text,150: (64) w7 <<= 24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1563,observation,text,151: (4c) w7 |= w6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1565,observation,text,152: (4c) w7 |= w0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1567,observation,text,153: (67) r7 <<= 32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1569,observation,text,154: (4f) r7 |= r5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1571,observation,text,155: (5d) if r7 != r4 goto pc+6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1573,observation,text,156: (07) r2 += 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1575,observation,text,157: (07) r1 += 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1577,observation,text,158: (07) r3 += -8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1581,observation,text,160: (b4) w0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1583,observation,text,161: (15) if r3 == 0x0 goto pc+9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1585,observation,text,162: (71) r4 = *(u8 *)(r2 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1587,observation,text,163: (71) r0 = *(u8 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1589,observation,text,164: (1c) w0 -= w4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1591,observation,text,165: (56) if w0 != 0x0 goto pc+5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1593,observation,text,166: (b4) w0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1595,observation,text,167: (07) r2 += 1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1597,observation,text,168: (07) r1 += 1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1599,observation,text,169: (07) r3 += -1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1601,observation,text,170: (55) if r3 != 0x0 goto pc-9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1607,observation,text,0: .......... (b4) w1 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1609,observation,text,1: .1........ (63) *(u32 *)(r10 -4) = r1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1611,observation,text,2: .......... (bf) r2 = r10
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1613,observation,text,3: ..2....... (07) r2 += -4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1615,observation,text,4: ..2....... (18) r1 = 0xffff9c6a011d2a00
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1619,observation,text,7: 0....5.... (15) if r0 == 0x0 goto pc+7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1621,observation,text,8: 0....5.... (b7) r1 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1623,observation,text,9: 01...5.... (bf) r2 = r0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1625,observation,text,10: .12..5.... (b7) r3 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1627,observation,text,11: .123.5.... (b4) w4 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1631,observation,text,13: .......... (b4) w0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1635,observation,text,15: .......... (b4) w0 = -1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1639,observation,text,17: .12345.... (7b) *(u64 *)(r10 -8) = r3
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1641,observation,text,18: .12.45.... (7b) *(u64 *)(r10 -32) = r2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1643,observation,text,19: .1..45.... (7b) *(u64 *)(r10 -48) = r1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1645,observation,text,20: ....45.... (63) *(u32 *)(r10 -24) = r4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1651,observation,text,1  23: ....45...9 (07) r9 += 16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1653,observation,text,1  24: ....45...9 (79) r9 = *(u64 *)(r9 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1655,observation,text,1  25: ....45...9 (55) if r9 != 0x0 goto pc+8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1657,observation,text,1  26: ....45.... (b7) r1 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1659,observation,text,1  27: .1..45.... (b7) r0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1661,observation,text,1  28: .1..45.... (79) r2 = *(u64 *)(r10 -32)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1663,observation,text,1  29: .12.45.... (61) r2 = *(u32 *)(r2 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1665,observation,text,1  30: .12.45.... (61) r3 = *(u32 *)(r10 -40)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1667,observation,text,1  31: .12345.... (5e) if w2 != w3 goto pc+57
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1669,observation,text,32: .1........ (bf) r0 = r1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1673,observation,text,1  34: ....45...9 (71) r7 = *(u8 *)(r9 +40)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1675,observation,text,1  35: ....45.7.9 (bf) r8 = r9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1677,observation,text,1  36: ....45.789 (07) r8 += 24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1679,observation,text,1  37: ....45.789 (16) if w4 == 0xa goto pc+20
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1681,observation,text,1  38: ....4..789 (79) r1 = *(u64 *)(r10 -16)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1683,observation,text,1  39: .1..4..789 (56) if w4 != 0x2 goto pc-8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1685,observation,text,1  40: ....4..789 (bf) r1 = r9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1687,observation,text,1  41: .1..4..789 (16) if w7 == 0x0 goto pc-10
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1689,observation,text,1  42: ....4..789 (b4) w1 = 32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1691,observation,text,1  43: .1..4..789 (1c) w1 -= w7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1693,observation,text,1  44: .1..4...89 (b4) w5 = -1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1695,observation,text,1  45: .1..45..89 (6c) w5 <<= w1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1697,observation,text,1  46: ....45..89 (61) r2 = *(u32 *)(r8 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1699,observation,text,1  47: ..2.45...9 (dc) r2 = be32 r2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1701,observation,text,1  48: ..2.45...9 (5c) w2 &= w5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1703,observation,text,1  49: ..2.45...9 (79) r1 = *(u64 *)(r10 -8)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1705,observation,text,1  50: .12.45...9 (61) r3 = *(u32 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1707,observation,text,1  51: ..2345...9 (dc) r3 = be32 r3
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1709,observation,text,1  52: ..2345...9 (5c) w3 &= w5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1713,observation,text,1  54: ..2345...9 (bf) r1 = r9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1715,observation,text,1  55: .12345...9 (be) if w3 <= w2 goto pc-24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1717,observation,text,1  56: ....45...9 (07) r9 += 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1721,observation,text,1  58: ....45.789 (bc) w6 = w7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1723,observation,text,1  59: ....456789 (74) w6 >>= 5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1727,observation,text,1  61: ....456789 (bc) w3 = w6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1729,observation,text,1  62: ...3456789 (64) w3 <<= 2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1731,observation,text,1  63: ...3456789 (79) r1 = *(u64 *)(r10 -8)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1733,observation,text,1  64: .1.3456789 (bf) r2 = r8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1737,observation,text,1  66: 0....56789 (61) r4 = *(u32 *)(r10 -24)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1739,observation,text,1  67: 0...456789 (56) if w0 != 0x0 goto pc-46
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1741,observation,text,1  68: ....456789 (54) w7 &= 31
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1743,observation,text,1  69: ....456789 (bf) r1 = r9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1745,observation,text,1  70: .1..456789 (16) if w7 == 0x0 goto pc-39
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1747,observation,text,1  71: ....456789 (b4) w2 = 32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1749,observation,text,1  72: ..2.456789 (1c) w2 -= w7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1751,observation,text,1  73: ..2.456.89 (b4) w1 = -1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1753,observation,text,1  74: .12.456.89 (6c) w1 <<= w2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1755,observation,text,1  75: .1..456.89 (67) r6 <<= 2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1757,observation,text,1  76: .1..456.89 (79) r3 = *(u64 *)(r10 -8)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1759,observation,text,1  77: .1.3456.89 (0f) r3 += r6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1761,observation,text,1  78: .1.3456.89 (0f) r8 += r6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1763,observation,text,1  79: .1.345..89 (61) r2 = *(u32 *)(r8 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1765,observation,text,1  80: .12345...9 (dc) r2 = be32 r2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1767,observation,text,1  81: .12345...9 (5c) w2 &= w1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1769,observation,text,1  82: .12345...9 (61) r3 = *(u32 *)(r3 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1771,observation,text,1  83: .12345...9 (dc) r3 = be32 r3
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1773,observation,text,1  84: .12345...9 (5c) w3 &= w1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1777,observation,text,1  86: ..2345...9 (bf) r1 = r9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1783,observation,text,1  89: ....45.... (79) r1 = *(u64 *)(r10 -32)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1785,observation,text,1  90: .1..45.... (61) r2 = *(u32 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1787,observation,text,1  91: ..2.45.... (b7) r0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1789,observation,text,1  92: ..2.45.... (bc) w1 = w2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1791,observation,text,1  93: .12.45.... (54) w1 &= 1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1793,observation,text,1  94: .12.45.... (16) if w1 == 0x0 goto pc+8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1795,observation,text,1  95: ....45.... (b7) r0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1797,observation,text,1  96: ....45.... (79) r1 = *(u64 *)(r10 -32)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1799,observation,text,1  97: .1..45.... (61) r2 = *(u32 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1801,observation,text,1  98: ..2.45.... (b7) r0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1803,observation,text,1  99: ..2.45.... (bc) w1 = w2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1805,observation,text,1 100: .12.45.... (54) w1 &= 1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1807,observation,text,1 101: .12.45.... (16) if w1 == 0x0 goto pc+1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1811,observation,text,1 103: ..2.45.... (63) *(u32 *)(r10 -40) = r2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1813,observation,text,1 104: ....45.... (79) r1 = *(u64 *)(r10 -48)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1815,observation,text,1 105: .1..45.... (79) r1 = *(u64 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1817,observation,text,1 106: .1..45.... (7b) *(u64 *)(r10 -16) = r1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1819,observation,text,1 107: .1..45.... (15) if r1 == 0x0 goto pc-82
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1821,observation,text,1 108: ....45.... (79) r9 = *(u64 *)(r10 -16)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1827,observation,text,3 111: .123...... (71) r5 = *(u8 *)(r2 +5)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1829,observation,text,3 112: .123.5.... (64) w5 <<= 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1831,observation,text,3 113: .123.5.... (71) r4 = *(u8 *)(r2 +4)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1833,observation,text,3 114: .12345.... (4c) w5 |= w4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1835,observation,text,3 115: .123.5.... (71) r0 = *(u8 *)(r2 +6)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1837,observation,text,3 116: 0123.5.... (64) w0 <<= 16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1839,observation,text,3 117: 0123.5.... (71) r4 = *(u8 *)(r2 +7)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1841,observation,text,3 118: 012345.... (64) w4 <<= 24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1843,observation,text,3 119: 012345.... (4c) w4 |= w0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1845,observation,text,3 120: .12345.... (71) r0 = *(u8 *)(r2 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1847,observation,text,3 121: 012345.... (71) r6 = *(u8 *)(r2 +1)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1849,observation,text,3 122: 0123456... (67) r6 <<= 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1851,observation,text,3 123: 0123456... (4f) r6 |= r0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1853,observation,text,3 124: .123456... (71) r7 = *(u8 *)(r2 +2)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1855,observation,text,3 125: .1234567.. (67) r7 <<= 16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1857,observation,text,3 126: .1234567.. (71) r0 = *(u8 *)(r2 +3)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1859,observation,text,3 127: 01234567.. (67) r0 <<= 24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1861,observation,text,3 128: 01234567.. (4f) r0 |= r7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1863,observation,text,3 129: 0123456... (4f) r0 |= r6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1865,observation,text,3 130: 012345.... (4c) w4 |= w5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1867,observation,text,3 131: 01234..... (71) r5 = *(u8 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1869,observation,text,3 132: 012345.... (71) r6 = *(u8 *)(r1 +1)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1871,observation,text,3 133: 0123456... (67) r6 <<= 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1873,observation,text,3 134: 0123456... (4f) r6 |= r5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1875,observation,text,3 135: 01234.6... (71) r7 = *(u8 *)(r1 +2)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1877,observation,text,3 136: 01234.67.. (67) r7 <<= 16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1879,observation,text,3 137: 01234.67.. (71) r5 = *(u8 *)(r1 +3)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1881,observation,text,3 138: 01234567.. (67) r5 <<= 24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1883,observation,text,3 139: 01234567.. (4f) r5 |= r7
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1885,observation,text,3 140: 0123456... (67) r4 <<= 32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1887,observation,text,3 141: 0123456... (4f) r4 |= r0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1889,observation,text,3 142: .123456... (4f) r5 |= r6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1891,observation,text,3 143: .12345.... (71) r0 = *(u8 *)(r1 +5)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1893,observation,text,3 144: 012345.... (64) w0 <<= 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1895,observation,text,3 145: 012345.... (71) r6 = *(u8 *)(r1 +4)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1897,observation,text,3 146: 0123456... (4c) w0 |= w6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1899,observation,text,3 147: 012345.... (71) r6 = *(u8 *)(r1 +6)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1901,observation,text,3 148: 0123456... (64) w6 <<= 16
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1903,observation,text,3 149: 0123456... (71) r7 = *(u8 *)(r1 +7)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1905,observation,text,3 150: 01234567.. (64) w7 <<= 24
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1907,observation,text,3 151: 01234567.. (4c) w7 |= w6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1909,observation,text,3 152: 012345.7.. (4c) w7 |= w0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1911,observation,text,3 153: .12345.7.. (67) r7 <<= 32
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1913,observation,text,3 154: .12345.7.. (4f) r7 |= r5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1915,observation,text,3 155: .1234..7.. (5d) if r7 != r4 goto pc+6
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1917,observation,text,3 156: .123...... (07) r2 += 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1919,observation,text,3 157: .123...... (07) r1 += 8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1921,observation,text,3 158: .123...... (07) r3 += -8
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1925,observation,text,160: .123...... (b4) w0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1927,observation,text,161: 0123...... (15) if r3 == 0x0 goto pc+9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1929,observation,text,2 162: .123...... (71) r4 = *(u8 *)(r2 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1931,observation,text,2 163: .1234..... (71) r0 = *(u8 *)(r1 +0)
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1933,observation,text,2 164: 01234..... (1c) w0 -= w4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1935,observation,text,2 165: 0123...... (56) if w0 != 0x0 goto pc+5
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1937,observation,text,2 166: .123...... (b4) w0 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1939,observation,text,2 167: 0123...... (07) r2 += 1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1941,observation,text,2 168: 0123...... (07) r1 += 1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1943,observation,text,2 169: 0123...... (07) r3 += -1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1945,observation,text,2 170: 0123...... (55) if r3 != 0x0 goto pc-9
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1951,observation,text,0: R1=ctx() R10=fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1951,field,R1,ctx()
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1951,field,R10,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1955,observation,text,0: (b4) w1 = 0                        ; R1=0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1955,field,R1,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1957,observation,text,1: (63) *(u32 *)(r10 -4) = r1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1961,observation,text,mark_precise: frame0: regs=r1 stack= before 0: (b4) w1 = 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1961,field,regs,r1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1963,observation,text,2: R1=0 R10=fp0 fp-8=0000????
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1963,field,R1,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1963,field,R10,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1963,field,fp-8,0000????
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1965,observation,text,2: (bf) r2 = r10                      ; R2=fp0 R10=fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1965,field,R2,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1965,field,R10,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1967,observation,text,3: (07) r2 += -4                      ; R2=fp-4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1967,field,R2,fp-4
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1969,observation,text,"4: (18) r1 = 0xffff9c6a011d2a00       ; R1=map_ptr(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1969,field,R1,"map_ptr(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1971,observation,text,"6: (85) call bpf_map_lookup_elem#1    ; R0=map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1971,field,R0,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1973,observation,text,"7: (15) if r0 == 0x0 goto pc+7        ; R0=map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1973,field,R0,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1975,observation,text,8: (b7) r1 = 0                        ; R1=0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1975,field,R1,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1977,observation,text,"9: (bf) r2 = r0                       ; R0=map_value(map=p_entry_root,ks=4,vs=4) R2=map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1977,field,R0,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1977,field,R2,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1979,observation,text,10: (b7) r3 = 0                       ; R3=0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1979,field,R3,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1981,observation,text,11: (b4) w4 = 0                       ; R4=0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1981,field,R4,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1987,observation,text,R10=fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1987,field,R10,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1991,observation,text,"frame1: R1=0 R2=map_value(map=p_entry_root,ks=4,vs=4) R3=0 R4=0 R10=fp0"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1991,field,R1,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1991,field,R2,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1991,field,R3,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1991,field,R4,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1991,field,R10,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1993,observation,text,"17: frame1: R1=0 R2=map_value(map=p_entry_root,ks=4,vs=4) R3=0 R4=0 R10=fp0"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1993,field,R1,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1993,field,R2,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1993,field,R3,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1993,field,R4,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1993,field,R10,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1995,observation,text,17: (7b) *(u64 *)(r10 -8) = r3        ; frame1: R3=0 R10=fp0 fp-8=0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1995,field,R3,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1995,field,R10,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1995,field,fp-8,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1997,observation,text,"18: (7b) *(u64 *)(r10 -32) = r2       ; frame1: R2=map_value(map=p_entry_root,ks=4,vs=4) R10=fp0 fp-32=map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1997,field,R2,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1997,field,R10,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1997,field,fp-32,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1999,observation,text,19: (7b) *(u64 *)(r10 -48) = r1       ; frame1: R1=0 R10=fp0 fp-48=0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1999,field,R1,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1999,field,R10,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,1999,field,fp-48,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2001,observation,text,20: (63) *(u32 *)(r10 -24) = r4       ; frame1: R4=0 R10=fp0 fp-24=????0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2001,field,R4,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2001,field,R10,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2001,field,fp-24,????0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2007,observation,text,89: (79) r1 = *(u64 *)(r10 -32) [    2.349112] f-load (87) used greatest stack depth: 12800 bytes left
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2009,observation,text,"; frame1: R1=map_value(map=p_entry_root,ks=4,vs=4) R10=fp0 fp-32=map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2009,field,R1,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2009,field,R10,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2009,field,fp-32,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2011,observation,text,"90: (61) r2 = *(u32 *)(r1 +0)         ; frame1: R1=map_value(map=p_entry_root,ks=4,vs=4) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2011,field,R1,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2011,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2013,observation,text,91: (b7) r0 = 0                       ; frame1: R0=0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2013,field,R0,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2015,observation,text,"92: (bc) w1 = w2                      ; frame1: R1=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2015,field,R1,"scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2015,field,R2,"scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2017,observation,text,93: (54) w1 &= 1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2021,observation,text,"94: frame1: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2021,field,R1,"scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0;"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2023,observation,text,94: (16) if w1 == 0x0 goto pc+8       ; frame1: R1=1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2023,field,R1,1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2025,observation,text,95: (b7) r0 = 0                       ; frame1: R0=0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2025,field,R0,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2027,observation,text,"96: (79) r1 = *(u64 *)(r10 -32)       ; frame1: R1=map_value(map=p_entry_root,ks=4,vs=4) R10=fp0 fp-32=map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2027,field,R1,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2027,field,R10,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2027,field,fp-32,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2029,observation,text,"97: (61) r2 = *(u32 *)(r1 +0)         ; frame1: R1=map_value(map=p_entry_root,ks=4,vs=4) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2029,field,R1,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2029,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2031,observation,text,98: (b7) r0 = 0                       ; frame1: R0=0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2031,field,R0,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2033,observation,text,"99: (bc) w1 = w2                      ; frame1: R1=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2033,field,R1,"scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2033,field,R2,"scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2035,observation,text,"100: (54) w1 &= 1                     ; frame1: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2035,field,R1,"scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0;"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2037,observation,text,101: (16) if w1 == 0x0 goto pc+1      ; frame1: R1=1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2037,field,R1,1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2041,observation,text,95: (b7) r0 = 0                       ; frame1: R0=0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2041,field,R0,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2043,observation,text,"96: (79) r1 = *(u64 *)(r10 -32)       ; frame1: R1=map_value(map=p_entry_root,ks=4,vs=4) R10=fp0 fp-32=map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2043,field,R1,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2043,field,R10,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2043,field,fp-32,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2045,observation,text,"97: (61) r2 = *(u32 *)(r1 +0)         ; frame1: R1=map_value(map=p_entry_root,ks=4,vs=4) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2045,field,R1,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2045,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2047,observation,text,98: (b7) r0 = 0                       ; frame1: R0=0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2047,field,R0,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2049,observation,text,"99: (bc) w1 = w2                      ; frame1: R1=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0;[    2.404196] psmouse serio1: Failed to enable mouse on isa0060/serio1"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2049,field,R1,"scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2049,field,R2,"scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0;["
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2053,observation,text,"100: (54) w1 &= 1                     ; frame1: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2053,field,R1,"scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0;"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2055,observation,text,101: (16) if w1 == 0x0 goto pc+1      ; frame1: R1=1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2055,field,R1,1
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2061,observation,text,"cur state: frame1: R4=0 R10=fp0 fp-8=0 fp-24=pppp0 fp-32=map_value(map=p_entry_root,ks=4,vs=4) fp-48=0"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2061,field,R4,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2061,field,R10,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2061,field,fp-8,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2061,field,fp-24,pppp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2061,field,fp-32,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2061,field,fp-48,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2063,observation,text,"old state: frame1: R4=0 R10=fp0 fp-8=0 fp-24=pppp0 fp-32=map_value(map=p_entry_root,ks=4,vs=4) fp-48=0"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2063,field,R4,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2063,field,R10,fp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2063,field,fp-8,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2063,field,fp-24,pppp0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2063,field,fp-32,"map_value(map=p_entry_root,ks=4,vs=4)"
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2063,field,fp-48,0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2065,observation,text,processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2071,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2071,field,fd,-2
+p-ir-debug-linkage-20261002/xfrm-build/guest.log,2073,observation,text,LOAD_RESULT -22
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,rows,1
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,columns.length,2
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,columns[0],results/p-ir-debug-linkage-20261002/timer-build/root.o
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,columns[1],FUNC id=43 linkage=0 proto=42
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,malformed_rows,0
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,counts.results/p-ir-debug-linkage-20261002/timer-build/root.o.results/p-timer-root-internal-20261002/root.o,1
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,outcomes.length,0
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,small_rows.length,1
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,small_rows[0].results/p-ir-debug-linkage-20261002/timer-build/root.o,results/p-timer-root-internal-20261002/root.o
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,small_rows[0].FUNC id=43 linkage=0 proto=42,FUNC id=43 linkage=0 proto=42
