@@ -781,6 +781,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Clearing drain state suppressed the final reader’s wakeup](lessons/gate-abort-final-wakeup.md) — An aborted drain retained a sleeping waiter after its admission flag cleared.
 - [Unregistering callbacks did not retire every code reference](lessons/effect-ledger-retirement.md) — Unused predecessor bindings still pinned program/map resources; acquisition counts, effect ownership and actual retirement are distinct.
 - [Opaque pointers hid incompatible source layouts](lessons/stale-pointee-layouts.md) — Equal entry ABIs and equal record sizes did not make linked callers compatible.
+- [Source retention globals are not ordinary extracted-unit data](lessons/unit-retention-globals-before-linking.md) — Explicit member selection and special LLVM retention semantics kept unit-data linking from producing invalid linkage.
 - [Separate LLVM identities falsely rejected equivalent unit types](lessons/llvm-unit-type-identity.md) — Structural ABI and constant mapping distinguished equivalence from compiler object identity.
 - [A signature was judged by unrelated same-tag BTF records](lessons/signature-btf-records.md) — Follow actual signature type IDs instead of aggregating every record with its tag.
 - [Equal storage layouts concealed different pointer tags](lessons/btf-pointer-tag-versions.md) — Dropped user/RCU tags collided in type versions and migration contracts.
