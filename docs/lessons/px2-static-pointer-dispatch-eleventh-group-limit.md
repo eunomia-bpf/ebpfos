@@ -1,5 +1,11 @@
 # Static record-pointer dispatch exhausts work at the eleventh group
 
+A pointer interface and small emitted frames can preserve a finite loop's
+meaning while its caller-context verification still exhausts stock work.
+The 2026-10-10 adjacent-bound control finds this at 43/44, rather than deriving
+admission from instruction size or peak states.
+[Published control](https://github.com/eunomia-bpf/ebpfos/commit/d7c2fcf09cc89f9ed0abd1ed40245a7815cb46d4).
+
 ## What happened
 
 The [bounds 41–44 prototype](../../experiments/proto/bpf-loop-record-static-eleventh-group/README.md)
@@ -13,7 +19,7 @@ Raw is compressed under
 `results/proto-bpf-loop-record-static-eleventh-group-20261010/`; the report
 and adjacent CSVs retain verdicts, failure excerpts, code, signatures and checks.
 
-## Cause and limits
+## Root cause
 
 Allowing eleven full four-visit groups crosses the observed 43/44 admission
 boundary. Only two guard immediate bytes differ, with equal entry relocations
@@ -32,7 +38,23 @@ Successful logs retain aggregates rather than detailed successful traces.
 Bound 44 is a stopped prefix, not a full verification cost; its lower peak
 state count does not indicate a cheaper completed verification.
 
-## Trade-offs and notice it early
+## Options and trade-offs
+
+- Keep static pointer dispatch: natural source interface and caller-established
+  access facts, with measured admission through 43. The eleventh full group
+  still exceeds stock work; small frames do not remove that cost.
+- Use independently checked globals: can share callee checking, but requires
+  actual source-valid pointer contracts. The earlier nonnull global caller
+  already exhausted work at 36, so that interface is no automatic repair.
+- Compile faithful bounded steps: the [design](../design.md) permits re-entry
+  when a full loop cannot fit. This needs explicit live-state, effects and
+  execution-context preservation, adds compiler/runtime effort and may cost
+  calls. No step implementation or timing is measured here. Raising limits
+  or truncating source iterations cannot satisfy Linux fidelity and stock
+  admission. These are design alternatives, not an attribution of detailed
+  pruning to the retained aggregate logs.
+
+## Notice it early
 
 Inspect processed work and the reached verification stage as well as generated
 size, stack and state peaks. Static factoring can still make finite loops
@@ -43,9 +65,14 @@ it did not remove this full-group boundary. Bounded-step execution and its
 cost remain to be measured. No cycles, intermediate-write/fault/concurrency
 proof, Linux lowering, lane-U decision or WK admission gain follows.
 
-## Rule location
+## Decision and rule location
 
 Faithful compilation, termination and unchanged stock budgets remain in
 [design](../design.md) and [AGENTS.md](../../AGENTS.md).
+The [prototype and CSVs](../../experiments/proto/bpf-loop-record-static-eleventh-group/README.md)
+own this adjacent-bound evidence; no Linux compiler rule was chosen by it.
+
+## Related lessons
+
 [The pointer form admitted the ninth group](px2-static-pointer-dispatch-admits-ninth-group.md);
 [nonnull global contracts did not reduce caller work](px2-nonnull-contract-does-not-reduce-caller-work.md).

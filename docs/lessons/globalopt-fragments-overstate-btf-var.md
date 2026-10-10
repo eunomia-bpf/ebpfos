@@ -1,5 +1,13 @@
 # GlobalOpt fragments can overstate BTF variable storage
 
+Splitting a source record into scalar globals can leave debug metadata that
+describes each new allocation as the entire old record. Optional BTF fallback
+can then make a successful load appear to establish independent global
+checking when it has lost the required type information.
+[2026-10-10 repair](https://github.com/eunomia-bpf/ebpfos/commit/f14d6d57b02c17c98b7d0149a946b748c0c817a6).
+
+## What happened
+
 GlobalOpt splits a C record into scalar globals while keeping debug expressions
 that identify fragments of the original record. LLVM 18's BTF emitter describes
 each VAR with that original record type, ignoring the fragment. The ELF storage
@@ -18,8 +26,7 @@ checks its scalar storage type and size, and emits a whole-variable description.
 It retains the source binding separately. Padding, overlapping unions, bitfields
 and partial fragments remain unresolved; pointers retain their original types.
 This repairs metadata without altering memory operations or verifier semantics.
-Dropping BTF would preserve the old caller-context load but lose the global
-prototype check. Guessing a scalar from storage alone would erase source types.
+The repair is [f14d6d57b](https://github.com/eunomia-bpf/ebpfos/commit/f14d6d57b02c17c98b7d0149a946b748c0c817a6).
 
 [Analysis and CSV](../../experiments/v-verifier/GLOBAL-FRAGMENT-BTF-20261010.md)
 retain the named stock success, unchanged instructions/relocations, six exact
@@ -28,8 +35,49 @@ zero differences. Whole-image acceptance remains WK's next containing run.
 Raw: `results/v-result-projections-20261010.tar.gz` (`stock/btf-load.log`,
 `stock-fixed/`, `generic-stock/`, `differential-final/`).
 
-Rule: [global_fragment_debug.h](../../tools/componentizer/component_link/global_fragment_debug.h),
+## Root cause
+
+The fragment expression described the source binding, but the BTF variable
+type still described the complete source record. The relocated DATASEC's
+8-byte allocations could not contain that 72-byte type. Libbpf's optional
+BTF fallback hid this separate failure behind a successful program load.
+[Original and corrected BTF observations](../../experiments/v-verifier/GLOBAL-FRAGMENT-BTF-20261010.csv).
+
+## Options and trade-offs
+
+- Drop BTF: small effort and preserves the recorded caller-context load, but
+  loses independent global prototype checking. It does not meet the
+  [design's typed linking and verification obligations](../design.md).
+- Guess a scalar type from allocated storage: simple, but loses the Linux
+  field's signedness, code/data pointer distinction and other source contracts.
+- Project a complete source field at its exact fragment offset: the chosen
+  C++ repair shares the parameter projection's field walk and preserves
+  source bindings separately. Conservative exclusions leave ambiguous or
+  partial storage unresolved. Metadata work costs compiler effort, while
+  the measured unchanged instructions establish no new execution cost;
+  no timing or whole-image acceptance result is inferred. Stock type checks
+  and budgets remain intact.
+
+## Decision and rule location
+
+The rule is in [global_fragment_debug.h](../../tools/componentizer/component_link/global_fragment_debug.h),
 using the same exact-field walk as parameter projection. Read the BTF log before
 crediting a load as independent global admission.
-Related: [optional BTF fallback](px2-optional-program-btf.md),
-[native register fragments](native-record-padding-and-debug-slices.md).
+The [source-field walk](../../tools/componentizer/component_link/source_fragment_type.h)
+retains the source type; the [design](../design.md) owns typed linking and
+faithful compilation. The representative execution uses a separate native
+oracle and does not execute `copy_cpu_funcs`.
+
+## Notice it early
+
+Compare BTF VAR types with relocated DATASEC allocation sizes, capture the
+BTF failure before a shared log is overwritten, and require the named global
+success before reporting independent admission. Inspect executable sections
+and relocations separately from debug metadata, as in the
+[retained controls](../../experiments/v-verifier/GLOBAL-FRAGMENT-BTF-20261010.md).
+
+## Related lessons
+
+- [Optional BTF fallback](px2-optional-program-btf.md).
+- [Native register fragments](native-record-padding-and-debug-slices.md).
+- [Diagnostic buffers have different producers](px2-verifier-log-capacity.md).
