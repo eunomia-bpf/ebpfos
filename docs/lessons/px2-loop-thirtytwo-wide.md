@@ -1,5 +1,10 @@
 # An extra count bit restored iteration and increased proof work
 
+A fixed group size does not fix the compiled loop or its proof cost. Adding one allowed count bit can cross the at-most-one-iteration boundary, restoring a backward jump and increasing stock verifier work even when machine-code size changes little.
+
+## What happened
+
+On 2026-10-10 [6c7cfcdf](https://github.com/eunomia-bpf/ebpfos/commit/6c7cfcdf) published the
 [Prototype and analysis](../../experiments/proto/loop-thirtytwo-wide/README.md),
 [eight-row CSV](../../experiments/proto/loop-thirtytwo-wide/results.csv), raw
 `results/proto-loop-thirtytwo-wide-20261010/`. LLVM 18.1.3/O2/BPF v3,
@@ -30,6 +35,16 @@ states 10/10→13/13 and reported maximum zero→one. Whole-program slots grow
 callee and caller pairs match before relocation; narrow/wide pairs differ;
 loaded callee bytes match emitted.
 
+## Root cause
+
+The wider bound permits three main iterations instead of one; optimized PHIs and an actual BPF backward jump reappear. This observed change explains why the wider control again exercises iteration. The workload, caller masks and callee bound vary together, so the counts establish neither an individual pruning decision nor the relative cost of sixteen/thirty-two groups at a common wider bound.
+
+## Options and trade-offs
+
+Keeping the narrow count is cheap but measures optional straight-line work. Widening it retains iteration and checks more defined inputs at greater proof cost. Comparing group sizes at the same wide bound would separate that question with additional fixture and KVM effort. For Linux, lowering must preserve all defined iterations and intermediate memory, fault and callback effects; narrowing a real count to recover the cheaper result would change semantics. Keeping ordinary optimization and stock limits fits [Design P2–P4 and Measurement](../design.md). Nine more JIT bytes alongside 14–51% more processed work is a fixture observation, not a runtime or verifier-time regression measurement.
+
+## Decision and rule location
+
 A fixed step-group size does not imply a fixed loop representation or proof
 cost. The extra count bit crosses the at-most-one-iteration boundary and
 adds 14–51% processed work here despite only nine extra JIT bytes. Caller
@@ -41,4 +56,12 @@ comparisons do not justify transformations of intermediate stores, faults,
 callbacks, exits or ordering in Linux loops. No product rule or WK gain
 follows. [AGENTS.md](../../AGENTS.md) and
 [design P2–P4 and Measurement](../design.md) own semantic preservation,
-unchanged stock limits and evidence scope; LS owns the lesson index.
+unchanged stock limits and evidence scope. The prototype supplies no product lowering.
+
+## Notice it early
+
+Track the source/caller masks, maximum executed count and each main-group count separately. Inspect optimized and loaded loop form after a bound changes; compare processed instructions and state counts independently of instruction/JIT size. A narrow/wide comparison needs each variant's defined native semantics.
+
+## Related lessons
+
+[Optional loop removal](px2-loop-thirtytwo.md), [sixteen-step proof-work reversal](px2-loop-sixteen.md), [global caller bounds](px2-global-loop-caller-bounds.md), [proof work repeated across calls](px2-repeated-loop-proof-work.md).

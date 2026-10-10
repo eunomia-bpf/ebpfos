@@ -192,6 +192,8 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 
 - [More grouping had diminishing proof-work returns and more total states](lessons/px2-loop-octets.md) — Eight-step grouping saved processed work while enlarging remainder code and increasing some state counts.
 - [A smaller grouped loop can require more stock verifier work](lessons/px2-loop-sixteen.md) — Sixteen-step grouping reversed the proof-work benefit for one static caller ordering.
+- [Disabling unrolling did not retain an optional one-iteration loop](lessons/px2-loop-thirtytwo.md) — Optimized IR and BPF contained no loop, so lower proof work did not establish improved loop handling.
+- [An extra count bit restored iteration and increased proof work](lessons/px2-loop-thirtytwo-wide.md) — Widening the defined count restored a backward jump and increased proof work while changing the tested range.
 
 - [Explicit page-fault disabling is a count, not an interrupt-context flag](lessons/pagefault-disable-inheritance.md) — Native and compiled read controls preserved inherited nesting while distinguishing atomic context and fault-handler state.
 - [A failed native nofault copy did not retain its initialized destination](lessons/nofault-copy-error-destination.md) — The actual error path invalidated an oracle borrowed from a hand-written MOV.
@@ -775,6 +777,7 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 - [Another round’s cleanup deleted reused guest scratch](lessons/experiment-scratch-ownership.md) — New admission and composition files needed their own cleanup ownership.
 - [Kernel callback signature propagation](lessons/kernel-callback-signature.md) — Update every implementation and forwarding caller before measuring a coherent build.
 - [A frozen compiler build omitted headers and flattened their paths](lessons/frozen-compiler-header-layout.md) — Cold builds and poisoned reused directories exposed missing dependencies and include precedence.
+- [A partial compiler snapshot mixed two copies of its headers](lessons/partial-source-snapshot-mixed-headers.md) — Relative includes escaped an archived subdirectory and bypassed header identity guards.
 - [A retained encoder loaded an older shared library](lessons/frozen-tool-shared-library-drift.md) — The executable alone did not retain the patched BTF encoder implementation.
 - [A patch command skipped the ignored private source tree](lessons/patch-ignored-source-snapshot.md) — Successful invocation did not modify the encoder or kernel fixture source.
 - [The persistent vmlinux no longer matched the saved image](lessons/changed-vmlinux.md) — A changed ELF could not redefine the canonical function denominator.
