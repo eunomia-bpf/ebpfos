@@ -34,6 +34,8 @@ The [private-frames review](history/2026-10-10-lessons-private-frames-followup.m
 
 ## Compilation and lifting
 
+- [Repairing reachability invented a scalar in a live pointer register](lessons/cfg-repair-fabricated-pointer-register.md) — New paths need actual values and pointer/spill facts, not invented numeric initialization.
+- [Instruction order missed cycles with multiple entries](lessons/instruction-order-missed-irreducible-cycles.md) — A complete CFG describes cycles; graph recognition alone does not prove source termination.
 - [A linear instruction scan confused register survival with code order](lessons/linear-scan-confused-register-survival.md) — A disjoint exiting clobber concealed valid value flow; reaching paths and fresh definitions needed CFG analysis.
 - [Copy bounds and word width did not establish the whole memory contract](lessons/copy-bounds-versus-memory-contract.md) — LLVM intrinsic restoration retained the source copy relation; a bounded pointer-copy self-check supplied no general lifetime or closure proof.
 - [A stack byval argument was bound as a GP register](lessons/asm-stack-byval-register-slots.md) — An aggregate stack argument did not consume a scalar register slot, so unsupported attributes had to remain explicit.

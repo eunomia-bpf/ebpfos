@@ -1,0 +1,27 @@
+# Repairing reachability invented a scalar in a live pointer register
+
+Making every instruction reachable is not enough to preserve a program: a new path must receive the source values, pointer kinds and initialized stack contents its instructions require. The old traversal projection repaired a missing path by inventing zero in a register later used as a pointer. [Recorded failure and repair](https://github.com/eunomia-bpf/ebpfos/commit/9e72395d2270c41795358acf410047bedecfbf5a).
+
+## What happened
+
+The whole [September 5 TODO](https://github.com/eunomia-bpf/ebpfos/blob/9e72395d2270c41795358acf410047bedecfbf5a/docs/implementation.md) attributes a prior failure to `results/upstream-jit-busybox-compiler-20260904-terminal-unconditional-traversal-v44/`: invented `mov64 imm r9, 0` at instruction 130805 preceded `R9 invalid mem access 'scalar'` at 130870. This audit has the contemporary attribution, not an independently recovered v44 serial log. The deleted source in [9e72395d](https://github.com/eunomia-bpf/ebpfos/commit/9e72395d2270c41795358acf410047bedecfbf5a) shows why: after cutting loop edges, its forward-bridge repair replaced a forward jump with a zero immediate move when the next move read an unavailable register. That initialized a register numerically without retaining its source pointer.
+
+The September 5 replacement changed only jump/exit words and retargeted an existing forward jump only when the landing instruction's modeled reads were initialized in the original CFG. Added host controls retain a rotated loop's pointer spill before its reload; a separate negative fixture refuses a scalar-offset projection of the frame-pointer cursor at `fp-64`. Missing spill, wrong slot and clobbered-slot cases lose the described lineage. These are inspected assertions, not newly executed controls; initialized-register membership still does not establish complete pointee authority or all stack/edge facts. [Whole repair and fixtures](https://github.com/eunomia-bpf/ebpfos/commit/9e72395d2270c41795358acf410047bedecfbf5a).
+
+The attributed four-vCPU KVM v48 retry then reached the 1,000,001-instruction analysis limit rather than the earlier scalar rejection. Its [identity](https://github.com/eunomia-bpf/ebpfos/blob/9e72395d2270c41795358acf410047bedecfbf5a/results/upstream-jit-busybox-compiler-20260905-scc-traversal-v48/identity.txt) names parent `9c54d717` dirty, kernel `b9f21ad1` clean and donor-assisted compilation; [status](https://github.com/eunomia-bpf/ebpfos/blob/9e72395d2270c41795358acf410047bedecfbf5a/results/upstream-jit-busybox-compiler-20260905-scc-traversal-v48/status.txt) remains failed. This modified-kernel compiler run is no unchanged-stock whole-source admission or BusyBox execution. Raw: `results/upstream-jit-busybox-compiler-20260905-scc-traversal-v48/`.
+
+## Root cause
+
+The bridge confused a defined scalar with the source value required at a newly reachable pointer use. Edge changes also changed which definitions and spills reached instructions. Inference: reachability and simple register initialization were treated as stronger value/authority facts than they supplied. This differs from a disjoint-clobber [survival search](linear-scan-confused-register-survival.md) and an [alias transfer after an actual overwrite](overwritten-register-kept-pointer-alias.md). [Deleted bridge and replacement](https://github.com/eunomia-bpf/ebpfos/commit/9e72395d2270c41795358acf410047bedecfbf5a).
+
+## Options and trade-offs
+
+Inventing zero is cheap and satisfies numeric initialization, but changes Linux values and loses pointer capability. Pure control-flow retargeting avoided this observed register write at graph-analysis effort, yet still removed real repeated work and retained future native-restoration obligations. Refusing a transformation keeps the failure honest while leaving the function unsupported. Today's C++ LLVM lowering must preserve reaching SSA values, memory definitions, pointer/lifetime facts and every source effect before code generation; lawful compiled continuations cost state transport and re-entry. The retired Python projection is excluded by [Design P2–P4 and Execution](../design.md); stock verification remains authoritative. No performance comparison was measured by this repair. [Source choices](https://github.com/eunomia-bpf/ebpfos/commit/9e72395d2270c41795358acf410047bedecfbf5a), [projection limitation](verified-executed-program-divergence.md).
+
+## Decision and rule location
+
+The invented-register repair was deleted in its historical scope; the projection route was later retired. [AGENTS.md Safety invariant](../../AGENTS.md) and [Design Compilation/Verification](../design.md) own faithful source lowering and unchanged checks. Full traversal values, effects and typed continuation transport remain **open**; v48 supplied a later rejection, not completion. [Historical scope](https://github.com/eunomia-bpf/ebpfos/blob/9e72395d2270c41795358acf410047bedecfbf5a/docs/implementation.md).
+
+## Notice it early
+
+For every changed edge, trace the actual definition, pointer kind and spill reaching each use. Include a rotated loop whose entry initializes and spills the cursor after a forward jump, plus wrong/missing/clobbered slots. Look for new immediate moves introduced solely to make code reachable. Separately check that later iterations and source effects remain present; pure jumps can still change behavior. [Retained controls](https://github.com/eunomia-bpf/ebpfos/commit/9e72395d2270c41795358acf410047bedecfbf5a).
