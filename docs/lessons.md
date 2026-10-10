@@ -330,6 +330,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [A fixed header count rejected the compiler's complete catalog](lessons/catalog-header-count-assumption.md) — An obsolete eleven-header assertion failed while the C++ emitter produced twenty-two checked descriptions.
 - [CTest knew test names before their executables existed](lessons/ctest-registration-versus-built-tests.md) — CTest registration can describe tests that were never built or were invoked from the wrong build directory.
 - [A retained artifact path exceeded the UNIX socket name budget](lessons/unix-socket-path-budget.md) — A build or result path valid as a filesystem pathname can exceed the smaller pathname budget for an AF_UNIX socket.
 - [The watcher missed sources already included in the compiler build](lessons/compiler-watcher-input-omission.md) — Ownership code outside the watched directory never reached the correctly keyed build cache after changing.
@@ -424,6 +425,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Process
 
+- [The parent branch name was not the kernel submodule's ref](lessons/submodule-upstream-ref.md) — Publishing the pinned kernel required its existing upstream rather than the parent's branch name.
 - [Existing component interfaces were mistaken for the research gap](lessons/novelty-from-interface-or-execution-format.md) — A typed component interface or a change of execution format does not establish a new live operating-system replacement result.
 - [Project prompts stopped already-authorized implementation](lessons/artificial-authorization-stops.md) — A prompt or skill can impose coordinator-only roles, repeated preflights or blanket dirty-tree stops after the operator has authorized useful work.
 - [Supervisor activity and retry timing did not track real work](lessons/automation-activity-and-retry.md) — A supervisor can launch competing work from stale process evidence or postpone an authorized continuation because its retry clock starts at the wrong event.
