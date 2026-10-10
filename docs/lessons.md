@@ -1,5 +1,7 @@
 # Lessons
 
+[Unused context metadata names invalidated unit hashes](lessons/context-metadata-kind-cache-invalidation.md): identical printed `to_ratio` IR had different bitcode kind tables; the active full compiler checkpoint records zero original input-hash matches.
+
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
 The [machine-extents, record-fields and loop-work review](history/2026-10-10-lessons-word-and-record-followup.md) extends source coverage through `556ebcd4`, adds two traps, completes five records including two explicit later-publication supplements, updates three related lessons and restores five existing-file index lines by hand; its CSV and compressed checks preserve those boundaries. The [preceding compiler-rewrite/fault-reentry review](history/2026-10-10-lessons-relay-and-reentry-followup.md) retains its `4f9da7aa` scope.

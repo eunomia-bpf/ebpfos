@@ -1,0 +1,9 @@
+# Unused context metadata names invalidated every unit hash
+
+The October 10 [canonical compiler checkpoint and CSV](../history/wk-runs/wk-20261010T110731Z-compiler-checkpoint.md) found zero matching bitcode input hashes among 20,965 original functions, despite identical canonical inputs. All 21,293 original/auxiliary terminal compilation results missed; the clock through compilation was 2,319.239 seconds. Multiple prepared-image/compiler changes prevent attribution of all misses to one cause.
+
+One saved sample isolates a serialization difference: old/new `to_ratio` bitcode is 5,044/4,968 bytes, but LLVM 18.1.3 prints identical complete IR. `results/wk-20261010T110731Z/compiler-checkpoint/` retains both textual outputs and analyzer dumps. The metadata-kind block includes names registered in the source LLVMContext even when this extracted unit does not use them. Removing two unrelated source-image registrations shifts that block and downstream bitcode offsets. A hash of actual bytes correctly misses; a source-body label would hide real changes elsewhere.
+
+The observed trap is assuming that standalone bitcode contains only its unit's registered metadata names. Reusing the source context during cloning carries unrelated registrations into serialization. A fresh context populated from the complete unit's LLVM assembly can omit unused names while retaining actual attachments, source ABI/debug contracts, globals, attributes and use-list order. This needs faithful round-trip and actual-input controls; dropping used metadata or changing cache keys without changing compiler input would be inappropriate.
+
+[Design P9](../design.md) owns content-addressed compilation and unchanged-result reuse. [AGENTS.md](../../AGENTS.md) owns honest execution claims and verifier invariants. This finding changes no verifier rule or budget and supplies no new admission or completed changed-rule timing.

@@ -1,0 +1,73 @@
+scope,metric,function,previous,current,detail
+completed compile phase,compiled_originals,,13885,13896,stock verification and closure pending
+completed compile phase,auxiliary_total,,355,328,stock verification and closure pending
+completed compile phase,compiled_auxiliary,,226,201,stock verification and closure pending
+completed compile phase,original_denominator,,20965,20965,stock verification and closure pending
+completed compile phase,inventory_total,,21320,21293,stock verification and closure pending
+completed compile phase,original_input_hash_matches,,,0,stock verification and closure pending
+completed compile phase,cache_elapsed_seconds,,,2319.2385358270258,stock verification and closure pending
+compile gained,compiled,__vmalloc_node_noprof,0,1,compiled; 
+compile gained,compiled,alloc_workqueue_noprof,0,1,compiled; 
+compile gained,compiled,cpu_device_create,0,1,compiled; 
+compile gained,compiled,devm_alloc_workqueue_noprof,0,1,compiled; 
+compile gained,compiled,devm_kasprintf,0,1,compiled; 
+compile gained,compiled,dynamic_dname,0,1,compiled; 
+compile gained,compiled,irq_domain_set_info,0,1,compiled; 
+compile gained,compiled,kasprintf,0,1,compiled; 
+compile gained,compiled,kthread_create_on_node,0,1,compiled; 
+compile gained,compiled,kthread_create_worker_on_node,0,1,compiled; 
+compile gained,compiled,logfc,0,1,compiled; 
+compile gained,compiled,nbcon_kthread_create,0,1,compiled; 
+compile gained,compiled,shmem_fill_super,0,1,compiled; 
+compile gained,compiled,shrinker_alloc,0,1,compiled; 
+compile lost,compiled,chr_dev_init,1,0,"codegen; error: kernel-src/drivers/char/mem.c:784:3: in function chr_dev_init i32 (): 0x593cf3534f20: i64 = GlobalAddress<ptr @device_create> 0, kernel-src/drivers/char/mem.c:784:3 too many arguments"
+compile lost,compiled,unix98_pty_init,1,0,"codegen; error: kernel-src/drivers/tty/pty.c:910:2: in function unix98_pty_init void (): 0x5ea5650ca1c0: i64 = GlobalAddress<ptr @device_create> 0, kernel-src/drivers/tty/pty.c:910:2 too many arguments"
+compile lost,compiled,vcs_init,1,0,"codegen; error: kernel-src/drivers/tty/vt/vc_screen.c:800:2: in function vcs_init i32 (): 0x5fd7da9cfc10: i64 = GlobalAddress<ptr @device_create> 0, kernel-src/drivers/tty/vt/vc_screen.c:800:2 too many arguments"
+compile cache operation,build/abi.so_executed,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/cttz.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/returns.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/induction.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/sections.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/memory.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/subprograms.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/fences.so_executed,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/bounds.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/arg-packets.so_executed,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/clamp.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/types.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/loop-counts.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/kop-bindings.so_executed,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/assembly.so_executed,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/bindings.so_executed,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/offsets.so_executed,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/scaled.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/roundtrips.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/identities.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/rounded.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/tables.so_executed,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/wide-integers.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/scalar-switches.so_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/asm-files.so_executed,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/units_executed,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/loader_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/driver_reused,,,1,actual operations; metrics frozen before preparation
+compile cache operation,build/linker_executed,,,1,actual operations; metrics frozen before preparation
+compile cache operation,image/assembly_executed,,,1,actual operations; metrics frozen before preparation
+compile cache operation,image/bindings_executed,,,1,actual operations; metrics frozen before preparation
+compile cache operation,image/prepare_executed,,,1,actual operations; metrics frozen before preparation
+compile cache operation,function_result_executed,,,21293,actual operations; metrics frozen before preparation
+compile cache operation,lower/idioms_executed,,,21293,actual operations; metrics frozen before preparation
+compile cache operation,lower/assembly_executed,,,21293,actual operations; metrics frozen before preparation
+compile cache operation,lower/optimize_executed,,,21293,actual operations; metrics frozen before preparation
+compile cache operation,lower/types_executed,,,21293,actual operations; metrics frozen before preparation
+compile cache operation,lower/assembly-requirements_executed,,,19076,actual operations; metrics frozen before preparation
+compile cache operation,lower/codegen_executed,,,14389,actual operations; metrics frozen before preparation
+compile cache operation,extraction_executed,,,1,actual operations; metrics frozen before preparation
+observed input-unit difference,function,to_ratio,,to_ratio,"exact cached blobs, LLVM 18 disassembler/analyzer; unused context metadata registrations differ"
+observed input-unit difference,old_hash,to_ratio,,71d9f218d882a39e155243258e21dddfebe8f027efd3cd555547fb796ede639b,"exact cached blobs, LLVM 18 disassembler/analyzer; unused context metadata registrations differ"
+observed input-unit difference,new_hash,to_ratio,,53051a2aac3292891fb45dbb9bb1e9066c7150faaecf428a37349f33a66c807f,"exact cached blobs, LLVM 18 disassembler/analyzer; unused context metadata registrations differ"
+observed input-unit difference,old_bytes,to_ratio,,5044,"exact cached blobs, LLVM 18 disassembler/analyzer; unused context metadata registrations differ"
+observed input-unit difference,new_bytes,to_ratio,,4968,"exact cached blobs, LLVM 18 disassembler/analyzer; unused context metadata registrations differ"
+observed input-unit difference,printed_ir_identical,to_ratio,,True,"exact cached blobs, LLVM 18 disassembler/analyzer; unused context metadata registrations differ"
+observed input-unit difference,printed_ir_sha256,to_ratio,,30203a110e7e8b35b2a1d19d61ff7ba9cef9f7467d6bc9778c8ffb5ab01fd5d2,"exact cached blobs, LLVM 18 disassembler/analyzer; unused context metadata registrations differ"
+host checkpoint extraction,elapsed_seconds,,,7.20749494060874,saved reads + LLVM disassembly/analyzer; no compiler passes or KVM loads
