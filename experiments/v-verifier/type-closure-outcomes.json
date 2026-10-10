@@ -716,7 +716,7 @@
       "state_rows": 2048,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-dynptr-views-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-dynptr-views-2d3e88d-20261007.tar.gz.md",
       "canonical_admission_evidence": "docs/history/data/v-dynptr-views-canonical-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
