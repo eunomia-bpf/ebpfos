@@ -35,6 +35,7 @@ current-image identity. Exact fixture-table comparison also matches
 
 ## Retention
 
-All eight table-schema holds are resolved. Raw remains until this analysis
-and every companion CSV are pushed. Earlier positional observations remain
-alongside the named recovery.
+DA retired the raw after this analysis and every companion CSV were pushed
+(`a94375c7`), as recorded in [INDEX](INDEX.md). Historical paths identify the
+original run. Named schema recovery resolves the earlier positional holds.
+No new execution is claimed.
