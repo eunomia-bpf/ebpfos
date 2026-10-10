@@ -28,6 +28,8 @@ retained, and the execution/report distinction remains unchanged.
 
 An independent 2026-10-03 shutdown defect in [10930374](https://github.com/eunomia-bpf/ebpfos/commit/10930374) powered off a `-no-reboot` guest while its serial tty still held the final log bytes. The dummy-network seed 1234/800 falsely failed 4/8 runs; a one-second drain produced 0/8 failures in that bounded check. The [differential STATUS](../history/toolchain-before-end-state/difftest/STATUS.md) retains the three-seed rerun names. This diagnosis is transport truncation, not a verifier failure or a theorem that a fixed delay always drains serial output. Complete framed output or an acknowledged drain is stronger than assuming a short log or timing delay will suffice.
 
+The 2026-08-17 [signed recovery review](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/signed-file-recovery-20260817/result-review.md) preserves a guest that completed assertions while stack-depth printk split the retirement marker. [9337b5fa](https://github.com/eunomia-bpf/ebpfos/commit/9337b5fa) moved that marker after cleanup; the next signed/control runs retained intact evidence. On 09-20 [f828df20](https://github.com/eunomia-bpf/ebpfos/commit/f828df20) also records reboot splitting compiler_exit=0 during console drain. These were evidence-transport failures, not provider rejection or proof that a successful guest had failed semantically.
+
 ## Root cause
 
 The transport lost or interleaved evidence after or during a real load. Inference: failure to observe a complete record was confused with a semantic verdict.
