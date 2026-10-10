@@ -1,0 +1,2184 @@
+kind,arm,metric,value,units,start,shard
+reader,pilot-actual,rc,0,exit code,0,0
+reader,pilot-actual,emitted,128,functions,0,0
+reader,pilot-actual,reader_seconds,19.449518312700093,seconds,0,0
+reader,pilot-actual,peak_rss_kib,867764,KiB,0,0
+reader,pilot-actual,user_seconds,18.99075,seconds,0,0
+reader,pilot-actual,system_seconds,0.45398299999999997,seconds,0,0
+reader,pilot-actual,all_bytes_match,True,boolean,0,0
+reader,old-subset,rc,0,exit code,0,0
+reader,old-subset,emitted,32,functions,0,0
+reader,old-subset,reader_seconds,22.385654880665243,seconds,0,0
+reader,old-subset,peak_rss_kib,711204,KiB,0,0
+reader,old-subset,user_seconds,12.946164,seconds,0,0
+reader,old-subset,system_seconds,0.5343669999999999,seconds,0,0
+reader,old-subset,all_bytes_match,True,boolean,0,0
+reader,old-subset,rc,0,exit code,0,1
+reader,old-subset,emitted,32,functions,0,1
+reader,old-subset,reader_seconds,17.22076033335179,seconds,0,1
+reader,old-subset,peak_rss_kib,754984,KiB,0,1
+reader,old-subset,user_seconds,12.357885,seconds,0,1
+reader,old-subset,system_seconds,0.6368199999999999,seconds,0,1
+reader,old-subset,all_bytes_match,True,boolean,0,1
+reader,old-subset,rc,0,exit code,0,10
+reader,old-subset,emitted,32,functions,0,10
+reader,old-subset,reader_seconds,17.09699639864266,seconds,0,10
+reader,old-subset,peak_rss_kib,750976,KiB,0,10
+reader,old-subset,user_seconds,11.891256,seconds,0,10
+reader,old-subset,system_seconds,0.6122,seconds,0,10
+reader,old-subset,all_bytes_match,True,boolean,0,10
+reader,old-subset,rc,0,exit code,0,11
+reader,old-subset,emitted,32,functions,0,11
+reader,old-subset,reader_seconds,19.825636306777596,seconds,0,11
+reader,old-subset,peak_rss_kib,705600,KiB,0,11
+reader,old-subset,user_seconds,11.644197,seconds,0,11
+reader,old-subset,system_seconds,0.49893499999999996,seconds,0,11
+reader,old-subset,all_bytes_match,True,boolean,0,11
+reader,old-subset,rc,0,exit code,0,12
+reader,old-subset,emitted,32,functions,0,12
+reader,old-subset,reader_seconds,28.94000202883035,seconds,0,12
+reader,old-subset,peak_rss_kib,691144,KiB,0,12
+reader,old-subset,user_seconds,12.632895,seconds,0,12
+reader,old-subset,system_seconds,0.585885,seconds,0,12
+reader,old-subset,all_bytes_match,True,boolean,0,12
+reader,old-subset,rc,0,exit code,0,13
+reader,old-subset,emitted,32,functions,0,13
+reader,old-subset,reader_seconds,24.623062026686966,seconds,0,13
+reader,old-subset,peak_rss_kib,714868,KiB,0,13
+reader,old-subset,user_seconds,12.461113,seconds,0,13
+reader,old-subset,system_seconds,0.520524,seconds,0,13
+reader,old-subset,all_bytes_match,True,boolean,0,13
+reader,old-subset,rc,0,exit code,0,14
+reader,old-subset,emitted,32,functions,0,14
+reader,old-subset,reader_seconds,17.766590036451817,seconds,0,14
+reader,old-subset,peak_rss_kib,702636,KiB,0,14
+reader,old-subset,user_seconds,11.068069,seconds,0,14
+reader,old-subset,system_seconds,0.523098,seconds,0,14
+reader,old-subset,all_bytes_match,True,boolean,0,14
+reader,old-subset,rc,0,exit code,0,15
+reader,old-subset,emitted,32,functions,0,15
+reader,old-subset,reader_seconds,27.428894360549748,seconds,0,15
+reader,old-subset,peak_rss_kib,709916,KiB,0,15
+reader,old-subset,user_seconds,13.782772,seconds,0,15
+reader,old-subset,system_seconds,0.542609,seconds,0,15
+reader,old-subset,all_bytes_match,True,boolean,0,15
+reader,old-subset,rc,0,exit code,0,2
+reader,old-subset,emitted,32,functions,0,2
+reader,old-subset,reader_seconds,27.18483566492796,seconds,0,2
+reader,old-subset,peak_rss_kib,724636,KiB,0,2
+reader,old-subset,user_seconds,14.819922,seconds,0,2
+reader,old-subset,system_seconds,0.6602439999999999,seconds,0,2
+reader,old-subset,all_bytes_match,True,boolean,0,2
+reader,old-subset,rc,0,exit code,0,3
+reader,old-subset,emitted,32,functions,0,3
+reader,old-subset,reader_seconds,18.381158999167383,seconds,0,3
+reader,old-subset,peak_rss_kib,702668,KiB,0,3
+reader,old-subset,user_seconds,11.851244,seconds,0,3
+reader,old-subset,system_seconds,0.537029,seconds,0,3
+reader,old-subset,all_bytes_match,True,boolean,0,3
+reader,old-subset,rc,0,exit code,0,4
+reader,old-subset,emitted,32,functions,0,4
+reader,old-subset,reader_seconds,19.308996009640396,seconds,0,4
+reader,old-subset,peak_rss_kib,716972,KiB,0,4
+reader,old-subset,user_seconds,11.909126,seconds,0,4
+reader,old-subset,system_seconds,0.517107,seconds,0,4
+reader,old-subset,all_bytes_match,True,boolean,0,4
+reader,old-subset,rc,0,exit code,0,5
+reader,old-subset,emitted,32,functions,0,5
+reader,old-subset,reader_seconds,20.29606453049928,seconds,0,5
+reader,old-subset,peak_rss_kib,731940,KiB,0,5
+reader,old-subset,user_seconds,13.058477,seconds,0,5
+reader,old-subset,system_seconds,0.587233,seconds,0,5
+reader,old-subset,all_bytes_match,True,boolean,0,5
+reader,old-subset,rc,0,exit code,0,6
+reader,old-subset,emitted,32,functions,0,6
+reader,old-subset,reader_seconds,17.45817352645099,seconds,0,6
+reader,old-subset,peak_rss_kib,716920,KiB,0,6
+reader,old-subset,user_seconds,11.402029,seconds,0,6
+reader,old-subset,system_seconds,0.5228539999999999,seconds,0,6
+reader,old-subset,all_bytes_match,True,boolean,0,6
+reader,old-subset,rc,0,exit code,0,7
+reader,old-subset,emitted,32,functions,0,7
+reader,old-subset,reader_seconds,16.380215231329203,seconds,0,7
+reader,old-subset,peak_rss_kib,711364,KiB,0,7
+reader,old-subset,user_seconds,12.051793,seconds,0,7
+reader,old-subset,system_seconds,0.56084,seconds,0,7
+reader,old-subset,all_bytes_match,True,boolean,0,7
+reader,old-subset,rc,0,exit code,0,8
+reader,old-subset,emitted,32,functions,0,8
+reader,old-subset,reader_seconds,12.206150324083865,seconds,0,8
+reader,old-subset,peak_rss_kib,692400,KiB,0,8
+reader,old-subset,user_seconds,10.329141,seconds,0,8
+reader,old-subset,system_seconds,0.51572,seconds,0,8
+reader,old-subset,all_bytes_match,True,boolean,0,8
+reader,old-subset,rc,0,exit code,0,9
+reader,old-subset,emitted,32,functions,0,9
+reader,old-subset,reader_seconds,19.65956194512546,seconds,0,9
+reader,old-subset,peak_rss_kib,726860,KiB,0,9
+reader,old-subset,user_seconds,12.348661,seconds,0,9
+reader,old-subset,system_seconds,0.5428299999999999,seconds,0,9
+reader,old-subset,all_bytes_match,True,boolean,0,9
+reader,old-subset,rc,0,exit code,1024,0
+reader,old-subset,emitted,32,functions,1024,0
+reader,old-subset,reader_seconds,23.378002732992172,seconds,1024,0
+reader,old-subset,peak_rss_kib,731588,KiB,1024,0
+reader,old-subset,user_seconds,11.909801999999999,seconds,1024,0
+reader,old-subset,system_seconds,0.573093,seconds,1024,0
+reader,old-subset,all_bytes_match,True,boolean,1024,0
+reader,old-subset,rc,0,exit code,1024,1
+reader,old-subset,emitted,32,functions,1024,1
+reader,old-subset,reader_seconds,18.619810382835567,seconds,1024,1
+reader,old-subset,peak_rss_kib,741724,KiB,1024,1
+reader,old-subset,user_seconds,12.888954,seconds,1024,1
+reader,old-subset,system_seconds,0.571094,seconds,1024,1
+reader,old-subset,all_bytes_match,True,boolean,1024,1
+reader,old-subset,rc,0,exit code,1024,10
+reader,old-subset,emitted,32,functions,1024,10
+reader,old-subset,reader_seconds,20.424190195277333,seconds,1024,10
+reader,old-subset,peak_rss_kib,754164,KiB,1024,10
+reader,old-subset,user_seconds,13.304821,seconds,1024,10
+reader,old-subset,system_seconds,0.586375,seconds,1024,10
+reader,old-subset,all_bytes_match,True,boolean,1024,10
+reader,old-subset,rc,0,exit code,1024,11
+reader,old-subset,emitted,32,functions,1024,11
+reader,old-subset,reader_seconds,20.030839738436043,seconds,1024,11
+reader,old-subset,peak_rss_kib,736828,KiB,1024,11
+reader,old-subset,user_seconds,12.66836,seconds,1024,11
+reader,old-subset,system_seconds,0.558083,seconds,1024,11
+reader,old-subset,all_bytes_match,True,boolean,1024,11
+reader,old-subset,rc,0,exit code,1024,12
+reader,old-subset,emitted,32,functions,1024,12
+reader,old-subset,reader_seconds,19.67449891101569,seconds,1024,12
+reader,old-subset,peak_rss_kib,738760,KiB,1024,12
+reader,old-subset,user_seconds,11.429162999999999,seconds,1024,12
+reader,old-subset,system_seconds,0.495106,seconds,1024,12
+reader,old-subset,all_bytes_match,True,boolean,1024,12
+reader,old-subset,rc,0,exit code,1024,13
+reader,old-subset,emitted,32,functions,1024,13
+reader,old-subset,reader_seconds,16.864126150496304,seconds,1024,13
+reader,old-subset,peak_rss_kib,706008,KiB,1024,13
+reader,old-subset,user_seconds,10.89716,seconds,1024,13
+reader,old-subset,system_seconds,0.48025399999999996,seconds,1024,13
+reader,old-subset,all_bytes_match,True,boolean,1024,13
+reader,old-subset,rc,0,exit code,1024,14
+reader,old-subset,emitted,32,functions,1024,14
+reader,old-subset,reader_seconds,19.83166495524347,seconds,1024,14
+reader,old-subset,peak_rss_kib,691124,KiB,1024,14
+reader,old-subset,user_seconds,10.15998,seconds,1024,14
+reader,old-subset,system_seconds,0.48227699999999996,seconds,1024,14
+reader,old-subset,all_bytes_match,True,boolean,1024,14
+reader,old-subset,rc,0,exit code,1024,15
+reader,old-subset,emitted,32,functions,1024,15
+reader,old-subset,reader_seconds,20.286608478985727,seconds,1024,15
+reader,old-subset,peak_rss_kib,718760,KiB,1024,15
+reader,old-subset,user_seconds,11.681633,seconds,1024,15
+reader,old-subset,system_seconds,0.47324499999999997,seconds,1024,15
+reader,old-subset,all_bytes_match,True,boolean,1024,15
+reader,old-subset,rc,0,exit code,1024,2
+reader,old-subset,emitted,32,functions,1024,2
+reader,old-subset,reader_seconds,15.6609096666798,seconds,1024,2
+reader,old-subset,peak_rss_kib,724892,KiB,1024,2
+reader,old-subset,user_seconds,11.100432,seconds,1024,2
+reader,old-subset,system_seconds,0.512366,seconds,1024,2
+reader,old-subset,all_bytes_match,True,boolean,1024,2
+reader,old-subset,rc,0,exit code,1024,3
+reader,old-subset,emitted,32,functions,1024,3
+reader,old-subset,reader_seconds,22.134165118448436,seconds,1024,3
+reader,old-subset,peak_rss_kib,754724,KiB,1024,3
+reader,old-subset,user_seconds,13.810975,seconds,1024,3
+reader,old-subset,system_seconds,0.54679,seconds,1024,3
+reader,old-subset,all_bytes_match,True,boolean,1024,3
+reader,old-subset,rc,0,exit code,1024,4
+reader,old-subset,emitted,32,functions,1024,4
+reader,old-subset,reader_seconds,19.941070065833628,seconds,1024,4
+reader,old-subset,peak_rss_kib,711960,KiB,1024,4
+reader,old-subset,user_seconds,11.788271,seconds,1024,4
+reader,old-subset,system_seconds,0.488467,seconds,1024,4
+reader,old-subset,all_bytes_match,True,boolean,1024,4
+reader,old-subset,rc,0,exit code,1024,5
+reader,old-subset,emitted,32,functions,1024,5
+reader,old-subset,reader_seconds,16.276818779297173,seconds,1024,5
+reader,old-subset,peak_rss_kib,754804,KiB,1024,5
+reader,old-subset,user_seconds,12.944979,seconds,1024,5
+reader,old-subset,system_seconds,0.522897,seconds,1024,5
+reader,old-subset,all_bytes_match,True,boolean,1024,5
+reader,old-subset,rc,0,exit code,1024,6
+reader,old-subset,emitted,32,functions,1024,6
+reader,old-subset,reader_seconds,22.742014073766768,seconds,1024,6
+reader,old-subset,peak_rss_kib,699532,KiB,1024,6
+reader,old-subset,user_seconds,11.007797,seconds,1024,6
+reader,old-subset,system_seconds,0.512664,seconds,1024,6
+reader,old-subset,all_bytes_match,True,boolean,1024,6
+reader,old-subset,rc,0,exit code,1024,7
+reader,old-subset,emitted,32,functions,1024,7
+reader,old-subset,reader_seconds,20.08122440520674,seconds,1024,7
+reader,old-subset,peak_rss_kib,715736,KiB,1024,7
+reader,old-subset,user_seconds,12.292707,seconds,1024,7
+reader,old-subset,system_seconds,0.5095069999999999,seconds,1024,7
+reader,old-subset,all_bytes_match,True,boolean,1024,7
+reader,old-subset,rc,0,exit code,1024,8
+reader,old-subset,emitted,32,functions,1024,8
+reader,old-subset,reader_seconds,25.462102220393717,seconds,1024,8
+reader,old-subset,peak_rss_kib,709468,KiB,1024,8
+reader,old-subset,user_seconds,12.031473,seconds,1024,8
+reader,old-subset,system_seconds,0.516072,seconds,1024,8
+reader,old-subset,all_bytes_match,True,boolean,1024,8
+reader,old-subset,rc,0,exit code,1024,9
+reader,old-subset,emitted,32,functions,1024,9
+reader,old-subset,reader_seconds,17.95960131380707,seconds,1024,9
+reader,old-subset,peak_rss_kib,713868,KiB,1024,9
+reader,old-subset,user_seconds,11.530156,seconds,1024,9
+reader,old-subset,system_seconds,0.469118,seconds,1024,9
+reader,old-subset,all_bytes_match,True,boolean,1024,9
+reader,old-subset,rc,0,exit code,1536,0
+reader,old-subset,emitted,32,functions,1536,0
+reader,old-subset,reader_seconds,18.860741982236505,seconds,1536,0
+reader,old-subset,peak_rss_kib,701372,KiB,1536,0
+reader,old-subset,user_seconds,11.112289,seconds,1536,0
+reader,old-subset,system_seconds,0.546442,seconds,1536,0
+reader,old-subset,all_bytes_match,True,boolean,1536,0
+reader,old-subset,rc,0,exit code,1536,1
+reader,old-subset,emitted,32,functions,1536,1
+reader,old-subset,reader_seconds,13.839017554186285,seconds,1536,1
+reader,old-subset,peak_rss_kib,690752,KiB,1536,1
+reader,old-subset,user_seconds,9.47792,seconds,1536,1
+reader,old-subset,system_seconds,0.498386,seconds,1536,1
+reader,old-subset,all_bytes_match,True,boolean,1536,1
+reader,old-subset,rc,0,exit code,1536,10
+reader,old-subset,emitted,32,functions,1536,10
+reader,old-subset,reader_seconds,21.28059204015881,seconds,1536,10
+reader,old-subset,peak_rss_kib,692264,KiB,1536,10
+reader,old-subset,user_seconds,10.223449,seconds,1536,10
+reader,old-subset,system_seconds,0.519108,seconds,1536,10
+reader,old-subset,all_bytes_match,True,boolean,1536,10
+reader,old-subset,rc,0,exit code,1536,11
+reader,old-subset,emitted,32,functions,1536,11
+reader,old-subset,reader_seconds,12.57522423285991,seconds,1536,11
+reader,old-subset,peak_rss_kib,682828,KiB,1536,11
+reader,old-subset,user_seconds,8.993112,seconds,1536,11
+reader,old-subset,system_seconds,0.458196,seconds,1536,11
+reader,old-subset,all_bytes_match,True,boolean,1536,11
+reader,old-subset,rc,0,exit code,1536,12
+reader,old-subset,emitted,32,functions,1536,12
+reader,old-subset,reader_seconds,19.414335342124104,seconds,1536,12
+reader,old-subset,peak_rss_kib,693360,KiB,1536,12
+reader,old-subset,user_seconds,9.939071,seconds,1536,12
+reader,old-subset,system_seconds,0.5025499999999999,seconds,1536,12
+reader,old-subset,all_bytes_match,True,boolean,1536,12
+reader,old-subset,rc,0,exit code,1536,13
+reader,old-subset,emitted,32,functions,1536,13
+reader,old-subset,reader_seconds,20.02875506877899,seconds,1536,13
+reader,old-subset,peak_rss_kib,689928,KiB,1536,13
+reader,old-subset,user_seconds,10.123601,seconds,1536,13
+reader,old-subset,system_seconds,0.498409,seconds,1536,13
+reader,old-subset,all_bytes_match,True,boolean,1536,13
+reader,old-subset,rc,0,exit code,1536,14
+reader,old-subset,emitted,32,functions,1536,14
+reader,old-subset,reader_seconds,25.068114209920168,seconds,1536,14
+reader,old-subset,peak_rss_kib,706784,KiB,1536,14
+reader,old-subset,user_seconds,11.734368,seconds,1536,14
+reader,old-subset,system_seconds,0.515933,seconds,1536,14
+reader,old-subset,all_bytes_match,True,boolean,1536,14
+reader,old-subset,rc,0,exit code,1536,15
+reader,old-subset,emitted,32,functions,1536,15
+reader,old-subset,reader_seconds,14.636397722177207,seconds,1536,15
+reader,old-subset,peak_rss_kib,691860,KiB,1536,15
+reader,old-subset,user_seconds,9.931074,seconds,1536,15
+reader,old-subset,system_seconds,0.511172,seconds,1536,15
+reader,old-subset,all_bytes_match,True,boolean,1536,15
+reader,old-subset,rc,0,exit code,1536,2
+reader,old-subset,emitted,32,functions,1536,2
+reader,old-subset,reader_seconds,18.37942182365805,seconds,1536,2
+reader,old-subset,peak_rss_kib,689080,KiB,1536,2
+reader,old-subset,user_seconds,9.354703,seconds,1536,2
+reader,old-subset,system_seconds,0.521597,seconds,1536,2
+reader,old-subset,all_bytes_match,True,boolean,1536,2
+reader,old-subset,rc,0,exit code,1536,3
+reader,old-subset,emitted,32,functions,1536,3
+reader,old-subset,reader_seconds,19.483226590789855,seconds,1536,3
+reader,old-subset,peak_rss_kib,702068,KiB,1536,3
+reader,old-subset,user_seconds,10.24823,seconds,1536,3
+reader,old-subset,system_seconds,0.479639,seconds,1536,3
+reader,old-subset,all_bytes_match,True,boolean,1536,3
+reader,old-subset,rc,0,exit code,1536,4
+reader,old-subset,emitted,32,functions,1536,4
+reader,old-subset,reader_seconds,16.113002778962255,seconds,1536,4
+reader,old-subset,peak_rss_kib,700864,KiB,1536,4
+reader,old-subset,user_seconds,10.404881,seconds,1536,4
+reader,old-subset,system_seconds,0.487394,seconds,1536,4
+reader,old-subset,all_bytes_match,True,boolean,1536,4
+reader,old-subset,rc,0,exit code,1536,5
+reader,old-subset,emitted,32,functions,1536,5
+reader,old-subset,reader_seconds,20.389071822166443,seconds,1536,5
+reader,old-subset,peak_rss_kib,695592,KiB,1536,5
+reader,old-subset,user_seconds,11.187577,seconds,1536,5
+reader,old-subset,system_seconds,0.470919,seconds,1536,5
+reader,old-subset,all_bytes_match,True,boolean,1536,5
+reader,old-subset,rc,0,exit code,1536,6
+reader,old-subset,emitted,32,functions,1536,6
+reader,old-subset,reader_seconds,14.428917692042887,seconds,1536,6
+reader,old-subset,peak_rss_kib,693936,KiB,1536,6
+reader,old-subset,user_seconds,9.807883,seconds,1536,6
+reader,old-subset,system_seconds,0.523439,seconds,1536,6
+reader,old-subset,all_bytes_match,True,boolean,1536,6
+reader,old-subset,rc,0,exit code,1536,7
+reader,old-subset,emitted,32,functions,1536,7
+reader,old-subset,reader_seconds,15.44379428960383,seconds,1536,7
+reader,old-subset,peak_rss_kib,710880,KiB,1536,7
+reader,old-subset,user_seconds,11.096679,seconds,1536,7
+reader,old-subset,system_seconds,0.50823,seconds,1536,7
+reader,old-subset,all_bytes_match,True,boolean,1536,7
+reader,old-subset,rc,0,exit code,1536,8
+reader,old-subset,emitted,32,functions,1536,8
+reader,old-subset,reader_seconds,28.334831499494612,seconds,1536,8
+reader,old-subset,peak_rss_kib,697720,KiB,1536,8
+reader,old-subset,user_seconds,11.479995,seconds,1536,8
+reader,old-subset,system_seconds,0.561272,seconds,1536,8
+reader,old-subset,all_bytes_match,True,boolean,1536,8
+reader,old-subset,rc,0,exit code,1536,9
+reader,old-subset,emitted,32,functions,1536,9
+reader,old-subset,reader_seconds,14.124126963317394,seconds,1536,9
+reader,old-subset,peak_rss_kib,691976,KiB,1536,9
+reader,old-subset,user_seconds,10.075906,seconds,1536,9
+reader,old-subset,system_seconds,0.49577099999999996,seconds,1536,9
+reader,old-subset,all_bytes_match,True,boolean,1536,9
+reader,old-subset,rc,0,exit code,2048,0
+reader,old-subset,emitted,32,functions,2048,0
+reader,old-subset,reader_seconds,21.922313779592514,seconds,2048,0
+reader,old-subset,peak_rss_kib,748240,KiB,2048,0
+reader,old-subset,user_seconds,13.278443,seconds,2048,0
+reader,old-subset,system_seconds,0.583156,seconds,2048,0
+reader,old-subset,all_bytes_match,True,boolean,2048,0
+reader,old-subset,rc,0,exit code,2048,1
+reader,old-subset,emitted,32,functions,2048,1
+reader,old-subset,reader_seconds,17.215738609433174,seconds,2048,1
+reader,old-subset,peak_rss_kib,706052,KiB,2048,1
+reader,old-subset,user_seconds,10.990703,seconds,2048,1
+reader,old-subset,system_seconds,0.561145,seconds,2048,1
+reader,old-subset,all_bytes_match,True,boolean,2048,1
+reader,old-subset,rc,0,exit code,2048,10
+reader,old-subset,emitted,32,functions,2048,10
+reader,old-subset,reader_seconds,18.101029932498932,seconds,2048,10
+reader,old-subset,peak_rss_kib,723968,KiB,2048,10
+reader,old-subset,user_seconds,12.534425,seconds,2048,10
+reader,old-subset,system_seconds,0.498496,seconds,2048,10
+reader,old-subset,all_bytes_match,True,boolean,2048,10
+reader,old-subset,rc,0,exit code,2048,11
+reader,old-subset,emitted,32,functions,2048,11
+reader,old-subset,reader_seconds,23.991685926914215,seconds,2048,11
+reader,old-subset,peak_rss_kib,729884,KiB,2048,11
+reader,old-subset,user_seconds,12.681833,seconds,2048,11
+reader,old-subset,system_seconds,0.527689,seconds,2048,11
+reader,old-subset,all_bytes_match,True,boolean,2048,11
+reader,old-subset,rc,0,exit code,2048,12
+reader,old-subset,emitted,32,functions,2048,12
+reader,old-subset,reader_seconds,17.443210436031222,seconds,2048,12
+reader,old-subset,peak_rss_kib,732012,KiB,2048,12
+reader,old-subset,user_seconds,12.095727,seconds,2048,12
+reader,old-subset,system_seconds,0.5020629999999999,seconds,2048,12
+reader,old-subset,all_bytes_match,True,boolean,2048,12
+reader,old-subset,rc,0,exit code,2048,13
+reader,old-subset,emitted,32,functions,2048,13
+reader,old-subset,reader_seconds,18.98254980891943,seconds,2048,13
+reader,old-subset,peak_rss_kib,729672,KiB,2048,13
+reader,old-subset,user_seconds,10.987756,seconds,2048,13
+reader,old-subset,system_seconds,0.509356,seconds,2048,13
+reader,old-subset,all_bytes_match,True,boolean,2048,13
+reader,old-subset,rc,0,exit code,2048,14
+reader,old-subset,emitted,32,functions,2048,14
+reader,old-subset,reader_seconds,14.81037722621113,seconds,2048,14
+reader,old-subset,peak_rss_kib,714208,KiB,2048,14
+reader,old-subset,user_seconds,10.336129,seconds,2048,14
+reader,old-subset,system_seconds,0.497005,seconds,2048,14
+reader,old-subset,all_bytes_match,True,boolean,2048,14
+reader,old-subset,rc,0,exit code,2048,15
+reader,old-subset,emitted,32,functions,2048,15
+reader,old-subset,reader_seconds,22.216684870421886,seconds,2048,15
+reader,old-subset,peak_rss_kib,740880,KiB,2048,15
+reader,old-subset,user_seconds,12.74061,seconds,2048,15
+reader,old-subset,system_seconds,0.52917,seconds,2048,15
+reader,old-subset,all_bytes_match,True,boolean,2048,15
+reader,old-subset,rc,0,exit code,2048,2
+reader,old-subset,emitted,32,functions,2048,2
+reader,old-subset,reader_seconds,27.052995758131146,seconds,2048,2
+reader,old-subset,peak_rss_kib,746872,KiB,2048,2
+reader,old-subset,user_seconds,14.036731,seconds,2048,2
+reader,old-subset,system_seconds,0.586851,seconds,2048,2
+reader,old-subset,all_bytes_match,True,boolean,2048,2
+reader,old-subset,rc,0,exit code,2048,3
+reader,old-subset,emitted,32,functions,2048,3
+reader,old-subset,reader_seconds,19.290202336385846,seconds,2048,3
+reader,old-subset,peak_rss_kib,729748,KiB,2048,3
+reader,old-subset,user_seconds,12.349805,seconds,2048,3
+reader,old-subset,system_seconds,0.592113,seconds,2048,3
+reader,old-subset,all_bytes_match,True,boolean,2048,3
+reader,old-subset,rc,0,exit code,2048,4
+reader,old-subset,emitted,32,functions,2048,4
+reader,old-subset,reader_seconds,20.051023876294494,seconds,2048,4
+reader,old-subset,peak_rss_kib,728776,KiB,2048,4
+reader,old-subset,user_seconds,12.280801,seconds,2048,4
+reader,old-subset,system_seconds,0.591534,seconds,2048,4
+reader,old-subset,all_bytes_match,True,boolean,2048,4
+reader,old-subset,rc,0,exit code,2048,5
+reader,old-subset,emitted,32,functions,2048,5
+reader,old-subset,reader_seconds,18.67077663168311,seconds,2048,5
+reader,old-subset,peak_rss_kib,743388,KiB,2048,5
+reader,old-subset,user_seconds,12.813116,seconds,2048,5
+reader,old-subset,system_seconds,0.562793,seconds,2048,5
+reader,old-subset,all_bytes_match,True,boolean,2048,5
+reader,old-subset,rc,0,exit code,2048,6
+reader,old-subset,emitted,32,functions,2048,6
+reader,old-subset,reader_seconds,17.6523826578632,seconds,2048,6
+reader,old-subset,peak_rss_kib,702012,KiB,2048,6
+reader,old-subset,user_seconds,11.885064,seconds,2048,6
+reader,old-subset,system_seconds,0.518281,seconds,2048,6
+reader,old-subset,all_bytes_match,True,boolean,2048,6
+reader,old-subset,rc,0,exit code,2048,7
+reader,old-subset,emitted,32,functions,2048,7
+reader,old-subset,reader_seconds,18.415903388522565,seconds,2048,7
+reader,old-subset,peak_rss_kib,736688,KiB,2048,7
+reader,old-subset,user_seconds,11.948313,seconds,2048,7
+reader,old-subset,system_seconds,0.547536,seconds,2048,7
+reader,old-subset,all_bytes_match,True,boolean,2048,7
+reader,old-subset,rc,0,exit code,2048,8
+reader,old-subset,emitted,32,functions,2048,8
+reader,old-subset,reader_seconds,20.42253863811493,seconds,2048,8
+reader,old-subset,peak_rss_kib,746620,KiB,2048,8
+reader,old-subset,user_seconds,13.148844,seconds,2048,8
+reader,old-subset,system_seconds,0.549291,seconds,2048,8
+reader,old-subset,all_bytes_match,True,boolean,2048,8
+reader,old-subset,rc,0,exit code,2048,9
+reader,old-subset,emitted,32,functions,2048,9
+reader,old-subset,reader_seconds,19.747201456688344,seconds,2048,9
+reader,old-subset,peak_rss_kib,741052,KiB,2048,9
+reader,old-subset,user_seconds,12.734011,seconds,2048,9
+reader,old-subset,system_seconds,0.592055,seconds,2048,9
+reader,old-subset,all_bytes_match,True,boolean,2048,9
+reader,old-subset,rc,0,exit code,2560,0
+reader,old-subset,emitted,32,functions,2560,0
+reader,old-subset,reader_seconds,25.95880306046456,seconds,2560,0
+reader,old-subset,peak_rss_kib,745380,KiB,2560,0
+reader,old-subset,user_seconds,12.947185,seconds,2560,0
+reader,old-subset,system_seconds,0.527751,seconds,2560,0
+reader,old-subset,all_bytes_match,True,boolean,2560,0
+reader,old-subset,rc,0,exit code,2560,1
+reader,old-subset,emitted,32,functions,2560,1
+reader,old-subset,reader_seconds,20.05619864538312,seconds,2560,1
+reader,old-subset,peak_rss_kib,772844,KiB,2560,1
+reader,old-subset,user_seconds,14.528914,seconds,2560,1
+reader,old-subset,system_seconds,0.591673,seconds,2560,1
+reader,old-subset,all_bytes_match,True,boolean,2560,1
+reader,old-subset,rc,0,exit code,2560,10
+reader,old-subset,emitted,32,functions,2560,10
+reader,old-subset,reader_seconds,16.601924603804946,seconds,2560,10
+reader,old-subset,peak_rss_kib,699684,KiB,2560,10
+reader,old-subset,user_seconds,10.423206,seconds,2560,10
+reader,old-subset,system_seconds,0.476041,seconds,2560,10
+reader,old-subset,all_bytes_match,True,boolean,2560,10
+reader,old-subset,rc,0,exit code,2560,11
+reader,old-subset,emitted,32,functions,2560,11
+reader,old-subset,reader_seconds,21.830652101896703,seconds,2560,11
+reader,old-subset,peak_rss_kib,764864,KiB,2560,11
+reader,old-subset,user_seconds,14.275756,seconds,2560,11
+reader,old-subset,system_seconds,0.5316879999999999,seconds,2560,11
+reader,old-subset,all_bytes_match,True,boolean,2560,11
+reader,old-subset,rc,0,exit code,2560,12
+reader,old-subset,emitted,32,functions,2560,12
+reader,old-subset,reader_seconds,25.208812286145985,seconds,2560,12
+reader,old-subset,peak_rss_kib,770236,KiB,2560,12
+reader,old-subset,user_seconds,14.547804,seconds,2560,12
+reader,old-subset,system_seconds,0.546015,seconds,2560,12
+reader,old-subset,all_bytes_match,True,boolean,2560,12
+reader,old-subset,rc,0,exit code,2560,13
+reader,old-subset,emitted,32,functions,2560,13
+reader,old-subset,reader_seconds,22.62350383680314,seconds,2560,13
+reader,old-subset,peak_rss_kib,735504,KiB,2560,13
+reader,old-subset,user_seconds,13.381267,seconds,2560,13
+reader,old-subset,system_seconds,0.508043,seconds,2560,13
+reader,old-subset,all_bytes_match,True,boolean,2560,13
+reader,old-subset,rc,0,exit code,2560,14
+reader,old-subset,emitted,32,functions,2560,14
+reader,old-subset,reader_seconds,27.242255775257945,seconds,2560,14
+reader,old-subset,peak_rss_kib,737008,KiB,2560,14
+reader,old-subset,user_seconds,14.400564,seconds,2560,14
+reader,old-subset,system_seconds,0.48611899999999997,seconds,2560,14
+reader,old-subset,all_bytes_match,True,boolean,2560,14
+reader,old-subset,rc,0,exit code,2560,15
+reader,old-subset,emitted,32,functions,2560,15
+reader,old-subset,reader_seconds,27.957200979813933,seconds,2560,15
+reader,old-subset,peak_rss_kib,724764,KiB,2560,15
+reader,old-subset,user_seconds,14.037348,seconds,2560,15
+reader,old-subset,system_seconds,0.60017,seconds,2560,15
+reader,old-subset,all_bytes_match,True,boolean,2560,15
+reader,old-subset,rc,0,exit code,2560,2
+reader,old-subset,emitted,32,functions,2560,2
+reader,old-subset,reader_seconds,23.450795697048306,seconds,2560,2
+reader,old-subset,peak_rss_kib,736260,KiB,2560,2
+reader,old-subset,user_seconds,14.199867,seconds,2560,2
+reader,old-subset,system_seconds,0.527971,seconds,2560,2
+reader,old-subset,all_bytes_match,True,boolean,2560,2
+reader,old-subset,rc,0,exit code,2560,3
+reader,old-subset,emitted,32,functions,2560,3
+reader,old-subset,reader_seconds,22.54790790565312,seconds,2560,3
+reader,old-subset,peak_rss_kib,745980,KiB,2560,3
+reader,old-subset,user_seconds,12.80384,seconds,2560,3
+reader,old-subset,system_seconds,0.52482,seconds,2560,3
+reader,old-subset,all_bytes_match,True,boolean,2560,3
+reader,old-subset,rc,0,exit code,2560,4
+reader,old-subset,emitted,32,functions,2560,4
+reader,old-subset,reader_seconds,26.227028467692435,seconds,2560,4
+reader,old-subset,peak_rss_kib,720880,KiB,2560,4
+reader,old-subset,user_seconds,12.650803,seconds,2560,4
+reader,old-subset,system_seconds,0.49212599999999995,seconds,2560,4
+reader,old-subset,all_bytes_match,True,boolean,2560,4
+reader,old-subset,rc,0,exit code,2560,5
+reader,old-subset,emitted,32,functions,2560,5
+reader,old-subset,reader_seconds,23.695315213873982,seconds,2560,5
+reader,old-subset,peak_rss_kib,747676,KiB,2560,5
+reader,old-subset,user_seconds,13.175254,seconds,2560,5
+reader,old-subset,system_seconds,0.51338,seconds,2560,5
+reader,old-subset,all_bytes_match,True,boolean,2560,5
+reader,old-subset,rc,0,exit code,2560,6
+reader,old-subset,emitted,32,functions,2560,6
+reader,old-subset,reader_seconds,25.153242678381503,seconds,2560,6
+reader,old-subset,peak_rss_kib,738988,KiB,2560,6
+reader,old-subset,user_seconds,13.909991999999999,seconds,2560,6
+reader,old-subset,system_seconds,0.548519,seconds,2560,6
+reader,old-subset,all_bytes_match,True,boolean,2560,6
+reader,old-subset,rc,0,exit code,2560,7
+reader,old-subset,emitted,32,functions,2560,7
+reader,old-subset,reader_seconds,15.786812524311244,seconds,2560,7
+reader,old-subset,peak_rss_kib,719200,KiB,2560,7
+reader,old-subset,user_seconds,11.720324,seconds,2560,7
+reader,old-subset,system_seconds,0.482303,seconds,2560,7
+reader,old-subset,all_bytes_match,True,boolean,2560,7
+reader,old-subset,rc,0,exit code,2560,8
+reader,old-subset,emitted,32,functions,2560,8
+reader,old-subset,reader_seconds,19.996323483996093,seconds,2560,8
+reader,old-subset,peak_rss_kib,752844,KiB,2560,8
+reader,old-subset,user_seconds,13.468944,seconds,2560,8
+reader,old-subset,system_seconds,0.531863,seconds,2560,8
+reader,old-subset,all_bytes_match,True,boolean,2560,8
+reader,old-subset,rc,0,exit code,2560,9
+reader,old-subset,emitted,32,functions,2560,9
+reader,old-subset,reader_seconds,15.509033010341227,seconds,2560,9
+reader,old-subset,peak_rss_kib,717824,KiB,2560,9
+reader,old-subset,user_seconds,11.796134,seconds,2560,9
+reader,old-subset,system_seconds,0.5054339999999999,seconds,2560,9
+reader,old-subset,all_bytes_match,True,boolean,2560,9
+reader,old-subset,rc,0,exit code,3072,0
+reader,old-subset,emitted,32,functions,3072,0
+reader,old-subset,reader_seconds,27.1478401273489,seconds,3072,0
+reader,old-subset,peak_rss_kib,770440,KiB,3072,0
+reader,old-subset,user_seconds,16.68764,seconds,3072,0
+reader,old-subset,system_seconds,0.550002,seconds,3072,0
+reader,old-subset,all_bytes_match,True,boolean,3072,0
+reader,old-subset,rc,0,exit code,3072,1
+reader,old-subset,emitted,32,functions,3072,1
+reader,old-subset,reader_seconds,35.74137500394136,seconds,3072,1
+reader,old-subset,peak_rss_kib,783072,KiB,3072,1
+reader,old-subset,user_seconds,18.968287,seconds,3072,1
+reader,old-subset,system_seconds,0.659033,seconds,3072,1
+reader,old-subset,all_bytes_match,True,boolean,3072,1
+reader,old-subset,rc,0,exit code,3072,10
+reader,old-subset,emitted,32,functions,3072,10
+reader,old-subset,reader_seconds,23.166374155320227,seconds,3072,10
+reader,old-subset,peak_rss_kib,759684,KiB,3072,10
+reader,old-subset,user_seconds,15.791286,seconds,3072,10
+reader,old-subset,system_seconds,0.560931,seconds,3072,10
+reader,old-subset,all_bytes_match,True,boolean,3072,10
+reader,old-subset,rc,0,exit code,3072,11
+reader,old-subset,emitted,32,functions,3072,11
+reader,old-subset,reader_seconds,29.627474028617144,seconds,3072,11
+reader,old-subset,peak_rss_kib,730400,KiB,3072,11
+reader,old-subset,user_seconds,14.062296,seconds,3072,11
+reader,old-subset,system_seconds,0.5705709999999999,seconds,3072,11
+reader,old-subset,all_bytes_match,True,boolean,3072,11
+reader,old-subset,rc,0,exit code,3072,12
+reader,old-subset,emitted,32,functions,3072,12
+reader,old-subset,reader_seconds,30.55217308923602,seconds,3072,12
+reader,old-subset,peak_rss_kib,807684,KiB,3072,12
+reader,old-subset,user_seconds,18.740219,seconds,3072,12
+reader,old-subset,system_seconds,0.539779,seconds,3072,12
+reader,old-subset,all_bytes_match,True,boolean,3072,12
+reader,old-subset,rc,0,exit code,3072,13
+reader,old-subset,emitted,32,functions,3072,13
+reader,old-subset,reader_seconds,30.6800466934219,seconds,3072,13
+reader,old-subset,peak_rss_kib,788660,KiB,3072,13
+reader,old-subset,user_seconds,17.927357999999998,seconds,3072,13
+reader,old-subset,system_seconds,0.586146,seconds,3072,13
+reader,old-subset,all_bytes_match,True,boolean,3072,13
+reader,old-subset,rc,0,exit code,3072,14
+reader,old-subset,emitted,32,functions,3072,14
+reader,old-subset,reader_seconds,27.796954391524196,seconds,3072,14
+reader,old-subset,peak_rss_kib,777756,KiB,3072,14
+reader,old-subset,user_seconds,17.296557,seconds,3072,14
+reader,old-subset,system_seconds,0.5927049999999999,seconds,3072,14
+reader,old-subset,all_bytes_match,True,boolean,3072,14
+reader,old-subset,rc,0,exit code,3072,15
+reader,old-subset,emitted,32,functions,3072,15
+reader,old-subset,reader_seconds,29.830460719764233,seconds,3072,15
+reader,old-subset,peak_rss_kib,799752,KiB,3072,15
+reader,old-subset,user_seconds,18.302521,seconds,3072,15
+reader,old-subset,system_seconds,0.5677559999999999,seconds,3072,15
+reader,old-subset,all_bytes_match,True,boolean,3072,15
+reader,old-subset,rc,0,exit code,3072,2
+reader,old-subset,emitted,32,functions,3072,2
+reader,old-subset,reader_seconds,23.32231011427939,seconds,3072,2
+reader,old-subset,peak_rss_kib,786968,KiB,3072,2
+reader,old-subset,user_seconds,15.868575,seconds,3072,2
+reader,old-subset,system_seconds,0.5719259999999999,seconds,3072,2
+reader,old-subset,all_bytes_match,True,boolean,3072,2
+reader,old-subset,rc,0,exit code,3072,3
+reader,old-subset,emitted,32,functions,3072,3
+reader,old-subset,reader_seconds,33.272979534231126,seconds,3072,3
+reader,old-subset,peak_rss_kib,780924,KiB,3072,3
+reader,old-subset,user_seconds,18.01874,seconds,3072,3
+reader,old-subset,system_seconds,0.605304,seconds,3072,3
+reader,old-subset,all_bytes_match,True,boolean,3072,3
+reader,old-subset,rc,0,exit code,3072,4
+reader,old-subset,emitted,32,functions,3072,4
+reader,old-subset,reader_seconds,31.303990851156414,seconds,3072,4
+reader,old-subset,peak_rss_kib,771940,KiB,3072,4
+reader,old-subset,user_seconds,17.787483,seconds,3072,4
+reader,old-subset,system_seconds,0.596496,seconds,3072,4
+reader,old-subset,all_bytes_match,True,boolean,3072,4
+reader,old-subset,rc,0,exit code,3072,5
+reader,old-subset,emitted,32,functions,3072,5
+reader,old-subset,reader_seconds,23.484302463941276,seconds,3072,5
+reader,old-subset,peak_rss_kib,776536,KiB,3072,5
+reader,old-subset,user_seconds,17.4229,seconds,3072,5
+reader,old-subset,system_seconds,0.607579,seconds,3072,5
+reader,old-subset,all_bytes_match,True,boolean,3072,5
+reader,old-subset,rc,0,exit code,3072,6
+reader,old-subset,emitted,32,functions,3072,6
+reader,old-subset,reader_seconds,33.61320133600384,seconds,3072,6
+reader,old-subset,peak_rss_kib,802048,KiB,3072,6
+reader,old-subset,user_seconds,20.388986,seconds,3072,6
+reader,old-subset,system_seconds,0.632444,seconds,3072,6
+reader,old-subset,all_bytes_match,True,boolean,3072,6
+reader,old-subset,rc,0,exit code,3072,7
+reader,old-subset,emitted,32,functions,3072,7
+reader,old-subset,reader_seconds,31.507870014756918,seconds,3072,7
+reader,old-subset,peak_rss_kib,812968,KiB,3072,7
+reader,old-subset,user_seconds,19.327432,seconds,3072,7
+reader,old-subset,system_seconds,0.655969,seconds,3072,7
+reader,old-subset,all_bytes_match,True,boolean,3072,7
+reader,old-subset,rc,0,exit code,3072,8
+reader,old-subset,emitted,32,functions,3072,8
+reader,old-subset,reader_seconds,24.879760888405144,seconds,3072,8
+reader,old-subset,peak_rss_kib,780352,KiB,3072,8
+reader,old-subset,user_seconds,16.282269,seconds,3072,8
+reader,old-subset,system_seconds,0.580843,seconds,3072,8
+reader,old-subset,all_bytes_match,True,boolean,3072,8
+reader,old-subset,rc,0,exit code,3072,9
+reader,old-subset,emitted,32,functions,3072,9
+reader,old-subset,reader_seconds,26.284874347038567,seconds,3072,9
+reader,old-subset,peak_rss_kib,808648,KiB,3072,9
+reader,old-subset,user_seconds,19.822104,seconds,3072,9
+reader,old-subset,system_seconds,0.624064,seconds,3072,9
+reader,old-subset,all_bytes_match,True,boolean,3072,9
+reader,old-subset,rc,0,exit code,3584,0
+reader,old-subset,emitted,32,functions,3584,0
+reader,old-subset,reader_seconds,19.80421747174114,seconds,3584,0
+reader,old-subset,peak_rss_kib,701728,KiB,3584,0
+reader,old-subset,user_seconds,11.298277,seconds,3584,0
+reader,old-subset,system_seconds,0.515713,seconds,3584,0
+reader,old-subset,all_bytes_match,True,boolean,3584,0
+reader,old-subset,rc,0,exit code,3584,1
+reader,old-subset,emitted,32,functions,3584,1
+reader,old-subset,reader_seconds,13.927227260544896,seconds,3584,1
+reader,old-subset,peak_rss_kib,736908,KiB,3584,1
+reader,old-subset,user_seconds,11.433333,seconds,3584,1
+reader,old-subset,system_seconds,0.50101,seconds,3584,1
+reader,old-subset,all_bytes_match,True,boolean,3584,1
+reader,old-subset,rc,0,exit code,3584,10
+reader,old-subset,emitted,32,functions,3584,10
+reader,old-subset,reader_seconds,15.822539489716291,seconds,3584,10
+reader,old-subset,peak_rss_kib,736172,KiB,3584,10
+reader,old-subset,user_seconds,11.812588,seconds,3584,10
+reader,old-subset,system_seconds,0.510784,seconds,3584,10
+reader,old-subset,all_bytes_match,True,boolean,3584,10
+reader,old-subset,rc,0,exit code,3584,11
+reader,old-subset,emitted,32,functions,3584,11
+reader,old-subset,reader_seconds,15.314177779480815,seconds,3584,11
+reader,old-subset,peak_rss_kib,733668,KiB,3584,11
+reader,old-subset,user_seconds,12.705654,seconds,3584,11
+reader,old-subset,system_seconds,0.50424,seconds,3584,11
+reader,old-subset,all_bytes_match,True,boolean,3584,11
+reader,old-subset,rc,0,exit code,3584,12
+reader,old-subset,emitted,32,functions,3584,12
+reader,old-subset,reader_seconds,17.112296639941633,seconds,3584,12
+reader,old-subset,peak_rss_kib,720964,KiB,3584,12
+reader,old-subset,user_seconds,11.339859,seconds,3584,12
+reader,old-subset,system_seconds,0.507896,seconds,3584,12
+reader,old-subset,all_bytes_match,True,boolean,3584,12
+reader,old-subset,rc,0,exit code,3584,13
+reader,old-subset,emitted,32,functions,3584,13
+reader,old-subset,reader_seconds,16.655964138917625,seconds,3584,13
+reader,old-subset,peak_rss_kib,727920,KiB,3584,13
+reader,old-subset,user_seconds,12.949779,seconds,3584,13
+reader,old-subset,system_seconds,0.536123,seconds,3584,13
+reader,old-subset,all_bytes_match,True,boolean,3584,13
+reader,old-subset,rc,0,exit code,3584,14
+reader,old-subset,emitted,32,functions,3584,14
+reader,old-subset,reader_seconds,12.315533392131329,seconds,3584,14
+reader,old-subset,peak_rss_kib,699816,KiB,3584,14
+reader,old-subset,user_seconds,10.244741,seconds,3584,14
+reader,old-subset,system_seconds,0.521678,seconds,3584,14
+reader,old-subset,all_bytes_match,True,boolean,3584,14
+reader,old-subset,rc,0,exit code,3584,15
+reader,old-subset,emitted,32,functions,3584,15
+reader,old-subset,reader_seconds,11.749198508448899,seconds,3584,15
+reader,old-subset,peak_rss_kib,698180,KiB,3584,15
+reader,old-subset,user_seconds,10.130941,seconds,3584,15
+reader,old-subset,system_seconds,0.534264,seconds,3584,15
+reader,old-subset,all_bytes_match,True,boolean,3584,15
+reader,old-subset,rc,0,exit code,3584,2
+reader,old-subset,emitted,32,functions,3584,2
+reader,old-subset,reader_seconds,21.880450643599033,seconds,3584,2
+reader,old-subset,peak_rss_kib,742676,KiB,3584,2
+reader,old-subset,user_seconds,13.193162,seconds,3584,2
+reader,old-subset,system_seconds,0.5254409999999999,seconds,3584,2
+reader,old-subset,all_bytes_match,True,boolean,3584,2
+reader,old-subset,rc,0,exit code,3584,3
+reader,old-subset,emitted,32,functions,3584,3
+reader,old-subset,reader_seconds,18.878068373538554,seconds,3584,3
+reader,old-subset,peak_rss_kib,735252,KiB,3584,3
+reader,old-subset,user_seconds,13.670131,seconds,3584,3
+reader,old-subset,system_seconds,0.546226,seconds,3584,3
+reader,old-subset,all_bytes_match,True,boolean,3584,3
+reader,old-subset,rc,0,exit code,3584,4
+reader,old-subset,emitted,32,functions,3584,4
+reader,old-subset,reader_seconds,15.685653718188405,seconds,3584,4
+reader,old-subset,peak_rss_kib,700696,KiB,3584,4
+reader,old-subset,user_seconds,10.507735,seconds,3584,4
+reader,old-subset,system_seconds,0.48464599999999997,seconds,3584,4
+reader,old-subset,all_bytes_match,True,boolean,3584,4
+reader,old-subset,rc,0,exit code,3584,5
+reader,old-subset,emitted,32,functions,3584,5
+reader,old-subset,reader_seconds,21.240520264022052,seconds,3584,5
+reader,old-subset,peak_rss_kib,725448,KiB,3584,5
+reader,old-subset,user_seconds,11.450737,seconds,3584,5
+reader,old-subset,system_seconds,0.53564,seconds,3584,5
+reader,old-subset,all_bytes_match,True,boolean,3584,5
+reader,old-subset,rc,0,exit code,3584,6
+reader,old-subset,emitted,32,functions,3584,6
+reader,old-subset,reader_seconds,20.47224182728678,seconds,3584,6
+reader,old-subset,peak_rss_kib,720784,KiB,3584,6
+reader,old-subset,user_seconds,12.617429,seconds,3584,6
+reader,old-subset,system_seconds,0.527843,seconds,3584,6
+reader,old-subset,all_bytes_match,True,boolean,3584,6
+reader,old-subset,rc,0,exit code,3584,7
+reader,old-subset,emitted,32,functions,3584,7
+reader,old-subset,reader_seconds,15.210876184515655,seconds,3584,7
+reader,old-subset,peak_rss_kib,723180,KiB,3584,7
+reader,old-subset,user_seconds,9.90451,seconds,3584,7
+reader,old-subset,system_seconds,0.49574999999999997,seconds,3584,7
+reader,old-subset,all_bytes_match,True,boolean,3584,7
+reader,old-subset,rc,0,exit code,3584,8
+reader,old-subset,emitted,32,functions,3584,8
+reader,old-subset,reader_seconds,16.956182478927076,seconds,3584,8
+reader,old-subset,peak_rss_kib,745900,KiB,3584,8
+reader,old-subset,user_seconds,12.035897,seconds,3584,8
+reader,old-subset,system_seconds,0.508945,seconds,3584,8
+reader,old-subset,all_bytes_match,True,boolean,3584,8
+reader,old-subset,rc,0,exit code,3584,9
+reader,old-subset,emitted,32,functions,3584,9
+reader,old-subset,reader_seconds,14.311179116368294,seconds,3584,9
+reader,old-subset,peak_rss_kib,723600,KiB,3584,9
+reader,old-subset,user_seconds,9.881647,seconds,3584,9
+reader,old-subset,system_seconds,0.470429,seconds,3584,9
+reader,old-subset,all_bytes_match,True,boolean,3584,9
+reader,old-subset,rc,0,exit code,512,0
+reader,old-subset,emitted,32,functions,512,0
+reader,old-subset,reader_seconds,24.3007800206542,seconds,512,0
+reader,old-subset,peak_rss_kib,739296,KiB,512,0
+reader,old-subset,user_seconds,15.015111,seconds,512,0
+reader,old-subset,system_seconds,0.568014,seconds,512,0
+reader,old-subset,all_bytes_match,True,boolean,512,0
+reader,old-subset,rc,0,exit code,512,1
+reader,old-subset,emitted,32,functions,512,1
+reader,old-subset,reader_seconds,15.85869574174285,seconds,512,1
+reader,old-subset,peak_rss_kib,715416,KiB,512,1
+reader,old-subset,user_seconds,11.979076,seconds,512,1
+reader,old-subset,system_seconds,0.483876,seconds,512,1
+reader,old-subset,all_bytes_match,True,boolean,512,1
+reader,old-subset,rc,0,exit code,512,10
+reader,old-subset,emitted,32,functions,512,10
+reader,old-subset,reader_seconds,17.837344341911376,seconds,512,10
+reader,old-subset,peak_rss_kib,714380,KiB,512,10
+reader,old-subset,user_seconds,12.112409,seconds,512,10
+reader,old-subset,system_seconds,0.470666,seconds,512,10
+reader,old-subset,all_bytes_match,True,boolean,512,10
+reader,old-subset,rc,0,exit code,512,11
+reader,old-subset,emitted,32,functions,512,11
+reader,old-subset,reader_seconds,20.876954545266926,seconds,512,11
+reader,old-subset,peak_rss_kib,732212,KiB,512,11
+reader,old-subset,user_seconds,13.422843,seconds,512,11
+reader,old-subset,system_seconds,0.575761,seconds,512,11
+reader,old-subset,all_bytes_match,True,boolean,512,11
+reader,old-subset,rc,0,exit code,512,12
+reader,old-subset,emitted,32,functions,512,12
+reader,old-subset,reader_seconds,19.32278281264007,seconds,512,12
+reader,old-subset,peak_rss_kib,724896,KiB,512,12
+reader,old-subset,user_seconds,12.920664,seconds,512,12
+reader,old-subset,system_seconds,0.546092,seconds,512,12
+reader,old-subset,all_bytes_match,True,boolean,512,12
+reader,old-subset,rc,0,exit code,512,13
+reader,old-subset,emitted,32,functions,512,13
+reader,old-subset,reader_seconds,23.167534139938653,seconds,512,13
+reader,old-subset,peak_rss_kib,719952,KiB,512,13
+reader,old-subset,user_seconds,12.609635,seconds,512,13
+reader,old-subset,system_seconds,0.47240499999999996,seconds,512,13
+reader,old-subset,all_bytes_match,True,boolean,512,13
+reader,old-subset,rc,0,exit code,512,14
+reader,old-subset,emitted,32,functions,512,14
+reader,old-subset,reader_seconds,17.09822499193251,seconds,512,14
+reader,old-subset,peak_rss_kib,715124,KiB,512,14
+reader,old-subset,user_seconds,11.570328,seconds,512,14
+reader,old-subset,system_seconds,0.49722299999999997,seconds,512,14
+reader,old-subset,all_bytes_match,True,boolean,512,14
+reader,old-subset,rc,0,exit code,512,15
+reader,old-subset,emitted,32,functions,512,15
+reader,old-subset,reader_seconds,15.944684719666839,seconds,512,15
+reader,old-subset,peak_rss_kib,709584,KiB,512,15
+reader,old-subset,user_seconds,11.555502,seconds,512,15
+reader,old-subset,system_seconds,0.5179889999999999,seconds,512,15
+reader,old-subset,all_bytes_match,True,boolean,512,15
+reader,old-subset,rc,0,exit code,512,2
+reader,old-subset,emitted,32,functions,512,2
+reader,old-subset,reader_seconds,20.844679098576307,seconds,512,2
+reader,old-subset,peak_rss_kib,724520,KiB,512,2
+reader,old-subset,user_seconds,12.831409,seconds,512,2
+reader,old-subset,system_seconds,0.508842,seconds,512,2
+reader,old-subset,all_bytes_match,True,boolean,512,2
+reader,old-subset,rc,0,exit code,512,3
+reader,old-subset,emitted,32,functions,512,3
+reader,old-subset,reader_seconds,23.308646333403885,seconds,512,3
+reader,old-subset,peak_rss_kib,713820,KiB,512,3
+reader,old-subset,user_seconds,12.834632,seconds,512,3
+reader,old-subset,system_seconds,0.48178099999999996,seconds,512,3
+reader,old-subset,all_bytes_match,True,boolean,512,3
+reader,old-subset,rc,0,exit code,512,4
+reader,old-subset,emitted,32,functions,512,4
+reader,old-subset,reader_seconds,18.073046975769103,seconds,512,4
+reader,old-subset,peak_rss_kib,726144,KiB,512,4
+reader,old-subset,user_seconds,13.027312,seconds,512,4
+reader,old-subset,system_seconds,0.574766,seconds,512,4
+reader,old-subset,all_bytes_match,True,boolean,512,4
+reader,old-subset,rc,0,exit code,512,5
+reader,old-subset,emitted,32,functions,512,5
+reader,old-subset,reader_seconds,19.65874365530908,seconds,512,5
+reader,old-subset,peak_rss_kib,741732,KiB,512,5
+reader,old-subset,user_seconds,12.943864,seconds,512,5
+reader,old-subset,system_seconds,0.545252,seconds,512,5
+reader,old-subset,all_bytes_match,True,boolean,512,5
+reader,old-subset,rc,0,exit code,512,6
+reader,old-subset,emitted,32,functions,512,6
+reader,old-subset,reader_seconds,16.16756957489997,seconds,512,6
+reader,old-subset,peak_rss_kib,713880,KiB,512,6
+reader,old-subset,user_seconds,11.35838,seconds,512,6
+reader,old-subset,system_seconds,0.500629,seconds,512,6
+reader,old-subset,all_bytes_match,True,boolean,512,6
+reader,old-subset,rc,0,exit code,512,7
+reader,old-subset,emitted,32,functions,512,7
+reader,old-subset,reader_seconds,19.03442407399416,seconds,512,7
+reader,old-subset,peak_rss_kib,716048,KiB,512,7
+reader,old-subset,user_seconds,12.831033,seconds,512,7
+reader,old-subset,system_seconds,0.48030199999999995,seconds,512,7
+reader,old-subset,all_bytes_match,True,boolean,512,7
+reader,old-subset,rc,0,exit code,512,8
+reader,old-subset,emitted,32,functions,512,8
+reader,old-subset,reader_seconds,21.27470426261425,seconds,512,8
+reader,old-subset,peak_rss_kib,726476,KiB,512,8
+reader,old-subset,user_seconds,13.382845,seconds,512,8
+reader,old-subset,system_seconds,0.506796,seconds,512,8
+reader,old-subset,all_bytes_match,True,boolean,512,8
+reader,old-subset,rc,0,exit code,512,9
+reader,old-subset,emitted,32,functions,512,9
+reader,old-subset,reader_seconds,17.806726654991508,seconds,512,9
+reader,old-subset,peak_rss_kib,747412,KiB,512,9
+reader,old-subset,user_seconds,13.215811,seconds,512,9
+reader,old-subset,system_seconds,0.5255719999999999,seconds,512,9
+reader,old-subset,all_bytes_match,True,boolean,512,9
+reader,new-subset,rc,0,exit code,0,0
+reader,new-subset,emitted,128,functions,0,0
+reader,new-subset,reader_seconds,42.135316596366465,seconds,0,0
+reader,new-subset,peak_rss_kib,865828,KiB,0,0
+reader,new-subset,user_seconds,24.034039,seconds,0,0
+reader,new-subset,system_seconds,0.623494,seconds,0,0
+reader,new-subset,all_bytes_match,True,boolean,0,0
+reader,new-subset,rc,0,exit code,0,1
+reader,new-subset,emitted,128,functions,0,1
+reader,new-subset,reader_seconds,33.5774165475741,seconds,0,1
+reader,new-subset,peak_rss_kib,831452,KiB,0,1
+reader,new-subset,user_seconds,20.830704,seconds,0,1
+reader,new-subset,system_seconds,0.6348079999999999,seconds,0,1
+reader,new-subset,all_bytes_match,True,boolean,0,1
+reader,new-subset,rc,0,exit code,0,10
+reader,new-subset,emitted,128,functions,0,10
+reader,new-subset,reader_seconds,28.907766414806247,seconds,0,10
+reader,new-subset,peak_rss_kib,852896,KiB,0,10
+reader,new-subset,user_seconds,21.849735,seconds,0,10
+reader,new-subset,system_seconds,0.651276,seconds,0,10
+reader,new-subset,all_bytes_match,True,boolean,0,10
+reader,new-subset,rc,0,exit code,0,11
+reader,new-subset,emitted,128,functions,0,11
+reader,new-subset,reader_seconds,42.3753321506083,seconds,0,11
+reader,new-subset,peak_rss_kib,831648,KiB,0,11
+reader,new-subset,user_seconds,21.850411,seconds,0,11
+reader,new-subset,system_seconds,0.643479,seconds,0,11
+reader,new-subset,all_bytes_match,True,boolean,0,11
+reader,new-subset,rc,0,exit code,0,12
+reader,new-subset,emitted,128,functions,0,12
+reader,new-subset,reader_seconds,40.32848273590207,seconds,0,12
+reader,new-subset,peak_rss_kib,829656,KiB,0,12
+reader,new-subset,user_seconds,21.610823,seconds,0,12
+reader,new-subset,system_seconds,0.644548,seconds,0,12
+reader,new-subset,all_bytes_match,True,boolean,0,12
+reader,new-subset,rc,0,exit code,0,13
+reader,new-subset,emitted,128,functions,0,13
+reader,new-subset,reader_seconds,37.16849311534315,seconds,0,13
+reader,new-subset,peak_rss_kib,818552,KiB,0,13
+reader,new-subset,user_seconds,20.175431,seconds,0,13
+reader,new-subset,system_seconds,0.655934,seconds,0,13
+reader,new-subset,all_bytes_match,True,boolean,0,13
+reader,new-subset,rc,0,exit code,0,14
+reader,new-subset,emitted,128,functions,0,14
+reader,new-subset,reader_seconds,36.816421071998775,seconds,0,14
+reader,new-subset,peak_rss_kib,805808,KiB,0,14
+reader,new-subset,user_seconds,20.476358,seconds,0,14
+reader,new-subset,system_seconds,0.636482,seconds,0,14
+reader,new-subset,all_bytes_match,True,boolean,0,14
+reader,new-subset,rc,0,exit code,0,15
+reader,new-subset,emitted,128,functions,0,15
+reader,new-subset,reader_seconds,34.233265310525894,seconds,0,15
+reader,new-subset,peak_rss_kib,817328,KiB,0,15
+reader,new-subset,user_seconds,20.961772,seconds,0,15
+reader,new-subset,system_seconds,0.623398,seconds,0,15
+reader,new-subset,all_bytes_match,True,boolean,0,15
+reader,new-subset,rc,0,exit code,0,2
+reader,new-subset,emitted,128,functions,0,2
+reader,new-subset,reader_seconds,33.051864959299564,seconds,0,2
+reader,new-subset,peak_rss_kib,831492,KiB,0,2
+reader,new-subset,user_seconds,21.108759,seconds,0,2
+reader,new-subset,system_seconds,0.585701,seconds,0,2
+reader,new-subset,all_bytes_match,True,boolean,0,2
+reader,new-subset,rc,0,exit code,0,3
+reader,new-subset,emitted,128,functions,0,3
+reader,new-subset,reader_seconds,36.69259676989168,seconds,0,3
+reader,new-subset,peak_rss_kib,858348,KiB,0,3
+reader,new-subset,user_seconds,22.276519,seconds,0,3
+reader,new-subset,system_seconds,0.6294449999999999,seconds,0,3
+reader,new-subset,all_bytes_match,True,boolean,0,3
+reader,new-subset,rc,0,exit code,0,4
+reader,new-subset,emitted,128,functions,0,4
+reader,new-subset,reader_seconds,37.73548751324415,seconds,0,4
+reader,new-subset,peak_rss_kib,842888,KiB,0,4
+reader,new-subset,user_seconds,20.622868,seconds,0,4
+reader,new-subset,system_seconds,0.637392,seconds,0,4
+reader,new-subset,all_bytes_match,True,boolean,0,4
+reader,new-subset,rc,0,exit code,0,5
+reader,new-subset,emitted,128,functions,0,5
+reader,new-subset,reader_seconds,36.73032299801707,seconds,0,5
+reader,new-subset,peak_rss_kib,884280,KiB,0,5
+reader,new-subset,user_seconds,24.797773,seconds,0,5
+reader,new-subset,system_seconds,0.65643,seconds,0,5
+reader,new-subset,all_bytes_match,True,boolean,0,5
+reader,new-subset,rc,0,exit code,0,6
+reader,new-subset,emitted,128,functions,0,6
+reader,new-subset,reader_seconds,28.736282009631395,seconds,0,6
+reader,new-subset,peak_rss_kib,783508,KiB,0,6
+reader,new-subset,user_seconds,17.538632,seconds,0,6
+reader,new-subset,system_seconds,0.604529,seconds,0,6
+reader,new-subset,all_bytes_match,True,boolean,0,6
+reader,new-subset,rc,0,exit code,0,7
+reader,new-subset,emitted,128,functions,0,7
+reader,new-subset,reader_seconds,32.86482987739146,seconds,0,7
+reader,new-subset,peak_rss_kib,843036,KiB,0,7
+reader,new-subset,user_seconds,22.917498,seconds,0,7
+reader,new-subset,system_seconds,0.716777,seconds,0,7
+reader,new-subset,all_bytes_match,True,boolean,0,7
+reader,new-subset,rc,0,exit code,0,8
+reader,new-subset,emitted,128,functions,0,8
+reader,new-subset,reader_seconds,28.385443427599967,seconds,0,8
+reader,new-subset,peak_rss_kib,813864,KiB,0,8
+reader,new-subset,user_seconds,20.416669,seconds,0,8
+reader,new-subset,system_seconds,0.588546,seconds,0,8
+reader,new-subset,all_bytes_match,True,boolean,0,8
+reader,new-subset,rc,0,exit code,0,9
+reader,new-subset,emitted,128,functions,0,9
+reader,new-subset,reader_seconds,43.7950384458527,seconds,0,9
+reader,new-subset,peak_rss_kib,833952,KiB,0,9
+reader,new-subset,user_seconds,21.633822,seconds,0,9
+reader,new-subset,system_seconds,0.596638,seconds,0,9
+reader,new-subset,all_bytes_match,True,boolean,0,9
+reader,new-subset,rc,0,exit code,2048,0
+reader,new-subset,emitted,128,functions,2048,0
+reader,new-subset,reader_seconds,52.94768292829394,seconds,2048,0
+reader,new-subset,peak_rss_kib,909124,KiB,2048,0
+reader,new-subset,user_seconds,29.508597,seconds,2048,0
+reader,new-subset,system_seconds,0.8645839999999999,seconds,2048,0
+reader,new-subset,all_bytes_match,True,boolean,2048,0
+reader,new-subset,rc,0,exit code,2048,1
+reader,new-subset,emitted,128,functions,2048,1
+reader,new-subset,reader_seconds,56.81888681463897,seconds,2048,1
+reader,new-subset,peak_rss_kib,1000200,KiB,2048,1
+reader,new-subset,user_seconds,33.125441,seconds,2048,1
+reader,new-subset,system_seconds,0.990676,seconds,2048,1
+reader,new-subset,all_bytes_match,True,boolean,2048,1
+reader,new-subset,rc,0,exit code,2048,10
+reader,new-subset,emitted,128,functions,2048,10
+reader,new-subset,reader_seconds,43.7125842506066,seconds,2048,10
+reader,new-subset,peak_rss_kib,903324,KiB,2048,10
+reader,new-subset,user_seconds,26.724697,seconds,2048,10
+reader,new-subset,system_seconds,0.729976,seconds,2048,10
+reader,new-subset,all_bytes_match,True,boolean,2048,10
+reader,new-subset,rc,0,exit code,2048,11
+reader,new-subset,emitted,128,functions,2048,11
+reader,new-subset,reader_seconds,59.048925769515336,seconds,2048,11
+reader,new-subset,peak_rss_kib,905968,KiB,2048,11
+reader,new-subset,user_seconds,28.686387,seconds,2048,11
+reader,new-subset,system_seconds,0.840182,seconds,2048,11
+reader,new-subset,all_bytes_match,True,boolean,2048,11
+reader,new-subset,rc,0,exit code,2048,12
+reader,new-subset,emitted,128,functions,2048,12
+reader,new-subset,reader_seconds,59.236666292883456,seconds,2048,12
+reader,new-subset,peak_rss_kib,1020100,KiB,2048,12
+reader,new-subset,user_seconds,35.491544,seconds,2048,12
+reader,new-subset,system_seconds,0.9701,seconds,2048,12
+reader,new-subset,all_bytes_match,True,boolean,2048,12
+reader,new-subset,rc,0,exit code,2048,13
+reader,new-subset,emitted,128,functions,2048,13
+reader,new-subset,reader_seconds,55.77542167622596,seconds,2048,13
+reader,new-subset,peak_rss_kib,1001312,KiB,2048,13
+reader,new-subset,user_seconds,31.860701,seconds,2048,13
+reader,new-subset,system_seconds,0.859667,seconds,2048,13
+reader,new-subset,all_bytes_match,True,boolean,2048,13
+reader,new-subset,rc,0,exit code,2048,14
+reader,new-subset,emitted,128,functions,2048,14
+reader,new-subset,reader_seconds,39.30539765022695,seconds,2048,14
+reader,new-subset,peak_rss_kib,888060,KiB,2048,14
+reader,new-subset,user_seconds,24.631437,seconds,2048,14
+reader,new-subset,system_seconds,0.7517699999999999,seconds,2048,14
+reader,new-subset,all_bytes_match,True,boolean,2048,14
+reader,new-subset,rc,0,exit code,2048,15
+reader,new-subset,emitted,128,functions,2048,15
+reader,new-subset,reader_seconds,50.877267259173095,seconds,2048,15
+reader,new-subset,peak_rss_kib,908912,KiB,2048,15
+reader,new-subset,user_seconds,27.665444,seconds,2048,15
+reader,new-subset,system_seconds,0.830225,seconds,2048,15
+reader,new-subset,all_bytes_match,True,boolean,2048,15
+reader,new-subset,rc,0,exit code,2048,2
+reader,new-subset,emitted,128,functions,2048,2
+reader,new-subset,reader_seconds,56.13825930468738,seconds,2048,2
+reader,new-subset,peak_rss_kib,1002284,KiB,2048,2
+reader,new-subset,user_seconds,32.397988,seconds,2048,2
+reader,new-subset,system_seconds,0.8866179999999999,seconds,2048,2
+reader,new-subset,all_bytes_match,True,boolean,2048,2
+reader,new-subset,rc,0,exit code,2048,3
+reader,new-subset,emitted,128,functions,2048,3
+reader,new-subset,reader_seconds,56.99820162542164,seconds,2048,3
+reader,new-subset,peak_rss_kib,1005660,KiB,2048,3
+reader,new-subset,user_seconds,34.413763,seconds,2048,3
+reader,new-subset,system_seconds,0.926427,seconds,2048,3
+reader,new-subset,all_bytes_match,True,boolean,2048,3
+reader,new-subset,rc,0,exit code,2048,4
+reader,new-subset,emitted,128,functions,2048,4
+reader,new-subset,reader_seconds,48.63231269083917,seconds,2048,4
+reader,new-subset,peak_rss_kib,896856,KiB,2048,4
+reader,new-subset,user_seconds,26.988076,seconds,2048,4
+reader,new-subset,system_seconds,0.80855,seconds,2048,4
+reader,new-subset,all_bytes_match,True,boolean,2048,4
+reader,new-subset,rc,0,exit code,2048,5
+reader,new-subset,emitted,128,functions,2048,5
+reader,new-subset,reader_seconds,45.832825833931565,seconds,2048,5
+reader,new-subset,peak_rss_kib,916392,KiB,2048,5
+reader,new-subset,user_seconds,28.87401,seconds,2048,5
+reader,new-subset,system_seconds,0.960579,seconds,2048,5
+reader,new-subset,all_bytes_match,True,boolean,2048,5
+reader,new-subset,rc,0,exit code,2048,6
+reader,new-subset,emitted,128,functions,2048,6
+reader,new-subset,reader_seconds,62.5755353262648,seconds,2048,6
+reader,new-subset,peak_rss_kib,1000124,KiB,2048,6
+reader,new-subset,user_seconds,36.362487,seconds,2048,6
+reader,new-subset,system_seconds,0.910416,seconds,2048,6
+reader,new-subset,all_bytes_match,True,boolean,2048,6
+reader,new-subset,rc,0,exit code,2048,7
+reader,new-subset,emitted,128,functions,2048,7
+reader,new-subset,reader_seconds,47.06700136978179,seconds,2048,7
+reader,new-subset,peak_rss_kib,917644,KiB,2048,7
+reader,new-subset,user_seconds,28.134818,seconds,2048,7
+reader,new-subset,system_seconds,0.8312539999999999,seconds,2048,7
+reader,new-subset,all_bytes_match,True,boolean,2048,7
+reader,new-subset,rc,0,exit code,2048,8
+reader,new-subset,emitted,128,functions,2048,8
+reader,new-subset,reader_seconds,58.51725581660867,seconds,2048,8
+reader,new-subset,peak_rss_kib,989396,KiB,2048,8
+reader,new-subset,user_seconds,32.490189,seconds,2048,8
+reader,new-subset,system_seconds,0.943738,seconds,2048,8
+reader,new-subset,all_bytes_match,True,boolean,2048,8
+reader,new-subset,rc,0,exit code,2048,9
+reader,new-subset,emitted,128,functions,2048,9
+reader,new-subset,reader_seconds,47.074254071339965,seconds,2048,9
+reader,new-subset,peak_rss_kib,980304,KiB,2048,9
+reader,new-subset,user_seconds,31.376706,seconds,2048,9
+reader,new-subset,system_seconds,0.894351,seconds,2048,9
+reader,new-subset,all_bytes_match,True,boolean,2048,9
+reader,new-remaining,rc,0,exit code,10240,0
+reader,new-remaining,emitted,128,functions,10240,0
+reader,new-remaining,reader_seconds,60.78522116225213,seconds,10240,0
+reader,new-remaining,peak_rss_kib,1006740,KiB,10240,0
+reader,new-remaining,user_seconds,36.163976,seconds,10240,0
+reader,new-remaining,system_seconds,0.8585419999999999,seconds,10240,0
+reader,new-remaining,all_bytes_match,True,boolean,10240,0
+reader,new-remaining,rc,0,exit code,10240,1
+reader,new-remaining,emitted,128,functions,10240,1
+reader,new-remaining,reader_seconds,53.984733938239515,seconds,10240,1
+reader,new-remaining,peak_rss_kib,914540,KiB,10240,1
+reader,new-remaining,user_seconds,31.132996,seconds,10240,1
+reader,new-remaining,system_seconds,0.724977,seconds,10240,1
+reader,new-remaining,all_bytes_match,True,boolean,10240,1
+reader,new-remaining,rc,0,exit code,10240,10
+reader,new-remaining,emitted,128,functions,10240,10
+reader,new-remaining,reader_seconds,51.98586266580969,seconds,10240,10
+reader,new-remaining,peak_rss_kib,988424,KiB,10240,10
+reader,new-remaining,user_seconds,34.420617,seconds,10240,10
+reader,new-remaining,system_seconds,0.8600479999999999,seconds,10240,10
+reader,new-remaining,all_bytes_match,True,boolean,10240,10
+reader,new-remaining,rc,0,exit code,10240,11
+reader,new-remaining,emitted,128,functions,10240,11
+reader,new-remaining,reader_seconds,39.632985779084265,seconds,10240,11
+reader,new-remaining,peak_rss_kib,927168,KiB,10240,11
+reader,new-remaining,user_seconds,28.870508,seconds,10240,11
+reader,new-remaining,system_seconds,0.7814439999999999,seconds,10240,11
+reader,new-remaining,all_bytes_match,True,boolean,10240,11
+reader,new-remaining,rc,0,exit code,10240,12
+reader,new-remaining,emitted,128,functions,10240,12
+reader,new-remaining,reader_seconds,39.27503189165145,seconds,10240,12
+reader,new-remaining,peak_rss_kib,912616,KiB,10240,12
+reader,new-remaining,user_seconds,28.668074,seconds,10240,12
+reader,new-remaining,system_seconds,0.729298,seconds,10240,12
+reader,new-remaining,all_bytes_match,True,boolean,10240,12
+reader,new-remaining,rc,0,exit code,10240,13
+reader,new-remaining,emitted,128,functions,10240,13
+reader,new-remaining,reader_seconds,47.45592023804784,seconds,10240,13
+reader,new-remaining,peak_rss_kib,917872,KiB,10240,13
+reader,new-remaining,user_seconds,29.798777,seconds,10240,13
+reader,new-remaining,system_seconds,0.7448589999999999,seconds,10240,13
+reader,new-remaining,all_bytes_match,True,boolean,10240,13
+reader,new-remaining,rc,0,exit code,10240,14
+reader,new-remaining,emitted,128,functions,10240,14
+reader,new-remaining,reader_seconds,44.747172988019884,seconds,10240,14
+reader,new-remaining,peak_rss_kib,920780,KiB,10240,14
+reader,new-remaining,user_seconds,29.856268,seconds,10240,14
+reader,new-remaining,system_seconds,0.7407349999999999,seconds,10240,14
+reader,new-remaining,all_bytes_match,True,boolean,10240,14
+reader,new-remaining,rc,0,exit code,10240,15
+reader,new-remaining,emitted,128,functions,10240,15
+reader,new-remaining,reader_seconds,62.147056327201426,seconds,10240,15
+reader,new-remaining,peak_rss_kib,929592,KiB,10240,15
+reader,new-remaining,user_seconds,32.105898,seconds,10240,15
+reader,new-remaining,system_seconds,0.844472,seconds,10240,15
+reader,new-remaining,all_bytes_match,True,boolean,10240,15
+reader,new-remaining,rc,0,exit code,10240,2
+reader,new-remaining,emitted,128,functions,10240,2
+reader,new-remaining,reader_seconds,51.68475705292076,seconds,10240,2
+reader,new-remaining,peak_rss_kib,945556,KiB,10240,2
+reader,new-remaining,user_seconds,30.353389,seconds,10240,2
+reader,new-remaining,system_seconds,0.708621,seconds,10240,2
+reader,new-remaining,all_bytes_match,True,boolean,10240,2
+reader,new-remaining,rc,0,exit code,10240,3
+reader,new-remaining,emitted,128,functions,10240,3
+reader,new-remaining,reader_seconds,58.66954315919429,seconds,10240,3
+reader,new-remaining,peak_rss_kib,1005672,KiB,10240,3
+reader,new-remaining,user_seconds,36.112256,seconds,10240,3
+reader,new-remaining,system_seconds,0.945866,seconds,10240,3
+reader,new-remaining,all_bytes_match,True,boolean,10240,3
+reader,new-remaining,rc,0,exit code,10240,4
+reader,new-remaining,emitted,128,functions,10240,4
+reader,new-remaining,reader_seconds,63.53654701076448,seconds,10240,4
+reader,new-remaining,peak_rss_kib,1000084,KiB,10240,4
+reader,new-remaining,user_seconds,36.696497,seconds,10240,4
+reader,new-remaining,system_seconds,0.9099539999999999,seconds,10240,4
+reader,new-remaining,all_bytes_match,True,boolean,10240,4
+reader,new-remaining,rc,0,exit code,10240,5
+reader,new-remaining,emitted,128,functions,10240,5
+reader,new-remaining,reader_seconds,60.59305638540536,seconds,10240,5
+reader,new-remaining,peak_rss_kib,995908,KiB,10240,5
+reader,new-remaining,user_seconds,37.05386,seconds,10240,5
+reader,new-remaining,system_seconds,0.983049,seconds,10240,5
+reader,new-remaining,all_bytes_match,True,boolean,10240,5
+reader,new-remaining,rc,0,exit code,10240,6
+reader,new-remaining,emitted,128,functions,10240,6
+reader,new-remaining,reader_seconds,57.07798957731575,seconds,10240,6
+reader,new-remaining,peak_rss_kib,922120,KiB,10240,6
+reader,new-remaining,user_seconds,31.202116,seconds,10240,6
+reader,new-remaining,system_seconds,0.8536509999999999,seconds,10240,6
+reader,new-remaining,all_bytes_match,True,boolean,10240,6
+reader,new-remaining,rc,0,exit code,10240,7
+reader,new-remaining,emitted,128,functions,10240,7
+reader,new-remaining,reader_seconds,50.585816198028624,seconds,10240,7
+reader,new-remaining,peak_rss_kib,925920,KiB,10240,7
+reader,new-remaining,user_seconds,32.500846,seconds,10240,7
+reader,new-remaining,system_seconds,0.789939,seconds,10240,7
+reader,new-remaining,all_bytes_match,True,boolean,10240,7
+reader,new-remaining,rc,0,exit code,10240,8
+reader,new-remaining,emitted,128,functions,10240,8
+reader,new-remaining,reader_seconds,55.36578333936632,seconds,10240,8
+reader,new-remaining,peak_rss_kib,1015872,KiB,10240,8
+reader,new-remaining,user_seconds,35.582092,seconds,10240,8
+reader,new-remaining,system_seconds,0.892687,seconds,10240,8
+reader,new-remaining,all_bytes_match,True,boolean,10240,8
+reader,new-remaining,rc,0,exit code,10240,9
+reader,new-remaining,emitted,128,functions,10240,9
+reader,new-remaining,reader_seconds,52.42039235215634,seconds,10240,9
+reader,new-remaining,peak_rss_kib,896904,KiB,10240,9
+reader,new-remaining,user_seconds,29.232939,seconds,10240,9
+reader,new-remaining,system_seconds,0.799051,seconds,10240,9
+reader,new-remaining,all_bytes_match,True,boolean,10240,9
+reader,new-remaining,rc,0,exit code,12288,0
+reader,new-remaining,emitted,128,functions,12288,0
+reader,new-remaining,reader_seconds,64.21581576485187,seconds,12288,0
+reader,new-remaining,peak_rss_kib,1026720,KiB,12288,0
+reader,new-remaining,user_seconds,38.685273,seconds,12288,0
+reader,new-remaining,system_seconds,0.946703,seconds,12288,0
+reader,new-remaining,all_bytes_match,True,boolean,12288,0
+reader,new-remaining,rc,0,exit code,12288,1
+reader,new-remaining,emitted,128,functions,12288,1
+reader,new-remaining,reader_seconds,41.1296905213967,seconds,12288,1
+reader,new-remaining,peak_rss_kib,842780,KiB,12288,1
+reader,new-remaining,user_seconds,25.741395,seconds,12288,1
+reader,new-remaining,system_seconds,0.7187359999999999,seconds,12288,1
+reader,new-remaining,all_bytes_match,True,boolean,12288,1
+reader,new-remaining,rc,0,exit code,12288,10
+reader,new-remaining,emitted,128,functions,12288,10
+reader,new-remaining,reader_seconds,64.46803487371653,seconds,12288,10
+reader,new-remaining,peak_rss_kib,998404,KiB,12288,10
+reader,new-remaining,user_seconds,34.494786,seconds,12288,10
+reader,new-remaining,system_seconds,0.928101,seconds,12288,10
+reader,new-remaining,all_bytes_match,True,boolean,12288,10
+reader,new-remaining,rc,0,exit code,12288,11
+reader,new-remaining,emitted,128,functions,12288,11
+reader,new-remaining,reader_seconds,62.54037539381534,seconds,12288,11
+reader,new-remaining,peak_rss_kib,1065248,KiB,12288,11
+reader,new-remaining,user_seconds,42.294491,seconds,12288,11
+reader,new-remaining,system_seconds,1.0480369999999999,seconds,12288,11
+reader,new-remaining,all_bytes_match,True,boolean,12288,11
+reader,new-remaining,rc,0,exit code,12288,12
+reader,new-remaining,emitted,128,functions,12288,12
+reader,new-remaining,reader_seconds,55.60885532386601,seconds,12288,12
+reader,new-remaining,peak_rss_kib,998924,KiB,12288,12
+reader,new-remaining,user_seconds,34.074214,seconds,12288,12
+reader,new-remaining,system_seconds,0.9255519999999999,seconds,12288,12
+reader,new-remaining,all_bytes_match,True,boolean,12288,12
+reader,new-remaining,rc,0,exit code,12288,13
+reader,new-remaining,emitted,128,functions,12288,13
+reader,new-remaining,reader_seconds,50.786752900108695,seconds,12288,13
+reader,new-remaining,peak_rss_kib,907392,KiB,12288,13
+reader,new-remaining,user_seconds,29.464587,seconds,12288,13
+reader,new-remaining,system_seconds,0.7883129999999999,seconds,12288,13
+reader,new-remaining,all_bytes_match,True,boolean,12288,13
+reader,new-remaining,rc,0,exit code,12288,14
+reader,new-remaining,emitted,128,functions,12288,14
+reader,new-remaining,reader_seconds,47.473012855276465,seconds,12288,14
+reader,new-remaining,peak_rss_kib,901176,KiB,12288,14
+reader,new-remaining,user_seconds,29.124826,seconds,12288,14
+reader,new-remaining,system_seconds,0.8493489999999999,seconds,12288,14
+reader,new-remaining,all_bytes_match,True,boolean,12288,14
+reader,new-remaining,rc,0,exit code,12288,15
+reader,new-remaining,emitted,128,functions,12288,15
+reader,new-remaining,reader_seconds,49.23363645281643,seconds,12288,15
+reader,new-remaining,peak_rss_kib,937696,KiB,12288,15
+reader,new-remaining,user_seconds,31.473656,seconds,12288,15
+reader,new-remaining,system_seconds,0.9002939999999999,seconds,12288,15
+reader,new-remaining,all_bytes_match,True,boolean,12288,15
+reader,new-remaining,rc,0,exit code,12288,2
+reader,new-remaining,emitted,128,functions,12288,2
+reader,new-remaining,reader_seconds,55.63408402167261,seconds,12288,2
+reader,new-remaining,peak_rss_kib,1003968,KiB,12288,2
+reader,new-remaining,user_seconds,34.911525,seconds,12288,2
+reader,new-remaining,system_seconds,0.9723999999999999,seconds,12288,2
+reader,new-remaining,all_bytes_match,True,boolean,12288,2
+reader,new-remaining,rc,0,exit code,12288,3
+reader,new-remaining,emitted,128,functions,12288,3
+reader,new-remaining,reader_seconds,49.85630735848099,seconds,12288,3
+reader,new-remaining,peak_rss_kib,913324,KiB,12288,3
+reader,new-remaining,user_seconds,29.298731,seconds,12288,3
+reader,new-remaining,system_seconds,0.806908,seconds,12288,3
+reader,new-remaining,all_bytes_match,True,boolean,12288,3
+reader,new-remaining,rc,0,exit code,12288,4
+reader,new-remaining,emitted,128,functions,12288,4
+reader,new-remaining,reader_seconds,46.752000976353884,seconds,12288,4
+reader,new-remaining,peak_rss_kib,891184,KiB,12288,4
+reader,new-remaining,user_seconds,29.738397,seconds,12288,4
+reader,new-remaining,system_seconds,0.843954,seconds,12288,4
+reader,new-remaining,all_bytes_match,True,boolean,12288,4
+reader,new-remaining,rc,0,exit code,12288,5
+reader,new-remaining,emitted,128,functions,12288,5
+reader,new-remaining,reader_seconds,51.19353033602238,seconds,12288,5
+reader,new-remaining,peak_rss_kib,904228,KiB,12288,5
+reader,new-remaining,user_seconds,28.838452,seconds,12288,5
+reader,new-remaining,system_seconds,0.908056,seconds,12288,5
+reader,new-remaining,all_bytes_match,True,boolean,12288,5
+reader,new-remaining,rc,0,exit code,12288,6
+reader,new-remaining,emitted,128,functions,12288,6
+reader,new-remaining,reader_seconds,57.57550759706646,seconds,12288,6
+reader,new-remaining,peak_rss_kib,1001532,KiB,12288,6
+reader,new-remaining,user_seconds,34.239452,seconds,12288,6
+reader,new-remaining,system_seconds,0.897272,seconds,12288,6
+reader,new-remaining,all_bytes_match,True,boolean,12288,6
+reader,new-remaining,rc,0,exit code,12288,7
+reader,new-remaining,emitted,128,functions,12288,7
+reader,new-remaining,reader_seconds,49.93397969100624,seconds,12288,7
+reader,new-remaining,peak_rss_kib,915420,KiB,12288,7
+reader,new-remaining,user_seconds,30.001292,seconds,12288,7
+reader,new-remaining,system_seconds,0.8432139999999999,seconds,12288,7
+reader,new-remaining,all_bytes_match,True,boolean,12288,7
+reader,new-remaining,rc,0,exit code,12288,8
+reader,new-remaining,emitted,128,functions,12288,8
+reader,new-remaining,reader_seconds,54.944182648323476,seconds,12288,8
+reader,new-remaining,peak_rss_kib,1000412,KiB,12288,8
+reader,new-remaining,user_seconds,33.843625,seconds,12288,8
+reader,new-remaining,system_seconds,0.9281379999999999,seconds,12288,8
+reader,new-remaining,all_bytes_match,True,boolean,12288,8
+reader,new-remaining,rc,0,exit code,12288,9
+reader,new-remaining,emitted,128,functions,12288,9
+reader,new-remaining,reader_seconds,41.65271712373942,seconds,12288,9
+reader,new-remaining,peak_rss_kib,912456,KiB,12288,9
+reader,new-remaining,user_seconds,29.178446,seconds,12288,9
+reader,new-remaining,system_seconds,0.802866,seconds,12288,9
+reader,new-remaining,all_bytes_match,True,boolean,12288,9
+reader,new-remaining,rc,0,exit code,14336,0
+reader,new-remaining,emitted,128,functions,14336,0
+reader,new-remaining,reader_seconds,31.257496524602175,seconds,14336,0
+reader,new-remaining,peak_rss_kib,798680,KiB,14336,0
+reader,new-remaining,user_seconds,20.65206,seconds,14336,0
+reader,new-remaining,system_seconds,0.732188,seconds,14336,0
+reader,new-remaining,all_bytes_match,True,boolean,14336,0
+reader,new-remaining,rc,0,exit code,14336,1
+reader,new-remaining,emitted,128,functions,14336,1
+reader,new-remaining,reader_seconds,40.2333429614082,seconds,14336,1
+reader,new-remaining,peak_rss_kib,874404,KiB,14336,1
+reader,new-remaining,user_seconds,26.603222,seconds,14336,1
+reader,new-remaining,system_seconds,0.7263029999999999,seconds,14336,1
+reader,new-remaining,all_bytes_match,True,boolean,14336,1
+reader,new-remaining,rc,0,exit code,14336,10
+reader,new-remaining,emitted,128,functions,14336,10
+reader,new-remaining,reader_seconds,26.659034160897136,seconds,14336,10
+reader,new-remaining,peak_rss_kib,786928,KiB,14336,10
+reader,new-remaining,user_seconds,18.509608,seconds,14336,10
+reader,new-remaining,system_seconds,0.573585,seconds,14336,10
+reader,new-remaining,all_bytes_match,True,boolean,14336,10
+reader,new-remaining,rc,0,exit code,14336,11
+reader,new-remaining,emitted,128,functions,14336,11
+reader,new-remaining,reader_seconds,30.83901914022863,seconds,14336,11
+reader,new-remaining,peak_rss_kib,826764,KiB,14336,11
+reader,new-remaining,user_seconds,20.660514,seconds,14336,11
+reader,new-remaining,system_seconds,0.710436,seconds,14336,11
+reader,new-remaining,all_bytes_match,True,boolean,14336,11
+reader,new-remaining,rc,0,exit code,14336,12
+reader,new-remaining,emitted,128,functions,14336,12
+reader,new-remaining,reader_seconds,34.77245699800551,seconds,14336,12
+reader,new-remaining,peak_rss_kib,823408,KiB,14336,12
+reader,new-remaining,user_seconds,22.13392,seconds,14336,12
+reader,new-remaining,system_seconds,0.6221909999999999,seconds,14336,12
+reader,new-remaining,all_bytes_match,True,boolean,14336,12
+reader,new-remaining,rc,0,exit code,14336,13
+reader,new-remaining,emitted,128,functions,14336,13
+reader,new-remaining,reader_seconds,33.13422376289964,seconds,14336,13
+reader,new-remaining,peak_rss_kib,840700,KiB,14336,13
+reader,new-remaining,user_seconds,21.186256,seconds,14336,13
+reader,new-remaining,system_seconds,0.636093,seconds,14336,13
+reader,new-remaining,all_bytes_match,True,boolean,14336,13
+reader,new-remaining,rc,0,exit code,14336,14
+reader,new-remaining,emitted,128,functions,14336,14
+reader,new-remaining,reader_seconds,33.589717673137784,seconds,14336,14
+reader,new-remaining,peak_rss_kib,834668,KiB,14336,14
+reader,new-remaining,user_seconds,23.300735,seconds,14336,14
+reader,new-remaining,system_seconds,0.737023,seconds,14336,14
+reader,new-remaining,all_bytes_match,True,boolean,14336,14
+reader,new-remaining,rc,0,exit code,14336,15
+reader,new-remaining,emitted,128,functions,14336,15
+reader,new-remaining,reader_seconds,34.46281143371016,seconds,14336,15
+reader,new-remaining,peak_rss_kib,826420,KiB,14336,15
+reader,new-remaining,user_seconds,22.995738,seconds,14336,15
+reader,new-remaining,system_seconds,0.85651,seconds,14336,15
+reader,new-remaining,all_bytes_match,True,boolean,14336,15
+reader,new-remaining,rc,0,exit code,14336,2
+reader,new-remaining,emitted,128,functions,14336,2
+reader,new-remaining,reader_seconds,39.80123062990606,seconds,14336,2
+reader,new-remaining,peak_rss_kib,845156,KiB,14336,2
+reader,new-remaining,user_seconds,22.915154,seconds,14336,2
+reader,new-remaining,system_seconds,0.7318399999999999,seconds,14336,2
+reader,new-remaining,all_bytes_match,True,boolean,14336,2
+reader,new-remaining,rc,0,exit code,14336,3
+reader,new-remaining,emitted,128,functions,14336,3
+reader,new-remaining,reader_seconds,35.01687084697187,seconds,14336,3
+reader,new-remaining,peak_rss_kib,768020,KiB,14336,3
+reader,new-remaining,user_seconds,18.112231,seconds,14336,3
+reader,new-remaining,system_seconds,0.610927,seconds,14336,3
+reader,new-remaining,all_bytes_match,True,boolean,14336,3
+reader,new-remaining,rc,0,exit code,14336,4
+reader,new-remaining,emitted,128,functions,14336,4
+reader,new-remaining,reader_seconds,32.39446499943733,seconds,14336,4
+reader,new-remaining,peak_rss_kib,811500,KiB,14336,4
+reader,new-remaining,user_seconds,21.109972,seconds,14336,4
+reader,new-remaining,system_seconds,0.6460589999999999,seconds,14336,4
+reader,new-remaining,all_bytes_match,True,boolean,14336,4
+reader,new-remaining,rc,0,exit code,14336,5
+reader,new-remaining,emitted,128,functions,14336,5
+reader,new-remaining,reader_seconds,32.524040332995355,seconds,14336,5
+reader,new-remaining,peak_rss_kib,824944,KiB,14336,5
+reader,new-remaining,user_seconds,21.126173,seconds,14336,5
+reader,new-remaining,system_seconds,0.6532669999999999,seconds,14336,5
+reader,new-remaining,all_bytes_match,True,boolean,14336,5
+reader,new-remaining,rc,0,exit code,14336,6
+reader,new-remaining,emitted,128,functions,14336,6
+reader,new-remaining,reader_seconds,27.78959002532065,seconds,14336,6
+reader,new-remaining,peak_rss_kib,824940,KiB,14336,6
+reader,new-remaining,user_seconds,22.594521,seconds,14336,6
+reader,new-remaining,system_seconds,0.7217899999999999,seconds,14336,6
+reader,new-remaining,all_bytes_match,True,boolean,14336,6
+reader,new-remaining,rc,0,exit code,14336,7
+reader,new-remaining,emitted,128,functions,14336,7
+reader,new-remaining,reader_seconds,30.9537019925192,seconds,14336,7
+reader,new-remaining,peak_rss_kib,798932,KiB,14336,7
+reader,new-remaining,user_seconds,19.325435,seconds,14336,7
+reader,new-remaining,system_seconds,0.719349,seconds,14336,7
+reader,new-remaining,all_bytes_match,True,boolean,14336,7
+reader,new-remaining,rc,0,exit code,14336,8
+reader,new-remaining,emitted,128,functions,14336,8
+reader,new-remaining,reader_seconds,44.897464766167104,seconds,14336,8
+reader,new-remaining,peak_rss_kib,851832,KiB,14336,8
+reader,new-remaining,user_seconds,24.428221,seconds,14336,8
+reader,new-remaining,system_seconds,0.702943,seconds,14336,8
+reader,new-remaining,all_bytes_match,True,boolean,14336,8
+reader,new-remaining,rc,0,exit code,14336,9
+reader,new-remaining,emitted,128,functions,14336,9
+reader,new-remaining,reader_seconds,25.140745165757835,seconds,14336,9
+reader,new-remaining,peak_rss_kib,817456,KiB,14336,9
+reader,new-remaining,user_seconds,20.198145,seconds,14336,9
+reader,new-remaining,system_seconds,0.63001,seconds,14336,9
+reader,new-remaining,all_bytes_match,True,boolean,14336,9
+reader,new-remaining,rc,0,exit code,16384,0
+reader,new-remaining,emitted,128,functions,16384,0
+reader,new-remaining,reader_seconds,40.07123525440693,seconds,16384,0
+reader,new-remaining,peak_rss_kib,789568,KiB,16384,0
+reader,new-remaining,user_seconds,19.090521,seconds,16384,0
+reader,new-remaining,system_seconds,0.696234,seconds,16384,0
+reader,new-remaining,all_bytes_match,True,boolean,16384,0
+reader,new-remaining,rc,0,exit code,16384,1
+reader,new-remaining,emitted,128,functions,16384,1
+reader,new-remaining,reader_seconds,36.474663918837905,seconds,16384,1
+reader,new-remaining,peak_rss_kib,833120,KiB,16384,1
+reader,new-remaining,user_seconds,22.528027,seconds,16384,1
+reader,new-remaining,system_seconds,0.9141009999999999,seconds,16384,1
+reader,new-remaining,all_bytes_match,True,boolean,16384,1
+reader,new-remaining,rc,0,exit code,16384,10
+reader,new-remaining,emitted,128,functions,16384,10
+reader,new-remaining,reader_seconds,34.03035575337708,seconds,16384,10
+reader,new-remaining,peak_rss_kib,800160,KiB,16384,10
+reader,new-remaining,user_seconds,18.795158,seconds,16384,10
+reader,new-remaining,system_seconds,0.7515219999999999,seconds,16384,10
+reader,new-remaining,all_bytes_match,True,boolean,16384,10
+reader,new-remaining,rc,0,exit code,16384,11
+reader,new-remaining,emitted,128,functions,16384,11
+reader,new-remaining,reader_seconds,40.56569271348417,seconds,16384,11
+reader,new-remaining,peak_rss_kib,835384,KiB,16384,11
+reader,new-remaining,user_seconds,22.827285,seconds,16384,11
+reader,new-remaining,system_seconds,0.8103429999999999,seconds,16384,11
+reader,new-remaining,all_bytes_match,True,boolean,16384,11
+reader,new-remaining,rc,0,exit code,16384,12
+reader,new-remaining,emitted,128,functions,16384,12
+reader,new-remaining,reader_seconds,32.307749634608626,seconds,16384,12
+reader,new-remaining,peak_rss_kib,820604,KiB,16384,12
+reader,new-remaining,user_seconds,21.023908,seconds,16384,12
+reader,new-remaining,system_seconds,0.967209,seconds,16384,12
+reader,new-remaining,all_bytes_match,True,boolean,16384,12
+reader,new-remaining,rc,0,exit code,16384,13
+reader,new-remaining,emitted,128,functions,16384,13
+reader,new-remaining,reader_seconds,31.26295713149011,seconds,16384,13
+reader,new-remaining,peak_rss_kib,823868,KiB,16384,13
+reader,new-remaining,user_seconds,20.929428,seconds,16384,13
+reader,new-remaining,system_seconds,0.826363,seconds,16384,13
+reader,new-remaining,all_bytes_match,True,boolean,16384,13
+reader,new-remaining,rc,0,exit code,16384,14
+reader,new-remaining,emitted,128,functions,16384,14
+reader,new-remaining,reader_seconds,37.559555689804256,seconds,16384,14
+reader,new-remaining,peak_rss_kib,844364,KiB,16384,14
+reader,new-remaining,user_seconds,23.224488,seconds,16384,14
+reader,new-remaining,system_seconds,0.839405,seconds,16384,14
+reader,new-remaining,all_bytes_match,True,boolean,16384,14
+reader,new-remaining,rc,0,exit code,16384,15
+reader,new-remaining,emitted,128,functions,16384,15
+reader,new-remaining,reader_seconds,36.98071736935526,seconds,16384,15
+reader,new-remaining,peak_rss_kib,837012,KiB,16384,15
+reader,new-remaining,user_seconds,23.539878,seconds,16384,15
+reader,new-remaining,system_seconds,0.864742,seconds,16384,15
+reader,new-remaining,all_bytes_match,True,boolean,16384,15
+reader,new-remaining,rc,0,exit code,16384,2
+reader,new-remaining,emitted,128,functions,16384,2
+reader,new-remaining,reader_seconds,35.91840518359095,seconds,16384,2
+reader,new-remaining,peak_rss_kib,845764,KiB,16384,2
+reader,new-remaining,user_seconds,23.466448,seconds,16384,2
+reader,new-remaining,system_seconds,0.917833,seconds,16384,2
+reader,new-remaining,all_bytes_match,True,boolean,16384,2
+reader,new-remaining,rc,0,exit code,16384,3
+reader,new-remaining,emitted,128,functions,16384,3
+reader,new-remaining,reader_seconds,44.370392945595086,seconds,16384,3
+reader,new-remaining,peak_rss_kib,834952,KiB,16384,3
+reader,new-remaining,user_seconds,23.534113,seconds,16384,3
+reader,new-remaining,system_seconds,0.921705,seconds,16384,3
+reader,new-remaining,all_bytes_match,True,boolean,16384,3
+reader,new-remaining,rc,0,exit code,16384,4
+reader,new-remaining,emitted,128,functions,16384,4
+reader,new-remaining,reader_seconds,31.929323880001903,seconds,16384,4
+reader,new-remaining,peak_rss_kib,805720,KiB,16384,4
+reader,new-remaining,user_seconds,20.203137,seconds,16384,4
+reader,new-remaining,system_seconds,0.834255,seconds,16384,4
+reader,new-remaining,all_bytes_match,True,boolean,16384,4
+reader,new-remaining,rc,0,exit code,16384,5
+reader,new-remaining,emitted,128,functions,16384,5
+reader,new-remaining,reader_seconds,31.04570536967367,seconds,16384,5
+reader,new-remaining,peak_rss_kib,765480,KiB,16384,5
+reader,new-remaining,user_seconds,18.618883,seconds,16384,5
+reader,new-remaining,system_seconds,0.736417,seconds,16384,5
+reader,new-remaining,all_bytes_match,True,boolean,16384,5
+reader,new-remaining,rc,0,exit code,16384,6
+reader,new-remaining,emitted,128,functions,16384,6
+reader,new-remaining,reader_seconds,31.17034985218197,seconds,16384,6
+reader,new-remaining,peak_rss_kib,815556,KiB,16384,6
+reader,new-remaining,user_seconds,19.647183,seconds,16384,6
+reader,new-remaining,system_seconds,0.903469,seconds,16384,6
+reader,new-remaining,all_bytes_match,True,boolean,16384,6
+reader,new-remaining,rc,0,exit code,16384,7
+reader,new-remaining,emitted,128,functions,16384,7
+reader,new-remaining,reader_seconds,34.94817996304482,seconds,16384,7
+reader,new-remaining,peak_rss_kib,828560,KiB,16384,7
+reader,new-remaining,user_seconds,20.557137,seconds,16384,7
+reader,new-remaining,system_seconds,0.884628,seconds,16384,7
+reader,new-remaining,all_bytes_match,True,boolean,16384,7
+reader,new-remaining,rc,0,exit code,16384,8
+reader,new-remaining,emitted,128,functions,16384,8
+reader,new-remaining,reader_seconds,33.13471602741629,seconds,16384,8
+reader,new-remaining,peak_rss_kib,786648,KiB,16384,8
+reader,new-remaining,user_seconds,18.61931,seconds,16384,8
+reader,new-remaining,system_seconds,0.9552579999999999,seconds,16384,8
+reader,new-remaining,all_bytes_match,True,boolean,16384,8
+reader,new-remaining,rc,0,exit code,16384,9
+reader,new-remaining,emitted,128,functions,16384,9
+reader,new-remaining,reader_seconds,27.163685953244567,seconds,16384,9
+reader,new-remaining,peak_rss_kib,764916,KiB,16384,9
+reader,new-remaining,user_seconds,16.489248,seconds,16384,9
+reader,new-remaining,system_seconds,0.775624,seconds,16384,9
+reader,new-remaining,all_bytes_match,True,boolean,16384,9
+reader,new-remaining,rc,0,exit code,18432,0
+reader,new-remaining,emitted,128,functions,18432,0
+reader,new-remaining,reader_seconds,36.19340640772134,seconds,18432,0
+reader,new-remaining,peak_rss_kib,867900,KiB,18432,0
+reader,new-remaining,user_seconds,26.121247,seconds,18432,0
+reader,new-remaining,system_seconds,0.682893,seconds,18432,0
+reader,new-remaining,all_bytes_match,True,boolean,18432,0
+reader,new-remaining,rc,0,exit code,18432,1
+reader,new-remaining,emitted,128,functions,18432,1
+reader,new-remaining,reader_seconds,39.54866930935532,seconds,18432,1
+reader,new-remaining,peak_rss_kib,902876,KiB,18432,1
+reader,new-remaining,user_seconds,27.065649,seconds,18432,1
+reader,new-remaining,system_seconds,0.74673,seconds,18432,1
+reader,new-remaining,all_bytes_match,True,boolean,18432,1
+reader,new-remaining,rc,0,exit code,18432,10
+reader,new-remaining,emitted,128,functions,18432,10
+reader,new-remaining,reader_seconds,47.465752377174795,seconds,18432,10
+reader,new-remaining,peak_rss_kib,865392,KiB,18432,10
+reader,new-remaining,user_seconds,27.475056,seconds,18432,10
+reader,new-remaining,system_seconds,0.800611,seconds,18432,10
+reader,new-remaining,all_bytes_match,True,boolean,18432,10
+reader,new-remaining,rc,0,exit code,18432,11
+reader,new-remaining,emitted,128,functions,18432,11
+reader,new-remaining,reader_seconds,42.12195355352014,seconds,18432,11
+reader,new-remaining,peak_rss_kib,882424,KiB,18432,11
+reader,new-remaining,user_seconds,26.474262,seconds,18432,11
+reader,new-remaining,system_seconds,0.7307429999999999,seconds,18432,11
+reader,new-remaining,all_bytes_match,True,boolean,18432,11
+reader,new-remaining,rc,0,exit code,18432,12
+reader,new-remaining,emitted,128,functions,18432,12
+reader,new-remaining,reader_seconds,38.907437891699374,seconds,18432,12
+reader,new-remaining,peak_rss_kib,893748,KiB,18432,12
+reader,new-remaining,user_seconds,28.335883,seconds,18432,12
+reader,new-remaining,system_seconds,0.761363,seconds,18432,12
+reader,new-remaining,all_bytes_match,True,boolean,18432,12
+reader,new-remaining,rc,0,exit code,18432,13
+reader,new-remaining,emitted,128,functions,18432,13
+reader,new-remaining,reader_seconds,43.908524558879435,seconds,18432,13
+reader,new-remaining,peak_rss_kib,901788,KiB,18432,13
+reader,new-remaining,user_seconds,29.268525,seconds,18432,13
+reader,new-remaining,system_seconds,0.804651,seconds,18432,13
+reader,new-remaining,all_bytes_match,True,boolean,18432,13
+reader,new-remaining,rc,0,exit code,18432,14
+reader,new-remaining,emitted,128,functions,18432,14
+reader,new-remaining,reader_seconds,46.266319195739925,seconds,18432,14
+reader,new-remaining,peak_rss_kib,922040,KiB,18432,14
+reader,new-remaining,user_seconds,30.036449,seconds,18432,14
+reader,new-remaining,system_seconds,0.762805,seconds,18432,14
+reader,new-remaining,all_bytes_match,True,boolean,18432,14
+reader,new-remaining,rc,0,exit code,18432,15
+reader,new-remaining,emitted,128,functions,18432,15
+reader,new-remaining,reader_seconds,43.995417571626604,seconds,18432,15
+reader,new-remaining,peak_rss_kib,994980,KiB,18432,15
+reader,new-remaining,user_seconds,35.131797,seconds,18432,15
+reader,new-remaining,system_seconds,0.8659979999999999,seconds,18432,15
+reader,new-remaining,all_bytes_match,True,boolean,18432,15
+reader,new-remaining,rc,0,exit code,18432,2
+reader,new-remaining,emitted,128,functions,18432,2
+reader,new-remaining,reader_seconds,38.3622437203303,seconds,18432,2
+reader,new-remaining,peak_rss_kib,866692,KiB,18432,2
+reader,new-remaining,user_seconds,24.39259,seconds,18432,2
+reader,new-remaining,system_seconds,0.721978,seconds,18432,2
+reader,new-remaining,all_bytes_match,True,boolean,18432,2
+reader,new-remaining,rc,0,exit code,18432,3
+reader,new-remaining,emitted,128,functions,18432,3
+reader,new-remaining,reader_seconds,42.96009435784072,seconds,18432,3
+reader,new-remaining,peak_rss_kib,913612,KiB,18432,3
+reader,new-remaining,user_seconds,28.472997,seconds,18432,3
+reader,new-remaining,system_seconds,0.686658,seconds,18432,3
+reader,new-remaining,all_bytes_match,True,boolean,18432,3
+reader,new-remaining,rc,0,exit code,18432,4
+reader,new-remaining,emitted,128,functions,18432,4
+reader,new-remaining,reader_seconds,46.53944763913751,seconds,18432,4
+reader,new-remaining,peak_rss_kib,914260,KiB,18432,4
+reader,new-remaining,user_seconds,29.542195,seconds,18432,4
+reader,new-remaining,system_seconds,0.754297,seconds,18432,4
+reader,new-remaining,all_bytes_match,True,boolean,18432,4
+reader,new-remaining,rc,0,exit code,18432,5
+reader,new-remaining,emitted,128,functions,18432,5
+reader,new-remaining,reader_seconds,35.576704488135874,seconds,18432,5
+reader,new-remaining,peak_rss_kib,888412,KiB,18432,5
+reader,new-remaining,user_seconds,27.036189,seconds,18432,5
+reader,new-remaining,system_seconds,0.709334,seconds,18432,5
+reader,new-remaining,all_bytes_match,True,boolean,18432,5
+reader,new-remaining,rc,0,exit code,18432,6
+reader,new-remaining,emitted,128,functions,18432,6
+reader,new-remaining,reader_seconds,37.360020256601274,seconds,18432,6
+reader,new-remaining,peak_rss_kib,888532,KiB,18432,6
+reader,new-remaining,user_seconds,28.127574,seconds,18432,6
+reader,new-remaining,system_seconds,0.691529,seconds,18432,6
+reader,new-remaining,all_bytes_match,True,boolean,18432,6
+reader,new-remaining,rc,0,exit code,18432,7
+reader,new-remaining,emitted,128,functions,18432,7
+reader,new-remaining,reader_seconds,38.62529034074396,seconds,18432,7
+reader,new-remaining,peak_rss_kib,871984,KiB,18432,7
+reader,new-remaining,user_seconds,25.048821,seconds,18432,7
+reader,new-remaining,system_seconds,0.705788,seconds,18432,7
+reader,new-remaining,all_bytes_match,True,boolean,18432,7
+reader,new-remaining,rc,0,exit code,18432,8
+reader,new-remaining,emitted,128,functions,18432,8
+reader,new-remaining,reader_seconds,44.373173082247376,seconds,18432,8
+reader,new-remaining,peak_rss_kib,898840,KiB,18432,8
+reader,new-remaining,user_seconds,27.863372,seconds,18432,8
+reader,new-remaining,system_seconds,0.672877,seconds,18432,8
+reader,new-remaining,all_bytes_match,True,boolean,18432,8
+reader,new-remaining,rc,0,exit code,18432,9
+reader,new-remaining,emitted,128,functions,18432,9
+reader,new-remaining,reader_seconds,44.189778882078826,seconds,18432,9
+reader,new-remaining,peak_rss_kib,864808,KiB,18432,9
+reader,new-remaining,user_seconds,27.744346,seconds,18432,9
+reader,new-remaining,system_seconds,0.613644,seconds,18432,9
+reader,new-remaining,all_bytes_match,True,boolean,18432,9
+reader,new-remaining,rc,0,exit code,20480,0
+reader,new-remaining,emitted,53,functions,20480,0
+reader,new-remaining,reader_seconds,21.832066657952964,seconds,20480,0
+reader,new-remaining,peak_rss_kib,726148,KiB,20480,0
+reader,new-remaining,user_seconds,13.65238,seconds,20480,0
+reader,new-remaining,system_seconds,0.5439419999999999,seconds,20480,0
+reader,new-remaining,all_bytes_match,True,boolean,20480,0
+reader,new-remaining,rc,0,exit code,20480,1
+reader,new-remaining,emitted,53,functions,20480,1
+reader,new-remaining,reader_seconds,21.509154796600342,seconds,20480,1
+reader,new-remaining,peak_rss_kib,719832,KiB,20480,1
+reader,new-remaining,user_seconds,13.030597,seconds,20480,1
+reader,new-remaining,system_seconds,0.565993,seconds,20480,1
+reader,new-remaining,all_bytes_match,True,boolean,20480,1
+reader,new-remaining,rc,0,exit code,20480,10
+reader,new-remaining,emitted,52,functions,20480,10
+reader,new-remaining,reader_seconds,17.988495354540646,seconds,20480,10
+reader,new-remaining,peak_rss_kib,735408,KiB,20480,10
+reader,new-remaining,user_seconds,12.70705,seconds,20480,10
+reader,new-remaining,system_seconds,0.5701459999999999,seconds,20480,10
+reader,new-remaining,all_bytes_match,True,boolean,20480,10
+reader,new-remaining,rc,0,exit code,20480,11
+reader,new-remaining,emitted,52,functions,20480,11
+reader,new-remaining,reader_seconds,14.486358347348869,seconds,20480,11
+reader,new-remaining,peak_rss_kib,722276,KiB,20480,11
+reader,new-remaining,user_seconds,11.278722,seconds,20480,11
+reader,new-remaining,system_seconds,0.587083,seconds,20480,11
+reader,new-remaining,all_bytes_match,True,boolean,20480,11
+reader,new-remaining,rc,0,exit code,20480,12
+reader,new-remaining,emitted,52,functions,20480,12
+reader,new-remaining,reader_seconds,16.81076904758811,seconds,20480,12
+reader,new-remaining,peak_rss_kib,744676,KiB,20480,12
+reader,new-remaining,user_seconds,13.073026,seconds,20480,12
+reader,new-remaining,system_seconds,0.5586519999999999,seconds,20480,12
+reader,new-remaining,all_bytes_match,True,boolean,20480,12
+reader,new-remaining,rc,0,exit code,20480,13
+reader,new-remaining,emitted,52,functions,20480,13
+reader,new-remaining,reader_seconds,14.079798134043813,seconds,20480,13
+reader,new-remaining,peak_rss_kib,710788,KiB,20480,13
+reader,new-remaining,user_seconds,10.885121999999999,seconds,20480,13
+reader,new-remaining,system_seconds,0.500649,seconds,20480,13
+reader,new-remaining,all_bytes_match,True,boolean,20480,13
+reader,new-remaining,rc,0,exit code,20480,14
+reader,new-remaining,emitted,52,functions,20480,14
+reader,new-remaining,reader_seconds,16.312505641952157,seconds,20480,14
+reader,new-remaining,peak_rss_kib,737748,KiB,20480,14
+reader,new-remaining,user_seconds,12.724098,seconds,20480,14
+reader,new-remaining,system_seconds,0.532241,seconds,20480,14
+reader,new-remaining,all_bytes_match,True,boolean,20480,14
+reader,new-remaining,rc,0,exit code,20480,15
+reader,new-remaining,emitted,52,functions,20480,15
+reader,new-remaining,reader_seconds,14.271328059025109,seconds,20480,15
+reader,new-remaining,peak_rss_kib,740376,KiB,20480,15
+reader,new-remaining,user_seconds,12.025981,seconds,20480,15
+reader,new-remaining,system_seconds,0.536183,seconds,20480,15
+reader,new-remaining,all_bytes_match,True,boolean,20480,15
+reader,new-remaining,rc,0,exit code,20480,2
+reader,new-remaining,emitted,53,functions,20480,2
+reader,new-remaining,reader_seconds,14.163451009429991,seconds,20480,2
+reader,new-remaining,peak_rss_kib,700804,KiB,20480,2
+reader,new-remaining,user_seconds,11.020898,seconds,20480,2
+reader,new-remaining,system_seconds,0.551616,seconds,20480,2
+reader,new-remaining,all_bytes_match,True,boolean,20480,2
+reader,new-remaining,rc,0,exit code,20480,3
+reader,new-remaining,emitted,53,functions,20480,3
+reader,new-remaining,reader_seconds,17.395955273881555,seconds,20480,3
+reader,new-remaining,peak_rss_kib,706096,KiB,20480,3
+reader,new-remaining,user_seconds,12.115259,seconds,20480,3
+reader,new-remaining,system_seconds,0.5456219999999999,seconds,20480,3
+reader,new-remaining,all_bytes_match,True,boolean,20480,3
+reader,new-remaining,rc,0,exit code,20480,4
+reader,new-remaining,emitted,53,functions,20480,4
+reader,new-remaining,reader_seconds,20.72573799174279,seconds,20480,4
+reader,new-remaining,peak_rss_kib,743472,KiB,20480,4
+reader,new-remaining,user_seconds,12.339003,seconds,20480,4
+reader,new-remaining,system_seconds,0.5776859999999999,seconds,20480,4
+reader,new-remaining,all_bytes_match,True,boolean,20480,4
+reader,new-remaining,rc,0,exit code,20480,5
+reader,new-remaining,emitted,53,functions,20480,5
+reader,new-remaining,reader_seconds,19.078269908204675,seconds,20480,5
+reader,new-remaining,peak_rss_kib,711872,KiB,20480,5
+reader,new-remaining,user_seconds,11.037579,seconds,20480,5
+reader,new-remaining,system_seconds,0.515682,seconds,20480,5
+reader,new-remaining,all_bytes_match,True,boolean,20480,5
+reader,new-remaining,rc,0,exit code,20480,6
+reader,new-remaining,emitted,53,functions,20480,6
+reader,new-remaining,reader_seconds,18.992266352288425,seconds,20480,6
+reader,new-remaining,peak_rss_kib,707720,KiB,20480,6
+reader,new-remaining,user_seconds,11.62444,seconds,20480,6
+reader,new-remaining,system_seconds,0.508425,seconds,20480,6
+reader,new-remaining,all_bytes_match,True,boolean,20480,6
+reader,new-remaining,rc,0,exit code,20480,7
+reader,new-remaining,emitted,53,functions,20480,7
+reader,new-remaining,reader_seconds,17.3052665181458,seconds,20480,7
+reader,new-remaining,peak_rss_kib,710316,KiB,20480,7
+reader,new-remaining,user_seconds,11.794396,seconds,20480,7
+reader,new-remaining,system_seconds,0.5755709999999999,seconds,20480,7
+reader,new-remaining,all_bytes_match,True,boolean,20480,7
+reader,new-remaining,rc,0,exit code,20480,8
+reader,new-remaining,emitted,52,functions,20480,8
+reader,new-remaining,reader_seconds,18.76243534591049,seconds,20480,8
+reader,new-remaining,peak_rss_kib,743772,KiB,20480,8
+reader,new-remaining,user_seconds,12.040779,seconds,20480,8
+reader,new-remaining,system_seconds,0.562748,seconds,20480,8
+reader,new-remaining,all_bytes_match,True,boolean,20480,8
+reader,new-remaining,rc,0,exit code,20480,9
+reader,new-remaining,emitted,52,functions,20480,9
+reader,new-remaining,reader_seconds,17.30696532409638,seconds,20480,9
+reader,new-remaining,peak_rss_kib,723092,KiB,20480,9
+reader,new-remaining,user_seconds,10.621588,seconds,20480,9
+reader,new-remaining,system_seconds,0.564561,seconds,20480,9
+reader,new-remaining,all_bytes_match,True,boolean,20480,9
+reader,new-remaining,rc,0,exit code,4096,0
+reader,new-remaining,emitted,128,functions,4096,0
+reader,new-remaining,reader_seconds,45.50569219980389,seconds,4096,0
+reader,new-remaining,peak_rss_kib,910200,KiB,4096,0
+reader,new-remaining,user_seconds,28.39365,seconds,4096,0
+reader,new-remaining,system_seconds,0.7065779999999999,seconds,4096,0
+reader,new-remaining,all_bytes_match,True,boolean,4096,0
+reader,new-remaining,rc,0,exit code,4096,1
+reader,new-remaining,emitted,128,functions,4096,1
+reader,new-remaining,reader_seconds,59.421376368030906,seconds,4096,1
+reader,new-remaining,peak_rss_kib,996920,KiB,4096,1
+reader,new-remaining,user_seconds,32.875275,seconds,4096,1
+reader,new-remaining,system_seconds,0.7378939999999999,seconds,4096,1
+reader,new-remaining,all_bytes_match,True,boolean,4096,1
+reader,new-remaining,rc,0,exit code,4096,10
+reader,new-remaining,emitted,128,functions,4096,10
+reader,new-remaining,reader_seconds,37.33845800627023,seconds,4096,10
+reader,new-remaining,peak_rss_kib,856744,KiB,4096,10
+reader,new-remaining,user_seconds,24.071568,seconds,4096,10
+reader,new-remaining,system_seconds,0.6528649999999999,seconds,4096,10
+reader,new-remaining,all_bytes_match,True,boolean,4096,10
+reader,new-remaining,rc,0,exit code,4096,11
+reader,new-remaining,emitted,128,functions,4096,11
+reader,new-remaining,reader_seconds,46.15796673018485,seconds,4096,11
+reader,new-remaining,peak_rss_kib,908088,KiB,4096,11
+reader,new-remaining,user_seconds,27.15191,seconds,4096,11
+reader,new-remaining,system_seconds,0.637408,seconds,4096,11
+reader,new-remaining,all_bytes_match,True,boolean,4096,11
+reader,new-remaining,rc,0,exit code,4096,12
+reader,new-remaining,emitted,128,functions,4096,12
+reader,new-remaining,reader_seconds,54.26720476616174,seconds,4096,12
+reader,new-remaining,peak_rss_kib,894008,KiB,4096,12
+reader,new-remaining,user_seconds,28.268414,seconds,4096,12
+reader,new-remaining,system_seconds,0.736669,seconds,4096,12
+reader,new-remaining,all_bytes_match,True,boolean,4096,12
+reader,new-remaining,rc,0,exit code,4096,13
+reader,new-remaining,emitted,128,functions,4096,13
+reader,new-remaining,reader_seconds,48.02089762035757,seconds,4096,13
+reader,new-remaining,peak_rss_kib,919356,KiB,4096,13
+reader,new-remaining,user_seconds,29.044236,seconds,4096,13
+reader,new-remaining,system_seconds,0.720869,seconds,4096,13
+reader,new-remaining,all_bytes_match,True,boolean,4096,13
+reader,new-remaining,rc,0,exit code,4096,14
+reader,new-remaining,emitted,128,functions,4096,14
+reader,new-remaining,reader_seconds,44.75614697486162,seconds,4096,14
+reader,new-remaining,peak_rss_kib,857836,KiB,4096,14
+reader,new-remaining,user_seconds,23.915215,seconds,4096,14
+reader,new-remaining,system_seconds,0.631482,seconds,4096,14
+reader,new-remaining,all_bytes_match,True,boolean,4096,14
+reader,new-remaining,rc,0,exit code,4096,15
+reader,new-remaining,emitted,128,functions,4096,15
+reader,new-remaining,reader_seconds,49.65864805318415,seconds,4096,15
+reader,new-remaining,peak_rss_kib,898676,KiB,4096,15
+reader,new-remaining,user_seconds,28.134961,seconds,4096,15
+reader,new-remaining,system_seconds,0.6624909999999999,seconds,4096,15
+reader,new-remaining,all_bytes_match,True,boolean,4096,15
+reader,new-remaining,rc,0,exit code,4096,2
+reader,new-remaining,emitted,128,functions,4096,2
+reader,new-remaining,reader_seconds,60.0696382522583,seconds,4096,2
+reader,new-remaining,peak_rss_kib,1002364,KiB,4096,2
+reader,new-remaining,user_seconds,36.478558,seconds,4096,2
+reader,new-remaining,system_seconds,0.830154,seconds,4096,2
+reader,new-remaining,all_bytes_match,True,boolean,4096,2
+reader,new-remaining,rc,0,exit code,4096,3
+reader,new-remaining,emitted,128,functions,4096,3
+reader,new-remaining,reader_seconds,47.59925639908761,seconds,4096,3
+reader,new-remaining,peak_rss_kib,874584,KiB,4096,3
+reader,new-remaining,user_seconds,25.860613999999998,seconds,4096,3
+reader,new-remaining,system_seconds,0.633501,seconds,4096,3
+reader,new-remaining,all_bytes_match,True,boolean,4096,3
+reader,new-remaining,rc,0,exit code,4096,4
+reader,new-remaining,emitted,128,functions,4096,4
+reader,new-remaining,reader_seconds,46.08899326249957,seconds,4096,4
+reader,new-remaining,peak_rss_kib,850720,KiB,4096,4
+reader,new-remaining,user_seconds,24.941813,seconds,4096,4
+reader,new-remaining,system_seconds,0.609059,seconds,4096,4
+reader,new-remaining,all_bytes_match,True,boolean,4096,4
+reader,new-remaining,rc,0,exit code,4096,5
+reader,new-remaining,emitted,128,functions,4096,5
+reader,new-remaining,reader_seconds,45.97202470060438,seconds,4096,5
+reader,new-remaining,peak_rss_kib,836356,KiB,4096,5
+reader,new-remaining,user_seconds,23.200246,seconds,4096,5
+reader,new-remaining,system_seconds,0.691898,seconds,4096,5
+reader,new-remaining,all_bytes_match,True,boolean,4096,5
+reader,new-remaining,rc,0,exit code,4096,6
+reader,new-remaining,emitted,128,functions,4096,6
+reader,new-remaining,reader_seconds,41.81811239011586,seconds,4096,6
+reader,new-remaining,peak_rss_kib,859588,KiB,4096,6
+reader,new-remaining,user_seconds,24.126899,seconds,4096,6
+reader,new-remaining,system_seconds,0.61675,seconds,4096,6
+reader,new-remaining,all_bytes_match,True,boolean,4096,6
+reader,new-remaining,rc,0,exit code,4096,7
+reader,new-remaining,emitted,128,functions,4096,7
+reader,new-remaining,reader_seconds,49.27448924258351,seconds,4096,7
+reader,new-remaining,peak_rss_kib,887056,KiB,4096,7
+reader,new-remaining,user_seconds,26.338977,seconds,4096,7
+reader,new-remaining,system_seconds,0.6300859999999999,seconds,4096,7
+reader,new-remaining,all_bytes_match,True,boolean,4096,7
+reader,new-remaining,rc,0,exit code,4096,8
+reader,new-remaining,emitted,128,functions,4096,8
+reader,new-remaining,reader_seconds,40.203747282736,seconds,4096,8
+reader,new-remaining,peak_rss_kib,864628,KiB,4096,8
+reader,new-remaining,user_seconds,23.474907,seconds,4096,8
+reader,new-remaining,system_seconds,0.605773,seconds,4096,8
+reader,new-remaining,all_bytes_match,True,boolean,4096,8
+reader,new-remaining,rc,0,exit code,4096,9
+reader,new-remaining,emitted,128,functions,4096,9
+reader,new-remaining,reader_seconds,46.436555293388665,seconds,4096,9
+reader,new-remaining,peak_rss_kib,902764,KiB,4096,9
+reader,new-remaining,user_seconds,27.575622,seconds,4096,9
+reader,new-remaining,system_seconds,0.652585,seconds,4096,9
+reader,new-remaining,all_bytes_match,True,boolean,4096,9
+reader,new-remaining,rc,0,exit code,6144,0
+reader,new-remaining,emitted,128,functions,6144,0
+reader,new-remaining,reader_seconds,58.671821563504636,seconds,6144,0
+reader,new-remaining,peak_rss_kib,1018448,KiB,6144,0
+reader,new-remaining,user_seconds,36.975277,seconds,6144,0
+reader,new-remaining,system_seconds,0.845301,seconds,6144,0
+reader,new-remaining,all_bytes_match,True,boolean,6144,0
+reader,new-remaining,rc,0,exit code,6144,1
+reader,new-remaining,emitted,128,functions,6144,1
+reader,new-remaining,reader_seconds,50.243462738581,seconds,6144,1
+reader,new-remaining,peak_rss_kib,993496,KiB,6144,1
+reader,new-remaining,user_seconds,33.678126,seconds,6144,1
+reader,new-remaining,system_seconds,0.8958339999999999,seconds,6144,1
+reader,new-remaining,all_bytes_match,True,boolean,6144,1
+reader,new-remaining,rc,0,exit code,6144,10
+reader,new-remaining,emitted,128,functions,6144,10
+reader,new-remaining,reader_seconds,44.90650269947946,seconds,6144,10
+reader,new-remaining,peak_rss_kib,977776,KiB,6144,10
+reader,new-remaining,user_seconds,30.894549,seconds,6144,10
+reader,new-remaining,system_seconds,0.760211,seconds,6144,10
+reader,new-remaining,all_bytes_match,True,boolean,6144,10
+reader,new-remaining,rc,0,exit code,6144,11
+reader,new-remaining,emitted,128,functions,6144,11
+reader,new-remaining,reader_seconds,53.8487831056118,seconds,6144,11
+reader,new-remaining,peak_rss_kib,1001524,KiB,6144,11
+reader,new-remaining,user_seconds,34.143519,seconds,6144,11
+reader,new-remaining,system_seconds,0.747257,seconds,6144,11
+reader,new-remaining,all_bytes_match,True,boolean,6144,11
+reader,new-remaining,rc,0,exit code,6144,12
+reader,new-remaining,emitted,128,functions,6144,12
+reader,new-remaining,reader_seconds,64.30050887539983,seconds,6144,12
+reader,new-remaining,peak_rss_kib,1071652,KiB,6144,12
+reader,new-remaining,user_seconds,41.924119,seconds,6144,12
+reader,new-remaining,system_seconds,0.921392,seconds,6144,12
+reader,new-remaining,all_bytes_match,True,boolean,6144,12
+reader,new-remaining,rc,0,exit code,6144,13
+reader,new-remaining,emitted,128,functions,6144,13
+reader,new-remaining,reader_seconds,57.29241263214499,seconds,6144,13
+reader,new-remaining,peak_rss_kib,995448,KiB,6144,13
+reader,new-remaining,user_seconds,35.09443,seconds,6144,13
+reader,new-remaining,system_seconds,0.8271689999999999,seconds,6144,13
+reader,new-remaining,all_bytes_match,True,boolean,6144,13
+reader,new-remaining,rc,0,exit code,6144,14
+reader,new-remaining,emitted,128,functions,6144,14
+reader,new-remaining,reader_seconds,60.2256690049544,seconds,6144,14
+reader,new-remaining,peak_rss_kib,1014028,KiB,6144,14
+reader,new-remaining,user_seconds,37.256975,seconds,6144,14
+reader,new-remaining,system_seconds,0.830233,seconds,6144,14
+reader,new-remaining,all_bytes_match,True,boolean,6144,14
+reader,new-remaining,rc,0,exit code,6144,15
+reader,new-remaining,emitted,128,functions,6144,15
+reader,new-remaining,reader_seconds,50.58000030461699,seconds,6144,15
+reader,new-remaining,peak_rss_kib,914396,KiB,6144,15
+reader,new-remaining,user_seconds,30.821851,seconds,6144,15
+reader,new-remaining,system_seconds,0.786886,seconds,6144,15
+reader,new-remaining,all_bytes_match,True,boolean,6144,15
+reader,new-remaining,rc,0,exit code,6144,2
+reader,new-remaining,emitted,128,functions,6144,2
+reader,new-remaining,reader_seconds,55.01545675937086,seconds,6144,2
+reader,new-remaining,peak_rss_kib,997864,KiB,6144,2
+reader,new-remaining,user_seconds,34.467497,seconds,6144,2
+reader,new-remaining,system_seconds,0.809997,seconds,6144,2
+reader,new-remaining,all_bytes_match,True,boolean,6144,2
+reader,new-remaining,rc,0,exit code,6144,3
+reader,new-remaining,emitted,128,functions,6144,3
+reader,new-remaining,reader_seconds,64.3174910293892,seconds,6144,3
+reader,new-remaining,peak_rss_kib,1011228,KiB,6144,3
+reader,new-remaining,user_seconds,37.55001,seconds,6144,3
+reader,new-remaining,system_seconds,0.878238,seconds,6144,3
+reader,new-remaining,all_bytes_match,True,boolean,6144,3
+reader,new-remaining,rc,0,exit code,6144,4
+reader,new-remaining,emitted,128,functions,6144,4
+reader,new-remaining,reader_seconds,46.0259806914255,seconds,6144,4
+reader,new-remaining,peak_rss_kib,916488,KiB,6144,4
+reader,new-remaining,user_seconds,29.971163,seconds,6144,4
+reader,new-remaining,system_seconds,0.782086,seconds,6144,4
+reader,new-remaining,all_bytes_match,True,boolean,6144,4
+reader,new-remaining,rc,0,exit code,6144,5
+reader,new-remaining,emitted,128,functions,6144,5
+reader,new-remaining,reader_seconds,52.93441103119403,seconds,6144,5
+reader,new-remaining,peak_rss_kib,992084,KiB,6144,5
+reader,new-remaining,user_seconds,33.516117,seconds,6144,5
+reader,new-remaining,system_seconds,0.778153,seconds,6144,5
+reader,new-remaining,all_bytes_match,True,boolean,6144,5
+reader,new-remaining,rc,0,exit code,6144,6
+reader,new-remaining,emitted,128,functions,6144,6
+reader,new-remaining,reader_seconds,46.291980845853686,seconds,6144,6
+reader,new-remaining,peak_rss_kib,935472,KiB,6144,6
+reader,new-remaining,user_seconds,29.672958,seconds,6144,6
+reader,new-remaining,system_seconds,0.772183,seconds,6144,6
+reader,new-remaining,all_bytes_match,True,boolean,6144,6
+reader,new-remaining,rc,0,exit code,6144,7
+reader,new-remaining,emitted,128,functions,6144,7
+reader,new-remaining,reader_seconds,46.56936268787831,seconds,6144,7
+reader,new-remaining,peak_rss_kib,935656,KiB,6144,7
+reader,new-remaining,user_seconds,29.625547,seconds,6144,7
+reader,new-remaining,system_seconds,0.7077559999999999,seconds,6144,7
+reader,new-remaining,all_bytes_match,True,boolean,6144,7
+reader,new-remaining,rc,0,exit code,6144,8
+reader,new-remaining,emitted,128,functions,6144,8
+reader,new-remaining,reader_seconds,57.64135429169983,seconds,6144,8
+reader,new-remaining,peak_rss_kib,1047624,KiB,6144,8
+reader,new-remaining,user_seconds,38.646849,seconds,6144,8
+reader,new-remaining,system_seconds,0.829461,seconds,6144,8
+reader,new-remaining,all_bytes_match,True,boolean,6144,8
+reader,new-remaining,rc,0,exit code,6144,9
+reader,new-remaining,emitted,128,functions,6144,9
+reader,new-remaining,reader_seconds,56.10241462662816,seconds,6144,9
+reader,new-remaining,peak_rss_kib,995876,KiB,6144,9
+reader,new-remaining,user_seconds,34.254524,seconds,6144,9
+reader,new-remaining,system_seconds,0.790076,seconds,6144,9
+reader,new-remaining,all_bytes_match,True,boolean,6144,9
+reader,new-remaining,rc,0,exit code,8192,0
+reader,new-remaining,emitted,128,functions,8192,0
+reader,new-remaining,reader_seconds,46.64072605036199,seconds,8192,0
+reader,new-remaining,peak_rss_kib,894164,KiB,8192,0
+reader,new-remaining,user_seconds,30.949733,seconds,8192,0
+reader,new-remaining,system_seconds,0.719823,seconds,8192,0
+reader,new-remaining,all_bytes_match,True,boolean,8192,0
+reader,new-remaining,rc,0,exit code,8192,1
+reader,new-remaining,emitted,128,functions,8192,1
+reader,new-remaining,reader_seconds,54.980406211689115,seconds,8192,1
+reader,new-remaining,peak_rss_kib,978956,KiB,8192,1
+reader,new-remaining,user_seconds,36.090106,seconds,8192,1
+reader,new-remaining,system_seconds,0.737142,seconds,8192,1
+reader,new-remaining,all_bytes_match,True,boolean,8192,1
+reader,new-remaining,rc,0,exit code,8192,10
+reader,new-remaining,emitted,128,functions,8192,10
+reader,new-remaining,reader_seconds,49.539101973176,seconds,8192,10
+reader,new-remaining,peak_rss_kib,907056,KiB,8192,10
+reader,new-remaining,user_seconds,30.915834,seconds,8192,10
+reader,new-remaining,system_seconds,0.7806719999999999,seconds,8192,10
+reader,new-remaining,all_bytes_match,True,boolean,8192,10
+reader,new-remaining,rc,0,exit code,8192,11
+reader,new-remaining,emitted,128,functions,8192,11
+reader,new-remaining,reader_seconds,51.98658914770931,seconds,8192,11
+reader,new-remaining,peak_rss_kib,962656,KiB,8192,11
+reader,new-remaining,user_seconds,33.764696,seconds,8192,11
+reader,new-remaining,system_seconds,0.8318399999999999,seconds,8192,11
+reader,new-remaining,all_bytes_match,True,boolean,8192,11
+reader,new-remaining,rc,0,exit code,8192,12
+reader,new-remaining,emitted,128,functions,8192,12
+reader,new-remaining,reader_seconds,51.77639255858958,seconds,8192,12
+reader,new-remaining,peak_rss_kib,979924,KiB,8192,12
+reader,new-remaining,user_seconds,35.526642,seconds,8192,12
+reader,new-remaining,system_seconds,0.8177479999999999,seconds,8192,12
+reader,new-remaining,all_bytes_match,True,boolean,8192,12
+reader,new-remaining,rc,0,exit code,8192,13
+reader,new-remaining,emitted,128,functions,8192,13
+reader,new-remaining,reader_seconds,43.34730676561594,seconds,8192,13
+reader,new-remaining,peak_rss_kib,901152,KiB,8192,13
+reader,new-remaining,user_seconds,30.690195,seconds,8192,13
+reader,new-remaining,system_seconds,0.7142529999999999,seconds,8192,13
+reader,new-remaining,all_bytes_match,True,boolean,8192,13
+reader,new-remaining,rc,0,exit code,8192,14
+reader,new-remaining,emitted,128,functions,8192,14
+reader,new-remaining,reader_seconds,54.15598777588457,seconds,8192,14
+reader,new-remaining,peak_rss_kib,977872,KiB,8192,14
+reader,new-remaining,user_seconds,37.500702,seconds,8192,14
+reader,new-remaining,system_seconds,0.9441649999999999,seconds,8192,14
+reader,new-remaining,all_bytes_match,True,boolean,8192,14
+reader,new-remaining,rc,0,exit code,8192,15
+reader,new-remaining,emitted,128,functions,8192,15
+reader,new-remaining,reader_seconds,51.29503830708563,seconds,8192,15
+reader,new-remaining,peak_rss_kib,981268,KiB,8192,15
+reader,new-remaining,user_seconds,34.602162,seconds,8192,15
+reader,new-remaining,system_seconds,0.844352,seconds,8192,15
+reader,new-remaining,all_bytes_match,True,boolean,8192,15
+reader,new-remaining,rc,0,exit code,8192,2
+reader,new-remaining,emitted,128,functions,8192,2
+reader,new-remaining,reader_seconds,56.535916129127145,seconds,8192,2
+reader,new-remaining,peak_rss_kib,907516,KiB,8192,2
+reader,new-remaining,user_seconds,31.393976,seconds,8192,2
+reader,new-remaining,system_seconds,0.7768079999999999,seconds,8192,2
+reader,new-remaining,all_bytes_match,True,boolean,8192,2
+reader,new-remaining,rc,0,exit code,8192,3
+reader,new-remaining,emitted,128,functions,8192,3
+reader,new-remaining,reader_seconds,58.523262875154614,seconds,8192,3
+reader,new-remaining,peak_rss_kib,973608,KiB,8192,3
+reader,new-remaining,user_seconds,36.272257,seconds,8192,3
+reader,new-remaining,system_seconds,0.782972,seconds,8192,3
+reader,new-remaining,all_bytes_match,True,boolean,8192,3
+reader,new-remaining,rc,0,exit code,8192,4
+reader,new-remaining,emitted,128,functions,8192,4
+reader,new-remaining,reader_seconds,63.3773312587291,seconds,8192,4
+reader,new-remaining,peak_rss_kib,984072,KiB,8192,4
+reader,new-remaining,user_seconds,37.758794,seconds,8192,4
+reader,new-remaining,system_seconds,0.843221,seconds,8192,4
+reader,new-remaining,all_bytes_match,True,boolean,8192,4
+reader,new-remaining,rc,0,exit code,8192,5
+reader,new-remaining,emitted,128,functions,8192,5
+reader,new-remaining,reader_seconds,59.624107383191586,seconds,8192,5
+reader,new-remaining,peak_rss_kib,1036168,KiB,8192,5
+reader,new-remaining,user_seconds,38.873727,seconds,8192,5
+reader,new-remaining,system_seconds,0.88681,seconds,8192,5
+reader,new-remaining,all_bytes_match,True,boolean,8192,5
+reader,new-remaining,rc,0,exit code,8192,6
+reader,new-remaining,emitted,128,functions,8192,6
+reader,new-remaining,reader_seconds,43.78376425616443,seconds,8192,6
+reader,new-remaining,peak_rss_kib,898668,KiB,8192,6
+reader,new-remaining,user_seconds,30.140676,seconds,8192,6
+reader,new-remaining,system_seconds,0.779975,seconds,8192,6
+reader,new-remaining,all_bytes_match,True,boolean,8192,6
+reader,new-remaining,rc,0,exit code,8192,7
+reader,new-remaining,emitted,128,functions,8192,7
+reader,new-remaining,reader_seconds,42.92468915041536,seconds,8192,7
+reader,new-remaining,peak_rss_kib,912480,KiB,8192,7
+reader,new-remaining,user_seconds,29.804754,seconds,8192,7
+reader,new-remaining,system_seconds,0.746018,seconds,8192,7
+reader,new-remaining,all_bytes_match,True,boolean,8192,7
+reader,new-remaining,rc,0,exit code,8192,8
+reader,new-remaining,emitted,128,functions,8192,8
+reader,new-remaining,reader_seconds,47.82122294604778,seconds,8192,8
+reader,new-remaining,peak_rss_kib,905668,KiB,8192,8
+reader,new-remaining,user_seconds,32.197061,seconds,8192,8
+reader,new-remaining,system_seconds,0.8299019999999999,seconds,8192,8
+reader,new-remaining,all_bytes_match,True,boolean,8192,8
+reader,new-remaining,rc,0,exit code,8192,9
+reader,new-remaining,emitted,128,functions,8192,9
+reader,new-remaining,reader_seconds,73.03113554883748,seconds,8192,9
+reader,new-remaining,peak_rss_kib,1018880,KiB,8192,9
+reader,new-remaining,user_seconds,42.484477,seconds,8192,9
+reader,new-remaining,system_seconds,0.888783,seconds,8192,9
+reader,new-remaining,all_bytes_match,True,boolean,8192,9
+phase,old-subset,window,512,host diagnostic,,
+phase,old-subset,shards,16,host diagnostic,,
+phase,old-subset,workers,16,host diagnostic,,
+phase,old-subset,reader_calls,128,host diagnostic,,
+phase,old-subset,emitted,4096,host diagnostic,,
+phase,old-subset,all_bytes_match,True,host diagnostic,,
+phase,old-subset,full_host_phase_seconds,177.17572788428515,host diagnostic,,
+phase,old-subset,reader_seconds_sum,2653.886253998615,host diagnostic,,
+phase,old-subset,user_seconds_sum,1633.783585,host diagnostic,,
+phase,old-subset,system_seconds_sum,68.420752,host diagnostic,,
+phase,old-subset,peak_single_reader_rss_kib,812968,host diagnostic,,
+phase,new-subset,window,2048,host diagnostic,,
+phase,new-subset,shards,16,host diagnostic,,
+phase,new-subset,workers,16,host diagnostic,,
+phase,new-subset,reader_calls,32,host diagnostic,,
+phase,new-subset,emitted,4096,host diagnostic,,
+phase,new-subset,all_bytes_match,True,host diagnostic,,
+phase,new-subset,full_host_phase_seconds,101.77810777444392,host diagnostic,,
+phase,new-subset,reader_seconds_sum,1414.0928386244923,host diagnostic,,
+phase,new-subset,user_seconds_sum,831.834098,host diagnostic,,
+phase,new-subset,system_seconds_sum,24.12799,host diagnostic,,
+phase,new-subset,peak_single_reader_rss_kib,1020100,host diagnostic,,
+phase,new-remaining,window,2048,host diagnostic,,
+phase,new-remaining,shards,16,host diagnostic,,
+phase,new-remaining,workers,16,host diagnostic,,
+phase,new-remaining,reader_calls,144,host diagnostic,,
+phase,new-remaining,emitted,17224,host diagnostic,,
+phase,new-remaining,all_bytes_match,True,host diagnostic,,
+phase,new-remaining,full_host_phase_seconds,413.4392802892253,host diagnostic,,
+phase,new-remaining,reader_seconds_sum,6209.661108121276,host diagnostic,,
+phase,new-remaining,user_seconds_sum,3885.520352,host diagnostic,,
+phase,new-remaining,system_seconds_sum,109.036186,host diagnostic,,
+phase,new-remaining,peak_single_reader_rss_kib,1071652,host diagnostic,,
+scope,full inventory,total_new_rows,21320,host diagnostic,,
+scope,full inventory,total_new_reader_calls,176,host diagnostic,,
+scope,full inventory,old_full_reader_calls,672,host diagnostic,,
+scope,full inventory,old_reader_max_units,32,host diagnostic,,
+scope,full inventory,new_reader_max_units,128,host diagnostic,,
+scope,full inventory,all_new_unit_bytes_match_saved,True,host diagnostic,,
+scope,full inventory,all_new_graph_rows_match_saved,True,host diagnostic,,
+scope,full inventory,all_subset_bytes_equal,True,host diagnostic,,
+scope,full inventory,compiler_lowering_calls,0,host diagnostic,,
+scope,full inventory,kvm_calls,0,host diagnostic,,
+scope,full inventory,complete_changed_rule_clock_measured,False,host diagnostic,,
+scope,full new extraction,phase_seconds_sum,515.2173880636692,seconds,,
+failed wrapper,initial pilot,exit_code,127,no reader ran,,
+host tests,WK,tests,116,passed,,
+host tests,WK,seconds,1.294,seconds,,

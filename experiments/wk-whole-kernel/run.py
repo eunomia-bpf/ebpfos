@@ -342,6 +342,10 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
     # Readers write disjoint unit IDs. The pipe provides extraction back
     # pressure; no shared output requires serialization between readers.
     shards = jobs
+    # --count bounds the global inventory range, before shard filtering.
+    # Allow up to 128 roots per reader with >=4 shards, capped at 2048
+    # inventory entries; retain the existing range for fewer workers.
+    reader_window = min(2048, max(512, 128 * shards))
     semaphore = threading.Semaphore(jobs * 2)
     with ThreadPoolExecutor(max_workers=jobs) as compilers:
         futures = []
@@ -360,9 +364,9 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
             # LLVMContext keeps uniqued cloned debug metadata until destroyed.
             # Fresh readers bound that growth; reparsing costs seconds rather
             # than letting one full-image reader consume all shared memory.
-            for start in range(0, len(inventory), 512):
+            for start in range(0, len(inventory), reader_window):
                 argv = [build/'units', '--input', prepared, '--out', work, '--shard', str(index),
-                    '--shards', str(shards), '--start', str(start), '--count', '512']
+                    '--shards', str(shards), '--start', str(start), '--count', str(reader_window)]
                 if limit: argv += ['--limit', str(limit)]
                 logpath = work/f'extract-{index}-{start}.log'
                 with logpath.open('wb') as log:

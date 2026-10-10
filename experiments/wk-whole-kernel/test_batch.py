@@ -77,33 +77,38 @@ class RawAuditReader(unittest.TestCase):
 
 class Results(unittest.TestCase):
     def test_partial_compilation_keeps_completed_success_and_failure(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp); build=root/'build'; build.mkdir()
-            work=build/'source-units'; work.mkdir()
-            for index in [0,1,519]: (work/f'{index}.bc').write_bytes(b'extracted unit')
-            completed={0:dict(id=0,function='compiled',compiled=True,instructions=4),
-                       1:dict(id=1,function='failed',compiled=False,compiler_message='saved failure')}
-            inventory=[dict(id=index,function=str(index)) for index in range(520)]
-            inventory[0]['function']='compiled'; inventory[1]['function']='failed'
-            inventory[519]['function']='interrupted'
-            class Extractor:
-                def __init__(self,text): self.stdout=io.StringIO(text)
-                def wait(self): return 0
-            def extract(argv,**kwargs):
-                self.assertEqual(argv[argv.index('--shard')+1],'0')
-                return Extractor('0\n1\n' if argv[argv.index('--start')+1]=='0' else '519\n')
-            with patch.object(run.subprocess,'Popen',side_effect=extract) as reader, \
-                 patch.object(run,'lower',return_value=('codegen','LLVM ERROR: retry rejected',None)) as lower:
-                rows=run.compile_all(build,root/'results',build/'prepared.bc',inventory,1,0,completed)
-            self.assertEqual(set(rows),{0,1,519})
-            self.assertEqual(rows[0],completed[0])
-            self.assertEqual(rows[1],completed[1])
-            self.assertFalse(rows[519]['compiled'])
-            self.assertIn('retry rejected',rows[519]['compiler_message'])
-            self.assertEqual(lower.call_count,1)
-            self.assertEqual(lower.call_args.args[1],work/'519.bc')
-            self.assertEqual(reader.call_count,2)
-            self.assertFalse(any(work.glob('*.bc')))
+        for jobs in (1,16):
+            with self.subTest(jobs=jobs), tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp); build=root/'build'; build.mkdir()
+                work=build/'source-units'; work.mkdir()
+                for index in [0,1,519]: (work/f'{index}.bc').write_bytes(b'extracted unit')
+                completed={0:dict(id=0,function='compiled',compiled=True,instructions=4),
+                           1:dict(id=1,function='failed',compiled=False,compiler_message='saved failure')}
+                inventory=[dict(id=index,function=str(index)) for index in range(520)]
+                inventory[0]['function']='compiled'; inventory[1]['function']='failed'
+                inventory[519]['function']='interrupted'
+                class Extractor:
+                    def __init__(self,text): self.stdout=io.StringIO(text)
+                    def wait(self): return 0
+                def extract(argv,**kwargs):
+                    shard=int(argv[argv.index('--shard')+1]);shards=int(argv[argv.index('--shards')+1])
+                    start=int(argv[argv.index('--start')+1]);count=int(argv[argv.index('--count')+1])
+                    return Extractor(''.join(f'{index}\n' for index in (0,1,519)
+                        if start<=index<start+count and index%shards==shard))
+                with patch.object(run.subprocess,'Popen',side_effect=extract) as reader, \
+                     patch.object(run,'lower',return_value=('codegen','LLVM ERROR: retry rejected',None)) as lower:
+                    rows=run.compile_all(build,root/'results',build/'prepared.bc',inventory,jobs,0,completed)
+                self.assertEqual(set(rows),{0,1,519})
+                self.assertEqual(rows[0],completed[0])
+                self.assertEqual(rows[1],completed[1])
+                self.assertFalse(rows[519]['compiled'])
+                self.assertIn('retry rejected',rows[519]['compiler_message'])
+                self.assertEqual(lower.call_count,1)
+                self.assertEqual(lower.call_args.args[1],work/'519.bc')
+                # 16 readers cover this inventory in one global range; the
+                # earlier 512-global window needlessly parsed it 32 times.
+                self.assertEqual(reader.call_count,2 if jobs==1 else 16)
+                self.assertFalse(any(work.glob('*.bc')))
 
     def test_failed_evidence_audit_preserves_raw_run_without_completed_baseline(self):
         with tempfile.TemporaryDirectory() as tmp:
