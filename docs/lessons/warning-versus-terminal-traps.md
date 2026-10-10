@@ -12,19 +12,10 @@ On 2026-10-02 [f28a2289](https://github.com/eunomia-bpf/ebpfos/commit/f28a2289) 
 
 ## Root cause
 
-The configured image must have the records before a BUG-table rule can
-apply. The 2026-10-10 P probe found canonical `kernel.config` has
-`CONFIG_BUG` disabled and its linked ELF has no `__bug_table`. All 382
-residual TRAP sites in WK's 252 first-failure originals therefore had no
-record to interpret. A candidate reader passed 15 host controls for both
-configured layouts, relocated/linked records and malformed inputs, but had
-zero applicability and was removed. [Short analysis/CSV](../../experiments/p-asm-files/BATCH.md),
-raw `results/p-bug-records-20261010.tar.gz` (`canonical-config.log`,
-`canonical-sections.log`, `candidate-sites.csv`, `candidate.patch`).
-Paired source IR after removing only diagnostic metadata and the all-120
-assembly overlay were unchanged; no new admission or KVM execution followed.
-Absence of a record does not establish a recoverable warning or authorize a
-replacement exit: the actual invalid-opcode fault context remains unresolved.
+The separate [configured-image applicability lesson](bug-table-rule-without-configured-records.md)
+records the 2026-10-10 probe whose image emitted no BUG records. Its passing
+host reader supplied zero applicable sites or admission gain. Missing records
+do not establish warning continuation or authorize a replacement exit.
 
 Shared instruction form was treated as complete semantics while kernel exception metadata distinguished recovery, terminal behavior and record construction.
 
@@ -49,4 +40,4 @@ Decode BUG table flags at each site and test both returning warning paths and ac
 Check source recovery and emitted verifier CFG independently: full local reachability under a proposed exit cannot establish the source operation's terminal semantics. Keep the actual operation effects and the later warning path visible. [August predicate](https://github.com/eunomia-bpf/ebpfos/commit/48a017edf82c83af39e3d943032acc2fc4fe9293).
 ## Related lessons
 
-[exception table types](exception-table-types.md), [exact text assembly](exact-text-assembly.md), [zero gain probes](zero-gain-probes.md), [machine flags and atomicity](machine-flags-and-atomicity.md).
+[exception table types](exception-table-types.md), [configured BUG records](bug-table-rule-without-configured-records.md), [exact text assembly](exact-text-assembly.md), [zero gain probes](zero-gain-probes.md), [machine flags and atomicity](machine-flags-and-atomicity.md).

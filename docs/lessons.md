@@ -241,6 +241,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [LLVM’s stack diagnostic included the valid 512-byte boundary](lessons/px2-stack-diagnostic-boundary.md) — Three diagnosed frames equalled the stock limit rather than exceeding it.
 - [Native extension promises did not bound independent global inputs](lessons/scalar-entry-extension.md) — LLVM relied on zeroext callers while independent stock verification supplied an unconstrained scalar.
 - [The same UD2 assembly form represented warnings and terminal BUGs](lessons/warning-versus-terminal-traps.md) — Callsite exception metadata determined whether the trap could resume.
+- [A BUG-table lowering had no records in the configured image](lessons/bug-table-rule-without-configured-records.md) — The image disabled BUG records, so a passing candidate reader applied to none of the selected trap failures.
 - [Adding a return after a valid no-return call created unreachable instructions](lessons/noreturn-call-terminal-repair.md) — Inspect actual terminal registration before changing source control flow.
 - [Linked MC branches needed virtual instruction addresses](lessons/linked-mc-pcs.md) — Section-relative branch evaluation lost cross-section targets once object relocations were resolved.
 - [An inactive exception record made dead recovery code reachable](lessons/inert-exception-records.md) — A configured NOP or internal direct branch no longer had the original fault edge.
