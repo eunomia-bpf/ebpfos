@@ -55,6 +55,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Optimization reconstructed an unsupported dynamic copy intrinsic](lessons/memory-loop-idiom-reformation.md) — O2 recreated memcpy or overlapping memmove after the first expansion.
 - [A valid high-alignment copy crashed LLVM’s BPF expander](lessons/bpf-memcpy-access-alignment.md) — Supported access alignment preserved full copies while large lengths still needed loops.
 - [A helper scratch slot became a dynamic BPF stack allocation](lessons/static-helper-scratch-allocation.md) — DIV remainder storage at conditional callsites failed backend emission.
+- [Compiler helpers lacked callable ELF symbols](lessons/compiler-subprogram-symbols.md) — Late lowering needed private FUNC symbols and actual lowered-ABI BTF.
 - [Sequential scalar call packets exhausted the BPF stack](lessons/scalar-argument-packet-lifetimes.md) — Missing call-scoped lifetimes retained 33 compiler-owned packets after exact-trip unrolling.
 - [Sequential ABI temporaries accumulated past the BPF stack limit](lessons/abi-temporary-call-lifetimes.md) — Compiler-owned argument and result slots needed exact nonescaping call lifetimes.
 - [More loop coverage exceeded the BPF stack limit](lessons/iterator-scope-stack-growth.md) — Disjoint source leaves could reuse iterator storage after balanced cleanup.
@@ -69,6 +70,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Stale purity attributes erased real call effects](lessons/optimizer-attributes-effects.md) — Dead returns and old memory(none) promises did not justify removing work.
 - [Debug storage extents did not always match linked ELF](lessons/btf-storage-extent.md) — Discarded variables, duplicate DATASEC entries and pre-LTO sizes broke BTF loads.
 - [Globalizing maps did not repair section relocations](lessons/map-section-relocations.md) — Two-map controls caught a relocation still naming the wrong storage object.
+- [Dead-code elimination deleted the program license](lessons/license-load-metadata.md) — Compiler-owned load metadata needed retention through unit merging and GlobalDCE.
 - [Kernel IR wrappers need matching LLVM module flags](lessons/px2-wrapper-module-flags.md) — The diagnostic wrapper module declared a different wchar ABI from the canonical kernel IR.
 - [Fault recovery does not supply a result value by itself](lessons/unmapped-load-register-retention.md) — The native fixup skipped an instruction and preserved the destination’s earlier value; explicit initialization produced zero.
 - [Immutable table bounds lost through quotient arithmetic](lessons/immutable-table-bounds.md) — Packing logical cells removed a table-folding limit without inventing memory authority.
@@ -173,6 +175,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Resolved component call contracts](lessons/component-call-contract-loss.md) — Preserve target identity and checked boundaries through later dispatch, binding and linkage repair.
 - [Private membership was mistaken for an exported implementation](lessons/component-export-ownership.md) — A private body copy created a false competing callable provider.
 - [Component extraction lost required private source bodies](lessons/retained-local-closure.md) — Explicit member and export lists omitted retained helper bodies and their real callees.
+- [Retained helpers collided across entry caches](lessons/retained-body-coalescing.md) — Equivalent source bodies needed destination-space comparison while changed callback metadata still refused.
 - [Export checks missed a stale compiled caller’s import ABI](lessons/actual-import-contracts.md) — Actual caller BTF disagreed with the matching manifest and exporter.
 - [The manifest graph was mistaken for the compiled collection’s calls](lessons/compiled-import-graph.md) — Absent imports and local definitions invented dependencies while a real refused import escaped standalone checks.
 - [Native entries and argument slots solved the wrong ABI](lessons/native-caller-bridges.md) — Native marshalling machinery did not establish compiled component callers.

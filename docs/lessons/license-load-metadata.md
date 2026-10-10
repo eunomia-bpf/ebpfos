@@ -1,0 +1,25 @@
+# Dead-code elimination deleted the program license
+
+Load metadata can be required by the kernel even when no executable instruction references it. Treating the compiler-emitted GPL license as an ordinary coalescible constant allowed GlobalDCE to remove it from a linked program. [LK C++ scalar-entry report](../history/toolchain-before-end-state/lk-native-routes/STATUS.md)
+
+## What happened
+
+[dfd06b02](https://github.com/eunomia-bpf/ebpfos/commit/dfd06b02), 2026-10-05, repaired component unit merging that made license data ordinary linkonce constants and then lost the GPL marker during GlobalDCE. The same integration found cloned entry debug scopes losing parameter names, causing **Invalid arg#1** and libbpf dropping optional BTF; that metadata problem is covered by [debug type recovery](debug-type-recovery.md). License retention and parameter descriptions were fixed in C++, without changing source bodies or verifier rules. Raw failures: `results/lk-cpp-slots-20261005/{host-before,kvm,kvm-fixed,kvm-final,kvm-epochs}/`. [LK report](../history/toolchain-before-end-state/lk-native-routes/STATUS.md)
+
+The final four-vCPU KVM scalar fixture required accepted kernel BTF, loaded two entry programs per epoch and passed replacement/rollback: **two active /six cumulative programs**, still **three unique fixture members**. It used the existing native L1 slot device and supplied **zero BusyBox substitutions**. These joint integration results do not isolate a performance benefit from retaining the license. Raw: `results/lk-cpp-slots-20261005/kvm-reload/`. [LK report](../history/toolchain-before-end-state/lk-native-routes/STATUS.md)
+
+## Root cause
+
+Optimizer reachability is defined by IR uses, whereas loader-required metadata has external consumers. The report identifies linkonce merging followed by GlobalDCE as the mechanism; inference: the merge failed to preserve that external retention obligation. [dfd06b02](https://github.com/eunomia-bpf/ebpfos/commit/dfd06b02), [archived linker design](../history/toolchain-before-end-state/component_link/README.md)
+
+## Options and trade-offs
+
+Disabling GlobalDCE preserves unused metadata but also retains unrelated source bodies and storage, increasing code size and verifier work. Preserving compiler-owned load metadata explicitly keeps ordinary optimization available with little cost. Choosing an unrelated license string or removing restricted calls changes the input's loading contract or Linux behavior. Rebuilding the ELF after code generation adds a second product transformation and is excluded by today's compiler design. [Archived public-API/metadata retention](../history/toolchain-before-end-state/component_link/README.md), [design](../design.md)
+
+## Decision and rule location
+
+The linker retained compiler-emitted license data while coalescing constants, and exposed required load data in its public API output. The native slot mechanism is retired; loader-required metadata must still survive normal LLVM emission under [design Compilation and Loading and linking](../design.md). [AGENTS.md](../../AGENTS.md) requires stock admission of the actual object.
+
+## Notice it early
+
+Run actual unit merging, internalization and GlobalDCE, then inspect the resulting license section and submit that object. Pair object opening with kernel BTF acceptance and actual stock loading; a successful host link cannot establish the metadata survived. [LK report](../history/toolchain-before-end-state/lk-native-routes/STATUS.md)
