@@ -31,6 +31,8 @@ discovery, but an unbound RSP leaves a real callee unavailable and its writes
 unknown. This is missing effect evidence, not permission to omit that writer
 or evidence of a dispatch-order defect; no new compiler/KVM run is claimed.
 
+The October 4 [field-declaration recovery](https://github.com/eunomia-bpf/ebpfos/blob/6ee14f179cdc80208248339cf8a4228587388e00/docs/history/data/u-owned-fields-20261004.tar.gz.md) separates 3,325 named field candidates from the earlier 2,490 struct-level candidates. Its [join summary](../history/data/u-owned-fields-20261004.tar.gz.join-summary.csv) records 884 added and 49 removed candidates, with **zero installed field grants**. The 891 compiled/224 admitted counts are inherited from the surrounding frozen cohort; this table archive retains no compiler invocation or KVM run. The [program projection](../history/data/u-owned-fields-20261004.tar.gz.program-fields.csv) describes `hrtimer_reprogram` candidates for `hrtimer_cpu_base.expires_next` at byte offset 24 and `softirq_expires_next` at offset 40, each eight bytes. Exact source/name/layout matching and byte units improve descriptive fidelity but do not prove exclusive ownership, alias/lifetime safety or authorize either write. Historical Python declarations remain separate from today's actual compiled field authority; no performance or new admission follows from the join.
+
 ## Root cause
 
 Inference: incomplete observation was at risk of becoming a negative fact or authority grant. Layout identity also did not prove synchronization or lifetime.
