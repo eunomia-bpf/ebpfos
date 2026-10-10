@@ -24,6 +24,8 @@ The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-fo
 
 The [entry and transport review](history/2026-10-10-lessons-entry-and-transport-followup.md) extends the source review through `fad15c6a`: unobserved input prototypes, MSR recovery effects, machine entry state, interrupted object operations and host evidence transport, with its adjacent CSV and retained compressed checks.
 
+The [entry-lifetimes review](history/2026-10-10-lessons-entry-lifetimes-followup.md) extends the source review through `0c34d6d6`: arithmetic loop summaries, native caller proof gaps, descriptor lookup and file lifetimes, partial NMI state and scoped preparation costs, with its adjacent CSV and retained compressed checks.
+
 ## Compilation and lifting
 
 - [Iterator exhaustion used the wrong branch direction](lessons/iterator-backedge-branch-polarity.md) — Select the exit condition from the actual true or false backedge.
@@ -212,6 +214,9 @@ The [entry and transport review](history/2026-10-10-lessons-entry-and-transport-
 
 ## Verification model
 
+- [Normalizing GS in an NMI did not normalize the page tables or stack](lessons/nmi-partial-entry-stack-and-root.md) — A partial entry needed separate GS, root and stack ownership before hardware frames and compiled locals could be safe.
+- [A queued NMI reused IST after the active handler returned](lessons/nmi-queued-ist-reuse.md) — Accepted NMI requests remained pending until return, so the measured IST reuse did not overlap live handler words.
+
 - [A pure repeated-subtraction loop needed its arithmetic summary](lessons/guarded-subtraction-loops.md) — A guarded effect-free recurrence became quotient/remainder arithmetic while unsupported effects and intermediate values stayed intact.
 
 - [A call-free component was required to advertise kfunc calls](lessons/optional-kfunc-relocations.md) — Optional call counts and relocations must describe the selected closure.
@@ -342,6 +347,9 @@ The [entry and transport review](history/2026-10-10-lessons-entry-and-transport-
 
 
 ## Components and switching
+
+- [A numeric descriptor can name a different object after syscall restart](lessons/px1-pipe-restart-fd-rebind.md) — A signal handler's fd replacement changed the fresh lookup made by automatic syscall restart.
+- [Process death does not release a file retained by another process](lessons/px1-pipe-reader-exit.md) — A dying task cleaned its wait while another process's file alias delayed release and object retirement.
 
 - [The CPU handoff replaced its real failure status with -1](lessons/cpu-failure-status-collapsed.md) — The assembly bridge must retain the executor's signed returned status.
 - [Rollback did not retain which package admission stage failed](lessons/rollback-lost-admission-stage.md) — Candidate cleanup and errno preservation did not identify the failed check.
@@ -488,6 +496,9 @@ The [entry and transport review](history/2026-10-10-lessons-entry-and-transport-
 
 
 ## Measurement
+
+- [Sharing effectful groups helped cycles only where groups executed](lessons/px2-loop-volatile-cycles.md) — Whole-group timing improved while remainder calls retained overhead and source call counts did not explain every timing difference.
+- [Inline remainders improved BPF timing and text versus separate helpers](lessons/px2-loop-volatile-inline-remainders.md) — Inlining remainder steps reduced measured BPF call costs but still used more text than fully inline code and showed no consistent native mixed-input gain.
 
 - [A result parser read the failed attempt after the successful load](lessons/postprocessing-wrong-saved-attempt.md) — Selecting an earlier saturated-log archive misreported completed observations until postprocessing used the actual saved attempt.
 - [A failure-only audit could not describe a successful stock load](lessons/success-row-failure-only-audit.md) — Successful rows needed their own audit path instead of absent failure fields and rejection-cause normalization.
