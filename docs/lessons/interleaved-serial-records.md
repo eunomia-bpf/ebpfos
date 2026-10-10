@@ -237,3 +237,16 @@ The [indirect-member archive](../history/data/lk-indirect-members-20261005.tar.g
 
 
 The [fresh-writer merge records](../history/data/px1-pipe-fresh-writer-merge-20261010a.md) preserve exact serial insertions from input-device and watchdog notices and a module-result message inside a case record. The source-defined reader removes each observed fragment once at its checked case position, then validates all distinct fields against pipe state and final history. The cases CSV keeps the inserted fragment separately. This repair uses the complete console, changes no measured Linux value and supplies no explanation of watchdog scheduling.
+
+The [pipe readiness follow-up](../../experiments/proto/pipe-merge-poll-readiness/analysis.md)
+passed 24 native KVM cases before its first host extractor rejected row 0
+with 302 of 484 fields. An input-device notice split `held_buffer1_len`;
+a watchdog notice split row 1's `hold_end_ns`. Raw
+`results/px1-pipe-merge-poll-readiness-20261010a/` retains the unchanged
+console, first extractor and one unchanged diagnostic replay's traceback.
+The initial tool failure is summarized separately, without claiming its
+traceback was archived verbatim. The corrected parsing copy removes only
+those two exact fragments at checked case positions. Its 32-record CSV
+keeps both fragments with CRLF encoded as JSON and both failed host
+attempts, then validates all source fields, masks, waits and byte histories.
+No guest or measured code is rerun; this recurrence adds no broader filter.
