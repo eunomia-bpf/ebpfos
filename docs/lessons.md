@@ -87,6 +87,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
+- [The chosen attach API enabled undefined policy composition](lessons/attach-api-implicit-policy-composition.md) — A convenient attachment API can introduce ordering and hierarchy semantics that the component or policy contract never defined.
 - [Catch-up reported success without replaying work](lessons/catchup-success-without-progress.md) — A successful catch-up call can mean either completed work or an empty queue.
 - [A verifier extension called widening with incompatible frame depths](lessons/verifier-extension-frame-invariant.md) — Changing one verifier convergence rule can invalidate invariants assumed by its internal analysis helpers.
 - [A read-only-after-init value still lacked a verifier range](lessons/ro-after-init-use-contract.md) — An object’s post-initialization immutability does not tell the verifier its value, and substituting a constant does not automatically make all of its address uses legal.
@@ -201,6 +202,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Several policy objects did not establish a need for programmable selection](lessons/policy-count-without-algorithmic-necessity.md) — Different program files and successful branch tests do not demonstrate that a programmable mechanism is necessary when a simpler table satisfies the same workload and budget.
 - [Dirty status did not preserve an experimental implementation](lessons/unrecorded-experiment-patch.md) — A commit plus a list of modified filenames does not reconstruct the code used in an experiment.
 - [A PASS fast path made real redirects slower](lessons/rcu-pass-fastpath-redirect-regression.md) — Optimizing the no-change policy path can add duplicate work to the path that actually redirects.
 - [A quantile of batch averages was called syscall tail latency](lessons/batch-quantiles-versus-call-latency.md) — Timing a batch and dividing by its operation count produces an average for that batch.
@@ -265,6 +267,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [A workspace bind mount concealed missing image inputs](lessons/container-bind-mount-hidden-inputs.md) — A container that succeeds with the source checkout mounted can still lack the files required to run as its built image.
 - [A copied ABI constant drifted from its wire header](lessons/duplicated-wire-abi-identity.md) — Package generation and the kernel can use the same named contract while embedding different bytes.
 - [New result fields broke formatting and literal-order consumers](lessons/generated-result-format.md) — A generated report can fail even after the tested operation succeeds if its format arguments or consumers’ literal field sequences are out of sync.
 - [Simultaneous source and target maps exhausted the guest](lessons/migration-peak-residency.md) — A replacement’s peak memory includes the live source, privately prepared targets and temporary conversion state.
