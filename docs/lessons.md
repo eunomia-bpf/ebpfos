@@ -958,6 +958,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [Build-wiring text extraction omitted repeated Make declarations](lessons/make-target-text-extraction.md) — Historical parser repaired for adjacent declarations; active commands and execution were not established.
 - [A final index check crossed the review's publication snapshot](lessons/index-check-crossed-publication-snapshot.md) — Later pending entries enlarged a fixed review's link scope; explicit publication membership preserved both the evidence boundary and concurrent lines.
 
 - [Restoring terminal cache results recompressed unchanged outputs](lessons/terminal-cache-recompressed-unchanged-outputs.md) — Validated gzip reuse reduced selected host restore work while increasing stored bytes and supplying no new admission or whole-image timing.
