@@ -329,6 +329,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [The watcher missed sources already included in the compiler build](lessons/compiler-watcher-input-omission.md) — Ownership code outside the watched directory never reached the correctly keyed build cache after changing.
 - [A changed server error string broke missing-index recovery](lessons/text-error-classification-drift.md) — A client that recognizes recoverable states by exact error text can treat a newer server’s equivalent message as an unexpected fatal failure.
 - [An upstream benchmark called retired CLI commands](lessons/stale-workload-cli-contract.md) — A benchmark stored in a source repository can lag behind that same repository’s current command-line interface.
 - [Public benchmark tasks omitted the environments needed to execute them](lessons/benchmark-task-data-without-environments.md) — A benchmark dataset can publish tasks and patches while omitting the generated environments its evaluator consumes.
@@ -414,6 +415,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Separate globals did not form the assumed userspace structure](lessons/px2-global-map-layout.md) — Equal map size concealed different ELF offsets for the harness’s fields.
 - [Program descriptor publication added a filesystem boot dependency](lessons/bootstrap-file-descriptor-publication.md) — The public loader wrapper reached anonymous-inode publication before that service had initialized.
 - [The diagnostic’s native triple disabled a BPF-specific pass](lessons/target-triple-before-specific-pass.md) — Matching pass names did not mean the source unit took the intended lowering path.
+- [A scalar diagnostic excluded original narrow arguments](lessons/narrow-scalar-differential-driver.md) — Its width filter blocked execution; the repaired diagnostic also exposed a target already admitted by an earlier rule.
 - [A padding control used a layout the pass had already replaced](lessons/padding-control-target-layout.md) — BPF DataLayout conversion invalidated a custom i16-padding fixture before instruction lifting.
 
 
