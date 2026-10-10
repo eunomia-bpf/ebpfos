@@ -1,0 +1,42 @@
+member,source_line,text
+q-feature-effect-canonical-20261004/driver.log,12,guest=1 verified=18
+q-feature-effect-canonical-20261004/driver.log,13,guest=2 verified=36
+q-feature-effect-canonical-20261004/driver.log,14,guest=3 verified=52
+q-feature-effect-canonical-20261004/driver.log,15,guest=4 verified=69
+q-feature-effect-canonical-20261004/driver.log,16,guest=5 verified=84
+q-feature-effect-canonical-20261004/driver.log,17,guest=6 verified=105
+q-feature-effect-canonical-20261004/driver.log,18,guest=7 verified=120
+q-feature-effect-canonical-20261004/driver.log,19,guest=8 verified=130
+q-feature-effect-canonical-20261004/driver.log,20,guest=9 verified=146
+q-feature-effect-canonical-20261004/driver.log,21,total=1031 bpf=869 verified=146
+q-feature-effect-canonical-20261004/tlb-debug-driver.log,3,total=1 bpf=0 verified=0
+q-feature-effect-canonical-20261004/excluded-source-table.txt,1,Incomplete run stopped before comparison: passed source p-table.tsv rather than reference ready-koperations/lowering-table.tsv. Excluded from measured results.
+q-feature-effect-canonical-20261004/repaired-two/guest.log,10,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026"
+q-feature-effect-canonical-20261004/repaired-two/guest.log,198,F_GUEST_BEGIN
+q-feature-effect-canonical-20261004/repaired-two/guest.log,200,F_CASE_BEGIN 12065__unit__closure
+q-feature-effect-canonical-20261004/repaired-two/guest.log,201,KERNEL 7.1.8 #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
+q-feature-effect-canonical-20261004/repaired-two/guest.log,1459,calling kernel function flush_tlb_mm_range is not allowed
+q-feature-effect-canonical-20261004/repaired-two/guest.log,1460,processed 76 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+q-feature-effect-canonical-20261004/repaired-two/guest.log,1464,LOAD_RESULT -13
+q-feature-effect-canonical-20261004/repaired-two/guest.log,1465,F_CASE_RC 12065__unit__closure 1
+q-feature-effect-canonical-20261004/repaired-two/guest.log,1466,F_CASE_END 12065__unit__closure
+q-feature-effect-canonical-20261004/repaired-two/guest.log,1467,F_CASE_BEGIN 12360__unit__closure
+q-feature-effect-canonical-20261004/repaired-two/guest.log,1468,KERNEL 7.1.8 #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
+q-feature-effect-canonical-20261004/repaired-two/guest.log,1535,libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_mmap_lock_start_locking' in section '__tracepoints'
+q-feature-effect-canonical-20261004/repaired-two/guest.log,1536,OPEN_FAIL -4005
+q-feature-effect-canonical-20261004/repaired-two/guest.log,1537,LOAD_RESULT 1
+q-feature-effect-canonical-20261004/repaired-two/guest.log,1538,F_CASE_RC 12360__unit__closure 1
+q-feature-effect-canonical-20261004/repaired-two/guest.log,1539,F_CASE_END 12360__unit__closure
+q-feature-effect-canonical-20261004/repaired-two/guest.log,1540,F_GUEST_END
+q-feature-effect-canonical-20261004/repaired-two/guest.log,1542,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+q-feature-effect-canonical-20261004/tlb-retry-kvm/guest.log,10,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026"
+q-feature-effect-canonical-20261004/tlb-retry-kvm/guest.log,197,F_GUEST_BEGIN
+q-feature-effect-canonical-20261004/tlb-retry-kvm/guest.log,199,F_CASE_BEGIN 12065__unit__closure
+q-feature-effect-canonical-20261004/tlb-retry-kvm/guest.log,200,KERNEL 7.1.8 #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
+q-feature-effect-canonical-20261004/tlb-retry-kvm/guest.log,1460,calling kernel function flush_tlb_mm_range is not allowed
+q-feature-effect-canonical-20261004/tlb-retry-kvm/guest.log,1461,processed 76 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+q-feature-effect-canonical-20261004/tlb-retry-kvm/guest.log,1465,LOAD_RESULT -13
+q-feature-effect-canonical-20261004/tlb-retry-kvm/guest.log,1466,F_CASE_RC 12065__unit__closure 1
+q-feature-effect-canonical-20261004/tlb-retry-kvm/guest.log,1467,F_CASE_END 12065__unit__closure
+q-feature-effect-canonical-20261004/tlb-retry-kvm/guest.log,1468,F_GUEST_END
+q-feature-effect-canonical-20261004/tlb-retry-kvm/guest.log,1470,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100

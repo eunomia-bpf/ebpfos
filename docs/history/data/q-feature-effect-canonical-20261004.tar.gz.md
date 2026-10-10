@@ -1,58 +1,19 @@
-# q-feature-effect-canonical-20261004.tar.gz
+# Boot-feature folding and retained debug-scope repair
 
-Recorded 2026-10-10 from `results/q-feature-effect-canonical-20261004.tar.gz`. Run date 2026-10-04 (name); lane Q; stored allocation 186,425,344 bytes.
+Recorded from `results/q-feature-effect-canonical-20261004.tar.gz`. The saved inputs identify canonical October 4 `f696333e3` IR/image, Clang/LLVM 18.1.3, frozen compiler/loader `0221e44a` and section fold `0d1227e5`. Actual guests report Linux 7.1.8 #1 SMP PREEMPT, built October 4 with Clang/LLD 18.1.3. This historical native-callee-cut/entry-specialization pipeline differs from today's closure-complete compiler. The [summary/input extract](q-feature-effect-canonical-20261004.tar.gz.summary-inputs.csv) retains stage settings and the recorded paired baseline.
 
-The existing committed analysis describes the experiment and its inputs:
+The first incomplete attempt passed a source table instead of the reference ready-lowering table and was excluded. The completed [feature-only table](q-feature-effect-canonical-20261004.tar.gz.feature-only.csv) records actual compilation and guest results. Feature folding exposed LLVM debug-emission crashes in `tlb_flush_mmu` and `create_init_stack_vma`: copied retained locals still belonged to the original subprogram. The saved metadata repair `a51b063a` remaps their scopes to the clone, as explained by the [debug-scope lesson](../../lessons/cloned-retained-debug-scopes.md).
 
-From [docs/history/2026-10-10-p-planner-kop-opcodes-rounds.md](../../../docs/history/2026-10-10-p-planner-kop-opcodes-rounds.md):
+The [repaired table](q-feature-effect-canonical-20261004.tar.gz.repaired.csv) reuses the completed feature census and replaces only those rebuilt roots; it is an incremental repair, not a fresh whole cohort. Both emit objects and still fail. The [guest/attempt extract](q-feature-effect-canonical-20261004.tar.gz.guest-and-attempts.csv) retains the actual denied `flush_tlb_mm_range` kernel call and the bad tracepoint map relocation. The table's generic pointer-failure label for the TLB row is not a substitute for that raw native-call refusal. Later init panic after `F_GUEST_END` is separate from the completed per-case outcomes.
 
-> The completed paired 1,031-root census uses the pinned
-> `/workspaces/canonical/20261004-f696333e3/` image and IR, compiler snapshot
-> `0221e44a`, the same P plugin, image-derived KOperation IDs, and the exact
-> baseline loader binary. The lowering table is the baseline
-> `cut/ready-koperations/lowering-table.tsv` (SHA-256
-> `9aed74a311d61fed354286659f2dfcf3009b32668f73eae7e61e7ce45de2f65c`).
-> The only initial compiler difference is the boot-feature effect fold in
-> `0d1227e5`. Raw inputs, nine four-vCPU KVM batch logs, coverage, and source
-> body audits are in `results/q-feature-effect-canonical-20261004/`. An initial
-> incomplete attempt using the source table was excluded and is recorded as
-> such; it contributes no counts.
+The formerly unnamed comparison contains function ID, explicit `executable_bytes_equal` property and Boolean result. Its [named extract](q-feature-effect-canonical-20261004.tar.gz.executable-comparison.csv) records repaired executable bytes agreeing with a metadata-free diagnostic. The committed [experiment history](../2026-10-10-p-planner-kop-opcodes-rounds.md#status-canonical-feature-effect-census-and-abi-debug-scope-repair-2026-10-05) documents that comparison. A metadata-free diagnostic is not the typed loadable result; no byte comparison was rerun here.
 
-Recorded command/input/tool observations:
+The [source audits](q-feature-effect-canonical-20261004.tar.gz.source-audits.csv) separate admitted source-bearing bodies from entry probes. The ordinary admission increase is the constant-return `mm_free_global_asid` probe; feature selection removes source ranges from already admitted `fault_in_kernel_space` and `copy_from_kernel_nofault_allowed` probes. The source-bearing set shrinks rather than gaining a new compiled execution claim. The [TLB diagnostic](q-feature-effect-canonical-20261004.tar.gz.tlb-debug.csv) remains a separate failed compiler attempt, followed by the separate native-call refusal in the saved guest.
 
-- `q-feature-effect-canonical-20261004/tlb-retry-kvm/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
-- `q-feature-effect-canonical-20261004/run/guests/0/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
-- `q-feature-effect-canonical-20261004/run/guests/4/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
+Current assessment: the metadata ownership repair remains a compiler fact and the historical probe/source distinction remains necessary. The recorded ordinary admission movement supplies no system-hub progress, composed BusyBox gain or current whole-kernel admission. Historical native imports and specialized entry objects are retired by [design](../../design.md). Actual source-body execution, CR3 authority and IRQ source obligations remain outside these load-only observations.
 
-Observed results (source statements, including failed attempts):
+Original extracts: [q-feature-effect-canonical-20261004.tar.gz.001.csv](q-feature-effect-canonical-20261004.tar.gz.001.csv), [q-feature-effect-canonical-20261004.tar.gz.002.csv](q-feature-effect-canonical-20261004.tar.gz.002.csv).
 
-- `q-feature-effect-canonical-20261004/feature-only-coverage.tsv`: counts.first_failure.unresolved_external_btf=43
-- `q-feature-effect-canonical-20261004/feature-only-coverage.tsv`: counts.first_failure.unmapped_x86_operation=89
-- `q-feature-effect-canonical-20261004/feature-only-coverage.tsv`: rows=1031
-- `q-feature-effect-canonical-20261004.tar.gz:artifact-counts`: member_bytes=264340471
-- `q-feature-effect-canonical-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=6
-- `q-feature-effect-canonical-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=20
+Storage, date and retirement status are in the [index](INDEX.md). Named supplements resolve the original reader hold; prior positional observations remain intact. No compiler or guest was run in this data review. Aged raw retires only after this analysis and all extracts are pushed.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 300 regular files and read 208 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- q-feature-effect-canonical-20261004/scope-repair-executable-comparison.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [q-feature-effect-canonical-20261004.tar.gz.001.csv](q-feature-effect-canonical-20261004.tar.gz.001.csv), [q-feature-effect-canonical-20261004.tar.gz.002.csv](q-feature-effect-canonical-20261004.tar.gz.002.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
