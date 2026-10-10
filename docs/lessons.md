@@ -207,6 +207,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Memory bytes did not retain pointer provenance](lessons/loaded-pointer-is-scalar.md) — Loading an address word through PTR_TO_MEM yielded a scalar.
 - [Union embedding type walk](lessons/union-embedding-type-walk.md) — Follow exact source and BTF storage relationships without treating overlapping alternatives as interchangeable.
 - [Repeated narrow contracts signaled a memory-model gap](lessons/typed-memory-model.md) — Per-pattern field and pointer rules could not replace one coherent typed-object contract.
+- [A const scalar pointer did not describe a native function's buffer extent](lessons/native-buffer-argument-extent.md) — Readonly is a permission, not a buffer-length proof.
 - [Arena acceptance did not prove object memory safety](lessons/arena-confinement.md) — Confinement and successful casts left type, lifetime and fault semantics unresolved.
 - [An arena free call returned without freeing the intended page](lessons/arena-free-representation.md) — Address-space conversion changed the value consumed by the allocator.
 - [A zero-delta atomic read selected a rejected arena instruction](lessons/arena-atomic-read-selection.md) — Constant and runtime operands selected different atomic opcodes and contracts.
@@ -222,6 +223,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [A copied object's address was not the original Linux address](lessons/address-representation-substitution.md) — Map and arena address substitutions changed physical-address calculations and object identity.
 - [A numeric counter or free call did not prove lifetime](lessons/allocation-reference-protocols.md) — Owning producers, aliases and cleanup paths had to compile together.
 - [Global helpers lost caller-held preemption and RCU state](lessons/global-scope-effects.md) — Independent prototype checks could not transfer scope effects across the call.
+- [The runtime BTF retained a function signature but lost its effect tags](lessons/effect-tags-lost-at-btf-emission.md) — Final signatures do not establish that source effect annotations survived emission.
 - [Source inventories did not establish exclusive ownership](lessons/source-census-authority.md) — Missing pointer members, interior aliases and ambiguous views limited discovery claims.
 - [Pointer canonicalization erased an explicit first-field path](lessons/zero-offset-member-path.md) — Equal byte addresses can retain different source member paths.
 - [An arena reservation was not a trapping guard page](lessons/reserved-arena-guard.md) — Allocation exclusion did not detect invalid accesses.
@@ -285,6 +287,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Resolved component call contracts](lessons/component-call-contract-loss.md) — Preserve target identity and checked boundaries through later dispatch, binding and linkage repair.
 - [Private membership was mistaken for an exported implementation](lessons/component-export-ownership.md) — A private body copy created a false competing callable provider.
 - [Component extraction lost required private source bodies](lessons/retained-local-closure.md) — Explicit member and export lists omitted retained helper bodies and their real callees.
+- [A dead declaration still created a native data BTF relocation](lessons/unused-native-extern-metadata.md) — A metadata-only dependency must be distinguished from a reachable source access.
 - [A closed provider slice replaced a full source translation unit](lessons/provider-slice-versus-full-unit.md) — One helper’s slice hid six sibling callbacks needed by another component.
 - [Retained helpers collided across entry caches](lessons/retained-body-coalescing.md) — Equivalent source bodies needed destination-space comparison while changed callback metadata still refused.
 - [Export checks missed a stale compiled caller’s import ABI](lessons/actual-import-contracts.md) — Actual caller BTF disagreed with the matching manifest and exporter.
