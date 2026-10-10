@@ -25,7 +25,7 @@ Host contract controls explicitly decline stock admission claims. The CSV keeps 
 | `v-abi-isolation-20261008/host/fixed-ir.log` | `diagnostic` | !31 = !DIDerivedType(tag: DW_TAG_member, name: "result", scope: !25, file: !7, line: 5, baseType: !6, size: 64, offset: 320) |
 
 
-[Key extract](v-abi-isolation-20261008.tar.gz.key.csv): 947 rows, 95,967 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](v-abi-isolation-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
@@ -33,5 +33,4 @@ Inspection streamed 151 regular members; 94 selected text observations. Images, 
 
 ## Retention
 
-Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
-
+Raw removed after this analysis and its CSV were pushed (commit `3194d179`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
