@@ -38,6 +38,7 @@ m3-census-12ca-20261005/busybox.tsv,0,json,columns[4],first_failure
 m3-census-12ca-20261005/busybox.tsv,0,json,columns[5],join
 m3-census-12ca-20261005/busybox.tsv,0,json,malformed_rows,0
 m3-census-12ca-20261005/busybox.tsv,0,json,header_recognized,true
+m3-census-12ca-20261005/busybox.tsv,0,json,preface.length,0
 m3-census-12ca-20261005/busybox.tsv,0,json,schema_known,true
 m3-census-12ca-20261005/busybox.tsv,0,json,schema_source,named header
 m3-census-12ca-20261005/busybox.tsv,0,json,counts.first_failure.,1004

@@ -41,6 +41,7 @@ m2-repin-983-20261005/cohort/canonical-executed.tsv,0,json,columns[4],first_fail
 m2-repin-983-20261005/cohort/canonical-executed.tsv,0,json,columns[5],join
 m2-repin-983-20261005/cohort/canonical-executed.tsv,0,json,malformed_rows,0
 m2-repin-983-20261005/cohort/canonical-executed.tsv,0,json,header_recognized,true
+m2-repin-983-20261005/cohort/canonical-executed.tsv,0,json,preface.length,0
 m2-repin-983-20261005/cohort/canonical-executed.tsv,0,json,schema_known,true
 m2-repin-983-20261005/cohort/canonical-executed.tsv,0,json,schema_source,named header
 m2-repin-983-20261005/cohort/canonical-executed.tsv,0,json,counts.first_failure.,1013
@@ -2134,6 +2135,7 @@ m2-repin-983-20261005/current/load/build.tsv,0,json,columns[4],entry
 m2-repin-983-20261005/current/load/build.tsv,0,json,columns[5],object
 m2-repin-983-20261005/current/load/build.tsv,0,json,malformed_rows,0
 m2-repin-983-20261005/current/load/build.tsv,0,json,header_recognized,true
+m2-repin-983-20261005/current/load/build.tsv,0,json,preface.length,0
 m2-repin-983-20261005/current/load/build.tsv,0,json,schema_known,true
 m2-repin-983-20261005/current/load/build.tsv,0,json,schema_source,named header
 m2-repin-983-20261005/current/load/build.tsv,0,json,counts.stage.built,758
@@ -2219,6 +2221,84 @@ m2-repin-983-20261005/current/load/build.tsv,0,json,"counts.reason.error: <unkno
 m2-repin-983-20261005/current/load/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x6298ac203890: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 m2-repin-983-20261005/current/load/build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x592e71c52660: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.length,1020
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.,758
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.native_argument_count,16
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.[long values],44
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,11
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/dcache.c:1839:2: in function __d_alloc void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,52
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-a306-route/unified/units/units/11170.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x5759f06d2350: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5bfb6a69ae20: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158858041,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150934800,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:1080:2: in function __set_task_comm void (ptr, ptr, i1, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5c9f593580e0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x594fcd83a1c0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5089020,11
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/drivers/char/random.c:403:4: in function _get_random_bytes void (ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1746616,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/seq_file.c:827:3: in function t_show.7630 void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/fork.c:2113:3: in function copy_process void (ptr, i32, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/drivers/char/random.c:319:2: in function crng_make_state void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_context_result_abi,4
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,3
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x5dae2d9671f0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x586020e21830: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/include/linux/bitmap.h:286:2: in function dup_fd void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/string_helpers.c:1011:3: in function dup_task_struct void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: Cannot select: 0x5fe0939cc350: i64 = ConstantPool<i32 0> 0,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158938769,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5861942,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/kallsyms.c:780:3: in function s_show void (ptr, ptr, ptr): 0x5a4119d71170: i64 = GlobalAddress<ptr @seq_printf> 0, kernel-src/kernel/kallsyms.c:780:3 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x650c2d342000: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x63c66a799090: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: unimplemented opcode: 22,2
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/slub.c:2650:4: in function kmem_cache_free_bulk void (ptr, i64, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x56df1eab1aa0: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x5cda7d2a4880: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-a306-route/unified/units/units/11178.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x591d8b553110: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/kernel/fork.c:1170:2: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x57f63044cc20: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/events/internal.h:182:2: in function perf_event_exit_event void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",2
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/arch/x86/include/asm/pgtable.h:1460:2: in function pgd_alloc void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3376852,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149592721,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158923941,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151017354,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x627a5d2afa40: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x56f475e47620: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149121590,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149604675,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2386096,1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x6298ac203890: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+m2-repin-983-20261005/current/load/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x592e71c52660: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 m2-repin-983-20261005/current/load/build.tsv,0,json,small_rows.length,0
 m2-repin-983-20261005/current/load/guest.log,19,repeated_observation,occurrences,554
 m2-repin-983-20261005/current/load/guest.log,19,repeated_observation,last_source_line,584773
@@ -6512,6 +6592,7 @@ m2-repin-983-20261005/current/report/changes.tsv,0,json,columns[3],after_stage
 m2-repin-983-20261005/current/report/changes.tsv,0,json,columns[4],after_failure
 m2-repin-983-20261005/current/report/changes.tsv,0,json,malformed_rows,0
 m2-repin-983-20261005/current/report/changes.tsv,0,json,header_recognized,true
+m2-repin-983-20261005/current/report/changes.tsv,0,json,preface.length,0
 m2-repin-983-20261005/current/report/changes.tsv,0,json,schema_known,true
 m2-repin-983-20261005/current/report/changes.tsv,0,json,schema_source,named header
 m2-repin-983-20261005/current/report/changes.tsv,0,json,counts.before_stage.load,43
@@ -6910,6 +6991,7 @@ m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,columns[4],compiler_e
 m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,columns[5],pending_stage
 m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,malformed_rows,0
 m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,header_recognized,true
+m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,preface.length,0
 m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,schema_known,true
 m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,schema_source,named header
 m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,counts.first_failure_stage.load,655
@@ -9186,151 +9268,3 @@ m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[540].compile
 m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[541].function,kill_orphaned_pgrp
 m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[541].first_failure_stage,load
 m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[541].first_failure,native_kfunc_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[541].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[542].function,kmem_cache_alloc_from_sheaf_noprof
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[542].first_failure_stage,entry
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[542].first_failure,LLVM ERROR: publish_entry_nonstruct_pointer_result
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[542].compiler_emitted,0
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[543].function,kmem_cache_alloc_lru_noprof
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[543].first_failure_stage,entry
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[543].first_failure,LLVM ERROR: publish_entry_nonstruct_pointer_result
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[543].compiler_emitted,0
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[544].function,kmem_cache_alloc_node_noprof
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[544].first_failure_stage,entry
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[544].first_failure,LLVM ERROR: publish_entry_nonstruct_pointer_result
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[544].compiler_emitted,0
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[545].function,kmem_cache_alloc_noprof
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[545].first_failure_stage,entry
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[545].first_failure,LLVM ERROR: publish_entry_nonstruct_pointer_result
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[545].compiler_emitted,0
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[546].function,kmem_cache_free
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[546].first_failure_stage,resolve
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[546].first_failure,missing_extern_variable_btf
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[546].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[547].function,kmem_cache_free_bulk
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[547].first_failure_stage,codegen
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[547].first_failure,"error: kernel-src/mm/slub.c:2650:4: in function kmem_cache_free_bulk void (ptr, i64, ptr, ptr): A call to built-in function 'memset' is not supported."
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[547].compiler_emitted,0
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[548].function,kmem_cache_prefill_sheaf
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[548].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[548].first_failure,native_kfunc_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[548].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[549].function,kmem_cache_return_sheaf
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[549].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[549].first_failure,typed_container_offset
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[549].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[550].function,kobj_lookup
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[550].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[550].first_failure,other_verifier_or_interleaved
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[550].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[551].function,kstrdup
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[551].first_failure_stage,entry
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[551].first_failure,LLVM ERROR: publish_entry_nonstruct_pointer_result
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[551].compiler_emitted,0
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[552].function,ksys_dup3
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[552].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[552].first_failure,native_kfunc_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[552].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[553].function,ksys_mmap_pgoff
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[553].first_failure_stage,codegen
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[553].first_failure,"error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x56df1eab1aa0: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments"
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[553].compiler_emitted,0
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[554].function,ksys_read
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[554].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[554].first_failure,unsupported_call_abi
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[554].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[555].function,ksys_write
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[555].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[555].first_failure,unsupported_call_abi
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[555].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[556].function,ktime_expiry_to_cycles
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[556].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[556].first_failure,koperation_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[556].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[557].function,ktime_get
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[557].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[557].first_failure,koperation_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[557].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[558].function,ktime_get_coarse_real_ts64_mg
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[558].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[558].first_failure,unknown_effect_pointer
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[558].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[559].function,ktime_get_update_offsets_now
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[559].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[559].first_failure,koperation_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[559].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[560].function,ktime_get_with_offset
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[560].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[560].first_failure,koperation_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[560].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[561].function,kvfree
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[561].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[561].first_failure,native_kfunc_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[561].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[562].function,kvfree_call_rcu
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[562].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[562].first_failure,native_kfunc_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[562].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[563].function,kvfree_rcu_cb
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[563].first_failure_stage,resolve
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[563].first_failure,missing_extern_variable_btf
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[563].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[564].function,ldsem_down_read
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[564].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[564].first_failure,other_verifier_or_interleaved
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[564].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[565].function,legitimize_links
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[565].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[565].first_failure,native_kfunc_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[565].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[566].function,legitimize_root
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[566].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[566].first_failure,other_verifier_or_interleaved
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[566].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[567].function,link_path_walk
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[567].first_failure_stage,codegen
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[567].first_failure,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_pelt_irq_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[567].compiler_emitted,0
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[568].function,list_lru_add
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[568].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[568].first_failure,bounds_or_loop
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[568].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[569].function,list_lru_del
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[569].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[569].first_failure,bounds_or_loop
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[569].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[570].function,load_elf_binary
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[570].first_failure_stage,codegen
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[570].first_failure,"error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x5cda7d2a4880: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments"
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[570].compiler_emitted,0
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[571].function,load_elf_phdrs
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[571].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[571].first_failure,native_kfunc_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[571].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[572].function,load_script
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[572].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[572].first_failure,native_kfunc_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[572].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[573].function,lock_for_kill
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[573].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[573].first_failure,native_kfunc_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[573].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[574].function,lock_hrtimer_base
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[574].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[574].first_failure,koperation_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[574].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[575].function,lock_mm_and_find_vma
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[575].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[575].first_failure,native_kfunc_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[575].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[576].function,lock_timer_base
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[576].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[576].first_failure,koperation_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[576].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[577].function,lock_vma_under_rcu
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[577].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[577].first_failure,native_kfunc_permission
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[577].compiler_emitted,1
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[578].function,lookup_constant
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[578].first_failure_stage,load
-m2-repin-983-20261005/current/report/end-to-end.tsv,0,json,outcomes[578].first_failure,native_kfunc_permission
