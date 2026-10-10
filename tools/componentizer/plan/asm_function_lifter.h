@@ -96,6 +96,8 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
       if (*candidateSection==object.section_end() || **candidateSection!=section) continue;
       if (cantFail(candidate.getAddress())-section.getAddress()==address) return cantFail(candidate.getName()).str();
     }
+    if (decoder.linkedEntry && !object.isRelocatableObject())
+      return decoder.linkedEntry(object,section,address);
     return {};
   };
   std::vector<FunctionInstruction> instructions;

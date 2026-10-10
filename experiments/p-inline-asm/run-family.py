@@ -30,6 +30,7 @@ parser.add_argument('--local-bit-carry',action='store_true',help='local-bits fam
 parser.add_argument('--inline-call-alternatives',action='store_true',help='caller-registers: configured inline arithmetic replaces the original calls and keeps native-proved upper bits')
 parser.add_argument('--native-integer-definitions',action='store_true',help='caller-registers: prove upper halves after unconditional 32-bit integer writes')
 parser.add_argument('--retired-source-objects',action='store_true',help='configured-cfg: recover missing census objects from exact linked image extents')
+parser.add_argument('--linked-entry-tails',action='store_true',help='configured-cfg: stripped linked entries and separate tail-callee prototypes')
 parser.add_argument('--immediate-ports',action='store_true',help='port-io: include immediate encodings with a live unchanged RDX')
 parser.add_argument('--string-ports',action='store_true',help='port-io: test INS/OUTS widths, REP, indices, count and flags')
 parser.add_argument('--local-bit-toggle',action='store_true',help='local-bits carry family: also test unlocked BTC and its separate image binding')
@@ -40,6 +41,8 @@ parser.add_argument('--atomic-witness',action='store_true',help='narrow-bits: or
 parser.add_argument('--following-alignment',action='store_true',help='exchange or narrow-bits family: use following source accesses for alignment/span facts')
 parser.add_argument('--family',choices=('combined-cr3','rep-words','ntstores','c-caller-registers','port-io','random','memory-logical','fault-prefetch','fault-movzx','constant-calls','caller-registers','configured-cfg','shared-fixups','local-bits','locked-addsub','locked-incdec','locked-compare','xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','narrow-arrays','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
 args=parser.parse_args()
+if args.linked_entry_tails and args.family!='configured-cfg':
+    parser.error('--linked-entry-tails requires configured-cfg')
 admission_btf=args.admission_kernel_build.resolve()/'vmlinux' if args.admission_kernel_build else args.canonical/'vmlinux.btf'
 admission_image=args.admission_kernel_build.resolve()/'arch/x86/boot/bzImage' if args.admission_kernel_build else args.canonical/'image.bzImage'
 out=args.out.resolve();build=args.build.resolve()
@@ -188,6 +191,8 @@ try:
             raise ValueError('--kop-bindings-plugin is required for '+args.family)
         fixture='asm_c_count_registers.S' if args.family=='c-caller-registers' else 'asm_fault_prefetch.S' if args.family=='fault-prefetch' else 'asm_fault_movzx.S' if args.family=='fault-movzx' else 'asm_constant_calls.S' if args.family=='constant-calls' else 'asm_caller_registers.S' if args.family=='caller-registers' else 'asm_cfg_state.S' if args.family=='configured-cfg' else 'asm_shared_fixup.S' if args.family=='shared-fixups' else 'asm_sha256_state.S' if args.family=='sha256' else 'asm_avx2_state.S' if args.family=='avx2' else 'asm_indexed_frames.S' if args.family=='indexed-frames' else 'asm_cache.S' if args.family=='cache' else 'asm_calls.S' if args.family=='calls' else 'asm_fences.S' if args.family=='fences' else 'asm_queries.S'
         names=('c_count_leaf1','c_count_leaf2') if args.family=='c-caller-registers' else ('protected_hint','plain_hint') if args.family=='fault-prefetch' else ('zx16_8','zx32_8','zx32_16','zx64_8','zx64_16') if args.family=='fault-movzx' else ('selected_leaf_1','selected_leaf_2') if args.family=='constant-calls' else ('caller_leaf1','caller_leaf2') if args.family=='caller-registers' else ('cfg32','cfg64') if args.family=='configured-cfg' else tuple('shared_load'+str(bits) for bits in (8,16,32,64)) if args.family=='shared-fixups' else ('sha256_state',) if args.family=='sha256' else ('avx2_state','avx2_shuffle') if args.family=='avx2' else ('indexed_frame_state',) if args.family=='indexed-frames' else ('cache_state',) if args.family=='cache' else ('saved_call','saved_stack_call','scalar_call64','scalar_call32','scalar_call32_extend','scalar_call_pointer','scalar_tail64','scalar_tail32') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
+        if args.linked_entry_tails:
+            fixture='asm_linked_entries.S';names=('cfg32','cfg64','cfg32_impl','cfg64_impl')
         command('assemble',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
             ROOT/'tools/componentizer/plan/fixtures'/fixture,'-o',build/'calls.o'])
         catalog=dict(functions=[dict(function=name,size=1,
@@ -214,6 +219,8 @@ try:
                         symbols[fields[3]]=(fields[0],int(fields[1],16))
                 catalog['functions']=[dict(function=name,address=symbols[name][0],
                     size=symbols[name][1],source_candidates=[]) for name in names]
+                if args.linked_entry_tails:
+                    command('strip-native-symbols',['llvm-strip-18','--strip-all',build/'oracle'])
                 if args.retired_source_objects:
                     for row in catalog['functions']:
                         row['source_candidates']=[dict(object=str(build/'retired-census/calls.o'),
@@ -398,6 +405,12 @@ try:
     if args.family=='c-caller-registers':
         summary=json.loads((out/'summary.json').read_text())
         summary['observables']='ordinary C i32 arguments consumed as full RDX by assembly leaves, native 32-bit definitions propagated through tail-forwarding C wrappers, live values including UINT32_MAX and every individual bit'
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if args.linked_entry_tails:
+        summary=json.loads((out/'summary.json').read_text())
+        summary['linked_entry_tails']=True
+        summary['instructions']+=['ENDBR64','JMP_4']
+        summary['observables']='stripped linked ELF; exact cross-extent tail entries; recovered C i32/i64 prototypes; arithmetic carry/sign/overflow paths and input wrap, native/BPF run separately'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='port-io':
         summary=json.loads((out/'summary.json').read_text())

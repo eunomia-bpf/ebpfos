@@ -12,6 +12,88 @@ BUILD = Path(os.environ.get('ASM_FILE_BATCH_BUILD', '.build/p-asm-batch')).resol
 
 
 class AssemblyBatch(unittest.TestCase):
+    def test_stripped_image_exact_linked_entries_and_tail_prototypes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            (work/'features.tsv').write_text('7 0\n')
+            template=''' .text
+.globl entry
+.type entry,@function
+entry: endbr64
+jmp hiddenOFFSET
+.size entry,.-entry
+.globl hidden
+.type hidden,@function
+hidden: leaq 19(%rdi),%rax
+retq
+.size hidden,.-hidden
+.section .text.calls,"ax"
+.globl calling
+.type calling,@function
+calling: pushq %rbp
+call known
+popq %rbp
+retq
+.size calling,.-calling
+.globl known
+.type known,@function
+known: leaq 23(%rdi),%rax
+retq
+.size known,.-known
+.section .rodata,"a"
+.globl data_entry
+.type data_entry,@object
+data_entry: .quad 0
+.size data_entry,.-data_entry
+'''
+            source='''target triple = "x86_64-pc-linux-gnu"
+declare i64 @entry(i64)
+declare i64 @calling(i64)
+define i64 @known(i64 %v) { %r=add i64 %v,23
+ret i64 %r }
+'''
+            (work/'input.ll').write_text(source)
+            for mode in ('exact','interior','missing-map','oversized','alias','data','unknown'):
+                (work/'fixture.S').write_text(template.replace('hiddenOFFSET',
+                    'hidden+1' if mode=='interior' else 'data_entry' if mode=='data' else 'hidden'))
+                subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+                    work/'fixture.S','-o',work/'fixture.o'],check=True,capture_output=True)
+                subprocess.run(['ld.lld-18','-e','entry',work/'fixture.o','-o',work/'image.elf'],
+                    check=True,capture_output=True)
+                symbols={}
+                for line in subprocess.check_output(['llvm-nm-18','-S','--defined-only',work/'image.elf'],text=True).splitlines():
+                    fields=line.split()
+                    if len(fields)==4:
+                        symbols[fields[3]]=(int(fields[0],16),int(fields[1],16))
+                subprocess.run(['llvm-strip-18','--strip-all',work/'image.elf'],check=True,capture_output=True)
+                names=['entry','calling']+([] if mode=='unknown' else ['hidden'])
+                rows=[dict(function=name,address=f'{symbols[name][0]:x}',size=symbols[name][1],
+                    source_candidates=[]) for name in names]
+                maps=dict(symbols)
+                if mode=='oversized':maps['hidden']=(symbols['hidden'][0],1<<30)
+                if mode=='alias':
+                    maps['duplicate']=symbols['hidden']
+                    rows.append(dict(function='duplicate',address=f'{symbols["hidden"][0]:x}',size=symbols['hidden'][1],source_candidates=[]))
+                if mode=='data':
+                    rows.append(dict(function='data_entry',address=f'{symbols["data_entry"][0]:x}',size=8,source_candidates=[]))
+                (work/'linker.map').write_text(''.join(f'{address:x} {address:x} {size:x} 1 {name}\n'
+                    for name,(address,size) in maps.items()))
+                catalog=dict(functions=rows)
+                if mode!='missing-map':catalog['linker_map']=str(work/'linker.map')
+                (work/'catalog.json').write_text(json.dumps(catalog))
+                subprocess.run([BUILD/'batch',work/'input.ll',work/'catalog.json',work/'features.tsv',
+                    work/'image.elf',work/'overlay.bc',work/'report.json'],check=True,capture_output=True)
+                report={r['function']:r for r in json.loads((work/'report.json').read_text())['functions']}
+                self.assertEqual(report['entry']['lifted'],mode=='exact',(mode,report))
+                self.assertEqual(report['calling']['lifted'],mode!='missing-map',(mode,report))
+                if 'hidden' in report:self.assertEqual(report['hidden']['lifted'],mode=='exact',(mode,report))
+                if mode=='exact':
+                    subprocess.run(['llvm-dis-18',work/'overlay.bc','-o',work/'output.ll'],check=True,capture_output=True)
+                    ir=(work/'output.ll').read_text()
+                    self.assertIn('define i64 @hidden(i64',ir)
+                    self.assertIn('call i64 @hidden(',ir)
+                    self.assertIn('call i64 @known(',ir)
+
     def test_constant_operands_select_calls_without_register_arguments(self):
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory)

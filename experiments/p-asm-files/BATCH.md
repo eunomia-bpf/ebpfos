@@ -7,6 +7,25 @@ U owns routing.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Stripped linked ELF: exact executable linker-map entries; C prototypes through unchanged entry jumps | **0 scoped admitted; 8 newly compiled.** All-120 **11/47/62 → 19/47/54** (definitions/aliases/unavailable), none lost | **1,024 matching KVM pairs**, separate native/BPF guests; canonical stock family load; 15 host methods pass |
+
+[Linked-entry CSV](linked-entries-20261010.csv) cites
+[`results/p-linked-entries-20261010.tar.gz`](../../results/p-linked-entries-20261010.tar.gz)
+(expanded run `results/p-linked-entries-20261010/`): LLVM 18.1.3, frozen compiler,
+canonical IR/features/25-descriptor BTF and original ELF streamed in memory.
+The eight bodies are `__memcpy`, `memcpy`, `memcpy_orig`, `memset`, `memset_orig`,
+`copy_page_regs` and the two `preempt_schedule*_thunk` bodies. Scoped WK `073245`
+stages compile all eight; three loads stop at pointer prototypes (V), five at
+unlinked real callees. None reaches its own-body verdict. External conditional and indirect
+transfers, interior entries, data, oversized extents and ambiguous map aliases
+remain refused. `__switch_to_asm` now reaches its unbound incoming-register
+requirement (P7); no execution context is invented. Family execution uses
+canonical native Linux / retained `070ca0e24` L1 BPF separately. No P-owned loss
+in completed WK and no separate whole-image compilation/load; WK's next full
+run supplies admission/closure attribution.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
 | Missing census `.o`: decode its exact linked-image extent with the existing MC section/CFG rules | **5 scoped image bodies admitted; 8 newly compiled.** All-120 changes **3/47/70 → 11/47/62** (definitions/aliases/unavailable), none lost | **1,024 matching KVM pairs** for configured branches/flags with retired object paths; canonical stock admission; 14 host methods pass |
 
 [Live-input CSV](live-assembly-20261010.csv) cites

@@ -267,12 +267,8 @@ public:
 // original object bytes only for ABI discovery; body translation still uses
 // the configured sections. Any instruction changing state stops this rule.
 inline std::string entryTailTarget(const object::ObjectFile &object,
-    object::SymbolRef symbol,ObjectDecoder &decoder) {
-  auto section=symbol.getSection();
-  if (!section) {consumeError(section.takeError());return {};}
-  if (*section==object.section_end()) return {};
-  SectionLocation start{**section,cantFail(symbol.getAddress())-(**section).getAddress()};
-  uint64_t length=object::ELFSymbolRef(symbol).getSize();
+    SectionLocation start,uint64_t length,ObjectDecoder &decoder) {
+  if (!length) return {};
   auto stream=decodeFunctionRange(object,start,length,0,start,length,decoder);
   if (!stream) {consumeError(stream.takeError());return {};}
   for (const auto &item:*stream) {
@@ -285,6 +281,14 @@ inline std::string entryTailTarget(const object::ObjectFile &object,
     return {};
   }
   return {};
+}
+inline std::string entryTailTarget(const object::ObjectFile &object,
+    object::SymbolRef symbol,ObjectDecoder &decoder) {
+  auto section=symbol.getSection();
+  if (!section) {consumeError(section.takeError());return {};}
+  if (*section==object.section_end()) return {};
+  return entryTailTarget(object,{**section,cantFail(symbol.getAddress())-(**section).getAddress()},
+      object::ELFSymbolRef(symbol).getSize(),decoder);
 }
 
 // Operates on WK's original module in memory, before per-function extraction.
@@ -417,6 +421,27 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     }
   }
   ObjectDecoder decoder;
+  std::map<std::string,std::pair<SectionLocation,uint64_t>> linkedExtents;
+  std::map<uint64_t,std::set<std::string>> linkedEntries;
+  if (image && nativeSymbols) {
+    for (const auto &[name,extent]:*nativeSymbols) {
+      if ((!selection.count(name) && !module.getFunction(name)) || !extent.size) continue;
+      for (auto section:image->sections()) {
+        if (!(object::ELFSectionRef(section).getFlags()&ELF::SHF_EXECINSTR) ||
+            extent.address<section.getAddress()) continue;
+        uint64_t offset=extent.address-section.getAddress();
+        if (offset>=section.getSize() || extent.size>section.getSize()-offset) continue;
+        linkedExtents.emplace(name,std::make_pair(SectionLocation{section,offset},extent.size));
+        linkedEntries[extent.address].insert(name);break;
+      }
+    }
+    decoder.linkedEntry=[&](const object::ObjectFile &object,object::SectionRef section,uint64_t offset) {
+      if (&object!=image) return std::string{};
+      auto entry=linkedEntries.find(section.getAddress()+offset);
+      // Ambiguous address aliases need their own compatible ABI binding.
+      return entry!=linkedEntries.end() && entry->second.size()==1?*entry->second.begin():std::string{};
+    };
+  }
   std::map<std::string,object::OwningBinary<object::ObjectFile>> objects;
   std::optional<object::OwningBinary<object::ObjectFile>> moduleObject;
   bool assembledModule=false;
@@ -521,22 +546,31 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       outcome["object"]="linked image extent";
       outcome["missing_source_object"]=path;
     }
-    if (object && symbol && indexedOriginalTails.insert(object).second) {
+    if (object && (symbol || (object==image && nativeSymbols)) && indexedOriginalTails.insert(object).second) {
       // Collect every source prototype before creating any declaration: two
       // entry jumps with different C signatures cannot choose an ABI by row
       // order. Propagation through unchanged entry jumps is a finite worklist.
       std::map<std::string,std::string> edges;
       std::map<std::string,std::set<Function *>> prototypes;
-      for (auto candidate:object->symbols()) {
-        if (cantFail(candidate.getType())!=object::SymbolRef::ST_Function) continue;
-        auto source=cantFail(candidate.getName()).str();
-        auto target=entryTailTarget(*object,candidate,decoder);
-        if (target.empty()) continue;
+      auto observe=[&](const std::string &source,std::string target) {
+        if (target.empty()) return;
         edges[source]=target;
         if (auto *known=module.getFunction(source)) {
           FunctionRegisterABI standard;
           if (cABI(*known,standard)) prototypes[source].insert(known);
         }
+      };
+      if (object==image && nativeSymbols) {
+        // Only the assembly catalog needs entry-jump prototype discovery;
+        // this is not another whole-image instruction scan.
+        for (const auto &source:selection) {
+          auto extent=linkedExtents.find(source);
+          if (extent!=linkedExtents.end())
+            observe(source,entryTailTarget(*object,extent->second.first,extent->second.second,decoder));
+        }
+      } else for (auto candidate:object->symbols()) {
+        if (cantFail(candidate.getType())!=object::SymbolRef::ST_Function) continue;
+        observe(cantFail(candidate.getName()).str(),entryTailTarget(*object,candidate,decoder));
       }
       bool changed;
       do {

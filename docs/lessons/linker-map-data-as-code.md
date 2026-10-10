@@ -4,6 +4,22 @@ A linker map contains data objects as well as code. Feeding every named range in
 
 ## What happened
 
+On 2026-10-10 the linked-image assembly batch reached real direct jumps but
+could not name their targets: the retained original ELF had no symbols for
+`memcpy_orig`, `memset_orig` or `__switch_to`; its linker map retained their
+exact entries and sizes. The generic repair accepts only catalog or source-IR
+functions whose complete map extent fits an executable section, and resolves
+only an exact, unambiguous entry. Original unchanged entry jumps also carry
+their observed C prototypes to separately lifted bodies. All-120 MC output
+changes from 11 to 19 definitions, with none lost. Eight scoped bodies compile,
+but pointer prototypes or unresolved real callees stop all eight stock loads
+before their own-body checks. Fifteen host methods include interior, data,
+oversized and ambiguous-entry refusals; 1,024 separately executed native/BPF
+KVM pairs match for the stripped tail-entry family. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md)
+cites `results/p-linked-entries-20261010.tar.gz`, `candidate.json`,
+`scoped/summary.json` and `differential/summary.json`. No full-run gain is
+attributed; WK owns the next complete measurement.
+
 The 2026-10-10 ordinary C caller work in [133e258d](https://github.com/eunomia-bpf/ebpfos/commit/133e258d) records this classification distinction in [the contemporaneous narrow-register lesson](https://github.com/eunomia-bpf/ebpfos/blob/133e258d/docs/lessons/narrow-asm-input-upper-register-bits.md). The native caller scan uses ELF symbol types and executable section flags before decoding. [Batch analysis and CSV](../../experiments/p-asm-files/BATCH.md) cite `results/p-c-abi-20261010.tar.gz` and its decoder/parser controls. They give no separate count of map-data misclassifications or measured admission gain from this filter. The independently retained LKGS failure is in an actual executable extent and remains a different limitation.
 
 ## Root cause

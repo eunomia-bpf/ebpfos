@@ -26,6 +26,10 @@ public:
   std::unique_ptr<MCInstrAnalysis> analysis;
   unsigned repeatPrefix=0;
   unsigned operandSizePrefix=0;
+  // A stripped linked image can retain its exact function extents in the
+  // linker map. The batch supplies only source functions in executable
+  // sections; relocatable objects continue to use their own ELF symbols.
+  std::function<std::string(const object::ObjectFile &,object::SectionRef,uint64_t)> linkedEntry;
   ObjectDecoder() {
     InitializeAllTargetInfos(); InitializeAllTargetMCs();
     InitializeAllDisassemblers();
