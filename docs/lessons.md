@@ -756,6 +756,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A compound lifecycle assertion hid its failed condition](lessons/compound-lifecycle-assertion-diagnostics.md) — Missing constituent observations left the failed held-call/drain condition unknown despite a passing retry.
 - [Stale BTF IDs could bind the wrong KOperation](lessons/descriptor-id-drift.md) — Frozen numeric descriptors drifted after image rebuilds; a matching hash label did not establish the actual header-to-operation binding.
 - [An adapter or fixture failure was not an application result](lessons/workload-oracle-boundaries.md) — Earlier workload repairs showed why complete semantic observations matter.
+- [A fixed-payload hash did not compare the complete byte stream](lessons/fixed-payload-hash-oracle.md) — Seeded payloads and full stream records repaired a documented observation limit; native controls did not execute compiled components.
 - [A request exceeded the driver's rate-limited budget](lessons/io-size-versus-rate-limit.md) — Smaller requests tested queue wake without truncating source I/O.
 - [QEMU hot removal failed before driver teardown](lessons/device-hot-remove-platform-support.md) — Sysfs remove/probe tested lifecycle with explicitly narrower platform coverage.
 - [An unknown workload generated an empty passing comparison](lessons/empty-workload-oracle.md) — Warning with status zero let a misspelled kind compare two empty traces.
