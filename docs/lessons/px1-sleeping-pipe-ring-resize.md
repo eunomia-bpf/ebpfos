@@ -34,6 +34,7 @@ after waking. Resizing a child array does not require restarting that call
 or freezing its capacity at entry. For compiled waits, preserve those source
 loads, data lifetimes and wake/recheck ordering. Keeping an obsolete array
 pointer across the wait would ignore the source's replacement boundary.
+
 ## Options and trade-offs
 
 Deferring every resize until the write exits would avoid that boundary but
@@ -113,8 +114,8 @@ cannot establish entry-restart equivalence. Preserve program position,
 source state rechecks and slot versus append-space accounting.
 
 Raw `results/px1-pipe-fresh-writer-merge-20261010a/` and `...b/`, their
-59-record CSV and analysis preserve both guests, watchdogs, serial insertions
-and a failed host duplicate-label extraction. Only the client's request label
+60-record CSV and analysis preserve both guests, watchdogs, serial insertions
+and host extraction/shared-document check failures. Only the client's request label
 changes between guests. Corrected fresh-call samples span 1,790–6,740 ns for
 merge and 1,390–5,760 ns for rejection, with no latency bound or universal
 fairness claim. Code stays native/resident; this establishes no migration,

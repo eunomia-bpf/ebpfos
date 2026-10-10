@@ -1,5 +1,11 @@
 # XRSTOR selection keeps header checks and MXCSR obligations
 
+State selection, saved-state presence and header format are separate inputs to a restore instruction. Collapsing them can lose initialization, MXCSR effects and faults even when the final vector words agree. The [standard](../../experiments/proto/xrstor-header-selection/analysis.md) and [compacted](../../experiments/proto/xrstor-compacted-header/analysis.md) controls measure this problem.
+
+## What happened
+
+Both controls ran on 2026-10-10 using GCC 13.3, QEMU 8.2.2, AMD EPYC 7R12 and native Linux 7.1.8-b809cfaaf37b-dirty #63; their linked analyses retain actual tools and four-vCPU KVM scope. The observations below belong to those native guests.
+
 The [native XRSTOR64 prototype](../../experiments/proto/xrstor-header-selection/README.md)
 ran 896 task-side calls in one four-vCPU KVM guest. Its
 [analysis](../../experiments/proto/xrstor-header-selection/analysis.md) cites
@@ -69,3 +75,23 @@ succeeded without mapped AVX payload here. All four original YMM0 words
 and MXCSR restore before C in every case; fault snapshots retain observed
 state in all 168 recoveries, without a general atomicity guarantee.
 No other FPU-state proof, BPF admission, JIT or boot handoff follows.
+
+## Root cause
+
+The mistaken abstraction treats XRSTOR as loading only requested, present payloads. The two [producer analyses](../../experiments/proto/xrstor-compacted-header/analysis.md) distinguish selection, initialization, format and control-register effects. This explains the measured mismatches without proving every CPU's fault ordering.
+
+## Options and trade-offs
+
+Using one standard-format rule for both formats is simpler but loses the observed MXCSR distinction. Checking only vector results is cheaper to test but misses those control effects. Preserving the actual instruction's inputs, header format, exception recovery and Linux FPU ownership fits [Design P2/P4](../design.md#required-properties); a compiler lowering would need corresponding controls and substantial machine-state work. Rejecting unsupported source cases retains the limitation honestly. A native helper or guessed transactional restore would change the design or semantics. Stock acceptance and compiled performance remain unmeasured here.
+
+## Decision and rule location
+
+No lowering was selected. [Design Architecture](../design.md#architecture) requires faithful machine effects; these reports bound the future implementation's obligations. Compacted controls extend this lesson instead of creating another file for the same header problem.
+
+## Notice it early
+
+Use distinct incoming, prepared and initial MXCSR values; vary header format, present-state bits and instruction masks independently. Snapshot before restoration, then verify restoration before ordinary C resumes. The [508-row compacted CSV](../../experiments/proto/xrstor-compacted-header/measurements.csv) records those separate fields.
+
+## Related lessons
+
+[Required source mapping](xrstor-absent-state-does-not-shorten-mapped-footprint.md), [actual fault address](xrstor-fault-address-is-not-first-unmapped-byte.md), [zero-mask saves](xsave-zero-mask-still-needs-header-memory.md), [machine flags and atomicity](machine-flags-and-atomicity.md).

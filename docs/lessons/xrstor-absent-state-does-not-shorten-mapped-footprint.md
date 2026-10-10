@@ -1,5 +1,11 @@
 # Standard XRSTOR absent-state initialization kept mapping requirements
 
+Initializing absent register state does not by itself prove which source bytes an instruction may access. Inferring a smaller mapping from final register values produced a false no-fault prediction, and the header format changes the observed result. [Standard footprint](../../experiments/proto/xrstor-selected-footprint/analysis.md) and [compacted follow-up](../../experiments/proto/xrstor-compacted-header/analysis.md).
+
+## What happened
+
+On 2026-10-10, the reports below used GCC 13.3, QEMU 8.2.2 and native Linux 7.1.8-b809cfaaf37b-dirty #63 in four-vCPU AMD/KVM guests. The first run's failed prediction, guest exit 1 and two module initializations remain failures; the compacted follow-up is a separate successful guest, not a repaired verdict for that attempt.
+
 The [XRSTOR64 footprint prototype](../../experiments/proto/xrstor-selected-footprint/README.md)
 asked whether AVX state marked absent could initialize without a mapped
 AVX data area. The original prediction said yes. In one AMD EPYC 7R12 /
@@ -69,3 +75,23 @@ failures and exit 0. Original YMM0/MXCSR restore before C in every case;
 no warning, BPF admission or boot handoff occurred. Compacted MXCSR and
 header-validity effects extend the existing
 [header lesson](xrstor-selection-keeps-header-and-mxcsr-obligations.md).
+
+## Root cause
+
+The prediction inferred memory behavior from register-effect pseudocode. The [original analysis](../../experiments/proto/xrstor-selected-footprint/analysis.md) records that failed inference; the compacted result shows why format, presence and selection cannot be combined into one memory fact. Exact access ordering and a universal minimum mapping remain unmeasured.
+
+## Options and trade-offs
+
+Mapping the full enabled area supports these controls but would invent availability if used to repair arbitrary Linux source inputs. Pruning payload access from a selected absent component can lose faults; applying the standard observation to compacted headers can reject a case that succeeded here. Preserving the source instruction and its actual mapping/format contract fits [Design P2/P4](../design.md#required-properties), with compiler proof and negative-control effort. No stock acceptance, compiled allocation cost or performance comparison follows from a native buffer experiment. Preserve the failed expectation rather than changing the executed source to match it. [Attempt and audit](../../experiments/proto/xrstor-selected-footprint/analysis.md).
+
+## Decision and rule location
+
+No product memory rule was introduced. [Design Architecture](../design.md#architecture) owns machine-effect fidelity; the standard and compacted records remain bounded evidence under [AGENTS.md](../../AGENTS.md).
+
+## Notice it early
+
+Pair complete and shortened mappings at the same header and mask, retain actual exception status and original predictions, and label module initialization separately from guest invocation. The [728-row failed-run CSV](../../experiments/proto/xrstor-selected-footprint/measurements.csv) retains both sequences.
+
+## Related lessons
+
+[Header and MXCSR selection](xrstor-selection-keeps-header-and-mxcsr-obligations.md), [reported fault addresses](xrstor-fault-address-is-not-first-unmapped-byte.md), [failed module-init retries](busybox-insmod-retries-failed-module-init.md), [machine effects](machine-flags-and-atomicity.md).
