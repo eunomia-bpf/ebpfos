@@ -6,6 +6,8 @@ A generated global entry can have usable LLVM argument types yet fail program-BT
 
 On 2026-10-10 [84fbdb97](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97) records typed-memory global wrappers without a named BTF parameter failing BTF load. Libbpf retried without BTF. Naming the parameter `ctx` in [LLVM debug metadata](../../tests/typed-kernel-memory/prepare.cpp) fixed the description; the corrected diagnostic rejects any load with discarded BTF. Evidence: failed/corrected logs in `results/u-typed-memory-20261010.tar.gz` and [the report](../../tests/typed-kernel-memory/README.md). The independently checked globals are distinct from the earlier fallback loads.
 
+The earlier 2026-10-05 [f1c022ab private-continuation record](https://github.com/eunomia-bpf/ebpfos/blob/f1c022ab/experiments/v-verifier/BTF-STEP-SCOPES.md) retains an initial unnamed-argument trial whose BTF libbpf discarded. Its changed rejection was not successful type propagation. The corrected continuation parameter had a valid identifier and whole-value debug description; retained source parameters were installed after DIBuilder finalization, which otherwise overwrote them. Both actual mutex cuts then loaded BTF, passed typed pointers into private two-argument implementations, and still failed atomic compare-exchange. Full newer stock loading stayed 747 emitted/19 admitted; no new source function ran. Raw: `results/v-btf-intrinsic-params-20261005.tar.gz`. This supplies era evidence for the same missing-parameter prerequisite and its fallback trap.
+
 ## Root cause
 
 The wrapper emitted the function prototype without the parameter metadata needed for this global definition. Optional BTF fallback concealed that prerequisite if only the final load status was inspected.

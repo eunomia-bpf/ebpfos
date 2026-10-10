@@ -8,6 +8,8 @@ On 2026-10-05 [d4d3c202](https://github.com/eunomia-bpf/ebpfos/commit/d4d3c202) 
 
 The frozen 1,028-root d93 comparison used 184 available source units, with 844 extraction stops retained. Both arms emitted 148 objects and admitted 17 in two complete four-vCPU KVM guests. All verdicts and terminal diagnostics stayed identical. Only `inode_init_owner` changed debug/BTF data; it still failed its missing `invalid_mnt_idmap` import. Raw: `results/v-btf-definition-nodes-20261005.tar.xz`, including failed setup builds from a missing finalizer-plugin path. No changed function ran composed.
 
+The same parameter-node consistency problem appeared during [f1c022ab continuation cloning](https://github.com/eunomia-bpf/ebpfos/blob/f1c022ab/experiments/v-verifier/BTF-STEP-SCOPES.md) on 2026-10-05: recovered native types could themselves be scoped to the source subprogram. Remapping variables without the signature produced different parameter type nodes. One complete metadata remap, with source parameters installed after DIBuilder finalization, kept the implementation signature and retained nodes consistent. The new implementation also needed its actual continuation argument and static callable linkage. The valid-BTF cuts still failed atomic compare-exchange; newer full stock loading remained 747/19. Raw intermediate mismatch and final captures: `results/v-btf-intrinsic-params-20261005.tar.gz`, including `4958-before-signature-remap.bc`, `5010-before-signature-remap.bc` and final counterparts.
+
 ## Root cause
 
 The source signature was replaced without updating all parameter descriptions consumed later. Inference: a locally correct metadata replacement was treated as a consistent complete callable description.
