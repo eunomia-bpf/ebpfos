@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # Native brd baseline in the pinned 4-vCPU KVM kernel.
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
+root=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 out="$root/.build/kernel-x86_64"
 run=${M1_RUN:-"$root/results/m1-native-$(date -u +%Y%m%dT%H%M%SZ)"}
 mkdir -p "$run/root/bin" "$run/root/dev" "$run/root/proc" "$run/root/sys" "$run/root/tmp"

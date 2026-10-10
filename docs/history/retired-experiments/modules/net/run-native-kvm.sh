@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # Native-module workload baseline; no component cutover is performed here.
 set -eu
-ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
+ROOT=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 RUN=${M2_RUN:-"$ROOT/results/m2-native-$(date -u +%Y%m%dT%H%M%SZ)"}
 IMAGE=${M2_IMAGE:-"$ROOT/.build/kernel-x86_64/arch/x86/boot/bzImage"}
 BUILD=${M2_BUILD:-"$ROOT/.build/kernel-x86_64"}
