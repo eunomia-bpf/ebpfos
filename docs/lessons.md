@@ -6,6 +6,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Compilation and lifting
 
+- [Operator precedence made a register guard reject every normal opcode](lessons/generated-guard-precedence.md) — A generated predicate can look like a list of valid opcode cases while its final condition applies to only the last case.
 - [Component boundaries were mistaken for loaded BPF subprogram boundaries](lessons/loaded-subprogram-partition.md) — The stock verifier sees subprograms formed by actual pseudo-call targets after relocation, not the project’s component layout.
 - [A loop cut did not establish transport of its live resources](lessons/continuation-live-resource-transport.md) — A continuation boundary must preserve every live reference, mapping, early exit and ordered effect.
 - [Freelist storage overwrote a constructed slab payload](lessons/slab-constructor-freelist-storage.md) — Allocator bookkeeping and the object constructor can write the same storage.
@@ -185,6 +186,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [A scalar lookup in tuple keys produced a false negative](lessons/diagnostic-set-key-shape.md) — A diagnostic can deny that a transformation affected an instruction merely because it compares the wrong key shape.
 - [A runtime checksum was not an independent mutation witness](lessons/self-reported-forensic-witness.md) — The mechanism under test cannot establish that its fault provider mutated private state merely by printing its own checksum.
 - [A prefix of the final file could still be a stale read](lessons/final-prefix-stale-read.md) — A read can return an old but otherwise valid prefix of the eventual file.
 - [Tracer arrival order did not define syscall real-time order](lessons/tracer-arrival-versus-real-time.md) — The order in which a tracer receives stopped-process events is not necessarily the application’s invocation/response order across CPUs.
@@ -239,6 +241,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Image-wide roles were checked against a different request’s bound](lessons/resource-bound-scope.md) — A size limit applies to the object it protects.
 - [A file mapping did not freeze the ELF bytes being validated](lessons/loader-input-snapshot.md) — MAP_PRIVATE is not an immutable read snapshot of a concurrently changeable file.
 - [Delaying affinity verification did not repair malformed QMP requests](lessons/vcpu-affinity-control.md) — A timing delay cannot fix a controller that never completes its protocol.
 - [Generated dependency files retained the old workspace path](lessons/dependency-files-old-workspace.md) — A relocatable source checkout can reuse nonrelocatable generated dependency files.
