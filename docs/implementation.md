@@ -65,6 +65,10 @@ raw outputs compressed.
 | P | assistant (assistant model) | Assembly-file functions through the LLVM MC lifter, core and most-reached first | Same; one differential test per instruction family |
 | SC | assistant (assistant model) | Static calls and indirect calls: close target sets so closures stop reaching unavailable bodies and unresolved calls | Barrier table and closure-complete from the next full run |
 | M2 | assistant (assistant model) | Switching frozen as an obligation list; core common closure (`CORE.md`); documentation cleanup: one-page STATUS pages, round narratives and superseded experiments moved to `docs/history/` | `CORE.md`; every STATUS page one page; links and tools still working |
+| LS | assistant (assistant model) | Lessons: one file per trap or learned fact under `docs/lessons/` with design trade-offs and evidence; `docs/lessons.md` as the index; complete review of the project history | Every known pivot and trap covered, each claim with evidence |
+| PX1 | assistant (assistant model) | Prototypes: components, switching and the runtime (live replacement, layout migration, effect ledger, waits, rollback, per-process views) | `experiments/proto/<name>/README.md` per prototype; lessons when they teach one |
+| PX2 | assistant (assistant model) | Prototypes: verification and code generation (largest core functions, code quality, dispatch cost, typed-pointer model gap, loops, stack) | Same |
+| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap (KOperations, system-call entry, interrupt context, boot, faulting loads, memory ordering) | Same |
 | RW1–RW3, OM1, OM2 | — | Stopped; their documents stay as written | — |
 | Q, I, R, S, M3, LK | — | Stopped | — |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Differential tests of compiled closures against native Linux run separately | Mismatches reported as defects with the failing input |
