@@ -589,6 +589,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [A return value did not identify the relocated callee](lessons/return-value-versus-relocated-call-target.md) — Identical old and moved bodies could produce the same scalar; the target-selection oracle limit is inferred.
 - [A provider name lookup missed a packed function alias](lessons/provider-symbol-versus-packed-alias.md) — A representative symbol search falsely denied reachability; alias ownership and source-relation availability were separate.
 - [Printed verifier visits were treated as total proof work](lessons/verifier-trace-count-versus-total-work.md) — Trace shares, processed work and loop trips needed separate units; corrected instruction coordinates did not prove source argument relationships.
 - [Repeating a shuffled trace during warmup changed measured costs](lessons/px2-shuffled-caller-warmup.md) — Identical timed records had different placement costs after replayed versus other warmup permutations.
