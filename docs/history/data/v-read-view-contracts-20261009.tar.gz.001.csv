@@ -5174,3 +5174,5 @@ v-read-view-contracts-20261009/compiler-source/tools/componentizer/whole_kernel/
 v-read-view-contracts-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2293].function,bpf_mprog_query
 v-read-view-contracts-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2293].lowering_status,not_lowered
 v-read-view-contracts-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2294].function,bpf_mprog_query
+v-read-view-contracts-20261009.tar.gz,0,retention,freed_allocated_bytes,8757248
+v-read-view-contracts-20261009.tar.gz,0,retention,deleted_after_pushed_commit,7786c88bead7d346872b1062b1b31a2fac501d54
