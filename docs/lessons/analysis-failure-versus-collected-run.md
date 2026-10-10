@@ -23,3 +23,5 @@ The historical shared lifecycle became collect, finalize, complete, analyze, rep
 ## Notice it early
 
 Fail an analyzer after it writes one partial output. Confirm the raw status and files remain intact, the analysis command fails, and the previous complete derived report survives.
+
+The [binding/replay documentation review](../history/data/lessons-bindings-and-replay-review-20261010.md) retains a later extraction-path recurrence. Documentation validation had passed when a temporary CSV extraction script requested a summary with the wrong `bindings-and-ownership` suffix instead of `bindings-and-replay`. The [retained failure and repair](../history/data/lessons-bindings-and-replay-review-20261010.completion.csv) records FileNotFoundError and the corrected input path. It is an extraction failure after source collection, rather than failed compiler/guest execution or invalidation of the completed documentation check. No new KVM collection was needed.
