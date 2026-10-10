@@ -12100,3 +12100,26 @@ P fault-load record at 16:44:21 UTC, followed by read-view and sequence records
 at 16:50:33 and 16:54:27 UTC. Shared INDEX and implementation edits were dirty
 and left to their owners. CORE/STATUS retain canonical `132432` and separate
 completed prior-plugin comparison `155611`; current-source WK `162136` is active.
+
+## Numeric records prepared and fault-load retirement reconciled — 2026-10-10 16:49 UTC
+
+| Rule | Functions newly admitted | Differential test / saved evidence |
+| --- | --- | --- |
+| Closed numeric call observations | Unmeasured Linux gain; both saved `strstr` variants compile | [Numeric-call analysis/schema CSV](data/v-numeric-call-reads-20261009.tar.gz.md): saved read-control pairs match; both historical schema holds resolved, pushed in `3b0ff9f0f` |
+| Numeric-only incoming pointer address words | Unmeasured Linux gain; saved `__lookup_mnt` emits BPF | [Numeric-input analysis/schema CSV](data/v-numeric-address-inputs-20261009.tar.gz.md): saved hash/member pairs match; all four schema holds across both source copies resolved, pushed in `4e2fff3aa` |
+| Fault-load retention correction | 0; documentation only | DA already retired raw after pushed analysis/extract; [analysis/key CSV](data/p-fault-loads-20261009.tar.gz.md) reconciled in `7d624a55f`, no additional deletion claimed |
+
+Original CSVs and prior technical reports remain alongside the named schema
+recovery. Exact historical fixture tables, actual saved writers/consumers and
+small commands/identity JSON were checked; saved case payloads were compared
+without launching a compiler, verifier or guest. The numeric-input initial
+void control and final comparison remain separate, not summed. Historical
+fixture IDs grant no current-image authority; source contracts grant no
+unmeasured Linux admission or execution credit.
+
+Both schema extracts are linked by selected hand-edited INDEX/inventory rows.
+Raw remains until actual cutoffs: read-view 16:50:33, sequence 16:54:27,
+fault-init 17:06:21, numeric-call 17:14:16 and numeric-input 17:41:57 UTC.
+No uncovered aged run remains at this check; active WK/tool inputs stay held.
+CORE/STATUS retain canonical `132432` and completed prior-plugin comparison
+`155611`; current-source WK `162136` is active.
