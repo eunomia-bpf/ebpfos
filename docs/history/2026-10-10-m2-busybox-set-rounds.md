@@ -11919,3 +11919,19 @@ compiler, verifier or guest. Raw remains until its actual 24-hour cutoff,
 16:25:14 UTC. The next SC bitfield archive/audit cutoffs are 16:16:25–26 UTC;
 the publication JSON follows at 16:20:59 UTC. Completed WK remains `132432`;
 `155611` is still running, so CORE/STATUS have no new completed join.
+
+## Bitfield archive/audit raw retired — 2026-10-10 16:17 UTC
+
+[Analysis/CSVs](data/sc-bitfield-code-transport-20261009.tar.gz.md) and
+[audit record/CSV](data/sc-bitfield-code-transport-20261009-archive-audit.json.md)
+were pushed before their actual cutoffs; both raw inputs are now removed.
+Retirement and hand-edited INDEX/inventory entries are pushed in `7e363c6b2`.
+
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Non-overlapping native bitfields retain exact code slots — deferred, not shipped | 0 | Saved host controls; no KVM differential |
+
+The publication JSON remains until 16:20:59 UTC; the already-published cursor
+record reaches its cutoff at 16:25:14 UTC. No uncovered aged run or eligible
+unheld raw remains at this check. CORE/STATUS stay on completed WK `132432`;
+`155611` has a compilation checkpoint, with KVM/admission results pending.
