@@ -6198,3 +6198,6 @@ proto-loop-counter-direction-20261010/static_down_descending-loader.txt.gz,4097,
 proto-loop-counter-direction-20261010/static_down_descending-loader.txt.gz,4097,field,comparisons,4096
 proto-loop-counter-direction-20261010/static_down_descending-loader.txt.gz,4097,field,translated_slots,71
 proto-loop-counter-direction-20261010/static_down_descending-loader.txt.gz,4097,field,jit_bytes,372
+proto-loop-counter-direction-20261010:artifact-counts,0,json,regular_files,78
+proto-loop-counter-direction-20261010:artifact-counts,0,json,member_bytes,2842076
+proto-loop-counter-direction-20261010:artifact-counts,0,json,extensions..gz,78

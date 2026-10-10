@@ -2383,3 +2383,8 @@ px1-futex-address-reuse-20261010a/analysis.json,0,json,parsing_repairs[2],"[    
 px1-futex-address-reuse-20261010a/analysis.json,0,json,parsing_repairs[3],"[    1.398446] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
 "
 px1-futex-address-reuse-20261010a/analysis.json,0,json,analysis_correction,Initial diagnostic expected 23 numeric fields; actual schema has 20. Replaced count with explicit field names; no guest rerun or raw modification. Strict schema then detected split records 15 and 16; removed exactly four recorded printk notices only from parsing view.
+px1-futex-address-reuse-20261010a:artifact-counts,0,json,regular_files,6
+px1-futex-address-reuse-20261010a:artifact-counts,0,json,member_bytes,45058
+px1-futex-address-reuse-20261010a:artifact-counts,0,json,extensions..json,2
+px1-futex-address-reuse-20261010a:artifact-counts,0,json,extensions..txt,1
+px1-futex-address-reuse-20261010a:artifact-counts,0,json,extensions..gz,3

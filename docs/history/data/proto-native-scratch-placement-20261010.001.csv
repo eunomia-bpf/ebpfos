@@ -578,3 +578,6 @@ proto-native-scratch-placement-20261010/results.json.gz,0,json,code.exit.fold_ad
 proto-native-scratch-placement-20261010/results.json.gz,0,json,code.exit.fold_bytes,38
 proto-native-scratch-placement-20261010/results.json.gz,0,json,checked_inputs,32768
 proto-native-scratch-placement-20261010/results.json.gz,0,json,correct_batches,6464
+proto-native-scratch-placement-20261010:artifact-counts,0,json,regular_files,17
+proto-native-scratch-placement-20261010:artifact-counts,0,json,member_bytes,1926157
+proto-native-scratch-placement-20261010:artifact-counts,0,json,extensions..gz,17

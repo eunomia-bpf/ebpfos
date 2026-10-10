@@ -155,3 +155,6 @@ proto-native-sibling-calls-20261010/timing.txt.gz,409,field,empty_cycles,15618
 proto-native-sibling-calls-20261010/timing.txt.gz,409,field,sum,417792
 proto-native-sibling-calls-20261010/timing.txt.gz,409,field,samples,101
 proto-native-sibling-calls-20261010/timing.txt.gz,409,field,iterations,4096
+proto-native-sibling-calls-20261010:artifact-counts,0,json,regular_files,33
+proto-native-sibling-calls-20261010:artifact-counts,0,json,member_bytes,1743437
+proto-native-sibling-calls-20261010:artifact-counts,0,json,extensions..gz,33

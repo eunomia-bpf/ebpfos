@@ -5304,3 +5304,6 @@ proto-jit-load-placement-20261010/timing.txt.gz,4976,field,cycles_per_iteration,
 proto-jit-load-placement-20261010/timing.txt.gz,4976,field,ticks_per_iteration,75.560547
 proto-jit-load-placement-20261010/timing.txt.gz,4976,field,samples,101
 proto-jit-load-placement-20261010/timing.txt.gz,4976,field,iterations,4096
+proto-jit-load-placement-20261010:artifact-counts,0,json,regular_files,59
+proto-jit-load-placement-20261010:artifact-counts,0,json,member_bytes,2058194
+proto-jit-load-placement-20261010:artifact-counts,0,json,extensions..gz,59

@@ -139,3 +139,6 @@ proto-cold-error-outlining-20261010/timing.txt.gz,624,field,cycles_per_iteration
 proto-cold-error-outlining-20261010/timing.txt.gz,624,field,ticks_per_iteration,73.777344
 proto-cold-error-outlining-20261010/timing.txt.gz,624,field,samples,101
 proto-cold-error-outlining-20261010/timing.txt.gz,624,field,iterations,512
+proto-cold-error-outlining-20261010:artifact-counts,0,json,regular_files,22
+proto-cold-error-outlining-20261010:artifact-counts,0,json,member_bytes,1813332
+proto-cold-error-outlining-20261010:artifact-counts,0,json,extensions..gz,22

@@ -33,18 +33,26 @@ Observed results (source statements, including failed attempts):
 - `px1-btf-migration-20261010a/summary.txt`: PX1_FIELD name=flags from=16 to=0 bytes=4->8 signed=0
 - `px1-btf-migration-20261010a/summary.txt`: PX1_FIELD name=balance from=12 to=8 bytes=4->8 signed=1
 - `px1-btf-migration-20261010a/summary.txt`: PX1_FIELD name=id from=8 to=16 bytes=4->4 signed=0
-- `px1-btf-migration-20261010a/console.log.gz`: [    2.938061] busybox (70) used greatest stack depth: 13808 bytes left
-- `px1-btf-migration-20261010a/console.log.gz`: PX1_RESULT objects=100000 retained_fields=4 old_size=32 new_size=32 updates=4905048 acquire_ns=45051190 migrate_ns=4080990 pause_ns=4361460 bad=0
 - `px1-btf-migration-20261010a/console.log.gz`: [    3.087880] probe (72) used greatest stack depth: 13688 bytes left
+- `px1-btf-migration-20261010a.tar.gz:artifact-counts`: regular_files=4
+- `px1-btf-migration-20261010a.tar.gz:artifact-counts`: member_bytes=10821
 
-The extract contains 105 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 4 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 4 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [px1-btf-migration-20261010a.tar.gz.001.csv](px1-btf-migration-20261010a.tar.gz.001.csv).

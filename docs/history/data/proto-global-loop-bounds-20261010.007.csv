@@ -7426,3 +7426,6 @@ proto-global-loop-bounds-20261010/stats-only/global_caller_mask-verifier.txt.gz,
 proto-global-loop-bounds-20261010/stats-only/global_caller_constant-verifier.txt.gz,1,observation,text,BPF program is too large. Processed 1000001 insn
 proto-global-loop-bounds-20261010/stats-only/global_caller_constant-verifier.txt.gz,3,observation,text,stack depth 0+0
 proto-global-loop-bounds-20261010/stats-only/global_caller_constant-verifier.txt.gz,4,observation,text,processed 1000001 insns (limit 1000000) max_states_per_insn 4 total_states 10003 peak_states 10003 mark_read 0
+proto-global-loop-bounds-20261010:artifact-counts,0,json,regular_files,71
+proto-global-loop-bounds-20261010:artifact-counts,0,json,member_bytes,8739458
+proto-global-loop-bounds-20261010:artifact-counts,0,json,extensions..gz,71

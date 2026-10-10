@@ -588,3 +588,6 @@ proto-native-call-history-20261010/results.json.gz,0,json,checked_inputs,66560
 proto-native-call-history-20261010/results.json.gz,0,json,correct_histories,3030
 proto-native-call-history-20261010/results.json.gz,0,json,correct_batches,3030
 proto-native-call-history-20261010/results.json.gz,0,json,unit,"TSC ticks, not hardware CPU cycles"
+proto-native-call-history-20261010:artifact-counts,0,json,regular_files,18
+proto-native-call-history-20261010:artifact-counts,0,json,member_bytes,1711533
+proto-native-call-history-20261010:artifact-counts,0,json,extensions..gz,18

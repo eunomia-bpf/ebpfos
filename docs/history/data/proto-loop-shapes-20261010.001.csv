@@ -120,3 +120,6 @@ proto-loop-shapes-20261010/chunk-256/timing.txt.gz,32,field,cycles_per_step,8.89
 proto-loop-shapes-20261010/chunk-256/timing.txt.gz,32,field,cycles_minus_syscalls_per_step,4.1902
 proto-loop-shapes-20261010/chunk-256/timing.txt.gz,32,field,ticks_per_step,3.4858
 proto-loop-shapes-20261010/chunk-256/timing.txt.gz,32,field,result,match
+proto-loop-shapes-20261010:artifact-counts,0,json,regular_files,49
+proto-loop-shapes-20261010:artifact-counts,0,json,member_bytes,880882
+proto-loop-shapes-20261010:artifact-counts,0,json,extensions..gz,49

@@ -361,3 +361,6 @@ proto-native-loop-placement-20261010/results.json.gz,0,json,placement.exit_p60.f
 proto-native-loop-placement-20261010/results.json.gz,0,json,placement.exit_p60.fold_bytes,45
 proto-native-loop-placement-20261010/results.json.gz,0,json,checked_inputs,32768
 proto-native-loop-placement-20261010/results.json.gz,0,json,correct_batches,3232
+proto-native-loop-placement-20261010:artifact-counts,0,json,regular_files,46
+proto-native-loop-placement-20261010:artifact-counts,0,json,member_bytes,1875149
+proto-native-loop-placement-20261010:artifact-counts,0,json,extensions..gz,46

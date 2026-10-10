@@ -162,3 +162,6 @@ proto-callee-visibility-20261010/timing.txt.gz,616,field,cycles_per_iteration,31
 proto-callee-visibility-20261010/timing.txt.gz,616,field,ticks_per_iteration,19.593750
 proto-callee-visibility-20261010/timing.txt.gz,616,field,samples,101
 proto-callee-visibility-20261010/timing.txt.gz,616,field,iterations,1024
+proto-callee-visibility-20261010:artifact-counts,0,json,regular_files,39
+proto-callee-visibility-20261010:artifact-counts,0,json,member_bytes,1842131
+proto-callee-visibility-20261010:artifact-counts,0,json,extensions..gz,39

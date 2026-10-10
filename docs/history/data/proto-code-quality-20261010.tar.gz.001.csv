@@ -1559,3 +1559,6 @@ proto-code-quality-20261010/first-timing/timing-summary.txt.gz,33,observation,te
 proto-code-quality-20261010/first-timing/timing-summary.txt.gz,33,field,base,5852
 proto-code-quality-20261010/first-timing/timing-summary.txt.gz,33,field,native,20526
 proto-code-quality-20261010/first-timing/timing-summary.txt.gz,33,field,bpf,52470
+proto-code-quality-20261010.tar.gz:artifact-counts,0,json,regular_files,30
+proto-code-quality-20261010.tar.gz:artifact-counts,0,json,member_bytes,198717
+proto-code-quality-20261010.tar.gz:artifact-counts,0,json,extensions..gz,30

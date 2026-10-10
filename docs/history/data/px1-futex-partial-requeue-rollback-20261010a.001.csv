@@ -2580,3 +2580,8 @@ px1-futex-partial-requeue-rollback-20261010a/analysis.json,0,json,rows[31].refer
 px1-futex-partial-requeue-rollback-20261010a/analysis.json,0,json,rows[31].threads_joined,6
 px1-futex-partial-requeue-rollback-20261010a/analysis.json,0,json,rows[31].live_waiters,0
 px1-futex-partial-requeue-rollback-20261010a/analysis.json,0,json,rows[31].error,0
+px1-futex-partial-requeue-rollback-20261010a:artifact-counts,0,json,regular_files,6
+px1-futex-partial-requeue-rollback-20261010a:artifact-counts,0,json,member_bytes,47872
+px1-futex-partial-requeue-rollback-20261010a:artifact-counts,0,json,extensions..json,2
+px1-futex-partial-requeue-rollback-20261010a:artifact-counts,0,json,extensions..txt,1
+px1-futex-partial-requeue-rollback-20261010a:artifact-counts,0,json,extensions..gz,3

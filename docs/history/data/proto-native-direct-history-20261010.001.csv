@@ -1575,3 +1575,6 @@ proto-native-direct-history-20261010/results.json.gz,0,json,correct_recovery_bat
 proto-native-direct-history-20261010/results.json.gz,0,json,measured_calls,16
 proto-native-direct-history-20261010/results.json.gz,0,json,sample_ticks_gcd,22
 proto-native-direct-history-20261010/results.json.gz,0,json,unit,"TSC ticks, not hardware CPU cycles"
+proto-native-direct-history-20261010:artifact-counts,0,json,regular_files,21
+proto-native-direct-history-20261010:artifact-counts,0,json,member_bytes,1770363
+proto-native-direct-history-20261010:artifact-counts,0,json,extensions..gz,21

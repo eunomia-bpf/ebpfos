@@ -632,3 +632,6 @@ proto-typed-memory-gap-20261010/wk-baseline.json.gz,0,json,device_is_bound.verif
 proto-typed-memory-gap-20261010/wk-baseline.json.gz,0,json,device_is_bound.verifier_class,null
 proto-typed-memory-gap-20261010/wk-baseline.json.gz,0,json,device_is_bound.verifier_instruction,null
 proto-typed-memory-gap-20261010/wk-baseline.json.gz,0,json,device_is_bound.verifier_message,
+proto-typed-memory-gap-20261010:artifact-counts,0,json,regular_files,10
+proto-typed-memory-gap-20261010:artifact-counts,0,json,member_bytes,28608
+proto-typed-memory-gap-20261010:artifact-counts,0,json,extensions..gz,10

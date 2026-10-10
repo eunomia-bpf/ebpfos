@@ -570,3 +570,6 @@ proto-hot-twenty-admission-20261010/native-profile-selection.json.gz,0,json,func
 proto-hot-twenty-admission-20261010/native-profile-selection.json.gz,0,json,functions[19].subsystem,mm
 proto-hot-twenty-admission-20261010/native-profile-selection.json.gz,0,json,functions[19].first_failure,
 proto-hot-twenty-admission-20261010/native-profile-selection.json.gz,0,json,functions[19].join,exact
+proto-hot-twenty-admission-20261010:artifact-counts,0,json,regular_files,135
+proto-hot-twenty-admission-20261010:artifact-counts,0,json,member_bytes,769496
+proto-hot-twenty-admission-20261010:artifact-counts,0,json,extensions..gz,135

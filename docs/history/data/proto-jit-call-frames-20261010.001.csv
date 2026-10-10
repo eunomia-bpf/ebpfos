@@ -68,3 +68,6 @@ proto-jit-call-frames-20261010/timing.txt.gz,306,field,cycles_per_iteration,14.5
 proto-jit-call-frames-20261010/timing.txt.gz,306,field,ticks_per_iteration,9.420898
 proto-jit-call-frames-20261010/timing.txt.gz,306,field,samples,101
 proto-jit-call-frames-20261010/timing.txt.gz,306,field,iterations,4096
+proto-jit-call-frames-20261010:artifact-counts,0,json,regular_files,17
+proto-jit-call-frames-20261010:artifact-counts,0,json,member_bytes,1792431
+proto-jit-call-frames-20261010:artifact-counts,0,json,extensions..gz,17

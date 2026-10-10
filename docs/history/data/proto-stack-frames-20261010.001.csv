@@ -472,3 +472,6 @@ proto-stack-frames-20261010/stock-limits.json.gz,0,json,1024.stage,load
 proto-stack-frames-20261010/stock-limits.json.gz,0,json,1024.load_instructions,10
 proto-stack-frames-20261010/stock-limits.json.gz,0,json,1024.global_functions,0
 proto-stack-frames-20261010/stock-limits.json.gz,0,json,1024.diagnostic,invalid write to stack R10 off=-1024 size=1
+proto-stack-frames-20261010:artifact-counts,0,json,regular_files,169
+proto-stack-frames-20261010:artifact-counts,0,json,member_bytes,1240022
+proto-stack-frames-20261010:artifact-counts,0,json,extensions..gz,169

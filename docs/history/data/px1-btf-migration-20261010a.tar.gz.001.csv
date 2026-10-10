@@ -104,3 +104,8 @@ px1-btf-migration-20261010a/console.log.gz,359,field,migrate_ns,4080990
 px1-btf-migration-20261010a/console.log.gz,359,field,pause_ns,4361460
 px1-btf-migration-20261010a/console.log.gz,359,field,bad,0
 px1-btf-migration-20261010a/console.log.gz,360,observation,text,[    3.087880] probe (72) used greatest stack depth: 13688 bytes left
+px1-btf-migration-20261010a.tar.gz:artifact-counts,0,json,regular_files,4
+px1-btf-migration-20261010a.tar.gz:artifact-counts,0,json,member_bytes,10821
+px1-btf-migration-20261010a.tar.gz:artifact-counts,0,json,extensions..json,1
+px1-btf-migration-20261010a.tar.gz:artifact-counts,0,json,extensions..txt,1
+px1-btf-migration-20261010a.tar.gz:artifact-counts,0,json,extensions..gz,2

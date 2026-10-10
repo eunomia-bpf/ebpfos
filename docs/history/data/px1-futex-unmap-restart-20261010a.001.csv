@@ -2272,3 +2272,8 @@ px1-futex-unmap-restart-20261010a/analysis.json,0,json,clock_notices[5],"[    0.
 px1-futex-unmap-restart-20261010a/analysis.json,0,json,clock_notices[6],[    0.794344] clocksource: Switched to clocksource kvm-clock
 px1-futex-unmap-restart-20261010a/analysis.json,0,json,clock_notices[7],"[    0.821099] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns"
 px1-futex-unmap-restart-20261010a/analysis.json,0,json,clock_notices[8],"[    0.916001] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x1fb633008a4, max_idle_ns: 440795292230 ns"
+px1-futex-unmap-restart-20261010a:artifact-counts,0,json,regular_files,6
+px1-futex-unmap-restart-20261010a:artifact-counts,0,json,member_bytes,46019
+px1-futex-unmap-restart-20261010a:artifact-counts,0,json,extensions..json,2
+px1-futex-unmap-restart-20261010a:artifact-counts,0,json,extensions..txt,1
+px1-futex-unmap-restart-20261010a:artifact-counts,0,json,extensions..gz,3

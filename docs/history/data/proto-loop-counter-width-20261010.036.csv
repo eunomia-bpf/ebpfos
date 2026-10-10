@@ -4679,3 +4679,6 @@ proto-loop-counter-width-20261010/static_u64_descending-loader.txt.gz,4097,field
 proto-loop-counter-width-20261010/static_u64_descending-loader.txt.gz,4097,field,comparisons,4096
 proto-loop-counter-width-20261010/static_u64_descending-loader.txt.gz,4097,field,translated_slots,71
 proto-loop-counter-width-20261010/static_u64_descending-loader.txt.gz,4097,field,jit_bytes,372
+proto-loop-counter-width-20261010:artifact-counts,0,json,regular_files,80
+proto-loop-counter-width-20261010:artifact-counts,0,json,member_bytes,2845754
+proto-loop-counter-width-20261010:artifact-counts,0,json,extensions..gz,80

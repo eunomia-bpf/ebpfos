@@ -26,18 +26,26 @@ Observed results (source statements, including failed attempts):
 - `proto-typed-memory-gap-sysfs-20261010/rows.json.gz`: [0].wk_own_body_verdict=admitted
 - `proto-typed-memory-gap-sysfs-20261010/rows.json.gz`: [0].wk_admitted=true
 - `proto-typed-memory-gap-sysfs-20261010/rows.json.gz`: [1].wk_own_body_verdict=admitted
-- `proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz`: device_is_bound.subprogram_verdicts[1].raw_function=__wk_btf_5f5f656270666f735f726561645f36345f6138
-- `proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz`: device_is_bound.subprogram_verdicts[1].subprogram=2
 - `proto-typed-memory-gap-sysfs-20261010/wk-baseline.json.gz`: device_is_bound.subprogram_verdicts[1].verdict=admitted
+- `proto-typed-memory-gap-sysfs-20261010:artifact-counts`: regular_files=8
+- `proto-typed-memory-gap-sysfs-20261010:artifact-counts`: member_bytes=18635
 
-The extract contains 205 observation/field/table rows from 3 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 8 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 8 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [proto-typed-memory-gap-sysfs-20261010.001.csv](proto-typed-memory-gap-sysfs-20261010.001.csv).

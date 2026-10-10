@@ -4921,3 +4921,6 @@ proto-loop-branch-likelihood-20261010/static_none_descending-loader.txt.gz,4097,
 proto-loop-branch-likelihood-20261010/static_none_descending-loader.txt.gz,4097,field,comparisons,4096
 proto-loop-branch-likelihood-20261010/static_none_descending-loader.txt.gz,4097,field,translated_slots,71
 proto-loop-branch-likelihood-20261010/static_none_descending-loader.txt.gz,4097,field,jit_bytes,372
+proto-loop-branch-likelihood-20261010:artifact-counts,0,json,regular_files,110
+proto-loop-branch-likelihood-20261010:artifact-counts,0,json,member_bytes,3376948
+proto-loop-branch-likelihood-20261010:artifact-counts,0,json,extensions..gz,110
