@@ -750,6 +750,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [Unmapped user pages were counted as physically reclaimed](lessons/unmapped-user-pages-versus-physical-reclamation.md) — August retirement counted poisoning and failed old-address probes; it did not measure final physical-page release.
 - [Shared range checking changed the provider oracle’s diagnostic](lessons/shared-verifier-check-renamed-provider-diagnostic.md) — The provider negative fixture checked both errno and rejection text; the shared range check emitted the other program mode’s label.
 - [Counting GEP instructions missed inbounds constant expressions](lessons/px2-inbounds-count-omitted-constant-expressions.md) — A correct assigned-instruction count was wrongly extended to absence of constant operands and debug uses.
 
