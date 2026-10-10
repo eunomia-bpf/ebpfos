@@ -1,25 +1,10 @@
 # p-live-assembly-20261010
 
-Recorded 2026-10-10 from `results/p-live-assembly-20261010`. Run date 2026-10-10 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Raw: `results/p-live-assembly-20261010`. Storage, date and availability: [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p live assembly 20261010. The commands, tables and diagnostics below define the recoverable scope.
-
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
-
-No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 2 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
+This preparation snapshot records compiler base `ce22d751cc5919525239b8bea4de902abc841edf` and an empty build log at inspection. The CSV shows those saved input facts. There is no completed build, named assembly input, verifier result or guest outcome in this snapshot. Retain raw for later output review; a compiler-base file alone establishes no execution result.
 
 CSV extracts: [p-live-assembly-20261010.001.csv](p-live-assembly-20261010.001.csv).
+
+Reader inspection version: 9.
+Table format revision: 2.

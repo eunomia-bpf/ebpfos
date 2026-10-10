@@ -1,36 +1,14 @@
 # proto-bpf-loop-paired-kernel-next-bounds-20261010
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-paired-kernel-next-bounds-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Raw: `results/proto-bpf-loop-paired-kernel-next-bounds-20261010`. Storage, date and availability: [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf loop paired kernel next bounds 20261010. The commands, tables and diagnostics below define the recoverable scope.
+This bounded fixture compares signed 64-bit unmasked command ordinals with explicit byte pointers for odd-first paired countdown visits at bounds 34, 35 and 36. Both entry forms use `-fno-strict-overflow`, a captured count masked by 255, branch dispatch and shared recurrence bodies. Saved parameters cover forward, backward, alternating and random command walks, zero and active recurrence counts, and dominant targets. The separate native entries and admitted BPF entries were compared with a single-step oracle in the saved KVM run on `Linux 7.1.8 #10`, built October 6.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [admission CSV](proto-bpf-loop-paired-kernel-next-bounds-20261010.admission.csv) shows both representations admitting at 34 and 35 and both rejecting at 36 with `-E2BIG`: processed verification work reaches the unchanged stock limit. Successful returns retain a stale errno field; rc and verifier outcome determine admission. Pointer entries reduce generated text and processed work slightly without moving this boundary. The original extract preserves oracle comparisons, generated-code summaries, verifier statistics and scope. Rejected entries have native comparisons only; no BPF execution or JIT size is inferred for them.
 
-Observed results (source statements, including failed attempts):
+The result holds for these saved fixtures and compiler flags. It supplies no Linux-function or WK admission credit, whole-kernel result, timing measurement, intermediate-write proof or concurrent/fault semantics. Current compiler behavior would require a new run.
 
-- `proto-bpf-loop-paired-kernel-next-bounds-20261010/checks.txt.gz`: libbpf: prog 'o36_guard_inline_entry': BPF program load failed: -E2BIG
-- `proto-bpf-loop-paired-kernel-next-bounds-20261010/checks.txt.gz`: libbpf: prog 'o36_guard_inline_entry': failed to load: -E2BIG
-- `proto-bpf-loop-paired-kernel-next-bounds-20261010/parameters.json.gz`: count_widths[0]=64
-- `proto-bpf-loop-paired-kernel-next-bounds-20261010/parameters.json.gz`: count_widths[1]=64
-- `proto-bpf-loop-paired-kernel-next-bounds-20261010/parameters.json.gz`: count_widths[2]=64
-- `proto-bpf-loop-paired-kernel-next-bounds-20261010/results.json.gz`: verification.p34_guard_inline.statistics[0].total_states=27567
-- `proto-bpf-loop-paired-kernel-next-bounds-20261010/results.json.gz`: verification.p35_guard_inline.statistics[0].total_states=27567
-- `proto-bpf-loop-paired-kernel-next-bounds-20261010/results.json.gz`: verification.p36_guard_inline.statistics[0].total_states=29205
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 177 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
+CSV extracts: [proto-bpf-loop-paired-kernel-next-bounds-20261010.001.csv](proto-bpf-loop-paired-kernel-next-bounds-20261010.001.csv), [proto-bpf-loop-paired-kernel-next-bounds-20261010.admission.csv](proto-bpf-loop-paired-kernel-next-bounds-20261010.admission.csv).
 
 Reader inspection version: 9.
-
 Table format revision: 2.
-
-CSV extracts: [proto-bpf-loop-paired-kernel-next-bounds-20261010.001.csv](proto-bpf-loop-paired-kernel-next-bounds-20261010.001.csv).

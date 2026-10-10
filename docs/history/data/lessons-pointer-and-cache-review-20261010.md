@@ -1,32 +1,10 @@
 # lessons-pointer-and-cache-review-20261010
 
-Recorded 2026-10-10 from `results/lessons-pointer-and-cache-review-20261010`. Run date 2026-10-10 (name); lane LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Raw: `results/lessons-pointer-and-cache-review-20261010`. Storage, date and availability: [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is lessons pointer and cache review 20261010. The commands, tables and diagnostics below define the recoverable scope.
-
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
-
-Observed results (source statements, including failed attempts):
-
-- `lessons-pointer-and-cache-review-20261010/delta-commit-bodies.txt.gz`: docs(data): separate completed CR3 and REP-store outcomes from failed attempts
-- `lessons-pointer-and-cache-review-20261010/delta-commit-bodies.txt.gz`: docs(data): preserve zero-gain compare exchange result and resolve operation IDs
-- `lessons-pointer-and-cache-review-20261010/delta-commit-bodies.txt.gz`: docs: complete stock result transport evidence and trade-offs
-- `lessons-pointer-and-cache-review-20261010/delta-commit-bodies.txt.gz`: docs: record arithmetic and result-transport review scope
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 3 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
+This is a source-history review at `8d054f2cd1d15e62bc0475c1d5de4cf692aeea93`, compared with `57660c421ea52a5538020ab3c154532135e9e7e1`. Saved commit bodies, a source-file inventory and the changed-analysis scope identify which historical pointer, cache, ABI, CR3 and REP-store reports were reviewed. The CSV preserves that scope and source revision. It records reading and documentation work, with no compiler experiment, admission or KVM execution. The review remains useful as a history reference; it does not validate current compiler behavior.
 
 CSV extracts: [lessons-pointer-and-cache-review-20261010.001.csv](lessons-pointer-and-cache-review-20261010.001.csv).
+
+Reader inspection version: 9.
+Table format revision: 2.
