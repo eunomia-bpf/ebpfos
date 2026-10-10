@@ -52,6 +52,18 @@ Value-only rules are cheap but not Linux-equivalent. Over-strengthening every me
 
 For these supported locked 32-bit forms, reconstructing only the observed zero/sign result from the atomic's old word preserves the narrow value and observation with ordinary IR plus the real atomic operation. Widening before testing or assuming signed no-overflow can change the source condition; replacing an unsupported overflow-output form with a sign-output rule would lose another observation. Keeping unsupported calls in the closure costs further lifting/admission work. The source matcher and minimum four-byte alignment are compiler preconditions, not proofs of ownership or successful allocation. No performance cost of this reconstruction was measured. Today [Compilation/P1–P4](../design.md) places exact instruction recognition in the C++ LLVM/MC lifter; the retired Python descriptor generator is not a product requirement. [Source rule and retained boundary tests](https://github.com/eunomia-bpf/ebpfos/commit/b15b57c6c66c6010f04bbc8aac7b06665c52b823).
 
+For the extracted-declaration recurrence, preserving a proved source C DF
+contract before debug scopes disappear costs one compiler attribute and shared
+C++ recognition. Treating every LLVM fastcc declaration as ordinary C would
+invent entry state; retaining no fact would keep the four avoidable lifting
+barriers. [The selected patch](https://github.com/eunomia-bpf/ebpfos/commit/d30b6265545e281a02a132792e5330dd6a179c2e)
+excludes naked and register-ABI functions and does not clear unknown/set DF.
+It proves neither physical argument registers nor memory permission. The
+1,024 CALL-family matches exercise a representative, while the four original
+Linux units still stop before stock loading; the leading `_copy_from_user`
+hub still needs STAC/user-access context. No stock gain or speed measurement
+belongs to this metadata repair. [Source DF results and CSV](../../experiments/p-asm-files/BATCH.md).
+
 ## Decision and rule location
 
 [Design P1/P4](../design.md) requires per-instruction semantics and original ordering. [Per-CPU idiom](../idioms/per-cpu-pointers.md) preserves width, volatility and atomicity.

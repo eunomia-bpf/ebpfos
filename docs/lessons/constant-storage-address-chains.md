@@ -8,8 +8,6 @@ On 2026-10-10 [8a3bd107](https://github.com/eunomia-bpf/ebpfos/commit/8a3bd107) 
 
 On 2026-10-10 [04ddaef7](https://github.com/eunomia-bpf/ebpfos/commit/04ddaef7) added a distinct [exact scalar-field projection](immutable-record-field-selection.md) for mixed/padded immutable records. This extends supported reads without flattening neighboring fields or padding; the earlier homogeneous-storage restriction still applies to flattening.
 
-## Root cause
-
 On 2026-10-10 `inat_get_xop_attribute` read a `[24 x ptr]` view of actual
 `<{ptr,ptr,ptr,[21 x ptr]}>` immutable storage. An array-only pointer matcher
 missed this dense layout. Extending the existing storage-offset check to
@@ -20,11 +18,26 @@ WK containing-run gain is pending. [Analysis/CSVs](../../experiments/v-verifier/
 cite `results/v-pointer-table-storage-20261010.tar.gz` and the 102-pair,
 18-exclusion host control.
 
+## Root cause
+
 The matcher interpreted one GEP spelling as the allocation description. The load instead needs all constant/scaled offsets rooted in the real immutable global, with DataLayout-checked dense storage.
 
 ## Options and trade-offs
 
 Keeping source loads is faithful but leaves their verifier-bound barrier. Summing the complete modular byte address and proving homogeneous cell offsets preserves supported values without runtime checks, at static-analysis and substantial code-size cost. Flattening padding/mixed fields or partial byte reinterpretations would invent contents and remains excluded. P2/P3/P4 require faithful generic lowering; stock verification stays unchanged and independent HUF success supplies neither image gain nor P6 timing.
+
+For dense pointer storage, selecting each existing data address or NULL through
+CFG/PHIs preserves the source object identity; replacing pointers with numeric
+addresses would require a new, unjustified provenance contract. Keeping the
+source load requires less compiler work but retains the observed map-bound
+failure. [The C++ repair](https://github.com/eunomia-bpf/ebpfos/commit/68b5979379b9dfc0e1d17a50732c0519dc974dfe)
+extends the same offset/layout proof and excludes function addresses,
+integer-to-pointer constants and undefined cells. Its selected body grows
+33→56 translated slots and stock work changes 17 rejected→91 accepted
+instructions; these are code/work costs, with no measured execution-time gain.
+The 32,768 matching pairs include all 6,144 valid map/opcode combinations and
+invalid selectors; they do not prove arbitrary pointer use or concurrency.
+[Measured scope and CSVs](../../experiments/v-verifier/POINTER-TABLE-STORAGE-20261010.md).
 
 ## Decision and rule location
 
@@ -33,6 +46,10 @@ Keeping source loads is faithful but leaves their verifier-bound barrier. Summin
 ## Notice it early
 
 Test row and cell addresses formed in separate instructions, negative/wrapped offsets, dense records and padding exclusions. Compare actual allocation offsets rather than final GEP syntax.
+For pointer cells, compare actual selected object addresses and NULL results;
+test packed records whose source array view differs from the definition.
+[Retained host controls](../../tools/componentizer/idioms/test_constant_pointer_storage.py)
+cover the dense-pointer repair and its exclusions.
 
 ## Related lessons
 

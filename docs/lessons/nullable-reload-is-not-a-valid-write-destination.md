@@ -16,6 +16,11 @@ An ordinary BTF-walked pointer supplied protected-read typing without retaining 
 
 ## Options and trade-offs
 
+The alternatives below describe the decision before the strict retry. The
+selected rule and its current limitations are recorded under “Corrective
+control” and “Decision”; approval does not make that implementation complete.
+[Dated decision and strict retry](../idioms/memory-model.md).
+
 - **Retain/check nullable destination facts generically:** could reject this chain while preserving legitimate nullable publication, source addresses and layouts. It needs coordinated read/write analysis and new controls; effort and admission/performance effects remain unmeasured. It is a proposed extension of the checking model, not a landed fix. [Current question](../idioms/memory-model.md).
 - **Rely explicitly on preserved Linux source validity for ordinary destinations:** could keep faithful source code without proving every destination from arbitrary bytecode. It narrows the memory-safety claim and requires an operator decision; the existing ordinary-lifetime assumption does not authorize this additional assumption. [Decision boundary](../../experiments/u-imports/typed-store-source-views-20261010.md).
 - **Forbid every nullable store or waive destination checks:** the former loses valid nullable Linux fields; the latter cannot support the observed safety property. Blanket representation changes add compiler/runtime effort and alter layouts. Neither fits the current [design verification model](../design.md#verification) or [AGENTS.md](../../AGENTS.md) authorization.
@@ -52,6 +57,21 @@ new guest execution or permission to drop the store.
 
 ## Decision and rule location
 
+The [2026-10-10 all-writer step](https://github.com/eunomia-bpf/ebpfos/commit/6aca6a49fb47a4ea57a55897810b634956dd124a)
+visits 20,965 functions and 65,590 write sites, resolving 2,824 pointer-field
+slots and recording 103,187 conservative unknown-writer/initializer events.
+That last number is neither distinct functions nor verifier failures.
+Every candidate retains `effective_nullable=1`; nine safety controls and 25
+scalar controls pass without changing source IR. A global conservative unknown
+count is simple and avoids unsafe promotion but can block unrelated fields;
+more precise alias/effect accounting costs analysis effort and still requires
+checked writers, construction, publication and exclusive mutation. Inference:
+phase-sensitive facts could recover valid Linux writes without inserting NULL
+checks, but this step demonstrates no such admission or performance result.
+[Analysis, key CSV and measured host cost](../../experiments/u-imports/pointer-field-facts-20261010.md)
+record 15.86 seconds and 1,372,140 KiB peak RSS. These are host analysis costs,
+not a second compilation batch or a verifier rollout.
+
 The operator selected strict destination facts and directed work to continue
 without waiting. No product kernel gitlink, compiler rollout or WK gain is
 claimed by the diagnostic. [Memory-model.md](../idioms/memory-model.md) owns the
@@ -61,6 +81,12 @@ object lifetime or current strict admission.
 ## Notice it early
 
 Test pointer publication followed by reload **and use as a destination**, alongside invalid stored values and authority negatives. Keep an unsafe negative load-only and retain the exact global validation/register trace. This proposed matrix extension follows the [ten-instruction admission](../../experiments/u-imports/typed-store-source-views-20261010.csv); successful read or valid-object differentials alone miss it.
+
+Include a second writer, implicit zero initialization, poison values and an
+exclusive mutation that temporarily stores NULL. Inspect the candidate and
+effective facts separately; an unresolved writer must remain visible.
+[All-writer controls](../../tools/componentizer/idioms/test_pointer_field_facts.py)
+and the original `list_sort` NULL store make these observed requirements.
 
 ## Related lessons
 
