@@ -1,8 +1,5 @@
 # Protected pointers at interrupt entry
 
-**Question.** How does a compiled RCU scope affect protected-pointer typing
-when a hard timer interrupts an already protected native caller?
-
 **Setup.** One four-vCPU KVM guest, a native module and five Clang 18.1.3
 BPF v3 components. The module supplies a raw tracepoint, native result oracle
 and RCU count. Task entries hold native nesting 1/2/3; a pinned hard timer
@@ -10,10 +7,7 @@ interrupts a native busy wait at nesting 0/1/2. Each context/level invokes
 each admitted component 512 times. The timer starts after task entries finish;
 the stock recursion guard remains in use.
 
-CO-RE resolves three real `task_struct` fields. Components obtain the current
-task and its RCU-protected `real_parent`, compare PID-derived values against
-the native oracle, and record depth before, inside and after their own scope.
-Task storage checks pointer acceptance and a stored value.
+CO-RE resolves three task_struct fields; current task/RCU real_parent supply PID values compared with native, plus before/inside/after scope depths. Task storage checks pointer/value acceptance.
 
 **Result.** All 12,288 compiled calls pass with zero value, storage or depth
 errors and recursion misses. All 3,072 native entries preserve IRQ, RCU and
@@ -49,7 +43,7 @@ parents, not reclamation, faulting reads, sleepable entries or NMI.
 at 23:25:12 UTC with GCC 13.3.0/GNU ld 2.42; native module GCC 13.3.0.
 The running image's existing verifier/JIT and sysfs-mounted BTF are used
 in place. No verifier rule, budget or product path changes.
-Passing evidence: `results/px3-interrupt-rcu-pointers-20261010-03/`, with
+Passing evidence: [run 03](../../../results/px3-interrupt-rcu-pointers-20261010-03/), with
 compressed console, verifier/kernel logs, component objects, exported
 bytecode and exact JIT bytes, plus `summary.json` and the KVM command.
 Run `01` retains an unavailable `bpf_task_acquire` call; run `02` retains
@@ -57,6 +51,5 @@ all 12,288 delivered calls with the mistaken caller-equals-entry depth oracle.
 The public bytecode dump normalizes probe-load modes, so it cannot by itself
 identify exception handling.
 
-```sh
-python3 experiments/proto/interrupt-rcu-pointers/run.py --out results/px3-rcu-pointers-new
-```
+
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-interrupt-rcu-pointers-rounds.md). [Cleanup audit](../../../results/docs-cleanup-interrupt-rcu-pointers-20261010.tar.gz); [CSV](cleanup-interrupt-rcu-pointers.csv).
