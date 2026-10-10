@@ -1,46 +1,21 @@
-# sc-core-write-provenance-20261009.tar.gz
+# CORE storage-write attribution and incomplete inspector
 
-Recorded 2026-10-10 from `results/sc-core-write-provenance-20261009.tar.gz`. Run date 2026-10-09 (name); lane SC; stored allocation 35,811,328 bytes.
+Raw: `results/sc-core-write-provenance-20261009.tar.gz`. [Inspection and comparison CSV](sc-core-write-provenance-20261009.tar.gz.inspection.csv) preserves the saved attempts, partial per-site records, source writer, complete local inspection, comparison JSON and prior report. [Original companion CSVs](INDEX.md) retain the earlier extracted tables. This review reads saved evidence; it launches no compiler, verifier or guest.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc core write provenance 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Complete local storage layouts constrain writes independently of pointer-member pointee graphs; actual call identities still require full pointee/prototype checks | 0 credited | Host baseline/repaired controls and canonical report comparison; stock WK admission and native/BPF execution pending |
 
-Recorded command/input/tool observations:
+## Current result and open problems
 
-- `sc-core-write-provenance-20261009/static_calls-suite/__SCK__open-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-core-write-provenance-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-core-write-provenance-20261009/static_calls-suite/lowered.bc -disable-output
-- `sc-core-write-provenance-20261009/static_calls-suite/__SCK__sample-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-core-write-provenance-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-core-write-provenance-20261009/static_calls-suite/lowered.bc -disable-output
-- `sc-core-write-provenance-20261009/static_calls-suite/field-selection-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-core-write-provenance-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-core-write-provenance-20261009/static_calls-suite/fields-lowered.bc -disable-output
+The saved comparison resolves selected write sites in `__filemap_add_folio`, `__filemap_remove_folio`, `__xa_erase`, `delete_from_page_cache_batch`, `dump_mapping`, `filemap_get_entry`, `filemap_get_folios_tag`, `find_get_entries`, `find_lock_entries`, `truncate_folio_batch_exceptionals`, `xa_find`, `xa_find_after` and `xas_start`. These are improved effect descriptions, not newly admitted functions. The CSV records the before/after attribution, retained uncertainty and writer expansions. No field set closes; APIC and clock-source obligations remain open.
 
-Observed results (source statements, including failed attempts):
+Saved checks preserve native field target/prototype sets, call identity/target/closure flags, residence identity and parameter bindings. Writer publication expands, and six call-effect rows gain unresolved-field-write uncertainty. Outputs are therefore not all identical. The separate combined candidate changes only outside-CORE effects and was deferred; it is not the saved product rule.
 
-- `sc-core-write-provenance-20261009/baseline-control/indirect_calls/README.md`: Unknown writes/values are rejected by completeness analysis before this
-- `sc-core-write-provenance-20261009/checks.json`: previous_analysis_control_fails_on_observed_bug=true
-- `sc-core-write-provenance-20261009/baseline-control/indirect_calls/README.md`: this summary does not lower an instruction or grant pointer authority.
-- `sc-core-write-provenance-20261009/baseline-control/indirect_calls/README.md`: For a copy from a known global object, the source summary includes only that
-- `sc-core-write-provenance-20261009/baseline-control/indirect_calls/README.md`: mappings are not guessed. An IR ABI verdict is only reported for an actual
-- `sc-core-write-provenance-20261009.tar.gz:artifact-counts`: member_bytes=620366665
-- `sc-core-write-provenance-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=5
-- `sc-core-write-provenance-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=27
+`inspected.json` is empty. Its saved run record reports a timeout and incomplete output; `inspect.cpp` flushes each JSON record separately, leaving usable `inspected.jsonl` rows. The supplemental CSV preserves those partial rows without inventing a finalized JSON result. The earlier terminated inspector and local-inspector segmentation fault remain distinct from the completed local inspection. Earlier control compile/refusal failures remain separate from final passing host controls. The extraction hold is resolved by describing the missing output, not by claiming the timed-out inspector completed.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+Canonical IR/BTF were referenced in place. Assembly lifting used the same pre-existing P ELF before/after, which differs from canonical native vmlinux; the CSV preserves that limitation and saved compiler identities. The final canonical pass is the recorded measurement, while inspector instruction positions are diagnostic and may shift in original IR. LLVM verification and source controls establish no stock admission or kernel execution. Kernel boot, BusyBox and native/BPF differential remain open.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+## Retention
 
-Inspection listed 673 regular files and read 179 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- sc-core-write-provenance-20261009/inspected.json: JSON parsing failed; preserved diagnostic lines only
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-core-write-provenance-20261009.tar.gz.001.csv](sc-core-write-provenance-20261009.tar.gz.001.csv), [sc-core-write-provenance-20261009.tar.gz.002.csv](sc-core-write-provenance-20261009.tar.gz.002.csv), [sc-core-write-provenance-20261009.tar.gz.003.csv](sc-core-write-provenance-20261009.tar.gz.003.csv), [sc-core-write-provenance-20261009.tar.gz.004.csv](sc-core-write-provenance-20261009.tar.gz.004.csv), [sc-core-write-provenance-20261009.tar.gz.005.csv](sc-core-write-provenance-20261009.tar.gz.005.csv), [sc-core-write-provenance-20261009.tar.gz.006.csv](sc-core-write-provenance-20261009.tar.gz.006.csv).
+Raw remains until this analysis and every companion CSV are pushed and actual file/member timestamps are older than a day. [INDEX](INDEX.md) records retention. Historical paths name the original evidence.
