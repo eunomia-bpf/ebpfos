@@ -1,0 +1,42 @@
+member,line_in_preview,record,key,value
+m3-ramfs-pagecache-trace-20261002/native-control/qemu-exit-code.txt,1,observation,text,1
+m3-ramfs-pagecache-trace-20261002/native-control/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00226-gda9178954994 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #73 SMP PREEMPT_DYNAMIC Fri Oct  2 05:30:30 UTC 2026"
+m3-ramfs-pagecache-trace-20261002/native-control/guest.log,792,observation,text,M3_RAMFS_NATIVE_PASS inode=1375 linux_entries=2
+m3-ramfs-pagecache-trace-20261002/native-control/guest.log,792,field,inode,1375
+m3-ramfs-pagecache-trace-20261002/native-control/guest.log,792,field,linux_entries,2
+m3-ramfs-pagecache-trace-20261002/native-control/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-ramfs-pagecache-trace-20261002/native-control/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-ramfs-pagecache-trace-20261002/native-control/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-ramfs-pagecache-trace-20261002/native-control/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-ramfs-pagecache-trace-20261002/kvm/qemu-exit-code.txt,1,observation,text,1
+m3-ramfs-pagecache-trace-20261002/kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00226-gda9178954994 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #73 SMP PREEMPT_DYNAMIC Fri Oct  2 05:30:30 UTC 2026"
+m3-ramfs-pagecache-trace-20261002/kvm/guest.log,796,observation,text,M3_RAMFS_NATIVE_PASS inode=1120 linux_entries=2
+m3-ramfs-pagecache-trace-20261002/kvm/guest.log,796,field,inode,1120
+m3-ramfs-pagecache-trace-20261002/kvm/guest.log,796,field,linux_entries,2
+m3-ramfs-pagecache-trace-20261002/kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-ramfs-pagecache-trace-20261002/kvm/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-ramfs-pagecache-trace-20261002/kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-ramfs-pagecache-trace-20261002/kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,rows,6
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,columns.length,2
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,columns[0],probe
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,columns[1],calls
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,malformed_rows,0
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,outcomes.length,0
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,numeric.calls.count,6
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,numeric.calls.min,3.0
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,numeric.calls.max,12.0
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,numeric.calls.sum,28.0
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,small_rows.length,6
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,small_rows[0].probe,m3_copy_folio_from_iter_atomic
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,small_rows[0].calls,12
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,small_rows[1].probe,m3_filemap_add_folio
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,small_rows[1].calls,4
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,small_rows[2].probe,m3_filemap_read
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,small_rows[2].calls,3
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,small_rows[3].probe,m3_generic_file_read_iter
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,small_rows[3].calls,3
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,small_rows[4].probe,m3_generic_file_write_iter
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,small_rows[4].calls,3
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,small_rows[5].probe,m3_generic_perform_write
+m3-ramfs-pagecache-trace-20261002/counts.tsv,0,json,small_rows[5].calls,3

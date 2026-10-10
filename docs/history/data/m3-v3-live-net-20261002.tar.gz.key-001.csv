@@ -1,0 +1,12 @@
+member,line_in_preview,record,key,value
+m3-v3-live-net-20261002/dummy/qemu-exit-code.txt,1,observation,text,1
+m3-v3-live-net-20261002/dummy/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00213-gf22125085ecf (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #68 SMP PREEMPT_DYNAMIC Fri Oct  2 03:42:44 UTC 2026"
+m3-v3-live-net-20261002/dummy/guest.log,802,observation,text,M2_ORACLE_FAIL step=ifindex errno=19 No such device
+m3-v3-live-net-20261002/dummy/guest.log,802,field,step,ifindex
+m3-v3-live-net-20261002/dummy/guest.log,802,field,errno,19
+m3-v3-live-net-20261002/dummy/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-v3-live-net-20261002/dummy/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-v3-live-net-20261002/dummy/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-v3-live-net-20261002/dummy/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-v3-live-net-20261002/dummy/command.txt,3,observation,text,run=/workspaces/repository/results/m3-v3-live-net-20261002/dummy
+m3-v3-live-net-20261002/dummy/command.txt,3,field,run,/workspaces/repository/results/m3-v3-live-net-20261002/dummy

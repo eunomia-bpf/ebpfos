@@ -1,0 +1,177 @@
+member,line_in_preview,record,key,value
+m3-vblk-drain-20261002/scsi-regression/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00201-gd378ff4b2422-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #10 SMP PREEMPT_DYNAMIC Fri Oct  2 00:29:18 UTC 2026"
+m3-vblk-drain-20261002/scsi-regression/guest.log,862,observation,text,M3_SCSI_PASS
+m3-vblk-drain-20261002/load1/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00199-gaaf9b2265c6b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT_DYNAMIC Fri Oct  2 00:14:32 UTC 2026"
+m3-vblk-drain-20261002/load1/guest.log,936,observation,text,processed 49 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m3-vblk-drain-20261002/live2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00202-g9596e118e876 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #11 SMP PREEMPT_DYNAMIC Fri Oct  2 00:32:29 UTC 2026"
+m3-vblk-drain-20261002/live2/guest.log,826,observation,text,M3_VBLK_PASS
+m3-vblk-drain-20261002/load3/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00199-gaaf9b2265c6b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT_DYNAMIC Fri Oct  2 00:14:32 UTC 2026"
+m3-vblk-drain-20261002/load3/guest.log,780,observation,text,M3_VBLK_DRAIN_CASE count=0 retry=0 error=0 intent=1
+m3-vblk-drain-20261002/load3/guest.log,780,field,count,0
+m3-vblk-drain-20261002/load3/guest.log,780,field,retry,0
+m3-vblk-drain-20261002/load3/guest.log,780,field,error,0
+m3-vblk-drain-20261002/load3/guest.log,780,field,intent,1
+m3-vblk-drain-20261002/load3/guest.log,782,observation,text,M3_VBLK_DRAIN_CASE count=0 retry=1 error=0 intent=4294967295
+m3-vblk-drain-20261002/load3/guest.log,782,field,count,0
+m3-vblk-drain-20261002/load3/guest.log,782,field,retry,1
+m3-vblk-drain-20261002/load3/guest.log,782,field,error,0
+m3-vblk-drain-20261002/load3/guest.log,782,field,intent,4294967295
+m3-vblk-drain-20261002/load3/guest.log,784,observation,text,M3_VBLK_DRAIN_CASE count=1 retry=0 error=0 intent=1
+m3-vblk-drain-20261002/load3/guest.log,784,field,count,1
+m3-vblk-drain-20261002/load3/guest.log,784,field,retry,0
+m3-vblk-drain-20261002/load3/guest.log,784,field,error,0
+m3-vblk-drain-20261002/load3/guest.log,784,field,intent,1
+m3-vblk-drain-20261002/load3/guest.log,786,observation,text,M3_VBLK_DRAIN_CASE count=1 retry=1 error=0 intent=4294967295
+m3-vblk-drain-20261002/load3/guest.log,786,field,count,1
+m3-vblk-drain-20261002/load3/guest.log,786,field,retry,1
+m3-vblk-drain-20261002/load3/guest.log,786,field,error,0
+m3-vblk-drain-20261002/load3/guest.log,786,field,intent,4294967295
+m3-vblk-drain-20261002/load3/guest.log,788,observation,text,M3_VBLK_DRAIN_CASE count=2 retry=0 error=0 intent=1
+m3-vblk-drain-20261002/load3/guest.log,788,field,count,2
+m3-vblk-drain-20261002/load3/guest.log,788,field,retry,0
+m3-vblk-drain-20261002/load3/guest.log,788,field,error,0
+m3-vblk-drain-20261002/load3/guest.log,788,field,intent,1
+m3-vblk-drain-20261002/load3/guest.log,790,observation,text,M3_VBLK_DRAIN_CASE count=2 retry=1 error=0 intent=4294967295
+m3-vblk-drain-20261002/load3/guest.log,790,field,count,2
+m3-vblk-drain-20261002/load3/guest.log,790,field,retry,1
+m3-vblk-drain-20261002/load3/guest.log,790,field,error,0
+m3-vblk-drain-20261002/load3/guest.log,790,field,intent,4294967295
+m3-vblk-drain-20261002/load3/guest.log,792,observation,text,M3_VBLK_DRAIN_CASE count=3 retry=0 error=0 intent=1
+m3-vblk-drain-20261002/load3/guest.log,792,field,count,3
+m3-vblk-drain-20261002/load3/guest.log,792,field,retry,0
+m3-vblk-drain-20261002/load3/guest.log,792,field,error,0
+m3-vblk-drain-20261002/load3/guest.log,792,field,intent,1
+m3-vblk-drain-20261002/load3/guest.log,794,observation,text,M3_VBLK_DRAIN_CASE count=3 retry=1 error=0 intent=4294967295
+m3-vblk-drain-20261002/load3/guest.log,794,field,count,3
+m3-vblk-drain-20261002/load3/guest.log,794,field,retry,1
+m3-vblk-drain-20261002/load3/guest.log,794,field,error,0
+m3-vblk-drain-20261002/load3/guest.log,794,field,intent,4294967295
+m3-vblk-drain-20261002/load3/guest.log,796,observation,text,M3_VBLK_DRAIN_PROVIDER_PASS
+m3-vblk-drain-20261002/image-build2.log,84,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#11)
+m3-vblk-drain-20261002/live1/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00201-gd378ff4b2422-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #10 SMP PREEMPT_DYNAMIC Fri Oct  2 00:29:18 UTC 2026"
+m3-vblk-drain-20261002/live1/guest.log,826,observation,text,M3_VBLK_PASS
+m3-vblk-drain-20261002/load2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00199-gaaf9b2265c6b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT_DYNAMIC Fri Oct  2 00:14:32 UTC 2026"
+m3-vblk-drain-20261002/load2/guest.log,780,observation,text,M3_VBLK_DRAIN_CASE count=0 retry=0 error=0 intent=1
+m3-vblk-drain-20261002/load2/guest.log,780,field,count,0
+m3-vblk-drain-20261002/load2/guest.log,780,field,retry,0
+m3-vblk-drain-20261002/load2/guest.log,780,field,error,0
+m3-vblk-drain-20261002/load2/guest.log,780,field,intent,1
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,observation,text,"clang -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=unknown-warning-option -Werror=ignored-optimization-argument -Werror=option-ignored -Werror=unused-command-line-argument -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wimplicit-fallthrough -Werror=date-time -Werror=incompatible-pointer-types -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -I/workspaces/repository/kernel/drivers/block -I/workspaces/repository/kernel/drivers/block -Idrivers/block '-DKBUILD_MODFILE=""drivers/block/virtio_blk""' '-DKBUILD_BASENAME=""virtio_blk""' '-DKBUILD_MODNAME=""virtio_blk""' -D__KBUILD_MODNAME=virtio_blk -o /workspaces/repository/results/m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/source.ll /workspaces/repository/kernel/drivers/block/virtio_blk.c -S -emit-llvm"
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,target,x86_64-linux-gnu
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,Werror,unknown-warning-option
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,Werror,ignored-optimization-argument
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,Werror,option-ignored
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,Werror,unused-command-line-argument
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,fmacro-prefix-map,/workspaces/repository/kernel/=
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,std,gnu11
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,fcf-protection,branch
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,falign-loops,1
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,mstack-alignment,8
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,march,x86-64
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,mtune,generic
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,mcmodel,kernel
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,mstack-protector-guard-reg,gs
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,mstack-protector-guard-symbol,__ref_stack_chk_guard
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,mfunction-return,thunk-extern
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,fpatchable-function-entry,"16,16"
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,ftrivial-auto-var-init,zero
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,falign-functions,16
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,fstrict-flex-arrays,3
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,Werror,implicit-function-declaration
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,Werror,implicit-int
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,Werror,return-type
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,Werror,strict-prototypes
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,Wframe-larger-than,2048
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,Werror,date-time
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,Werror,incompatible-pointer-types
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,DKBUILD_MODFILE,"""drivers/block/virtio_blk"""
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,DKBUILD_BASENAME,"""virtio_blk"""
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,DKBUILD_MODNAME,"""virtio_blk"""
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/command.txt,1,field,D__KBUILD_MODNAME,virtio_blk
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/forms.tsv,0,json,rows,25
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/forms.tsv,0,json,first_data_record.length,7
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/forms.tsv,0,json,first_data_record[0],module_asm
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/forms.tsv,0,json,first_data_record[1],LnNlY3Rpb24JIi5pbml0Y2FsbDYuaW5pdCIsICJhIgkJ
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/forms.tsv,0,json,first_data_record[2],
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/forms.tsv,0,json,first_data_record[3],
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/forms.tsv,0,json,first_data_record[4],<module>
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/forms.tsv,0,json,first_data_record[5],1
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/forms.tsv,0,json,first_data_record[6],module
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/forms.tsv,0,json,malformed_rows,0
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/forms.tsv,0,json,outcomes.length,0
+m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/forms.tsv,0,json,later_rows_with_inferred_keys.length,24
+m3-vblk-drain-20261002/provider/filter.log,1,observation,text,context=irq imports=0 rejected=0
+m3-vblk-drain-20261002/provider/filter.log,1,field,context,irq
+m3-vblk-drain-20261002/provider/filter.log,1,field,imports,0
+m3-vblk-drain-20261002/provider/filter.log,1,field,rejected,0
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,rows,17
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,columns.length,2
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,columns[0],field
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,columns[1],offset
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,malformed_rows,0
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,outcomes.length,0
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows.length,17
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[0].field,CALLBACK
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[0].offset,virtblk_done
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[1].field,QSIZE
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[1].offset,64
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[2].field,DSIZE
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[2].offset,856
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[3].field,OSIZE
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[3].offset,336
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[4].field,ESIZE
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[4].offset,64
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[5].field,GSIZE
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[5].offset,576
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[6].field,RSIZE
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[6].offset,248
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[7].field,PSIZE
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[7].offset,56
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[8].field,VDEV
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[8].offset,32
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[9].field,INDEX
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[9].offset,40
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[10].field,DPRIV
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[10].offset,840
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[11].field,ARRAY
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[11].offset,320
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[12].field,ODEV
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[12].offset,24
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[13].field,DISK
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[13].offset,32
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[14].field,EVQ
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[14].offset,0
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[15].field,ELOCK
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[15].offset,8
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[16].field,GQUEUE
+m3-vblk-drain-20261002/provider/layout.tsv,0,json,small_rows[16].offset,80
+m3-vblk-drain-20261002/provider/imports.tsv,0,json,rows,0
+m3-vblk-drain-20261002/provider/imports.tsv,0,json,columns.length,3
+m3-vblk-drain-20261002/provider/imports.tsv,0,json,columns[0],import
+m3-vblk-drain-20261002/provider/imports.tsv,0,json,columns[1],context
+m3-vblk-drain-20261002/provider/imports.tsv,0,json,columns[2],status
+m3-vblk-drain-20261002/provider/imports.tsv,0,json,malformed_rows,0
+m3-vblk-drain-20261002/provider/imports.tsv,0,json,outcomes.length,0
+m3-vblk-drain-20261002/provider/imports.tsv,0,json,small_rows.length,0
+m3-vblk-drain-20261002/provider/route.tsv,0,json,rows,1
+m3-vblk-drain-20261002/provider/route.tsv,0,json,first_data_record.length,7
+m3-vblk-drain-20261002/provider/route.tsv,0,json,first_data_record[0],virtblk_done
+m3-vblk-drain-20261002/provider/route.tsv,0,json,first_data_record[1],init_vq
+m3-vblk-drain-20261002/provider/route.tsv,0,json,first_data_record[2],"virtblk_remove,virtblk_freeze,virtblk_reset_prepare"
+m3-vblk-drain-20261002/provider/route.tsv,0,json,first_data_record[3],virtio_blk_vq
+m3-vblk-drain-20261002/provider/route.tsv,0,json,first_data_record[4],24
+m3-vblk-drain-20261002/provider/route.tsv,0,json,first_data_record[5],0
+m3-vblk-drain-20261002/provider/route.tsv,0,json,first_data_record[6],8
+m3-vblk-drain-20261002/provider/route.tsv,0,json,malformed_rows,0
+m3-vblk-drain-20261002/provider/route.tsv,0,json,outcomes.length,0
+m3-vblk-drain-20261002/provider/route.tsv,0,json,later_rows_with_inferred_keys.length,0
+m3-vblk-drain-20261002/provider/capabilities.tsv,0,json,rows,0
+m3-vblk-drain-20261002/provider/capabilities.tsv,0,json,columns.length,3
+m3-vblk-drain-20261002/provider/capabilities.tsv,0,json,columns[0],import
+m3-vblk-drain-20261002/provider/capabilities.tsv,0,json,columns[1],contexts
+m3-vblk-drain-20261002/provider/capabilities.tsv,0,json,columns[2],may_sleep
+m3-vblk-drain-20261002/provider/capabilities.tsv,0,json,malformed_rows,0
+m3-vblk-drain-20261002/provider/capabilities.tsv,0,json,outcomes.length,0
+m3-vblk-drain-20261002/provider/capabilities.tsv,0,json,small_rows.length,0
+m3-vblk-drain-20261002/provider/frontend.log,1,observation,text,X86_IR_PASS drivers/block/virtio_blk.c /workspaces/repository/results/m3-vblk-drain-20261002/provider/x86/sources/drivers/block/virtio_blk/source.ll
+m3-vblk-drain-20261002/image-build.log,72,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#10)

@@ -1,0 +1,195 @@
+member,line_in_preview,record,key,value
+m3-ramfs-mmu-20261002/generic_file_write_iter-codegen.log,1,observation,text,"error: /workspaces/repository/kernel/arch/x86/include/asm/atomic.h:107:9: in function find_get_entry ptr (ptr, i64, i32): unsupported atomic operation, please use 64 bit version"
+m3-ramfs-mmu-20261002/generic_file_write_iter-codegen.log,3,observation,text,"LLVM ERROR: Cannot select: 0x6039fd2d7bb0: i64,ch = AtomicCmpSwap<(load store seq_cst seq_cst (s32) on %ir.sunkaddr)> 0x6039fcfc9290, 0x6039fd2d9bd0, 0x6039fd2ce6b0, 0x6039fd2ce4f0, /workspaces/repository/kernel/arch/x86/include/asm/atomic.h:107:9 @[ /workspaces/repository/kernel/include/linux/atomic/atomic-arch-fallback.h:2130:9 @[ /workspaces/repository/kernel/include/linux/atomic/atomic-arch-fallback.h:2431:12 @[ /workspaces/repository/kernel/include/linux/atomic/atomic-arch-fallback.h:2456:9 @[ /workspaces/repository/kernel/include/linux/atomic/atomic-instrumented.h:1518:9 @[ /workspaces/repository/kernel/include/linux/page_ref.h:233:13 @[ /workspaces/repository/kernel/include/linux/page_ref.h:242:9 @[ /workspaces/repository/kernel/include/linux/page_ref.h:258:9 @[ /workspaces/repository/kernel/mm/filemap.c:2082:7 ] ] ] ] ] ] ] ]"
+m3-ramfs-mmu-20261002/generic_file_write_iter-codegen.log,17,observation,text,0.	Program arguments: llc -march=bpf -filetype=obj results/m3-ramfs-mmu-20261002/generic_file_write_iter-bpf.bc -o results/m3-ramfs-mmu-20261002/generic_file_write_iter.bpf.o
+m3-ramfs-mmu-20261002/generic_file_write_iter-codegen.log,17,field,march,bpf
+m3-ramfs-mmu-20261002/generic_file_write_iter-codegen.log,17,field,filetype,obj
+m3-ramfs-mmu-20261002/generic_file_write_iter-codegen.log,18,observation,text,1.	Running pass 'Function Pass Manager' on module 'results/m3-ramfs-mmu-20261002/generic_file_write_iter-bpf.bc'.
+m3-ramfs-mmu-20261002/generic_file_write_iter-codegen.log,19,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@find_get_entry'
+m3-ramfs-mmu-20261002/filemap-clang-front.log,1,observation,text,X86_IR_PASS mm/filemap.c /workspaces/repository/results/m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/source.ll
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,observation,text,"clang -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=unknown-warning-option -Werror=ignored-optimization-argument -Werror=option-ignored -Werror=unused-command-line-argument -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wimplicit-fallthrough -Werror=date-time -Werror=incompatible-pointer-types -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -I/workspaces/repository/kernel/fs/ramfs -Ifs/ramfs '-DKBUILD_MODFILE=""fs/ramfs/ramfs""' '-DKBUILD_BASENAME=""file_mmu""' '-DKBUILD_MODNAME=""ramfs""' -D__KBUILD_MODNAME=ramfs -o /workspaces/repository/results/m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/source.ll /workspaces/repository/kernel/fs/ramfs/file-mmu.c -S -emit-llvm"
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,target,x86_64-linux-gnu
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,unknown-warning-option
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,ignored-optimization-argument
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,option-ignored
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,unused-command-line-argument
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,fmacro-prefix-map,/workspaces/repository/kernel/=
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,std,gnu11
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,fcf-protection,branch
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,falign-loops,1
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,mstack-alignment,8
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,march,x86-64
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,mtune,generic
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,mcmodel,kernel
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,mstack-protector-guard-reg,gs
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,mstack-protector-guard-symbol,__ref_stack_chk_guard
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,mfunction-return,thunk-extern
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,fpatchable-function-entry,"16,16"
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,ftrivial-auto-var-init,zero
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,falign-functions,16
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,fstrict-flex-arrays,3
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,implicit-function-declaration
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,implicit-int
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,return-type
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,strict-prototypes
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,Wframe-larger-than,2048
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,date-time
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,incompatible-pointer-types
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,DKBUILD_MODFILE,"""fs/ramfs/ramfs"""
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,DKBUILD_BASENAME,"""file_mmu"""
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,DKBUILD_MODNAME,"""ramfs"""
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/command.txt,1,field,D__KBUILD_MODNAME,ramfs
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/forms.tsv,0,json,rows,0
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/forms.tsv,0,json,columns.length,0
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/forms.tsv,0,json,malformed_rows,0
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/forms.tsv,0,json,outcomes.length,0
+m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/forms.tsv,0,json,small_rows.length,0
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/compile.log,1,observation,text,clang: error: unknown argument: '-mpreferred-stack-boundary=3'
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/compile.log,1,field,mpreferred-stack-boundary,3'
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/compile.log,2,observation,text,clang: error: unknown argument: '-mindirect-branch=thunk-extern'
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/compile.log,2,field,mindirect-branch,thunk-extern'
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/compile.log,3,observation,text,clang: error: unknown argument: '-mindirect-branch-register'
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/compile.log,4,observation,text,clang: error: unknown argument: '-fno-allow-store-data-races'
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/compile.log,5,observation,text,clang: error: unknown argument: '-fconserve-stack'
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/compile.log,6,observation,text,"clang: error: optimization flag '-falign-jumps=1' is not supported [-Werror,-Wignored-optimization-argument]"
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/compile.log,6,field,falign-jumps,1'
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,observation,text,"clang -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-jumps=1 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mpreferred-stack-boundary=3 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mindirect-branch=thunk-extern -mindirect-branch-register -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fno-jump-tables -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fno-allow-store-data-races -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fconserve-stack -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-main -Wno-type-limits -Wno-dangling-pointer -Wvla-larger-than=1 -Wno-pointer-sign -Wcast-function-type -Wno-array-bounds -Wno-stringop-overflow -Wno-alloc-size-larger-than -Wimplicit-fallthrough=5 -Werror=date-time -Werror=incompatible-pointer-types -Werror=designated-init -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-packed-not-aligned -Wno-format-overflow -Wno-format-truncation -Wno-stringop-truncation -Wno-override-init -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-maybe-uninitialized -Wno-sign-compare -Wno-unused-parameter -g -I/workspaces/repository/kernel/fs/ramfs -Ifs/ramfs '-DKBUILD_MODFILE=""fs/ramfs/ramfs""' '-DKBUILD_BASENAME=""file_mmu""' '-DKBUILD_MODNAME=""ramfs""' -D__KBUILD_MODNAME=ramfs -o /workspaces/repository/results/m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/source.ll /workspaces/repository/kernel/fs/ramfs/file-mmu.c -S -emit-llvm"
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,fmacro-prefix-map,/workspaces/repository/kernel/=
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,std,gnu11
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,fcf-protection,branch
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,falign-jumps,1
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,falign-loops,1
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,mpreferred-stack-boundary,3
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,march,x86-64
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,mtune,generic
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,mcmodel,kernel
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,mstack-protector-guard-reg,gs
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,mstack-protector-guard-symbol,__ref_stack_chk_guard
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,mindirect-branch,thunk-extern
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,mfunction-return,thunk-extern
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,fpatchable-function-entry,"16,16"
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,ftrivial-auto-var-init,zero
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,falign-functions,16
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,fstrict-flex-arrays,3
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,implicit-function-declaration
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,implicit-int
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,return-type
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,strict-prototypes
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,Wframe-larger-than,2048
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,Wvla-larger-than,1
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,Wimplicit-fallthrough,5
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,date-time
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,incompatible-pointer-types
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,designated-init
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,DKBUILD_MODFILE,"""fs/ramfs/ramfs"""
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,DKBUILD_BASENAME,"""file_mmu"""
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,DKBUILD_MODNAME,"""ramfs"""
+m3-ramfs-mmu-20261002/ramfs/sources/fs/ramfs/file-mmu/command.txt,1,field,D__KBUILD_MODNAME,ramfs
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{@cce}' at line 2148998168
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,2,observation,text,<inline asm>:6:7: error: invalid operand for instruction
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,6,observation,text,<inline asm>:1:2: error: invalid register/token name
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,10,observation,text,<inline asm>:1:2: error: invalid register/token name
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,14,observation,text,<inline asm>:1:2: error: invalid register/token name
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,18,observation,text,<inline asm>:1:7: error: invalid register/token name
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,22,observation,text,<inline asm>:1:6: error: invalid register/token name
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,26,observation,text,<inline asm>:8:2: error: unknown directive
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,30,observation,text,<inline asm>:9:2: error: unknown directive
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,34,observation,text,<inline asm>:1:3: error: invalid register/token name
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,38,observation,text,<inline asm>:1:3: error: invalid register/token name
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,42,observation,text,<inline asm>:1:7: error: invalid register/token name
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,46,observation,text,<inline asm>:1:6: error: invalid register/token name
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,50,observation,text,<inline asm>:8:2: error: unknown directive
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,54,observation,text,<inline asm>:9:2: error: unknown directive
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,58,observation,text,<inline asm>:1:7: error: invalid register/token name
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,62,observation,text,<inline asm>:1:2: error: invalid register/token name
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,66,observation,text,<inline asm>:1:2: error: invalid register/token name
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,70,observation,text,"error: /workspaces/repository/kernel/arch/x86/include/asm/bitops.h:55:3: in function folio_wait_bit_common i32 (ptr, i32, i32, i32): unsupported atomic operation, please use 64 bit version"
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,72,observation,text,"LLVM ERROR: Cannot select: 0x5b4be90118c0: i64,ch = AtomicLoadOr<(load store seq_cst (s8) on %ir.0)> 0x5b4be90121f0, 0x5b4be8f20cf0, Constant:i64<-128>, /workspaces/repository/kernel/arch/x86/include/asm/bitops.h:55:3 @[ /workspaces/repository/kernel/include/asm-generic/bitops/instrumented-atomic.h:29:2 @[ /workspaces/repository/kernel/include/linux/page-flags.h:546:1 @[ /workspaces/repository/kernel/mm/filemap.c:1291:2 ] ] ]"
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,79,observation,text,0.	Program arguments: llc -march=bpf -filetype=obj results/m3-ramfs-mmu-20261002/generic_file_read_iter-bpf.bc -o results/m3-ramfs-mmu-20261002/generic_file_read_iter.bpf.o
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,79,field,march,bpf
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,79,field,filetype,obj
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,80,observation,text,1.	Running pass 'Function Pass Manager' on module 'results/m3-ramfs-mmu-20261002/generic_file_read_iter-bpf.bc'.
+m3-ramfs-mmu-20261002/generic_file_read_iter-codegen.log,81,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@folio_wait_bit_common'
+m3-ramfs-mmu-20261002/ramfs-front.log,1,observation,text,X86_IR_FAIL fs/ramfs/file-mmu.c
+m3-ramfs-mmu-20261002/ramfs-clang-front.log,1,observation,text,X86_IR_PASS fs/ramfs/file-mmu.c /workspaces/repository/results/m3-ramfs-mmu-20261002/ramfs-clang/sources/fs/ramfs/file-mmu/source.ll
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,observation,text,"clang -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=unknown-warning-option -Werror=ignored-optimization-argument -Werror=option-ignored -Werror=unused-command-line-argument -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wimplicit-fallthrough -Werror=date-time -Werror=incompatible-pointer-types -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -I/workspaces/repository/kernel/mm -Imm '-DKBUILD_MODFILE=""mm/filemap""' '-DKBUILD_BASENAME=""filemap""' '-DKBUILD_MODNAME=""filemap""' -D__KBUILD_MODNAME=filemap -o /workspaces/repository/results/m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/source.ll /workspaces/repository/kernel/mm/filemap.c -S -emit-llvm"
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,target,x86_64-linux-gnu
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,Werror,unknown-warning-option
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,Werror,ignored-optimization-argument
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,Werror,option-ignored
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,Werror,unused-command-line-argument
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,fmacro-prefix-map,/workspaces/repository/kernel/=
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,std,gnu11
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,fcf-protection,branch
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,falign-loops,1
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,mstack-alignment,8
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,march,x86-64
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,mtune,generic
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,mcmodel,kernel
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,mstack-protector-guard-reg,gs
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,mstack-protector-guard-symbol,__ref_stack_chk_guard
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,mfunction-return,thunk-extern
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,fpatchable-function-entry,"16,16"
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,ftrivial-auto-var-init,zero
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,falign-functions,16
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,fstrict-flex-arrays,3
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,Werror,implicit-function-declaration
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,Werror,implicit-int
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,Werror,return-type
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,Werror,strict-prototypes
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,Wframe-larger-than,2048
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,Werror,date-time
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,Werror,incompatible-pointer-types
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,DKBUILD_MODFILE,"""mm/filemap"""
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,DKBUILD_BASENAME,"""filemap"""
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,DKBUILD_MODNAME,"""filemap"""
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/command.txt,1,field,D__KBUILD_MODNAME,filemap
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/forms.tsv,0,json,rows,566
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/forms.tsv,0,json,first_data_record.length,7
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/forms.tsv,0,json,first_data_record[0],module_asm
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/forms.tsv,0,json,first_data_record[1],CS5zZWN0aW9uICJfX3RyYWNlcG9pbnRzX3B0cnMiLCAiYSIJCQ==
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/forms.tsv,0,json,first_data_record[2],
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/forms.tsv,0,json,first_data_record[3],
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/forms.tsv,0,json,first_data_record[4],<module>
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/forms.tsv,0,json,first_data_record[5],1
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/forms.tsv,0,json,first_data_record[6],module
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/forms.tsv,0,json,malformed_rows,0
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/forms.tsv,0,json,outcomes.length,0
+m3-ramfs-mmu-20261002/filemap-clang/sources/mm/filemap/forms.tsv,0,json,later_rows_with_inferred_keys.length,565
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,observation,text,"clang -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=unknown-warning-option -Werror=ignored-optimization-argument -Werror=option-ignored -Werror=unused-command-line-argument -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wimplicit-fallthrough -Werror=date-time -Werror=incompatible-pointer-types -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -I/workspaces/repository/kernel/fs/ramfs -Ifs/ramfs '-DKBUILD_MODFILE=""fs/ramfs/ramfs""' '-DKBUILD_BASENAME=""file_mmu""' '-DKBUILD_MODNAME=""ramfs""' -D__KBUILD_MODNAME=ramfs -o /workspaces/repository/results/m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/source.ll /workspaces/repository/kernel/fs/ramfs/file-mmu.c -S -emit-llvm"
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,target,x86_64-linux-gnu
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,unknown-warning-option
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,ignored-optimization-argument
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,option-ignored
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,unused-command-line-argument
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,fmacro-prefix-map,/workspaces/repository/kernel/=
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,std,gnu11
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,fcf-protection,branch
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,falign-loops,1
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,mstack-alignment,8
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,march,x86-64
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,mtune,generic
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,mcmodel,kernel
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,mstack-protector-guard-reg,gs
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,mstack-protector-guard-symbol,__ref_stack_chk_guard
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,mfunction-return,thunk-extern
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,fpatchable-function-entry,"16,16"
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,ftrivial-auto-var-init,zero
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,falign-functions,16
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,fstrict-flex-arrays,3
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,implicit-function-declaration
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,implicit-int
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,return-type
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,strict-prototypes
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,Wframe-larger-than,2048
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,date-time
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,Werror,incompatible-pointer-types
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,DKBUILD_MODFILE,"""fs/ramfs/ramfs"""
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,DKBUILD_BASENAME,"""file_mmu"""
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,DKBUILD_MODNAME,"""ramfs"""
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/command.txt,1,field,D__KBUILD_MODNAME,ramfs
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/forms.tsv,0,json,rows,0
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/forms.tsv,0,json,columns.length,0
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/forms.tsv,0,json,malformed_rows,0
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/forms.tsv,0,json,outcomes.length,0
+m3-ramfs-mmu-20261002/ramfs-clang-guard/sources/fs/ramfs/file-mmu/forms.tsv,0,json,small_rows.length,0

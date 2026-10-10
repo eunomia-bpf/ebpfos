@@ -1,0 +1,25 @@
+member,line_in_preview,record,key,value
+m3-package-admission-final-20261002/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00213-gf22125085ecf (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #68 SMP PREEMPT_DYNAMIC Fri Oct  2 03:42:44 UTC 2026"
+m3-package-admission-final-20261002/guest.log,776,observation,text,M3_BATCH_LOAD_PASS name=0-char fd=3
+m3-package-admission-final-20261002/guest.log,776,field,name,0-char
+m3-package-admission-final-20261002/guest.log,776,field,fd,3
+m3-package-admission-final-20261002/guest.log,778,observation,text,M3_BATCH_LOAD_PASS name=1-dummy fd=3
+m3-package-admission-final-20261002/guest.log,778,field,name,1-dummy
+m3-package-admission-final-20261002/guest.log,778,field,fd,3
+m3-package-admission-final-20261002/guest.log,780,observation,text,M3_BATCH_LOAD_PASS name=2-veth fd=3
+m3-package-admission-final-20261002/guest.log,780,field,name,2-veth
+m3-package-admission-final-20261002/guest.log,780,field,fd,3
+m3-package-admission-final-20261002/guest.log,782,observation,text,M3_BATCH_LOAD_PASS name=3-drivers_block_loop.c_loop_ctl_fops fd=3
+m3-package-admission-final-20261002/guest.log,782,field,name,3-drivers_block_loop.c_loop_ctl_fops
+m3-package-admission-final-20261002/guest.log,782,field,fd,3
+m3-package-admission-final-20261002/guest.log,784,observation,text,M3_BATCH_LOAD_PASS name=4-drivers_char_mem.c_memory_fops fd=3
+m3-package-admission-final-20261002/guest.log,784,field,name,4-drivers_char_mem.c_memory_fops
+m3-package-admission-final-20261002/guest.log,784,field,fd,3
+m3-package-admission-final-20261002/guest.log,786,observation,text,M3_BATCH_LOAD_PASS name=5-drivers_char_misc.c_misc_fops fd=3
+m3-package-admission-final-20261002/guest.log,786,field,name,5-drivers_char_misc.c_misc_fops
+m3-package-admission-final-20261002/guest.log,786,field,fd,3
+m3-package-admission-final-20261002/guest.log,788,observation,text,M3_BATCH_LOAD_SUMMARY passed=6 total=6
+m3-package-admission-final-20261002/guest.log,788,field,passed,6
+m3-package-admission-final-20261002/guest.log,788,field,total,6
+m3-package-admission-final-20261002/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-package-admission-final-20261002/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage

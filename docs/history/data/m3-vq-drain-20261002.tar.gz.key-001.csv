@@ -1,0 +1,112 @@
+member,line_in_preview,record,key,value
+m3-vq-drain-20261002/load4/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00197-g860ca4a0b403 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT_DYNAMIC Thu Oct  1 23:52:29 UTC 2026"
+m3-vq-drain-20261002/load6/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00197-g860ca4a0b403 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT_DYNAMIC Thu Oct  1 23:52:29 UTC 2026"
+m3-vq-drain-20261002/load6/guest.log,782,observation,text,M3_DRAIN_CASE count=0 completion[    2.702150] load (69) used greatest stack depth: 13496 bytes left
+m3-vq-drain-20261002/load6/guest.log,782,field,count,0
+m3-vq-drain-20261002/load6/guest.log,784,observation,text,=0 retry=0 error=0 intent=1
+m3-vq-drain-20261002/load6/guest.log,784,field,retry,0
+m3-vq-drain-20261002/load6/guest.log,784,field,error,0
+m3-vq-drain-20261002/load6/guest.log,784,field,intent,1
+m3-vq-drain-20261002/load6/guest.log,786,observation,text,M3_DRAIN_CASE count=0 completion=0 retry=1 error=0 intent=4294967295
+m3-vq-drain-20261002/load6/guest.log,786,field,count,0
+m3-vq-drain-20261002/load6/guest.log,786,field,completion,0
+m3-vq-drain-20261002/load6/guest.log,786,field,retry,1
+m3-vq-drain-20261002/load6/guest.log,786,field,error,0
+m3-vq-drain-20261002/load6/guest.log,786,field,intent,4294967295
+m3-vq-drain-20261002/load6/guest.log,788,observation,text,M3_DRAIN_CASE count=0 completion=1 retry=0 error=0 intent=1
+m3-vq-drain-20261002/load6/guest.log,788,field,count,0
+m3-vq-drain-20261002/load6/guest.log,788,field,completion,1
+m3-vq-drain-20261002/load6/guest.log,788,field,retry,0
+m3-vq-drain-20261002/load6/guest.log,788,field,error,0
+m3-vq-drain-20261002/load6/guest.log,788,field,intent,1
+m3-vq-drain-20261002/load6/guest.log,790,observation,text,M3_DRAIN_CASE count=0 completion=1 retry=1 error=0 intent=4294967295
+m3-vq-drain-20261002/load6/guest.log,790,field,count,0
+m3-vq-drain-20261002/load6/guest.log,790,field,completion,1
+m3-vq-drain-20261002/load6/guest.log,790,field,retry,1
+m3-vq-drain-20261002/load6/guest.log,790,field,error,0
+m3-vq-drain-20261002/load6/guest.log,790,field,intent,4294967295
+m3-vq-drain-20261002/load6/guest.log,792,observation,text,M3_DRAIN_CASE count=1 completion=0 retry=0 error=0 intent=1
+m3-vq-drain-20261002/load6/guest.log,792,field,count,1
+m3-vq-drain-20261002/load6/guest.log,792,field,completion,0
+m3-vq-drain-20261002/load6/guest.log,792,field,retry,0
+m3-vq-drain-20261002/load6/guest.log,792,field,error,0
+m3-vq-drain-20261002/load6/guest.log,792,field,intent,1
+m3-vq-drain-20261002/load6/guest.log,794,observation,text,M3_DRAIN_CASE count=1 completion=0 retry=1 error=0 intent=4294967295
+m3-vq-drain-20261002/load6/guest.log,794,field,count,1
+m3-vq-drain-20261002/load6/guest.log,794,field,completion,0
+m3-vq-drain-20261002/load6/guest.log,794,field,retry,1
+m3-vq-drain-20261002/load6/guest.log,794,field,error,0
+m3-vq-drain-20261002/load6/guest.log,794,field,intent,4294967295
+m3-vq-drain-20261002/load6/guest.log,796,observation,text,M3_DRAIN_CASE count=1 completion=1 retry=0 error=0 intent=1
+m3-vq-drain-20261002/load6/guest.log,796,field,count,1
+m3-vq-drain-20261002/load6/guest.log,796,field,completion,1
+m3-vq-drain-20261002/load6/guest.log,796,field,retry,0
+m3-vq-drain-20261002/load6/guest.log,796,field,error,0
+m3-vq-drain-20261002/load6/guest.log,796,field,intent,1
+m3-vq-drain-20261002/load6/guest.log,798,observation,text,M3_DRAIN_CASE count=1 completion=1 retry=1 error=0 intent=4294967295
+m3-vq-drain-20261002/load6/guest.log,798,field,count,1
+m3-vq-drain-20261002/load6/guest.log,798,field,completion,1
+m3-vq-drain-20261002/load6/guest.log,798,field,retry,1
+m3-vq-drain-20261002/load6/guest.log,798,field,error,0
+m3-vq-drain-20261002/load6/guest.log,798,field,intent,4294967295
+m3-vq-drain-20261002/load6/guest.log,800,observation,text,M3_DRAIN_CASE count=2 completion=0 retry=0 error=0 intent=1
+m3-vq-drain-20261002/load6/guest.log,800,field,count,2
+m3-vq-drain-20261002/load6/guest.log,800,field,completion,0
+m3-vq-drain-20261002/load6/guest.log,800,field,retry,0
+m3-vq-drain-20261002/load6/guest.log,800,field,error,0
+m3-vq-drain-20261002/load6/guest.log,800,field,intent,1
+m3-vq-drain-20261002/load6/guest.log,802,observation,text,M3_DRAIN_CASE count=2 completion=0 retry=1 error=0 intent=4294967295
+m3-vq-drain-20261002/load6/guest.log,802,field,count,2
+m3-vq-drain-20261002/load6/guest.log,802,field,completion,0
+m3-vq-drain-20261002/load6/guest.log,802,field,retry,1
+m3-vq-drain-20261002/load6/guest.log,802,field,error,0
+m3-vq-drain-20261002/load6/guest.log,802,field,intent,4294967295
+m3-vq-drain-20261002/load6/guest.log,804,observation,text,M3_DRAIN_CASE count=2 completion=1 retry=0 error=0 intent=1
+m3-vq-drain-20261002/load6/guest.log,804,field,count,2
+m3-vq-drain-20261002/load6/guest.log,804,field,completion,1
+m3-vq-drain-20261002/load6/guest.log,804,field,retry,0
+m3-vq-drain-20261002/load6/guest.log,804,field,error,0
+m3-vq-drain-20261002/load6/guest.log,804,field,intent,1
+m3-vq-drain-20261002/load6/guest.log,806,observation,text,M3_DRAIN_CASE count=2 completion=1 retry=1 error=0 intent=4294967295
+m3-vq-drain-20261002/load6/guest.log,806,field,count,2
+m3-vq-drain-20261002/load6/guest.log,806,field,completion,1
+m3-vq-drain-20261002/load6/guest.log,806,field,retry,1
+m3-vq-drain-20261002/load6/guest.log,806,field,error,0
+m3-vq-drain-20261002/load6/guest.log,806,field,intent,4294967295
+m3-vq-drain-20261002/load6/guest.log,808,observation,text,M3_DRAIN_CASE count=3 completion=0 retry=0 error=0 intent=1
+m3-vq-drain-20261002/load6/guest.log,808,field,count,3
+m3-vq-drain-20261002/load6/guest.log,808,field,completion,0
+m3-vq-drain-20261002/load6/guest.log,808,field,retry,0
+m3-vq-drain-20261002/load6/guest.log,808,field,error,0
+m3-vq-drain-20261002/load6/guest.log,808,field,intent,1
+m3-vq-drain-20261002/load6/guest.log,810,observation,text,M3_DRAIN_CASE count=3 completion=0 retry=1 error=0 intent=4294967295
+m3-vq-drain-20261002/load6/guest.log,810,field,count,3
+m3-vq-drain-20261002/load6/guest.log,810,field,completion,0
+m3-vq-drain-20261002/load6/guest.log,810,field,retry,1
+m3-vq-drain-20261002/load6/guest.log,810,field,error,0
+m3-vq-drain-20261002/load6/guest.log,810,field,intent,4294967295
+m3-vq-drain-20261002/load6/guest.log,812,observation,text,M3_DRAIN_CASE count=3 completion=1 retry=0 error=0 intent=1
+m3-vq-drain-20261002/load6/guest.log,812,field,count,3
+m3-vq-drain-20261002/load6/guest.log,812,field,completion,1
+m3-vq-drain-20261002/load6/guest.log,812,field,retry,0
+m3-vq-drain-20261002/load6/guest.log,812,field,error,0
+m3-vq-drain-20261002/load6/guest.log,812,field,intent,1
+m3-vq-drain-20261002/load6/guest.log,814,observation,text,M3_DRAIN_CASE count=3 completion=1 retry=1 error=0 intent=4294967295
+m3-vq-drain-20261002/load6/guest.log,814,field,count,3
+m3-vq-drain-20261002/load6/guest.log,814,field,completion,1
+m3-vq-drain-20261002/load6/guest.log,814,field,retry,1
+m3-vq-drain-20261002/load6/guest.log,814,field,error,0
+m3-vq-drain-20261002/load6/guest.log,814,field,intent,4294967295
+m3-vq-drain-20261002/load6/guest.log,816,observation,text,M3_DRAIN_PROVIDER_PASS
+m3-vq-drain-20261002/live2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00199-gaaf9b2265c6b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT_DYNAMIC Fri Oct  2 00:14:32 UTC 2026"
+m3-vq-drain-20261002/live2/guest.log,860,observation,text,M3_SCSI_PASS
+m3-vq-drain-20261002/load3/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00197-g860ca4a0b403 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT_DYNAMIC Thu Oct  1 23:52:29 UTC 2026"
+m3-vq-drain-20261002/load3/guest.log,1034,observation,text,processed 90 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 5 mark_read 0
+m3-vq-drain-20261002/load5/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00197-g860ca4a0b403 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT_DYNAMIC Thu Oct  1 23:52:29 UTC 2026"
+m3-vq-drain-20261002/load/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00197-g860ca4a0b403 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT_DYNAMIC Thu Oct  1 23:52:29 UTC 2026"
+m3-vq-drain-20261002/load/guest.log,784,observation,text,libbpf: Error loading ELF section .BTF.ext: -EINVAL. Ignored and continue.
+m3-vq-drain-20261002/live1/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00199-gaaf9b2265c6b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT_DYNAMIC Fri Oct  2 00:14:32 UTC 2026"
+m3-vq-drain-20261002/live1/guest.log,834,observation,text,M3_SCSI_PASS
+m3-vq-drain-20261002/load2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00197-g860ca4a0b403 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT_DYNAMIC Thu Oct  1 23:52:29 UTC 2026"
+m3-vq-drain-20261002/load2/guest.log,954,observation,text,processed 59 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+m3-vq-drain-20261002/image-build.log,116,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#9)

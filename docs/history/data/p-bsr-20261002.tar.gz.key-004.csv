@@ -1,0 +1,29 @@
+member,line_in_preview,record,key,value
+p-bsr-20261002/whole-tree-18-with-btf/clusters.tsv,0,json,small_rows[1].components,35
+p-bsr-20261002/whole-tree-18-with-btf/clusters.tsv,0,json,small_rows[2].stop_reason,bpf_call_abi
+p-bsr-20261002/whole-tree-18-with-btf/clusters.tsv,0,json,small_rows[2].components,26
+p-bsr-20261002/whole-tree-18-with-btf/clusters.tsv,0,json,small_rows[3].stop_reason,unmapped_inline_asm
+p-bsr-20261002/whole-tree-18-with-btf/clusters.tsv,0,json,small_rows[3].components,21
+p-bsr-20261002/whole-tree-18-with-btf/clusters.tsv,0,json,small_rows[4].stop_reason,builtin_memcpy
+p-bsr-20261002/whole-tree-18-with-btf/clusters.tsv,0,json,small_rows[4].components,3
+p-bsr-20261002/whole-tree-18-with-btf/clusters.tsv,0,json,small_rows[5].stop_reason,bpf_return_abi
+p-bsr-20261002/whole-tree-18-with-btf/clusters.tsv,0,json,small_rows[5].components,1
+p-bsr-20261002/kvm/summary.txt,1,observation,text,KFIFO_BSR_EXEC_PASS cases=12
+p-bsr-20261002/kvm/summary.txt,1,field,cases,12
+p-bsr-20261002/kvm/summary.txt,3,observation,text,qemu_status=1
+p-bsr-20261002/kvm/summary.txt,3,field,qemu_status,1
+p-bsr-20261002/kvm/console.log,14,observation,text,KFIFO_BSR_EXEC_PASS cases=12
+p-bsr-20261002/kvm/console.log,14,field,cases,12
+p-bsr-20261002/kvm/identity.txt,1,observation,text,0870cd80d1549ef532b569cd56f766138b176ae59986bcb6f8966e839eb1e539  /workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+p-bsr-20261002/kvm/identity.txt,2,observation,text,2f03597d5846895fdbbd99dc32548b2f20a140dbec7dfad951b9fabfe858327b  /workspaces/repository/results/p-bsr-20261002/kfifo-init-lowered.ll
+p-bsr-20261002/kvm/identity.txt,3,observation,text,fc668727bd76ae026559048928548bb0b7b06ac21764445b6dccaa84480f3db7  /workspaces/repository/results/p-bsr-20261002/kvm/final.ll
+p-bsr-20261002/kvm/identity.txt,4,observation,text,248559237291f598f805bfa6674ed4470e692298650c385277027db7bafde39a  /workspaces/repository/results/p-bsr-20261002/kvm/root/opt/kfifo/init.bpf.o
+p-bsr-20261002/kfifo-init-lowered-18-codegen.log,1,observation,text,LLVM ERROR: unimplemented opcode: 192
+p-bsr-20261002/kfifo-init-lowered-18-codegen.log,4,observation,text,0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj results/p-bsr-20261002/kfifo-init-lowered-18.ll -o results/p-bsr-20261002/kfifo-init-lowered-18.o
+p-bsr-20261002/kfifo-init-lowered-18-codegen.log,4,field,mtriple,bpf
+p-bsr-20261002/kfifo-init-lowered-18-codegen.log,4,field,mcpu,v3
+p-bsr-20261002/kfifo-init-lowered-18-codegen.log,4,field,filetype,obj
+p-bsr-20261002/kfifo-init-lowered-18-codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module 'results/p-bsr-20261002/kfifo-init-lowered-18.ll'.
+p-bsr-20261002/kfifo-init-lowered-18-codegen.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@__kfifo_init'
+p-bsr-20261002/kfifo-init-baseline-codegen.log,1,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 980890"
+p-bsr-20261002/kfifo-init-baseline-codegen.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name

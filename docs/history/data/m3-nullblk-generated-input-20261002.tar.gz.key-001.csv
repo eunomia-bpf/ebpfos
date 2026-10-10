@@ -1,0 +1,103 @@
+member,line_in_preview,record,key,value
+m3-nullblk-generated-input-20261002/build.log,1152,observation,text,CC      block/blk-timeout.o
+m3-nullblk-generated-input-20261002/build.log,1260,observation,text,CC      io_uring/timeout.o
+m3-nullblk-generated-input-20261002/build.log,1342,observation,text,CC      kernel/panic.o
+m3-nullblk-generated-input-20261002/build-targeted.log,439,observation,text,CC      net/9p/error.o
+m3-nullblk-generated-input-20261002/build-targeted.log,597,observation,text,CC      drivers/net/net_failover.o
+m3-nullblk-generated-input-20261002/build-targeted.log,1020,observation,text,make[4]: *** [/workspaces/repository/kernel/scripts/Makefile.vmlinux:100: vmlinux] Error 1
+m3-nullblk-generated-input-20261002/build-targeted.log,1022,observation,text,make[3]: *** [/workspaces/repository/kernel/Makefile:1359: vmlinux] Error 2
+m3-nullblk-generated-input-20261002/build-targeted.log,1023,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:370: __build_one_by_one] Error 2
+m3-nullblk-generated-input-20261002/build-targeted.log,1024,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+m3-nullblk-generated-input-20261002/build-targeted.log,1026,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+m3-nullblk-generated-input-20261002/kvm/qemu-exit-code.txt,1,observation,text,1
+m3-nullblk-generated-input-20261002/kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00213-gf22125085ecf (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #19 SMP PREEMPT_DYNAMIC Fri Oct  2 02:56:44 UTC 2026"
+m3-nullblk-generated-input-20261002/kvm/guest.log,800,observation,text,M3_NULL_DD_PASS phase=native bytes=1048576_each_direction
+m3-nullblk-generated-input-20261002/kvm/guest.log,800,field,phase,native
+m3-nullblk-generated-input-20261002/kvm/guest.log,800,field,bytes,1048576_each_direction
+m3-nullblk-generated-input-20261002/kvm/guest.log,816,observation,text,M3_NULL_DD_PASS phase=fault_fallback bytes=1048576_each_direction
+m3-nullblk-generated-input-20261002/kvm/guest.log,816,field,phase,fault_fallback
+m3-nullblk-generated-input-20261002/kvm/guest.log,816,field,bytes,1048576_each_direction
+m3-nullblk-generated-input-20261002/kvm/guest.log,818,observation,text,M3_MQ_FAULT_FALLBACK_PASS faults=1 linux_entries=22
+m3-nullblk-generated-input-20261002/kvm/guest.log,818,field,faults,1
+m3-nullblk-generated-input-20261002/kvm/guest.log,818,field,linux_entries,22
+m3-nullblk-generated-input-20261002/kvm/guest.log,820,observation,text,M3_NULL_STOCK_VERIFIER_PASS provider_fd=6
+m3-nullblk-generated-input-20261002/kvm/guest.log,820,field,provider_fd,6
+m3-nullblk-generated-input-20261002/kvm/guest.log,834,observation,text,M3_NULL_DD_PASS phase=source_component bytes=1048576_each_direction
+m3-nullblk-generated-input-20261002/kvm/guest.log,834,field,phase,source_component
+m3-nullblk-generated-input-20261002/kvm/guest.log,834,field,bytes,1048576_each_direction
+m3-nullblk-generated-input-20261002/kvm/guest.log,836,observation,text,M3_NULL_SOURCE_TAKEOVER_PASS component_entri[    1.903381] busybox (98) used greatest stack depth: 12848 bytes left
+m3-nullblk-generated-input-20261002/kvm/guest.log,850,observation,text,M3_NULL_DD_PASS phase=return_native bytes=1048576_each_direction
+m3-nullblk-generated-input-20261002/kvm/guest.log,850,field,phase,return_native
+m3-nullblk-generated-input-20261002/kvm/guest.log,850,field,bytes,1048576_each_direction
+m3-nullblk-generated-input-20261002/kvm/guest.log,862,observation,text,M3_NULL_DD_PASS phase=detached bytes=1048576_each_direction
+m3-nullblk-generated-input-20261002/kvm/guest.log,862,field,phase,detached
+m3-nullblk-generated-input-20261002/kvm/guest.log,862,field,bytes,1048576_each_direction
+m3-nullblk-generated-input-20261002/kvm/guest.log,864,observation,text,M3_NULL_ROUTE_NATIVE_PASS
+m3-nullblk-generated-input-20261002/kvm/guest.log,866,observation,text,M3_NULL_NATIVE_PASS
+m3-nullblk-generated-input-20261002/kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/m3-nullblk-x86_64/arch/x86/boot/bzImage
+m3-nullblk-generated-input-20261002/kvm/command.txt,1,field,image,/workspaces/repository/.build/m3-nullblk-x86_64/arch/x86/boot/bzImage
+m3-nullblk-generated-input-20261002/kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/m3-nullblk-x86_64
+m3-nullblk-generated-input-20261002/kvm/command.txt,2,field,build,/workspaces/repository/.build/m3-nullblk-x86_64
+m3-nullblk-generated-input-20261002/rebuild.log,131,observation,text,CC      kernel/panic.o
+m3-nullblk-generated-input-20261002/rebuild.log,1041,observation,text,CC      block/blk-timeout.o
+m3-nullblk-generated-input-20261002/rebuild.log,1084,observation,text,CC      io_uring/timeout.o
+m3-nullblk-generated-input-20261002/rebuild.log,2548,observation,text,CC      net/9p/error.o
+m3-nullblk-generated-input-20261002/rebuild.log,2627,observation,text,CC      drivers/net/net_failover.o
+m3-nullblk-generated-input-20261002/rebuild.log,3078,observation,text,CC      arch/x86/boot/compressed/error.o
+m3-nullblk-generated-input-20261002/rebuild.log,3109,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#19)
+m3-nullblk-generated-input-20261002/rebuild.log,3136,observation,text,"ERROR: modpost: ""configfs_unregister_subsystem"" [drivers/block/null_blk/null_blk.ko] undefined!"
+m3-nullblk-generated-input-20261002/rebuild.log,3137,observation,text,"ERROR: modpost: ""configfs_register_subsystem"" [drivers/block/null_blk/null_blk.ko] undefined!"
+m3-nullblk-generated-input-20261002/rebuild.log,3138,observation,text,"ERROR: modpost: ""config_group_init_type_name"" [drivers/block/null_blk/null_blk.ko] undefined!"
+m3-nullblk-generated-input-20261002/rebuild.log,3139,observation,text,"ERROR: modpost: ""config_item_put"" [drivers/block/null_blk/null_blk.ko] undefined!"
+m3-nullblk-generated-input-20261002/rebuild.log,3140,observation,text,"ERROR: modpost: ""config_group_init"" [drivers/block/null_blk/null_blk.ko] undefined!"
+m3-nullblk-generated-input-20261002/rebuild.log,3141,observation,text,make[4]: *** [/workspaces/repository/kernel/scripts/Makefile.modpost:147: Module.symvers] Error 1
+m3-nullblk-generated-input-20261002/rebuild.log,3142,observation,text,make[3]: *** [/workspaces/repository/kernel/Makefile:2145: single_modules] Error 2
+m3-nullblk-generated-input-20261002/rebuild.log,3143,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:370: __build_one_by_one] Error 2
+m3-nullblk-generated-input-20261002/rebuild.log,3144,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+m3-nullblk-generated-input-20261002/rebuild.log,3146,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/qemu-exit-code.txt,1,observation,text,1
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00213-gf22125085ecf (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #19 SMP PREEMPT_DYNAMIC Fri Oct  2 02:56:44 UTC 2026"
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,798,observation,text,M3_NULL_DD_PASS phase=native bytes=1048576_each_direction
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,798,field,phase,native
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,798,field,bytes,1048576_each_direction
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,812,observation,text,M3_NULL_DD_PASS phase=fault_fallback bytes=1048576_each_direction
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,812,field,phase,fault_fallback
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,812,field,bytes,1048576_each_direction
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,814,observation,text,M3_MQ_FAULT_FALLBACK_PASS faults=1 linux_entries=22
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,814,field,faults,1
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,814,field,linux_entries,22
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,816,observation,text,M3_NULL_STOCK_VERIFIER_PASS provider_fd=6
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,816,field,provider_fd,6
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,830,observation,text,M3_NULL_DD_PASS phase=source_component bytes=1048576_each_direction
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,830,field,phase,source_component
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,830,field,bytes,1048576_each_direction
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,832,observation,text,M3_NULL_SOURCE_TAKEOVER_PASS component_entries=11 linux_entries=22
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,832,field,component_entries,11
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,832,field,linux_entries,22
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,844,observation,text,M3_NULL_DD_PASS phase=return_native bytes=1048576_each_direction
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,844,field,phase,return_native
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,844,field,bytes,1048576_each_direction
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,860,observation,text,PASS phase=detached bytes=1048576_each_direction
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,860,field,phase,detached
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,860,field,bytes,1048576_each_direction
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,862,observation,text,M3_NULL_ROUTE_NATIVE_PASS
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/guest.log,864,observation,text,M3_NULL_NATIVE_PASS
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/batch-command.json,0,json,argv.length,2
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/batch-command.json,0,json,argv[0],sh
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/batch-command.json,0,json,argv[1],/workspaces/repository/experiments/modules/null_blk/run-native-kvm.sh
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/batch-command.json,0,json,env.M3_SOURCE_PROVIDER,1
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/batch-command.json,0,json,env.M3_BUILD,{build}
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/batch-command.json,0,json,env.M3_RUN,{run}/null_blk-kvm
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/m3-nullblk-x86_64/arch/x86/boot/bzImage
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/command.txt,1,field,image,/workspaces/repository/.build/m3-nullblk-x86_64/arch/x86/boot/bzImage
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/m3-nullblk-x86_64
+m3-nullblk-generated-input-20261002/batch/null_blk-kvm/command.txt,2,field,build,/workspaces/repository/.build/m3-nullblk-x86_64
+m3-nullblk-generated-input-20261002/nullblk-module.log,9,observation,text,"ERROR: modpost: ""configfs_unregister_subsystem"" [drivers/block/null_blk/null_blk.ko] undefined!"
+m3-nullblk-generated-input-20261002/nullblk-module.log,10,observation,text,"ERROR: modpost: ""configfs_register_subsystem"" [drivers/block/null_blk/null_blk.ko] undefined!"
+m3-nullblk-generated-input-20261002/nullblk-module.log,11,observation,text,"ERROR: modpost: ""config_group_init_type_name"" [drivers/block/null_blk/null_blk.ko] undefined!"
+m3-nullblk-generated-input-20261002/nullblk-module.log,12,observation,text,"ERROR: modpost: ""config_item_put"" [drivers/block/null_blk/null_blk.ko] undefined!"
+m3-nullblk-generated-input-20261002/nullblk-module.log,13,observation,text,"ERROR: modpost: ""config_group_init"" [drivers/block/null_blk/null_blk.ko] undefined!"
+m3-nullblk-generated-input-20261002/nullblk-module.log,14,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.modpost:147: Module.symvers] Error 1
+m3-nullblk-generated-input-20261002/nullblk-module.log,15,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2145: single_modules] Error 2
+m3-nullblk-generated-input-20261002/nullblk-module.log,16,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+m3-nullblk-generated-input-20261002/nullblk-module.log,18,observation,text,make: *** [Makefile:248: __sub-make] Error 2
