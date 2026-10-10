@@ -2,7 +2,7 @@
 
 Recorded 2026-10-10 from `results/proto-bpf-loop-paired-odd-placement-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf loop paired odd placement 20261010. The commands, tables and diagnostics below define the recoverable scope.
+This completed KVM fixture compares an odd initial visit with an odd final visit around a two-visit countdown loop, using captured wide counts and guarded bounds 31/32/33. All recorded loads admit and the admitted native/BPF outputs match the independent bounded oracle. Moving the odd visit first raises processed verifier work in these compiled forms; emitted branch, register and address details also change, so this does not isolate a single pruning cause. The CSV preserves parameters, stock statistics, code/stack observations and oracle scope. It supplies no Linux work cap, full-image gain or general transformation proof.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 
