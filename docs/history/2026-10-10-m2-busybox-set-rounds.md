@@ -12216,3 +12216,35 @@ join; current-source `162136` admission/closure is pending. The next prepared
 cutoffs after SC archive/audit are its publication record 17:33:05,
 fault-bounds 17:37:53 and numeric-inputs 17:41:57 UTC. Documented extraction
 and tool-consumer holds remain; active WK inputs are retained.
+
+## Published raw retired and local-storage records prepared — 2026-10-10 17:43 UTC
+
+| Rule | Functions newly admitted | Differential test / saved evidence |
+| --- | --- | --- |
+| Retire pushed raw after each actual age cutoff | 0; data maintenance | [SC write publication/key CSV](data/sc-core-write-provenance-20261009.commit.json.md), [fault-bounds load-only CSV](data/p-fault-bounds-20261009.tar.gz.md), [numeric-input source/schema CSV](data/v-numeric-address-inputs-20261009.tar.gz.md): all raw removed after every companion was pushed and indexed |
+| Complete optimized debug address declarations use native allocation/type storage proof | 0 credited | [Local-storage analysis/comparison CSV](data/sc-optimized-local-storage-20261009.tar.gz.md): prior host control fails, repaired controls pass; stock admission and native/BPF differential not executed in this record |
+| Join WK current-source early stock feedback | 0 selected own-body successes; full run pending | [WK feedback/CSV](wk-runs/wk-20261010T162136Z-early-gains.md): missing dependencies, named rejections and entry-limit stop distinguished; completed canonical/replay join retained |
+
+SC publication retirement was pushed in `f5ee238ff`, fault-bounds retirement
+in `6bef6ccfb`, numeric-input retirement in `ddba5df32`. The local-storage
+report, saved compiler source, host attempts and existing debug-description
+lesson recurrence were pushed in `dc1e19177`; its auxiliary integrity and
+source-publication records in `b6a046a25`. Their INDEX links and scope were
+published in `cc7f0fa6a` and `0e10d5397`. The former report prose is preserved
+in CSV. Every companion is published, parseable and within the size limit;
+local analysis links resolve. No analysis or extract size is restated here.
+
+Local-storage raw remains pending actual cutoffs: archive 17:50:28 UTC,
+audit 17:50:29, publication 17:52:06. Its per-function attribution is an
+effect-description improvement, not admission credit. Writer expansions and
+remaining CORE uncertainty are retained; no field set closes. The first
+attempt failed before opt because its plugin build had not completed; later
+passing host controls remain separate. The saved assembly ELF differs from
+canonical native vmlinux, and that limitation is preserved.
+
+At the final age check, no uncovered aged run or eligible unheld raw remained.
+Documented extraction/tool-consumer holds and active WK inputs are retained.
+M2 launched no compiler, verifier or guest, copied no canonical IR/BTF/image,
+and created no new execution run. CORE/STATUS keep canonical `132432` and
+completed prior-plugin replay `155611`; the early-feedback link was pushed
+in `0db5e1698`. All-eBPF boot/BusyBox remains untested.
