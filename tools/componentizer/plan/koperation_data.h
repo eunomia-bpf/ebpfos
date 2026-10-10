@@ -459,7 +459,7 @@ struct AtomicRecipe { StringRef name, meaning, assembly; };
 inline void emitPointerTagBtfBinding(raw_ostream &out);
 inline void emitCoreBtfBindings(StringRef directory) {
   static const StringRef operations[] = {
-      "xadd64", "atomic64", "atomic32", "bit64", "compiler_barrier",
+      "xadd64", "atomic64", "atomic32", "bit64", "local_bit64_carry", "compiler_barrier",
       "tzcnt64", "load32", "current_task", "cmp_mask", "local_add32", "local_add64",
       "local_cmpxchg32", "local_cmpxchg64"};
   std::string text;
@@ -531,15 +531,17 @@ inline void emitBits(StringRef directory) {
     {"reset", "old=atomic_bit_reset_u64(base,index)", "lock btrq %rsi, (%rdi)\nsetc %al\nmovzbl %al, %eax\nxor %edx, %edx\nxor %ecx, %ecx"},
     {"reset_nolock", "non_atomic_bit_reset_u64(base,index)", "btrq %rsi, (%rdi)\nxor %eax, %eax\nxor %edx, %edx\nxor %ecx, %ecx"},
     {"set_nolock", "non_atomic_bit_set_u64(base,index)", "btsq %rsi, (%rdi)\nxor %eax, %eax\nxor %edx, %edx\nxor %ecx, %ecx"},
+    {"reset_nolock_carry", "old=non_atomic_bit_reset_u64(base,index)", "btrq %rsi, (%rdi)\nsetc %al\nmovzbl %al, %eax\nxor %edx, %edx\nxor %ecx, %ecx\nxor %r8d, %r8d"},
+    {"set_nolock_carry", "old=non_atomic_bit_set_u64(base,index)", "btsq %rsi, (%rdi)\nsetc %al\nmovzbl %al, %eax\nxor %edx, %edx\nxor %ecx, %ecx\nxor %r8d, %r8d"},
   };
   std::string text=banner(); raw_string_ostream out(text);
   out << "enum ebpfos_kop_bit64_op {\n";
   for (unsigned i=0;i<std::size(rows);++i) out << "\tEBPFOS_KOP_BIT64_" << rows[i].name.upper() << " = " << i+1 << ",\n";
-  out << "};\nstruct ebpfos_kop_bit64_spec {\n\tu8 op;\n\tu8 native_len;\n\tu8 native[15];\n\tu8 semantic_sha256[SHA256_DIGEST_SIZE];\n};\nstatic const struct ebpfos_kop_bit64_spec ebpfos_kop_bit64_specs[] = {\n";
+  out << "};\nstruct ebpfos_kop_bit64_spec {\n\tu8 op;\n\tu8 native_len;\n\tu8 native[17];\n\tu8 semantic_sha256[SHA256_DIGEST_SIZE];\n};\nstatic const struct ebpfos_kop_bit64_spec ebpfos_kop_bit64_specs[] = {\n";
   for (unsigned i=0;i<std::size(rows);++i) {
     std::string semantic="kop-bit64-v1:"+rows[i].name.str()+":"+rows[i].meaning.str();
     auto native=nativeBytes(rows[i].assembly);
-    if (native.size()>15) report_fatal_error("bit native exceeds descriptor");
+    if (native.size()>17) report_fatal_error("bit native exceeds descriptor");
     out << "\t/* " << semantic << " */\n\t{\n\t\t.op = " << i+1 << ", .native_len = " << native.size()
         << ",\n\t\t.native = { " << cBytes(native) << " },\n\t\t.semantic_sha256 = { " << cBytes(digest(semantic)) << " },\n\t},\n";
   }

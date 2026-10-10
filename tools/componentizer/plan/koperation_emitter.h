@@ -128,13 +128,14 @@ inline Value *emitLockedBit64(IRBuilder<> &builder, unsigned btfId,
       {selected, bit}, 64, true, 8, true);
 }
 
-// Bit64 recipes 4/5 perform one unlocked BTR/BTS. Their scalar result is
-// zero, not CF; only callers without a source flag output may use them.
+// Bit64 recipes 4/5 perform one unlocked BTR/BTS and return zero. Recipes
+// 6/7 return CF and require the separately bound local_bit64_carry descriptor.
 inline Value *emitLocalBit64(IRBuilder<> &builder, unsigned btfId,
-                             Value *memory, Value *index, bool reset) {
+                             Value *memory, Value *index, bool reset,
+                             bool carry=false) {
   auto [selected, bit] = bit64Word(builder, memory, index);
   return emitKoperation(builder, btfId,
-      (uint64_t(btfId) << 8) | (reset ? 4 : 5),
+      (uint64_t(btfId) << 8) | (carry?(reset?6:7):(reset?4:5)),
       {selected, bit}, 64, true, 8, true);
 }
 

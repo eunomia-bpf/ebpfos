@@ -22,11 +22,12 @@ struct BoundBitUpdate {
 // and cannot publish that address. Share this decoding with the escape check.
 static std::optional<BoundBitUpdate> decodeBitUpdate(CallBase *call,InlineAsm *assembly,
                                                     bool requireMemoryClobber=true) {
-  if (!isa<CallInst>(call) || !assembly->hasSideEffects() || assembly->canThrow() ||
+  if (!isa<CallInst>(call) || assembly->canThrow() ||
       assembly->getDialect()!=InlineAsm::AD_ATT || call->getNumOperandBundles()) return {};
   InlineBindings binding;
   if (!binding.bind(*call,*assembly) ||
-      (requireMemoryClobber && !binding.memoryClobber)) return {};
+      (requireMemoryClobber && !binding.memoryClobber) ||
+      (!assembly->hasSideEffects() && !binding.memoryClobber)) return {};
   for (unsigned output=0;output<binding.abi.outputs.size();++output) {
     auto flag=binding.abi.conditionOutputs.find(output);
     if (flag==binding.abi.conditionOutputs.end() ||
@@ -77,14 +78,16 @@ static std::optional<BoundBitUpdate> decodeBitUpdate(CallBase *call,InlineAsm *a
   return BoundBitUpdate{std::move(binding),set,clear,bits,memory,index,
       encoded.isImm()?unsigned(encoded.getImm()&(bits-1)):0};
 }
-// A shared unlocked update is one local instruction. The existing bit64
-// recipes 4/5 retain that effect but return no old bit; flag outputs require
-// the private-storage lowering below or another effect contract.
+// Shared unlocked updates remain one instruction. The original bit64
+// recipes 4/5 return zero; the separate carry descriptor returns the old bit.
+// Binding that descriptor by name prevents an old image from receiving an
+// unsupported recipe merely because its original bit64 ABI matches.
 static bool liftLocalMemoryBitUpdate(CallBase *call,InlineAsm *assembly) {
-  if (!call->getType()->isVoidTy()) return false;
   auto decoded=decodeBitUpdate(call,assembly,false);
   if (!decoded || decoded->bits!=64 || !(decoded->set || decoded->clear)) return false;
-  unsigned descriptor=koperation_data::descriptorId(*call->getModule(),"bit64");
+  bool flags=!decoded->binding.abi.outputs.empty();
+  unsigned descriptor=koperation_data::descriptorId(*call->getModule(),
+      flags?"local_bit64_carry":"bit64");
   if (!descriptor) return false;
   Value *memory=decoded->memory;
   bool scalarMemory=false;
@@ -101,8 +104,18 @@ static bool liftLocalMemoryBitUpdate(CallBase *call,InlineAsm *assembly) {
   auto *barrier=InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true);
   if (decoded->binding.memoryClobber) builder.CreateCall(barrier);
   Value *index=decoded->index?decoded->index:builder.getInt64(decoded->immediateBit);
-  koperation_data::emitLocalBit64(builder,descriptor,memory,index,decoded->clear);
+  Value *old=koperation_data::emitLocalBit64(builder,descriptor,memory,index,
+                                           decoded->clear,flags);
+  Value *result=call->getType()->isStructTy()?PoisonValue::get(call->getType()):nullptr;
+  for (unsigned i=0;i<decoded->binding.abi.outputs.size();++i) {
+    Value *carry=builder.CreateTrunc(old,builder.getInt1Ty());
+    Value *flag=decoded->binding.abi.conditionOutputs.at(i)==2?carry:builder.CreateNot(carry);
+    Type *type=call->getType()->isStructTy()?call->getType()->getStructElementType(i):call->getType();
+    flag=builder.CreateZExtOrTrunc(flag,type);
+    result=call->getType()->isStructTy()?builder.CreateInsertValue(result,flag,i):flag;
+  }
   if (decoded->binding.memoryClobber) builder.CreateCall(barrier);
+  if (result) call->replaceAllUsesWith(result);
   call->eraseFromParent();return true;
 }
 // Volatile address operands conservatively count as capture in LLVM. The

@@ -13,6 +13,34 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_shared_bit64_carry_requires_its_own_descriptor(self):
+        for opcode,recipe in (('bts',7),('btr',6)):
+            for index in ('$3','$$255'):
+                for volatile in (' sideeffect',''):
+                    source=f'''define {{i8,i8}} @update(ptr %memory,i64 %index) {{
+%r=call {{i8,i8}} asm{volatile} "{opcode}q {index},$2", "={{@ccc}},={{@ccnc}},*m,{'Ir,' if index=='$3' else ''}~{{memory}},~{{flags}}"(ptr elementtype(i64) %memory{',i64 %index' if index=='$3' else ''})
+ret {{i8,i8}} %r
+}}
+!ebpfos.koperation.bindings = !{{!0}}
+!0 = !{{!"local_bit64_carry",i32 101}}
+'''
+                    lifted,_=self.lower(source)
+                    self.assertNotIn('"'+opcode+'q',lifted)
+                    self.assertIn(f'.byte 0xb7,0x3{recipe},',lifted)
+                    self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+                    self.assertIn('xor i8',lifted)
+                    self.assertIn('!{i32 0, i32 8, i1 true}',lifted)
+                    for control in (source.replace('local_bit64_carry','bit64'),
+                                    source.replace('i32 101','i32 0'),
+                                    source.replace('elementtype(i64)','elementtype(ptr)'),
+                                    source.replace('{@ccnc}','{@ccz}'),
+                                    source.replace(opcode+'q','btcq'),
+                                    source.replace(opcode+'q','lock '+opcode+'q'),
+                                    source.replace('asm'+volatile,'asm'+volatile+' unwind')):
+                        kept,_=self.lower(control)
+                        self.assertNotIn('!ebpfos.koperation.func !',kept)
+                        self.assertIn('asm',kept)
+
     def test_protected_prefetch_keeps_cmp_carry_and_checks_section_recovery(self):
         body=r'''define i64 @hint(ptr %address,i64 %a,i64 %b) {
 %v=call i64 asm sideeffect "cmpq $2,$0;1:prefetcht0 ($1);2:adcq $2,$0\0A.pushsection __ex_table, \22a\22\0A.balign 4\0A.long 1b-.\0A.long 2b-.\0A.long 1\0A.popsection", "=r,r,r,0,~{flags},~{memory}"(ptr %address,i64 %b,i64 %a)

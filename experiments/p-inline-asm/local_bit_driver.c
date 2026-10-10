@@ -14,18 +14,35 @@ struct packed_words unaligned SEC(".bss.unaligned");
 
 /* Shared storage, no source alignment access in this helper. Register bit
  * offsets span words; immediate 255 wraps within the base word. */
-static __attribute__((noinline)) void update(unsigned long *memory,long index,
+static __attribute__((noinline)) unsigned update(unsigned long *memory,long index,
                                             unsigned clear) {
+#ifdef LOCAL_BITS_CARRY_DRIVER
+ unsigned cf,ncf,result;
+ if(clear)asm volatile("btrq %3,%2" : "=@ccc"(cf),"=@ccnc"(ncf) : "m"(*memory),"r"(index) : "memory");
+ else asm("btsq %3,%2" : "=@ccc"(cf),"=@ccnc"(ncf) : "m"(*memory),"r"(index) : "memory");
+ result=cf|(ncf<<1);
+ asm volatile("btsq $255,%2" : "=@ccc"(cf),"=@ccnc"(ncf),"+m"(*memory));
+ result|=(cf|(ncf<<1))<<2;
+ asm volatile("btrq $255,%2" : "=@ccc"(cf),"=@ccnc"(ncf),"+m"(*memory));
+ result|=(cf|(ncf<<1))<<4;
+#else
  if(clear)asm volatile("btrq %1,%0" : "+m"(*memory) : "r"(index) : "memory");
  else asm volatile("btsq %1,%0" : "+m"(*memory) : "r"(index) : "memory");
  asm volatile("btsq $255,%0" : "+m"(*memory));
  asm volatile("btrq $255,%0" : "+m"(*memory));
+ unsigned result=0;
+#endif
  asm volatile("btsq $31,%0" : "+m"(*memory) : : "memory");
+ return result;
 }
 #ifdef LOCAL_BITS_BOUNDS_DRIVER
 unsigned long too_short SEC(".bss.too_short");
 SEC("syscall") int write_closure_driver(const struct request *request) {
+#ifdef LOCAL_BITS_CARRY_DRIVER
+ unsigned old;asm volatile("btrq %2,%1" : "=@ccc"(old) : "m"(too_short),"r"(256UL) : "memory");return old;
+#else
  asm volatile("btrq %1,%0" : "+m"(too_short) : "r"(256UL));return 0;
+#endif
 }
 #else
 SEC("syscall") int write_closure_driver(const struct request *request) {
@@ -52,9 +69,14 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  }
  unsigned target=base+(index>>6),bit=(unsigned)index&63;
  unsigned long mask=1UL<<bit;
+ unsigned carry=(expected[target]>>bit)&1;
+ unsigned expected_flags=carry|((carry^1)<<1);
  if(clear)expected[target]&=~mask;else expected[target]|=mask;
+ carry=expected[base]>>63;
+ expected_flags|=(carry|((carry^1)<<1))<<2;
+ expected_flags|=1<<4;
  expected[base]=(expected[base]&~(1UL<<63))|(1UL<<31);
- update(packed?&unaligned.value[base]:&words[base],index,clear);
+ unsigned flags=update(packed?&unaligned.value[base]:&words[base],index,clear);
  unsigned untouched=unaligned.before!=0x57;unsigned long digest=0;
  _Pragma("unroll")
  for(unsigned i=0;i<7;++i)untouched|=unaligned.after[i]!=0xa9;
@@ -66,7 +88,10 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
   untouched|=observed!=expected[i] || other!=initial;
   digest^=observed*(i*17+1);
  }
- closure_answer.result=0;closure_answer.untouched=untouched;
+#ifdef LOCAL_BITS_CARRY_DRIVER
+ untouched|=flags!=expected_flags;
+#endif
+ closure_answer.result=flags;closure_answer.untouched=untouched;
  closure_answer.values[0]=index;closure_answer.values[1]=digest;
  closure_answer.values[2]=packed?unaligned.value[base]:words[base];
  closure_answer.values[3]=packed?unaligned.value[target]:words[target];
