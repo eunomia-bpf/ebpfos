@@ -28,6 +28,7 @@ The [entry-lifetimes review](history/2026-10-10-lessons-entry-lifetimes-followup
 
 ## Compilation and lifting
 
+- [A loaded numeric offset was mistaken for a pointer value](lessons/loaded-offset-versus-pointer-value.md) — Downstream address use did not distinguish scalar displacement from an independently known pointer base.
 - [Iterator exhaustion used the wrong branch direction](lessons/iterator-backedge-branch-polarity.md) — Select the exit condition from the actual true or false backedge.
 - [One undecoded native extent blocked a complete incoming-register proof](lessons/incomplete-native-caller-index.md) — An actual LKGS decoder gap retained unknown entry facts instead of treating missing native calls as absent.
 - [A linker-map address did not identify executable instructions](lessons/linker-map-data-as-code.md) — ELF symbol and section classification distinguished machine code from allocated data before native caller decoding.
