@@ -119,6 +119,7 @@ The [ports and entered-calls review](history/2026-10-10-lessons-ports-and-entere
 - [LLVM MC named full-width memory immediates differently](lessons/mc-full-width-memory-immediates.md) — An invented mi32 name missed actual ADD32mi/SUB32mi/OR32mi encodings.
 - [Empty assembly was counted as an unmapped machine instruction](lessons/empty-asm-preflight.md) — Correcting 49 excluded closures repaired the original global census.
 - [An empty compiler barrier was implemented as a runtime operation](lessons/compiler-barrier-runtime-call.md) — Preserve compile-time ordering without inventing a machine call.
+- [A source-unit cut omitted methods implemented in other source units](lessons/planner-local-cut-omitted-external-entries.md) — Operations-table methods required their actual external definitions and remaining dependencies.
 - [Whole closures hid local compiler progress](lessons/per-function-compilation.md) — Per-function units expose failures while complete callee closure remains a separate requirement.
 - [An agent translation loop changed the compilation problem](lessons/agent-rewriting-versus-unmodified-compilation.md) — A brief design proposal used per-component source rewriting and oracle coverage; the operator required generic compilation of unchanged Linux.
 - [Synthetic entry memory](lessons/synthetic-entry-memory.md) — NULL and bounded map inputs test a fixture contract, not the actual Linux object closure.
