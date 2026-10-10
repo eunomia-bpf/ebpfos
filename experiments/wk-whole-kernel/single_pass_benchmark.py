@@ -104,6 +104,8 @@ def pending(args, runner=None):
         # This boundary follows the completed baseline, with no live workers.
         # Adopt orchestration repairs without restarting that expensive run.
         # Explicitly transfer CACHE; a bare second import loses its snapshot.
+        # Reloading run does not refresh its already imported cache module.
+        importlib.reload(importlib.import_module('cache'))
         current = importlib.reload(importlib.import_module('run'))
         current.CACHE = run.CACHE
         try:

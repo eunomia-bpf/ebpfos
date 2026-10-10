@@ -12,6 +12,17 @@ On 2026-10-10 [6e34a786](https://github.com/eunomia-bpf/ebpfos/commit/6e34a786),
 
 The distinct [import-resolver mock lesson](mock-import-resolver-self-interference.md) records the first fixture's setup failure. That failure belongs to test construction, not to production state handoff or guest execution.
 
+The [cache-policy reload control and CSV](../history/wk-runs/wk-20261010T103220Z-cache-reload.md)
+reproduces a related boundary: reloading `run` leaves the already imported
+`cache` class identical to its old version. A real module-file update in the
+isolated fixture fails before repair. Reloading `cache` before `run` obtains
+the new class and preserves its explicitly limited 8,388,607-byte synthetic
+load observation and transferred runner state; all 27 cache/controller
+host tests pass. Raw: `results/wk-20261010T103220Z/cache-reload-control/`.
+The active replay is neither restarted nor hot-reloaded, so this control
+does not establish policy adoption or a faster clock inside that running
+measurement. The next completed-run handoff adopts the repaired reload.
+
 ## Root cause
 
 The running CLI and imported file had different module identities and therefore different global cache state.

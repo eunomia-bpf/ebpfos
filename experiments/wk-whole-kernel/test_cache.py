@@ -382,6 +382,39 @@ class Caching(unittest.TestCase):
         self.assertEqual(original.CACHE.run,measured)
         self.assertTrue((measured/'single-pass-timing.json.gz').exists())
 
+    def test_cli_reload_refreshes_cache_policy_before_new_runner(self):
+        import importlib
+        import single_pass_benchmark as benchmark
+        directory=self.root/'policy';directory.mkdir()
+        fixture=directory/'cache.py'
+        fixture.write_text('class Cache: pass\n')
+        current_source=Path(__file__).with_name('cache.py').read_text()
+        original=SimpleNamespace(__name__='__main__',CACHE=object())
+        fresh=SimpleNamespace(__name__='run',ROOT=self.root,CACHE=None)
+        real_reload=importlib.reload
+        with patch.dict(sys.modules), patch.object(sys,'path',[str(directory),*sys.path]):
+            sys.modules.pop('cache',None)
+            stale=importlib.import_module('cache').Cache
+            fixture.write_text(current_source)
+            def refresh(module):
+                if module.__name__=='cache':return real_reload(module)
+                self.assertEqual(module.__name__,'run')
+                return fresh
+            with patch.object(benchmark.importlib,'reload',side_effect=refresh):
+                benchmark.pending(SimpleNamespace(limit=1),original)
+            updated=importlib.import_module('cache').Cache
+            self.assertIsNot(updated,stale)
+            policy=updated(self.root/'fresh-cache',self.root/'fresh-run')
+            try:
+                payload={'json':json.dumps(dict(rc=1,errno=28,stage='load')).encode(),
+                         'verifier':b'x'*(8*1024*1024-1),'libbpf':b''}
+                policy.save_verdict('saturated',payload,{'run':'host fixture'})
+                record,saved=policy.read('saturated')
+                self.assertEqual(record['measurement_limit'],'verifier log capacity (ENOSPC)')
+                self.assertEqual(saved,payload)
+            finally:policy.close(False)
+        self.assertIs(original.CACHE,fresh.CACHE)
+
     def test_timing_fits_existing_full_page_without_dropping_causes(self):
         from single_pass_benchmark import timed_status
         lines=['# Whole-image batch','', 'compiled / own-body admitted / closure-complete', '',

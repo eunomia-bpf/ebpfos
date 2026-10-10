@@ -1,0 +1,13 @@
+scope,metric,value,unit,raw_source
+host cache-module reload control,before_tests,1,recorded value,cache-reload-control/result.json.gz
+host cache-module reload control,before_failures,1,recorded value,cache-reload-control/result.json.gz
+host cache-module reload control,after_tests,27,recorded value,cache-reload-control/result.json.gz
+host cache-module reload control,after_failures,0,recorded value,cache-reload-control/result.json.gz
+host cache-module reload control,cache_class_refreshed,True,recorded value,cache-reload-control/result.json.gz
+host cache-module reload control,limited_log_bytes,8388607,recorded value,cache-reload-control/result.json.gz
+host cache-module reload control,limited_payload_preserved,True,recorded value,cache-reload-control/result.json.gz
+host cache-module reload control,runner_state_transferred,True,recorded value,cache-reload-control/result.json.gz
+host cache-module reload control,active_replay_restarted,False,recorded value,cache-reload-control/result.json.gz
+host cache-module reload control,active_replay_hot_reloaded,False,recorded value,cache-reload-control/result.json.gz
+host cache-module reload control,new_compiler_calls,0,recorded value,cache-reload-control/result.json.gz
+host cache-module reload control,new_kvm_loads,0,recorded value,cache-reload-control/result.json.gz
