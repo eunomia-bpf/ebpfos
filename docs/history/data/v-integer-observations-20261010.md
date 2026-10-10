@@ -2,7 +2,7 @@
 
 Recorded 2026-10-10 from `results/v-integer-observations-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is v integer observations 20261010. The commands, tables and diagnostics below define the recoverable scope.
+This growing run currently captures baseline address/numeric-observation headers and baseline/candidate build commands. The adjacent CSV records preparation and stored input facts; no stock-verifier or KVM execution outcome was present at inspection. Raw remains held for review of subsequent compiler and guest output before retirement.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

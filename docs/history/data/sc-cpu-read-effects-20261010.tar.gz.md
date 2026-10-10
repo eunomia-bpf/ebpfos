@@ -2,7 +2,7 @@
 
 Recorded 2026-10-10 from `results/sc-cpu-read-effects-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc cpu read effects 20261010. The commands, tables and diagnostics below define the recoverable scope.
+This completed host source-effect archive preserves paired canonical queries for CPU register reads and descriptor-table loads. The C++ rule removes false memory-writer summaries from control-register reads while retaining descriptor source reads, CPU table-address publication obligations, adjacent writes and unresolved changed-address forms. Other assembly/call observations remain unchanged. WK admission and a KVM differential remain pending; no callback target set is closed. The published [analysis](../../../experiments/sc-static-calls/cpu-read-effects.md) and [CSV](../../../experiments/sc-static-calls/cpu-read-effects-20261010.csv) name the explicit key-table fields and agree with archived key.csv. That resolves the earlier heading-recognition hold; positional observations and the failed initial include-path build remain intact.
 
 Recorded command/input/tool observations:
 
@@ -32,7 +32,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations (current raw availability is recorded in the inventory):
+Earlier reader classification (resolved by the named experiment CSV):
 
 - sc-cpu-read-effects-20261010/key.csv: no unambiguous named header; cells retained by position, column meanings need review
 
