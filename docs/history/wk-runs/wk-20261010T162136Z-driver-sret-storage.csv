@@ -1,0 +1,43 @@
+kind,function_or_metric,value,detail
+measured repair,after_object_sha256,"""f5e4d3668903446f65fcae1c03a8d8e3c2b9a62601ffeab2bb04437e00fdfa75""",repair-result.json.gz
+measured repair,after_storage_bytes,36,repair-result.json.gz
+measured repair,baseline_object_matches_parent,true,repair-result.json.gz
+measured repair,before_object_sha256,"""ff99306b42a5b397548ab6295fb9f6ba6e40aec040becaa499db47bd6db266a6""",repair-result.json.gz
+measured repair,before_storage_bytes,1,repair-result.json.gz
+measured repair,compiler_plugins_unchanged,true,repair-result.json.gz
+measured repair,elapsed_guest_seconds,8.272625932469964,repair-result.json.gz
+measured repair,full_parent_rows_modified,false,repair-result.json.gz
+measured repair,kvm_loads,1,repair-result.json.gz
+measured repair,linux_text_bytes,1096,repair-result.json.gz
+measured repair,linux_text_bytes_unchanged,true,repair-result.json.gz
+measured repair,real_members,"[""rtc_ktime_to_tm"", ""rtc_time64_to_tm""]",repair-result.json.gz
+independent readback,raw_load_records,1,readback-audit.json.gz
+independent readback,named_admissions,2,readback-audit.json.gz
+independent readback,selected_closed,"[""rtc_ktime_to_tm"", ""rtc_time64_to_tm""]",readback-audit.json.gz
+independent readback,whole_image_delta_measured,false,readback-audit.json.gz
+independent readback,linux_text_sha256,"""e09ad108f567528eb34bf6727b34dd694c182ba40fa1bfc7e093156f6c8ab8e0""",readback-audit.json.gz
+independent readback,verdict_cache_key,"""dec20e2801efe4b9de385fb34b04ad769f4b7a8cae6cdc614bd08e3587af77de""",readback-audit.json.gz
+independent readback,readback_compiler_calls,0,readback-audit.json.gz
+independent readback,readback_kvm_calls,0,readback-audit.json.gz
+before,rtc_ktime_to_tm:rc,-22,saved real stock load
+before,rtc_ktime_to_tm:admitted,false,saved real stock load
+before,rtc_ktime_to_tm:own_body_verdict,"""not_checked""",saved real stock load
+before,rtc_ktime_to_tm:load_instructions,144,saved real stock load
+before,rtc_ktime_to_tm:global_functions,0,saved real stock load
+before,rtc_ktime_to_tm:load_verifier_message,"""invalid access to map value, value_size=16 off=0 size=36""",saved real stock load
+before,rtc_ktime_to_tm:load_verifier_instruction,5,saved real stock load
+after,rtc_ktime_to_tm:rc,0,saved real stock load
+after,rtc_ktime_to_tm:admitted,true,saved real stock load
+after,rtc_ktime_to_tm:own_body_verdict,"""admitted""",saved real stock load
+after,rtc_ktime_to_tm:load_instructions,144,saved real stock load
+after,rtc_ktime_to_tm:global_functions,3,saved real stock load
+after,rtc_ktime_to_tm:load_verifier_message,"""""",saved real stock load
+after,rtc_ktime_to_tm:load_verifier_instruction,null,saved real stock load
+named subprogram,rtc_ktime_to_tm,admitted,"{""function"": ""rtc_ktime_to_tm"", ""raw_function"": ""__wk_btf_7274635f6b74696d655f746f5f746d"", ""subprogram"": 1, ""verdict"": ""admitted""}"
+named subprogram,rtc_time64_to_tm,admitted,"{""function"": ""rtc_time64_to_tm"", ""raw_function"": ""__wk_btf_7274635f74696d6536345f746f5f746d"", ""subprogram"": 2, ""verdict"": ""admitted""}"
+selected source closure,rtc_ktime_to_tm,True,"{""assembly"": ""0"", ""callees"": ""rtc_time64_to_tm"", ""function"": ""rtc_ktime_to_tm"", ""id"": ""19655"", ""indirect"": ""0""}"
+selected source closure,rtc_time64_to_tm,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""rtc_time64_to_tm"", ""id"": ""19653"", ""indirect"": ""0""}"
+host fixture,fixture-control.gz,0,SRet entry storage: 1 -> 36 bytes; source bodies/ABI and ordinary-pointer output unchanged
+host fixture,fixture-with-baseline.gz,0,SRet and ordinary pointer entries own 36 bytes; optional baseline preserves source bodies/ABI
+host fixture,fixture-regression.gz,0,SRet and ordinary pointer entries own 36 bytes; optional baseline preserves source bodies/ABI
+first fixed host build,exit,1,std::max deduction: int64_t is long; libbpf __s64 is long long; explicit int64_t conversion repairs it

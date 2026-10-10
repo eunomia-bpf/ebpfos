@@ -14,6 +14,7 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/IPO/GlobalDCE.h"
 #include "llvm/Transforms/IPO/StripSymbols.h"
+#include <limits>
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Required);
 static cl::opt<std::string> Entry("entry"), Btf("btf");
@@ -90,9 +91,18 @@ int main(int argc, char **argv) {
     Type *type = arg.getType();
     if (type->isPointerTy()) {
       int64_t size = -1;
+      // Before ABI lowering, a hidden result pointer has no logical C
+      // parameter entry. Its explicit sret type owns the output extent.
+      if (auto *resultType = arg.getParamStructRetType())
+        if (resultType->isSized()) {
+          auto extent = m->getDataLayout().getTypeAllocSize(resultType);
+          if (!extent.isScalable() &&
+              extent.getFixedValue() <= uint64_t(std::numeric_limits<int64_t>::max()))
+            size = int64_t(extent.getFixedValue());
+        }
       if (prototype) {
         auto *p = btf.type(btf.strip(btf_params(prototype)[arg.getArgNo()].type));
-        if (p && btf_is_ptr(p)) size = btf__resolve_size(btf.data, p->type);
+        if (p && btf_is_ptr(p)) size = std::max(size, int64_t(btf__resolve_size(btf.data, p->type)));
       }
       // The compiled reference may describe a larger buffer than the native
       // C pointee (for example, an output array or a container member view).
