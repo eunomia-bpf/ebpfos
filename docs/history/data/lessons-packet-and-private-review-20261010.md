@@ -1,8 +1,10 @@
-# Packet and private-step review source collection
+# Published packet and private-step lessons review
 
-Recorded from `results/lessons-packet-and-private-review-20261010/`. LS collected committed history, idioms and design changes between `a727222b5` and `03b7c8ff5`. The [review scope](lessons-packet-and-private-review-20261010.review-scope.csv) records the retained source inventory; the [changed analyses](lessons-packet-and-private-review-20261010.changed-analysis.csv) identifies selected prose. Complete delta bodies and the era/owner/idiom patch are compressed reading inputs.
+Recorded from `results/lessons-packet-and-private-review-20261010/`. LS collected committed history, idioms and design changes between `a727222b5` and `03b7c8ff5`. The [source scope](lessons-packet-and-private-review-20261010.review-scope.csv) and [changed analyses](lessons-packet-and-private-review-20261010.changed-analysis.csv) preserve the collection, with complete delta bodies and era/owner/idiom patch compressed in raw.
 
-Current assessment: source collection is preparation, with no completed reading assessment retained in this run. The producer's follow-up report is awaiting publication. Collection totals do not establish that the entire history was read. There is no compiler or KVM execution and no new admission, replacement or WK result. Raw remains held pending the LS producer's committed assessment.
+The producer has now published its [completed assessment](../2026-10-10-lessons-packet-and-private-followup.md) and [reading/check evidence](../2026-10-10-lessons-packet-and-private-followup.csv). It distinguishes full delta/prose readings from scoped large-table/source inspection and inherited earlier history coverage. Separate IRBuilder lifetime and SmallVector storage traps are lessons, while native packet-state effects and private BPF verification work remain bounded experiments. The old next-WK replay statement is a source-cut observation, with its later invalidation recorded by the WK lane.
+
+Current assessment: completed documentation review, with no compiler or guest execution by LS or this DA pass. It establishes no new admission, replacement or WK result. The earlier preparation hold is resolved by the producer's publication.
 
 Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
