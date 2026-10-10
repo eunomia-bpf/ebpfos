@@ -414,6 +414,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [The first IR definition was not consistently the measured function](lessons/ir-function-order-reporting.md) — Linkage changed definition order, so the report needed the named recurrence rather than the first body.
 - [A path was written into JSON without escaping](lessons/unescaped-path-in-json-observation.md) — A valid filesystem pathname can contain characters that require JSON escaping.
 - [A Boolean worker count aliased worker one in Python](lessons/boolean-aliased-integer-matrix-key.md) — Python Boolean values compare equal to integers zero and one.
 - [The FUSE directory callback ignored continuation offsets](lessons/fuse-readdir-offset-continuation.md) — A directory larger than one FUSE reply needs the callback to resume at the supplied offset.
