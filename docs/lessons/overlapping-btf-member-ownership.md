@@ -1,0 +1,23 @@
+# Different field names were assigned owners for overlapping storage
+
+Two named fields can describe the same bytes. Assigning each an owner because each observed writer comes from one source mistakes naming and writer counts for disjoint storage, including when the other alias has no observed writer.
+
+## What happened
+
+On October 5 at 00:22 UTC, 3f96e66d made field-owner publication inspect all named BTF member ranges, including members without observed writes. Four fields gained an explicit overlap reason and two former owner candidates lost their selected owner. The 8,921-row table then contained 5,796 candidates, 2,277 ambiguous rows and 848 rows without writers. U's 3,325 scalar declaration inputs stayed unchanged because the removed candidates were aggregate fields; the manifest's 1,266 components, 15,064 typed imports, 581/1,031 BusyBox assignments and BTF hashes also stayed unchanged. Raw: `results/m3-union-ownership-20261005/`. These were static analysis corrections, with no new compilation, stock admission or composition. The later missing pointer-width issue is separately recorded in [raw-btf-pointer-width-inference](raw-btf-pointer-width-inference.md). [Ownership repair](https://github.com/eunomia-bpf/ebpfos/commit/3f96e66d), [whole field report](https://github.com/eunomia-bpf/ebpfos/blob/3f96e66d/experiments/m3-components/FIELD-OWNERSHIP.md), [whole analysis and counts](https://github.com/eunomia-bpf/ebpfos/blob/3f96e66d/experiments/m3-components/README.md#named-union-field-ownership).
+
+## Root cause
+
+The earlier field-level writer decision did not account for other named BTF members occupying the same storage. Inference: one writer source per name was treated as a sufficient condition for assigning that name's bytes, although union aliases shared those bytes. [Ownership repair](https://github.com/eunomia-bpf/ebpfos/commit/3f96e66d), [whole field report](https://github.com/eunomia-bpf/ebpfos/blob/3f96e66d/experiments/m3-components/FIELD-OWNERSHIP.md), [whole analysis and counts](https://github.com/eunomia-bpf/ebpfos/blob/3f96e66d/experiments/m3-components/README.md#named-union-field-ownership).
+
+## Options and trade-offs
+
+Selecting a candidate independently for every name is cheap but can attribute aliased bytes to conflicting fields. Checking known ranges and retaining ambiguity costs analysis and lowers apparent ownership coverage; it preserves the actual Linux storage rather than creating independent objects. Proving an active union alternative and all aliases could recover some cases but needs substantially more source/lifetime analysis. Equal starts can reveal pointer aliases without guessing width; unknown-size interiors remain unproved, while empty structs and zero-length arrays occupy no bytes. This conservative analysis fits today's source-exact field authority and typed memory design. Stock verification still needs the actual authority and pointer facts; the changed census supplies neither those facts nor a performance result. [Ownership repair](https://github.com/eunomia-bpf/ebpfos/commit/3f96e66d), [whole field report](https://github.com/eunomia-bpf/ebpfos/blob/3f96e66d/experiments/m3-components/FIELD-OWNERSHIP.md), [whole analysis and counts](https://github.com/eunomia-bpf/ebpfos/blob/3f96e66d/experiments/m3-components/README.md#named-union-field-ownership).
+
+## Decision and rule location
+
+The publisher kept `owning_component` empty for overlapping fields and retained the other names in `overlapping_fields`. [Design function/type safety and data](../design.md) owns actual source writes and typed shared storage. Candidate discovery is not an authority grant; full ownership and alias handling remain open. [Ownership repair](https://github.com/eunomia-bpf/ebpfos/commit/3f96e66d), [whole field report](https://github.com/eunomia-bpf/ebpfos/blob/3f96e66d/experiments/m3-components/FIELD-OWNERSHIP.md), [whole analysis and counts](https://github.com/eunomia-bpf/ebpfos/blob/3f96e66d/experiments/m3-components/README.md#named-union-field-ownership).
+
+## Notice it early
+
+Test two separately named aliases with one writer source each, an alias with no observed writer, adjacent disjoint members, empty members and unknown sizes. Check that writer counts do not select an owner for overlapping storage, and that a lower candidate count is not reported as an admission loss. [Ownership repair](https://github.com/eunomia-bpf/ebpfos/commit/3f96e66d), [whole field report](https://github.com/eunomia-bpf/ebpfos/blob/3f96e66d/experiments/m3-components/FIELD-OWNERSHIP.md), [whole analysis and counts](https://github.com/eunomia-bpf/ebpfos/blob/3f96e66d/experiments/m3-components/README.md#named-union-field-ownership).

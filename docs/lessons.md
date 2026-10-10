@@ -330,6 +330,7 @@ The [entry-lifetimes review](history/2026-10-10-lessons-entry-lifetimes-followup
 - [A provider load mode rejected the calls its source required](lessons/provider-call-mode-contract.md) — A mode/image contract must permit the actual calls; a stock label alone does not identify it.
 - [The runtime BTF retained a function signature but lost its effect tags](lessons/effect-tags-lost-at-btf-emission.md) — Final signatures do not establish that source effect annotations survived emission.
 - [Source inventories did not establish exclusive ownership](lessons/source-census-authority.md) — Missing pointer members, interior aliases and ambiguous views limited discovery claims.
+- [Different field names were assigned owners for overlapping storage](lessons/overlapping-btf-member-ownership.md) — A single writer source per field name did not establish disjoint bytes; overlapping BTF members remained ambiguous.
 - [Pointer canonicalization erased an explicit first-field path](lessons/zero-offset-member-path.md) — Equal byte addresses can retain different source member paths.
 - [A bitfield access was labeled with the storage word's first member](lessons/bitfield-storage-word-versus-member-identity.md) — Recover the actual member and bit span before converting a word-level observation into a typed field import.
 - [An arena reservation was not a trapping guard page](lessons/reserved-arena-guard.md) — Allocation exclusion did not detect invalid accesses.
@@ -769,6 +770,7 @@ The [entry-lifetimes review](history/2026-10-10-lessons-entry-lifetimes-followup
 - [Large native benchmark arrays exhausted the process stack](lessons/native-benchmark-stack-exhaustion.md) — A benchmark can crash before its first observation because large automatic arrays exceed the native process stack.
 - [Mounting a FUSE view could hide its own backing files](lessons/mount-hides-fuse-backing.md) — A userspace filesystem that opens backing paths through its own mountpoint can conceal the backing directory it needs.
 - [Available dependencies were incompatible with the historical workload](lessons/third-party-dependency-abi-drift.md) — A package name or successful configure step does not establish that old workload code, generated bindings and runtime libraries use compatible APIs and ABIs.
+- [Discovery changed its result shape without updating the migration consumer](lessons/metadata-producer-return-shape-drift.md) — An added metadata result broke positional unpacking before migration generation; both consumers needed the same interface.
 - [Host headers hid the selected kernel API](lessons/host-uapi-header-selection.md) — Select the input kernel’s UAPI headers rather than silently mixing host and libbpf revisions.
 - [Internal data-map lookup accepted the ELF section name](lessons/internal-data-map-section-lookup.md) — A guessed generated map prefix failed after load while `.data` selected the actual internal storage.
 - [An interrupted incremental build left unusable kernel products](lessons/interrupted-build-intermediates.md) — Existing generated output is not necessarily a completed build product.
