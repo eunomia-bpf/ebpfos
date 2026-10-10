@@ -1,5 +1,15 @@
 # Native user copy can mix mapping objects and overwrite an earlier prefix
 
+Keeping a file alive for a sleeping fault does not keep one immutable input
+mapping for an entire user copy. A successful native copy can combine
+original and replacement bytes and even overwrite destination bytes stored
+before the wait. Restart and migration work must preserve that observable
+source behavior rather than assume a single snapshot or untouched prefix.
+
+## What happened
+
+On 2026-10-10, [12a66eef](https://github.com/eunomia-bpf/ebpfos/commit/12a66eef)
+published the following native control.
 Learned in PX1's [mapping-retry-copy prototype](../../experiments/proto/mapping-retry-copy/README.md).
 Its [analysis](../../experiments/proto/mapping-retry-copy/analysis.md) cites
 both KVM raw paths and accompanies a 32-row byte/count/timing CSV and a
@@ -23,13 +33,20 @@ bytes and untouched sentinels; its final result kept those 28 followed by
 layout and cold/prefaulted replacements behaved alike. All 64 objects,
 192 pages and 32 explicit file pins were released.
 
-An initial attempt exposed an invalid fixture check inherited from a scalar
-load: requiring the *last* replacement fault to carry FAULT_FLAG_TRIED.
-The completed run's cold copies faulted on both replacement pages and their
-last callback did not carry TRIED. A last-fault field cannot identify the
-first retry callback when an instruction can fault again. The failed attempt
-printed no per-object state; its exact flags are not inferred. Its errno 9
-was stale from an earlier deliberate EBADF check, not a user-copy error.
+The separate [last-fault observation lesson](last-fault-field-is-not-first-retry.md)
+records the initial fixture assertion and corrected attempt. No flags or
+cleanup state absent from the failed attempt are inferred.
+
+Native Linux #63, GCC 13.3.0/ld 2.42 and QEMU 8.2.2 ran with four vCPUs.
+Attempt b preserves all 96 destination bytes at both observations; bytes
+after the request retain the sentinel and all 32 copies return zero uncopied
+bytes. Module totals appear on every CSV row and must not be summed.
+The long 106.614360-ms UNMAP ioctl includes waiting for callback entry;
+its actual unmap body is 4.73–41.84 microseconds. Intentional 10/40-ms holds,
+instrumentation and scheduling make these observations unsuitable as copy
+costs or migration-pause bounds. [Identities, timings and scope](../../experiments/proto/mapping-retry-copy/analysis.md).
+
+## Root cause
 
 The observed boundary fits the native x86 word-copy fallback's overlapping
 initial store and source-page-straddling word accesses. The actual selected
@@ -45,3 +62,41 @@ Code references were independently retained in this prototype. It proves
 neither code retirement nor a safe restart/migration scheme. Replaying an
 operation from its entry must account for bytes already copied and possible
 re-reading of changed addresses when matching native Linux behavior.
+
+## Options and trade-offs
+
+Preserving the entered fault and native continuation keeps the measured file
+pin, address relookup and byte history, but requires compiler/runtime work
+for the real wait and its live state. Restarting the entire copy is simpler
+to express and can reread changed bytes; equivalence is unproved here.
+Staging a private snapshot would require copy/storage effort and change the
+observed mixed input, besides conflicting with the design's in-place objects.
+Treating the written prefix as immutable after a wait also fails the eight-byte
+control. Faithful compiled operation and bounded steps must preserve source
+effects under [Design P4/Safety/Execution](../design.md) and stock checking;
+no BPF variant or comparative performance was tested in this publication.
+
+## Decision and rule location
+
+The result is native behavior evidence, not a restart or migration rule.
+[Design Safety and Memory](../design.md) owns preserved state and source
+effects; [AGENTS.md Execution evidence](../../AGENTS.md) owns the two raw
+attempts and extracts. Code/module owners were independently retained and
+all live storage was released only after callbacks finished. No code
+retirement, eBPF admission or product change was demonstrated.
+
+## Notice it early
+
+Inspect destination bytes while the wait is blocked and after resumption,
+not only the copy's final return code. Use distinct old/new patterns, page
+boundaries, same/different layouts and cold/prefaulted replacement mappings.
+Retain actual selected instruction/register evidence before generalizing a
+four-byte boundary; the source-based fallback explanation remains inferred.
+
+## Related lessons
+
+- [Last fault versus first retry](last-fault-field-is-not-first-retry.md).
+- [Retry file pin and mapping lookup](px1-mapping-retry-rebind.md).
+- [Saved byte address versus field migration](retry-byte-address-versus-field-migration.md).
+- [Store events versus final values](store-event-versus-final-value.md).
+- [Sleeping fault lifetime](px1-mapping-sleeping-fault.md).
