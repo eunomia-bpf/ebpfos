@@ -1,6 +1,6 @@
 # Historical workload reproduction and oracle limits
 
-The June–August workload survey repeatedly confused an available artifact, successful setup or passing subset with an executed application contract. These external filesystem and service experiments informed workload selection; they did not compile Linux or establish stock BPF admission. This summary replaces 59 separate workload lessons; the [problem-to-source table](../history/before-2026-10-consolidation.csv) preserves every dated problem and its published evidence.
+The June–August workload survey repeatedly confused an available artifact, successful setup or passing subset with an executed application contract. These external filesystem and service experiments informed workload selection; they did not compile Linux or establish stock BPF admission. This summary replaces 57 separate workload lessons; the [problem-to-source table](../history/before-2026-10-consolidation.csv) preserves every dated problem and its published evidence.
 
 ## What happened
 
@@ -8,7 +8,7 @@ On June 14–16, nginx layout, service termination, updated file contents, redir
 
 The June 30 [filesystem reproduction](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-30-filesystem-workload-reproduction-report.md) separated checkpoint state from dirty live state, watcher convergence from unmount completion, and mounted-writer database ownership from post-unmount observation. Permissions, read-only defaults, mount adapters and unavailable distributed progress limited the executed subsets. July 1 [Sandlock reproduction](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-01-branchfs-sandlock-workload-reproduction.md) retained four passing allow tests and five failing deny tests after a short-path repair. Raw: `results/reproduction/2026-07-01-official-workloads/sandlock/sandlock-core-named-unix-short-target.log`. Neither subset supplied whole-filesystem conformance.
 
-July's workload extensions encountered stale CLI/error contracts, missing service dependencies, live-network tasks, reference solutions failing their own tests, incomplete cleanup and service responses without reload evidence. Later fixture repairs addressed Spindle's write-only files, shared differential fixtures and DMTCP plugin/backing assumptions. Each is individually recoverable in the [mapping](../history/before-2026-10-consolidation.csv), which also retains the August 15 no-progress catch-up case. These are historical observations, not newly executed experiments.
+July's workload extensions encountered stale CLI/error contracts, missing service dependencies, live-network tasks, reference solutions failing their own tests, incomplete cleanup and service responses without reload evidence. Later fixture repairs addressed Spindle's write-only files, shared differential fixtures and DMTCP plugin/backing assumptions. Each is individually recoverable in the [mapping](../history/before-2026-10-consolidation.csv), while [BPF registry cleanup scope](clear-scope-coupled-independent-tests.md) and [runtime migration progress](catchup-success-without-progress.md) retain individual lessons because they bear directly on component ownership and switching. These are historical observations, not newly executed experiments.
 
 ## Root cause
 
