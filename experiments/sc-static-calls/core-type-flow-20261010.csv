@@ -1,0 +1,8 @@
+kind,function_or_binding,instruction,native_left,native_right,same_complete_storage,field,core_roots,image_roots,verdict
+source_call,fwnode_full_name_string,35,41803,41804,true,,1180,13680,source field unavailable
+source_call,fwnode_full_name_string,50,41803,41804,true,,1180,13680,source field unavailable
+source_call,fwnode_full_name_string,76,41803,41804,true,,1180,13680,source field unavailable
+source_call,ktime_get_with_offset,65,,,,struct clocksource.read,1184,13729,source field retained; target set open
+saved_binding,__SCK__apic_call_read,,,,,,1185,13720,unassociated_update_sites;unattributed_memory_writes
+saved_binding,struct clocksource.read,,,,,struct clocksource.read,1184,13729,unattributed_memory_writes
+measurement,WK 110731,,,,,,,,2866 own-body;2659 closure-complete;0 SC admission losses

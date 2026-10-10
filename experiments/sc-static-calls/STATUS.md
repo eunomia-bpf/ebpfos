@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Check actual source records on core callback pointer merges | 0; [prerequisite identified](CORE-TYPE-FLOW-20261010.md), no product change | Four scoped C++ queries; KVM not run |
 | Pair static-call key and callback reads by source object | No per-rule credit | Not executed |
 | Retain source input bounds and checked unit-increment write intervals | Pending WK | Not executed |
 | Specialize immutable callback-array inputs using their native element contract | Pending WK | Not executed |
