@@ -20,10 +20,11 @@ out-of-range fixed elements and flexible-array capacity. This supplies source
 effects only. APIC and clock still have unknown updates/writes; no immediate
 closure gain is predicted. [Ranking](PRIORITY.md); no SC-owned regression.
 
-Latest completed WK 212020: **2,829 own-body / 2,602 closure-complete**;
-**2,168 indirect / 139 binding** barriers, no SC-owned admission losses.
-Active WK 001808's full verdict is pending. Earlier compiler changes await WK
-acceptance; no SC full run or KVM execution.
+Latest completed WK 001808: **2,813 own-body / 2,605 closure-complete**
+(net **-16 / +3**, no per-rule attribution); **2,168 indirect / 134 binding**
+barriers. No SC-owned admission losses. APIC blocks **8,895** compiled
+closures; clock read blocks **8,890**. The new producer repair awaits the next
+WK round. No SC full run or KVM execution.
 
 Raw: `results/sc-hub-source-20261010.tar.gz` (`delta.json`, `summary.json`,
 `check.py`, paired canonical store rows, compiler-control logs, frozen sources).
@@ -31,3 +32,5 @@ Earlier private-address repair: `results/sc-key-escape-20261010.tar.gz`;
 withheld candidate: `results/sc-hub-key-domains-20261010.tar.gz`.
 Ranking: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`).
 Target verdicts: `results/sc-hub-verdicts-20261010.tar.gz`.
+WK replay: `results/sc-wk-hubs-20261010.tar.gz` (summary, 53 named losses,
+observed target verdicts, source references and report-join check).

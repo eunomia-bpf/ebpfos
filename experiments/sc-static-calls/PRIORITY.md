@@ -20,16 +20,16 @@ mixed open/closed calls. These are priorities, not predicted admissions.
 | `struct wait_queue_entry.func` | 1,486 | 14,349 |
 | `__SCK__apic_call_read` | 1,485 | 14,368 |
 
-**First priority:** APIC read blocks **8,923 compiled closures**;
-`ktime_get_with_offset` blocks **8,918** through open clock read.
-No SC-owned admission regressions in WK 212020.
+**First priority:** APIC read blocks **8,895 compiled closures**;
+`ktime_get_with_offset` blocks **8,890** through open clock read.
+No SC-owned admission regressions in completed WK 001808.
 
-| Observed target | WK 212020 next barrier |
+| Observed target | WK 001808 next barrier |
 | --- | --- |
 | `native_apic_mem_read`, `noop_apic_read` | Closure-complete |
 | `read_tsc` | Closure-complete |
 | `acpi_pm_read` | Port I/O `IN32rr` lowering (P) |
-| `read_hpet` | Linked compilation needs segmented `MOV32rm` storage (P) |
+| `read_hpet` | Segmented `MOV32rm` needs typed CPU/context storage (U) |
 | `dummy_clock_read` | Unresolved `local_clock` dependency |
 | `jiffies_read` | External `.data..cacheline_aligned` section |
 
@@ -46,9 +46,10 @@ alternatives, source bounds and empty intervals constrain effects; unknown
 inputs, changed layouts/strides, overruns and unguarded NULL arms supply no
 pointer authority. Both leading target sets remain open.
 
-Active WK 001808 ranks APIC at **8,737 compiled roots**; full admission and
-closure verdicts are pending. These counts use a different compiled cohort
-from completed WK 212020.
+Completed WK 001808: **2,813 own-body / 2,605 closure-complete**. Its
+53 admission losses classify as U/V under WK's cause tool; none is SC-owned.
+The new producer rule awaits the next round. Raw replay:
+`results/sc-wk-hubs-20261010.tar.gz` (summary, losses, target verdicts).
 
 Two RCU callback stores in the tracepoint registration writer now resolve to
 `struct callback_head.func`, with compatible target prototypes; eight other
