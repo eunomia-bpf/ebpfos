@@ -1,0 +1,24 @@
+member,line_in_preview,record,key,value
+px1-exit-rcu-descendants-20261010a/build.log.gz,16,repeated_observation,occurrences,3
+px1-exit-rcu-descendants-20261010a/build.log.gz,16,repeated_observation,last_source_line,28
+px1-exit-rcu-descendants-20261010a/build.log.gz,1,observation,text,"probe.c:82:24: error: macro ""barrier"" passed 1 arguments, but takes just 0"
+px1-exit-rcu-descendants-20261010a/build.log.gz,12,observation,text,"probe.c:83:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token"
+px1-exit-rcu-descendants-20261010a/build.log.gz,16,observation,text,/workspaces/repository/kernel/include/linux/compiler.h:85:20: error: expected expression before ‘__asm__’
+px1-exit-rcu-descendants-20261010a/build.log.gz,20,observation,text,123 |   error = barrier(); if (error) goto out;
+px1-exit-rcu-descendants-20261010a/build.log.gz,26,observation,text,125 |   while (atomic_read(&finished) != r.depth) { error = barrier(); if (error) goto out; }
+px1-exit-rcu-descendants-20261010a/build.log.gz,32,observation,text,127 |   error = barrier(); if (error) goto out;
+px1-exit-rcu-descendants-20261010a/build.log.gz,34,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: probe.o] Error 1
+px1-exit-rcu-descendants-20261010a/build.log.gz,35,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+px1-exit-rcu-descendants-20261010a/build.log.gz,36,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+px1-exit-rcu-descendants-20261010a/build.log.gz,37,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+px1-exit-rcu-descendants-20261010a/failure.json.gz,0,json,stage,native-Kbuild
+px1-exit-rcu-descendants-20261010a/failure.json.gz,0,json,returncode,2
+px1-exit-rcu-descendants-20261010a/failure.json.gz,0,json,guest_ran,false
+px1-exit-rcu-descendants-20261010a/failure.json.gz,0,json,cause,private function barrier collides with Linux barrier() macro
+px1-exit-rcu-descendants-20261010a/failure.json.gz,0,json,repair,rename only the private function and calls to drain_barrier
+px1-exit-rcu-descendants-20261010a/runner.log.gz,10,observation,text,"subprocess.CalledProcessError: Command '['make', '-s', '-C', '/workspaces/repository/kernel', 'O=/workspaces/repository/.build/kvm-test-kernel-x86_64', 'M=/workspaces/repository/results/px1-exit-rcu-descendants-20261010a/px1-nh49s311/module', '-j2', 'modules']' returned non-zero exit status 2."
+px1-exit-rcu-descendants-20261010a/runner.log.gz,10,field,O,"/workspaces/repository/.build/kvm-test-kernel-x86_64',"
+px1-exit-rcu-descendants-20261010a/runner.log.gz,10,field,M,"/workspaces/repository/results/px1-exit-rcu-descendants-20261010a/px1-nh49s311/module',"
+px1-exit-rcu-descendants-20261010a:artifact-counts,0,json,regular_files,5
+px1-exit-rcu-descendants-20261010a:artifact-counts,0,json,member_bytes,3820
+px1-exit-rcu-descendants-20261010a:artifact-counts,0,json,extensions..gz,5
