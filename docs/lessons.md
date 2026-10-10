@@ -12,6 +12,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [An unlocked bit update needed its original carry result](lessons/unlocked-bit-carry-contract.md) — Neither void unlocked operations nor result-bearing locked operations preserved the source contract.
 - [A bounded stack index became a prohibited pointer OR](lessons/bpf-stack-index-or-selection.md) — Backend address selection made the no-atomic control fail before it could test the barrier.
 - [Checked multiplication acquired a wide libcall after IR lowering](lessons/backend-overflow-libcalls.md) — Backend expansion after explicit wide-IR lowering needed faithful handling of a narrow intrinsic's product and overflow result.
+- [Matching LLVM version strings did not guarantee readable bitcode](lessons/bitcode-no-cfi-reader-failure.md) — Invalid no_cfi records remained compiler-reader failures with an unestablished cause.
 - [Selected constant-table pointers escaped the read lowering](lessons/selected-constant-table-addresses.md) — A pointer-select table form still lost stock-verifier bounds after the arithmetic control was isolated.
 - [Operator precedence made a register guard reject every normal opcode](lessons/generated-guard-precedence.md) — A generated predicate can look like a list of valid opcode cases while its final condition applies to only the last case.
 - [Component boundaries were mistaken for loaded BPF subprogram boundaries](lessons/loaded-subprogram-partition.md) — The stock verifier sees subprograms formed by actual pseudo-call targets after relocation, not the project’s component layout.
@@ -137,6 +138,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [L1/L2/L3 compatibility layers changed the proof goal](lessons/compatibility-layering.md) — Arena-isolated compatibility components preserved an intermediate architecture rather than typed static safety.
 - [Runtime fallback did not supply static admission](lessons/native-fallback.md) — Checked entry and native fallback transferred unresolved compiler obligations to execution.
 - [A rejected entry returned zero without recording its fault](lessons/entry-rejection-status.md) — An unwind placeholder escaped as success until invocation-local fault propagation was fixed.
+- [A negative source seek result escaped as a successful position](lessons/source-error-result-channel.md) — The adapter needed the source operation’s error convention before updating live state.
 - [Per-variable CPU arrays changed Linux addresses](lessons/percpu-instance-arrays.md) — A verifier-friendly representation broke the in-place per-CPU design.
 - [BTF did not accept a pointer to a DATASEC](lessons/btf-datasec-pointer.md) — The per-CPU extent loaded, but its proposed producer prototype failed BTF validation.
 - [this_cpu_off was a delta, not a typed section base](lessons/percpu-delta.md) — A read-only slot and scalar relocation value could not grant section access.
