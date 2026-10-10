@@ -72,6 +72,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Native entry instrumentation survived BPF retargeting](lessons/native-instrumentation-on-bpf-target.md) — A native fentry backend attribute caused MCInst 26 without source assembly.
 - [A generated native bridge used SIMD before FPU setup](lessons/native-bridge-target-attributes.md) — New functions needed the source target constraints without stale purity promises.
 - [Separate architecture source layouts](lessons/arch-port-source-layout.md) — Avoid changing the configured Linux type/effect environment to bypass assembly.
+- [A native diagnostic image linked an unavailable substrate symbol](lessons/optional-substrate-link-dependencies.md) — Optional kernel services need their actual configuration and assembly dependencies at link time.
 - [LLVM 18 BPF did not emit a plain fence](lessons/llvm-fence.md) — A memory-ordering operation cannot be discarded to get code generation.
 - [Clang 18 BPF v3 could not select acquire/release loads and stores](lessons/llvm18-acquire-release-selection.md) — Retained source ordering still failed backend selection; stronger locked scratch operations were only a diagnostic substitute.
 - [Making shared globals private let O2 erase their behavior](lessons/shared-state-extraction.md) — Extraction changed visibility before verification ever saw the source accesses.
@@ -519,6 +520,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Two assembly scanners classified the same instruction differently](lessons/assembly-census-class-parity.md) — Correct totals concealed inconsistent subtotals and stale prose.
 - [Path filtering counted foreign architecture and GPU assembly as x86](lessons/assembly-inventory-architecture-scope.md) — Architecture scope must follow actual paths and configured source selection.
 - [Interrupted or interleaved serial output changed verdict accounting](lessons/guest-output-attribution.md) — Missing records and printk fragments were not compiler rejections.
+- [A booted diagnostic guest had no serial console](lessons/guest-serial-console-configuration.md) — Check the actual diagnostic image’s serial console before classifying missing output.
 - [Quoted guest initialization suppressed the requested setup](lessons/guest-setup-heredoc.md) — Host setup commands remained unexpanded in the guest script.
 - [Startup invoked cat before BusyBox installed its applet links](lessons/guest-applet-installation-order.md) — Minimal guest tools must exist at the startup stage that uses them.
 - [A runtime query used the admission descriptor](lessons/diagnostic-file-descriptor-role.md) — A valid fd did not support the control device’s counter operation.
@@ -711,6 +713,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [BTF diagnostics entered the numeric operation-ID table](lessons/stderr-contaminated-data-table.md) — Keep raw diagnostics separate from machine-readable compiler input.
 - [Archiving runners can break repository lookup](lessons/archive-relocation.md) — Relocation changed the meaning of fixed-depth repository lookup.
 - [Reset info buffer lengths before requesting only JIT bytes](lessons/jit-info-buffer-query.md) — The first info query left a translated-length request active without a translated output buffer.
+- [A byte counter counted one machine operation twice](lessons/overlapping-jit-sequence-counts.md) — Consume complete overlapping JIT sequences so a prefixed instruction or recipe is not counted twice.
 - [Private ioctl numbers must not collide with VFS commands](lessons/prototype-module-toolchain.md) — The literal ioctl command collided with a common VFS ioctl handled before the private module.
 - [Native probe modules must use the test kernel compiler](lessons/px1-module-compiler.md) — Kbuild supplied flags from the GCC-built test kernel that Clang did not accept.
 - [A BPF section name can collide with a global symbol](lessons/px2-bpf-license-symbol.md) — The assembler saw the section and global variable under the same symbol name.
