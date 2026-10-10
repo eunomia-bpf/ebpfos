@@ -451,205 +451,10 @@ m2-busybox-bsfl-20261002/subset/preflight.tsv,0,json,outcomes.length,0
 m2-busybox-bsfl-20261002/subset/preflight.tsv,0,json,small_rows.length,0
 m2-busybox-bsfl-20261002/subset/guests/0/qemu-exit-code.txt,1,observation,text,0
 m2-busybox-bsfl-20261002/subset/guests/0/guest.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Oct  2 19:40:21 UTC 2026"
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,16,observation,text,Command line: console=ttyS0 init=/init panic=-1
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,16,field,console,ttyS0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,16,field,init,/init
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,16,field,panic,-1
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,58,observation,text,last_pfn = 0x140000 max_arch_pfn = 0x400000000
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,64,observation,text,last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,178,observation,text,Kernel command line: console=ttyS0 init=/init panic=-1
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,178,field,console,ttyS0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,178,field,init,/init
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,178,field,panic,-1
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,182,observation,text,printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,194,observation,text,"SLUB: HWalign=64, Order=0-1, MinObjects=0, CPUs=4, Nodes=1"
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,194,field,HWalign,"64,"
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,194,field,Order,"0-1,"
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,194,field,MinObjects,"0,"
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,194,field,CPUs,"4,"
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,194,field,Nodes,1
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,202,observation,text,rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,202,field,NR_CPUS,8
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,202,field,nr_cpu_ids,4.
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,212,observation,text,= r2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,214,observation,text,1 116: 0.2345.... (57) r3 &= 255
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,216,observation,text,1 117: 0.2345.... (55) if r3 != 0x0 goto pc+2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,218,observation,text,1 118: 0.2.45.... (07) r0 += 8
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,220,observation,text,1 119: 0.2.45.... (77) r2 >>= 8
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,222,observation,text,1 120: 0.2.45.... (bf) r3 = r2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,224,observation,text,1 121: 0.2345.... (57) r3 &= 15
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,226,observation,text,1 122: 0.2345.... (55) if r3 != 0x0 goto pc+2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,228,observation,text,1 123: 0.2.45.... (07) r0 += 4
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,230,observation,text,1 124: 0.2.45.... (77) r2 >>= 4
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,232,observation,text,1 125: 0.2.45.... (bf) r3 = r2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,234,observation,text,1 126: 0.2345.... (57) r3 &= 3
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,236,observation,text,1 127: 0.2345.... (55) if r3 != 0x0 goto pc+2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,238,observation,text,1 128: 0.2.45.... (07) r0 += 2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,240,observation,text,1 129: 0.2.45.... (77) r2 >>= 2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,242,observation,text,1 130: 0.2.45.... (bf) r3 = r2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,244,observation,text,1 131: 0.2345.... (57) r3 &= 1
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,246,observation,text,1 132: 0.2345.... (55) if r3 != 0x0 goto pc+2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,248,observation,text,1 133: 0.2345.... (07) r0 += 1
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,250,observation,text,1 134: 0.2345.... (77) r2 >>= 1
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,252,observation,text,1 135: 0.2345.... (bf) r0 = r0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,254,observation,text,1 136: 0.2345.... (b4) w1 = -1
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,256,observation,text,1 137: 012345.... (16) if w2 == 0x0 goto pc+1
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,258,observation,text,1 138: 0.2345.... (bc) w1 = w0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,260,observation,text,1 139: 012345.... (16) if w1 == 0xffffffff goto pc+1
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,268,observation,text,0: R1=ctx() R10=fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,268,field,R1,ctx()
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,268,field,R10,fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,272,observation,text,0: (b7) r1 = 0                        ; R1=0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,272,field,R1,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,274,observation,text,1: (b4) w2 = 0                        ; R2=0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,274,field,R2,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,280,observation,text,R10=fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,280,field,R10,fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,284,observation,text,frame1: R1=0 R2=0 R10=fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,284,field,R1,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,284,field,R2,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,284,field,R10,fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,286,observation,text,5: frame1: R1=0 R2=0 R10=fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,286,field,R1,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,286,field,R2,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,286,field,R10,fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,288,observation,text,5: (bc) w7 = w2                       ; frame1: R2=0 R7=0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,288,field,R2,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,288,field,R7,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,290,observation,text,6: (bf) r6 = r1                       ; frame1: R1=0 R6=0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,290,field,R1,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,290,field,R6,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,292,observation,text,7: (b7) r1 = 0                        ; frame1: R1=0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,292,field,R1,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,294,observation,text,; struct hrtimer *next_timer = NULL; @ hrtimer.c:624
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,296,observation,text,8: (7b) *(u64 *)(r10 -8) = r1         ; frame1: R1=0 R10=fp0 fp-8=0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,296,field,R1,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,296,field,R10,fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,296,field,fp-8,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,298,observation,text,9: (18) r2 = 0x7fffffffffffffff       ; frame1: R2=0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,298,field,R2,0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,300,observation,text,; ktime_t expires_next = KTIME_MAX; @ hrtimer.c:625
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,302,observation,text,11: (7b) *(u64 *)(r10 -16) = r2       ; frame1: R2=0x7fffffffffffffff R10=fp0 fp-16=0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,302,field,R2,0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,302,field,R10,fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,302,field,fp-16,0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,304,observation,text,12: (bc) w2 = w7                      ; frame1: R2=0 R7=0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,304,field,R2,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,304,field,R7,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,306,observation,text,13: (54) w2 &= 240                    ; frame1: R2=0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,306,field,R2,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,310,observation,text,14: (16) if w2 == 0x0 goto pc+13
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,314,observation,text,mark_precise: frame1: regs=r2 stack= before 13: (54) w2 &= 240
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,314,field,regs,r2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,316,observation,text,mark_precise: frame1: regs=r2 stack= before 12: (bc) w2 = w7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,316,field,regs,r2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,318,observation,text,mark_precise: frame1: regs=r7 stack= before 11: (7b) *(u64 *)(r10 -16) = r2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,318,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,320,observation,text,mark_precise: frame1: regs=r7 stack= before 9: (18) r2 = 0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,320,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,322,observation,text,mark_precise: frame1: regs=r7 stack= before 8: (7b) *(u64 *)(r10 -8) = r1
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,322,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,324,observation,text,mark_precise: frame1: regs=r7 stack= before 7: (b7) r1 = 0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,324,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,326,observation,text,mark_precise: frame1: regs=r7 stack= before 6: (bf) r6 = r1
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,326,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,328,observation,text,mark_precise: frame1: regs=r7 stack= before 5: (bc) w7 = w2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,328,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,330,observation,text,mark_precise: frame1: regs=r2 stack= before 2: (85) call pc+2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,330,field,regs,r2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,332,observation,text,mark_precise: frame0: regs=r2 stack= before 1: (b4) w2 = 0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,332,field,regs,r2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,334,observation,text,14: frame1: R2=0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,334,field,R2,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,338,observation,text,28: (54) w7 &= 15                     ; frame1: R7=0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,338,field,R7,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,340,observation,text,29: (16) if w7 == 0x0 goto pc+11
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,344,observation,text,mark_precise: frame1: regs=r7 stack= before 28: (54) w7 &= 15
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,344,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,346,observation,text,mark_precise: frame1: parent state regs=r7 stack=:  frame1: R1=0 R6=0 R7=P0 R10=fp0 fp-8=0 fp-16=0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,346,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,346,field,stack,:
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,346,field,R1,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,346,field,R6,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,346,field,R7,P0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,346,field,R10,fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,346,field,fp-8,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,346,field,fp-16,0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,348,observation,text,mark_precise: frame0: parent state regs= stack=:  R10=fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,348,field,stack,:
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,348,field,R10,fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,352,observation,text,mark_precise: frame1: regs=r7 stack= before 14: (16) if w2 == 0x0 goto pc+13
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,352,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,354,observation,text,mark_precise: frame1: regs=r7 stack= before 13: (54) w2 &= 240
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,354,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,356,observation,text,mark_precise: frame1: regs=r7 stack= before 12: (bc) w2 = w7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,356,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,358,observation,text,mark_precise: frame1: regs=r7 stack= before 11: (7b) *(u64 *)(r10 -16) = r2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,358,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,360,observation,text,mark_precise: frame1: regs=r7 stack= before 9: (18) r2 = 0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,360,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,362,observation,text,mark_precise: frame1: regs=r7 stack= before 8: (7b) *(u64 *)(r10 -8) = r1
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,362,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,364,observation,text,mark_precise: frame1: regs=r7 stack= before 7: (b7) r1 = 0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,364,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,366,observation,text,mark_precise: frame1: regs=r7 stack= before 6: (bf) r6 = r1
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,366,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,368,observation,text,mark_precise: frame1: regs=r7 stack= before 5: (bc) w7 = w2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,368,field,regs,r7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,370,observation,text,mark_precise: frame1: regs=r2 stack= before 2: (85) call pc+2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,370,field,regs,r2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,372,observation,text,mark_precise: frame0: regs=r2 stack= before 1: (b4) w2 = 0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,372,field,regs,r2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,374,observation,text,29: frame1: R7=0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,374,field,R7,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,378,observation,text,41: (79) r0 = *(u64 *)(r10 -16)       ; frame1: R0=0x7fffffffffffffff R10=fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,378,field,R0,0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,378,field,R10,fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,384,observation,text,mark_precise: frame1: regs=r0 stack= before 41: (79) r0 = *(u64 *)(r10 -16)
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,384,field,regs,r0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,386,observation,text,mark_precise: frame1: regs= stack=-16 before 29: (16) if w7 == 0x0 goto pc+11
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,386,field,stack,-16
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,388,observation,text,mark_precise: frame1: regs= stack=-16 before 28: (54) w7 &= 15
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,388,field,stack,-16
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,390,observation,text,mark_precise: frame1: parent state regs= stack=-16:  frame1: R1=0 R6=0 R7=P0 R10=fp0 fp-8=0 fp-16=P0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,390,field,stack,-16:
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,390,field,R1,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,390,field,R6,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,390,field,R7,P0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,390,field,R10,fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,390,field,fp-8,0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,390,field,fp-16,P0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,392,observation,text,mark_precise: frame0: parent state regs= stack=:  R10=fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,392,field,stack,:
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,392,field,R10,fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,396,observation,text,mark_precise: frame1: regs= stack=-16 before 14: (16) if w2 == 0x0 goto pc+13
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,396,field,stack,-16
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,398,observation,text,mark_precise: frame1: regs= stack=-16 before 13: (54) w2 &= 240
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,398,field,stack,-16
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,400,observation,text,mark_precise: frame1: regs= stack=-16 before 12: (bc) w2 = w7
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,400,field,stack,-16
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,402,observation,text,mark_precise: frame1: regs= stack=-16 before 11: (7b) *(u64 *)(r10 -16) = r2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,402,field,stack,-16
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,404,observation,text,mark_precise: frame1: regs=r2 stack= before 9: (18) r2 = 0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,404,field,regs,r2
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,406,observation,text,42: frame1: R0=0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,406,field,R0,0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,412,observation,text,frame1: R0=0x7fffffffffffffff R10=fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,412,field,R0,0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,412,field,R10,fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,416,observation,text,R0=0x7fffffffffffffff R10=fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,416,field,R0,0x7fffffffffffffff
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,416,field,R10,fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,420,observation,text,from 44 to 3: R10=fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,420,field,R10,fp0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,424,observation,text,3: (b4) w0 = 0                        ; R0=0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,424,field,R0,0
 m2-busybox-bsfl-20261002/subset/guests/0/guest.log,428,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
 m2-busybox-bsfl-20261002/subset/guests/0/guest.log,434,observation,text,PROGRAM f_probe_entry PASS fd=5
 m2-busybox-bsfl-20261002/subset/guests/0/guest.log,434,field,fd,5
 m2-busybox-bsfl-20261002/subset/guests/0/guest.log,436,observation,text,LOAD_RESULT 0
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,438,observation,text,ARENA_MMAP_AFTER_LEASE DENIED errno=22
-m2-busybox-bsfl-20261002/subset/guests/0/guest.log,438,field,errno,22
 m2-busybox-bsfl-20261002/subset/guests/0/guest.log,448,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
 m2-busybox-bsfl-20261002/subset/guests/0/guest.log,448,field,exitcode,0x00000100
 m2-busybox-bsfl-20261002/subset/guests/0/kernel-head.txt,1,observation,text,29dd1b55b9299f6f3fe3331f30119dee5fac432f
@@ -666,14 +471,6 @@ m2-busybox-bsfl-20261002/subset/guests/0/cases.json,0,json,[2].unit,6346
 m2-busybox-bsfl-20261002/subset/guests/0/cases.json,0,json,[2].function,unit
 m2-busybox-bsfl-20261002/subset/guests/0/cases.json,0,json,[2].mode,closure
 m2-busybox-bsfl-20261002/subset/guests/0/cases.json,0,json,[2].object,/tmp/m2-bsfl-trial/subset/objects/6346.o
-m2-busybox-bsfl-20261002/subset/split.log,1,observation,text,parse_seconds=1.139685e+01
-m2-busybox-bsfl-20261002/subset/split.log,1,field,parse_seconds,1.139685e+01
-m2-busybox-bsfl-20261002/subset/split.log,9,observation,text,unit 6343 seconds=2.758039e-02
-m2-busybox-bsfl-20261002/subset/split.log,9,field,seconds,2.758039e-02
-m2-busybox-bsfl-20261002/subset/split.log,10,observation,text,unit 6345 seconds=1.964923e-02
-m2-busybox-bsfl-20261002/subset/split.log,10,field,seconds,1.964923e-02
-m2-busybox-bsfl-20261002/subset/split.log,11,observation,text,unit 6346 seconds=1.826010e-02
-m2-busybox-bsfl-20261002/subset/split.log,11,field,seconds,1.826010e-02
 m2-busybox-bsfl-20261002/subset/work/6345/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
 m2-busybox-bsfl-20261002/subset/work/6345/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m2-bsfl-trial/subset/work/6345/abi.bc -o /tmp/m2-bsfl-trial/subset/objects/6345.o
 m2-busybox-bsfl-20261002/subset/work/6345/codegen.log,4,field,mtriple,bpf
@@ -681,15 +478,6 @@ m2-busybox-bsfl-20261002/subset/work/6345/codegen.log,4,field,mcpu,v3
 m2-busybox-bsfl-20261002/subset/work/6345/codegen.log,4,field,filetype,obj
 m2-busybox-bsfl-20261002/subset/work/6345/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m2-bsfl-trial/subset/work/6345/abi.bc'.
 m2-busybox-bsfl-20261002/subset/work/6345/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@hrtimer_update_next_event'
-m2-busybox-bsfl-20261002/subset/work/6345/p_lower.log,1,observation,text,P_X86_LOWER changed=2 unmapped=0
-m2-busybox-bsfl-20261002/subset/work/6345/p_lower.log,1,field,changed,2
-m2-busybox-bsfl-20261002/subset/work/6345/p_lower.log,1,field,unmapped,0
-m2-busybox-bsfl-20261002/subset/work/6345/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
-m2-busybox-bsfl-20261002/subset/work/6345/p_lower.log,2,field,changed,0
-m2-busybox-bsfl-20261002/subset/work/6345/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
-m2-busybox-bsfl-20261002/subset/work/6345/btf-lines.log,1,field,duplicate_line_records_removed,0
-m2-busybox-bsfl-20261002/subset/work/6345/codegen-asm.log,1,observation,text,canonicalized_mov32=2
-m2-busybox-bsfl-20261002/subset/work/6345/codegen-asm.log,1,field,canonicalized_mov32,2
 m2-busybox-bsfl-20261002/subset/work/6346/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
 m2-busybox-bsfl-20261002/subset/work/6346/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m2-bsfl-trial/subset/work/6346/abi.bc -o /tmp/m2-bsfl-trial/subset/objects/6346.o
 m2-busybox-bsfl-20261002/subset/work/6346/codegen.log,4,field,mtriple,bpf
@@ -697,15 +485,6 @@ m2-busybox-bsfl-20261002/subset/work/6346/codegen.log,4,field,mcpu,v3
 m2-busybox-bsfl-20261002/subset/work/6346/codegen.log,4,field,filetype,obj
 m2-busybox-bsfl-20261002/subset/work/6346/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m2-bsfl-trial/subset/work/6346/abi.bc'.
 m2-busybox-bsfl-20261002/subset/work/6346/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@hrtimer_bases_first'
-m2-busybox-bsfl-20261002/subset/work/6346/p_lower.log,1,observation,text,P_X86_LOWER changed=2 unmapped=0
-m2-busybox-bsfl-20261002/subset/work/6346/p_lower.log,1,field,changed,2
-m2-busybox-bsfl-20261002/subset/work/6346/p_lower.log,1,field,unmapped,0
-m2-busybox-bsfl-20261002/subset/work/6346/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
-m2-busybox-bsfl-20261002/subset/work/6346/p_lower.log,2,field,changed,0
-m2-busybox-bsfl-20261002/subset/work/6346/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
-m2-busybox-bsfl-20261002/subset/work/6346/btf-lines.log,1,field,duplicate_line_records_removed,0
-m2-busybox-bsfl-20261002/subset/work/6346/codegen-asm.log,1,observation,text,canonicalized_mov32=2
-m2-busybox-bsfl-20261002/subset/work/6346/codegen-asm.log,1,field,canonicalized_mov32,2
 m2-busybox-bsfl-20261002/subset/work/6343/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
 m2-busybox-bsfl-20261002/subset/work/6343/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m2-bsfl-trial/subset/work/6343/abi.bc -o /tmp/m2-bsfl-trial/subset/objects/6343.o
 m2-busybox-bsfl-20261002/subset/work/6343/codegen.log,4,field,mtriple,bpf
@@ -713,15 +492,6 @@ m2-busybox-bsfl-20261002/subset/work/6343/codegen.log,4,field,mcpu,v3
 m2-busybox-bsfl-20261002/subset/work/6343/codegen.log,4,field,filetype,obj
 m2-busybox-bsfl-20261002/subset/work/6343/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m2-bsfl-trial/subset/work/6343/abi.bc'.
 m2-busybox-bsfl-20261002/subset/work/6343/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__remove_hrtimer'
-m2-busybox-bsfl-20261002/subset/work/6343/p_lower.log,1,observation,text,P_X86_LOWER changed=2 unmapped=0
-m2-busybox-bsfl-20261002/subset/work/6343/p_lower.log,1,field,changed,2
-m2-busybox-bsfl-20261002/subset/work/6343/p_lower.log,1,field,unmapped,0
-m2-busybox-bsfl-20261002/subset/work/6343/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
-m2-busybox-bsfl-20261002/subset/work/6343/p_lower.log,2,field,changed,0
-m2-busybox-bsfl-20261002/subset/work/6343/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
-m2-busybox-bsfl-20261002/subset/work/6343/btf-lines.log,1,field,duplicate_line_records_removed,0
-m2-busybox-bsfl-20261002/subset/work/6343/codegen-asm.log,1,observation,text,canonicalized_mov32=2
-m2-busybox-bsfl-20261002/subset/work/6343/codegen-asm.log,1,field,canonicalized_mov32,2
 m2-busybox-bsfl-20261002/subset/stream/functions.tsv,0,json,rows,20774
 m2-busybox-bsfl-20261002/subset/stream/functions.tsv,0,json,columns.length,10
 m2-busybox-bsfl-20261002/subset/stream/functions.tsv,0,json,columns[0],id
@@ -841,11 +611,6 @@ m2-busybox-bsfl-20261002/subset/patterns.tsv,0,json,outcomes.length,0
 m2-busybox-bsfl-20261002/subset/patterns.tsv,0,json,small_rows.length,1
 m2-busybox-bsfl-20261002/subset/patterns.tsv,0,json,small_rows[0].pattern,verifier_invalid_access
 m2-busybox-bsfl-20261002/subset/patterns.tsv,0,json,small_rows[0].functions,2
-m2-busybox-bsfl-20261002/subset/inventory.log,1,observation,text,parse_seconds=1.220281e+01
-m2-busybox-bsfl-20261002/subset/inventory.log,1,field,parse_seconds,1.220281e+01
-m2-busybox-bsfl-20261002/subset/inventory.log,23,observation,text,functions=20774 requested=0
-m2-busybox-bsfl-20261002/subset/inventory.log,23,field,functions,20774
-m2-busybox-bsfl-20261002/subset/inventory.log,23,field,requested,0
 m2-busybox-bsfl-20261002/subset/inputs.json,0,json,revision,0342c38dbf36f184dcea6dd22caa4815f9f75c72
 m2-busybox-bsfl-20261002/subset/inputs.json,0,json,ir,/tmp/m3-busybox-lto-20261002/lto-vmlinux.o.0.4.opt.bc
 m2-busybox-bsfl-20261002/subset/inputs.json,0,json,image,/tmp/m3-busybox-lto-20261002/build/arch/x86/boot/bzImage
@@ -8851,3 +8616,225 @@ m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[663].
 m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[663].lowering,unmapped
 m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[664].id,665
 m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[664].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[664].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[664].asm_or_intrinsic_b64,LnR5cGUgX19TQ1RfX3RwX2Z1bmNfaHVnZXRsYmZzX2ZhbGxvY2F0ZSwgQGZ1bmN0aW9uCQ==
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[664].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[664].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[664].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[664].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[664].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[664].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[664].components,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[664].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[665].id,666
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[665].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[665].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[665].asm_or_intrinsic_b64,LnR5cGUgX19TQ1RfX3RwX2Z1bmNfaHVnZXRsYmZzX2ZyZWVfaW5vZGUsIEBmdW5jdGlvbgk=
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[665].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[665].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[665].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[665].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[665].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[665].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[665].components,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[665].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[666].id,667
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[666].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[666].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[666].asm_or_intrinsic_b64,LnR5cGUgX19TQ1RfX3RwX2Z1bmNfaHVnZXRsYmZzX3NldGF0dHIsIEBmdW5jdGlvbgk=
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[666].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[666].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[666].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[666].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[666].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[666].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[666].components,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[666].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[667].id,668
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[667].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[667].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[667].asm_or_intrinsic_b64,LnR5cGUgX19TQ1RfX3RwX2Z1bmNfaW5vZGVfc2V0X2N0aW1lX3RvX3RzLCBAZnVuY3Rpb24J
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[667].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[667].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[667].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[667].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[667].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[667].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[667].components,2
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[667].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[668].id,669
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[668].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[668].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[668].asm_or_intrinsic_b64,OTExOiAucHVzaHNlY3Rpb24gLmRpc2NhcmQuYW5ub3RhdGVfaW5zbiwgIk0iLCBAcHJvZ2JpdHMsIDg7IC5sb25nIDkxMWIgLSAuLCAxOyAucG9wc2VjdGlvbgkJCQkJ
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[668].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[668].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[668].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[668].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[668].sites,9
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[668].sources,2
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[668].components,3
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[668].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[669].id,670
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[669].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[669].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[669].asm_or_intrinsic_b64,X19TQ1RfX3RwX2Z1bmNfY3RpbWVfbnNfeGNoZzoJCQk=
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[669].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[669].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[669].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[669].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[669].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[669].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[669].components,2
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[669].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[670].id,671
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[670].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[670].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[670].asm_or_intrinsic_b64,X19TQ1RfX3RwX2Z1bmNfY3RpbWVfeGNoZ19za2lwOgkJCQ==
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[670].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[670].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[670].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[670].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[670].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[670].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[670].components,2
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[670].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[671].id,672
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[671].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[671].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[671].asm_or_intrinsic_b64,X19TQ1RfX3RwX2Z1bmNfZmlsbF9tZ19jbXRpbWU6CQkJ
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[671].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[671].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[671].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[671].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[671].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[671].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[671].components,2
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[671].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[672].id,673
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[672].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[672].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[672].asm_or_intrinsic_b64,X19TQ1RfX3RwX2Z1bmNfaHVnZXRsYmZzX2FsbG9jX2lub2RlOgkJCQ==
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[672].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[672].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[672].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[672].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[672].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[672].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[672].components,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[672].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[673].id,674
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[673].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[673].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[673].asm_or_intrinsic_b64,X19TQ1RfX3RwX2Z1bmNfaHVnZXRsYmZzX2V2aWN0X2lub2RlOgkJCQ==
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[673].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[673].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[673].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[673].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[673].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[673].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[673].components,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[673].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[674].id,675
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[674].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[674].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[674].asm_or_intrinsic_b64,X19TQ1RfX3RwX2Z1bmNfaHVnZXRsYmZzX2ZhbGxvY2F0ZToJCQk=
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[674].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[674].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[674].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[674].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[674].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[674].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[674].components,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[674].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[675].id,676
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[675].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[675].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[675].asm_or_intrinsic_b64,X19TQ1RfX3RwX2Z1bmNfaHVnZXRsYmZzX2ZyZWVfaW5vZGU6CQkJ
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[675].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[675].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[675].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[675].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[675].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[675].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[675].components,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[675].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[676].id,677
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[676].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[676].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[676].asm_or_intrinsic_b64,X19TQ1RfX3RwX2Z1bmNfaHVnZXRsYmZzX3NldGF0dHI6CQkJ
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[676].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[676].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[676].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[676].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[676].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[676].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[676].components,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[676].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[677].id,678
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[677].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[677].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[677].asm_or_intrinsic_b64,X19TQ1RfX3RwX2Z1bmNfaW5vZGVfc2V0X2N0aW1lX3RvX3RzOgkJCQ==
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[677].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[677].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[677].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[677].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[677].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[677].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[677].components,2
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[677].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[678].id,679
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[678].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[678].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[678].asm_or_intrinsic_b64,X19pbml0Y2FsbF9fa21vZF90cmFjZWZzX182MzNfODA5X3RyYWNlZnNfaW5pdDE6CQkJ
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[678].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[678].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[678].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[678].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[678].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[678].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[678].components,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[678].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[679].id,680
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[679].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[679].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[679].asm_or_intrinsic_b64,X19pbml0Y2FsbF9fa21vZF91c2VyZmF1bHRmZF9fNjg2XzIyNTNfdXNlcmZhdWx0ZmRfaW5pdDY6CQkJ
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[679].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[679].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[679].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[679].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[679].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[679].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[679].components,2
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[679].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[680].id,681
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[680].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[680].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[680].asm_or_intrinsic_b64,X19pbml0Y2FsbF9fa21vZF9haW9fXzY5Nl8zNTlfYWlvX3NldHVwNjoJCQk=
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[680].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[680].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[680].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[680].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[680].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[680].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[680].components,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[680].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[681].id,682
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[681].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[681].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[681].asm_or_intrinsic_b64,X19pbml0Y2FsbF9fa21vZF9iaW5mbXRfbWlzY19fNjc1XzEwNTdfaW5pdF9taXNjX2JpbmZtdDE6CQkJ
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[681].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[681].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[681].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[681].call_kind,module
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[681].sites,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[681].sources,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[681].components,3
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[681].lowering,unmapped
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[682].id,683
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[682].kind,module_asm
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[682].family,others
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[682].asm_or_intrinsic_b64,X19pbml0Y2FsbF9fa21vZF9ldmVudHBvbGxfXzExNjJfMjg2NF9ldmVudHBvbGxfaW5pdDU6CQkJ
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[682].constraints_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[682].signature_b64,
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[682].side_effect,1
+m2-busybox-bsfl-20261002/frontier/whole-form-catalog.tsv,0,json,small_rows[682].call_kind,module

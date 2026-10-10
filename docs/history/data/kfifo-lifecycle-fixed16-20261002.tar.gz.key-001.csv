@@ -1,0 +1,363 @@
+member,line_in_preview,record,key,value
+kfifo-lifecycle-fixed16-20261002/bsr/tools.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+kfifo-lifecycle-fixed16-20261002/bsr/summary.txt,1,observation,text,llvm18_original_status=1
+kfifo-lifecycle-fixed16-20261002/bsr/summary.txt,1,field,llvm18_original_status,1
+kfifo-lifecycle-fixed16-20261002/bsr/summary.txt,2,observation,text,llvm18_ctlz_status=134
+kfifo-lifecycle-fixed16-20261002/bsr/summary.txt,2,field,llvm18_ctlz_status,134
+kfifo-lifecycle-fixed16-20261002/bsr/summary.txt,3,observation,text,llvm19_original_status=1
+kfifo-lifecycle-fixed16-20261002/bsr/summary.txt,3,field,llvm19_original_status,1
+kfifo-lifecycle-fixed16-20261002/bsr/summary.txt,4,observation,text,llvm19_ctlz_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/summary.txt,4,field,llvm19_ctlz_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/original-llvm19-codegen.log,1,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 980890"
+kfifo-lifecycle-fixed16-20261002/bsr/original-llvm19-codegen.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,1,observation,text,source_ir=PASS
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,1,field,source_ir,PASS
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,2,observation,text,__kfifo_init lower_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,2,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,3,observation,text,__kfifo_init codegen_status=1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,3,field,codegen_status,1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,4,observation,text,__kfifo_init codegen19_status=1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,4,field,codegen19_status,1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,5,observation,text,__kfifo_in lower_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,5,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,6,observation,text,__kfifo_in codegen_status=1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,6,field,codegen_status,1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,7,observation,text,__kfifo_in codegen19_status=1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,7,field,codegen19_status,1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,8,observation,text,__kfifo_out lower_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,8,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,9,observation,text,__kfifo_out codegen_status=1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,9,field,codegen_status,1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,10,observation,text,__kfifo_out codegen19_status=1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,10,field,codegen19_status,1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,11,observation,text,__kfifo_out_linear lower_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,11,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,12,observation,text,__kfifo_out_linear codegen_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,12,field,codegen_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,13,observation,text,__kfifo_out_linear codegen19_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,13,field,codegen19_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,14,observation,text,__kfifo_skip_r lower_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,14,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,15,observation,text,__kfifo_skip_r codegen_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,15,field,codegen_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,16,observation,text,__kfifo_skip_r codegen19_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,16,field,codegen19_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,17,observation,text,__kfifo_len_r lower_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,17,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,18,observation,text,__kfifo_len_r codegen_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,18,field,codegen_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,19,observation,text,__kfifo_len_r codegen19_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler-summary.txt,19,field,codegen19_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/tools.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,1,observation,text,source_ir=PASS
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,1,field,source_ir,PASS
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,2,observation,text,__kfifo_init lower_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,2,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,3,observation,text,__kfifo_init codegen_status=1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,3,field,codegen_status,1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,4,observation,text,__kfifo_init codegen19_status=1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,4,field,codegen19_status,1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,5,observation,text,__kfifo_in lower_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,5,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,6,observation,text,__kfifo_in codegen_status=1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,6,field,codegen_status,1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,7,observation,text,__kfifo_in codegen19_status=1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,7,field,codegen19_status,1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,8,observation,text,__kfifo_out lower_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,8,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,9,observation,text,__kfifo_out codegen_status=1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,9,field,codegen_status,1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,10,observation,text,__kfifo_out codegen19_status=1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,10,field,codegen19_status,1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,11,observation,text,__kfifo_out_linear lower_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,11,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,12,observation,text,__kfifo_out_linear codegen_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,12,field,codegen_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,13,observation,text,__kfifo_out_linear codegen19_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,13,field,codegen19_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,14,observation,text,__kfifo_skip_r lower_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,14,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,15,observation,text,__kfifo_skip_r codegen_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,15,field,codegen_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,16,observation,text,__kfifo_skip_r codegen19_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,16,field,codegen19_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,17,observation,text,__kfifo_len_r lower_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,17,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,18,observation,text,__kfifo_len_r codegen_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,18,field,codegen_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,19,observation,text,__kfifo_len_r codegen19_status=0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/summary.txt,19,field,codegen19_status,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,observation,text,"clang -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=unknown-warning-option -Werror=ignored-optimization-argument -Werror=option-ignored -Werror=unused-command-line-argument -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wimplicit-fallthrough -Werror=date-time -Werror=incompatible-pointer-types -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -I/workspaces/repository/kernel/lib -Ilib '-DKBUILD_MODFILE=""lib/kfifo""' '-DKBUILD_BASENAME=""kfifo""' '-DKBUILD_MODNAME=""kfifo""' -D__KBUILD_MODNAME=kfifo -o /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/source.ll /workspaces/repository/kernel/lib/kfifo.c -S -emit-llvm"
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,target,x86_64-linux-gnu
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,Werror,unknown-warning-option
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,Werror,ignored-optimization-argument
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,Werror,option-ignored
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,Werror,unused-command-line-argument
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,fmacro-prefix-map,/workspaces/repository/kernel/=
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,std,gnu11
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,fcf-protection,branch
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,falign-loops,1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,mstack-alignment,8
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,march,x86-64
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,mtune,generic
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,mcmodel,kernel
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,mstack-protector-guard-reg,gs
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,mstack-protector-guard-symbol,__ref_stack_chk_guard
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,mfunction-return,thunk-extern
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,fpatchable-function-entry,"16,16"
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,ftrivial-auto-var-init,zero
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,falign-functions,16
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,fstrict-flex-arrays,3
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,Werror,implicit-function-declaration
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,Werror,implicit-int
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,Werror,return-type
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,Werror,strict-prototypes
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,Wframe-larger-than,2048
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,Werror,date-time
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,Werror,incompatible-pointer-types
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,DKBUILD_MODFILE,"""lib/kfifo"""
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,DKBUILD_BASENAME,"""kfifo"""
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,DKBUILD_MODNAME,"""kfifo"""
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/command.txt,1,field,D__KBUILD_MODNAME,kfifo
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/forms.tsv,0,json,rows,53
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record.length,7
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record[0],module_asm
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record[1],LnNlY3Rpb24gIi5leHBvcnRfc3ltYm9sIiwiYSIgOyBfX2V4cG9ydF9zeW1ib2xfX19rZmlmb19hbGxvY19ub2RlOiA7IC5hc2NpeiAiIiA7IC5hc2NpaSAiIiAiXDAiIDsgLmJhbGlnbiA4IDsgLnF1YWQgX19rZmlmb19hbGxvY19ub2RlIDsgLnByZXZpb3Vz
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record[2],
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record[3],
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record[4],<module>
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record[5],1
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record[6],module
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/forms.tsv,0,json,malformed_rows,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/forms.tsv,0,json,outcomes.length,0
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/forms.tsv,0,json,later_rows_with_inferred_keys.length,52
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/__kfifo_out/codegen-llvm19.log,1,observation,text,"error: kernel/lib/kfifo.c:144:2: in function __kfifo_out i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/__kfifo_out/codegen-llvm19.log,3,observation,text,"error: kernel/lib/kfifo.c:145:2: in function __kfifo_out i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/__kfifo_out/codegen.log,1,observation,text,"error: kernel/lib/kfifo.c:144:2: in function __kfifo_out i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/__kfifo_out/codegen.log,3,observation,text,"error: kernel/lib/kfifo.c:145:2: in function __kfifo_out i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/__kfifo_in/codegen-llvm19.log,1,observation,text,"error: kernel/lib/kfifo.c:105:2: in function __kfifo_in i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/__kfifo_in/codegen-llvm19.log,3,observation,text,"error: kernel/lib/kfifo.c:106:2: in function __kfifo_in i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/__kfifo_in/codegen.log,1,observation,text,"error: kernel/lib/kfifo.c:105:2: in function __kfifo_in i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/__kfifo_in/codegen.log,3,observation,text,"error: kernel/lib/kfifo.c:106:2: in function __kfifo_in i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/__kfifo_init/codegen-llvm19.log,1,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 980890"
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/__kfifo_init/codegen-llvm19.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/__kfifo_init/codegen.log,1,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 980890"
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/__kfifo_init/codegen.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/frontend.log,1,observation,text,X86_IR_PASS lib/kfifo.c /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/source.ll
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/identity.txt,1,observation,text,4fb222c27b45d5403e5c0b45872db5ff9748295cb5d3dffd1f4117fd0e03d2a5  kernel/lib/kfifo.c
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/identity.txt,2,observation,text,abbfc226fe5461cb687371bbb880245df69aecddf6f8c9f1d5b107330db25605  /workspaces/repository/.build/m3-nullblk-x86_64/lib/.kfifo.o.cmd
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/identity.txt,3,observation,text,459d0c7b536e4ac8c320d4b5d37e7d5b04d84022bf6c11bb98a9c8ce4a35db49  /workspaces/repository/tools/componentizer/package/x86_frontend.py
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/identity.txt,4,observation,text,ae1f7516e0c7a9d7b9dc46a1daeadeaae8c2f1f3433c467ec5ccb63ed4b2f799  /workspaces/repository/tools/componentizer/plan/x86_ir_pass.cpp
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/identity.txt,5,observation,text,728a0926177ea104b88071a7b429218ecf1975dacbed13b1fbea9a448ca55c91  /workspaces/repository/experiments/p-planner/x86-asm-table-round7.tsv
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/identity.txt,6,observation,text,070e2d3ffe3ca12ba1037f065782769dc65727b2843fd9978c269e2f41c7aaec  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/bsr/compiler/sources/lib/kfifo/source.ll
+kfifo-lifecycle-fixed16-20261002/bsr/compiler/identity.txt,7,observation,text,cf8d334e3acaabd3b1cf9f4cd2dd1d51904d66f4eda387d4668ecf104e54995b  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/bsr/compiler/x86-ir-pass.so
+kfifo-lifecycle-fixed16-20261002/bsr/identity.txt,1,observation,text,1c07bc8822a06a4e883cec66016f3f08d282ae5ea2de809b690ba2cedf62b4cd  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/bsr/compiler/__kfifo_init/lowered.ll
+kfifo-lifecycle-fixed16-20261002/bsr/identity.txt,2,observation,text,5538ce6c9bee9c0705e30e98ef3aca74aaa5bcaf2c0ae8d30b66722748920272  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/bsr/ctlz.ll
+kfifo-lifecycle-fixed16-20261002/bsr/identity.txt,3,observation,text,cbd017205bf2fb467d83a08529eff2c5ba7bd1f6c18acd5a121dc26004e4c2e9  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/bsr/ctlz.bc
+kfifo-lifecycle-fixed16-20261002/bsr/identity.txt,4,observation,text,025031acfd36c28696fa0b12b018265d28b4f92ebd9b5655be446b4b9d48b7f8  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/bsr/ctlz-llvm19.bpf.o
+kfifo-lifecycle-fixed16-20261002/bsr/ctlz-codegen.log,1,observation,text,LLVM ERROR: unimplemented opcode: 192
+kfifo-lifecycle-fixed16-20261002/bsr/ctlz-codegen.log,4,observation,text,0.	Program arguments: llc-18 -march=bpf -filetype=obj /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/bsr/ctlz.ll -o /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/bsr/ctlz.bpf.o
+kfifo-lifecycle-fixed16-20261002/bsr/ctlz-codegen.log,4,field,march,bpf
+kfifo-lifecycle-fixed16-20261002/bsr/ctlz-codegen.log,4,field,filetype,obj
+kfifo-lifecycle-fixed16-20261002/bsr/ctlz-codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/bsr/ctlz.ll'.
+kfifo-lifecycle-fixed16-20261002/bsr/ctlz-codegen.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@__kfifo_init'
+kfifo-lifecycle-fixed16-20261002/bsr/original-codegen.log,1,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 980890"
+kfifo-lifecycle-fixed16-20261002/bsr/original-codegen.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
+kfifo-lifecycle-fixed16-20261002/summary.txt,1,observation,text,KFIFO_LIFECYCLE_EXEC_PASS methods=3 cases=45
+kfifo-lifecycle-fixed16-20261002/summary.txt,1,field,methods,3
+kfifo-lifecycle-fixed16-20261002/summary.txt,1,field,cases,45
+kfifo-lifecycle-fixed16-20261002/summary.txt,3,observation,text,qemu_status=1
+kfifo-lifecycle-fixed16-20261002/summary.txt,3,field,qemu_status,1
+kfifo-lifecycle-fixed16-20261002/summary.txt,4,observation,text,build_mode=llvm_inline
+kfifo-lifecycle-fixed16-20261002/summary.txt,4,field,build_mode,llvm_inline
+kfifo-lifecycle-fixed16-20261002/summary.txt,5,observation,text,size_mode=fixed16
+kfifo-lifecycle-fixed16-20261002/summary.txt,5,field,size_mode,fixed16
+kfifo-lifecycle-fixed16-20261002/memcpy-summary.txt,1,observation,text,__kfifo_in original=1 expanded=0
+kfifo-lifecycle-fixed16-20261002/memcpy-summary.txt,1,field,original,1
+kfifo-lifecycle-fixed16-20261002/memcpy-summary.txt,1,field,expanded,0
+kfifo-lifecycle-fixed16-20261002/memcpy-summary.txt,2,observation,text,__kfifo_out original=1 expanded=0
+kfifo-lifecycle-fixed16-20261002/memcpy-summary.txt,2,field,original,1
+kfifo-lifecycle-fixed16-20261002/memcpy-summary.txt,2,field,expanded,0
+kfifo-lifecycle-fixed16-20261002/console.log,14,observation,text,KFIFO_LIFECYCLE_EXEC_PASS methods=3 cases=45
+kfifo-lifecycle-fixed16-20261002/console.log,14,field,methods,3
+kfifo-lifecycle-fixed16-20261002/console.log,14,field,cases,45
+kfifo-lifecycle-fixed16-20261002/identity.txt,1,observation,text,0870cd80d1549ef532b569cd56f766138b176ae59986bcb6f8966e839eb1e539  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/work.iRr9J1/bzImage
+kfifo-lifecycle-fixed16-20261002/identity.txt,2,observation,text,3329db81537f0aea219aaa2caa9d09a45fdabdeeb8e8187d6c37d9feb267d49b  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/wrapper.ll
+kfifo-lifecycle-fixed16-20261002/identity.txt,3,observation,text,c0921eb63cc232082037b108ec00f5c7087bc42a72d052891bd5682f2abb525e  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/init-method.ll
+kfifo-lifecycle-fixed16-20261002/identity.txt,4,observation,text,62f2fa4a93372059026b6eda0a3f45106ffc9671ff0ef951c4e4f02d2b1d5509  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/in-method.ll
+kfifo-lifecycle-fixed16-20261002/identity.txt,5,observation,text,c895e742f9c5364f4858b671900aa7b49c09c816f7b39ab1ad193b37288e7442  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/out-method.ll
+kfifo-lifecycle-fixed16-20261002/identity.txt,6,observation,text,bb67b95d0c09f585f23ea186dcd0ea9b0021920bf225c7d8b54a6002879ad9e5  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/linked.ll
+kfifo-lifecycle-fixed16-20261002/identity.txt,7,observation,text,536959af1d2096a11718225d0953b86e851b32d98c519f54a6ed0420eaeae1ae  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/inlined.ll
+kfifo-lifecycle-fixed16-20261002/identity.txt,8,observation,text,855740f7fa1c80b1f4ed124b84cd12ef988456a0692659d0b159f331612437d7  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/final.ll
+kfifo-lifecycle-fixed16-20261002/identity.txt,9,observation,text,f7e0752fe57106c1ef34d81a9ec2db2d17fbf69d4e1ca209cea79a84d8034e07  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/inlined.raw.o
+kfifo-lifecycle-fixed16-20261002/identity.txt,10,observation,text,f7e0752fe57106c1ef34d81a9ec2db2d17fbf69d4e1ca209cea79a84d8034e07  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/lifecycle.bpf.o
+kfifo-lifecycle-fixed16-20261002/identity.txt,11,observation,text,db5963fa508f8196151bb3667dbbb4585d646f7c38bc0830941a33b736114943  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/runner
+kfifo-lifecycle-fixed16-20261002/identity.txt,12,observation,text,6a23f721c5172cd881fc9f73b496fc230ffc391433d30e03b99855dca1d60c61  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/loader/ebpfos-elf.c
+kfifo-lifecycle-fixed16-20261002/identity.txt,13,observation,text,5f910c23c752535d97a0c42e41906defc145309507e13cfb4eb8dc0cc7a1394b  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/loader/ebpfos-elf.h
+kfifo-lifecycle-fixed16-20261002/identity.txt,14,observation,text,23749840e0efda5693f11fb6bdbe6867720b78856b4383ffdc370ddea2c81c5b  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/loader/ebpfos-sha256.c
+kfifo-lifecycle-fixed16-20261002/identity.txt,15,observation,text,45cd5b85290f3b800555a4cd7e43e2556d42dccde8cf7f66e01d27844d9663fe  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/loader/ebpfos-sha256.h
+kfifo-lifecycle-fixed16-20261002/bsr-summary.txt,1,observation,text,llvm18_original_status=1
+kfifo-lifecycle-fixed16-20261002/bsr-summary.txt,1,field,llvm18_original_status,1
+kfifo-lifecycle-fixed16-20261002/bsr-summary.txt,2,observation,text,llvm18_ctlz_status=134
+kfifo-lifecycle-fixed16-20261002/bsr-summary.txt,2,field,llvm18_ctlz_status,134
+kfifo-lifecycle-fixed16-20261002/bsr-summary.txt,3,observation,text,llvm19_original_status=1
+kfifo-lifecycle-fixed16-20261002/bsr-summary.txt,3,field,llvm19_original_status,1
+kfifo-lifecycle-fixed16-20261002/bsr-summary.txt,4,observation,text,llvm19_ctlz_status=0
+kfifo-lifecycle-fixed16-20261002/bsr-summary.txt,4,field,llvm19_ctlz_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/__kfifo_out.original.log,1,observation,text,"error: kernel/lib/kfifo.c:144:2: in function __kfifo_out i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/memcpy/__kfifo_out.original.log,3,observation,text,"error: kernel/lib/kfifo.c:145:2: in function __kfifo_out i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/memcpy/tools.txt,1,observation,text,Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)
+kfifo-lifecycle-fixed16-20261002/memcpy/summary.txt,1,observation,text,__kfifo_in original=1 expanded=0
+kfifo-lifecycle-fixed16-20261002/memcpy/summary.txt,1,field,original,1
+kfifo-lifecycle-fixed16-20261002/memcpy/summary.txt,1,field,expanded,0
+kfifo-lifecycle-fixed16-20261002/memcpy/summary.txt,2,observation,text,__kfifo_out original=1 expanded=0
+kfifo-lifecycle-fixed16-20261002/memcpy/summary.txt,2,field,original,1
+kfifo-lifecycle-fixed16-20261002/memcpy/summary.txt,2,field,expanded,0
+kfifo-lifecycle-fixed16-20261002/memcpy/summary.txt,3,observation,text,copy_pass=expand-dynamic-memcpy
+kfifo-lifecycle-fixed16-20261002/memcpy/summary.txt,3,field,copy_pass,expand-dynamic-memcpy
+kfifo-lifecycle-fixed16-20261002/memcpy/__kfifo_in.original.log,1,observation,text,"error: kernel/lib/kfifo.c:105:2: in function __kfifo_in i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/memcpy/__kfifo_in.original.log,3,observation,text,"error: kernel/lib/kfifo.c:106:2: in function __kfifo_in i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,1,observation,text,source_ir=PASS
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,1,field,source_ir,PASS
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,2,observation,text,__kfifo_init lower_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,2,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,3,observation,text,__kfifo_init codegen_status=1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,3,field,codegen_status,1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,4,observation,text,__kfifo_init codegen19_status=1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,4,field,codegen19_status,1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,5,observation,text,__kfifo_in lower_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,5,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,6,observation,text,__kfifo_in codegen_status=1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,6,field,codegen_status,1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,7,observation,text,__kfifo_in codegen19_status=1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,7,field,codegen19_status,1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,8,observation,text,__kfifo_out lower_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,8,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,9,observation,text,__kfifo_out codegen_status=1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,9,field,codegen_status,1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,10,observation,text,__kfifo_out codegen19_status=1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,10,field,codegen19_status,1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,11,observation,text,__kfifo_out_linear lower_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,11,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,12,observation,text,__kfifo_out_linear codegen_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,12,field,codegen_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,13,observation,text,__kfifo_out_linear codegen19_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,13,field,codegen19_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,14,observation,text,__kfifo_skip_r lower_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,14,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,15,observation,text,__kfifo_skip_r codegen_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,15,field,codegen_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,16,observation,text,__kfifo_skip_r codegen19_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,16,field,codegen19_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,17,observation,text,__kfifo_len_r lower_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,17,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,18,observation,text,__kfifo_len_r codegen_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,18,field,codegen_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,19,observation,text,__kfifo_len_r codegen19_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler-summary.txt,19,field,codegen19_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/tools.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,1,observation,text,source_ir=PASS
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,1,field,source_ir,PASS
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,2,observation,text,__kfifo_init lower_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,2,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,3,observation,text,__kfifo_init codegen_status=1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,3,field,codegen_status,1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,4,observation,text,__kfifo_init codegen19_status=1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,4,field,codegen19_status,1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,5,observation,text,__kfifo_in lower_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,5,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,6,observation,text,__kfifo_in codegen_status=1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,6,field,codegen_status,1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,7,observation,text,__kfifo_in codegen19_status=1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,7,field,codegen19_status,1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,8,observation,text,__kfifo_out lower_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,8,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,9,observation,text,__kfifo_out codegen_status=1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,9,field,codegen_status,1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,10,observation,text,__kfifo_out codegen19_status=1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,10,field,codegen19_status,1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,11,observation,text,__kfifo_out_linear lower_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,11,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,12,observation,text,__kfifo_out_linear codegen_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,12,field,codegen_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,13,observation,text,__kfifo_out_linear codegen19_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,13,field,codegen19_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,14,observation,text,__kfifo_skip_r lower_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,14,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,15,observation,text,__kfifo_skip_r codegen_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,15,field,codegen_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,16,observation,text,__kfifo_skip_r codegen19_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,16,field,codegen19_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,17,observation,text,__kfifo_len_r lower_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,17,field,lower_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,18,observation,text,__kfifo_len_r codegen_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,18,field,codegen_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,19,observation,text,__kfifo_len_r codegen19_status=0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/summary.txt,19,field,codegen19_status,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,observation,text,"clang -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=unknown-warning-option -Werror=ignored-optimization-argument -Werror=option-ignored -Werror=unused-command-line-argument -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wimplicit-fallthrough -Werror=date-time -Werror=incompatible-pointer-types -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -I/workspaces/repository/kernel/lib -Ilib '-DKBUILD_MODFILE=""lib/kfifo""' '-DKBUILD_BASENAME=""kfifo""' '-DKBUILD_MODNAME=""kfifo""' -D__KBUILD_MODNAME=kfifo -o /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/source.ll /workspaces/repository/kernel/lib/kfifo.c -S -emit-llvm"
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,target,x86_64-linux-gnu
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,Werror,unknown-warning-option
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,Werror,ignored-optimization-argument
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,Werror,option-ignored
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,Werror,unused-command-line-argument
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,fmacro-prefix-map,/workspaces/repository/kernel/=
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,std,gnu11
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,fcf-protection,branch
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,falign-loops,1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,mstack-alignment,8
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,march,x86-64
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,mtune,generic
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,mcmodel,kernel
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,mstack-protector-guard-reg,gs
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,mstack-protector-guard-symbol,__ref_stack_chk_guard
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,mfunction-return,thunk-extern
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,fpatchable-function-entry,"16,16"
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,ftrivial-auto-var-init,zero
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,falign-functions,16
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,fstrict-flex-arrays,3
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,Werror,implicit-function-declaration
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,Werror,implicit-int
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,Werror,return-type
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,Werror,strict-prototypes
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,Wframe-larger-than,2048
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,Werror,date-time
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,Werror,incompatible-pointer-types
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,DKBUILD_MODFILE,"""lib/kfifo"""
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,DKBUILD_BASENAME,"""kfifo"""
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,DKBUILD_MODNAME,"""kfifo"""
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/command.txt,1,field,D__KBUILD_MODNAME,kfifo
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/forms.tsv,0,json,rows,53
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record.length,7
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record[0],module_asm
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record[1],LnNlY3Rpb24gIi5leHBvcnRfc3ltYm9sIiwiYSIgOyBfX2V4cG9ydF9zeW1ib2xfX19rZmlmb19hbGxvY19ub2RlOiA7IC5hc2NpeiAiIiA7IC5hc2NpaSAiIiAiXDAiIDsgLmJhbGlnbiA4IDsgLnF1YWQgX19rZmlmb19hbGxvY19ub2RlIDsgLnByZXZpb3Vz
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record[2],
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record[3],
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record[4],<module>
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record[5],1
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/forms.tsv,0,json,first_data_record[6],module
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/forms.tsv,0,json,malformed_rows,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/forms.tsv,0,json,outcomes.length,0
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/forms.tsv,0,json,later_rows_with_inferred_keys.length,52
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/__kfifo_out/codegen-llvm19.log,1,observation,text,"error: kernel/lib/kfifo.c:144:2: in function __kfifo_out i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/__kfifo_out/codegen-llvm19.log,3,observation,text,"error: kernel/lib/kfifo.c:145:2: in function __kfifo_out i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/__kfifo_out/codegen.log,1,observation,text,"error: kernel/lib/kfifo.c:144:2: in function __kfifo_out i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/__kfifo_out/codegen.log,3,observation,text,"error: kernel/lib/kfifo.c:145:2: in function __kfifo_out i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/__kfifo_in/codegen-llvm19.log,1,observation,text,"error: kernel/lib/kfifo.c:105:2: in function __kfifo_in i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/__kfifo_in/codegen-llvm19.log,3,observation,text,"error: kernel/lib/kfifo.c:106:2: in function __kfifo_in i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/__kfifo_in/codegen.log,1,observation,text,"error: kernel/lib/kfifo.c:105:2: in function __kfifo_in i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/__kfifo_in/codegen.log,3,observation,text,"error: kernel/lib/kfifo.c:106:2: in function __kfifo_in i32 (ptr, ptr, i32): A call to built-in function 'memcpy' is not supported."
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/__kfifo_init/codegen-llvm19.log,1,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 980890"
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/__kfifo_init/codegen-llvm19.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/__kfifo_init/codegen.log,1,observation,text,"error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 980890"
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/__kfifo_init/codegen.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/frontend.log,1,observation,text,X86_IR_PASS lib/kfifo.c /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/source.ll
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/identity.txt,1,observation,text,4fb222c27b45d5403e5c0b45872db5ff9748295cb5d3dffd1f4117fd0e03d2a5  kernel/lib/kfifo.c
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/identity.txt,2,observation,text,abbfc226fe5461cb687371bbb880245df69aecddf6f8c9f1d5b107330db25605  /workspaces/repository/.build/m3-nullblk-x86_64/lib/.kfifo.o.cmd
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/identity.txt,3,observation,text,459d0c7b536e4ac8c320d4b5d37e7d5b04d84022bf6c11bb98a9c8ce4a35db49  /workspaces/repository/tools/componentizer/package/x86_frontend.py
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/identity.txt,4,observation,text,ae1f7516e0c7a9d7b9dc46a1daeadeaae8c2f1f3433c467ec5ccb63ed4b2f799  /workspaces/repository/tools/componentizer/plan/x86_ir_pass.cpp
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/identity.txt,5,observation,text,728a0926177ea104b88071a7b429218ecf1975dacbed13b1fbea9a448ca55c91  /workspaces/repository/experiments/p-planner/x86-asm-table-round7.tsv
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/identity.txt,6,observation,text,070e2d3ffe3ca12ba1037f065782769dc65727b2843fd9978c269e2f41c7aaec  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/memcpy/compiler/sources/lib/kfifo/source.ll
+kfifo-lifecycle-fixed16-20261002/memcpy/compiler/identity.txt,7,observation,text,cf8d334e3acaabd3b1cf9f4cd2dd1d51904d66f4eda387d4668ecf104e54995b  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/memcpy/compiler/x86-ir-pass.so
+kfifo-lifecycle-fixed16-20261002/memcpy/identity.txt,1,observation,text,704bf2a1da22fd97d14780e7a6b8ba02951dcf849c311ec37ec2f4c8dd50a0cc  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/memcpy/expand_memcpy.so
+kfifo-lifecycle-fixed16-20261002/memcpy/identity.txt,2,observation,text,5f1dbeae9fc3656d1369de7dc87e634f780539476ad10db2fed442e16175e303  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/memcpy/__kfifo_in.expanded.o
+kfifo-lifecycle-fixed16-20261002/memcpy/identity.txt,3,observation,text,496b4c020455fede3ddc9548953d12aa3f247c6163717b630ea8a055132d0042  /workspaces/repository/results/kfifo-lifecycle-fixed16-20261002/memcpy/__kfifo_out.expanded.o

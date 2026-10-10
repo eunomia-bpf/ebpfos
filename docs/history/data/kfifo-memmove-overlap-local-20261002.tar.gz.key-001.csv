@@ -1,6 +1,4 @@
 member,line_in_preview,record,key,value
-kfifo-memmove-overlap-local-20261002/loader-source.txt,1,observation,text,loader_commit=59f89c7
-kfifo-memmove-overlap-local-20261002/loader-source.txt,1,field,loader_commit,59f89c7
 kfifo-memmove-overlap-local-20261002/summary.txt,1,observation,text,Booting from ROM...
 kfifo-memmove-overlap-local-20261002/summary.txt,2,observation,text,MEMMOVE_OVERLAP_EXEC_PASS cases=4352
 kfifo-memmove-overlap-local-20261002/summary.txt,2,field,cases,4352
@@ -8,8 +6,6 @@ kfifo-memmove-overlap-local-20261002/summary.txt,4,observation,text,qemu_status=
 kfifo-memmove-overlap-local-20261002/summary.txt,4,field,qemu_status,1
 kfifo-memmove-overlap-local-20261002/console.log,13,observation,text,MEMMOVE_OVERLAP_EXEC_PASS cases=4352
 kfifo-memmove-overlap-local-20261002/console.log,13,field,cases,4352
-kfifo-memmove-overlap-local-20261002/console.log,15,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
-kfifo-memmove-overlap-local-20261002/console.log,15,field,status,0
 kfifo-memmove-overlap-local-20261002/identity.txt,1,observation,text,fd9f6e24e93998abe08f378ec147411dd59c717614d324770f95b262f4dab4ca  /workspaces/repository/results/kfifo-memmove-overlap-local-20261002/work.GHajHf/bzImage
 kfifo-memmove-overlap-local-20261002/identity.txt,2,observation,text,4c49c73567336b70dc9517d400ea3bcdf16fdbbe0dee9350c8899d6ca37d56b8  /workspaces/repository/results/kfifo-memmove-overlap-local-20261002/original.ll
 kfifo-memmove-overlap-local-20261002/identity.txt,3,observation,text,11bc6ebc4e18ebd45787a5ea2a3fe368d793fb8c634dd00e75b191d86fa9fd4b  /workspaces/repository/results/kfifo-memmove-overlap-local-20261002/expanded.ll

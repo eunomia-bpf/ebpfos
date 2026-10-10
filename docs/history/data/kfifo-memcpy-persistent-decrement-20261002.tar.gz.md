@@ -1,5 +1,7 @@
 # kfifo-memcpy-persistent-decrement-20261002.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Header audit, 2026-10-10: 1 table(s) have a data record where the original reader assumed a header. Their counts in the primary CSV are corrected to include that record; `first_data_record` preserves its cells. `later_rows_with_inferred_keys` retains the earlier positional interpretation and must not be read as named source columns. Duplicate inferred keys can have lost later cells; this is an extraction limit, not a source verdict. The raw archive was already removed before this defect was found; no fresh reread is claimed. See [kfifo-memcpy-persistent-decrement-20261002.tar.gz.header-audit.csv](kfifo-memcpy-persistent-decrement-20261002.tar.gz.header-audit.csv) and [the lesson](../../lessons/headerless-result-tables.md).
 
 Recorded 2026-10-10 from `results/kfifo-memcpy-persistent-decrement-20261002.tar.gz`. Run date 2026-10-02 (name); lane KFIFO; stored allocation 2,633,728 bytes.
@@ -48,10 +50,10 @@ Observed results (source statements, including failed attempts):
 - `kfifo-memcpy-persistent-decrement-20261002/compiler/compiler/identity.txt`: ae1f7516e0c7a9d7b9dc46a1daeadeaae8c2f1f3433c467ec5ccb63ed4b2f799  /workspaces/repository/tools/componentizer/plan/x86_ir_pass.cpp
 - `kfifo-memcpy-persistent-decrement-20261002/compiler/compiler/identity.txt`: cf8d334e3acaabd3b1cf9f4cd2dd1d51904d66f4eda387d4668ecf104e54995b  /workspaces/repository/results/kfifo-memcpy-persistent-decrement-20261002/compiler/compiler/x86-ir-pass.so
 
-The extract contains 793 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 196 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
 Inspection listed 73 regular files and read 39 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-CSV extracts: [kfifo-memcpy-persistent-decrement-20261002.tar.gz.001.csv](kfifo-memcpy-persistent-decrement-20261002.tar.gz.001.csv).
+CSV extracts: [kfifo-memcpy-persistent-decrement-20261002.tar.gz.key-001.csv](kfifo-memcpy-persistent-decrement-20261002.tar.gz.key-001.csv).

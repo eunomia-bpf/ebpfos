@@ -1,6 +1,4 @@
 member,line_in_preview,record,key,value
-kfifo-memmove-stack-to-map-20261002/loader-source.txt,1,observation,text,loader_commit=59f89c7
-kfifo-memmove-stack-to-map-20261002/loader-source.txt,1,field,loader_commit,59f89c7
 kfifo-memmove-stack-to-map-20261002/summary.txt,1,observation,text,Booting from ROM...
 kfifo-memmove-stack-to-map-20261002/summary.txt,2,observation,text,MEMMOVE_OVERLAP_EXEC_PASS cases=4352
 kfifo-memmove-stack-to-map-20261002/summary.txt,2,field,cases,4352
@@ -10,8 +8,6 @@ kfifo-memmove-stack-to-map-20261002/summary.txt,5,observation,text,source_mode=s
 kfifo-memmove-stack-to-map-20261002/summary.txt,5,field,source_mode,stack
 kfifo-memmove-stack-to-map-20261002/console.log,13,observation,text,MEMMOVE_OVERLAP_EXEC_PASS cases=4352
 kfifo-memmove-stack-to-map-20261002/console.log,13,field,cases,4352
-kfifo-memmove-stack-to-map-20261002/console.log,15,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
-kfifo-memmove-stack-to-map-20261002/console.log,15,field,status,0
 kfifo-memmove-stack-to-map-20261002/identity.txt,1,observation,text,fd9f6e24e93998abe08f378ec147411dd59c717614d324770f95b262f4dab4ca  /workspaces/repository/results/kfifo-memmove-stack-to-map-20261002/work.EfaiSs/bzImage
 kfifo-memmove-stack-to-map-20261002/identity.txt,2,observation,text,1381af1bc2ea63c9eeab569fa9a67e468370caf7bbb199132293ec76c7c8b50e  /workspaces/repository/results/kfifo-memmove-stack-to-map-20261002/original.ll
 kfifo-memmove-stack-to-map-20261002/identity.txt,3,observation,text,62bf236dddf292758e83d94759e6b68772d1e60382aeefdd2bc2384da937f59f  /workspaces/repository/results/kfifo-memmove-stack-to-map-20261002/expanded.ll
