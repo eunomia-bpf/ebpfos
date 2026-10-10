@@ -32,6 +32,22 @@ restores baseline generated input; it supplies no new full replay clock or
 admission. [Analysis and CSV](../history/wk-runs/wk-20261010T152947Z-prepared-input-repair.md),
 [separate generated-input lesson](frozen-replay-used-live-assembly-catalog.md).
 
+The completed corrected `155611` comparison, published on 2026-10-10 in
+[dadfb9a52](https://github.com/eunomia-bpf/ebpfos/commit/dadfb9a52), retains
+13,696 exact reused records, 379 fresh KVM loads and 253 reused limited
+measurements. No changed-object count is inferred from the fresh-load count.
+Its 1,520.383-second complete clock includes report/audit/publication; the
+1,177.565-second earlier cache clock has a different endpoint. Independent
+compilation and complete load-preparation operation totals also have distinct
+scopes. The [named delta and CSV](../history/wk-runs/wk-20261010T155611Z-delta.md)
+retain six own-body gains and `tk_xtime_add`'s own-body/closure loss, with no
+closure gain. Net +5 admissions cannot hide that loss or replace the canonical
+current-plugin headline. The two passes in one plugin and the earlier control's
+different prepared baseline prevent isolated-heuristic or causal speedup claims.
+Entries are never executed; missing dependencies remain unmeasured. This
+completed clock still misses the few-minute target, without changing source
+semantics, stock budgets or cache permission.
+
 ## Options and trade-offs
 
 Counting guest loads is cheap and measures actual transport/verifier work, but cannot count changed code. Joining exact objects, hit flags and named outcomes costs host audit effort and preserves that distinction without extra guest runs. Reusing every terminal errno would save work but could fossilize a transient preparation/log outcome; excluding it costs repeated KVM work even when bytes match. Discarding the earlier evidence would hide eleven named admissions. None of these reporting/cache choices changes Linux semantics, verifier budgets or acceptance rules. Actual-input reuse fits [Design Measurement](../design.md); runtime code caches remain prohibited. Speedup claims need comparable full timings, not hit/miss counts alone.

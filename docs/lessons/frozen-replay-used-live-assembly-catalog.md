@@ -83,6 +83,28 @@ ZIP bundling checks original gzip member bytes before deleting duplicates.
 This is retention work, with no new compiler-stage or KVM load. The remaining
 partial 3,342 rows/2,068 emitting bodies do not become a complete result.
 
+The later completed `155611` comparison, published on 2026-10-10 in
+[33bcb798e](https://github.com/eunomia-bpf/ebpfos/commit/33bcb798e) and
+[dadfb9a52](https://github.com/eunomia-bpf/ebpfos/commit/dadfb9a52), now supplies
+the previously pending clock and stock delta. The actual prepared source
+and all 21,309 inventory rows match the baseline; only `loop-counts.so`,
+containing two passes, changes. The comparison takes 1,520.383 seconds / 25.34
+minutes including report/audit: six own-body gains and one loss, net +5,
+with no closure gain and one closure loss (`tk_xtime_add`). There are 13,696
+reused records and 379 fresh KVM loads; entries are never executed.
+[Completed analysis and CSV](../history/wk-runs/wk-20261010T155611Z-delta.md).
+This is a completed prior-plugin diagnostic, not the canonical current-source
+headline: the canonical 13,932/2,904/2,696 stays unchanged. It establishes no
+isolated heuristic attribution or causal speedup over the earlier 35.10-minute
+control with a different prepared baseline. The few-minute goal remains unmet.
+
+The [current-source start and CSV](../history/wk-runs/wk-20261010T162136Z-start.md)
+then record six changed compiler artifacts and zero canonical input-hash
+changes. That invocation has no completed result at this review's cutoff;
+the source Git head alone does not name all shared uncommitted inputs. This
+later chronology does not turn either the invalid attempt or the repaired
+host control into KVM execution, and it grants no typed-store or bootstrap gain.
+
 Compare the actual prepared input and complete inventory before attributing
 an artifact-only replay. Freeze the generated producer output used by the
 baseline, rather than inferring unchanged input from the canonical filenames.
