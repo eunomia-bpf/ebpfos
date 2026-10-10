@@ -39,6 +39,18 @@ this budget failure; it does not recover missing earlier named-function
 checks or change WK's attribution requirements. Programs and budgets stayed
 unchanged.
 
+The [paired byte-counter prototype](../../experiments/proto/paired-byte-counter/README.md)
+reproduced this distinction with a different stock budget: four u8 loops
+retained exactly 8,388,607 bytes in 8-MiB level-one buffers and returned
+ENOSPC while reporting an 8,193-jump sequence. Statistics-only re-loads of
+only those four unchanged objects returned E2BIG, with identical processed
+instruction/state counts, the same jump diagnostic and complete 196–261-byte
+logs. This confirms the 8,192 pending-path limit before the million-instruction
+budget; it does not recover the missing verbose prefixes. Both KVM rounds,
+original return values and first-warning/terminal-error distinction are in
+`results/proto-paired-byte-counter-20261010/` and the
+[eight-row extract](../../experiments/proto/paired-byte-counter/results.csv).
+
 ## Root cause
 
 The output buffer filled during verbose verification, independently of the instruction/state budgets.
