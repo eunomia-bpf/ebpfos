@@ -431,7 +431,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A pure repeated-subtraction loop needed its arithmetic summary](lessons/guarded-subtraction-loops.md) — A guarded effect-free recurrence became quotient/remainder arithmetic while unsupported effects and intermediate values stayed intact.
 
 - [A call-free component was required to advertise kfunc calls](lessons/optional-kfunc-relocations.md) — Optional call counts and relocations must describe the selected closure.
-- [Masked pointer words retained a pointer kind before narrow spills](lessons/masked-pointer-narrow-stack-spill.md) — Source numeric bits and stack width did not remove the verifier pointer kind.
+- [Masked pointer words retained a pointer kind before narrow spills](lessons/masked-pointer-narrow-stack-spill.md) — Scalar-move permission, complete value uses and exact register operands limit the retired spill repair; no new guest verdict.
 - [A memory fence left a warmed translation active after the PTE changed](lessons/pte-fence-versus-tlb-invalidation.md) — Native warmed accesses retained old permissions and physical destinations until explicit invalidation, despite an intervening fence.
 - [A remote invalidation request and its queue lock do not establish completion](lessons/remote-tlb-request-completion.md) — A cleared dispatch lock and fresh access preceded the remote invalidation acknowledgment in native controls.
 - [A reused async-call record still has an older invocation in flight](lessons/async-csd-reuse-overlaps-callbacks.md) — A new invocation completed while the older callback still held its captured function and argument and had a pending store.
