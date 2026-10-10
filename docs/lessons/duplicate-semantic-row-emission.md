@@ -4,7 +4,7 @@ A runner can execute the intended workload and still produce invalid evidence by
 
 ## What happened
 
-The [July 28 oracle repair](https://github.com/eunomia-bpf/ebpfos/blob/1f5d0c9d/docs/tmp/2026-07-28-agent-workspace-rq3-oracle-accounting-repair.md) records preflight13 completing the workload but failing strict harness checks because the final Wrapfs semantic row was emitted twice. The contract required exactly 37 unique observations per mechanism and matching operation/outcome fields. After repair, modified-kernel preflight14 retained 37/37 paired checks, zero failing observations and a clean dmesg gate at `results/experiments/agent-workspace-rq3-preflight/20260728-rq3-full-preflight14/`. Preflight12 separately failed a slurped-jq expression; neither failed attempt was a mechanism-correctness result.
+The [July 28 oracle repair](https://github.com/eunomia-bpf/ebpfos/blob/1f5d0c9d/docs/tmp/2026-07-28-agent-workspace-rq3-oracle-accounting-repair.md) records preflight13 completing the workload but failing strict harness checks because the final Wrapfs semantic row was emitted twice. The contract required exactly 37 unique observations per mechanism and matching operation/outcome fields. After repair, modified-kernel preflight14 retained 37/37 paired checks, zero failing observations and a clean dmesg gate under `RUN_ID=20260728-rq3-full-preflight14`. Preflight12 separately failed a slurped-jq expression; neither failed attempt was a mechanism-correctness result.
 
 ## Root cause
 
