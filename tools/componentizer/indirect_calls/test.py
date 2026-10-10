@@ -315,6 +315,11 @@ def main():
     assert all(not r['closed'] and 'parameter_flow' in r['unknown'] for r in object_open['fields'])
     object_prototype=discover('object_copy_prototype_fixture')
     assert all(not r['closed'] and 'btf_prototype_mismatch' in r['unknown'] for r in object_prototype['fields'])
+    run(['clang++', '-O1', here/'test_read_residences.cpp', '-o', out/'read-residences',
+         '-I'+str(here.parents[2]/'kernel/tools/lib'), *flags, '-l:libbpf.so.1', '-lelf', '-lz'])
+    run([out/'read-residences', out/'fixture.bc', out/'fixture.o', 'control'])
+    run([out/'read-residences', out/'object_copy_prototype_fixture.bc',
+         out/'object_copy_prototype_fixture.o', 'mismatch'])
     indexed=discover('indexed_fixture')
     assert indexed['calls'] and indexed['calls'][0]['closed']
     assert indexed['calls'][0]['fields'][0]['name']=='struct methods.second'

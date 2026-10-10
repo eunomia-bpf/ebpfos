@@ -17,6 +17,11 @@ The pre-October lessons lane encountered the same default on 2026-10-10 while pu
 
 The SC [core prototype check](../../experiments/sc-static-calls/effect-prerequisites.md) repeated this default in `csv.writer`: all 55 lines failed the staged whitespace check. Re-emitting with an explicit LF terminator preserved all 55 parsed records, including the header. `results/sc-core-prototype-20261010.tar.gz` retains the original CSV, the reproduced Git diagnostic and the parsed-record comparison in `checks.json`. The 54 compiler comparison verdicts remain unchanged; this is a publication repair, with no admission or execution gain.
 
+The [callback read-alternatives extract](../../experiments/sc-static-calls/READ-ALTERNATIVES-20261010.md)
+repeated the default on seven lines. LF preserves all parsed records;
+`results/sc-read-alternatives-20261010.tar.gz` retains `csv-first-crlf.csv`,
+the reproduced `csv-whitespace.log` and the comparison in `csv-publication.json`.
+
 ## Root cause
 
 Setting `lineterminator='\n'` explicitly produced LF records, reduced the

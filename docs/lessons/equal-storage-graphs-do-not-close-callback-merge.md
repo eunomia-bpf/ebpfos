@@ -61,3 +61,16 @@ predicting an admission gain. The four recorded queries provide that host scope.
 [Canonical global ambiguity](canonical-global-btf-ambiguity.md),
 [cloned debug identity](cloned-debug-prototype-identity.md),
 [write-site publication](field-binding-write-site-publication.md).
+
+## Retaining the actual read alternatives
+
+The [read-alternatives repair](../../experiments/sc-static-calls/READ-ALTERNATIVES-20261010.md)
+now retains both actual `fwnode_operations` fields at each firmware call.
+Reads union their producers and require compatible callback prototypes; the
+single-record pointer and write analyses are unchanged. Two existing compiler
+controls distinguish a complete compatible union from an incompatible callback
+contract, and refuse an unknown merge input or an out-of-record address.
+Unsupported dispatch representation remains explicitly unresolved. The fourth,
+clock-source query is unchanged. The adjacent CSV and
+`results/sc-read-alternatives-20261010.tar.gz` retain these scoped checks;
+unknown writers remain open, with no WK acceptance or KVM execution claimed.

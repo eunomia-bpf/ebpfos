@@ -1,0 +1,7 @@
+kind,function,instruction,fields_before,fields_after,target_count,prototype_refused,core_roots,image_roots,verdict
+canonical_query,fwnode_full_name_string,35,0,2,,,1180,13680,read_fields_recovered
+canonical_query,fwnode_full_name_string,50,0,2,,,1180,13680,read_fields_recovered
+canonical_query,fwnode_full_name_string,76,0,2,,,1180,13680,read_fields_recovered
+canonical_query,ktime_get_with_offset,65,1,1,,,1184,13729,unchanged
+existing_compiler_control,control,,0,2,3,False,,,pass
+existing_compiler_control,mismatch,,0,2,1,True,,,pass

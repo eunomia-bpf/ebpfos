@@ -1681,6 +1681,66 @@ struct IndirectAnalysis {
   Field residence(Value *address,Instruction *use=nullptr) {
     auto raw=a.addressField(address,0,use);return member(raw.first,raw.second);
   }
+  // A source pointer merge need not have one nominal record identity. Keep
+  // every actual record on a read; choosing one or equating their layouts
+  // would lose producers. This is not an objectType or write-authority fact.
+  bool readObjectTypes(Value *value,std::set<unsigned> &out,
+                       std::set<Value *> &active,unsigned depth) {
+    value=value->stripPointerCastsAndAliases();
+    if(depth>24 || !active.insert(value).second)return false;
+    auto leave=make_scope_exit([&]{active.erase(value);});
+    if(unsigned type=a.objectType(value)) {out.insert(type);return true;}
+    if(auto *phi=dyn_cast<PHINode>(value)) {
+      if(!phi->getNumIncomingValues())return false;
+      for(auto &input:phi->incoming_values())
+        if(!readObjectTypes(input,out,active,depth+1))return false;
+      return true;
+    }
+    if(auto *select=dyn_cast<SelectInst>(value))
+      return readObjectTypes(select->getTrueValue(),out,active,depth+1) &&
+        readObjectTypes(select->getFalseValue(),out,active,depth+1);
+    if(auto *freeze=dyn_cast<FreezeInst>(value))
+      return readObjectTypes(freeze->getOperand(0),out,active,depth+1);
+    if(auto *load=dyn_cast<LoadInst>(value)) {
+      if(!load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace() ||
+         a.m.getDataLayout().getTypeStoreSize(load->getType())!=8)return false;
+      std::set<Analysis::Field> fields;
+      if(!readAddressFields(load->getPointerOperand(),fields,active,depth+1,load))return false;
+      for(auto field:fields) {
+        auto *pointer=a.btf.type(a.btf.strip(a.atOffset(field.first,field.second)));
+        unsigned type=pointer && btf_is_ptr(pointer) ? a.btf.strip(pointer->type) : 0;
+        if(!type)return false;
+        out.insert(type);
+      }
+      return !fields.empty();
+    }
+    return false;
+  }
+  bool readAddressFields(Value *address,std::set<Analysis::Field> &out,
+                         std::set<Value *> &active,unsigned depth,Instruction *use) {
+    if(depth>24 || a.conflictingLocal(address) || !a.recordAddressSafe(address))return false;
+    auto exact=a.addressField(address,depth,use);
+    if(exact.first) {out.insert(exact);return true;}
+    int64_t offset=0;
+    auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+    std::set<unsigned> records;
+    if(!readObjectTypes(base,records,active,depth+1) || records.empty())return false;
+    for(unsigned record:records) {
+      if(!a.atOffset(record,offset))return false;
+      out.insert(a.leafField(record,offset));
+    }
+    return true;
+  }
+  std::set<Field> readResidences(Value *address,Instruction *use) {
+    std::set<Analysis::Field> raw;std::set<Value *> active;std::set<Field> out;
+    if(!readAddressFields(address,raw,active,0,use))return {};
+    for(auto field:raw) {
+      auto slot=member(field.first,field.second);
+      if(!slot.first)return {};
+      out.insert(slot);
+    }
+    return out;
+  }
   FieldInfo &info(Field field) {
     auto &r=fields[field];
     if(!r.prototype)r.prototype=codePrototype(btf_members(a.btf.type(field.first))[field.second].type);
@@ -1816,7 +1876,10 @@ struct IndirectAnalysis {
   void locate(Value *v,std::set<Field> &out,std::set<Value *> &active,unsigned depth=0) {
     if(depth>24 || !active.insert(v).second)return;
     v=v->stripPointerCastsAndAliases();
-    if(auto *load=dyn_cast<LoadInst>(v)) {auto field=residence(load->getPointerOperand(),load);if(field.first)out.insert(field);}
+    if(auto *load=dyn_cast<LoadInst>(v)) {
+      auto fields=readResidences(load->getPointerOperand(),load);
+      out.insert(fields.begin(),fields.end());
+    }
     else if(auto *select=dyn_cast<SelectInst>(v)) {
       locate(select->getTrueValue(),out,active,depth+1);locate(select->getFalseValue(),out,active,depth+1);
     } else if(auto *phi=dyn_cast<PHINode>(v))for(auto &input:phi->incoming_values())locate(input,out,active,depth+1);
@@ -1847,24 +1910,31 @@ struct IndirectAnalysis {
   }
   bool loadFlow(LoadInst *load,Flow &flow,const Analysis::CallContext *frame,
                 std::set<Residence> *dependencies,bool scoped) {
-    auto field=residence(load->getPointerOperand(),load);if(!field.first)return false;
+    auto fields=readResidences(load->getPointerOperand(),load);if(fields.empty())return false;
     auto *object=scoped ? sourceObject(load->getPointerOperand(),frame) : nullptr;
-    Residence input{field,object};
-    auto source=a.site(load);source["kind"]="field_effect";
-    source["record"]=field.first;source["member"]=field.second;source["name"]=name(field);
-    if(object)source["source_object"]=object->getName();
-    if(a.recordFlows)flow.origins.push_back(std::move(source));
     if(a.m.getDataLayout().getTypeStoreSize(load->getType())!=8) {
       flow.unknown.insert("partial_callback_load");return true;
     }
-    if(dependencies)dependencies->insert(input);
-    else {
-      auto found=effects.find(input);
-      // A report-only context not used by a producer keeps the conservative
-      // nominal summary. It cannot silently lose an initializer or writer.
-      auto &r=found==effects.end() ? effects.at({field,nullptr}) : found->second;
-      flow.targets.insert(r.targets.begin(),r.targets.end());
-      flow.unknown.insert(r.unknown.begin(),r.unknown.end());flow.null|=r.nullable;
+    unsigned prototype=0;
+    for(auto field:fields) {
+      Residence input{field,object};
+      auto source=a.site(load);source["kind"]="field_effect";
+      source["record"]=field.first;source["member"]=field.second;source["name"]=name(field);
+      if(object)source["source_object"]=object->getName();
+      if(a.recordFlows)flow.origins.push_back(std::move(source));
+      unsigned current=info(field).prototype;std::set<std::pair<unsigned,unsigned>> checked;
+      if(prototype && !sameType(a.btf,prototype,current,checked))
+        flow.unknown.insert("btf_prototype_mismatch");
+      prototype=current;
+      if(dependencies)dependencies->insert(input);
+      else {
+        auto found=effects.find(input);
+        // A report-only context not used by a producer keeps the conservative
+        // nominal summary. It cannot silently lose an initializer or writer.
+        auto &r=found==effects.end() ? effects.at({field,nullptr}) : found->second;
+        flow.targets.insert(r.targets.begin(),r.targets.end());
+        flow.unknown.insert(r.unknown.begin(),r.unknown.end());flow.null|=r.nullable;
+      }
     }
     return true;
   }
@@ -1970,8 +2040,8 @@ struct IndirectAnalysis {
     }
     // Call value flows and report rows can also read a concrete object.
     for(auto &f:a.m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i)) {
-      auto field=residence(load->getPointerOperand(),load);
-      if(field.first)pending.insert({field,sourceObject(load->getPointerOperand(),nullptr)});
+      for(auto field:readResidences(load->getPointerOperand(),load))
+        pending.insert({field,sourceObject(load->getPointerOperand(),nullptr)});
     }
     while(!pending.empty()) {
       auto node=*pending.begin();pending.erase(pending.begin());if(!done.insert(node).second)continue;
@@ -2034,7 +2104,8 @@ struct IndirectAnalysis {
       if(root)initializer(g,g.getInitializer(),g.getValueType(),0,root);
     }
     for(auto &f:a.m)for(auto &i:instructions(f)) {
-      if(auto *load=dyn_cast<LoadInst>(&i)) {auto field=residence(load->getPointerOperand(),load);if(field.first)info(field);}
+      if(auto *load=dyn_cast<LoadInst>(&i))
+        for(auto field:readResidences(load->getPointerOperand(),load))info(field);
       Value *value=nullptr,*address=nullptr;
       if(auto *store=dyn_cast<StoreInst>(&i)){value=store->getValueOperand();address=store->getPointerOperand();}
       if(auto *store=dyn_cast<AtomicRMWInst>(&i)){value=store->getValOperand();address=store->getPointerOperand();}
