@@ -269,7 +269,10 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-08:** [Project prompts stopped already-authorized implementation](../lessons/artificial-authorization-stops.md) — Process repaired; continue already-authorized repository work under AGENTS.md.
 - **09-08:** [Rebasing a frozen initializer could overwrite live state](../lessons/frozen-initializer-runtime-state.md) — Historical rebasing repaired; faithful compiled initialization remains **open**.
 - **09-08:** [Stale purity attributes erased real call effects](../lessons/optimizer-attributes-effects.md) — Fixed in the recorded scope.
+- **09-08:** [The publication model excluded new operations after rollback](../lessons/model-excluded-post-rollback-acquisition.md) — Finite model transition repaired; liveness, composition and real compiled continuity remain open.
+- **09-08:** [Equivalent JSON records produced different identity bytes](../lessons/dictionary-order-dependent-record-digest.md) — Serialization repaired in retired packaging; no new identity gate justified.
 - **09-09:** [Freelist storage overwrote a constructed slab payload](../lessons/slab-constructor-freelist-storage.md) — Historical payload repair recorded; complete compiled allocator bootstrap remains **open**.
+- **09-09:** [Flat allocator pools placed objects across slab page boundaries](../lessons/slab-slot-geometry-versus-flat-pool.md) — Frozen geometry repaired; complete compiled allocator/bootstrap remains open.
 - **09-16:** [A sentinel-loop countdown overwrote the lookup result](../lessons/sentinel-loop-result-clobber.md) — Fixed in the recorded scope.
 - **09-17:** [A copied object's address was not the original Linux address](../lessons/address-representation-substitution.md) — Copy/alias route retired; source addresses and object identity remain **open**.
 - **09-18:** [A numeric counter or free call did not prove lifetime](../lessons/allocation-reference-protocols.md) — Census clarified; actual producer/alias/release protocols remain **open**.

@@ -12,6 +12,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Compilation and lifting
 
+- [Flat allocator pools placed objects across slab page boundaries](lessons/slab-slot-geometry-versus-flat-pool.md) — A flat sequence of object addresses can fit a byte reservation while violating Linux slab geometry.
 - [A scoped extraction started every function because stdin was ignored](lessons/scoped-unit-selection.md) — The tool's explicit selection option limited a diagnostic that had accidentally started whole-image extraction.
 - [An array element lost its enclosing callback object](lessons/array-container-origin.md) — Native element relationships recovered callback producers without granting flexible-tail capacity or allocation authority.
 - [A wrapped record stride selected another field in the same row](lessons/record-stride-wrap.md) — Non-power-of-two strides required a complete no-wrap offset proof before mutable row selection.
@@ -235,6 +236,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Components and switching
 
+- [The publication model excluded new operations after rollback](lessons/model-excluded-post-rollback-acquisition.md) — A model cannot establish post-rollback service if its transition guards prohibit acquiring a new operation after rollback.
 - [One action vocabulary did not guarantee lookup/readdir agreement](lessons/shared-actions-without-lookup-readdir-coherence.md) — A kernel can offer the same policy actions at lookup and directory iteration while a policy applies inconsistent rules at those two sites.
 - [A bounded owner-death walk made list order observable](lessons/px1-robust-futex-bounded-order.md) — Swapping boundary nodes preserved words and membership but changed cleanup and wake identities at Linux's traversal limit.
 - [Timer removal left readiness until obsolete notification dequeue](lessons/px1-posix-timer-pending-invalidation.md) — Deletion invalidated old timer events while pending readiness persisted until dequeue, with unrelated notifications retained.
@@ -548,6 +550,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Infrastructure
 
+- [Equivalent JSON records produced different identity bytes](lessons/dictionary-order-dependent-record-digest.md) — A record digest depends on serialization bytes, not just the represented dictionary.
 - [Explanatory brackets were mistaken for literal log syntax](lessons/explanatory-notation-as-log-syntax.md) — A parser based on a prose example can reject real producer output when notation is mistaken for bytes.
 - [The workload wrote through a read-only default mount](lessons/default-read-only-workload-mount.md) — A workload adapter must use the source system’s write interface and mount mode.
 - [Passing application tests left a container behind](lessons/successful-tests-with-incomplete-cleanup.md) — A test suite’s application assertions can pass while its process or container cleanup is incomplete.

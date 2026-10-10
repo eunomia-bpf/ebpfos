@@ -1,0 +1,23 @@
+# The publication model excluded new operations after rollback
+
+A model cannot establish post-rollback service if its transition guards prohibit acquiring a new operation after rollback. Completion of an older operation answers a different question.
+
+## What happened
+
+The September 8 [rollback model review](https://github.com/eunomia-bpf/ebpfos/blob/c8172ea1/results/rollback-continuity-model-20260908/review.md) records the old guard excluding rolled_back. A new history witness exhausted 226 states without reaching its goal; after the guard repair its trace rolled back at state 4, acquired at 5 and completed at 6 on the source instance/epoch. All 13 TLC configurations ran, including nine removed-premise controls and three witnesses; the positive check exhausted 853 states. Review also corrected an old witness label: its actual completion preceded BeginPublication. Raw results/rollback-continuity-model-20260908/ includes before.log and [the matrix](https://github.com/eunomia-bpf/ebpfos/blob/c8172ea1/results/rollback-continuity-model-20260908/matrix.md). Witness exit 12 was expected counterexample search, not a failed safety check. No KVM or unbounded theorem was claimed.
+
+## Root cause
+
+The model’s operation-acquisition guard omitted the reopened-source state, and a reused witness’s label described ordering absent from its trace. The review directly establishes both scope errors.
+
+## Options and trade-offs
+
+Allowing the actual reopened-state acquisition repairs the model at small transition effort while preserving source-instance/epoch requirements. Reusing the older completion witness is cheaper but does not exercise a newly acquired operation. Reachability and exhaustive finite safety checks help diagnose protocol mistakes; liveness, general composition and correspondence to compiled Linux need additional proof and execution work. Stock verification and timing are separate; TLC state counts are not runtime performance.
+
+## Decision and rule location
+
+The missing model path and label were repaired. [Design P5/P7 and Measurement](../design.md) owns replacement and independent progress; [AGENTS.md Safety invariant](../../AGENTS.md) forbids promoting bounded checks to proofs. General composition, liveness and real compiled continuity remain open.
+
+## Notice it early
+
+Build a witness that orders rollback, new acquire and complete explicitly. Inspect the trace and action coverage, rather than inferring the transition from an earlier witness’s name.
