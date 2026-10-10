@@ -1,5 +1,30 @@
 # A malformed no-debug fixture failed before testing the intended exclusion
 
+A negative compiler fixture must remain valid input until the intended exclusion is reached. Removing debug attachments as text can corrupt IR syntax, turning a parser failure into apparent evidence for a later pass's refusal. [Saved attempt](../history/data/v-sret-results-20261010.tar.gz.attempts.csv).
+
+## What happened
+
+On 2026-10-10 the [509faa4fa recovery](https://github.com/eunomia-bpf/ebpfos/commit/509faa4fa) separated the initial malformed attempt from completed controls.
 The [integer structure-return run](../history/data/v-sret-results-20261010.tar.gz.md) retains an initial `host-sret/no-debug.log` failure: `store i64 %1, ptr %0, align 8,, !tbaa !24`. LLVM rejects the duplicate comma while parsing IR, before the pass can test missing debug information. The [attempt extract](../history/data/v-sret-results-20261010.tar.gz.attempts.csv) keeps that failure separate from completed host controls.
 
+## Root cause
+
+The input still contained an extra attachment separator. The actual LLVM 18 diagnostic is `expected metadata after comma`, which identifies a syntax error rather than the integer-record rule's exclusion. **Inference:** an unsuccessful `opt` exit alone would conflate input construction and intended rule behavior. The fixture's source-stage summary and archived malformed line identify which phase stopped. [Named attempt rows](../history/data/v-sret-results-20261010.tar.gz.attempts.csv).
+
+## Options and trade-offs
+
+LLVM's `-strip-debug` transforms valid bitcode and preserves unrelated metadata and executable source operations. Hand removal is initially cheap but must handle separators and attachment grammar correctly; rebuilding a whole fixture increases maintenance and risks changing the intended discriminator. These latter costs are inferred, not measured variants. Valid negative input plus a targeted rule-output assertion costs small host work and tests the actual prerequisite, fitting [Design P2/P3 Compilation](../design.md). It adds no BPF instructions, runtime fallback or stock-verifier exception, and demonstrates no source-semantic execution by itself.
+
+## Decision and rule location
+
 The archived fixture writer and current [test](../../tools/componentizer/idioms/test_integer_sret_abi.py) instead use `opt-18 -strip-debug` on bitcode to construct valid no-debug input. Its completed summary lists the no-debug exclusion. Preserve a syntax failure as a failed fixture attempt; it cannot count as successful rejection of the intended source shape. Use LLVM transformations to remove metadata while retaining valid IR syntax. This is host test construction evidence, not another guest execution or admission result. LS owns the lesson index.
+
+The source fixture owns the repair and [AGENTS.md](../../AGENTS.md) owns honest test scope. Raw `results/v-sret-results-20261010.tar.gz` retains the earlier failure and completed host controls; the separate guest compares actual returned records and must not be credited to this fixture repair. [Completed analysis and outcome extract](../history/data/v-sret-results-20261010.tar.gz.md).
+
+## Notice it early
+
+Require the fixture-construction command to succeed before running the candidate pass. Inspect the first diagnostic and assert absence of the intended lowering marker after a successful pass invocation, as the current fixture does. Keep missing-debug input valid and independent from wrong extent, capture or unsupported field shapes. [Fixture construction and assertions](../../tools/componentizer/idioms/test_integer_sret_abi.py).
+
+## Related lessons
+
+[Missing prerequisites are not verdicts](missing-fixture-prerequisite-not-verdict.md), [semantic negative controls](optimization-shape-versus-semantic-negative-control.md), [SRet output convention](native-sret-is-still-an-aggregate-result.md), [debug tuple construction](llvm-debug-arrays-need-iterator-copy.md).
