@@ -155,25 +155,35 @@ def inspect(names):
                     # Read complete tables, retaining counts and outcome columns
                     # rather than large instruction/address inventories.
                     with source() as stream:
-                        reader = csv.DictReader((line.decode("utf-8", errors="replace") for line in stream),
-                                                delimiter="\t" if base.endswith(".tsv") else ",")
-                        header = reader.fieldnames or []
+                        reader = csv.reader((line.decode("utf-8", errors="replace") for line in stream),
+                                            delimiter="\t" if base.endswith(".tsv") else ",")
+                        first = next(reader, [])
+                        recognized = sum(bool(re.fullmatch(r"(?:function|name|symbol|root|status|verdict|result|admitted|cause|failure|kind|category|opcode|idiom|reason|pass|fail|index|id|variant|mode|case|phase|count|value|type|field|offset|size|bytes|time|elapsed|duration|.*_(?:ns|us|ms|count|bytes|insns))", h, re.I)) for h in first)
+                        has_header = bool(first) and recognized >= 2 and all(first) and len(set(first)) == len(first)
+                        header = first if has_header else [f"column_{i+1}" for i in range(len(first))]
+                        if not has_header and first:
+                            import itertools
+                            reader = itertools.chain([first], reader)
                         counters = {h: collections.Counter() for h in header
                                     if h and re.search(r"status|verdict|result|cause|kind|category|opcode|idiom|reason|pass|fail", h, re.I)}
                         selected = [h for h in header if h and re.fullmatch(r"function|name|symbol|root|status|verdict|result|admitted|cause|failure", h, re.I)]
                         outcomes = []
                         small_rows = []
                         numeric = {}
+                        numeric_fields = [(i, h) for i, h in enumerate(header)
+                                          if re.search(r"time|ticks|cycles|insns|count|calls|bytes|elapsed|duration|_ns|_us|_ms", h, re.I)]
+                        counter_fields = [(header.index(h), h, c) for h, c in counters.items()]
+                        selected_fields = [(header.index(h), h) for h in selected]
+                        keep_outcomes = len(selected) >= 2 and any(re.search(r"status|verdict|result|admitted|cause|failure", h, re.I) for h in selected)
                         count = 0
                         malformed = 0
-                        for entry in reader:
+                        for cells in reader:
                             count += 1
-                            malformed += int(None in entry or any(value is None for value in entry.values()))
+                            malformed += int(len(cells) != len(header))
                             if count <= 1000:
-                                small_rows.append({str(k): v for k, v in entry.items()})
-                            for h, value in entry.items():
-                                if not h or not re.search(r"time|ticks|cycles|insns|count|calls|bytes|elapsed|duration|_ns|_us|_ms", h, re.I):
-                                    continue
+                                small_rows.append(cells)
+                            for i, h in numeric_fields:
+                                value = cells[i] if i < len(cells) else None
                                 try:
                                     number = float(value)
                                 except (TypeError, ValueError):
@@ -184,15 +194,16 @@ def inspect(names):
                                     item["min"] = min(item["min"], number)
                                     item["max"] = max(item["max"], number)
                                     item["sum"] += number
-                            for h, counter in counters.items():
-                                value = entry.get(h) or ""
+                            for i, h, counter in counter_fields:
+                                value = cells[i] if i < len(cells) else ""
                                 if len(value) < 200 and (value in counter or len(counter) < 200):
                                     counter[value] += 1
                                 else:
                                     counter["[other values]"] += 1
-                            if len(selected) >= 2 and any(re.search(r"status|verdict|result|admitted|cause|failure", h, re.I) for h in selected):
-                                outcomes.append({h: entry.get(h) for h in selected})
+                            if keep_outcomes:
+                                outcomes.append({h: cells[i] if i < len(cells) else None for i, h in selected_fields})
                     summary = {"rows": count, "columns": header, "malformed_rows": malformed,
+                               "header_recognized": has_header,
                                "counts": {h: dict(c) for h, c in counters.items()}, "outcomes": outcomes,
                                "numeric": numeric, "small_rows": small_rows if count <= 1000 else []}
                     observations.append((member_name, "table_summary", json.dumps(summary)))
@@ -232,7 +243,7 @@ def inspect(names):
             else:
                 read_member(name, path.stat().st_size, lambda: path.open("rb"))
         output = Path("/tmp") / ("ebpfos-da-" + name.replace("/", "_") + ".json")
-        output.write_text(json.dumps({"run": name, "inspection_version": 2, "members": members, "observations": observations}, indent=2))
+        output.write_text(json.dumps({"run": name, "inspection_version": 3, "members": members, "observations": observations}, indent=2))
         print(name, len(members), "members;", len(observations), "text observations;", output, flush=True)
 
 
@@ -287,6 +298,10 @@ def analyze(names):
                     limitations.append(f"{member}: JSON parsing failed; preserved diagnostic lines only")
                 else:
                     start = len(values)
+                    if kind == "table_summary" and parsed.get("malformed_rows", 0):
+                        limitations.append(f"{member}: {parsed['malformed_rows']} rows disagree with the table header")
+                    if kind == "table_summary" and not parsed.get("header_recognized", True):
+                        limitations.append(f"{member}: no unambiguous named header; cells retained by position, column meanings need review")
                     def flatten(value, key=""):
                         if isinstance(value, dict):
                             for k, v in value.items():
