@@ -27,6 +27,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [One LLVM module did not contain every possible callback](lessons/module-local-callback-closure.md) — A linked two-module counterexample disproved signature-wide dispatch over one module’s candidates.
 - [LLVM callx was not stock-verifier input](lessons/indirect-callx.md) — Function-pointer calls require a closed, typed dispatch before BPF code generation.
 - [Native call ABIs exceeded BPF registers and return forms](lessons/bpf-call-abi.md) — Wide arguments and aggregate returns needed generic compiler lowering.
+- [NULL contracts across argument packing](lessons/nullable-contract-argument-packing.md) — Map source parameters through aggregate and hidden-result lowering.
 - [Checked multiplication acquired a wide libcall after IR lowering](lessons/backend-overflow-libcalls.md) — LLVM BPF expanded scalar overflow intrinsics after the pass for explicit wide operations had run.
 - [Bound public aggregate calls still needed ABI lowering](lessons/public-aggregate-call-binding.md) — Public visibility had excluded fixed definitions from faithful result inlining while their standalone export ABI remained unsupported.
 - [Unlifted x86 constraints reached LLVM BPF](lessons/assembly-backend-residue.md) — Register and condition-code errors were lifting failures, not verifier rejections.
@@ -56,6 +57,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [An iterator exhaustion edge left loop exit PHIs incomplete](lessons/checkpoint-exit-phi.md) — Added cleanup predecessors needed the source's last-iteration values.
 - [Bounded lowering truncated valid Linux I/O](lessons/loop-caps-short-io.md) — Source quantum limits needed faithful continuation rather than shorter results.
 - [Correct source types disappeared during LLVM transformations](lessons/debug-type-recovery.md) — Metadata repair needed to preserve compile units, scopes and actual optimized ABIs.
+- [Loop-carried pointer type recovery](lessons/pointer-type-recovery-cycles.md) — Validate every backedge under a known anchor before publishing a descriptive fact.
 - [Substring parsing changed unsigned BTF enums into signed values](lessons/btf-integer-encoding.md) — The SIGNED test also matched UNSIGNED in 28 historical signatures.
 - [Stale purity attributes erased real call effects](lessons/optimizer-attributes-effects.md) — Dead returns and old memory(none) promises did not justify removing work.
 - [Debug storage extents did not always match linked ELF](lessons/btf-storage-extent.md) — Discarded variables, duplicate DATASEC entries and pre-LTO sizes broke BTF loads.

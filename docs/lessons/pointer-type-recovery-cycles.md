@@ -1,0 +1,25 @@
+# Pointer type recovery stalled on an anchored loop
+
+A type-recovery fixed point can discover nothing when a loop PHI needs its backedge's type and that backedge is loaded through the PHI. A real source anchor exists, but requiring all facts before deriving any creates an analysis cycle.
+
+## What happened
+
+The [complete 2026-10-06 report](../history/toolchain-before-end-state/v-native-read-trials/BTF-LOOP-POINTER-FACTS.md) records [c2ef0bbb](https://github.com/eunomia-bpf/ebpfos/commit/c2ef0bbb). In `anon_vma_interval_tree_insert`, an `rb_node` root-field load anchors a PHI whose backedge reads selected child fields. Recovery privately hypothesized the known incoming BTF type and offset, checked every edge under it, and published only complete agreement. Selected addresses could differ only when their loaded pointee facts agreed exactly. Unknown inputs, unresolved nested cycles, narrowing, atomics and mismatched types/tags/offsets remained unsupported; source NULL guards remained.
+
+Fifteen analysis applications across nine roots enabled four additional container reads and changed two executables. Paired four-vCPU KVM remained 790 built/22 accepted, with zero target admissions; two first container errors became store-ending failures. Composition exercised 20 unchanged providers in 1,895 calls with native-equal BusyBox output, supplying no coverage gain. Host checks included 2,000 allocated differential chains and negative backedges. Raw: `results/v-loop-pointer-facts-6531-20261006.tar.gz`. An initial fixture assumed two PHIs, but a nullable join added another; its correction checked every PHI in the proved functions.
+
+## Root cause
+
+The analysis depended on a topological order that cyclic SSA cannot provide. Equal pointee types behind selected field addresses were also lost by requiring equal field-address offsets.
+
+## Options and trade-offs
+
+Leaving the cycle unknown is safe but misses valid source descriptions. Assuming a type from one edge without checking the others is unsound. An anchored hypothesis with complete edge validation requires compiler analysis and negative controls; it preserves original loads and guards. It establishes descriptive storage facts, not lifetime, allocation bounds, trust or write permission, and does not replace stock verifier analysis. General cycles need a supported analysis rather than optimistic tags. Today's [typed-memory design](../design.md) needs complete descriptions plus separate authority; no performance or admission improvement follows from this experiment.
+
+## Decision and rule location
+
+[Design memory and Compilation](../design.md) separate compiler descriptions from verifier-checked capabilities; [AGENTS.md](../../AGENTS.md) forbids a project verifier. Validate every incoming edge before publishing a type fact, retaining unknown when analysis cannot finish.
+
+## Notice it early
+
+Inspect a PHI's known entry anchor and unresolved backedge together. Test unknown/conflicting edges, NULL values versus NULL load addresses, narrowed casts and atomics. Count recovered reads separately from actual stock admissions.
