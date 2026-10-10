@@ -1,0 +1,22 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,24,observation,text,"**Result:** the corrected run completed all 36 cases, reaped 72 normally exited"
+original-report.md,49,observation,text,"in the linked/stale case, while still checking both final words. The failed"
+original-report.md,61,observation,text,"reported a remote-CPU watchdog timeout. These are noisy test costs, not bounds."
+original-report.md,73,observation,text,"[failed run, analysis and compressed pre-fix source](../../../results/px1-robust-futex-pending-20261010a/)."
+original-report.md,74,observation,text,One exact stack notice split record 26 in the failed run; its parsing view alone
+current-report.md,9,observation,text,"**Corrected run: 36 cases passed, 72 normal owners reaped/72 waiters joined; final wakes zero.** References woke naturally/read death state. H = held word; D = FUTEX_WAITERS | FUTEX_OWNER_DIED, TID cleared."
+current-report.md,22,observation,text,**Probe error:** first run stopped after 27 complete cases: compared earlier read with final post-reap word; failing read unprinted. Corrected probe allows both valid linked/stale intermediate reads and checks final words. Failed logs/pre-fix source retained; not Linux failure or completed 36-case run.
+current-report.md,24,observation,text,"Setup medians, us: unlinked stale/rebound/cleared 8.16/4.49/3.21; linked stale/rebound 2.64/3.72. Range 2.55–473.89 includes copy/list/pending stores, requeue, empty-source wake check/clocks. Requeue 1.87–472.05 us; natural candidate/reference returns 0.044–12.947/0.040–6.048 ms from pre-exit timestamp; quiet windows 5.16–12.95 ms; manual-wake return 39.52–215.11 us. Outliers retained; both kvm-clock guests reported remote-CPU watchdog timeout. No bounds."
+current-report.md,28,observation,text,"**Evidence:** [completed analysis/logs](../../../results/px1-robust-futex-pending-20261010b/); [failed analysis/logs/pre-fix source](../../../results/px1-robust-futex-pending-20261010a/). Failed record 26 stack notice removed only from parsing view; completed run needs none. Raw/runner summaries unchanged, logs compressed. Image read in place; executable/initramfs removed; no batch."
+preservation.json,0,json,original_path,experiments/proto/robust-futex-pending/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-robust-futex-pending-rounds.md
+preservation.json,0,json,original_sha256,c96fb20cfb47dfe0b84d662eb3540ed46165ea5c17e59cec1811ebd4fa30c2e0
+preservation.json,0,json,original_words,758
+preservation.json,0,json,current_words,456
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

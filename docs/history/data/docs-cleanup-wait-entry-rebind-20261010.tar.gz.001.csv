@@ -1,0 +1,23 @@
+member,line_in_preview,record,key,value
+original-report.md,24,observation,text,**Result.** The corrected run completed all 17 cases and unloaded without
+original-report.md,47,observation,text,The first setup run failed before measurements: `init_waitqueue_func_entry`
+original-report.md,50,observation,text,"setup. Its compressed crash log is retained as a failed run, not a switch result."
+original-report.md,58,observation,text,"console/build/identity logs, `commands.json`, `summary.txt` and `analysis.json`."
+original-report.md,59,observation,text,"Failed setup: `results/px1-wait-rebind-20261010a/`, with the same raw log types"
+current-report.md,9,observation,text,| Sequence | Cases | Result | Readiness publication to task join |
+current-report.md,13,observation,text,| Keep linked; rebind callback under queue lock; publish/wake once | 8 | Same successful result | 28.07–32.90 µs |
+current-report.md,28,observation,text,"the setup. The crash is a failed setup, not a switch result."
+current-report.md,35,observation,text,| Rule | Functions newly admitted | Differential test |
+current-report.md,40,observation,text,[failed setup logs and failure record](../../../results/px1-wait-rebind-20261010a/).
+preservation.json,0,json,original_path,experiments/proto/wait-entry-rebind/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-wait-entry-rebind-rounds.md
+preservation.json,0,json,original_sha256,b2241c80c93ee11f1a3da57cea6a2ffb7ec0d6a7dce995f6d4d824032b9bd824
+preservation.json,0,json,original_words,523
+preservation.json,0,json,current_words,348
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,changed_links_only_in_history,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+references.txt,1,observation,text,"docs/lessons/px1-wait-entry-initialization.md:7:On 2026-10-10 [b28d53b1](https://github.com/eunomia-bpf/ebpfos/commit/b28d53b1) retained the failed first KVM setup: `init_waitqueue_func_entry` followed by `prepare_to_wait` on a zero-initialized global entry left NULL links; later `list_del_init` faulted and the run ended `PX1_EXIT=137`, with no switch result. Explicit `INIT_LIST_HEAD` before preparation corrected construction; all 17 corrected cases passed. See [the report](../../experiments/proto/wait-entry-rebind/README.md), failed `results/px1-wait-rebind-20261010a/console.log.gz` and passing `results/px1-wait-rebind-20261010b/console.log.gz`."
+references.txt,1,field,PX1_EXIT,"137`,"
+references.txt,2,observation,text,"docs/lessons/px1-wait-entry-initialization.md:19:[AGENTS.md](../../AGENTS.md) owns faithful failed-run reporting. Construction is corrected in the [probe](../../experiments/proto/wait-entry-rebind/probe.c); this is a diagnostic setup fact, not a new product policy."

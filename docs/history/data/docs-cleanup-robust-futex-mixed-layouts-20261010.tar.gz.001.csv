@@ -1,0 +1,15 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,21,observation,text,"**Result:** all 30 cases completed: 60 owners reaped, 120 threads joined,"
+current-report.md,17,observation,text,"**Result:** all 30 cases completed: 60 owners reaped, 120 threads joined,"
+preservation.json,0,json,original_path,experiments/proto/robust-futex-mixed-layouts/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-robust-futex-mixed-layouts-rounds.md
+preservation.json,0,json,original_sha256,678d84eafe7fe85ef29f7b7d9ab431fee271e8b2302524b344791994e2d23919
+preservation.json,0,json,original_words,569
+preservation.json,0,json,current_words,487
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

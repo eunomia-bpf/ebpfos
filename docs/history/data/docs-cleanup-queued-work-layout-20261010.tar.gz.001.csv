@@ -1,0 +1,13 @@
+member,line_in_preview,record,key,value
+original-README.md,21,observation,text,"**Result.** All 6,000 callbacks completed. The code-only control had 2,000"
+original-README.md,55,observation,text,"`build.log.gz`, `compiler-qemu.txt.gz`, `commands.json`, `summary.txt` and"
+current-README.md,36,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/queued-work-layout/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-queued-work-layout-rounds.md
+preservation.json,0,json,original_sha256,e57893a00df104d513f4d87461f0849b1427c612ed524e834c4724637f2afc9d
+preservation.json,0,json,original_words,522
+preservation.json,0,json,current_words,357
+preservation.json,0,json,original_preserved_verbatim,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0

@@ -1,0 +1,17 @@
+member,line_in_preview,record,key,value
+original-report.md,9,observation,text,"101 rounds rotate 32 cases and alternate self/foreign pair order. Zero foreign targets compares identical histories at every recovery length. Brackets: `lfence; rdtsc` and `rdtscp; lfence`, with no counter-read syscall between history and timing. Units are elapsed **TSC ticks, not hardware CPU cycles**. The timed batch includes setup, calls, accumulation and result store; paired differences use identical brackets without subtraction of an empty measurement."
+original-report.md,11,observation,text,"**Result:** KVM matched 66,560 varied input/word/guard-byte checks, 6,464 history sums, 6,464 recovery sums (including empty batches) and 6,464 timed sums. Extra ticks for the entire sixteen-call batch, median (middle half of 101 pairs):"
+original-report.md,24,observation,text,"All elapsed samples were multiples of 22 ticks; this does not identify the clock mechanism. Self-history medians were 814 or 836 ticks (up to 858 on the foreign side after one recovery call). At zero recovery, the three consecutive trial groups had positive foreign-history medians in every target set. At 2–64 calls, their medians were all negative. At 256, group medians were zero except 64 targets in the final group (+11 ticks); all group middle halves included zero."
+current-report.md,9,observation,text,"**Result:** 66,560 input/word/guard checks and 6,464 each history/recovery/timed sums match, including empty batches. Extra ticks per entire sixteen-call batch, median (middle half):"
+current-report.md,24,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/native-history-recovery/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-native-history-recovery-rounds.md
+preservation.json,0,json,original_sha256,0413afda889f7da51342b0c351bf53e5bae3697bfff8dc5c4c313a0a789fe8c9
+preservation.json,0,json,original_words,731
+preservation.json,0,json,current_words,499
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,1
+preservation.json,0,json,existing_lessons_indexed[0],lessons/px2-history-recovery-nonmonotonic.md

@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+original-report.md,28,observation,text,"**Result (2026-10-10).** Both runs matched 32,768 individual input comparisons"
+current-report.md,30,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/native-loop-placement/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-native-loop-placement-rounds.md
+preservation.json,0,json,original_sha256,b6de462ee430ef24bb9bb94a463df312c56155c13003f2fec611d26f456a0039
+preservation.json,0,json,original_words,775
+preservation.json,0,json,current_words,499
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,1
+preservation.json,0,json,existing_lessons_indexed[0],lessons/px2-exported-loop-branch-encoding.md

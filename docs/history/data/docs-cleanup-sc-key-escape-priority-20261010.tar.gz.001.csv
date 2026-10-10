@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+original-report.md,37,observation,text,open despite its two observed targets being admitted. Closing clock's target
+original-report.md,60,observation,text,"`summary.json`, compiler-control logs). The externally visible APIC key remains"
+current-report.md,37,observation,text,open despite its two observed targets being admitted. Closing clock's target
+current-report.md,53,observation,text,"Two local pointer-slot stores lose global callback effects: merged addresses have bounded, noncapturing readers. Other **65 hub/update rows**/**804 core rows** unchanged. Unknown updates/writes keep leading bindings open; no predicted gain. Controls: foreign domains, writes/capture, overruns, callback views, advancing cycles; WK acceptance pending. `results/sc-key-escape-20261010.tar.gz`: key/store deltas, summary, logs, `uses.json`. APIC's external key still has unknown writers; IR uses do not prove exclusivity. No KVM differential/admission credit."
+checks.json,0,json,original_path,experiments/sc-static-calls/PRIORITY.md
+checks.json,0,json,history_path,docs/history/2026-10-10-sc-static-calls-rounds.md
+checks.json,0,json,original_sha256,e8afa78913013db1acbf103999177fd159c8725610a290d436076032fc5c0bb0
+checks.json,0,json,original_words,503
+checks.json,0,json,current_words,478
+checks.json,0,json,full_original_retained,true
+checks.json,0,json,rule_table_row_count_unchanged,true
+checks.json,0,json,new_compiler_runs,0
+checks.json,0,json,new_kvm_runs,0

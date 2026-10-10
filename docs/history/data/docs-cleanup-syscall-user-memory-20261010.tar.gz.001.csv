@@ -1,0 +1,23 @@
+member,line_in_preview,record,key,value
+original-report.md,16,observation,text,Result: a four-vCPU KVM guest completed 48 cases with zero unexpected failures
+original-report.md,17,observation,text,and seven expected native/BPF prefix differences. Both admitted components
+original-report.md,25,observation,text,"| 1–7 readable bytes before `PROT_NONE` | Retained prefix, zero tail, `8-prefix` uncopied | Entire result zero, `-EFAULT` | Entire result zero, `-EFAULT` |"
+original-report.md,36,observation,text,`R1 invalid mem access 'scalar'` (`-EACCES`). A raw-tracepoint component
+original-report.md,38,observation,text,only eight context bytes to the admitted program rejects at entry with
+original-report.md,50,observation,text,"console, complete verifier-log archive, compiler/disassembly log and summary."
+current-report.md,31,observation,text,Direct dereference rejects `R1 invalid mem access 'scalar'`/`-EACCES`;
+current-report.md,41,observation,text,| Rule | Functions newly admitted | Differential test |
+current-report.md,45,observation,text,[Passing compressed console/verifier/compiler/disassembly logs and summary](../../../results/px3-syscall-user-memory-20261010-03/);
+references.txt,1,observation,text,docs/implementation.md:97:| [Syscall user memory](../experiments/proto/syscall-user-memory/README.md) | 48 native/BPF cases pass their stated contracts. Both helpers compile to 15 instructions/87 JIT bytes. Seven partial copies retain native prefixes that the BPF helper clears; nofault access fails on a valid nonresident mapping. Scalar dereference and sleeping-helper misuse reject. |
+preservation.json,0,json,original_path,experiments/proto/syscall-user-memory/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-syscall-user-memory-rounds.md
+preservation.json,0,json,original_sha256,f7098cfc569028a2c9c3e103fd1cc227740659b00439a13eb5ed184b7df71003
+preservation.json,0,json,original_words,524
+preservation.json,0,json,current_words,384
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,2
+preservation.json,0,json,existing_lessons_indexed[0],lessons/user-copy-partial-prefix.md
+preservation.json,0,json,existing_lessons_indexed[1],lessons/user-memory-residency-and-sleeping.md

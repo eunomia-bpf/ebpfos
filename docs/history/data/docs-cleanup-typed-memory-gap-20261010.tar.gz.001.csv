@@ -1,0 +1,30 @@
+member,line_in_preview,record,key,value
+original-README.md,16,observation,text,| Actual source body | Candidate loads | WK baseline | Result |
+original-README.md,18,observation,text,| `device_is_bound` | 2/2 | already admitted | typed chain reads load in caller context |
+original-README.md,19,observation,text,| `task_prio` | 3/3 | already admitted | current-task and group-leader reads load |
+original-README.md,20,observation,text,| `__bpf_lru_node_move_to_free` | 0/1 | rejected | first pointer store rejects |
+original-README.md,22,observation,text,**Zero newly admitted WK failures are demonstrated.** This is one currently
+original-README.md,27,observation,text,"“BTF is optional, ignoring.” Reads are verified as static subprograms with the"
+original-README.md,37,observation,text,| Store/control | Load result |
+original-README.md,39,observation,text,| declared `list_head.prev` pointer store | admitted |
+original-README.md,40,observation,text,"| same store, no authority table | rejected: field missing |"
+original-README.md,41,observation,text,"| same store, permission for `next` instead | rejected: field missing |"
+original-README.md,42,observation,text,"| **scalar 7 stored into `list_head.prev`** | **admitted, never executed** |"
+original-README.md,43,observation,text,| `current_task` per-CPU slot dereference | rejected: `invalid mem access 'scalar'` |
+current-README.md,3,observation,text,**Zero newly admitted WK failures; differential execution untested.** U's
+current-README.md,8,observation,text,| Rule / source control | Functions newly admitted | Differential test |
+current-README.md,10,observation,text,"| Typed chain reads: `device_is_bound` (2/2 loads), `task_prio` (3/3) | 0; both already admitted by WK | Not executed |"
+current-README.md,23,observation,text,| Store/control | Load result |
+current-README.md,25,observation,text,| declared `list_head.prev` pointer store | admitted |
+current-README.md,26,observation,text,| no authority table / permission for `next` instead | rejected: field missing |
+current-README.md,27,observation,text,"| **scalar 7 stored into `list_head.prev`** | **admitted, never executed** |"
+current-README.md,28,observation,text,| `current_task` per-CPU slot dereference | rejected: `invalid mem access 'scalar'` |
+preservation.json,0,json,original_path,experiments/proto/typed-memory-gap/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-typed-memory-gap-rounds.md
+preservation.json,0,json,original_sha256,6390fdd233789bedbb0df45a608f7e49488490b2f24990bd352352c89c1ca97d
+preservation.json,0,json,original_words,520
+preservation.json,0,json,current_words,317
+preservation.json,0,json,original_preserved_verbatim,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0

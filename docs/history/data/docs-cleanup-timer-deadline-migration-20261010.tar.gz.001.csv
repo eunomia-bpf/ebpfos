@@ -1,0 +1,22 @@
+member,line_in_preview,record,key,value
+original-report.md,14,observation,text,Eight cases per sequence: unchanged; restart the full relative timeout;
+original-report.md,28,observation,text,**Result.** All 40 cases passed without warnings. All callback timestamps
+original-report.md,38,observation,text,| Restart full timeout | Deadline moved 51.21–52.17 ms; callback 51.33–52.31 ms after original deadline |
+original-report.md,50,observation,text,registration's live state. Recreating its original timeout after migration
+original-report.md,51,observation,text,extends the wait by elapsed time. Keeping the expiry preserves the future
+original-report.md,63,observation,text,"and compiler/QEMU logs, `commands.json`, `summary.txt`, `analysis.json`."
+current-report.md,16,observation,text,"| Policy | Expiry result, all eight cases |"
+current-report.md,19,observation,text,| Restart full timeout | Deadline moves 51.21–52.17 ms; callback 51.33–52.31 ms after original deadline |
+current-report.md,24,observation,text,All 40 cases pass without warnings. Every callback occurs on/after its armed
+current-report.md,33,observation,text,the timeout extends the wait; overdue notification still needs delivery.
+current-report.md,40,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/timer-deadline-migration/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-timer-deadline-migration-rounds.md
+preservation.json,0,json,original_sha256,da7d587f1ae7fb4b531d84e34096065019965645097bb1247e2c2438c9cc1ba3
+preservation.json,0,json,original_words,602
+preservation.json,0,json,current_words,378
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

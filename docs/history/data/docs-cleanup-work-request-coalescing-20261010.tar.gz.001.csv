@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+original-report.md,23,observation,text,"**Result.** All five cases produced their expected result, and the module"
+original-report.md,44,observation,text,**What it teaches.** The same false scheduling result describes an already
+original-report.md,58,observation,text,"`build.log.gz`, `compiler-qemu.txt.gz`, `commands.json`, `summary.txt` and"
+current-report.md,39,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/work-request-coalescing/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-work-request-coalescing-rounds.md
+preservation.json,0,json,original_sha256,5b2bce8b946b481864ad178e379503b624108f1d9e06cd399689f38d3695f069
+preservation.json,0,json,original_words,519
+preservation.json,0,json,current_words,346
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,changed_links_only_in_history,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0

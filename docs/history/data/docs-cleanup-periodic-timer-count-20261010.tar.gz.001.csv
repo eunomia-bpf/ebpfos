@@ -1,0 +1,17 @@
+member,line_in_preview,record,key,value
+original-report.md,30,observation,text,**Result.** All 32 cases passed. The first read counted one expiry each.
+original-report.md,65,observation,text,"build and compiler/QEMU logs, `commands.json`, `summary.txt`, `analysis.json`."
+original-report.md,77,observation,text,Follow-up question: if a failed periodic timer migration rolls back after
+current-report.md,23,observation,text,All 32 cases pass; first reads count one expiry each. Restart shifts phase
+current-report.md,40,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/periodic-timer-count/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-periodic-timer-count-rounds.md
+preservation.json,0,json,original_sha256,2c25f3367ea2dd7755e71467ec4e1e59099bf4c59ec83197a9d03da7a1177cb1
+preservation.json,0,json,original_words,636
+preservation.json,0,json,current_words,390
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,1
+preservation.json,0,json,existing_lessons_indexed[0],lessons/px1-periodic-expiry-count.md

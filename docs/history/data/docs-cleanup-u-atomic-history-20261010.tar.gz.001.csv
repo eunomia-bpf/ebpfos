@@ -1,0 +1,18 @@
+member,line_in_preview,record,key,value
+original-report.md,5,observation,text,atomic effect calls rejected because the raw tracepoint hook did not register
+original-report.md,19,observation,text,"types. Six loaded, seven failed. The two targeted first failures moved from"
+original-report.md,20,observation,text,"""calling kernel function ... is not allowed"" to ""args#0 pointer type UNKNOWN"
+original-report.md,21,observation,text,"is not supported"". Both pass permission lookup and fail the stock verifier's"
+original-report.md,23,observation,text,"admitted, composed unmeasured → unmeasured**. The remaining failures are one"
+original-report.md,26,observation,text,matching-image BusyBox composition result.
+current-report.md,1,observation,text,# Atomic raw-hook registration — historical result
+current-report.md,5,observation,text,| Recorded change | Functions newly admitted | Differential test |
+current-report.md,9,observation,text,Two targeted failures moved from permission denial to unsupported typed-pointer arguments. The remaining failures were missing extern BTF and read-only fields. An earlier harness attempt returned `EINVAL` for sleepable raw-tracepoint flags. These observations used the development kernel and are not matching-image BusyBox execution.
+checks.json,0,json,source_path,experiments/u-imports/ATOMIC-RAW.md
+checks.json,0,json,history_path,docs/history/2026-10-10-u-imports-rounds.md
+checks.json,0,json,original_sha256,b1179877ebcde514e2f441e8ac9d470492c8661db49511289401a7a582cd6c89
+checks.json,0,json,current_words,142
+checks.json,0,json,full_source_preserved_except_resolved_historical_link,true
+checks.json,0,json,historical_loader_exists_at_commit,true
+checks.json,0,json,compiler_runs,0
+checks.json,0,json,kvm_runs,0

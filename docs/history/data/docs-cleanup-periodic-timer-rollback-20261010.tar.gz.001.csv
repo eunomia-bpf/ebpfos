@@ -1,0 +1,16 @@
+member,line_in_preview,record,key,value
+original-report.md,4,observation,text,and accumulated expiry count after several deadlines have passed?
+original-report.md,30,observation,text,"**Result.** All 36 cases passed, including all 12 negative controls."
+original-report.md,67,observation,text,"build and compiler/QEMU logs, `commands.json`, `summary.txt`, `analysis.json`."
+current-report.md,27,observation,text,"All 36 cases pass, including 12 negatives losing exactly three unread expiries"
+current-report.md,46,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/periodic-timer-rollback/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-periodic-timer-rollback-rounds.md
+preservation.json,0,json,original_sha256,cbbfa186762e7019f01e152cca443818f9653e765087b7f1ea567c3d9a093cf8
+preservation.json,0,json,original_words,642
+preservation.json,0,json,current_words,426
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

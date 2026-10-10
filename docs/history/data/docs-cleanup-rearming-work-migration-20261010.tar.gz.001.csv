@@ -1,0 +1,19 @@
+member,line_in_preview,record,key,value
+original-README.md,15,observation,text,there is no timeout-based assumption that flushing has already begun.
+original-README.md,18,observation,text,"while inspecting the result. Eight positive cases disable the work item,"
+original-README.md,24,observation,text,**Result.** All nine cases passed and the module unloaded without warnings.
+original-README.md,31,observation,text,| External enqueue while disabled | Not attempted | Rejected |
+original-README.md,62,observation,text,"`build.log.gz`, `compiler-qemu.txt.gz`, `commands.json`, `summary.txt` and"
+current-README.md,11,observation,text,flushing started from a timeout. The flush control holds the second invocation
+current-README.md,14,observation,text,callbacks. All nine cases passed; module unload had no warnings.
+current-README.md,21,observation,text,| External enqueue while disabled | Not attempted | Rejected |
+current-README.md,46,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/rearming-work-migration/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-rearming-work-migration-rounds.md
+preservation.json,0,json,original_sha256,331e3cbd1cc02aa2b0b97c33f7c417beb1e1be073180037994884bd9ad92acab
+preservation.json,0,json,original_words,590
+preservation.json,0,json,current_words,415
+preservation.json,0,json,original_preserved_verbatim,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0

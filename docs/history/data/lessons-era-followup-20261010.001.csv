@@ -1,0 +1,12 @@
+member,line_in_preview,record,key,value
+lessons-era-followup-20261010/checks.log.gz,2,observation,text,"PASS: structure/date/evidence, summaries/uniqueness/source membership, local document links/anchors and historical Git citations. Documentation checks only; no product or guest execution."
+lessons-era-followup-20261010/source-inventory.json.gz,0,json,source,e9c50b0432f96483de3ea6e566f1c1bbb50c4343
+lessons-era-followup-20261010/source-inventory.json.gz,0,json,commits,4843
+lessons-era-followup-20261010/source-inventory.json.gz,0,json,current_era_commits,1785
+lessons-era-followup-20261010/source-inventory.json.gz,0,json,delta_commits,44
+lessons-era-followup-20261010/source-inventory.json.gz,0,json,history_files,817
+lessons-era-followup-20261010/source-inventory.json.gz,0,json,history_markdown,425
+lessons-era-followup-20261010/source-inventory.json.gz,0,json,idiom_files,30
+lessons-era-followup-20261010/source-inventory.json.gz,0,json,bytes_read,70630987
+lessons-era-followup-20261010/source-inventory.json.gz,0,json,design_changes,44
+lessons-era-followup-20261010/source-inventory.json.gz,0,json,design_delta,0

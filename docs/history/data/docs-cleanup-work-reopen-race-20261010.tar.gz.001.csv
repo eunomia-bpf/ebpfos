@@ -1,0 +1,13 @@
+member,line_in_preview,record,key,value
+original-report.md,24,observation,text,"**Result.** All 13 cases produced their expected result, and the module"
+original-report.md,61,observation,text,"`build.log.gz`, `compiler-qemu.txt.gz`, `commands.json`, `summary.txt` and"
+current-report.md,37,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/work-reopen-race/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-work-reopen-race-rounds.md
+preservation.json,0,json,original_sha256,04586d300b73fa5ef932ad2fd6363dc691cd49b6394fdb4e0d9dcb862b73f616
+preservation.json,0,json,original_words,578
+preservation.json,0,json,current_words,362
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,changed_links_only_in_history,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0

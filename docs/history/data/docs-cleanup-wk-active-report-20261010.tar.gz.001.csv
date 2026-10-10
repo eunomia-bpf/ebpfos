@@ -1,0 +1,31 @@
+member,line_in_preview,record,key,value
+original-report.md,3,observation,text,"Last completed run: compiled **13893/20,965**; own-body admitted **2829/20,965**; closure-complete **2602/20,965**. All-eBPF boot/BusyBox untested."
+original-report.md,5,observation,text,Delta from previous full run on the same IR/BTF/guest image: compiled +0 (0 gained/0 lost); own-body admitted +20 (21 gained/1 lost); closure-complete +18 (18 gained/0 lost). No per-rule attribution.
+original-report.md,7,observation,text,"Active `wk-20261010T001808Z`: compilation audited **13851/20,965**, delta **-42 (17 gained/59 lost)** against the last completed run. 58 losses need typed CPU/context storage binding (P); one exceeds BPF stack (U). Eight previously admitted and five previously closure-complete functions now fail compilation. Stock admission and closure verdicts remain pending. [Full compiler cause rank](../../results/wk-20261010T001808Z/compiler-clusters.json.gz). [Compile delta and names](../../results/wk-20261010T001808Z/compiler-function-delta.json.gz); [independent ELF audit](../../results/wk-20261010T001808Z/compiled-object-audit.json.gz)."
+original-report.md,14,observation,text,| types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2168 | SC |
+original-report.md,27,observation,text,| types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2168 | SC |
+original-report.md,30,observation,text,| loop_bound: infinite loop detected at insn # | 187 | U |
+original-report.md,31,observation,text,| pointer_provenance: # invalid mem access 'mem_or_null' | 165 | V |
+original-report.md,37,observation,text,"Open: missing bodies/bindings and open edges block closure coverage. Full diagnostics, examples and named-callee rankings: [results/wk-20261009T212020Z/summary.json.gz](../../results/wk-20261009T212020Z/summary.json.gz). All-eBPF execution and whole-image single-rule timing remain unmeasured. P9 cache: 68 tests pass; population `wk-20261010T001808Z` has completed compilation; load preparation is active. Single-pass timing follows automatically, with compilation/load preparation/stock-verdict/audit phases recorded. Rebuildable compressed cache blobs use host scratch; raw evidence stays on the shared volume. Two-function KVM control: cold 1.864s, warm 0.009s (bounded control). WK is the sole full-run owner."
+current-report.md,3,observation,text,"Last completed `212020`: **13,893/20,965 compiled; 2,829 own-body admitted;"
+current-report.md,4,observation,text,"2,602 closure-complete**. Delta: compiled 0; admitted +20 (21 gained/one lost);"
+current-report.md,9,observation,text,Eight formerly admitted/five formerly closed now fail compilation;
+current-report.md,24,observation,text,| types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2168 | SC |
+current-report.md,39,observation,text,| types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2168 | SC |
+current-report.md,42,observation,text,| loop_bound: infinite loop detected at insn # | 187 | U |
+current-report.md,43,observation,text,| pointer_provenance: # invalid mem access 'mem_or_null' | 165 | V |
+current-report.md,54,observation,text,whole-image timing. [Completed diagnostics](../../results/wk-20261009T212020Z/summary.json.gz).
+current-report.md,55,observation,text,"P9 cache: 68 tests pass; active compilation complete, load preparation active."
+current-report.md,56,observation,text,Single-pass timing follows with compilation/preparation/verdict/audit phases.
+preservation.json,0,json,original_path,experiments/wk-whole-kernel/STATUS.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-wk-whole-kernel-rounds.md
+preservation.json,0,json,original_sha256,fcce7dbacb9fa84cda09818aef5ee876b4cb871b98c16d9ada23d99c6eadded3
+preservation.json,0,json,original_words,549
+preservation.json,0,json,current_words,453
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,changed_links_only_in_history,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+references.txt,9,observation,text,docs/implementation.md:18:`experiments/wk-whole-kernel/STATUS.md`): functions admitted on their own
+references.txt,11,observation,text,"docs/lessons/python-main-module-state.md:7:On 2026-10-10 [0c524a8f](https://github.com/eunomia-bpf/ebpfos/commit/0c524a8f) found that WK’s timing helper imported a second `run` module with `CACHE = None`. It returned without consuming the queued single-pass marker. The repair passes the active module and resolves the existing watcher’s one-argument call to the matching `__main__`, retaining the in-flight compiler snapshot. Evidence: `results/wk-20261010T001808Z/benchmark-entrypoint-control.json.gz` and `test_cli_benchmark_uses_live_main_cache_instead_of_second_import` in [test_cache.py](../../experiments/wk-whole-kernel/test_cache.py)."
+references.txt,12,observation,text,"docs/lessons/report-timing-page-budget.md:7:On 2026-10-10 [d441662f](https://github.com/eunomia-bpf/ebpfos/commit/d441662f) records a saved-full-report layout control: appending timing produced 804 words and 42 lines, exceeding the publication helper’s page limit. The repair puts timing in the existing cache paragraph, keeps cause ranks and named blockers on the page, and leaves examples and idiom/diagnostic breakdowns in the compressed summary. `results/wk-20261010T001808Z/report-layout-control.json.gz` contains explicitly synthetic timing inputs; [the layout test](../../experiments/wk-whole-kernel/test_cache.py) asserts that the populated cause table remains."

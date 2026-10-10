@@ -1,0 +1,17 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,23,observation,text,**Result:** all 32 diagnostic cases passed. All 64 owners exited normally and
+original-report.md,69,observation,text,partial summary are unchanged. Results untracked; existing image read in place;
+current-report.md,9,observation,text,"**All 32 cases passed**; 64 owners exited normally/reaped, 64 waiters joined, final wakes found no registrations. H = original held value; D = FUTEX_WAITERS | FUTEX_OWNER_DIED (`0xc0000000`, TID cleared)."
+current-report.md,30,observation,text,"**Evidence:** [logs, identity, commands, analysis](../../../results/px1-robust-futex-relocation-20261010a/). Stack-depth notice split record 25; analysis removes that exact notice only in parsing view, checks complete records; raw/partial summary unchanged. Existing image read in place; executable/initramfs removed. No whole-image batch."
+preservation.json,0,json,original_path,experiments/proto/robust-futex-relocation/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-robust-futex-relocation-rounds.md
+preservation.json,0,json,original_sha256,7ea35d555d024f1c54d895e9007e64759ba9227645bf7d38c4242fea572beebf
+preservation.json,0,json,original_words,647
+preservation.json,0,json,current_words,432
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

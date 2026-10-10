@@ -1,0 +1,15 @@
+member,line_in_preview,record,key,value
+original-README.md,17,observation,text,tail enqueue is rejected. Stage migration in separate storage and inject
+original-README.md,27,observation,text,**Result.** All 11 cases produced their expected result and the module
+original-README.md,65,observation,text,"`build.log.gz`, `compiler-qemu.txt.gz`, `commands.json`, `summary.txt` and"
+current-README.md,45,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/rearming-work-rollback/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-rearming-work-rollback-rounds.md
+preservation.json,0,json,original_sha256,0cde89f8be1f5bcecbc98d0f82df8c8ab3d7cd698274f54bc81c032f1ce33a46
+preservation.json,0,json,original_words,616
+preservation.json,0,json,current_words,407
+preservation.json,0,json,original_preserved_verbatim,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,existing_lesson_indexed,px1-rollback-pending-work.md
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0

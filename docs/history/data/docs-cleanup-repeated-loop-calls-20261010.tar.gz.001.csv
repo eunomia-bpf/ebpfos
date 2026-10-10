@@ -1,0 +1,23 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,3,observation,text,"**Question:** How much stock verifier work do repeated call sites add when the same bounded loop is static, compared with an independently verified global callee?"
+original-report.md,9,observation,text,"**Result:** All ten objects loaded, with named independent `recurrence` success for every global version. Each matched 2,048 native C++ oracle cases executed in KVM: **20,480 matches**. Inputs cover counts 0–63 and large raw counts with the same low-bit range, crossed with sixteen seeds including unsigned wraparound. Count and seed fields also remained unchanged."
+original-report.md,11,observation,text,"| Call sites | Emitted / translated slots, either linkage | Processed instructions, static / global | Total / peak states, static | Total / peak states, global | JIT bytes, either linkage |"
+original-report.md,19,observation,text,"Maximum states per instruction were 3 for every global, 3 for the two smallest statics, and 4 for the remaining statics. Across measured counts 2, 8, 32 and 128, each additional call site adds exactly 334 processed instructions for static linkage, versus six for global linkage. At 128 sites the static proof uses about 39 times the instruction work. Neither reaches the stock 1,000,000 processed-instruction limit. These are verifier work counts, not execution cycles or wall-clock load timings; no universal growth law or limit-crossing extrapolation is claimed."
+original-report.md,23,observation,text,"**Raw:** [results/proto-repeated-loop-calls-20261010/](../../../results/proto-repeated-loop-calls-20261010/) (~2.9 MiB, compressed): exact executed sources/runner, optimized IR, objects, symbols/disassembly, caller byte comparisons, loader builds, KVM serial/archive, complete verifier logs, all native comparisons and summary. The canonical image/library were read in place; no canonical IR/BTF/image copy or whole-image batch."
+current-report.md,16,observation,text,**Result:** ten objects load; each global independently verifies named
+current-report.md,21,observation,text,"| Call sites | Emitted / translated slots, either linkage | Processed instructions, static / global | Total / peak states, static | Total / peak states, global | JIT bytes, either linkage |"
+current-report.md,31,observation,text,"processed instructions static, six global. At 128, static uses about 39 times"
+current-report.md,49,observation,text,every native comparison/summary. Canonical image/library read in place;
+preservation.json,0,json,original_path,experiments/proto/repeated-loop-calls/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-repeated-loop-calls-rounds.md
+preservation.json,0,json,original_sha256,db62181e5b0b6d5d8a028d53cbf1debb9fddc13d689c2eaa4a5f1ed3fb08fa9a
+preservation.json,0,json,original_words,622
+preservation.json,0,json,current_words,437
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,1
+preservation.json,0,json,existing_lessons_indexed[0],lessons/px2-repeated-loop-proof-work.md

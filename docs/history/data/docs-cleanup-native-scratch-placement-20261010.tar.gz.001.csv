@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+original-report.md,35,observation,text,"**Result (2026-10-10).** All 32,768 input/content/boundary-byte checks and all"
+current-report.md,9,observation,text,"**Result:** 32,768 input/content/boundary checks and 6,464 timed sums match. Extra cycles/call relative to zero shift; parentheses: middle half of 101 paired samples."
+current-report.md,24,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/native-scratch-placement/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-native-scratch-placement-rounds.md
+preservation.json,0,json,original_sha256,c0ff452e251c0aefbca94e22d364448fd5bb3942a1fbbaa8ebac1f3d299e9472
+preservation.json,0,json,original_words,732
+preservation.json,0,json,current_words,476
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0
