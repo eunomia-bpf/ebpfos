@@ -1,0 +1,34 @@
+source,observation
+probe.log,"SPARSE_FRAME block=pc.2042 context=[65,2147483769) range=[65,2147483769)
+SPARSE_FRAME block=pc.2042 context=[65,2147483769) range=[65,2147483769)
+"
+probe-command.json,"[
+  ""/workspaces/repository/.build/p-sparse-frame-20261010/probe"",
+  ""/workspaces/repository/results/p-sparse-frame-20261010/source-scope.bc"",
+  ""/workspaces/repository/results/p-sparse-frame-20261010/sha256-ni-asm.o"",
+  ""/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv"",
+  ""sha256_ni_finup2x""
+]
+"
+build-command.json,"[
+  ""clang++-18"",
+  ""/workspaces/repository/results/p-sparse-frame-20261010/context_probe.cpp"",
+  ""-I/usr/lib/llvm-18/include"",
+  ""-std=c++17"",
+  ""-fno-exceptions"",
+  ""-funwind-tables"",
+  ""-D_GNU_SOURCE"",
+  ""-D__STDC_CONSTANT_MACROS"",
+  ""-D__STDC_FORMAT_MACROS"",
+  ""-D__STDC_LIMIT_MACROS"",
+  ""-L/usr/lib/llvm-18/lib"",
+  ""-lLLVM-18"",
+  ""-std=c++17"",
+  ""-O2"",
+  ""-ivfsoverlay"",
+  ""/workspaces/repository/.build/p-sparse-frame-20261010/overlay.json"",
+  ""-o"",
+  ""/workspaces/repository/.build/p-sparse-frame-20261010/probe""
+]
+"
+build.log,

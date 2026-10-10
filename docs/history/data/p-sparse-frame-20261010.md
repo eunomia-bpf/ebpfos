@@ -1,30 +1,11 @@
-# p-sparse-frame-20261010
+# Sparse caller range leaves the assembly frame bound unresolved
 
-Recorded 2026-10-10 from `results/p-sparse-frame-20261010`. Run date 2026-10-10 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/p-sparse-frame-20261010/`. A C++ LLVM 18 probe uses retained source-scope bitcode, the SHA256 assembly object and canonical feature descriptions in place. The selected assembly target is `sha256_ni_finup2x`, called by `sha256_finup_2x`. This is host compiler diagnostics, with no KVM, BPF object load or Linux execution.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p sparse frame 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The [lift outcomes](p-sparse-frame-20261010.lift-outcomes.csv) compare baseline and argument-range context. Both refuse the indexed local memory access at `pc.2042` because its frame bound is unproved. The caller's argument range does not close the access; the [probe diagnostics and invocation](p-sparse-frame-20261010.probe-scope.csv) retain the inferred broad range and actual LLVM build/probe commands. Refusal is preserved rather than turned into a guessed memory extent.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Current assessment: supplying this sparse caller range does not make the selected assembly access safe to lift. The failed lift emits no admitted body and gives no compiler coverage or WK gain. It does not identify every required caller fact or authorize narrowing the source's values. The retained invocation is a diagnostic snapshot of P's ongoing assembly work.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-- `p-sparse-frame-20261010/probe.json`: [0].baseline_failure=indexed local memory access lacks a proved frame bound at pc.2042
-- `p-sparse-frame-20261010/probe.json`: [0].bounded_failure=indexed local memory access lacks a proved frame bound at pc.2042
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 8 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [p-sparse-frame-20261010.001.csv](p-sparse-frame-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
