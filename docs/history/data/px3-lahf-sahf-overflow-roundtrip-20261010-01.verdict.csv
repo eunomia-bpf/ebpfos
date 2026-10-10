@@ -1,0 +1,3 @@
+source,source_line,record,online_cpus,forms,modes,flag_states,sahf_supported,cases,interrupts,overflow_losses,consumer_differences,ah_changes,failures
+guest-logs.tar.gz:kernel.log,362,SETUP,4,2,4,64,1,,,,,,
+guest-logs.tar.gz:kernel.log,1899,RESULT,,,,,,512,256,256,256,512,0

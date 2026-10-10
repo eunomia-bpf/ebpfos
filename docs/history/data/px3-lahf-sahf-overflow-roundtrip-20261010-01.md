@@ -1,40 +1,13 @@
-# px3-lahf-sahf-overflow-roundtrip-20261010-01
+# LAHF/SAHF preserves five flags but loses intervening overflow history
 
-Recorded 2026-10-10 from `results/px3-lahf-sahf-overflow-roundtrip-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-lahf-sahf-overflow-roundtrip-20261010-01/`. A GCC 13.3.0 native module runs partial LAHF/SAHF and full PUSHFQ/POPFQ controls around XOR AL,AL, followed by SETO. A four-vCPU KVM guest uses Linux 7.1.8-00269-gb809cfaaf37b-dirty #63, GNU ld 2.42 and QEMU 8.2.2 on LAHF/SAHF-capable AMD hardware. CPU-1 task and hard-timer cases enumerate arithmetic flag seeds and full accumulator inputs.
 
-The existing committed document records experiment context and inputs:
+The [case extract](px3-lahf-sahf-overflow-roundtrip-20261010-01.cases.csv) joins matching CASE/STATE/TAIL coordinates and preserves full saved/returned flags, accumulator values, SETO consumers, contexts and timings. An independent named-bit audit reproduces the saved AH encoding and both outputs. LAHF saves CF/PF/AF/ZF/SF into AH, retaining other accumulator bits; XOR clears OF and AL. SAHF restores only those saved status bits, leaving the intervening OF value clear. The full control restores the captured flags, so following SETO differs when original OF was set. SAHF itself is not claimed to clear OF.
 
-Experiment context and CSV data: [experiments/proto/lahf-sahf-overflow-roundtrip/README.md](../../../experiments/proto/lahf-sahf-overflow-roundtrip/README.md).
+The [setup and verdict](px3-lahf-sahf-overflow-roundtrip-20261010-01.verdict.csv) records passing expected comparisons. Equal saved AH encodings can originate from opposite OF states or task/interrupt contexts with different IF. Both controls preserve their original IF here; restoring a changed IF is untested. LAHF's AH write is also a real register effect that a lowering must preserve.
 
-Recorded command/input/tool observations:
+Current assessment: a partial flag save cannot replace full save/restore when overflow is live across flag-changing code. The producer [analysis](../../../experiments/proto/lahf-sahf-overflow-roundtrip/README.md) and [flag/register lesson](../../lessons/lahf-sahf-saves-five-flags-and-clobbers-ah.md) retain these boundaries. Timings include clocks, dispatch, flag preparation/capture and stores, without instruction-cycle ranking. Other processors, privileged flag changes, CPUID-off execution and compiled replacements remain unmeasured; no BPF compilation, stock admission or WK gain follows.
 
-- `px3-lahf-sahf-overflow-roundtrip-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-lahf-sahf-overflow-roundtrip-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `px3-lahf-sahf-overflow-roundtrip-20261010-01/audit-summary.json.gz`: totals.failures=0
-- `px3-lahf-sahf-overflow-roundtrip-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.609213] PX3_LAHF_RESULT cases=512 interrupts=256 overflow_losses=256 consumer_differences=256 ah_changes=512 failures=0
-- `px3-lahf-sahf-overflow-roundtrip-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-lahf-sahf-overflow-roundtrip-20261010-01/audit-summary.json.gz`: totals.cases=512
-- `px3-lahf-sahf-overflow-roundtrip-20261010-01/audit-summary.json.gz`: totals.interrupts=256
-- `px3-lahf-sahf-overflow-roundtrip-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.609211] PX3_LAHF_TAIL context=1 mode=3 flag_slot=63 value_errors=0 flag_errors=0 consumer_errors=0 elapsed0=30 elapsed1=40 wait_ns=528590 context_errors=0 timeout=0
-- `px3-lahf-sahf-overflow-roundtrip-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.610005] busybox (74) used greatest stack depth: 13488 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px3-lahf-sahf-overflow-roundtrip-20261010-01.001.csv](px3-lahf-sahf-overflow-roundtrip-20261010-01.001.csv), [px3-lahf-sahf-overflow-roundtrip-20261010-01.002.csv](px3-lahf-sahf-overflow-roundtrip-20261010-01.002.csv), [px3-lahf-sahf-overflow-roundtrip-20261010-01.003.csv](px3-lahf-sahf-overflow-roundtrip-20261010-01.003.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
