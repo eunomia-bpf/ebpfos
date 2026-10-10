@@ -3953,3 +3953,5 @@ p-fault-init-20261009/stock-policy.txt,2,saved_source_record,text,verifier.c ini
 p-fault-init-20261009/stock-policy.txt,3,saved_source_record,text,check_stack_read_fixed_off permits STACK_INVALID when env->allow_uninit_stack.
 p-fault-init-20261009/stock-policy.txt,4,saved_source_record,text,Both typed-call and added ordinary-byte-load diagnostics admitted the load-only control; no uninitialized program was executed.
 p-fault-init-20261009/stock-policy.txt,5,saved_source_record,text,The expected rejection was incorrect. Extra initialization reads and their diagnostic assertion were discarded; committed compiler and L1 code are unchanged.
+p-fault-init-20261009.tar.gz,0,retention,freed_allocated_bytes,10412032
+p-fault-init-20261009.tar.gz,0,retention,deleted_after_pushed_commit,9fcdf0bcf566380c87a6ddb3b41254c2f14d0e52
