@@ -167,6 +167,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Placed code and fault lookup records outlived their retirement check](lessons/jit-placement-concurrent-lifetime.md) — Three kernel oopses coexisted with a passing concurrent-placement probe.
 
 
+- [A timer alias kept its old epoll watch alive after replacement](lessons/px1-epoll-alias-watch-lifetime.md).
+
 ## Measurement
 
 - [A failed state read was replaced with plausible zeros](lessons/unreadable-state-zero-fill.md) — A failed diagnostic read must remain unknown.
