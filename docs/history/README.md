@@ -53,6 +53,7 @@ Prototype diagnostics follow lane records.
 | Native direct history | [Record](2026-10-10-proto-native-direct-history-rounds.md) |
 | Futex unmapped waiter | [Record](2026-10-10-proto-futex-unmapped-waiter-rounds.md) |
 | Futex unmap restart | [Record](2026-10-10-proto-futex-unmap-restart-rounds.md) |
+| Global loop bounds | [Record](2026-10-10-proto-global-loop-bounds-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
