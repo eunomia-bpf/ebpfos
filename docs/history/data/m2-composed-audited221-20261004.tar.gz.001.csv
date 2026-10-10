@@ -1,0 +1,46 @@
+member,line_in_preview,record,key,value
+m2-composed-audited221-20261004/oracle/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #14 SMP PREEMPT Sun Oct  4 22:34:48 UTC 2026"
+m2-composed-audited221-20261004/oracle/console.log,162,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m2-composed-audited221-20261004/oracle/console.log,164,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m2-composed-audited221-20261004/oracle/console.log,204,observation,text,libbpf: BTF loading error: -EINVAL
+m2-composed-audited221-20261004/oracle/console.log,280,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+m2-composed-audited221-20261004/oracle/console.log,280,field,type_id,0
+m2-composed-audited221-20261004/oracle/console.log,280,field,linkage,1
+m2-composed-audited221-20261004/oracle/console.log,283,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+m2-composed-audited221-20261004/oracle/console.log,334,observation,text,libbpf: BTF loading error: -EINVAL
+m2-composed-audited221-20261004/oracle/console.log,400,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+m2-composed-audited221-20261004/oracle/console.log,400,field,type_id,0
+m2-composed-audited221-20261004/oracle/console.log,400,field,linkage,1
+m2-composed-audited221-20261004/oracle/console.log,403,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+m2-composed-audited221-20261004/oracle/console.log,449,observation,text,libbpf: BTF loading error: -EINVAL
+m2-composed-audited221-20261004/oracle/console.log,491,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+m2-composed-audited221-20261004/oracle/console.log,491,field,type_id,0
+m2-composed-audited221-20261004/oracle/console.log,491,field,linkage,1
+m2-composed-audited221-20261004/oracle/console.log,494,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+m2-composed-audited221-20261004/oracle/console.log,565,observation,text,COMPOSED_RESULT selected=26 substituted=26 exercised=24 compiled_calls=500 fallbacks=0 native_imports=0 trace_calls=45577 native_trace_calls=39411 share=0.010970 first_divergence=-1
+m2-composed-audited221-20261004/oracle/console.log,565,field,selected,26
+m2-composed-audited221-20261004/oracle/console.log,565,field,substituted,26
+m2-composed-audited221-20261004/oracle/console.log,565,field,exercised,24
+m2-composed-audited221-20261004/oracle/console.log,565,field,compiled_calls,500
+m2-composed-audited221-20261004/oracle/console.log,565,field,fallbacks,0
+m2-composed-audited221-20261004/oracle/console.log,565,field,native_imports,0
+m2-composed-audited221-20261004/oracle/console.log,565,field,trace_calls,45577
+m2-composed-audited221-20261004/oracle/console.log,565,field,native_trace_calls,39411
+m2-composed-audited221-20261004/oracle/console.log,565,field,share,0.010970
+m2-composed-audited221-20261004/oracle/console.log,565,field,first_divergence,-1
+m2-composed-audited221-20261004/oracle/guest-result.txt,1,observation,text,done_second=7
+m2-composed-audited221-20261004/oracle/guest-result.txt,1,field,done_second,7
+m2-composed-audited221-20261004/enabled/unsupported.tsv,0,json,rows,1
+m2-composed-audited221-20261004/enabled/unsupported.tsv,0,json,columns.length,2
+m2-composed-audited221-20261004/enabled/unsupported.tsv,0,json,columns[0],function
+m2-composed-audited221-20261004/enabled/unsupported.tsv,0,json,columns[1],reason
+m2-composed-audited221-20261004/enabled/unsupported.tsv,0,json,malformed_rows,0
+m2-composed-audited221-20261004/enabled/unsupported.tsv,0,json,header_recognized,true
+m2-composed-audited221-20261004/enabled/unsupported.tsv,0,json,schema_known,true
+m2-composed-audited221-20261004/enabled/unsupported.tsv,0,json,schema_source,named header
+m2-composed-audited221-20261004/enabled/unsupported.tsv,0,json,"counts.reason.slab_alloc_node: expected one BTF FUNC, found 0",1
+m2-composed-audited221-20261004/enabled/unsupported.tsv,0,json,outcomes.length,0
+m2-composed-audited221-20261004/enabled/unsupported.tsv,0,json,small_rows.length,1
+m2-composed-audited221-20261004/enabled/unsupported.tsv,0,json,small_rows[0].length,2
+m2-composed-audited221-20261004/enabled/unsupported.tsv,0,json,small_rows[0][0],slab_alloc_node
+m2-composed-audited221-20261004/enabled/unsupported.tsv,0,json,small_rows[0][1],"slab_alloc_node: expected one BTF FUNC, found 0"

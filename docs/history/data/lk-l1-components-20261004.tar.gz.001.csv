@@ -1,0 +1,1503 @@
+member,line_in_preview,record,key,value
+lk-l1-components-20261004/superblock-mixed-kvm/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-l1-components-20261004/superblock-mixed-kvm/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-l1-components-20261004/superblock-mixed-kvm/console.log,121,observation,text,stack depth 0+0+0
+lk-l1-components-20261004/superblock-mixed-kvm/console.log,122,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 1 total_states 1 peak_states 1 mark_read 0
+lk-l1-components-20261004/superblock-mixed-kvm/console.log,328,observation,text,stack depth 0+0+0+0
+lk-l1-components-20261004/superblock-mixed-kvm/console.log,329,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/policy-epochs-composed25-run.log,1,observation,text,LK_BUNDLE_KVM_PASS /workspaces/repository/results/lk-l1-components-20261004/policy-epochs-composed25
+lk-l1-components-20261004/superblock-global-kvm/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-l1-components-20261004/superblock-global-kvm/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-l1-components-20261004/superblock-global-kvm/console.log,16,observation,text,libbpf: prog 'lk_tracefs_d_revalidate_entry': BPF program load failed: -EINVAL
+lk-l1-components-20261004/superblock-global-kvm/console.log,17,observation,text,libbpf: prog 'lk_tracefs_d_revalidate_entry': failed to load: -EINVAL
+lk-l1-components-20261004/superblock-global-kvm/console.log,18,observation,text,libbpf: failed to load object '/component.o'
+lk-l1-components-20261004/superblock-global-kvm/console.log,124,observation,text,stack depth 0+0+0
+lk-l1-components-20261004/superblock-global-kvm/console.log,125,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 1 total_states 1 peak_states 1 mark_read 0
+lk-l1-components-20261004/superblock-global-kvm/console.log,269,observation,text,Caller passes invalid args into func#2 ('tracefs_d_revalidate')
+lk-l1-components-20261004/superblock-global-kvm/console.log,271,observation,text,stack depth 0+0+0+0
+lk-l1-components-20261004/superblock-global-kvm/console.log,272,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,rows,6
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,columns.length,4
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,columns[0],function
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,columns[1],entry_programs
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,columns[2],entry_users
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,columns[3],policy
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows.length,6
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[0].length,4
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[0][0],ebpfos_function_output
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[0][1],2
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[0][2],"lk_inode_just_drop_entry,lk_tracefs_d_revalidate_entry"
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[0][3],static
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[1].length,4
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[1][0],inode_just_drop
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[1][1],1
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[1][2],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[1][3],global
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[2].length,4
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[2][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[2][1],1
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[2][2],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[2][3],global
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[3].length,4
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[3][0],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[3][1],1
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[3][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[3][3],static
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[4].length,4
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[4][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[4][1],1
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[4][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[4][3],global
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[5].length,4
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[5][0],tracefs_d_revalidate
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[5][1],1
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[5][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-mixed/layout.tsv,0,json,small_rows[5][3],static
+lk-l1-components-20261004/superblock-mixed/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+lk-l1-components-20261004/superblock-mixed/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/route/component.bc -o /workspaces/repository/results/lk-l1-components-20261004/superblock-mixed/component.o
+lk-l1-components-20261004/superblock-mixed/codegen.log,4,field,mtriple,bpf
+lk-l1-components-20261004/superblock-mixed/codegen.log,4,field,mcpu,v3
+lk-l1-components-20261004/superblock-mixed/codegen.log,4,field,filetype,obj
+lk-l1-components-20261004/superblock-mixed/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/lk-component-linker/route/component.bc'.
+lk-l1-components-20261004/superblock-mixed/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@inode_just_drop'
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,rows,2
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,columns.length,3
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,columns[0],symbol
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,columns[1],entry
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,columns[2],policy
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,small_rows.length,2
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,small_rows[0].length,3
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,small_rows[0][0],inode_just_drop
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,small_rows[0][1],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,small_rows[0][2],global
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,small_rows[1].length,3
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,small_rows[1][0],tracefs_d_revalidate
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,small_rows[1][1],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-mixed/entries.tsv,0,json,small_rows[1][2],static
+lk-l1-components-20261004/superblock-mixed/source-calls.tsv,0,json,rows,0
+lk-l1-components-20261004/superblock-mixed/source-calls.tsv,0,json,columns.length,3
+lk-l1-components-20261004/superblock-mixed/source-calls.tsv,0,json,columns[0],caller
+lk-l1-components-20261004/superblock-mixed/source-calls.tsv,0,json,columns[1],callee
+lk-l1-components-20261004/superblock-mixed/source-calls.tsv,0,json,columns[2],kind
+lk-l1-components-20261004/superblock-mixed/source-calls.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-mixed/source-calls.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-mixed/source-calls.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-mixed/source-calls.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-mixed/source-calls.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-mixed/source-calls.tsv,0,json,small_rows.length,0
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,rows,7
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,columns.length,3
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,columns[0],caller
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,columns[1],callee
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,columns[2],kind
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,counts.kind.compiled_direct,5
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,counts.kind.import_boundary,2
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows.length,7
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[0].length,3
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[0][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[0][1],inode_just_drop
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[1].length,3
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[1][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[1][1],ebpfos_function_output
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[2].length,3
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[2][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[2][1],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[3].length,3
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[3][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[3][1],tracefs_d_revalidate
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[4].length,3
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[4][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[4][1],ebpfos_function_output
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[5].length,3
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[5][0],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[5][1],bpf_ebpfos_function_arg_shared_862c2266d38b_2
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[5][2],import_boundary
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[6].length,3
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[6][0],ebpfos_function_output
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[6][1],bpf_ebpfos_function_output
+lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[6][2],import_boundary
+lk-l1-components-20261004/policy-epochs-final-run.log,1,observation,text,LK_BUNDLE_KVM_PASS /workspaces/repository/results/lk-l1-components-20261004/policy-epochs-final
+lk-l1-components-20261004/policy-epochs-composed25/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-l1-components-20261004/policy-epochs-composed25/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-l1-components-20261004/policy-epochs-composed25/console.log,114,observation,text,stack depth 0+0+0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,115,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,321,observation,text,stack depth 0+0+0+0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,322,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,350,observation,text,libbpf: BTF loading error: -EINVAL
+lk-l1-components-20261004/policy-epochs-composed25/console.log,425,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+lk-l1-components-20261004/policy-epochs-composed25/console.log,425,field,type_id,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,425,field,linkage,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,428,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+lk-l1-components-20261004/policy-epochs-composed25/console.log,479,observation,text,libbpf: BTF loading error: -EINVAL
+lk-l1-components-20261004/policy-epochs-composed25/console.log,545,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+lk-l1-components-20261004/policy-epochs-composed25/console.log,545,field,type_id,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,545,field,linkage,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,548,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+lk-l1-components-20261004/policy-epochs-composed25/console.log,589,observation,text,libbpf: BTF loading error: -EINVAL
+lk-l1-components-20261004/policy-epochs-composed25/console.log,631,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+lk-l1-components-20261004/policy-epochs-composed25/console.log,631,field,type_id,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,631,field,linkage,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,634,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+lk-l1-components-20261004/policy-epochs-composed25/console.log,784,observation,text,stack depth 0+0+0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,785,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,991,observation,text,stack depth 0+0+0+0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,992,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1140,observation,text,stack depth 0+0+0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1141,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1347,observation,text,stack depth 0+0+0+0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1348,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1367,observation,text,LK_COMPOSED phase=stale-rejected symbol=inode_just_drop calls=4 fallbacks=0 epoch=2 provider=53
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1367,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1367,field,symbol,inode_just_drop
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1367,field,calls,4
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1367,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1367,field,epoch,2
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1367,field,provider,53
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1368,observation,text,LK_COMPOSED phase=stale-rejected symbol=tracefs_d_revalidate calls=18 fallbacks=0 epoch=2 provider=54
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1368,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1368,field,symbol,tracefs_d_revalidate
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1368,field,calls,18
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1368,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1368,field,epoch,2
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1368,field,provider,54
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1369,observation,text,LK_LEGACY phase=stale-rejected symbol=__accumulate_pelt_segments calls=16 fallbacks=0 epoch=1 provider=7
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1369,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1369,field,symbol,__accumulate_pelt_segments
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1369,field,calls,16
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1369,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1369,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1369,field,provider,7
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1370,observation,text,LK_LEGACY phase=stale-rejected symbol=__x64_sys_rseq calls=4 fallbacks=0 epoch=1 provider=9
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1370,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1370,field,symbol,__x64_sys_rseq
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1370,field,calls,4
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1370,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1370,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1370,field,provider,9
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1371,observation,text,LK_LEGACY phase=stale-rejected symbol=arch_cpu_idle_exit calls=109 fallbacks=0 epoch=1 provider=11
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1371,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1371,field,symbol,arch_cpu_idle_exit
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1371,field,calls,109
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1371,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1371,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1371,field,provider,11
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1372,observation,text,LK_LEGACY phase=stale-rejected symbol=bprm_stack_limits calls=4 fallbacks=0 epoch=1 provider=13
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1372,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1372,field,symbol,bprm_stack_limits
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1372,field,calls,4
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1372,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1372,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1372,field,provider,13
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1373,observation,text,LK_LEGACY phase=stale-rejected symbol=calc_wheel_index calls=8 fallbacks=0 epoch=1 provider=15
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1373,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1373,field,symbol,calc_wheel_index
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1373,field,calls,8
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1373,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1373,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1373,field,provider,15
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1374,observation,text,LK_LEGACY phase=stale-rejected symbol=can_vma_merge_left calls=30 fallbacks=0 epoch=1 provider=17
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1374,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1374,field,symbol,can_vma_merge_left
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1374,field,calls,30
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1374,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1374,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1374,field,provider,17
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1375,observation,text,LK_LEGACY phase=stale-rejected symbol=can_vma_merge_right calls=18 fallbacks=0 epoch=1 provider=19
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1375,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1375,field,symbol,can_vma_merge_right
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1375,field,calls,18
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1375,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1375,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1375,field,provider,19
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1376,observation,text,LK_LEGACY phase=stale-rejected symbol=choose_idle_cpu calls=17 fallbacks=0 epoch=1 provider=21
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1376,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1376,field,symbol,choose_idle_cpu
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1376,field,calls,17
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1376,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1376,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1376,field,provider,21
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1377,observation,text,LK_LEGACY phase=stale-rejected symbol=d_flags_for_inode calls=6 fallbacks=0 epoch=1 provider=23
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1377,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1377,field,symbol,d_flags_for_inode
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1377,field,calls,6
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1377,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1377,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1377,field,provider,23
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1378,observation,text,LK_LEGACY phase=stale-rejected symbol=d_op_flags calls=4 fallbacks=0 epoch=1 provider=25
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1378,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1378,field,symbol,d_op_flags
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1378,field,calls,4
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1378,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1378,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1378,field,provider,25
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1379,observation,text,LK_LEGACY phase=stale-rejected symbol=exact_match calls=0 fallbacks=0 epoch=0 provider=0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1379,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1379,field,symbol,exact_match
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1379,field,calls,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1379,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1379,field,epoch,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1379,field,provider,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1380,observation,text,LK_LEGACY phase=stale-rejected symbol=fast_mix calls=2 fallbacks=0 epoch=1 provider=29
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1380,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1380,field,symbol,fast_mix
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1380,field,calls,2
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1380,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1380,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1380,field,provider,29
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1381,observation,text,LK_LEGACY phase=stale-rejected symbol=irq_fpu_usable calls=1 fallbacks=0 epoch=1 provider=31
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1381,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1381,field,symbol,irq_fpu_usable
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1381,field,calls,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1381,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1381,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1381,field,provider,31
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1382,observation,text,LK_LEGACY phase=stale-rejected symbol=is_mergeable_anon_vma calls=0 fallbacks=0 epoch=0 provider=0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1382,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1382,field,symbol,is_mergeable_anon_vma
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1382,field,calls,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1382,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1382,field,epoch,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1382,field,provider,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1383,observation,text,LK_LEGACY phase=stale-rejected symbol=is_valid_gup_args calls=12 fallbacks=0 epoch=1 provider=35
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1383,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1383,field,symbol,is_valid_gup_args
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1383,field,calls,12
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1383,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1383,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1383,field,provider,35
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1384,observation,text,LK_LEGACY phase=stale-rejected symbol=kernfs_active calls=20 fallbacks=0 epoch=1 provider=37
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1384,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1384,field,symbol,kernfs_active
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1384,field,calls,20
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1384,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1384,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1384,field,provider,37
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1385,observation,text,LK_LEGACY phase=stale-rejected symbol=ksoftirqd_should_run calls=4 fallbacks=0 epoch=1 provider=39
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1385,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1385,field,symbol,ksoftirqd_should_run
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1385,field,calls,4
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1385,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1385,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1385,field,provider,39
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1386,observation,text,LK_LEGACY phase=stale-rejected symbol=rcu_is_cpu_rrupt_from_idle calls=432 fallbacks=0 epoch=1 provider=41
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1386,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1386,field,symbol,rcu_is_cpu_rrupt_from_idle
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1386,field,calls,432
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1386,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1386,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1386,field,provider,41
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1387,observation,text,LK_LEGACY phase=stale-rejected symbol=rw_verify_area calls=56 fallbacks=0 epoch=1 provider=43
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1387,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1387,field,symbol,rw_verify_area
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1387,field,calls,56
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1387,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1387,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1387,field,provider,43
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1388,observation,text,LK_LEGACY phase=stale-rejected symbol=set_normalized_timespec64 calls=6 fallbacks=0 epoch=1 provider=45
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1388,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1388,field,symbol,set_normalized_timespec64
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1388,field,calls,6
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1388,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1388,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1388,field,provider,45
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1389,observation,text,LK_LEGACY phase=stale-rejected symbol=shmem_file_open calls=5 fallbacks=0 epoch=1 provider=47
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1389,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1389,field,symbol,shmem_file_open
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1389,field,calls,5
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1389,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1389,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1389,field,provider,47
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1390,observation,text,LK_LEGACY phase=stale-rejected symbol=sigaction_compat_abi calls=13 fallbacks=0 epoch=1 provider=49
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1390,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1390,field,symbol,sigaction_compat_abi
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1390,field,calls,13
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1390,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1390,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1390,field,provider,49
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1391,observation,text,LK_LEGACY phase=stale-rejected symbol=timestamp_truncate calls=47 fallbacks=0 epoch=1 provider=51
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1391,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1391,field,symbol,timestamp_truncate
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1391,field,calls,47
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1391,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1391,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1391,field,provider,51
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1392,observation,text,LK_OUTPUT phase=stale-rejected native=32 composed=32 equal=1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1392,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1392,field,native,32
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1392,field,composed,32
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1392,field,equal,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1395,observation,text,LK_PHASE phase=stale-rejected programs=25 admitted_members=25 substituted=25 exercised=23 calls=836 fallbacks=0 native_imports=0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1395,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1395,field,programs,25
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1395,field,admitted_members,25
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1395,field,substituted,25
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1395,field,exercised,23
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1395,field,calls,836
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1395,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1395,field,native_imports,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1496,observation,text,stack depth 0+0+0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1497,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1703,observation,text,stack depth 0+0+0+0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1704,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1752,observation,text,LK_EPOCH_PASS importer_routes_reloaded=0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1752,field,importer_routes_reloaded,0
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,rows,6
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,columns.length,4
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,columns[0],function
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,columns[1],entry_programs
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,columns[2],entry_users
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,columns[3],policy
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,schema_known,true
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows.length,6
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[0].length,4
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[0][0],ebpfos_function_output
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[0][1],2
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[0][2],"lk_inode_just_drop_entry,lk_tracefs_d_revalidate_entry"
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[0][3],static
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[1].length,4
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[1][0],inode_just_drop
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[1][1],1
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[1][2],lk_inode_just_drop_entry
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[1][3],global
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[2].length,4
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[2][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[2][1],1
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[2][2],lk_inode_just_drop_entry
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[2][3],global
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[3].length,4
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[3][0],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[3][1],1
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[3][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[3][3],static
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[4].length,4
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[4][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[4][1],1
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[4][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[4][3],global
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[5].length,4
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[5][0],tracefs_d_revalidate
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[5][1],1
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[5][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,small_rows[5][3],static
+lk-l1-components-20261004/policy-manifest-build/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+lk-l1-components-20261004/policy-manifest-build/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/route/component.bc -o /workspaces/repository/results/lk-l1-components-20261004/policy-manifest-build/component.o
+lk-l1-components-20261004/policy-manifest-build/codegen.log,4,field,mtriple,bpf
+lk-l1-components-20261004/policy-manifest-build/codegen.log,4,field,mcpu,v3
+lk-l1-components-20261004/policy-manifest-build/codegen.log,4,field,filetype,obj
+lk-l1-components-20261004/policy-manifest-build/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/lk-component-linker/route/component.bc'.
+lk-l1-components-20261004/policy-manifest-build/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@inode_just_drop'
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,rows,2
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,columns.length,3
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,columns[0],symbol
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,columns[1],entry
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,columns[2],policy
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,schema_known,true
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,small_rows.length,2
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,small_rows[0].length,3
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,small_rows[0][0],inode_just_drop
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,small_rows[0][1],lk_inode_just_drop_entry
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,small_rows[0][2],global
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,small_rows[1].length,3
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,small_rows[1][0],tracefs_d_revalidate
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,small_rows[1][1],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-manifest-build/entries.tsv,0,json,small_rows[1][2],static
+lk-l1-components-20261004/policy-manifest-build/source-calls.tsv,0,json,rows,0
+lk-l1-components-20261004/policy-manifest-build/source-calls.tsv,0,json,columns.length,3
+lk-l1-components-20261004/policy-manifest-build/source-calls.tsv,0,json,columns[0],caller
+lk-l1-components-20261004/policy-manifest-build/source-calls.tsv,0,json,columns[1],callee
+lk-l1-components-20261004/policy-manifest-build/source-calls.tsv,0,json,columns[2],kind
+lk-l1-components-20261004/policy-manifest-build/source-calls.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/policy-manifest-build/source-calls.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/policy-manifest-build/source-calls.tsv,0,json,schema_known,true
+lk-l1-components-20261004/policy-manifest-build/source-calls.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/policy-manifest-build/source-calls.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/policy-manifest-build/source-calls.tsv,0,json,small_rows.length,0
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,id,struct:super_block
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,ownership,shared_or_unresolved
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,candidate_members,91
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,selected_members.length,2
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,selected_members[0],inode_just_drop
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,selected_members[1],tracefs_d_revalidate
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,complete_candidate,false
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,exports.length,2
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,exports[0].btf.length,1
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,exports[0].btf[0].btf_id,37007
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct inode)""]]"
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,exports[0].btf[0].type_versions.inode,0f58fe9ead42fd85c7da0f0bd971e86a2ae931fe0b77ed7c6bddc8329f57c6ec
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,exports[0].ir_signature,i32 (ptr)
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,exports[0].symbol,inode_just_drop
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,exports[1].btf.length,1
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,exports[1].btf[0].btf_id,47414
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,exports[1].btf[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct inode)"",""ptr(const (anon)(struct qstr))"",""ptr(struct dentry)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,exports[1].btf[0].type_versions.dentry,2696714ce200e37a375848aa78c7297cf64e6ad5a99a0311f1197c1976232986
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,exports[1].btf[0].type_versions.inode,0f58fe9ead42fd85c7da0f0bd971e86a2ae931fe0b77ed7c6bddc8329f57c6ec
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,exports[1].btf[0].type_versions.qstr,25a145ee273b39ed03b2e7374b597667fe22311fa9199509c32d8ece29c26b9e
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,exports[1].ir_signature,"i32 (ptr, ptr, ptr, i32)"
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,exports[1].symbol,tracefs_d_revalidate
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,owned_type_version,f2b9a15f157a4d7d5f18eed46fa01748f5365fc6fd446b3809e236ac871b9e82
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.address_space,ba1e7cd1ada476a97bcdaa60fd06ec18523d8b9aff4f6f142e2dd436b9496afc
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.anon.88.18593,null
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.bpf_event_entry,379a856f7e779ad8885b3194b657255de510d0d084ab770047bd4192a2a15560
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.bpf_mount_opts,8e96cd5e74e726585b43413e146e022038ab571914e0efc519e7df7cdcd3d85a
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.cred,f511236d01285487b2abd7b84f20b60c6a474ae85c4bbbd022b3549096ea79b4
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.dentry,2696714ce200e37a375848aa78c7297cf64e6ad5a99a0311f1197c1976232986
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.ebpfos_executor_root_lease,3245f5805d2faee61054b031ac402fed037c4f4f72961627bc55513cf1220429
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.eventfs_inode,66987ca7df368a46c47c15f658a8fae0062aa5d880779721e9bf28d9d6df601e
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.file_system_type,066f47f8d87628db640e595c930e6b1f0c1556dc790d655afd107c6887197f1f
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.fs_context,b63b9780fa67e301a588eadb54b949cdf616590a10d496767cce105040d3c822
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.fserror_event,7ef6196861f6f2874b560a074c0678b591ee9b5d592e981690f0a0e21ad9e719
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.inode,0f58fe9ead42fd85c7da0f0bd971e86a2ae931fe0b77ed7c6bddc8329f57c6ec
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.kernfs_node,ff3813923a64809e61cf5347abdaf8feb6a5d4a4fbd63e8f62628ed8bff53dc3
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.kernfs_root,18fd16bdff5a273f0c8960a0f7b7e4b3682051b8e4ae74fe48f45c7613b3089d
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.list_head,6475eaae3cb815a5fe0a02935fde685cd83169ac684d2830ecdd165f8931382c
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.mount,11a9588efdf8eff6694690b59313401d8f5945611b47ea2969347b07c11920f7
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.ns_common,b8983c490f91bacc538127d5482408fe850acd3eca79e556f4286e17a0d239a0
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.obs_kernel_param,9dd16aa59b5943e95621543e3a17c158287146345135f2653f043a1a254cca09
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.proc_fs_info,427fb6c80218a021ec3b0889f4ebae1c8a00e34be8f90ffbcd6017598a12fb4c
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.pseudo_fs_context,2c1c03efca6f2c5f8d4842906fe5bb192461e1494e20829f21b47d2dae335953
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.pts_fs_info,f6169c6577f2e5baf819850ae35612ae8b3978a81707dc628404c1dba269d13b
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.shmem_options,6286714802b15a561fab70c93b32d138d975b79f2177caddbb4622b6ac1d993c
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.shmem_sb_info,29a0c3d4834a50d654b7380e62f94336860ef5d00499088b46c0ded010f96783
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.super_block,f2b9a15f157a4d7d5f18eed46fa01748f5365fc6fd446b3809e236ac871b9e82
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.super_operations,aaa30c3cce28d3d48a7734639864d445149b14ee2ecb84b1e518e739140199ca
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.task_struct,c828c990ff65e579d38a4da3d7880de4a73a7feb9f5792537125af82b44ee610
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.tracefs_fs_info,eea6c29809cdb8b56672ed8da87f0f8bdb81095f4ceb0719c44c8660083a9c16
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.tracefs_inode,00041cbd5b74ff9b179a8b3ef5632932429c79f46f32a418e73814c2fccdfc47
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.vfsmount,f9417ba64df8807171ac7eed5c2e9d5df8511eac8972a5a7822dbd7d34793f24
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.vm_special_mapping,3c17b32b893e4835f15cc3bd56f7acf10738d7e972cd317f4333bd8b0adfa3d0
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,read_type_versions.x86_guest,0828edbf97d280c21e4815a8c22c55800bc5d128c5942732a49b21afa28b8c45
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.bpf_event_entry,379a856f7e779ad8885b3194b657255de510d0d084ab770047bd4192a2a15560
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.dentry,2696714ce200e37a375848aa78c7297cf64e6ad5a99a0311f1197c1976232986
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.ebpfos_executor_root_lease,3245f5805d2faee61054b031ac402fed037c4f4f72961627bc55513cf1220429
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.file_system_type,066f47f8d87628db640e595c930e6b1f0c1556dc790d655afd107c6887197f1f
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.fs_context,b63b9780fa67e301a588eadb54b949cdf616590a10d496767cce105040d3c822
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.fs_pin,35bf7e62772676186c980b6e82e65b238d1f9bc75dbf8c8f9ca9b171e3d02684
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.fserror_event,7ef6196861f6f2874b560a074c0678b591ee9b5d592e981690f0a0e21ad9e719
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.inode,0f58fe9ead42fd85c7da0f0bd971e86a2ae931fe0b77ed7c6bddc8329f57c6ec
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.kernfs_root,18fd16bdff5a273f0c8960a0f7b7e4b3682051b8e4ae74fe48f45c7613b3089d
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.kstatfs,88f617e80918b5fa508b688bf6c2c1aa10f7f0e3c9d7838baf209bd105851b6e
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.list_head,6475eaae3cb815a5fe0a02935fde685cd83169ac684d2830ecdd165f8931382c
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.list_lru_one,7200ebe1625bf72d7b14d9b3ac61df4d29ec587502c2872de9fcd5c176ad72a0
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.mount,11a9588efdf8eff6694690b59313401d8f5945611b47ea2969347b07c11920f7
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.proc_inode,8e7d0ac92d09807e78bf677cebba6e7192a8e52faeab49b9600974a99ca4d4be
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.pts_fs_info,f6169c6577f2e5baf819850ae35612ae8b3978a81707dc628404c1dba269d13b
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.qstr,25a145ee273b39ed03b2e7374b597667fe22311fa9199509c32d8ece29c26b9e
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.shmem_options,6286714802b15a561fab70c93b32d138d975b79f2177caddbb4622b6ac1d993c
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.shmem_sb_info,29a0c3d4834a50d654b7380e62f94336860ef5d00499088b46c0ded010f96783
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.shrinker,dd98d9542de4d2a2f124c06ce719cbc492d8ead5520ee2394041e08e0f1f5590
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.super_block,f2b9a15f157a4d7d5f18eed46fa01748f5365fc6fd446b3809e236ac871b9e82
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.task_struct,c828c990ff65e579d38a4da3d7880de4a73a7feb9f5792537125af82b44ee610
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.tracefs_inode,00041cbd5b74ff9b179a8b3ef5632932429c79f46f32a418e73814c2fccdfc47
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.wait_bit_queue_entry,59db25413210066e01a8235b1278cfa80cff94b3b5cc2ff43a76c7e63537de3f
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.wb_completion,87105413b02159ab0934ac2ee02d28f825c30fde2a17a277df4915f575b6de85
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.wb_writeback_work,e193b5e8fe93fb400419ac0fda3f3c5e987eaf759f36a6878ff03b4405974bdc
+lk-l1-components-20261004/policy-manifest-build/component-contract.json,0,json,write_type_versions.work_struct,cd26a9085a4b042d9f62453d36ca803b13d8014f93b159e07b0602087bc0a63b
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,rows,7
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,columns.length,3
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,columns[0],caller
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,columns[1],callee
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,columns[2],kind
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,schema_known,true
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,counts.kind.compiled_direct,5
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,counts.kind.import_boundary,2
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows.length,7
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[0].length,3
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[0][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[0][1],inode_just_drop
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[1].length,3
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[1][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[1][1],ebpfos_function_output
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[2].length,3
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[2][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[2][1],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[3].length,3
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[3][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[3][1],tracefs_d_revalidate
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[4].length,3
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[4][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[4][1],ebpfos_function_output
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[5].length,3
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[5][0],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[5][1],bpf_ebpfos_function_arg_shared_862c2266d38b_2
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[5][2],import_boundary
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[6].length,3
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[6][0],ebpfos_function_output
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[6][1],bpf_ebpfos_function_output
+lk-l1-components-20261004/policy-manifest-build/calls.tsv,0,json,small_rows[6][2],import_boundary
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,rows,6
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,columns.length,4
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,columns[0],function
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,columns[1],entry_programs
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,columns[2],entry_users
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,columns[3],policy
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows.length,6
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[0].length,4
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[0][0],ebpfos_function_output
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[0][1],2
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[0][2],"lk_inode_just_drop_entry,lk_tracefs_d_revalidate_entry"
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[0][3],static
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[1].length,4
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[1][0],inode_just_drop
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[1][1],1
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[1][2],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[1][3],static
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[2].length,4
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[2][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[2][1],1
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[2][2],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[2][3],global
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[3].length,4
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[3][0],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[3][1],1
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[3][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[3][3],static
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[4].length,4
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[4][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[4][1],1
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[4][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[4][3],global
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[5].length,4
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[5][0],tracefs_d_revalidate
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[5][1],1
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[5][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-static/layout.tsv,0,json,small_rows[5][3],static
+lk-l1-components-20261004/superblock-static/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+lk-l1-components-20261004/superblock-static/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/route/component.bc -o /workspaces/repository/results/lk-l1-components-20261004/superblock-static/component.o
+lk-l1-components-20261004/superblock-static/codegen.log,4,field,mtriple,bpf
+lk-l1-components-20261004/superblock-static/codegen.log,4,field,mcpu,v3
+lk-l1-components-20261004/superblock-static/codegen.log,4,field,filetype,obj
+lk-l1-components-20261004/superblock-static/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/lk-component-linker/route/component.bc'.
+lk-l1-components-20261004/superblock-static/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@inode_just_drop'
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,rows,2
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,columns.length,3
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,columns[0],symbol
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,columns[1],entry
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,columns[2],policy
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,small_rows.length,2
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,small_rows[0].length,3
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,small_rows[0][0],inode_just_drop
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,small_rows[0][1],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,small_rows[0][2],static
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,small_rows[1].length,3
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,small_rows[1][0],tracefs_d_revalidate
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,small_rows[1][1],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-static/entries.tsv,0,json,small_rows[1][2],static
+lk-l1-components-20261004/superblock-static/source-calls.tsv,0,json,rows,0
+lk-l1-components-20261004/superblock-static/source-calls.tsv,0,json,columns.length,3
+lk-l1-components-20261004/superblock-static/source-calls.tsv,0,json,columns[0],caller
+lk-l1-components-20261004/superblock-static/source-calls.tsv,0,json,columns[1],callee
+lk-l1-components-20261004/superblock-static/source-calls.tsv,0,json,columns[2],kind
+lk-l1-components-20261004/superblock-static/source-calls.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-static/source-calls.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-static/source-calls.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-static/source-calls.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-static/source-calls.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-static/source-calls.tsv,0,json,small_rows.length,0
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,rows,7
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,columns.length,3
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,columns[0],caller
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,columns[1],callee
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,columns[2],kind
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,counts.kind.compiled_direct,5
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,counts.kind.import_boundary,2
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows.length,7
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[0].length,3
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[0][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[0][1],inode_just_drop
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[1].length,3
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[1][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[1][1],ebpfos_function_output
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[2].length,3
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[2][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[2][1],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[3].length,3
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[3][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[3][1],tracefs_d_revalidate
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[4].length,3
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[4][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[4][1],ebpfos_function_output
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[5].length,3
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[5][0],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[5][1],bpf_ebpfos_function_arg_shared_862c2266d38b_2
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[5][2],import_boundary
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[6].length,3
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[6][0],ebpfos_function_output
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[6][1],bpf_ebpfos_function_output
+lk-l1-components-20261004/superblock-static/calls.tsv,0,json,small_rows[6][2],import_boundary
+lk-l1-components-20261004/superblock-mixed-kvm-run.log,1,observation,text,LK_BUNDLE_KVM_PASS /workspaces/repository/results/lk-l1-components-20261004/superblock-mixed-kvm
+lk-l1-components-20261004/superblock-visible-global-kvm/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-l1-components-20261004/superblock-visible-global-kvm/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-l1-components-20261004/superblock-visible-global-kvm/console.log,16,observation,text,libbpf: prog 'lk_tracefs_d_revalidate_entry': BPF program load failed: -EINVAL
+lk-l1-components-20261004/superblock-visible-global-kvm/console.log,17,observation,text,libbpf: prog 'lk_tracefs_d_revalidate_entry': failed to load: -EINVAL
+lk-l1-components-20261004/superblock-visible-global-kvm/console.log,18,observation,text,libbpf: failed to load object '/component.o'
+lk-l1-components-20261004/superblock-visible-global-kvm/console.log,117,observation,text,stack depth 0+0+0
+lk-l1-components-20261004/superblock-visible-global-kvm/console.log,118,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-l1-components-20261004/superblock-visible-global-kvm/console.log,262,observation,text,Caller passes invalid args into func#2 ('tracefs_d_revalidate')
+lk-l1-components-20261004/superblock-visible-global-kvm/console.log,264,observation,text,stack depth 0+0+0+0
+lk-l1-components-20261004/superblock-visible-global-kvm/console.log,265,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,rows,6
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,columns.length,4
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,columns[0],function
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,columns[1],entry_programs
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,columns[2],entry_users
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,columns[3],policy
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows.length,6
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[0].length,4
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[0][0],ebpfos_function_output
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[0][1],2
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[0][2],"lk_inode_just_drop_entry,lk_tracefs_d_revalidate_entry"
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[0][3],static
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[1].length,4
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[1][0],inode_just_drop
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[1][1],1
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[1][2],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[1][3],global
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[2].length,4
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[2][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[2][1],1
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[2][2],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[2][3],global
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[3].length,4
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[3][0],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[3][1],1
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[3][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[3][3],static
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[4].length,4
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[4][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[4][1],1
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[4][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[4][3],global
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[5].length,4
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[5][0],tracefs_d_revalidate
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[5][1],1
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[5][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-visible-global/layout.tsv,0,json,small_rows[5][3],global
+lk-l1-components-20261004/superblock-visible-global/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+lk-l1-components-20261004/superblock-visible-global/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/route/component.bc -o /workspaces/repository/results/lk-l1-components-20261004/superblock-visible-global/component.o
+lk-l1-components-20261004/superblock-visible-global/codegen.log,4,field,mtriple,bpf
+lk-l1-components-20261004/superblock-visible-global/codegen.log,4,field,mcpu,v3
+lk-l1-components-20261004/superblock-visible-global/codegen.log,4,field,filetype,obj
+lk-l1-components-20261004/superblock-visible-global/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/lk-component-linker/route/component.bc'.
+lk-l1-components-20261004/superblock-visible-global/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@inode_just_drop'
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,rows,2
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,columns.length,3
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,columns[0],symbol
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,columns[1],entry
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,columns[2],policy
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,small_rows.length,2
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,small_rows[0].length,3
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,small_rows[0][0],inode_just_drop
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,small_rows[0][1],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,small_rows[0][2],global
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,small_rows[1].length,3
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,small_rows[1][0],tracefs_d_revalidate
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,small_rows[1][1],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-visible-global/entries.tsv,0,json,small_rows[1][2],global
+lk-l1-components-20261004/superblock-visible-global/source-calls.tsv,0,json,rows,0
+lk-l1-components-20261004/superblock-visible-global/source-calls.tsv,0,json,columns.length,3
+lk-l1-components-20261004/superblock-visible-global/source-calls.tsv,0,json,columns[0],caller
+lk-l1-components-20261004/superblock-visible-global/source-calls.tsv,0,json,columns[1],callee
+lk-l1-components-20261004/superblock-visible-global/source-calls.tsv,0,json,columns[2],kind
+lk-l1-components-20261004/superblock-visible-global/source-calls.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-visible-global/source-calls.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-visible-global/source-calls.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-visible-global/source-calls.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-visible-global/source-calls.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-visible-global/source-calls.tsv,0,json,small_rows.length,0
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,rows,7
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,columns.length,3
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,columns[0],caller
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,columns[1],callee
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,columns[2],kind
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,counts.kind.compiled_direct,5
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,counts.kind.import_boundary,2
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows.length,7
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[0].length,3
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[0][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[0][1],inode_just_drop
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[1].length,3
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[1][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[1][1],ebpfos_function_output
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[2].length,3
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[2][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[2][1],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[3].length,3
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[3][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[3][1],tracefs_d_revalidate
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[4].length,3
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[4][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[4][1],ebpfos_function_output
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[5].length,3
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[5][0],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[5][1],bpf_ebpfos_function_arg_shared_862c2266d38b_2
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[5][2],import_boundary
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[6].length,3
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[6][0],ebpfos_function_output
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[6][1],bpf_ebpfos_function_output
+lk-l1-components-20261004/superblock-visible-global/calls.tsv,0,json,small_rows[6][2],import_boundary
+lk-l1-components-20261004/host-tests.log,1,observation,text,LK_LINK_HOST_PASS
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,rows,6
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,columns.length,4
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,columns[0],function
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,columns[1],entry_programs
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,columns[2],entry_users
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,columns[3],policy
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows.length,6
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[0].length,4
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[0][0],ebpfos_function_output
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[0][1],2
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[0][2],"lk_inode_just_drop_entry,lk_tracefs_d_revalidate_entry"
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[0][3],static
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[1].length,4
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[1][0],inode_just_drop
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[1][1],1
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[1][2],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[1][3],global
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[2].length,4
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[2][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[2][1],1
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[2][2],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[2][3],global
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[3].length,4
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[3][0],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[3][1],1
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[3][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[3][3],static
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[4].length,4
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[4][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[4][1],1
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[4][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[4][3],global
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[5].length,4
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[5][0],tracefs_d_revalidate
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[5][1],1
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[5][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-global/layout.tsv,0,json,small_rows[5][3],global
+lk-l1-components-20261004/superblock-global/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+lk-l1-components-20261004/superblock-global/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/route/component.bc -o /workspaces/repository/results/lk-l1-components-20261004/superblock-global/component.o
+lk-l1-components-20261004/superblock-global/codegen.log,4,field,mtriple,bpf
+lk-l1-components-20261004/superblock-global/codegen.log,4,field,mcpu,v3
+lk-l1-components-20261004/superblock-global/codegen.log,4,field,filetype,obj
+lk-l1-components-20261004/superblock-global/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/lk-component-linker/route/component.bc'.
+lk-l1-components-20261004/superblock-global/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@inode_just_drop'
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,rows,2
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,columns.length,3
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,columns[0],symbol
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,columns[1],entry
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,columns[2],policy
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,small_rows.length,2
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,small_rows[0].length,3
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,small_rows[0][0],inode_just_drop
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,small_rows[0][1],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,small_rows[0][2],global
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,small_rows[1].length,3
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,small_rows[1][0],tracefs_d_revalidate
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,small_rows[1][1],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-global/entries.tsv,0,json,small_rows[1][2],global
+lk-l1-components-20261004/superblock-global/source-calls.tsv,0,json,rows,0
+lk-l1-components-20261004/superblock-global/source-calls.tsv,0,json,columns.length,3
+lk-l1-components-20261004/superblock-global/source-calls.tsv,0,json,columns[0],caller
+lk-l1-components-20261004/superblock-global/source-calls.tsv,0,json,columns[1],callee
+lk-l1-components-20261004/superblock-global/source-calls.tsv,0,json,columns[2],kind
+lk-l1-components-20261004/superblock-global/source-calls.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-global/source-calls.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-global/source-calls.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-global/source-calls.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-global/source-calls.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-global/source-calls.tsv,0,json,small_rows.length,0
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,rows,7
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,columns.length,3
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,columns[0],caller
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,columns[1],callee
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,columns[2],kind
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,counts.kind.compiled_direct,5
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,counts.kind.import_boundary,2
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows.length,7
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[0].length,3
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[0][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[0][1],inode_just_drop
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[1].length,3
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[1][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[1][1],ebpfos_function_output
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[2].length,3
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[2][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[2][1],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[3].length,3
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[3][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[3][1],tracefs_d_revalidate
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[4].length,3
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[4][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[4][1],ebpfos_function_output
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[5].length,3
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[5][0],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[5][1],bpf_ebpfos_function_arg_shared_862c2266d38b_2
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[5][2],import_boundary
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[6].length,3
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[6][0],ebpfos_function_output
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[6][1],bpf_ebpfos_function_output
+lk-l1-components-20261004/superblock-global/calls.tsv,0,json,small_rows[6][2],import_boundary
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,rows,6
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,columns.length,4
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,columns[0],function
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,columns[1],entry_programs
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,columns[2],entry_users
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,columns[3],policy
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows.length,6
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[0].length,4
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[0][0],ebpfos_function_output
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[0][1],2
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[0][2],"lk_inode_just_drop_entry,lk_tracefs_d_revalidate_entry"
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[0][3],static
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[1].length,4
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[1][0],inode_just_drop
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[1][1],1
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[1][2],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[1][3],global
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[2].length,4
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[2][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[2][1],1
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[2][2],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[2][3],global
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[3].length,4
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[3][0],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[3][1],1
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[3][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[3][3],static
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[4].length,4
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[4][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[4][1],1
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[4][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[4][3],global
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[5].length,4
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[5][0],tracefs_d_revalidate
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[5][1],1
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[5][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-policy/layout.tsv,0,json,small_rows[5][3],static
+lk-l1-components-20261004/superblock-policy/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+lk-l1-components-20261004/superblock-policy/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/route/component.bc -o /workspaces/repository/results/lk-l1-components-20261004/superblock-policy/component.o
+lk-l1-components-20261004/superblock-policy/codegen.log,4,field,mtriple,bpf
+lk-l1-components-20261004/superblock-policy/codegen.log,4,field,mcpu,v3
+lk-l1-components-20261004/superblock-policy/codegen.log,4,field,filetype,obj
+lk-l1-components-20261004/superblock-policy/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/lk-component-linker/route/component.bc'.
+lk-l1-components-20261004/superblock-policy/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@inode_just_drop'
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,rows,2
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,columns.length,3
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,columns[0],symbol
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,columns[1],entry
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,columns[2],policy
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,small_rows.length,2
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,small_rows[0].length,3
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,small_rows[0][0],inode_just_drop
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,small_rows[0][1],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,small_rows[0][2],global
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,small_rows[1].length,3
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,small_rows[1][0],tracefs_d_revalidate
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,small_rows[1][1],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-policy/entries.tsv,0,json,small_rows[1][2],static
+lk-l1-components-20261004/superblock-policy/source-calls.tsv,0,json,rows,0
+lk-l1-components-20261004/superblock-policy/source-calls.tsv,0,json,columns.length,3
+lk-l1-components-20261004/superblock-policy/source-calls.tsv,0,json,columns[0],caller
+lk-l1-components-20261004/superblock-policy/source-calls.tsv,0,json,columns[1],callee
+lk-l1-components-20261004/superblock-policy/source-calls.tsv,0,json,columns[2],kind
+lk-l1-components-20261004/superblock-policy/source-calls.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-policy/source-calls.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-policy/source-calls.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-policy/source-calls.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-policy/source-calls.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-policy/source-calls.tsv,0,json,small_rows.length,0
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,rows,7
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,columns.length,3
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,columns[0],caller
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,columns[1],callee
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,columns[2],kind
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,schema_known,true
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,counts.kind.compiled_direct,5
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,counts.kind.import_boundary,2
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows.length,7
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[0].length,3
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[0][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[0][1],inode_just_drop
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[1].length,3
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[1][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[1][1],ebpfos_function_output
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[2].length,3
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[2][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[2][1],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[3].length,3
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[3][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[3][1],tracefs_d_revalidate
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[4].length,3
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[4][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[4][1],ebpfos_function_output
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[5].length,3
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[5][0],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[5][1],bpf_ebpfos_function_arg_shared_862c2266d38b_2
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[5][2],import_boundary
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[6].length,3
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[6][0],ebpfos_function_output
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[6][1],bpf_ebpfos_function_output
+lk-l1-components-20261004/superblock-policy/calls.tsv,0,json,small_rows[6][2],import_boundary
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,rows,6
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,columns.length,4
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,columns[0],function
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,columns[1],entry_programs
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,columns[2],entry_users
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,columns[3],policy
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,schema_known,true
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows.length,6
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[0].length,4
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[0][0],ebpfos_function_output
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[0][1],2
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[0][2],"lk_inode_just_drop_entry,lk_tracefs_d_revalidate_entry"
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[0][3],static
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[1].length,4
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[1][0],inode_just_drop
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[1][1],1
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[1][2],lk_inode_just_drop_entry
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[1][3],global
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[2].length,4
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[2][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[2][1],1
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[2][2],lk_inode_just_drop_entry
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[2][3],global
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[3].length,4
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[3][0],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[3][1],1
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[3][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[3][3],static
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[4].length,4
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[4][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[4][1],1
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[4][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[4][3],global
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[5].length,4
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[5][0],tracefs_d_revalidate
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[5][1],1
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[5][2],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-final-build/layout.tsv,0,json,small_rows[5][3],static
+lk-l1-components-20261004/policy-final-build/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+lk-l1-components-20261004/policy-final-build/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/route/component.bc -o /workspaces/repository/results/lk-l1-components-20261004/policy-final-build/component.o
+lk-l1-components-20261004/policy-final-build/codegen.log,4,field,mtriple,bpf
+lk-l1-components-20261004/policy-final-build/codegen.log,4,field,mcpu,v3
+lk-l1-components-20261004/policy-final-build/codegen.log,4,field,filetype,obj
+lk-l1-components-20261004/policy-final-build/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/lk-component-linker/route/component.bc'.
+lk-l1-components-20261004/policy-final-build/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@inode_just_drop'
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,rows,2
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,columns.length,3
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,columns[0],symbol
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,columns[1],entry
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,columns[2],policy
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,schema_known,true
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,small_rows.length,2
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,small_rows[0].length,3
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,small_rows[0][0],inode_just_drop
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,small_rows[0][1],lk_inode_just_drop_entry
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,small_rows[0][2],global
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,small_rows[1].length,3
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,small_rows[1][0],tracefs_d_revalidate
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,small_rows[1][1],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-final-build/entries.tsv,0,json,small_rows[1][2],static
+lk-l1-components-20261004/policy-final-build/source-calls.tsv,0,json,rows,0
+lk-l1-components-20261004/policy-final-build/source-calls.tsv,0,json,columns.length,3
+lk-l1-components-20261004/policy-final-build/source-calls.tsv,0,json,columns[0],caller
+lk-l1-components-20261004/policy-final-build/source-calls.tsv,0,json,columns[1],callee
+lk-l1-components-20261004/policy-final-build/source-calls.tsv,0,json,columns[2],kind
+lk-l1-components-20261004/policy-final-build/source-calls.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/policy-final-build/source-calls.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/policy-final-build/source-calls.tsv,0,json,schema_known,true
+lk-l1-components-20261004/policy-final-build/source-calls.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/policy-final-build/source-calls.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/policy-final-build/source-calls.tsv,0,json,small_rows.length,0
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,rows,7
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,columns.length,3
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,columns[0],caller
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,columns[1],callee
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,columns[2],kind
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,malformed_rows,0
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,header_recognized,true
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,schema_known,true
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,schema_source,named header
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,counts.kind.compiled_direct,5
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,counts.kind.import_boundary,2
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,outcomes.length,0
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows.length,7
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[0].length,3
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[0][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[0][1],inode_just_drop
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[1].length,3
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[1][0],lk_inode_just_drop_entry
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[1][1],ebpfos_function_output
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[2].length,3
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[2][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[2][1],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[3].length,3
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[3][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[3][1],tracefs_d_revalidate
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[4].length,3
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[4][0],lk_tracefs_d_revalidate_entry
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[4][1],ebpfos_function_output
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[5].length,3
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[5][0],lk_tracefs_d_revalidate_arg_2
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[5][1],bpf_ebpfos_function_arg_shared_862c2266d38b_2
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[5][2],import_boundary
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[6].length,3
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[6][0],ebpfos_function_output
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[6][1],bpf_ebpfos_function_output
+lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[6][2],import_boundary
+lk-l1-components-20261004/policy-epochs-final/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-l1-components-20261004/policy-epochs-final/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-l1-components-20261004/policy-epochs-final/console.log,114,observation,text,stack depth 0+0+0
+lk-l1-components-20261004/policy-epochs-final/console.log,115,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-l1-components-20261004/policy-epochs-final/console.log,321,observation,text,stack depth 0+0+0+0
+lk-l1-components-20261004/policy-epochs-final/console.log,322,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/policy-epochs-final/console.log,353,observation,text,libbpf: BTF loading error: -EINVAL
+lk-l1-components-20261004/policy-epochs-final/console.log,428,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+lk-l1-components-20261004/policy-epochs-final/console.log,428,field,type_id,0
+lk-l1-components-20261004/policy-epochs-final/console.log,428,field,linkage,1
+lk-l1-components-20261004/policy-epochs-final/console.log,431,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+lk-l1-components-20261004/policy-epochs-final/console.log,482,observation,text,libbpf: BTF loading error: -EINVAL
+lk-l1-components-20261004/policy-epochs-final/console.log,548,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+lk-l1-components-20261004/policy-epochs-final/console.log,548,field,type_id,0
+lk-l1-components-20261004/policy-epochs-final/console.log,548,field,linkage,1
+lk-l1-components-20261004/policy-epochs-final/console.log,551,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+lk-l1-components-20261004/policy-epochs-final/console.log,592,observation,text,libbpf: BTF loading error: -EINVAL
+lk-l1-components-20261004/policy-epochs-final/console.log,634,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+lk-l1-components-20261004/policy-epochs-final/console.log,634,field,type_id,0
+lk-l1-components-20261004/policy-epochs-final/console.log,634,field,linkage,1
+lk-l1-components-20261004/policy-epochs-final/console.log,637,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+lk-l1-components-20261004/policy-epochs-final/console.log,787,observation,text,stack depth 0+0+0
+lk-l1-components-20261004/policy-epochs-final/console.log,788,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-l1-components-20261004/policy-epochs-final/console.log,994,observation,text,stack depth 0+0+0+0
+lk-l1-components-20261004/policy-epochs-final/console.log,995,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/policy-epochs-final/console.log,1146,observation,text,stack depth 0+0+0
+lk-l1-components-20261004/policy-epochs-final/console.log,1147,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-l1-components-20261004/policy-epochs-final/console.log,1353,observation,text,stack depth 0+0+0+0
+lk-l1-components-20261004/policy-epochs-final/console.log,1354,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/policy-epochs-final/console.log,1376,observation,text,LK_COMPOSED phase=stale-rejected symbol=inode_just_drop calls=4 fallbacks=0 epoch=2 provider=53
+lk-l1-components-20261004/policy-epochs-final/console.log,1376,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1376,field,symbol,inode_just_drop
+lk-l1-components-20261004/policy-epochs-final/console.log,1376,field,calls,4
+lk-l1-components-20261004/policy-epochs-final/console.log,1376,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1376,field,epoch,2
+lk-l1-components-20261004/policy-epochs-final/console.log,1376,field,provider,53
+lk-l1-components-20261004/policy-epochs-final/console.log,1377,observation,text,LK_COMPOSED phase=stale-rejected symbol=tracefs_d_revalidate calls=18 fallbacks=0 epoch=2 provider=54
+lk-l1-components-20261004/policy-epochs-final/console.log,1377,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1377,field,symbol,tracefs_d_revalidate
+lk-l1-components-20261004/policy-epochs-final/console.log,1377,field,calls,18
+lk-l1-components-20261004/policy-epochs-final/console.log,1377,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1377,field,epoch,2
+lk-l1-components-20261004/policy-epochs-final/console.log,1377,field,provider,54
+lk-l1-components-20261004/policy-epochs-final/console.log,1378,observation,text,LK_LEGACY phase=stale-rejected symbol=__accumulate_pelt_segments calls=16 fallbacks=0 epoch=1 provider=7
+lk-l1-components-20261004/policy-epochs-final/console.log,1378,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1378,field,symbol,__accumulate_pelt_segments
+lk-l1-components-20261004/policy-epochs-final/console.log,1378,field,calls,16
+lk-l1-components-20261004/policy-epochs-final/console.log,1378,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1378,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1378,field,provider,7
+lk-l1-components-20261004/policy-epochs-final/console.log,1379,observation,text,LK_LEGACY phase=stale-rejected symbol=__x64_sys_rseq calls=4 fallbacks=0 epoch=1 provider=9
+lk-l1-components-20261004/policy-epochs-final/console.log,1379,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1379,field,symbol,__x64_sys_rseq
+lk-l1-components-20261004/policy-epochs-final/console.log,1379,field,calls,4
+lk-l1-components-20261004/policy-epochs-final/console.log,1379,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1379,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1379,field,provider,9
+lk-l1-components-20261004/policy-epochs-final/console.log,1380,observation,text,LK_LEGACY phase=stale-rejected symbol=arch_cpu_idle_exit calls=116 fallbacks=0 epoch=1 provider=11
+lk-l1-components-20261004/policy-epochs-final/console.log,1380,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1380,field,symbol,arch_cpu_idle_exit
+lk-l1-components-20261004/policy-epochs-final/console.log,1380,field,calls,116
+lk-l1-components-20261004/policy-epochs-final/console.log,1380,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1380,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1380,field,provider,11
+lk-l1-components-20261004/policy-epochs-final/console.log,1381,observation,text,LK_LEGACY phase=stale-rejected symbol=bprm_stack_limits calls=4 fallbacks=0 epoch=1 provider=13
+lk-l1-components-20261004/policy-epochs-final/console.log,1381,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1381,field,symbol,bprm_stack_limits
+lk-l1-components-20261004/policy-epochs-final/console.log,1381,field,calls,4
+lk-l1-components-20261004/policy-epochs-final/console.log,1381,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1381,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1381,field,provider,13
+lk-l1-components-20261004/policy-epochs-final/console.log,1382,observation,text,LK_LEGACY phase=stale-rejected symbol=calc_wheel_index calls=12 fallbacks=0 epoch=1 provider=15
+lk-l1-components-20261004/policy-epochs-final/console.log,1382,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1382,field,symbol,calc_wheel_index
+lk-l1-components-20261004/policy-epochs-final/console.log,1382,field,calls,12
+lk-l1-components-20261004/policy-epochs-final/console.log,1382,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1382,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1382,field,provider,15
+lk-l1-components-20261004/policy-epochs-final/console.log,1383,observation,text,LK_LEGACY phase=stale-rejected symbol=can_vma_merge_left calls=30 fallbacks=0 epoch=1 provider=17
+lk-l1-components-20261004/policy-epochs-final/console.log,1383,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1383,field,symbol,can_vma_merge_left
+lk-l1-components-20261004/policy-epochs-final/console.log,1383,field,calls,30
+lk-l1-components-20261004/policy-epochs-final/console.log,1383,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1383,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1383,field,provider,17
+lk-l1-components-20261004/policy-epochs-final/console.log,1384,observation,text,LK_LEGACY phase=stale-rejected symbol=can_vma_merge_right calls=18 fallbacks=0 epoch=1 provider=19
+lk-l1-components-20261004/policy-epochs-final/console.log,1384,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1384,field,symbol,can_vma_merge_right
+lk-l1-components-20261004/policy-epochs-final/console.log,1384,field,calls,18
+lk-l1-components-20261004/policy-epochs-final/console.log,1384,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1384,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1384,field,provider,19
+lk-l1-components-20261004/policy-epochs-final/console.log,1385,observation,text,LK_LEGACY phase=stale-rejected symbol=choose_idle_cpu calls=20 fallbacks=0 epoch=1 provider=21
+lk-l1-components-20261004/policy-epochs-final/console.log,1385,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1385,field,symbol,choose_idle_cpu
+lk-l1-components-20261004/policy-epochs-final/console.log,1385,field,calls,20
+lk-l1-components-20261004/policy-epochs-final/console.log,1385,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1385,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1385,field,provider,21
+lk-l1-components-20261004/policy-epochs-final/console.log,1386,observation,text,LK_LEGACY phase=stale-rejected symbol=d_flags_for_inode calls=6 fallbacks=0 epoch=1 provider=23
+lk-l1-components-20261004/policy-epochs-final/console.log,1386,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1386,field,symbol,d_flags_for_inode
+lk-l1-components-20261004/policy-epochs-final/console.log,1386,field,calls,6
+lk-l1-components-20261004/policy-epochs-final/console.log,1386,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1386,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1386,field,provider,23
+lk-l1-components-20261004/policy-epochs-final/console.log,1387,observation,text,LK_LEGACY phase=stale-rejected symbol=d_op_flags calls=4 fallbacks=0 epoch=1 provider=25
+lk-l1-components-20261004/policy-epochs-final/console.log,1387,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1387,field,symbol,d_op_flags
+lk-l1-components-20261004/policy-epochs-final/console.log,1387,field,calls,4
+lk-l1-components-20261004/policy-epochs-final/console.log,1387,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1387,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1387,field,provider,25
+lk-l1-components-20261004/policy-epochs-final/console.log,1388,observation,text,LK_LEGACY phase=stale-rejected symbol=exact_match calls=0 fallbacks=0 epoch=0 provider=0
+lk-l1-components-20261004/policy-epochs-final/console.log,1388,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1388,field,symbol,exact_match
+lk-l1-components-20261004/policy-epochs-final/console.log,1388,field,calls,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1388,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1388,field,epoch,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1388,field,provider,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1389,observation,text,LK_LEGACY phase=stale-rejected symbol=fast_mix calls=2 fallbacks=0 epoch=1 provider=29
+lk-l1-components-20261004/policy-epochs-final/console.log,1389,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1389,field,symbol,fast_mix
+lk-l1-components-20261004/policy-epochs-final/console.log,1389,field,calls,2
+lk-l1-components-20261004/policy-epochs-final/console.log,1389,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1389,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1389,field,provider,29
+lk-l1-components-20261004/policy-epochs-final/console.log,1390,observation,text,LK_LEGACY phase=stale-rejected symbol=irq_fpu_usable calls=1 fallbacks=0 epoch=1 provider=31
+lk-l1-components-20261004/policy-epochs-final/console.log,1390,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1390,field,symbol,irq_fpu_usable
+lk-l1-components-20261004/policy-epochs-final/console.log,1390,field,calls,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1390,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1390,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1390,field,provider,31
+lk-l1-components-20261004/policy-epochs-final/console.log,1391,observation,text,LK_LEGACY phase=stale-rejected symbol=is_mergeable_anon_vma calls=0 fallbacks=0 epoch=0 provider=0
+lk-l1-components-20261004/policy-epochs-final/console.log,1391,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1391,field,symbol,is_mergeable_anon_vma
+lk-l1-components-20261004/policy-epochs-final/console.log,1391,field,calls,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1391,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1391,field,epoch,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1391,field,provider,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1392,observation,text,LK_LEGACY phase=stale-rejected symbol=is_valid_gup_args calls=12 fallbacks=0 epoch=1 provider=35
+lk-l1-components-20261004/policy-epochs-final/console.log,1392,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1392,field,symbol,is_valid_gup_args
+lk-l1-components-20261004/policy-epochs-final/console.log,1392,field,calls,12
+lk-l1-components-20261004/policy-epochs-final/console.log,1392,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1392,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1392,field,provider,35
+lk-l1-components-20261004/policy-epochs-final/console.log,1393,observation,text,LK_LEGACY phase=stale-rejected symbol=kernfs_active calls=20 fallbacks=0 epoch=1 provider=37
+lk-l1-components-20261004/policy-epochs-final/console.log,1393,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1393,field,symbol,kernfs_active
+lk-l1-components-20261004/policy-epochs-final/console.log,1393,field,calls,20
+lk-l1-components-20261004/policy-epochs-final/console.log,1393,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1393,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1393,field,provider,37
+lk-l1-components-20261004/policy-epochs-final/console.log,1394,observation,text,LK_LEGACY phase=stale-rejected symbol=ksoftirqd_should_run calls=4 fallbacks=0 epoch=1 provider=39
+lk-l1-components-20261004/policy-epochs-final/console.log,1394,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1394,field,symbol,ksoftirqd_should_run
+lk-l1-components-20261004/policy-epochs-final/console.log,1394,field,calls,4
+lk-l1-components-20261004/policy-epochs-final/console.log,1394,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1394,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1394,field,provider,39
+lk-l1-components-20261004/policy-epochs-final/console.log,1395,observation,text,LK_LEGACY phase=stale-rejected symbol=rcu_is_cpu_rrupt_from_idle calls=441 fallbacks=0 epoch=1 provider=41
+lk-l1-components-20261004/policy-epochs-final/console.log,1395,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1395,field,symbol,rcu_is_cpu_rrupt_from_idle
+lk-l1-components-20261004/policy-epochs-final/console.log,1395,field,calls,441
+lk-l1-components-20261004/policy-epochs-final/console.log,1395,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1395,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1395,field,provider,41
+lk-l1-components-20261004/policy-epochs-final/console.log,1396,observation,text,LK_LEGACY phase=stale-rejected symbol=rw_verify_area calls=56 fallbacks=0 epoch=1 provider=43
+lk-l1-components-20261004/policy-epochs-final/console.log,1396,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1396,field,symbol,rw_verify_area
+lk-l1-components-20261004/policy-epochs-final/console.log,1396,field,calls,56
+lk-l1-components-20261004/policy-epochs-final/console.log,1396,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1396,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1396,field,provider,43
+lk-l1-components-20261004/policy-epochs-final/console.log,1397,observation,text,LK_LEGACY phase=stale-rejected symbol=set_normalized_timespec64 calls=6 fallbacks=0 epoch=1 provider=45
+lk-l1-components-20261004/policy-epochs-final/console.log,1397,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1397,field,symbol,set_normalized_timespec64
+lk-l1-components-20261004/policy-epochs-final/console.log,1397,field,calls,6
+lk-l1-components-20261004/policy-epochs-final/console.log,1397,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1397,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1397,field,provider,45
+lk-l1-components-20261004/policy-epochs-final/console.log,1398,observation,text,LK_LEGACY phase=stale-rejected symbol=shmem_file_open calls=5 fallbacks=0 epoch=1 provider=47
+lk-l1-components-20261004/policy-epochs-final/console.log,1398,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1398,field,symbol,shmem_file_open
+lk-l1-components-20261004/policy-epochs-final/console.log,1398,field,calls,5
+lk-l1-components-20261004/policy-epochs-final/console.log,1398,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1398,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1398,field,provider,47
+lk-l1-components-20261004/policy-epochs-final/console.log,1399,observation,text,LK_LEGACY phase=stale-rejected symbol=sigaction_compat_abi calls=13 fallbacks=0 epoch=1 provider=49
+lk-l1-components-20261004/policy-epochs-final/console.log,1399,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1399,field,symbol,sigaction_compat_abi
+lk-l1-components-20261004/policy-epochs-final/console.log,1399,field,calls,13
+lk-l1-components-20261004/policy-epochs-final/console.log,1399,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1399,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1399,field,provider,49
+lk-l1-components-20261004/policy-epochs-final/console.log,1400,observation,text,LK_LEGACY phase=stale-rejected symbol=timestamp_truncate calls=47 fallbacks=0 epoch=1 provider=51
+lk-l1-components-20261004/policy-epochs-final/console.log,1400,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1400,field,symbol,timestamp_truncate
+lk-l1-components-20261004/policy-epochs-final/console.log,1400,field,calls,47
+lk-l1-components-20261004/policy-epochs-final/console.log,1400,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1400,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1400,field,provider,51
+lk-l1-components-20261004/policy-epochs-final/console.log,1401,observation,text,LK_OUTPUT phase=stale-rejected native=32 composed=32 equal=1
+lk-l1-components-20261004/policy-epochs-final/console.log,1401,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1401,field,native,32
+lk-l1-components-20261004/policy-epochs-final/console.log,1401,field,composed,32
+lk-l1-components-20261004/policy-epochs-final/console.log,1401,field,equal,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1404,observation,text,LK_PHASE phase=stale-rejected programs=25 admitted_members=25 substituted=25 exercised=23 calls=859 fallbacks=0 native_imports=0
+lk-l1-components-20261004/policy-epochs-final/console.log,1404,field,phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/console.log,1404,field,programs,25
+lk-l1-components-20261004/policy-epochs-final/console.log,1404,field,admitted_members,25
+lk-l1-components-20261004/policy-epochs-final/console.log,1404,field,substituted,25
+lk-l1-components-20261004/policy-epochs-final/console.log,1404,field,exercised,23
+lk-l1-components-20261004/policy-epochs-final/console.log,1404,field,calls,859
+lk-l1-components-20261004/policy-epochs-final/console.log,1404,field,fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1404,field,native_imports,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1505,observation,text,stack depth 0+0+0
+lk-l1-components-20261004/policy-epochs-final/console.log,1506,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-l1-components-20261004/policy-epochs-final/console.log,1712,observation,text,stack depth 0+0+0+0
+lk-l1-components-20261004/policy-epochs-final/console.log,1713,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/policy-epochs-final/console.log,1764,observation,text,LK_EPOCH_PASS importer_routes_reloaded=0
+lk-l1-components-20261004/policy-epochs-final/console.log,1764,field,importer_routes_reloaded,0
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,raw_console,results/lk-l1-components-20261004/policy-epochs-final/console.log
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,cpus,4
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,programs_loaded,31
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,active_component_programs,25
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,linked_members,2
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,global_members,1
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,static_members,1
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,linked_body_copies,2
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,linked_duplication_factor,1.0
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,paired_per_function_admitted,2
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,paired_cohort_functions,1031
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,full_linked_cohort_measured,false
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads.length,4
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[0].programs,2
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[0].rc,0
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[0].wall_ns,7109770
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[0].verification_us.lk_inode_just_drop_entry,193
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[0].verification_us.lk_tracefs_d_revalidate_entry,337
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[0].members.length,2
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[0].members[0].symbol,inode_just_drop
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[0].members[0].policy,global
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[0].members[0].loaded_copies,1
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[0].members[1].symbol,tracefs_d_revalidate
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[0].members[1].policy,static
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[0].members[1].loaded_copies,1
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[1].programs,2
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[1].rc,0
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[1].wall_ns,7694525
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[1].verification_us.lk_inode_just_drop_entry,864
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[1].verification_us.lk_tracefs_d_revalidate_entry,1388
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[1].members.length,2
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[1].members[0].symbol,inode_just_drop
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[1].members[0].policy,global
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[1].members[0].loaded_copies,1
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[1].members[1].symbol,tracefs_d_revalidate
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[1].members[1].policy,static
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[1].members[1].loaded_copies,1
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[2].programs,2
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[2].rc,0
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[2].wall_ns,10097835
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[2].verification_us.lk_inode_just_drop_entry,599
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[2].verification_us.lk_tracefs_d_revalidate_entry,1455
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[2].members.length,2
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[2].members[0].symbol,inode_just_drop
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[2].members[0].policy,global
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[2].members[0].loaded_copies,1
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[2].members[1].symbol,tracefs_d_revalidate
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[2].members[1].policy,static
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[2].members[1].loaded_copies,1
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[3].programs,2
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[3].rc,0
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[3].wall_ns,4260351
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[3].verification_us.lk_inode_just_drop_entry,443
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[3].verification_us.lk_tracefs_d_revalidate_entry,827
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[3].members.length,2
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[3].members[0].symbol,inode_just_drop
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[3].members[0].policy,global
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[3].members[0].loaded_copies,1
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[3].members[1].symbol,tracefs_d_revalidate
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[3].members[1].policy,static
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,bundle_loads[3].members[1].loaded_copies,1
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases.length,4
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[0].phase,initial
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[0].programs,25
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[0].admitted_members,25
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[0].substituted,25
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[0].exercised,21
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[0].calls,472
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[0].fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[0].native_imports,0
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[1].phase,replaced
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[1].programs,25
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[1].admitted_members,25
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[1].substituted,25
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[1].exercised,23
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[1].calls,1115
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[1].fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[1].native_imports,0
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[2].phase,stale-rejected
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[2].programs,25
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[2].admitted_members,25
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[2].substituted,25
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[2].exercised,23
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[2].calls,859
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[2].fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[2].native_imports,0
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[3].phase,rollback
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[3].programs,25
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[3].admitted_members,25
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[3].substituted,25
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[3].exercised,23
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[3].calls,854
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[3].fallbacks,0
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,phases[3].native_imports,0
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,epoch_pass,true
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,call_cost_ns.intra_component,null
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,call_cost_ns.cross_component_l1,null
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,reference_cost_ns.s_in_program.length,2
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,reference_cost_ns.s_in_program[0],13.4
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,reference_cost_ns.s_in_program[1],14.1
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,reference_cost_ns.s_native_boundary.length,2
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,reference_cost_ns.s_native_boundary[0],141
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,reference_cost_ns.s_native_boundary[1],149
+lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,reference_costs_same_image,false

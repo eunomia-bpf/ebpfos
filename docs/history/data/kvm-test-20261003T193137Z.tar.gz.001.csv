@@ -1,0 +1,242 @@
+member,line_in_preview,record,key,value
+kvm-test-20261003T193137Z/component-multimap-lease.log,2,observation,text,COMPONENT_MULTIMAP_LEASE_KVM_PASS console=/workspaces/repository/results/kvm-test-20261003T193137Z/component-multimap-lease/console.log
+kvm-test-20261003T193137Z/component-multimap-lease.log,2,field,console,/workspaces/repository/results/kvm-test-20261003T193137Z/component-multimap-lease/console.log
+kvm-test-20261003T193137Z/component-call.log,1,observation,text,COMPONENT_CALL_PACKAGE_PASS descriptors=3 state=7
+kvm-test-20261003T193137Z/component-call.log,1,field,descriptors,3
+kvm-test-20261003T193137Z/component-call.log,1,field,state,7
+kvm-test-20261003T193137Z/component-call.log,11,observation,text,"[    0.000000] Linux version 7.1.8-00249-gad6798b016fd-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #58 SMP PREEMPT_DYNAMIC Sat Oct  3 19:36:13 UTC 2026"
+kvm-test-20261003T193137Z/component-call.log,354,observation,text,"[    2.853667] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+kvm-test-20261003T193137Z/component-call.log,356,observation,text,[    2.861238] busybox (67) used greatest stack depth: 13848 bytes left
+kvm-test-20261003T193137Z/component-call.log,357,observation,text,COMPONENT_CALL_EXECUTION_PASS chain_edges=100 input=35 output=5685 input=100 output=15750 state=307 epoch=1 provider_prog_id=1 invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED package_admission=TRANSACTIONAL epoch_publish=ATOMIC
+kvm-test-20261003T193137Z/component-call.log,357,field,chain_edges,100
+kvm-test-20261003T193137Z/component-call.log,357,field,input,35
+kvm-test-20261003T193137Z/component-call.log,357,field,output,5685
+kvm-test-20261003T193137Z/component-call.log,357,field,input,100
+kvm-test-20261003T193137Z/component-call.log,357,field,output,15750
+kvm-test-20261003T193137Z/component-call.log,357,field,state,307
+kvm-test-20261003T193137Z/component-call.log,357,field,epoch,1
+kvm-test-20261003T193137Z/component-call.log,357,field,provider_prog_id,1
+kvm-test-20261003T193137Z/component-call.log,357,field,invalid_target,ENOENT
+kvm-test-20261003T193137Z/component-call.log,357,field,verifier,ADMITTED
+kvm-test-20261003T193137Z/component-call.log,357,field,jit,EXECUTED
+kvm-test-20261003T193137Z/component-call.log,357,field,package_admission,TRANSACTIONAL
+kvm-test-20261003T193137Z/component-call.log,357,field,epoch_publish,ATOMIC
+kvm-test-20261003T193137Z/component-call.log,359,observation,text,COMPONENT_CALL_EXECUTION_EXIT_PASS guest_status=0 qemu_status=1
+kvm-test-20261003T193137Z/component-call.log,359,field,guest_status,0
+kvm-test-20261003T193137Z/component-call.log,359,field,qemu_status,1
+kvm-test-20261003T193137Z/runtime-control.log,2,observation,text,COMPONENT_RUNTIME_CONTROL_KVM_PASS console=/workspaces/repository/results/kvm-test-20261003T193137Z/runtime-control/console.log
+kvm-test-20261003T193137Z/runtime-control.log,2,field,console,/workspaces/repository/results/kvm-test-20261003T193137Z/runtime-control/console.log
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00249-gad6798b016fd-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #58 SMP PREEMPT_DYNAMIC Sat Oct  3 19:36:13 UTC 2026"
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,352,observation,text,"[    1.093034] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,354,observation,text,[    1.098608] busybox (68) used greatest stack depth: 13848 bytes left
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,357,observation,text,ADMISSION_PARTIAL_ABORT_PASS closed=1 epoch=0 route=ENOENT
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,357,field,closed,1
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,357,field,epoch,0
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,357,field,route,ENOENT
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,358,observation,text,RUNTIME_PACKAGE_PUBLISH_PASS roles=2 epoch=7
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,358,field,roles,2
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,358,field,epoch,7
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,363,observation,text,COMPONENT_PACKAGE_DISPATCH_PASS roles=2 methods=2 closure=RETAINED route_by_role_and_method=1 wrong_method=EPROTO publish_atomic=1 rollback=RETAINS_EPOCH verifier=ADMITTED jit=EXECUTED
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,363,field,roles,2
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,363,field,methods,2
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,363,field,closure,RETAINED
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,363,field,route_by_role_and_method,1
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,363,field,wrong_method,EPROTO
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,363,field,publish_atomic,1
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,363,field,rollback,RETAINS_EPOCH
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,363,field,verifier,ADMITTED
+kvm-test-20261003T193137Z/component-two-role-runtime/console.log,363,field,jit,EXECUTED
+kvm-test-20261003T193137Z/component-two-role/console.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00249-gad6798b016fd-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #58 SMP PREEMPT_DYNAMIC Sat Oct  3 19:36:13 UTC 2026"
+kvm-test-20261003T193137Z/component-two-role/console.log,351,observation,text,"[    1.276019] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+kvm-test-20261003T193137Z/component-two-role/console.log,353,observation,text,[    1.294782] busybox (67) used greatest stack depth: 13848 bytes left
+kvm-test-20261003T193137Z/component-two-role/console.log,360,observation,text,COMPONENT_PACKAGE_DISPATCH_PASS roles=2 methods=2 closure=RETAINED route_by_role_and_method=1 wrong_method=EPROTO publish_atomic=1 rollback=RETAINS_EPOCH verifier=ADMITTED jit=EXECUTED
+kvm-test-20261003T193137Z/component-two-role/console.log,360,field,roles,2
+kvm-test-20261003T193137Z/component-two-role/console.log,360,field,methods,2
+kvm-test-20261003T193137Z/component-two-role/console.log,360,field,closure,RETAINED
+kvm-test-20261003T193137Z/component-two-role/console.log,360,field,route_by_role_and_method,1
+kvm-test-20261003T193137Z/component-two-role/console.log,360,field,wrong_method,EPROTO
+kvm-test-20261003T193137Z/component-two-role/console.log,360,field,publish_atomic,1
+kvm-test-20261003T193137Z/component-two-role/console.log,360,field,rollback,RETAINS_EPOCH
+kvm-test-20261003T193137Z/component-two-role/console.log,360,field,verifier,ADMITTED
+kvm-test-20261003T193137Z/component-two-role/console.log,360,field,jit,EXECUTED
+kvm-test-20261003T193137Z/component-call-noop.log,1,observation,text,COMPONENT_CALL_PACKAGE_PASS descriptors=3 state=7
+kvm-test-20261003T193137Z/component-call-noop.log,1,field,descriptors,3
+kvm-test-20261003T193137Z/component-call-noop.log,1,field,state,7
+kvm-test-20261003T193137Z/component-call-noop.log,11,observation,text,"[    0.000000] Linux version 7.1.8-00249-gad6798b016fd-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #58 SMP PREEMPT_DYNAMIC Sat Oct  3 19:36:13 UTC 2026"
+kvm-test-20261003T193137Z/component-call-noop.log,354,observation,text,"[    1.053880] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+kvm-test-20261003T193137Z/component-call-noop.log,356,observation,text,[    1.059061] busybox (66) used greatest stack depth: 13848 bytes left
+kvm-test-20261003T193137Z/component-call-noop.log,357,observation,text,COMPONENT_CALL_NOOP_REJECTED_PASS entered=1 output_size=0 caller_status=-71 provider_prog_id=1 verifier=ADMITTED jit=EXECUTED
+kvm-test-20261003T193137Z/component-call-noop.log,357,field,entered,1
+kvm-test-20261003T193137Z/component-call-noop.log,357,field,output_size,0
+kvm-test-20261003T193137Z/component-call-noop.log,357,field,caller_status,-71
+kvm-test-20261003T193137Z/component-call-noop.log,357,field,provider_prog_id,1
+kvm-test-20261003T193137Z/component-call-noop.log,357,field,verifier,ADMITTED
+kvm-test-20261003T193137Z/component-call-noop.log,357,field,jit,EXECUTED
+kvm-test-20261003T193137Z/component-call-noop.log,359,observation,text,COMPONENT_CALL_EXECUTION_EXIT_PASS guest_status=0 qemu_status=1
+kvm-test-20261003T193137Z/component-call-noop.log,359,field,guest_status,0
+kvm-test-20261003T193137Z/component-call-noop.log,359,field,qemu_status,1
+kvm-test-20261003T193137Z/component-irq-admission.log,2,observation,text,COMPONENT_IRQ_ADMISSION_KVM_PASS console=/workspaces/repository/results/kvm-test-20261003T193137Z/component-irq-admission/console.log
+kvm-test-20261003T193137Z/component-irq-admission.log,2,field,console,/workspaces/repository/results/kvm-test-20261003T193137Z/component-irq-admission/console.log
+kvm-test-20261003T193137Z/component-native-drain.log,2,observation,text,NATIVE_DRAIN_KVM_PASS console=/workspaces/repository/results/kvm-test-20261003T193137Z/component-native-drain/console.log
+kvm-test-20261003T193137Z/component-native-drain.log,2,field,console,/workspaces/repository/results/kvm-test-20261003T193137Z/component-native-drain/console.log
+kvm-test-20261003T193137Z/component-irq-admission/console.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00249-gad6798b016fd-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #58 SMP PREEMPT_DYNAMIC Sat Oct  3 19:36:13 UTC 2026"
+kvm-test-20261003T193137Z/component-irq-admission/console.log,351,observation,text,"[    1.240910] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+kvm-test-20261003T193137Z/component-irq-admission/console.log,353,observation,text,[    1.254425] busybox (68) used greatest stack depth: 13848 bytes left
+kvm-test-20261003T193137Z/component-irq-admission/console.log,359,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+kvm-test-20261003T193137Z/component-irq-admission/console.log,361,observation,text,COMPONENT_IRQ_ADMISSION_PASS load=1 seal=1 publish=1 context_write_rejected=1 wrong_abi_rejected=1
+kvm-test-20261003T193137Z/component-irq-admission/console.log,361,field,load,1
+kvm-test-20261003T193137Z/component-irq-admission/console.log,361,field,seal,1
+kvm-test-20261003T193137Z/component-irq-admission/console.log,361,field,publish,1
+kvm-test-20261003T193137Z/component-irq-admission/console.log,361,field,context_write_rejected,1
+kvm-test-20261003T193137Z/component-irq-admission/console.log,361,field,wrong_abi_rejected,1
+kvm-test-20261003T193137Z/component-irq-admission/console.log,362,observation,text,[    1.290346] COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=1 status=8 provider=1
+kvm-test-20261003T193137Z/component-irq-admission/console.log,362,field,hardirq,1
+kvm-test-20261003T193137Z/component-irq-admission/console.log,362,field,epoch,1
+kvm-test-20261003T193137Z/component-irq-admission/console.log,362,field,status,8
+kvm-test-20261003T193137Z/component-irq-admission/console.log,362,field,provider,1
+kvm-test-20261003T193137Z/component-irq-admission/console.log,363,observation,text,[    1.371471] COMPONENT_IRQ_GATE_PASS hardirq=1 error=-11
+kvm-test-20261003T193137Z/component-irq-admission/console.log,363,field,hardirq,1
+kvm-test-20261003T193137Z/component-irq-admission/console.log,363,field,error,-11
+kvm-test-20261003T193137Z/component-irq-admission/console.log,364,observation,text,COMPONENT_IRQ_REPLACE_PASS epoch=2
+kvm-test-20261003T193137Z/component-irq-admission/console.log,364,field,epoch,2
+kvm-test-20261003T193137Z/component-irq-admission/console.log,365,observation,text,[    1.438023] COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=2 status=9 provider=2
+kvm-test-20261003T193137Z/component-irq-admission/console.log,365,field,hardirq,1
+kvm-test-20261003T193137Z/component-irq-admission/console.log,365,field,epoch,2
+kvm-test-20261003T193137Z/component-irq-admission/console.log,365,field,status,9
+kvm-test-20261003T193137Z/component-irq-admission/console.log,365,field,provider,2
+kvm-test-20261003T193137Z/component-irq-admission/console.log,366,observation,text,COMPONENT_IRQ_IMPORT_FAULT_PASS epoch=2 candidate=V3
+kvm-test-20261003T193137Z/component-irq-admission/console.log,366,field,epoch,2
+kvm-test-20261003T193137Z/component-irq-admission/console.log,366,field,candidate,V3
+kvm-test-20261003T193137Z/component-irq-admission/console.log,367,observation,text,[    1.438023] COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=2 status=9 provider=2
+kvm-test-20261003T193137Z/component-irq-admission/console.log,367,field,hardirq,1
+kvm-test-20261003T193137Z/component-irq-admission/console.log,367,field,epoch,2
+kvm-test-20261003T193137Z/component-irq-admission/console.log,367,field,status,9
+kvm-test-20261003T193137Z/component-irq-admission/console.log,367,field,provider,2
+kvm-test-20261003T193137Z/component-irq-admission/console.log,368,observation,text,[    1.509880] COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=2 status=9 provider=2
+kvm-test-20261003T193137Z/component-irq-admission/console.log,368,field,hardirq,1
+kvm-test-20261003T193137Z/component-irq-admission/console.log,368,field,epoch,2
+kvm-test-20261003T193137Z/component-irq-admission/console.log,368,field,status,9
+kvm-test-20261003T193137Z/component-irq-admission/console.log,368,field,provider,2
+kvm-test-20261003T193137Z/component-irq-admission/console.log,369,observation,text,[    1.718960] COMPONENT_IRQ_STREAM_PASS generated=412 delivered=412 pending=0 blocked=69 epoch1=67 epoch2=345 failures=0
+kvm-test-20261003T193137Z/component-irq-admission/console.log,369,field,generated,412
+kvm-test-20261003T193137Z/component-irq-admission/console.log,369,field,delivered,412
+kvm-test-20261003T193137Z/component-irq-admission/console.log,369,field,pending,0
+kvm-test-20261003T193137Z/component-irq-admission/console.log,369,field,blocked,69
+kvm-test-20261003T193137Z/component-irq-admission/console.log,369,field,epoch1,67
+kvm-test-20261003T193137Z/component-irq-admission/console.log,369,field,epoch2,345
+kvm-test-20261003T193137Z/component-irq-admission/console.log,369,field,failures,0
+kvm-test-20261003T193137Z/component-native-drain/console.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00249-gad6798b016fd-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #58 SMP PREEMPT_DYNAMIC Sat Oct  3 19:36:13 UTC 2026"
+kvm-test-20261003T193137Z/component-native-drain/console.log,351,observation,text,"[    1.253644] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+kvm-test-20261003T193137Z/component-native-drain/console.log,353,observation,text,[    1.258862] busybox (67) used greatest stack depth: 13848 bytes left
+kvm-test-20261003T193137Z/component-native-drain/console.log,354,observation,text,NATIVE_DRAIN_PASS first=A second=B entries=2 waited=1
+kvm-test-20261003T193137Z/component-native-drain/console.log,354,field,first,A
+kvm-test-20261003T193137Z/component-native-drain/console.log,354,field,second,B
+kvm-test-20261003T193137Z/component-native-drain/console.log,354,field,entries,2
+kvm-test-20261003T193137Z/component-native-drain/console.log,354,field,waited,1
+kvm-test-20261003T193137Z/component-native-drain/console.log,355,observation,text,NATIVE_STATE_ROLLBACK_PASS buffered=1 restored=B gates=3
+kvm-test-20261003T193137Z/component-native-drain/console.log,355,field,buffered,1
+kvm-test-20261003T193137Z/component-native-drain/console.log,355,field,restored,B
+kvm-test-20261003T193137Z/component-native-drain/console.log,355,field,gates,3
+kvm-test-20261003T193137Z/component-multimap-lease/console.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00249-gad6798b016fd-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #58 SMP PREEMPT_DYNAMIC Sat Oct  3 19:36:13 UTC 2026"
+kvm-test-20261003T193137Z/component-multimap-lease/console.log,351,observation,text,"[    1.069466] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+kvm-test-20261003T193137Z/component-multimap-lease/console.log,353,observation,text,[    1.101287] busybox (67) used greatest stack depth: 13848 bytes left
+kvm-test-20261003T193137Z/component-multimap-lease/console.log,354,observation,text,"COMPONENT_MULTIMAP_LEASE_PASS maps=2 sum=8 state=4,6 epoch=7 missing_rejected=1 duplicate_rejected=1 metadata_ignored=1"
+kvm-test-20261003T193137Z/component-multimap-lease/console.log,354,field,maps,2
+kvm-test-20261003T193137Z/component-multimap-lease/console.log,354,field,sum,8
+kvm-test-20261003T193137Z/component-multimap-lease/console.log,354,field,state,"4,6"
+kvm-test-20261003T193137Z/component-multimap-lease/console.log,354,field,epoch,7
+kvm-test-20261003T193137Z/component-multimap-lease/console.log,354,field,missing_rejected,1
+kvm-test-20261003T193137Z/component-multimap-lease/console.log,354,field,duplicate_rejected,1
+kvm-test-20261003T193137Z/component-multimap-lease/console.log,354,field,metadata_ignored,1
+kvm-test-20261003T193137Z/component-replace.log,1,observation,text,COMPONENT_CALL_PACKAGE_PASS descriptors=2 state=7
+kvm-test-20261003T193137Z/component-replace.log,1,field,descriptors,2
+kvm-test-20261003T193137Z/component-replace.log,1,field,state,7
+kvm-test-20261003T193137Z/component-replace.log,2,observation,text,COMPONENT_CALL_PACKAGE_PASS descriptors=2 state=7
+kvm-test-20261003T193137Z/component-replace.log,2,field,descriptors,2
+kvm-test-20261003T193137Z/component-replace.log,2,field,state,7
+kvm-test-20261003T193137Z/component-replace.log,4,observation,text,COMPONENT_REPLACE_KVM_PASS console=/workspaces/repository/results/kvm-test-20261003T193137Z/component-replace/console.log
+kvm-test-20261003T193137Z/component-replace.log,4,field,console,/workspaces/repository/results/kvm-test-20261003T193137Z/component-replace/console.log
+kvm-test-20261003T193137Z/component-replace/console.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00249-gad6798b016fd-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #58 SMP PREEMPT_DYNAMIC Sat Oct  3 19:36:13 UTC 2026"
+kvm-test-20261003T193137Z/component-replace/console.log,351,observation,text,"[    1.062685] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+kvm-test-20261003T193137Z/component-replace/console.log,353,observation,text,[    1.080708] busybox (67) used greatest stack depth: 13848 bytes left
+kvm-test-20261003T193137Z/component-replace/console.log,354,observation,text,"COMPONENT_REPLACE_PASS handles=2 calls_a=2603 calls_b=2496 epochs=1,2 rollback=V3 mixed=0 lost=0 runtime_api=1"
+kvm-test-20261003T193137Z/component-replace/console.log,354,field,handles,2
+kvm-test-20261003T193137Z/component-replace/console.log,354,field,calls_a,2603
+kvm-test-20261003T193137Z/component-replace/console.log,354,field,calls_b,2496
+kvm-test-20261003T193137Z/component-replace/console.log,354,field,epochs,"1,2"
+kvm-test-20261003T193137Z/component-replace/console.log,354,field,rollback,V3
+kvm-test-20261003T193137Z/component-replace/console.log,354,field,mixed,0
+kvm-test-20261003T193137Z/component-replace/console.log,354,field,lost,0
+kvm-test-20261003T193137Z/component-replace/console.log,354,field,runtime_api,1
+kvm-test-20261003T193137Z/component-two-role-runtime.log,1,observation,text,COMPONENT_CALL_PACKAGE_PASS descriptors=2 state=7
+kvm-test-20261003T193137Z/component-two-role-runtime.log,1,field,descriptors,2
+kvm-test-20261003T193137Z/component-two-role-runtime.log,1,field,state,7
+kvm-test-20261003T193137Z/component-two-role-runtime.log,6,observation,text,ADMISSION_PARTIAL_ABORT_PASS closed=1 epoch=0 route=ENOENT
+kvm-test-20261003T193137Z/component-two-role-runtime.log,6,field,closed,1
+kvm-test-20261003T193137Z/component-two-role-runtime.log,6,field,epoch,0
+kvm-test-20261003T193137Z/component-two-role-runtime.log,6,field,route,ENOENT
+kvm-test-20261003T193137Z/component-two-role-runtime.log,7,observation,text,RUNTIME_PACKAGE_PUBLISH_PASS roles=2 epoch=7
+kvm-test-20261003T193137Z/component-two-role-runtime.log,7,field,roles,2
+kvm-test-20261003T193137Z/component-two-role-runtime.log,7,field,epoch,7
+kvm-test-20261003T193137Z/component-two-role-runtime.log,12,observation,text,COMPONENT_PACKAGE_DISPATCH_PASS roles=2 methods=2 closure=RETAINED route_by_role_and_method=1 wrong_method=EPROTO publish_atomic=1 rollback=RETAINS_EPOCH verifier=ADMITTED jit=EXECUTED
+kvm-test-20261003T193137Z/component-two-role-runtime.log,12,field,roles,2
+kvm-test-20261003T193137Z/component-two-role-runtime.log,12,field,methods,2
+kvm-test-20261003T193137Z/component-two-role-runtime.log,12,field,closure,RETAINED
+kvm-test-20261003T193137Z/component-two-role-runtime.log,12,field,route_by_role_and_method,1
+kvm-test-20261003T193137Z/component-two-role-runtime.log,12,field,wrong_method,EPROTO
+kvm-test-20261003T193137Z/component-two-role-runtime.log,12,field,publish_atomic,1
+kvm-test-20261003T193137Z/component-two-role-runtime.log,12,field,rollback,RETAINS_EPOCH
+kvm-test-20261003T193137Z/component-two-role-runtime.log,12,field,verifier,ADMITTED
+kvm-test-20261003T193137Z/component-two-role-runtime.log,12,field,jit,EXECUTED
+kvm-test-20261003T193137Z/component-two-role-runtime.log,13,observation,text,COMPONENT_PACKAGE_DISPATCH_KVM_PASS mode=api
+kvm-test-20261003T193137Z/component-two-role-runtime.log,13,field,mode,api
+kvm-test-20261003T193137Z/runtime-control/console.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00249-gad6798b016fd-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #58 SMP PREEMPT_DYNAMIC Sat Oct  3 19:36:13 UTC 2026"
+kvm-test-20261003T193137Z/runtime-control/console.log,352,observation,text,"[    1.739767] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+kvm-test-20261003T193137Z/runtime-control/console.log,354,observation,text,[    1.751662] busybox (67) used greatest stack depth: 13848 bytes left
+kvm-test-20261003T193137Z/runtime-control/console.log,355,observation,text,COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1 stateless=1 epoch_gap=1 partial_export_released=1 resume_failure=1 partial_quiesce_reopened=1 candidate_abort=6
+kvm-test-20261003T193137Z/runtime-control/console.log,355,field,calls,100000
+kvm-test-20261003T193137Z/runtime-control/console.log,355,field,mixed,0
+kvm-test-20261003T193137Z/runtime-control/console.log,355,field,rollback,1
+kvm-test-20261003T193137Z/runtime-control/console.log,355,field,stateless,1
+kvm-test-20261003T193137Z/runtime-control/console.log,355,field,epoch_gap,1
+kvm-test-20261003T193137Z/runtime-control/console.log,355,field,partial_export_released,1
+kvm-test-20261003T193137Z/runtime-control/console.log,355,field,resume_failure,1
+kvm-test-20261003T193137Z/runtime-control/console.log,355,field,partial_quiesce_reopened,1
+kvm-test-20261003T193137Z/runtime-control/console.log,355,field,candidate_abort,6
+kvm-test-20261003T193137Z/component-two-role.log,1,observation,text,COMPONENT_CALL_PACKAGE_PASS descriptors=2 state=7
+kvm-test-20261003T193137Z/component-two-role.log,1,field,descriptors,2
+kvm-test-20261003T193137Z/component-two-role.log,1,field,state,7
+kvm-test-20261003T193137Z/component-two-role.log,10,observation,text,COMPONENT_PACKAGE_DISPATCH_PASS roles=2 methods=2 closure=RETAINED route_by_role_and_method=1 wrong_method=EPROTO publish_atomic=1 rollback=RETAINS_EPOCH verifier=ADMITTED jit=EXECUTED
+kvm-test-20261003T193137Z/component-two-role.log,10,field,roles,2
+kvm-test-20261003T193137Z/component-two-role.log,10,field,methods,2
+kvm-test-20261003T193137Z/component-two-role.log,10,field,closure,RETAINED
+kvm-test-20261003T193137Z/component-two-role.log,10,field,route_by_role_and_method,1
+kvm-test-20261003T193137Z/component-two-role.log,10,field,wrong_method,EPROTO
+kvm-test-20261003T193137Z/component-two-role.log,10,field,publish_atomic,1
+kvm-test-20261003T193137Z/component-two-role.log,10,field,rollback,RETAINS_EPOCH
+kvm-test-20261003T193137Z/component-two-role.log,10,field,verifier,ADMITTED
+kvm-test-20261003T193137Z/component-two-role.log,10,field,jit,EXECUTED
+kvm-test-20261003T193137Z/component-two-role.log,11,observation,text,COMPONENT_PACKAGE_DISPATCH_KVM_PASS mode=cli
+kvm-test-20261003T193137Z/component-two-role.log,11,field,mode,cli
+kvm-test-20261003T193137Z/component-call-nontail.log,1,observation,text,COMPONENT_CALL_PACKAGE_PASS descriptors=3 state=7
+kvm-test-20261003T193137Z/component-call-nontail.log,1,field,descriptors,3
+kvm-test-20261003T193137Z/component-call-nontail.log,1,field,state,7
+kvm-test-20261003T193137Z/component-call-nontail.log,10,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00249-gad6798b016fd-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #58 SMP PREEMPT_DYNAMIC Sat Oct  3 19:36:13 UTC 2026"
+kvm-test-20261003T193137Z/component-call-nontail.log,353,observation,text,"[    1.566071] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+kvm-test-20261003T193137Z/component-call-nontail.log,355,observation,text,[    1.587850] busybox (68) used greatest stack depth: 13848 bytes left
+kvm-test-20261003T193137Z/component-call-nontail.log,356,observation,text,COMPONENT_NONTAIL_CONTINUATION_PASS input=35 provider=42 caller=49 input=100 provider=108 caller=115 state=10 invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED package_admission=TRANSACTIONAL epoch_publish=ATOMIC
+kvm-test-20261003T193137Z/component-call-nontail.log,356,field,input,35
+kvm-test-20261003T193137Z/component-call-nontail.log,356,field,provider,42
+kvm-test-20261003T193137Z/component-call-nontail.log,356,field,caller,49
+kvm-test-20261003T193137Z/component-call-nontail.log,356,field,input,100
+kvm-test-20261003T193137Z/component-call-nontail.log,356,field,provider,108
+kvm-test-20261003T193137Z/component-call-nontail.log,356,field,caller,115
+kvm-test-20261003T193137Z/component-call-nontail.log,356,field,state,10
+kvm-test-20261003T193137Z/component-call-nontail.log,356,field,invalid_target,ENOENT
+kvm-test-20261003T193137Z/component-call-nontail.log,356,field,verifier,ADMITTED
+kvm-test-20261003T193137Z/component-call-nontail.log,356,field,jit,EXECUTED
+kvm-test-20261003T193137Z/component-call-nontail.log,356,field,package_admission,TRANSACTIONAL
+kvm-test-20261003T193137Z/component-call-nontail.log,356,field,epoch_publish,ATOMIC
+kvm-test-20261003T193137Z/component-call-nontail.log,358,observation,text,COMPONENT_CALL_EXECUTION_EXIT_PASS guest_status=0 qemu_status=1
+kvm-test-20261003T193137Z/component-call-nontail.log,358,field,guest_status,0
+kvm-test-20261003T193137Z/component-call-nontail.log,358,field,qemu_status,1

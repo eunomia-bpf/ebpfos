@@ -1,0 +1,17 @@
+member,line_in_preview,record,key,value
+lk-cohort-20261004/native-inventory.tsv,0,json,rows,1031
+lk-cohort-20261004/native-inventory.tsv,0,json,columns.length,8
+lk-cohort-20261004/native-inventory.tsv,0,json,columns[0],function
+lk-cohort-20261004/native-inventory.tsv,0,json,columns[1],scalar_diagnostic
+lk-cohort-20261004/native-inventory.tsv,0,json,columns[2],callees
+lk-cohort-20261004/native-inventory.tsv,0,json,columns[3],asm_sites
+lk-cohort-20261004/native-inventory.tsv,0,json,columns[4],external_linkage
+lk-cohort-20261004/native-inventory.tsv,0,json,columns[5],address_taken
+lk-cohort-20261004/native-inventory.tsv,0,json,columns[6],outside_callers
+lk-cohort-20261004/native-inventory.tsv,0,json,columns[7],inside_callers
+lk-cohort-20261004/native-inventory.tsv,0,json,malformed_rows,0
+lk-cohort-20261004/native-inventory.tsv,0,json,header_recognized,true
+lk-cohort-20261004/native-inventory.tsv,0,json,schema_known,true
+lk-cohort-20261004/native-inventory.tsv,0,json,schema_source,named header
+lk-cohort-20261004/native-inventory.tsv,0,json,outcomes.length,0
+lk-cohort-20261004/native-inventory.tsv,0,json,small_rows.length,0
