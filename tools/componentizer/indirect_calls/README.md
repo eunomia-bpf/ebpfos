@@ -1,5 +1,15 @@
 # Calls through source fields
 
+Private IR helpers whose callback bodies have no recoverable native prototype
+can inline at ordinary direct calls before callback specialization. Their
+actual instructions and guards supply the behavior; no replacement prototype
+is invented. Cleanup removes switch cases outside a complete finite flow of
+literal integer/pointer constants through casts, selects and acyclic PHIs.
+Unknown, poison, frozen and cyclic flows retain their cases. Open callback
+inputs remain indirect. The report counts `private_callback_helpers_inlined`
+and `literal_callback_cases_removed`; this optimization supplies no memory
+or callback permission.
+
 The C++ analysis in `../static_calls/indirect_calls.h` shares the source BTF,
 prototype and value-flow support of the static-call plugin. Build it with
 `sh tools/componentizer/static_calls/build.sh OUTPUT.so`.

@@ -12,6 +12,22 @@ On October 4, [complete Step 16](../history/toolchain-before-end-state/orphaned-
 
 ## Root cause
 
+The [private-helper continuation](../../experiments/sc-static-calls/PRIVATE-CALLBACK-HELPERS-20261010.md)
+finds an IR helper with no recoverable BTF prototype below two already
+specialized sorting callers. Inlining exposes eight unreachable callback
+calls: switch selectors come only from literal 0/1/2, but an arm for 3 remains.
+LLVM folding keeps nonzero integer-to-pointer constants as cast expressions;
+discarding those intermediate expressions loses the finite source domain.
+Retaining them through the outer cast and updating successor PHIs permits
+ordinary switch simplification. The final six-body C++ check removes that
+helper dependency and all indirect calls from both specializations, while
+open interfaces stay indirect. Ten helper controls and eight switch controls
+include opaque writes, missing source types, poison, freezes, cycles and
+shared successor PHIs. Raw `results/sc-private-callback-helper-20261010.tar.gz`
+also retains the failed counter-scope control, harness compile failures and
+the interrupted declaration-printing diagnostic. These are compiler checks;
+WK admission and KVM differential results remain pending.
+
 The [local-record continuation](../../experiments/sc-static-calls/LOCAL-CALLBACK-RECORDS-20261010.md)
 found closed callback values hidden behind private helpers receiving a stack
 record. Inlining alone left eight indirect calls in `sort_extable`; forwarding

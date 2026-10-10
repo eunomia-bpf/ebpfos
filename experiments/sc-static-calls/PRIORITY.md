@@ -39,6 +39,13 @@ retain unknown writes/updates. The [local-record rule](LOCAL-CALLBACK-RECORDS-20
 addresses those core sorting callbacks through actual stored values, without
 closing public inputs or discarding the leading bindings' unknown effects.
 
+The [private-helper continuation](PRIVATE-CALLBACK-HELPERS-20261010.md) removes
+`do_swap` from two already specialized sorting contexts in WK's prepared IR.
+Its 9,146 blocked compiled closures motivated the check; no admission gain is
+predicted from that overlapping rank. The frozen CORE list does not contain
+the two original callers or sorting helpers. APIC/clock remain first among
+the saved CORE fields, and retain their unresolved source effects.
+
 Raw: `results/sc-code-dependencies-20261010.tar.gz` (`priority.json`,
 `rank_saved.py`), reading WK `132432` in place and
 [CORE-132432.csv](../m2-busybox-set/CORE-132432.csv). Earlier

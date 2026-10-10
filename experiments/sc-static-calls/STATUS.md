@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Expose private callback helpers lacking native prototypes, then simplify switches over complete literal source flows | Pending WK; [two existing sorting specializations lose `do_swap` and contain no indirect calls](PRIVATE-CALLBACK-HELPERS-20261010.md) | Ten helper and eight switch compiler controls, prior seven local-record controls and both suites pass; KVM pending |
 | Expose typed local callback records through private helpers before actual-callback specialization | Pending WK; [four real sorting callers retain direct callbacks instead of unresolved helper dependencies](LOCAL-CALLBACK-RECORDS-20261010.md) | Seven compiler boundary controls and existing suites pass; KVM pending |
 | Retain bounded variable addresses within complete private allocations when classifying source writes | Pending WK; [204 false unknown writes removed in 604 scoped stores](PRIVATE-INDEXED-EFFECTS-20261010.md), APIC/clock remain open | Thirteen indexed-storage and fifteen private-writer compiler controls, plus existing suites, pass; KVM pending |
 | Follow bounded scalar writes through private helpers without treating local scratch as global callback storage | Pending WK; [324 false unknown writes removed in scoped source checks](PRIVATE-WRITER-EFFECTS-20261010.md), leading sets remain open | Fifteen compiler boundary controls and existing suites pass; KVM pending |

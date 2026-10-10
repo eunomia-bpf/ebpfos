@@ -12,6 +12,54 @@ struct CallbackSpecialize {
   unsigned recordRewritten=0,recordClones=0;
   unsigned finiteRewritten=0,finiteClones=0;
   unsigned localRecordInlined=0;
+  unsigned privateCallbackInlined=0;
+  unsigned literalCasesRemoved=0;
+  bool literalInputs(Value *value,std::set<Constant *> &values,std::set<Value *> &active,const DataLayout &layout) {
+    if(isa<ConstantInt>(value) || isa<ConstantPointerNull>(value)) {
+      values.insert(cast<Constant>(value));return true;
+    }
+    if(!active.insert(value).second)return false;
+    auto finish=make_scope_exit([&]{active.erase(value);});
+    if(auto *select=dyn_cast<SelectInst>(value))
+      return literalInputs(select->getTrueValue(),values,active,layout) &&
+             literalInputs(select->getFalseValue(),values,active,layout);
+    if(auto *phi=dyn_cast<PHINode>(value)) {
+      if(!phi->getNumIncomingValues())return false;
+      for(auto &incoming:phi->incoming_values())if(!literalInputs(incoming,values,active,layout))return false;
+      return true;
+    }
+    Value *input=nullptr;unsigned opcode=0;
+    if(auto *cast=dyn_cast<CastInst>(value)){input=cast->getOperand(0);opcode=cast->getOpcode();}
+    else if(auto *expression=dyn_cast<ConstantExpr>(value);expression && expression->isCast())
+      {input=expression->getOperand(0);opcode=expression->getOpcode();}
+    if(!input)return false;
+    std::set<Constant *> inputs;
+    if(!literalInputs(input,inputs,active,layout))return false;
+    for(auto *constant:inputs) {
+      auto *folded=ConstantFoldCastOperand(opcode,constant,value->getType(),
+        layout);
+      if(!folded || (!isa<ConstantInt>(folded) && !isa<ConstantPointerNull>(folded) &&
+         !(isa<ConstantExpr>(folded) && cast<ConstantExpr>(folded)->isCast())))return false;
+      values.insert(folded);
+    }
+    return true;
+  }
+  void foldLiteralSwitches(Function &function) {
+    bool changed=false;
+    for(auto &block:function)if(auto *branch=dyn_cast<SwitchInst>(block.getTerminator())) {
+      std::set<Constant *> values;std::set<Value *> active;
+      if(!literalInputs(branch->getCondition(),values,active,function.getParent()->getDataLayout()) || values.empty() ||
+         llvm::any_of(values,[](auto *value){return !isa<ConstantInt>(value);}))continue;
+      for(auto it=branch->case_begin();it!=branch->case_end();) {
+        if(values.count(it->getCaseValue()))++it;
+        else {
+          it->getCaseSuccessor()->removePredecessor(&block);
+          it=branch->removeCase(it);changed=true;++literalCasesRemoved;
+        }
+      }
+    }
+    if(changed)foldSpecializedControl(function);
+  }
   bool localCallbackRecord(AllocaInst *local,Analysis &source) {
     if(!local || !local->isStaticAlloca() || local->getAddressSpace() ||
        !local->getAllocatedType()->isSized())return false;
@@ -48,7 +96,7 @@ struct CallbackSpecialize {
     builder.crossRegisterProxies(loops,functions,scc,modules);
     std::set<std::pair<Function *,Function *>> processed;
     for(;;) {
-      SmallVector<CallInst *,16> calls;
+      SmallVector<std::pair<CallInst *,bool>,16> calls;
       {
         Analysis source(module,btf,false);
         for(auto &caller:module)for(auto &instruction:instructions(caller)) {
@@ -61,18 +109,28 @@ struct CallbackSpecialize {
              call->isMustTailCall() || call->hasOperandBundles() ||
              call->getFunctionType()!=callee->getFunctionType() || call->getCallingConv()!=callee->getCallingConv() ||
              processed.count({&caller,callee}) || !isInlineViable(*callee).isSuccess())continue;
+          bool selected=false;
           for(auto &argument:call->args())
             if(localCallbackRecord(dyn_cast<AllocaInst>(getUnderlyingObject(argument)),source)) {
-              calls.push_back(call);break;
+              calls.emplace_back(call,true);selected=true;break;
             }
+          // A private IR helper may have no native FUNC/prototype after
+          // native optimization. Inline its actual body rather than inventing
+          // a callback contract for that missing signature.
+          if(!selected && !source.prototype(callee))for(auto &operation:instructions(callee))
+            if(auto *invoke=dyn_cast<CallBase>(&operation);invoke && !invoke->isInlineAsm() &&
+               !function(invoke->getCalledOperand())){calls.emplace_back(call,false);break;}
         }
       }
       if(calls.empty())break;
-      std::set<Function *> changed;
-      for(auto *call:calls) {
+      std::set<Function *> changed,callbacks;
+      for(auto [call,record]:calls) {
         auto *caller=call->getFunction(),*callee=function(call->getCalledOperand());
         processed.emplace(caller,callee);InlineFunctionInfo information;
-        if(InlineFunction(*call,information).isSuccess()){changed.insert(caller);++localRecordInlined;}
+        if(InlineFunction(*call,information).isSuccess()) {
+          changed.insert(caller);if(record)++localRecordInlined;
+          else {++privateCallbackInlined;callbacks.insert(caller);}
+        }
       }
       if(changed.empty())break;
       // Expose local stores/loads and constant source guards before callback
@@ -85,6 +143,7 @@ struct CallbackSpecialize {
       cleanup.addPass(InstCombinePass());cleanup.addPass(SimplifyCFGPass());
       for(auto *function:changed) {
         functions.invalidate(*function,PreservedAnalyses::none());cleanup.run(*function,functions);
+        if(callbacks.count(function))foldLiteralSwitches(*function);
       }
     }
   }

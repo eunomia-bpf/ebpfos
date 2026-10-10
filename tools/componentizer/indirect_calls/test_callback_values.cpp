@@ -11,6 +11,101 @@
 #include "llvm/Support/SourceMgr.h"
 #include <cassert>
 using namespace llvm;
+static void checkLiteralSwitchControls() {
+  for(StringRef mode:{"pointer","integer","phi","shared","unknown","poison","freeze","cycle"}) {
+    LLVMContext context;Module module("literal-switch",context);module.setDataLayout("e-p:64:64");
+    IRBuilder<> builder(context);auto *integer=builder.getInt64Ty();
+    auto *function=Function::Create(FunctionType::get(integer,{builder.getInt1Ty(),builder.getInt1Ty(),integer},false),
+      GlobalValue::ExternalLinkage,"source_switch",module);
+    auto *entry=BasicBlock::Create(context,"entry",function);builder.SetInsertPoint(entry);
+    Value *value=nullptr;
+    if(mode=="phi") {
+      auto *left=BasicBlock::Create(context,"left",function),*right=BasicBlock::Create(context,"right",function);
+      auto *join=BasicBlock::Create(context,"join",function);builder.CreateCondBr(function->getArg(0),left,right);
+      builder.SetInsertPoint(left);builder.CreateBr(join);builder.SetInsertPoint(right);builder.CreateBr(join);
+      builder.SetInsertPoint(join);auto *phi=builder.CreatePHI(integer,2);
+      phi->addIncoming(builder.getInt64(0),left);phi->addIncoming(builder.getInt64(1),right);value=phi;
+    } else if(mode=="cycle") {
+      auto *loop=BasicBlock::Create(context,"loop",function),*back=BasicBlock::Create(context,"back",function);
+      auto *exit=BasicBlock::Create(context,"dispatch",function);builder.CreateBr(loop);builder.SetInsertPoint(loop);
+      auto *phi=builder.CreatePHI(integer,2);phi->addIncoming(builder.getInt64(0),entry);phi->addIncoming(phi,back);
+      builder.CreateCondBr(function->getArg(0),exit,back);builder.SetInsertPoint(back);builder.CreateBr(loop);
+      builder.SetInsertPoint(exit);value=phi;
+    } else if(mode=="pointer") {
+      auto *one=ConstantExpr::getIntToPtr(builder.getInt64(1),builder.getPtrTy());
+      auto *two=ConstantExpr::getIntToPtr(builder.getInt64(2),builder.getPtrTy());
+      value=builder.CreatePtrToInt(builder.CreateSelect(function->getArg(0),ConstantPointerNull::get(builder.getPtrTy()),
+        builder.CreateSelect(function->getArg(1),one,two)),integer);
+    } else {
+      Value *left=builder.getInt64(0);
+      if(mode=="unknown")left=function->getArg(2);
+      if(mode=="poison")left=PoisonValue::get(integer);
+      value=builder.CreateSelect(function->getArg(0),left,builder.getInt64(1));
+      if(mode=="freeze")value=builder.CreateFreeze(value);
+    }
+    auto *dispatch=builder.GetInsertBlock(),*fallback=BasicBlock::Create(context,"fallback",function);
+    auto *branch=builder.CreateSwitch(value,fallback,4);builder.SetInsertPoint(fallback);builder.CreateRet(builder.getInt64(-1));
+    BasicBlock *shared=nullptr;PHINode *returns=nullptr;
+    for(unsigned index=0;index<4;++index) {
+      auto *target=mode=="shared" && shared ? shared : BasicBlock::Create(context,"case",function);
+      branch->addCase(builder.getInt64(index),target);
+      if(mode=="shared") {
+        if(!shared){shared=target;builder.SetInsertPoint(shared);returns=builder.CreatePHI(integer,4);builder.CreateRet(returns);}
+        returns->addIncoming(builder.getInt64(9),dispatch);
+      } else {builder.SetInsertPoint(target);builder.CreateRet(builder.getInt64(index));}
+    }
+    assert(!verifyModule(module,&errs()));CallbackSpecialize specialization;specialization.foldLiteralSwitches(*function);
+    bool known=mode=="pointer" || mode=="integer" || mode=="phi" || mode=="shared";
+    assert(bool(specialization.literalCasesRemoved)==known);
+    assert(!verifyModule(module,&errs()));
+  }
+}
+static void checkPrivateCallbackControls(const char *path,const char *btf) {
+  for(StringRef mode:{"direct","select","freeze","represented","unknown","external","contract","bundle","optnone","mutation"}) {
+    LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
+    assert(module);auto *helper=module->getFunction("invoke"),*caller=module->getFunction("observe_relay");
+    assert(helper && caller);CallInst *forward=nullptr;
+    for(auto &instruction:instructions(caller))if(auto *call=dyn_cast<CallInst>(&instruction))
+      if(function(call->getCalledOperand())==helper)forward=call;
+    assert(forward);
+    if(mode!="represented") {helper->setName("unrepresented_callback_helper");helper->setSubprogram(nullptr);}
+    if(mode=="unknown") {caller->setName("unrepresented_callback_caller");caller->setSubprogram(nullptr);}
+    if(mode=="external")helper->setLinkage(GlobalValue::ExternalLinkage);
+    if(mode=="contract")helper->setMetadata("ebpfos.source.write.fields",MDNode::get(context,{}));
+    if(mode=="optnone")caller->addFnAttr(Attribute::OptimizeNone);
+    IRBuilder<> builder(forward);
+    if(mode=="select")forward->setArgOperand(0,builder.CreateSelect(
+      builder.CreateICmpNE(caller->getArg(1),builder.getInt64(0)),caller->getArg(0),
+      ConstantPointerNull::get(builder.getPtrTy())));
+    if(mode=="freeze")forward->setArgOperand(0,builder.CreateFreeze(caller->getArg(0)));
+    if(mode=="bundle") {
+      SmallVector<Value *> arguments;for(auto &argument:forward->args())arguments.push_back(argument);
+      OperandBundleDef bundle("deopt",std::vector<Value *>{builder.getInt32(1)});
+      auto *call=CallInst::Create(forward->getFunctionType(),forward->getCalledOperand(),arguments,{bundle},"",forward);
+      call->setCallingConv(forward->getCallingConv());call->setAttributes(forward->getAttributes());
+      call->setDebugLoc(forward->getDebugLoc());forward->replaceAllUsesWith(call);forward->eraseFromParent();
+    }
+    if(mode=="mutation") {
+      helper->setMemoryEffects(MemoryEffects::unknown());forward->setMemoryEffects(MemoryEffects::unknown());
+      IRBuilder<> body(&*helper->getEntryBlock().getFirstInsertionPt());
+      body.CreateCall(module->getOrInsertFunction("unknown_callback_writer",FunctionType::get(body.getVoidTy(),{},false)),{});
+    }
+    CallbackSpecialize specialization;specialization.inlineLocalRecords(*module,btf);
+    bool expected=mode=="direct" || mode=="select" || mode=="freeze" || mode=="unknown" || mode=="mutation";
+    // The counter covers the module; other unprotected callers can inline.
+    // Refusals below are checked on this actual caller, not the global count.
+    if(expected)assert(specialization.privateCallbackInlined);
+    bool open=false,dependency=false,writer=false;
+    for(auto &instruction:instructions(caller))if(auto *call=dyn_cast<CallBase>(&instruction)) {
+      open |= !call->isInlineAsm() && !function(call->getCalledOperand());
+      dependency |= function(call->getCalledOperand())==helper;
+      writer |= function(call->getCalledOperand())==module->getFunction("unknown_callback_writer");
+    }
+    assert(open==expected && dependency==!expected);
+    if(mode=="mutation")assert(writer);
+    assert(!verifyModule(*module,&errs()));
+  }
+}
 static void checkLocalRecordControls(const char *path,const char *btf) {
   for(StringRef mode:{"control","mismatch","caller-optnone","contract","bundle","external","mutation"}) {
     LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
@@ -82,6 +177,8 @@ int main(int argc,char **argv) {
   if(!target || !saved)return 2;
   auto source=parseIRFile(argv[2],diagnostic,context);if(!source)return 2;
   checkLocalRecordControls(argv[2],argv[3]);
+  checkPrivateCallbackControls(argv[2],argv[3]);
+  checkLiteralSwitchControls();
   auto *flow=source->getFunction("singleton_flow");if(!flow)return 2;
   unsigned sourceLoads=0;
   for(auto &instruction:instructions(flow))if(auto *call=dyn_cast<CallBase>(&instruction))
@@ -177,6 +274,6 @@ int main(int argc,char **argv) {
   }
   outs()<<json::Value(json::Object{{"code_pointer_stores",stores},{"null_pointer_stores",nullStores},
     {"code_address_observations",observations},{"source_loaded_callback",sourceLoads},
-    {"local_record_controls",7}})<<'\n';
+    {"local_record_controls",7},{"private_callback_controls",10},{"literal_switch_controls",8}})<<'\n';
   return stores && nullStores && observations && sourceLoads ? 0 : 1;
 }
