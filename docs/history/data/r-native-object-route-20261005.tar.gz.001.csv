@@ -9,6 +9,7 @@ r-native-object-route-20261005/callback-build.tsv,0,json,columns[2],status
 r-native-object-route-20261005/callback-build.tsv,0,json,columns[3],failure
 r-native-object-route-20261005/callback-build.tsv,0,json,malformed_rows,0
 r-native-object-route-20261005/callback-build.tsv,0,json,header_recognized,true
+r-native-object-route-20261005/callback-build.tsv,0,json,preface.length,0
 r-native-object-route-20261005/callback-build.tsv,0,json,schema_known,true
 r-native-object-route-20261005/callback-build.tsv,0,json,schema_source,named header
 r-native-object-route-20261005/callback-build.tsv,0,json,counts.status.built,39
@@ -1770,6 +1771,7 @@ r-native-object-route-20261005/selection/unsupported.tsv,0,json,columns[0],funct
 r-native-object-route-20261005/selection/unsupported.tsv,0,json,columns[1],reason
 r-native-object-route-20261005/selection/unsupported.tsv,0,json,malformed_rows,0
 r-native-object-route-20261005/selection/unsupported.tsv,0,json,header_recognized,true
+r-native-object-route-20261005/selection/unsupported.tsv,0,json,preface.length,0
 r-native-object-route-20261005/selection/unsupported.tsv,0,json,schema_known,true
 r-native-object-route-20261005/selection/unsupported.tsv,0,json,schema_source,named header
 r-native-object-route-20261005/selection/unsupported.tsv,0,json,"counts.reason.slab_alloc_node: expected one BTF FUNC, found 0",1
@@ -1849,6 +1851,7 @@ r-native-object-route-20261005/final/calls.tsv,0,json,columns[4],provider
 r-native-object-route-20261005/final/calls.tsv,0,json,columns[5],epoch
 r-native-object-route-20261005/final/calls.tsv,0,json,malformed_rows,0
 r-native-object-route-20261005/final/calls.tsv,0,json,header_recognized,true
+r-native-object-route-20261005/final/calls.tsv,0,json,preface.length,0
 r-native-object-route-20261005/final/calls.tsv,0,json,schema_known,true
 r-native-object-route-20261005/final/calls.tsv,0,json,schema_source,named header
 r-native-object-route-20261005/final/calls.tsv,0,json,outcomes.length,0
@@ -2079,6 +2082,7 @@ r-native-object-route-20261005/matching-addresses.tsv,0,json,columns.length,1
 r-native-object-route-20261005/matching-addresses.tsv,0,json,columns[0],column_1
 r-native-object-route-20261005/matching-addresses.tsv,0,json,malformed_rows,0
 r-native-object-route-20261005/matching-addresses.tsv,0,json,header_recognized,false
+r-native-object-route-20261005/matching-addresses.tsv,0,json,preface.length,0
 r-native-object-route-20261005/matching-addresses.tsv,0,json,schema_known,false
 r-native-object-route-20261005/matching-addresses.tsv,0,json,schema_source,unknown
 r-native-object-route-20261005/matching-addresses.tsv,0,json,outcomes.length,0

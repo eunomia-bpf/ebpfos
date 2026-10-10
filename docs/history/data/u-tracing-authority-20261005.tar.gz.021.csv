@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_raise_dtr_rts.length,1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_raise_dtr_rts[0].btf_id,47208
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_raise_dtr_rts[0].canonical_prototype,"[""fn"",""void"",[""ptr(struct tty_port)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_raise_dtr_rts[0].prototype,"[""fn"",""void"",[""ptr(struct tty_port)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_raise_dtr_rts[0].type_versions.tty_port,960c8815c94183725bcac06373ec24c7ba7b86c3aa45a71696bf47993c751c05
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_register_device.length,1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_register_device[0].btf_id,47209
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_register_device[0].canonical_prototype,"[""fn"",""ptr(struct device)"",[""ptr(struct tty_port)"",""ptr(struct tty_driver)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""ptr(struct device)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_register_device[0].prototype,"[""fn"",""ptr(struct device)"",[""ptr(struct tty_port)"",""ptr(struct tty_driver)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""ptr(struct device)""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_register_device[0].type_versions.device,cdb6317cf3b90c262ca21e46cbb6e257b2efd7aad7e5165b81d54856d6d2850b
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_register_device[0].type_versions.tty_driver,c9f22da20472947de9be047356515b6d34ad1627e8ea663eff1ec41489e5b182
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_register_device[0].type_versions.tty_port,960c8815c94183725bcac06373ec24c7ba7b86c3aa45a71696bf47993c751c05
@@ -5437,13 +5446,3 @@ u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fsgsba
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fsgsbase_read_task[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",[""ptr(struct task_struct)"",""[\""INT\"",\""short unsigned int\"",2,\""(none)\"",0,16]""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fsgsbase_read_task[0].prototype,"[""fn"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",[""ptr(struct task_struct)"",""[\""INT\"",\""short unsigned int\"",2,\""(none)\"",0,16]""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fsgsbase_read_task[0].type_versions.task_struct,9601838773da97a201f939b7139872d9dc1f17d501aab399ce50c3d4e6ed1a5e
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_hpet.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_hpet[0].btf_id,48582
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_hpet[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct irq_fwspec)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_hpet[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct irq_fwspec)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_hpet[0].type_versions.irq_fwspec,9fcca021879342302a1c8acd679128960cb70f03b8fa582f79a58632347f4afa
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_ioapic.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_ioapic[0].btf_id,48583
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_ioapic[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct irq_fwspec)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_ioapic[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct irq_fwspec)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_ioapic[0].type_versions.irq_fwspec,9fcca021879342302a1c8acd679128960cb70f03b8fa582f79a58632347f4afa

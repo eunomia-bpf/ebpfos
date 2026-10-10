@@ -4945,6 +4945,7 @@ results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,columns[4],entr
 results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,columns[5],object
 results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,malformed_rows,0
 results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,header_recognized,true
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,preface.length,0
 results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,schema_known,true
 results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,schema_source,named header
 results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,counts.stage.extract,824
@@ -4970,6 +4971,23 @@ results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,counts.reason.e
 results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,counts.reason.native_parameter_type,1
 results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,counts.reason.LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations,1
 results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,outcomes.length,1004
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,824
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",2
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,outcomes.counts.reason.,145
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,7
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158858041,3
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,outcomes.counts.reason.native_argument_count,5
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5d95a0df68c0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,5
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5089020,2
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_context_result_abi,2
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,1
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5ff9779e7340: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,outcomes.counts.reason.native_return_type,1
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/d_path.c:51:3: in function prepend i1 (ptr, ptr, i32): A call to built-in function 'memset' is not supported.",2
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158923941,1
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,outcomes.counts.reason.native_parameter_type,1
+results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations,1
 results/v-btf-global-imports-20261005/candidate/build.tsv,0,json,small_rows.length,0
 results/v-btf-global-imports-20261005/candidate/compiler-config.json,0,json,native_identity_tool,/workspaces/repository/.build/v-btf-global-imports/compiler/native-identity
 results/v-btf-global-imports-20261005/candidate/compiler-config.json,0,json,entry_mode,typed-export
@@ -5063,6 +5081,7 @@ results/v-btf-global-imports-20261005/candidate/koperation-data/btf-bindings.tsv
 results/v-btf-global-imports-20261005/candidate/koperation-data/btf-bindings.tsv,0,json,columns[6],abi
 results/v-btf-global-imports-20261005/candidate/koperation-data/btf-bindings.tsv,0,json,malformed_rows,0
 results/v-btf-global-imports-20261005/candidate/koperation-data/btf-bindings.tsv,0,json,header_recognized,true
+results/v-btf-global-imports-20261005/candidate/koperation-data/btf-bindings.tsv,0,json,preface.length,0
 results/v-btf-global-imports-20261005/candidate/koperation-data/btf-bindings.tsv,0,json,schema_known,true
 results/v-btf-global-imports-20261005/candidate/koperation-data/btf-bindings.tsv,0,json,schema_source,named header
 results/v-btf-global-imports-20261005/candidate/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -5250,6 +5269,7 @@ results/v-btf-global-imports-20261005/candidate/koperation-data/core-btf-binding
 results/v-btf-global-imports-20261005/candidate/koperation-data/core-btf-bindings.tsv,0,json,columns[1],descriptor
 results/v-btf-global-imports-20261005/candidate/koperation-data/core-btf-bindings.tsv,0,json,malformed_rows,0
 results/v-btf-global-imports-20261005/candidate/koperation-data/core-btf-bindings.tsv,0,json,header_recognized,true
+results/v-btf-global-imports-20261005/candidate/koperation-data/core-btf-bindings.tsv,0,json,preface.length,0
 results/v-btf-global-imports-20261005/candidate/koperation-data/core-btf-bindings.tsv,0,json,schema_known,true
 results/v-btf-global-imports-20261005/candidate/koperation-data/core-btf-bindings.tsv,0,json,schema_source,named header
 results/v-btf-global-imports-20261005/candidate/koperation-data/core-btf-bindings.tsv,0,json,outcomes.length,0
@@ -5293,6 +5313,7 @@ results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcode
 results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,header_recognized,true
+results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,preface.length,0
 results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,schema_known,true
 results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,schema_source,named header
 results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4660
@@ -7091,26 +7112,3 @@ results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcode
 results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[895].function,migrate_enable
 results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[895].lowering_status,not_lowered
 results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[896].function,migrate_enable
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[896].lowering_status,not_lowered
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[897].function,migrate_disable
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[897].lowering_status,not_lowered
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[898].function,migrate_disable
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[898].lowering_status,not_lowered
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[899].function,kick_process
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[899].lowering_status,not_lowered
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[900].function,kick_process
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[900].lowering_status,not_lowered
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[901].function,raw_spin_rq_trylock
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[901].lowering_status,not_lowered
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[902].function,raw_spin_rq_trylock
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[902].lowering_status,not_lowered
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[903].function,set_cpus_allowed_common
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[903].lowering_status,not_lowered
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[904].function,set_cpus_allowed_common
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[904].lowering_status,not_lowered
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[905].function,wake_up_if_idle
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[905].lowering_status,not_lowered
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[906].function,wake_up_if_idle
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[906].lowering_status,not_lowered
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[907].function,balance_push
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[907].lowering_status,not_lowered

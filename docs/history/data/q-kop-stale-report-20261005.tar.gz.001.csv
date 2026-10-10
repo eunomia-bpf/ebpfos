@@ -14,6 +14,7 @@ q-kop-stale-report-20261005/data/opcode-manifest.tsv,0,json,columns[9],source_re
 q-kop-stale-report-20261005/data/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-stale-report-20261005/data/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-stale-report-20261005/data/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-stale-report-20261005/data/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-stale-report-20261005/data/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-stale-report-20261005/data/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-stale-report-20261005/data/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -351,6 +352,7 @@ q-kop-stale-report-20261005/data/intrinsic-opcodes.tsv,0,json,columns[6],source_
 q-kop-stale-report-20261005/data/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 q-kop-stale-report-20261005/data/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 q-kop-stale-report-20261005/data/intrinsic-opcodes.tsv,0,json,header_recognized,true
+q-kop-stale-report-20261005/data/intrinsic-opcodes.tsv,0,json,preface.length,0
 q-kop-stale-report-20261005/data/intrinsic-opcodes.tsv,0,json,schema_known,true
 q-kop-stale-report-20261005/data/intrinsic-opcodes.tsv,0,json,schema_source,named header
 q-kop-stale-report-20261005/data/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4665
@@ -8970,4 +8972,3 @@ q-kop-stale-report-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4305].fun
 q-kop-stale-report-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4305].lowering_status,not_lowered
 q-kop-stale-report-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4306].function,percpu_ref_switch_to_atomic_rcu
 q-kop-stale-report-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4306].lowering_status,not_lowered
-q-kop-stale-report-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4307].function,percpu_ref_resurrect

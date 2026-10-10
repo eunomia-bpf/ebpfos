@@ -1,4 +1,164 @@
 member,line_in_preview,record,key,value
+v-btf-field-access-20261005/full/12302-entry.json,0,json,insert_vmap_area.arguments[1],ptr
+v-btf-field-access-20261005/full/12302-entry.json,0,json,insert_vmap_area.arguments[2],ptr
+v-btf-field-access-20261005/full/12302-entry.json,0,json,insert_vmap_area.btf_func,43359
+v-btf-field-access-20261005/full/12302-entry.json,0,json,insert_vmap_area.btf_proto,19312
+v-btf-field-access-20261005/full/12302-entry.json,0,json,insert_vmap_area.entry,ebpfos_function_entry
+v-btf-field-access-20261005/full/12302-entry.json,0,json,insert_vmap_area.entry_calling_convention,0
+v-btf-field-access-20261005/full/12302-entry.json,0,json,insert_vmap_area.result,void
+v-btf-field-access-20261005/full/12302-entry.json,0,json,insert_vmap_area.source_calling_convention,8
+v-btf-field-access-20261005/full/12302-program-entry.json,0,json,insert_vmap_area.argument_words,3
+v-btf-field-access-20261005/full/12302-program-entry.json,0,json,insert_vmap_area.attach_btf_id,43359
+v-btf-field-access-20261005/full/12302-program-entry.json,0,json,insert_vmap_area.entry,ebpfos_program
+v-btf-field-access-20261005/full/12302-program-entry.json,0,json,insert_vmap_area.entry_mode,typed-export
+v-btf-field-access-20261005/full/12302-program-entry.json,0,json,insert_vmap_area.expected_attach_type,24
+v-btf-field-access-20261005/full/12302-program-entry.json,0,json,insert_vmap_area.program_type,26
+v-btf-field-access-20261005/full/12302-program-entry.json,0,json,insert_vmap_area.role,43359
+v-btf-field-access-20261005/full/12302-program-entry.json,0,json,insert_vmap_area.source,insert_vmap_area
+v-btf-field-access-20261005/full/12302-program-entry.json,0,json,insert_vmap_area.typed_entry,ebpfos_function_entry
+v-btf-field-access-20261005/full/12309-codegen.log,1,observation,text,"error: kernel-src/include/trace/events/vmalloc.h:23:1: in function alloc_vmap_area void (ptr): 0x6354ee0232f0: i64 = GlobalAddress<ptr @__do_trace_alloc_vmap_area> 0, kernel-src/include/trace/events/vmalloc.h:23:1 @[ kernel-src/mm/vmalloc.c:2085:2 ] too many arguments"
+v-btf-field-access-20261005/full/12309-entry.json,0,json,alloc_vmap_area.arguments.length,8
+v-btf-field-access-20261005/full/12309-entry.json,0,json,alloc_vmap_area.arguments[0],i64
+v-btf-field-access-20261005/full/12309-entry.json,0,json,alloc_vmap_area.arguments[1],i64
+v-btf-field-access-20261005/full/12309-entry.json,0,json,alloc_vmap_area.arguments[2],i64
+v-btf-field-access-20261005/full/12309-entry.json,0,json,alloc_vmap_area.arguments[3],i64
+v-btf-field-access-20261005/full/12309-entry.json,0,json,alloc_vmap_area.arguments[4],i32
+v-btf-field-access-20261005/full/12309-entry.json,0,json,alloc_vmap_area.arguments[5],i32
+v-btf-field-access-20261005/full/12309-entry.json,0,json,alloc_vmap_area.arguments[6],i64
+v-btf-field-access-20261005/full/12309-entry.json,0,json,alloc_vmap_area.arguments[7],ptr
+v-btf-field-access-20261005/full/12309-entry.json,0,json,alloc_vmap_area.btf_func,31576
+v-btf-field-access-20261005/full/12309-entry.json,0,json,alloc_vmap_area.btf_proto,15773
+v-btf-field-access-20261005/full/12309-entry.json,0,json,alloc_vmap_area.entry,ebpfos_function_entry
+v-btf-field-access-20261005/full/12309-entry.json,0,json,alloc_vmap_area.entry_calling_convention,0
+v-btf-field-access-20261005/full/12309-entry.json,0,json,alloc_vmap_area.result,ptr
+v-btf-field-access-20261005/full/12309-entry.json,0,json,alloc_vmap_area.source_calling_convention,8
+v-btf-field-access-20261005/full/12311-entry.json,0,json,va_alloc.error,native_btf_function_count_0
+v-btf-field-access-20261005/full/12315-entry.json,0,json,insert_vmap_area_augment.error,native_argument_count
+v-btf-field-access-20261005/full/12319-entry.json,0,json,find_vmap_area.arguments.length,1
+v-btf-field-access-20261005/full/12319-entry.json,0,json,find_vmap_area.arguments[0],i64
+v-btf-field-access-20261005/full/12319-entry.json,0,json,find_vmap_area.btf_func,40573
+v-btf-field-access-20261005/full/12319-entry.json,0,json,find_vmap_area.btf_proto,18436
+v-btf-field-access-20261005/full/12319-entry.json,0,json,find_vmap_area.entry,ebpfos_function_entry
+v-btf-field-access-20261005/full/12319-entry.json,0,json,find_vmap_area.entry_calling_convention,0
+v-btf-field-access-20261005/full/12319-entry.json,0,json,find_vmap_area.result,ptr
+v-btf-field-access-20261005/full/12319-entry.json,0,json,find_vmap_area.source_calling_convention,0
+v-btf-field-access-20261005/full/12319-program-entry.json,0,json,find_vmap_area.argument_words,1
+v-btf-field-access-20261005/full/12319-program-entry.json,0,json,find_vmap_area.attach_btf_id,40573
+v-btf-field-access-20261005/full/12319-program-entry.json,0,json,find_vmap_area.entry,ebpfos_program
+v-btf-field-access-20261005/full/12319-program-entry.json,0,json,find_vmap_area.entry_mode,typed-pointer-context
+v-btf-field-access-20261005/full/12319-program-entry.json,0,json,find_vmap_area.expected_attach_type,24
+v-btf-field-access-20261005/full/12319-program-entry.json,0,json,find_vmap_area.program_type,26
+v-btf-field-access-20261005/full/12319-program-entry.json,0,json,find_vmap_area.role,40573
+v-btf-field-access-20261005/full/12319-program-entry.json,0,json,find_vmap_area.source,find_vmap_area
+v-btf-field-access-20261005/full/12319-program-entry.json,0,json,find_vmap_area.typed_entry,ebpfos_typed_body
+v-btf-field-access-20261005/full/12373-entry.json,0,json,remove_vma.arguments.length,1
+v-btf-field-access-20261005/full/12373-entry.json,0,json,remove_vma.arguments[0],ptr
+v-btf-field-access-20261005/full/12373-entry.json,0,json,remove_vma.btf_func,51231
+v-btf-field-access-20261005/full/12373-entry.json,0,json,remove_vma.btf_proto,14676
+v-btf-field-access-20261005/full/12373-entry.json,0,json,remove_vma.entry,ebpfos_function_entry
+v-btf-field-access-20261005/full/12373-entry.json,0,json,remove_vma.entry_calling_convention,0
+v-btf-field-access-20261005/full/12373-entry.json,0,json,remove_vma.result,void
+v-btf-field-access-20261005/full/12373-entry.json,0,json,remove_vma.source_calling_convention,0
+v-btf-field-access-20261005/full/12373-program-entry.json,0,json,remove_vma.argument_words,1
+v-btf-field-access-20261005/full/12373-program-entry.json,0,json,remove_vma.attach_btf_id,51231
+v-btf-field-access-20261005/full/12373-program-entry.json,0,json,remove_vma.entry,ebpfos_program
+v-btf-field-access-20261005/full/12373-program-entry.json,0,json,remove_vma.entry_mode,typed-native-context
+v-btf-field-access-20261005/full/12373-program-entry.json,0,json,remove_vma.expected_attach_type,24
+v-btf-field-access-20261005/full/12373-program-entry.json,0,json,remove_vma.program_type,26
+v-btf-field-access-20261005/full/12373-program-entry.json,0,json,remove_vma.role,51231
+v-btf-field-access-20261005/full/12373-program-entry.json,0,json,remove_vma.source,remove_vma
+v-btf-field-access-20261005/full/12373-program-entry.json,0,json,remove_vma.typed_entry,
+v-btf-field-access-20261005/full/12374-entry.json,0,json,unmap_region.arguments.length,1
+v-btf-field-access-20261005/full/12374-entry.json,0,json,unmap_region.arguments[0],ptr
+v-btf-field-access-20261005/full/12374-entry.json,0,json,unmap_region.btf_func,57359
+v-btf-field-access-20261005/full/12374-entry.json,0,json,unmap_region.btf_proto,22723
+v-btf-field-access-20261005/full/12374-entry.json,0,json,unmap_region.entry,ebpfos_function_entry
+v-btf-field-access-20261005/full/12374-entry.json,0,json,unmap_region.entry_calling_convention,0
+v-btf-field-access-20261005/full/12374-entry.json,0,json,unmap_region.result,void
+v-btf-field-access-20261005/full/12374-entry.json,0,json,unmap_region.source_calling_convention,0
+v-btf-field-access-20261005/full/12374-program-entry.json,0,json,unmap_region.argument_words,1
+v-btf-field-access-20261005/full/12374-program-entry.json,0,json,unmap_region.attach_btf_id,57359
+v-btf-field-access-20261005/full/12374-program-entry.json,0,json,unmap_region.entry,ebpfos_program
+v-btf-field-access-20261005/full/12374-program-entry.json,0,json,unmap_region.entry_mode,typed-export
+v-btf-field-access-20261005/full/12374-program-entry.json,0,json,unmap_region.expected_attach_type,24
+v-btf-field-access-20261005/full/12374-program-entry.json,0,json,unmap_region.program_type,26
+v-btf-field-access-20261005/full/12374-program-entry.json,0,json,unmap_region.role,57359
+v-btf-field-access-20261005/full/12374-program-entry.json,0,json,unmap_region.source,unmap_region
+v-btf-field-access-20261005/full/12374-program-entry.json,0,json,unmap_region.typed_entry,ebpfos_function_entry
+v-btf-field-access-20261005/full/12375-entry.json,0,json,vma_merge_new_range.arguments.length,1
+v-btf-field-access-20261005/full/12375-entry.json,0,json,vma_merge_new_range.arguments[0],ptr
+v-btf-field-access-20261005/full/12375-entry.json,0,json,vma_merge_new_range.btf_func,58200
+v-btf-field-access-20261005/full/12375-entry.json,0,json,vma_merge_new_range.btf_proto,22967
+v-btf-field-access-20261005/full/12375-entry.json,0,json,vma_merge_new_range.entry,ebpfos_function_entry
+v-btf-field-access-20261005/full/12375-entry.json,0,json,vma_merge_new_range.entry_calling_convention,0
+v-btf-field-access-20261005/full/12375-entry.json,0,json,vma_merge_new_range.result,ptr
+v-btf-field-access-20261005/full/12375-entry.json,0,json,vma_merge_new_range.source_calling_convention,0
+v-btf-field-access-20261005/full/12375-program-entry.json,0,json,vma_merge_new_range.argument_words,1
+v-btf-field-access-20261005/full/12375-program-entry.json,0,json,vma_merge_new_range.attach_btf_id,58200
+v-btf-field-access-20261005/full/12375-program-entry.json,0,json,vma_merge_new_range.entry,ebpfos_program
+v-btf-field-access-20261005/full/12375-program-entry.json,0,json,vma_merge_new_range.entry_mode,typed-pointer-context
+v-btf-field-access-20261005/full/12375-program-entry.json,0,json,vma_merge_new_range.expected_attach_type,24
+v-btf-field-access-20261005/full/12375-program-entry.json,0,json,vma_merge_new_range.program_type,26
+v-btf-field-access-20261005/full/12375-program-entry.json,0,json,vma_merge_new_range.role,58200
+v-btf-field-access-20261005/full/12375-program-entry.json,0,json,vma_merge_new_range.source,vma_merge_new_range
+v-btf-field-access-20261005/full/12375-program-entry.json,0,json,vma_merge_new_range.typed_entry,ebpfos_typed_body
+v-btf-field-access-20261005/full/12376-entry.json,0,json,can_vma_merge_left.arguments.length,1
+v-btf-field-access-20261005/full/12376-entry.json,0,json,can_vma_merge_left.arguments[0],ptr
+v-btf-field-access-20261005/full/12376-entry.json,0,json,can_vma_merge_left.btf_func,35464
+v-btf-field-access-20261005/full/12376-entry.json,0,json,can_vma_merge_left.btf_proto,16965
+v-btf-field-access-20261005/full/12376-entry.json,0,json,can_vma_merge_left.entry,ebpfos_function_entry
+v-btf-field-access-20261005/full/12376-entry.json,0,json,can_vma_merge_left.entry_calling_convention,0
+v-btf-field-access-20261005/full/12376-entry.json,0,json,can_vma_merge_left.result,i1
+v-btf-field-access-20261005/full/12376-entry.json,0,json,can_vma_merge_left.source_calling_convention,8
+v-btf-field-access-20261005/full/12376-program-entry.json,0,json,can_vma_merge_left.argument_words,1
+v-btf-field-access-20261005/full/12376-program-entry.json,0,json,can_vma_merge_left.attach_btf_id,35464
+v-btf-field-access-20261005/full/12376-program-entry.json,0,json,can_vma_merge_left.entry,ebpfos_program
+v-btf-field-access-20261005/full/12376-program-entry.json,0,json,can_vma_merge_left.entry_mode,typed-export
+v-btf-field-access-20261005/full/12376-program-entry.json,0,json,can_vma_merge_left.expected_attach_type,24
+v-btf-field-access-20261005/full/12376-program-entry.json,0,json,can_vma_merge_left.program_type,26
+v-btf-field-access-20261005/full/12376-program-entry.json,0,json,can_vma_merge_left.role,35464
+v-btf-field-access-20261005/full/12376-program-entry.json,0,json,can_vma_merge_left.source,can_vma_merge_left
+v-btf-field-access-20261005/full/12376-program-entry.json,0,json,can_vma_merge_left.typed_entry,ebpfos_function_entry
+v-btf-field-access-20261005/full/12377-entry.json,0,json,can_vma_merge_right.arguments.length,2
+v-btf-field-access-20261005/full/12377-entry.json,0,json,can_vma_merge_right.arguments[0],ptr
+v-btf-field-access-20261005/full/12377-entry.json,0,json,can_vma_merge_right.arguments[1],i1
+v-btf-field-access-20261005/full/12377-entry.json,0,json,can_vma_merge_right.btf_func,35465
+v-btf-field-access-20261005/full/12377-entry.json,0,json,can_vma_merge_right.btf_proto,16966
+v-btf-field-access-20261005/full/12377-entry.json,0,json,can_vma_merge_right.entry,ebpfos_function_entry
+v-btf-field-access-20261005/full/12377-entry.json,0,json,can_vma_merge_right.entry_calling_convention,0
+v-btf-field-access-20261005/full/12377-entry.json,0,json,can_vma_merge_right.result,i1
+v-btf-field-access-20261005/full/12377-entry.json,0,json,can_vma_merge_right.source_calling_convention,8
+v-btf-field-access-20261005/full/12377-program-entry.json,0,json,can_vma_merge_right.argument_words,2
+v-btf-field-access-20261005/full/12377-program-entry.json,0,json,can_vma_merge_right.attach_btf_id,35465
+v-btf-field-access-20261005/full/12377-program-entry.json,0,json,can_vma_merge_right.entry,ebpfos_program
+v-btf-field-access-20261005/full/12377-program-entry.json,0,json,can_vma_merge_right.entry_mode,typed-export
+v-btf-field-access-20261005/full/12377-program-entry.json,0,json,can_vma_merge_right.expected_attach_type,24
+v-btf-field-access-20261005/full/12377-program-entry.json,0,json,can_vma_merge_right.program_type,26
+v-btf-field-access-20261005/full/12377-program-entry.json,0,json,can_vma_merge_right.role,35465
+v-btf-field-access-20261005/full/12377-program-entry.json,0,json,can_vma_merge_right.source,can_vma_merge_right
+v-btf-field-access-20261005/full/12377-program-entry.json,0,json,can_vma_merge_right.typed_entry,ebpfos_function_entry
+v-btf-field-access-20261005/full/12378-entry.json,0,json,vma_expand.arguments.length,1
+v-btf-field-access-20261005/full/12378-entry.json,0,json,vma_expand.arguments[0],ptr
+v-btf-field-access-20261005/full/12378-entry.json,0,json,vma_expand.btf_func,58178
+v-btf-field-access-20261005/full/12378-entry.json,0,json,vma_expand.btf_proto,17176
+v-btf-field-access-20261005/full/12378-entry.json,0,json,vma_expand.entry,ebpfos_function_entry
+v-btf-field-access-20261005/full/12378-entry.json,0,json,vma_expand.entry_calling_convention,0
+v-btf-field-access-20261005/full/12378-entry.json,0,json,vma_expand.result,i32
+v-btf-field-access-20261005/full/12378-entry.json,0,json,vma_expand.source_calling_convention,0
+v-btf-field-access-20261005/full/12378-program-entry.json,0,json,vma_expand.argument_words,1
+v-btf-field-access-20261005/full/12378-program-entry.json,0,json,vma_expand.attach_btf_id,58178
+v-btf-field-access-20261005/full/12378-program-entry.json,0,json,vma_expand.entry,ebpfos_program
+v-btf-field-access-20261005/full/12378-program-entry.json,0,json,vma_expand.entry_mode,typed-export
+v-btf-field-access-20261005/full/12378-program-entry.json,0,json,vma_expand.expected_attach_type,24
+v-btf-field-access-20261005/full/12378-program-entry.json,0,json,vma_expand.program_type,26
+v-btf-field-access-20261005/full/12378-program-entry.json,0,json,vma_expand.role,58178
+v-btf-field-access-20261005/full/12378-program-entry.json,0,json,vma_expand.source,vma_expand
+v-btf-field-access-20261005/full/12378-program-entry.json,0,json,vma_expand.typed_entry,ebpfos_function_entry
+v-btf-field-access-20261005/full/12379-entry.json,0,json,commit_merge.arguments.length,1
+v-btf-field-access-20261005/full/12379-entry.json,0,json,commit_merge.arguments[0],ptr
+v-btf-field-access-20261005/full/12379-entry.json,0,json,commit_merge.btf_func,35974
+v-btf-field-access-20261005/full/12379-entry.json,0,json,commit_merge.btf_proto,17176
+v-btf-field-access-20261005/full/12379-entry.json,0,json,commit_merge.entry,ebpfos_function_entry
 v-btf-field-access-20261005/full/12379-entry.json,0,json,commit_merge.entry_calling_convention,0
 v-btf-field-access-20261005/full/12379-entry.json,0,json,commit_merge.result,i32
 v-btf-field-access-20261005/full/12379-entry.json,0,json,commit_merge.source_calling_convention,8
@@ -6373,134 +6533,3 @@ v-btf-field-access-20261005/full/13089-5.log.gz,48549,observation,text,indirect_
 v-btf-field-access-20261005/full/13089-5.log.gz,48550,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_trace_options_show	native_import
 v-btf-field-access-20261005/full/13089-5.log.gz,48551,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tramp_mremap	native_import
 v-btf-field-access-20261005/full/13089-5.log.gz,48552,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	trigger_show	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48553,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_ldiscs_seq_show	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48554,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_open	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48555,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_poll	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48556,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_release	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48557,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_get_icount	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48558,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_get_info_user	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48559,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_install	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48560,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_open	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48561,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_port_activate	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48562,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_proc_show	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48563,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_set_info_user	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48564,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	umount_check	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48565,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	univ8250_console_setup	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48566,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uptime_proc_show	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48567,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vcs_open	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48568,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vcs_poll	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48569,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vcs_release	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48570,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vdso_mremap	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48571,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	version_proc_show	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48572,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vmalloc_info_show	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48573,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vmstat_show	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48574,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vt_console_setup	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48575,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vt_resize	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48576,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	wq_affn_dfl_get	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48577,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	wq_affn_dfl_set	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48578,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	xol_mremap	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48579,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	zoneinfo_show	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48585,observation,text,indirect_target	__SCT__x86_pmu_drain_pebs	__bpf_trace_bpf_xdp_link_attach_failed	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48629,observation,text,indirect_target	__SCT__x86_pmu_drain_pebs	__probestub_bpf_xdp_link_attach_failed	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48691,observation,text,indirect_target	__SCT__x86_pmu_drain_pebs	__probestub_x86_fpu_xstate_check_failed	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48838,observation,text,indirect_target	__SCT__x86_pmu_drain_pebs	perf_trace_bpf_xdp_link_attach_failed	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48919,observation,text,indirect_target	__SCT__x86_pmu_drain_pebs	trace_event_raw_event_bpf_xdp_link_attach_failed	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,48973,observation,text,indirect_target	__SCT__x86_pmu_limit_period	__bpf_trace_bpf_xdp_link_attach_failed	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,49017,observation,text,indirect_target	__SCT__x86_pmu_limit_period	__probestub_bpf_xdp_link_attach_failed	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,49079,observation,text,indirect_target	__SCT__x86_pmu_limit_period	__probestub_x86_fpu_xstate_check_failed	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,49226,observation,text,indirect_target	__SCT__x86_pmu_limit_period	perf_trace_bpf_xdp_link_attach_failed	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,49307,observation,text,indirect_target	__SCT__x86_pmu_limit_period	trace_event_raw_event_bpf_xdp_link_attach_failed	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,49361,observation,text,indirect_target	__SCT__x86_pmu_put_event_constraints	__bpf_trace_bpf_xdp_link_attach_failed	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,49405,observation,text,indirect_target	__SCT__x86_pmu_put_event_constraints	__probestub_bpf_xdp_link_attach_failed	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,49467,observation,text,indirect_target	__SCT__x86_pmu_put_event_constraints	__probestub_x86_fpu_xstate_check_failed	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,49614,observation,text,indirect_target	__SCT__x86_pmu_put_event_constraints	perf_trace_bpf_xdp_link_attach_failed	native_import
-v-btf-field-access-20261005/full/13089-5.log.gz,49695,observation,text,indirect_target	__SCT__x86_pmu_put_event_constraints	trace_event_raw_event_bpf_xdp_link_attach_failed	native_import
-v-btf-field-access-20261005/full/13089-codegen.log.gz,1,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,1,repeated_observation,last_source_line,4090
-v-btf-field-access-20261005/full/13089-codegen.log.gz,4093,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,4093,repeated_observation,last_source_line,8182
-v-btf-field-access-20261005/full/13089-codegen.log.gz,8191,repeated_observation,occurrences,10
-v-btf-field-access-20261005/full/13089-codegen.log.gz,8191,repeated_observation,last_source_line,8218
-v-btf-field-access-20261005/full/13089-codegen.log.gz,8227,repeated_observation,occurrences,2
-v-btf-field-access-20261005/full/13089-codegen.log.gz,8227,repeated_observation,last_source_line,8392
-v-btf-field-access-20261005/full/13089-codegen.log.gz,8230,repeated_observation,occurrences,19
-v-btf-field-access-20261005/full/13089-codegen.log.gz,8230,repeated_observation,last_source_line,8449
-v-btf-field-access-20261005/full/13089-codegen.log.gz,8254,repeated_observation,occurrences,25
-v-btf-field-access-20261005/full/13089-codegen.log.gz,8254,repeated_observation,last_source_line,8326
-v-btf-field-access-20261005/full/13089-codegen.log.gz,8341,repeated_observation,occurrences,2
-v-btf-field-access-20261005/full/13089-codegen.log.gz,8341,repeated_observation,last_source_line,8344
-v-btf-field-access-20261005/full/13089-codegen.log.gz,8353,repeated_observation,occurrences,2
-v-btf-field-access-20261005/full/13089-codegen.log.gz,8353,repeated_observation,last_source_line,8356
-v-btf-field-access-20261005/full/13089-codegen.log.gz,8452,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,8452,repeated_observation,last_source_line,12541
-v-btf-field-access-20261005/full/13089-codegen.log.gz,12544,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,12544,repeated_observation,last_source_line,16633
-v-btf-field-access-20261005/full/13089-codegen.log.gz,16636,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,16636,repeated_observation,last_source_line,20725
-v-btf-field-access-20261005/full/13089-codegen.log.gz,20728,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,20728,repeated_observation,last_source_line,24817
-v-btf-field-access-20261005/full/13089-codegen.log.gz,24820,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,24820,repeated_observation,last_source_line,28909
-v-btf-field-access-20261005/full/13089-codegen.log.gz,28912,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,28912,repeated_observation,last_source_line,33001
-v-btf-field-access-20261005/full/13089-codegen.log.gz,33004,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,33004,repeated_observation,last_source_line,37093
-v-btf-field-access-20261005/full/13089-codegen.log.gz,37096,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,37096,repeated_observation,last_source_line,41185
-v-btf-field-access-20261005/full/13089-codegen.log.gz,41188,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,41188,repeated_observation,last_source_line,45277
-v-btf-field-access-20261005/full/13089-codegen.log.gz,45280,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,45280,repeated_observation,last_source_line,49369
-v-btf-field-access-20261005/full/13089-codegen.log.gz,49372,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,49372,repeated_observation,last_source_line,53461
-v-btf-field-access-20261005/full/13089-codegen.log.gz,53464,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,53464,repeated_observation,last_source_line,57553
-v-btf-field-access-20261005/full/13089-codegen.log.gz,57556,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,57556,repeated_observation,last_source_line,61645
-v-btf-field-access-20261005/full/13089-codegen.log.gz,61648,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,61648,repeated_observation,last_source_line,65737
-v-btf-field-access-20261005/full/13089-codegen.log.gz,65740,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,65740,repeated_observation,last_source_line,69829
-v-btf-field-access-20261005/full/13089-codegen.log.gz,69832,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,69832,repeated_observation,last_source_line,73921
-v-btf-field-access-20261005/full/13089-codegen.log.gz,73924,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,73924,repeated_observation,last_source_line,78013
-v-btf-field-access-20261005/full/13089-codegen.log.gz,78016,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,78016,repeated_observation,last_source_line,82105
-v-btf-field-access-20261005/full/13089-codegen.log.gz,82108,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,82108,repeated_observation,last_source_line,86197
-v-btf-field-access-20261005/full/13089-codegen.log.gz,86200,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,86200,repeated_observation,last_source_line,90289
-v-btf-field-access-20261005/full/13089-codegen.log.gz,90292,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,90292,repeated_observation,last_source_line,94381
-v-btf-field-access-20261005/full/13089-codegen.log.gz,94384,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,94384,repeated_observation,last_source_line,98473
-v-btf-field-access-20261005/full/13089-codegen.log.gz,98476,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,98476,repeated_observation,last_source_line,102565
-v-btf-field-access-20261005/full/13089-codegen.log.gz,102568,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,102568,repeated_observation,last_source_line,106657
-v-btf-field-access-20261005/full/13089-codegen.log.gz,106660,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,106660,repeated_observation,last_source_line,110749
-v-btf-field-access-20261005/full/13089-codegen.log.gz,110752,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/13089-codegen.log.gz,110752,repeated_observation,last_source_line,114841
-v-btf-field-access-20261005/full/13089-codegen.log.gz,114844,repeated_observation,occurrences,27
-v-btf-field-access-20261005/full/13089-codegen.log.gz,114844,repeated_observation,last_source_line,132646
-v-btf-field-access-20261005/full/13089-codegen.log.gz,114862,repeated_observation,occurrences,4
-v-btf-field-access-20261005/full/13089-codegen.log.gz,114862,repeated_observation,last_source_line,132655
-v-btf-field-access-20261005/full/13089-codegen.log.gz,114868,repeated_observation,occurrences,1141
-v-btf-field-access-20261005/full/13089-codegen.log.gz,114868,repeated_observation,last_source_line,132715
-v-btf-field-access-20261005/full/13089-codegen.log.gz,114931,repeated_observation,occurrences,2860
-v-btf-field-access-20261005/full/13089-codegen.log.gz,114931,repeated_observation,last_source_line,125695
-v-btf-field-access-20261005/full/13089-codegen.log.gz,125704,repeated_observation,occurrences,4
-v-btf-field-access-20261005/full/13089-codegen.log.gz,125704,repeated_observation,last_source_line,125716
-v-btf-field-access-20261005/full/13089-codegen.log.gz,125707,repeated_observation,occurrences,3
-v-btf-field-access-20261005/full/13089-codegen.log.gz,125707,repeated_observation,last_source_line,125722
-v-btf-field-access-20261005/full/13089-codegen.log.gz,125728,repeated_observation,occurrences,2
-v-btf-field-access-20261005/full/13089-codegen.log.gz,125728,repeated_observation,last_source_line,125731
-v-btf-field-access-20261005/full/13089-codegen.log.gz,125752,repeated_observation,occurrences,1881
-v-btf-field-access-20261005/full/13089-codegen.log.gz,125752,repeated_observation,last_source_line,132544
-v-btf-field-access-20261005/full/13089-codegen.log.gz,132580,repeated_observation,occurrences,5
-v-btf-field-access-20261005/full/13089-codegen.log.gz,132580,repeated_observation,last_source_line,132670
-v-btf-field-access-20261005/full/13089-codegen.log.gz,132595,repeated_observation,occurrences,2
-v-btf-field-access-20261005/full/13089-codegen.log.gz,132595,repeated_observation,last_source_line,132598
-v-btf-field-access-20261005/full/13089-codegen.log.gz,132607,repeated_observation,occurrences,8

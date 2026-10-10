@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pagetypeinfo_showblockcount_print[0].btf_id,39664
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pagetypeinfo_showblockcount_print[0].canonical_prototype,"[""fn"",""void"",[""ptr(struct seq_file)"",""ptr(struct pglist_data)"",""ptr(struct zone)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pagetypeinfo_showblockcount_print[0].prototype,"[""fn"",""void"",[""ptr(struct seq_file)"",""ptr(typedef pg_data_t(struct pglist_data))"",""ptr(struct zone)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pagetypeinfo_showblockcount_print[0].type_versions.pglist_data,17f415b009b96b904032aab569d05cdab253761d7d725666c6073e7237ff639f
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pagetypeinfo_showblockcount_print[0].type_versions.seq_file,62ab47d6e44969bc82eaed3dfc705e44b9fbc2d91cbbc1a7527890eca9887c03
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pagetypeinfo_showblockcount_print[0].type_versions.zone,a2834b8953ac1fab94acfa7981219d2d56d14058eb84cadb4b78876e12243827
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pagetypeinfo_showfree_print.length,1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pagetypeinfo_showfree_print[0].btf_id,39665
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pagetypeinfo_showfree_print[0].canonical_prototype,"[""fn"",""void"",[""ptr(struct seq_file)"",""ptr(struct pglist_data)"",""ptr(struct zone)""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pagetypeinfo_showfree_print[0].prototype,"[""fn"",""void"",[""ptr(struct seq_file)"",""ptr(typedef pg_data_t(struct pglist_data))"",""ptr(struct zone)""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pagetypeinfo_showfree_print[0].type_versions.pglist_data,17f415b009b96b904032aab569d05cdab253761d7d725666c6073e7237ff639f
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pagetypeinfo_showfree_print[0].type_versions.seq_file,62ab47d6e44969bc82eaed3dfc705e44b9fbc2d91cbbc1a7527890eca9887c03
@@ -5170,11 +5179,3 @@ u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_regist
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_card_driver[0].type_versions.pnp_card_driver,b2dbdbe9edab51130ec51e65e9dbe78e20ff40c835ec45fff36894980c8ff06b
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_dma_resource.length,1
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_dma_resource[0].btf_id,40927
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_dma_resource[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct pnp_dev)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8]"",""[\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8]""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_dma_resource[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct pnp_dev)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8]"",""[\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8]""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_dma_resource[0].type_versions.pnp_dev,72e556fac8aa2e0467f00b6fa73fe03d8b146408923f1495bf554f9d16712314
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_driver.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_driver[0].btf_id,40928
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_driver[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct pnp_driver)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_driver[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct pnp_driver)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_driver[0].type_versions.pnp_driver,f1ae60acd18b5fc397f90e915ab9fa6f38833ff1184c2fd1e13611158ebfa02a

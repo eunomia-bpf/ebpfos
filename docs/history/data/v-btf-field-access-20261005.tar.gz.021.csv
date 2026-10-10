@@ -1,4 +1,102 @@
 member,line_in_preview,record,key,value
+v-btf-field-access-20261005/full/4491-5.log.gz,47882,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_uint	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47883,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_ullong	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47884,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_ulong	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47885,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_ushort	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47886,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_bint	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47887,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_bool	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47888,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_bool_enable_only	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47889,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_byte	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47890,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_charp	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47891,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_copystring	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47892,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_do_rcu_barrier	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47893,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_event_clearing	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47894,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_first_fqs_jiffies	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47895,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_hexint	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47896,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_int	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47897,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_invbool	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47898,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_lid_init_state	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47899,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_long	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47900,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_next_fqs_jiffies	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47901,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_short	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47902,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_trace_method_name	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47903,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_trace_state	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47904,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_uint	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47905,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_ullong	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47906,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_ulong	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47907,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_ushort	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47908,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	parse_csi2_resource	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47909,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	path_check_mount	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47910,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pcc_send_data	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47911,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	percpu_array_map_gen_lookup	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47912,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	perf_mmap	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47913,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	perf_perm_irq_work_exit	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47914,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	perf_poll	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47915,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	perf_release	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47916,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	physflat_acpi_madt_oem_check	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47917,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pid_maps_open	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47918,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pid_smaps_open	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47919,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pid_table_root_permissions	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47920,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pidfd_poll	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47921,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pidfs_file_release	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47922,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pidfs_init_inode	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47923,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pipe_poll	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47924,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pipe_release	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47925,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	platform_match	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47926,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	platform_uevent	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47927,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pnp_bus_match	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47928,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pnp_uevent	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47929,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pnpacpi_allocated_resource	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47930,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pnpacpi_count_resources	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47931,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pnpacpi_option_resource	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47932,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pnpacpi_type_resources	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47933,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	power_supply_match_device_by_name	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47934,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	power_supply_match_device_fwnode	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47935,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	power_supply_read_temp	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47936,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	power_supply_uevent	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47937,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	probes_open	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47938,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	probes_profile_seq_show	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47939,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	probes_seq_show	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47940,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_dma_show	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47941,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_fd_iterate	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47942,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_fdinfo_iterate	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47943,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_fill_super	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47944,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_map_files_readdir	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47945,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_map_release	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47946,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_ns_dir_readdir	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47947,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_parse_param	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47948,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_readdir	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47949,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_reg_mmap	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47950,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_reg_open	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47951,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_reg_poll	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47952,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_reg_release	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47953,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_root_readdir	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47954,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_seq_open	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47955,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_seq_release	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47956,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_show_options	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47957,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_single_open	compiled_subprogram
+v-btf-field-access-20261005/full/4491-5.log.gz,47958,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_single_open.15654	compiled_subprogram
+v-btf-field-access-20261005/full/4491-5.log.gz,47959,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_single_show	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47960,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_sys_open	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47961,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_sys_poll	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47962,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_sys_readdir	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47963,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_task_readdir	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47964,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_tgid_base_readdir	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47965,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_tid_base_readdir	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47966,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	processor_get_cur_state	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47967,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	processor_get_max_state	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47968,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	profile_class_registered	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47969,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	profile_open	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47970,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	prog_array_map_poke_track	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47971,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	propagate_has_child_subreaper	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47972,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pseudo_fs_fill_super	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47973,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	psmouse_connect	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47974,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	psmouse_get_maxproto	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47975,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	psmouse_set_maxproto	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47976,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	psy_for_each_psy_cb	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47977,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ptmx_open	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47978,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pty_install	native_import
+v-btf-field-access-20261005/full/4491-5.log.gz,47979,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pty_open	native_import
 v-btf-field-access-20261005/full/4491-5.log.gz,47980,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pty_resize	native_import
 v-btf-field-access-20261005/full/4491-5.log.gz,47981,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pty_unix98_install	native_import
 v-btf-field-access-20261005/full/4491-5.log.gz,47982,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	r_show	native_import
@@ -6315,98 +6413,3 @@ v-btf-field-access-20261005/full/6336-codegen.log.gz,117297,repeated_observation
 v-btf-field-access-20261005/full/6336-codegen.log.gz,117297,repeated_observation,last_source_line,121386
 v-btf-field-access-20261005/full/6336-codegen.log.gz,121389,repeated_observation,occurrences,1364
 v-btf-field-access-20261005/full/6336-codegen.log.gz,121389,repeated_observation,last_source_line,125478
-v-btf-field-access-20261005/full/6336-codegen.log.gz,125481,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,125481,repeated_observation,last_source_line,129570
-v-btf-field-access-20261005/full/6336-codegen.log.gz,129573,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,129573,repeated_observation,last_source_line,133662
-v-btf-field-access-20261005/full/6336-codegen.log.gz,133665,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,133665,repeated_observation,last_source_line,137754
-v-btf-field-access-20261005/full/6336-codegen.log.gz,137757,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,137757,repeated_observation,last_source_line,141846
-v-btf-field-access-20261005/full/6336-codegen.log.gz,141849,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,141849,repeated_observation,last_source_line,145938
-v-btf-field-access-20261005/full/6336-codegen.log.gz,145941,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,145941,repeated_observation,last_source_line,150030
-v-btf-field-access-20261005/full/6336-codegen.log.gz,150033,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,150033,repeated_observation,last_source_line,154122
-v-btf-field-access-20261005/full/6336-codegen.log.gz,154125,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,154125,repeated_observation,last_source_line,158214
-v-btf-field-access-20261005/full/6336-codegen.log.gz,158217,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,158217,repeated_observation,last_source_line,162306
-v-btf-field-access-20261005/full/6336-codegen.log.gz,162309,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,162309,repeated_observation,last_source_line,166398
-v-btf-field-access-20261005/full/6336-codegen.log.gz,166401,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,166401,repeated_observation,last_source_line,170490
-v-btf-field-access-20261005/full/6336-codegen.log.gz,170493,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,170493,repeated_observation,last_source_line,174582
-v-btf-field-access-20261005/full/6336-codegen.log.gz,174585,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,174585,repeated_observation,last_source_line,178674
-v-btf-field-access-20261005/full/6336-codegen.log.gz,178677,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,178677,repeated_observation,last_source_line,182766
-v-btf-field-access-20261005/full/6336-codegen.log.gz,182769,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,182769,repeated_observation,last_source_line,186858
-v-btf-field-access-20261005/full/6336-codegen.log.gz,186861,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,186861,repeated_observation,last_source_line,190950
-v-btf-field-access-20261005/full/6336-codegen.log.gz,190953,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,190953,repeated_observation,last_source_line,195042
-v-btf-field-access-20261005/full/6336-codegen.log.gz,195045,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,195045,repeated_observation,last_source_line,199134
-v-btf-field-access-20261005/full/6336-codegen.log.gz,199139,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,199139,repeated_observation,last_source_line,203228
-v-btf-field-access-20261005/full/6336-codegen.log.gz,203231,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,203231,repeated_observation,last_source_line,207320
-v-btf-field-access-20261005/full/6336-codegen.log.gz,207323,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,207323,repeated_observation,last_source_line,211412
-v-btf-field-access-20261005/full/6336-codegen.log.gz,211415,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,211415,repeated_observation,last_source_line,215504
-v-btf-field-access-20261005/full/6336-codegen.log.gz,215507,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,215507,repeated_observation,last_source_line,219596
-v-btf-field-access-20261005/full/6336-codegen.log.gz,219599,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,219599,repeated_observation,last_source_line,223688
-v-btf-field-access-20261005/full/6336-codegen.log.gz,223691,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,223691,repeated_observation,last_source_line,227780
-v-btf-field-access-20261005/full/6336-codegen.log.gz,227783,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,227783,repeated_observation,last_source_line,231872
-v-btf-field-access-20261005/full/6336-codegen.log.gz,231875,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,231875,repeated_observation,last_source_line,235964
-v-btf-field-access-20261005/full/6336-codegen.log.gz,235967,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,235967,repeated_observation,last_source_line,240056
-v-btf-field-access-20261005/full/6336-codegen.log.gz,240059,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,240059,repeated_observation,last_source_line,244148
-v-btf-field-access-20261005/full/6336-codegen.log.gz,244151,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,244151,repeated_observation,last_source_line,248240
-v-btf-field-access-20261005/full/6336-codegen.log.gz,248243,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,248243,repeated_observation,last_source_line,252332
-v-btf-field-access-20261005/full/6336-codegen.log.gz,252335,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,252335,repeated_observation,last_source_line,256424
-v-btf-field-access-20261005/full/6336-codegen.log.gz,256427,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,256427,repeated_observation,last_source_line,260516
-v-btf-field-access-20261005/full/6336-codegen.log.gz,260519,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,260519,repeated_observation,last_source_line,264608
-v-btf-field-access-20261005/full/6336-codegen.log.gz,264611,repeated_observation,occurrences,1364
-v-btf-field-access-20261005/full/6336-codegen.log.gz,264611,repeated_observation,last_source_line,268700
-v-btf-field-access-20261005/full/6336-codegen.log.gz,1,observation,text,"error: kernel-src/kernel/kallsyms.c:412:12: in function t_show void (ptr, ptr, ptr): 0x56e018459c30: i64 = GlobalAddress<ptr @kallsyms_lookup_buildid> 0, kernel-src/kernel/kallsyms.c:412:12 @[ kernel-src/kernel/trace/ftrace.c:4406:8 @[ kernel-src/kernel/trace/ftrace.c:4495:6 ] ] too many arguments"
-v-btf-field-access-20261005/full/6336-codegen.log.gz,3,observation,text,"error: kernel-src/fs/seq_file.c:827:3: in function t_show void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,5,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4505:3: in function t_show void (ptr, ptr, ptr): 0x56e018459dd0: i64 = GlobalAddress<ptr @seq_printf> 0, kernel-src/kernel/trace/ftrace.c:4505:3 too many arguments"
-v-btf-field-access-20261005/full/6336-codegen.log.gz,7,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4096:10: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,37,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4099:25: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,40,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4098:2: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,43,observation,text,"error: kernel-src/kernel/trace/ftrace.c:0:0: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,46,observation,text,"error: <unknown>:0:0: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,49,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4175:2: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,55,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4492:6: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,58,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4492:18: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,61,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4493:3: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,67,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4403:8: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,70,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4402:7: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,145,observation,text,"error: kernel-src/kernel/kallsyms.c:412:12: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,151,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4409:3: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,157,observation,text,"error: kernel-src/fs/seq_file.c:675:18: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,166,observation,text,"error: kernel-src/fs/seq_file.c:828:14: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,169,observation,text,"error: kernel-src/fs/seq_file.c:827:15: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,175,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4415:6: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,178,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4416:3: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,184,observation,text,"error: kernel-src/fs/seq_file.c:0:0: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,187,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4502:12: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,190,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4507:18: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-v-btf-field-access-20261005/full/6336-codegen.log.gz,193,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4512:12: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."

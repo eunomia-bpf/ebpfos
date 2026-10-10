@@ -33,13 +33,13 @@ Observed results (source statements, including failed attempts):
 - `u-field-handoff-20261005/guest-generated/guest.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
 - `u-field-handoff-20261005/guest-generated/guest.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 - `u-field-handoff-20261005/field-load/0.tsv`: rows=2
-- `u-field-handoff-20261005/field-load/programs.tsv`: rows=1
-- `u-field-handoff-20261005/fixture-before-fields.tsv`: rows=0
+- `u-field-handoff-20261005/field-load/0.tsv`: numeric.offset_bytes.count=2
+- `u-field-handoff-20261005/field-load/0.tsv`: numeric.size_bytes.count=2
 - `u-field-handoff-20261005/fixture-before-imports.tsv`: rows=0
 - `u-field-handoff-20261005.tar.gz:artifact-counts`: regular_files=430
 - `u-field-handoff-20261005.tar.gz:artifact-counts`: member_bytes=68166368
 
-The extract contains 22,134 observation/field/table rows from 338 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -49,11 +49,14 @@ Identical selected lines within one log are stored once with occurrence count an
 
 Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
+Key-data format revision: 2.
+
 Reader inspection version: 9.
+
+Table format revision: 2.
 
 Extraction limitations; raw is retained for further review:
 
-- u-field-handoff-20261005/field-load/0.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - u-field-handoff-20261005/canonical-field-load/14152.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - u-field-handoff-20261005/canonical-field-load/13070.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - u-field-handoff-20261005/canonical-field-load/12247.tsv: no unambiguous named header; cells retained by position, column meanings need review
@@ -61,9 +64,10 @@ Extraction limitations; raw is retained for further review:
 - u-field-handoff-20261005/canonical-field-load/13499.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - u-field-handoff-20261005/canonical-field-load/13218.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - u-field-handoff-20261005/canonical-field-load/13061.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- u-field-handoff-20261005/canonical-field-load/3442.tsv: no unambiguous named header; cells retained by position, column meanings need review
 
-322 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+321 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
-CSV extracts: [u-field-handoff-20261005.tar.gz.001.csv](u-field-handoff-20261005.tar.gz.001.csv), [u-field-handoff-20261005.tar.gz.002.csv](u-field-handoff-20261005.tar.gz.002.csv), [u-field-handoff-20261005.tar.gz.003.csv](u-field-handoff-20261005.tar.gz.003.csv).
+CSV extracts: [u-field-handoff-20261005.tar.gz.001.csv](u-field-handoff-20261005.tar.gz.001.csv), [u-field-handoff-20261005.tar.gz.002.csv](u-field-handoff-20261005.tar.gz.002.csv).

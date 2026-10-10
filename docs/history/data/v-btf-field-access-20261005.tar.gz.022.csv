@@ -1,4 +1,99 @@
 member,line_in_preview,record,key,value
+v-btf-field-access-20261005/full/6336-codegen.log.gz,125481,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,125481,repeated_observation,last_source_line,129570
+v-btf-field-access-20261005/full/6336-codegen.log.gz,129573,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,129573,repeated_observation,last_source_line,133662
+v-btf-field-access-20261005/full/6336-codegen.log.gz,133665,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,133665,repeated_observation,last_source_line,137754
+v-btf-field-access-20261005/full/6336-codegen.log.gz,137757,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,137757,repeated_observation,last_source_line,141846
+v-btf-field-access-20261005/full/6336-codegen.log.gz,141849,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,141849,repeated_observation,last_source_line,145938
+v-btf-field-access-20261005/full/6336-codegen.log.gz,145941,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,145941,repeated_observation,last_source_line,150030
+v-btf-field-access-20261005/full/6336-codegen.log.gz,150033,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,150033,repeated_observation,last_source_line,154122
+v-btf-field-access-20261005/full/6336-codegen.log.gz,154125,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,154125,repeated_observation,last_source_line,158214
+v-btf-field-access-20261005/full/6336-codegen.log.gz,158217,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,158217,repeated_observation,last_source_line,162306
+v-btf-field-access-20261005/full/6336-codegen.log.gz,162309,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,162309,repeated_observation,last_source_line,166398
+v-btf-field-access-20261005/full/6336-codegen.log.gz,166401,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,166401,repeated_observation,last_source_line,170490
+v-btf-field-access-20261005/full/6336-codegen.log.gz,170493,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,170493,repeated_observation,last_source_line,174582
+v-btf-field-access-20261005/full/6336-codegen.log.gz,174585,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,174585,repeated_observation,last_source_line,178674
+v-btf-field-access-20261005/full/6336-codegen.log.gz,178677,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,178677,repeated_observation,last_source_line,182766
+v-btf-field-access-20261005/full/6336-codegen.log.gz,182769,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,182769,repeated_observation,last_source_line,186858
+v-btf-field-access-20261005/full/6336-codegen.log.gz,186861,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,186861,repeated_observation,last_source_line,190950
+v-btf-field-access-20261005/full/6336-codegen.log.gz,190953,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,190953,repeated_observation,last_source_line,195042
+v-btf-field-access-20261005/full/6336-codegen.log.gz,195045,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,195045,repeated_observation,last_source_line,199134
+v-btf-field-access-20261005/full/6336-codegen.log.gz,199139,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,199139,repeated_observation,last_source_line,203228
+v-btf-field-access-20261005/full/6336-codegen.log.gz,203231,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,203231,repeated_observation,last_source_line,207320
+v-btf-field-access-20261005/full/6336-codegen.log.gz,207323,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,207323,repeated_observation,last_source_line,211412
+v-btf-field-access-20261005/full/6336-codegen.log.gz,211415,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,211415,repeated_observation,last_source_line,215504
+v-btf-field-access-20261005/full/6336-codegen.log.gz,215507,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,215507,repeated_observation,last_source_line,219596
+v-btf-field-access-20261005/full/6336-codegen.log.gz,219599,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,219599,repeated_observation,last_source_line,223688
+v-btf-field-access-20261005/full/6336-codegen.log.gz,223691,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,223691,repeated_observation,last_source_line,227780
+v-btf-field-access-20261005/full/6336-codegen.log.gz,227783,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,227783,repeated_observation,last_source_line,231872
+v-btf-field-access-20261005/full/6336-codegen.log.gz,231875,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,231875,repeated_observation,last_source_line,235964
+v-btf-field-access-20261005/full/6336-codegen.log.gz,235967,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,235967,repeated_observation,last_source_line,240056
+v-btf-field-access-20261005/full/6336-codegen.log.gz,240059,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,240059,repeated_observation,last_source_line,244148
+v-btf-field-access-20261005/full/6336-codegen.log.gz,244151,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,244151,repeated_observation,last_source_line,248240
+v-btf-field-access-20261005/full/6336-codegen.log.gz,248243,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,248243,repeated_observation,last_source_line,252332
+v-btf-field-access-20261005/full/6336-codegen.log.gz,252335,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,252335,repeated_observation,last_source_line,256424
+v-btf-field-access-20261005/full/6336-codegen.log.gz,256427,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,256427,repeated_observation,last_source_line,260516
+v-btf-field-access-20261005/full/6336-codegen.log.gz,260519,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,260519,repeated_observation,last_source_line,264608
+v-btf-field-access-20261005/full/6336-codegen.log.gz,264611,repeated_observation,occurrences,1364
+v-btf-field-access-20261005/full/6336-codegen.log.gz,264611,repeated_observation,last_source_line,268700
+v-btf-field-access-20261005/full/6336-codegen.log.gz,1,observation,text,"error: kernel-src/kernel/kallsyms.c:412:12: in function t_show void (ptr, ptr, ptr): 0x56e018459c30: i64 = GlobalAddress<ptr @kallsyms_lookup_buildid> 0, kernel-src/kernel/kallsyms.c:412:12 @[ kernel-src/kernel/trace/ftrace.c:4406:8 @[ kernel-src/kernel/trace/ftrace.c:4495:6 ] ] too many arguments"
+v-btf-field-access-20261005/full/6336-codegen.log.gz,3,observation,text,"error: kernel-src/fs/seq_file.c:827:3: in function t_show void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,5,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4505:3: in function t_show void (ptr, ptr, ptr): 0x56e018459dd0: i64 = GlobalAddress<ptr @seq_printf> 0, kernel-src/kernel/trace/ftrace.c:4505:3 too many arguments"
+v-btf-field-access-20261005/full/6336-codegen.log.gz,7,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4096:10: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,37,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4099:25: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,40,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4098:2: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,43,observation,text,"error: kernel-src/kernel/trace/ftrace.c:0:0: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,46,observation,text,"error: <unknown>:0:0: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,49,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4175:2: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,55,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4492:6: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,58,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4492:18: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,61,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4493:3: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,67,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4403:8: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,70,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4402:7: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,145,observation,text,"error: kernel-src/kernel/kallsyms.c:412:12: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,151,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4409:3: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,157,observation,text,"error: kernel-src/fs/seq_file.c:675:18: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,166,observation,text,"error: kernel-src/fs/seq_file.c:828:14: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,169,observation,text,"error: kernel-src/fs/seq_file.c:827:15: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,175,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4415:6: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,178,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4416:3: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,184,observation,text,"error: kernel-src/fs/seq_file.c:0:0: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,187,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4502:12: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,190,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4507:18: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-field-access-20261005/full/6336-codegen.log.gz,193,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4512:12: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 v-btf-field-access-20261005/full/6336-codegen.log.gz,196,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4505:3: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 v-btf-field-access-20261005/full/6336-codegen.log.gz,202,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4513:10: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 v-btf-field-access-20261005/full/6336-codegen.log.gz,211,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4516:6: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
@@ -2835,6 +2930,7 @@ v-btf-field-access-20261005/full/build.tsv,0,json,columns[4],entry
 v-btf-field-access-20261005/full/build.tsv,0,json,columns[5],object
 v-btf-field-access-20261005/full/build.tsv,0,json,malformed_rows,0
 v-btf-field-access-20261005/full/build.tsv,0,json,header_recognized,true
+v-btf-field-access-20261005/full/build.tsv,0,json,preface.length,0
 v-btf-field-access-20261005/full/build.tsv,0,json,schema_known,true
 v-btf-field-access-20261005/full/build.tsv,0,json,schema_source,named header
 v-btf-field-access-20261005/full/build.tsv,0,json,counts.stage.built,747
@@ -2918,6 +3014,82 @@ v-btf-field-access-20261005/full/build.tsv,0,json,"counts.reason.error: <unknown
 v-btf-field-access-20261005/full/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x6082b54d5390: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 v-btf-field-access-20261005/full/build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x5a2b3bdd19a0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.length,1009
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.,747
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.native_argument_count,17
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.[long values],45
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,11
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/dcache.c:1839:2: in function __d_alloc void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,52
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/v-btf-field-access/modules/units/units/11176.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x5c913dc2b790: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5828677daf90: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158858112,1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:1080:2: in function __set_task_comm void (ptr, ptr, i1, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x55f0810e40d0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x55567c9c8d50: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5089020,11
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/drivers/char/random.c:403:4: in function _get_random_bytes void (ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1746616,1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>,1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/fork.c:2113:3: in function copy_process void (ptr, i32, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/drivers/char/random.c:319:2: in function crng_make_state void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_context_result_abi,4
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,3
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x58f3546536a0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x6497827f7790: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/include/linux/bitmap.h:286:2: in function dup_fd void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/string_helpers.c:1011:3: in function dup_task_struct void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: Cannot select: 0x62ddad6e9a20: i64 = ConstantPool<i32 0> 0,1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158938840,1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5861942,1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5faddca63db0: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x607a9c2db650: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: unimplemented opcode: 22,2
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/slub.c:2650:4: in function kmem_cache_free_bulk void (ptr, i64, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x6449fc435a10: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3823699,1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x577863b4ced0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/v-btf-field-access/modules/units/units/11184.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x5f5521a37b00: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/kernel/fork.c:1170:2: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.,1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x6108208520f0: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/events/internal.h:182:2: in function perf_event_exit_event void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",2
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/arch/x86/include/asm/pgtable.h:1460:2: in function pgd_alloc void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3376852,1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149592721,1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158924012,1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151017354,1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x5b652447e010: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x62aeab476d70: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149121590,1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149604675,1
+v-btf-field-access-20261005/full/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2386096,1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x6082b54d5390: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+v-btf-field-access-20261005/full/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x5a2b3bdd19a0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-btf-field-access-20261005/full/build.tsv,0,json,small_rows.length,0
 v-btf-field-access-20261005/full/compiler-config.json,0,json,entry_mode,typed-export
 v-btf-field-access-20261005/full/compiler-config.json,0,json,canonical_manifest,/workspaces/repository/.build/v-btf-field-access/compiler/canonical.json
@@ -3014,6 +3186,7 @@ v-btf-field-access-20261005/full/koperation-data/btf-bindings.tsv,0,json,columns
 v-btf-field-access-20261005/full/koperation-data/btf-bindings.tsv,0,json,columns[6],abi
 v-btf-field-access-20261005/full/koperation-data/btf-bindings.tsv,0,json,malformed_rows,0
 v-btf-field-access-20261005/full/koperation-data/btf-bindings.tsv,0,json,header_recognized,true
+v-btf-field-access-20261005/full/koperation-data/btf-bindings.tsv,0,json,preface.length,0
 v-btf-field-access-20261005/full/koperation-data/btf-bindings.tsv,0,json,schema_known,true
 v-btf-field-access-20261005/full/koperation-data/btf-bindings.tsv,0,json,schema_source,named header
 v-btf-field-access-20261005/full/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -3201,6 +3374,7 @@ v-btf-field-access-20261005/full/koperation-data/core-btf-bindings.tsv,0,json,co
 v-btf-field-access-20261005/full/koperation-data/core-btf-bindings.tsv,0,json,columns[1],descriptor
 v-btf-field-access-20261005/full/koperation-data/core-btf-bindings.tsv,0,json,malformed_rows,0
 v-btf-field-access-20261005/full/koperation-data/core-btf-bindings.tsv,0,json,header_recognized,true
+v-btf-field-access-20261005/full/koperation-data/core-btf-bindings.tsv,0,json,preface.length,0
 v-btf-field-access-20261005/full/koperation-data/core-btf-bindings.tsv,0,json,schema_known,true
 v-btf-field-access-20261005/full/koperation-data/core-btf-bindings.tsv,0,json,schema_source,named header
 v-btf-field-access-20261005/full/koperation-data/core-btf-bindings.tsv,0,json,outcomes.length,0
@@ -3244,6 +3418,7 @@ v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,co
 v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,header_recognized,true
+v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,preface.length,0
 v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,schema_known,true
 v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,schema_source,named header
 v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4660
@@ -6564,251 +6739,3 @@ v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,ou
 v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1656].function,p_stop
 v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1656].lowering_status,not_lowered
 v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1657].function,t_show_filters
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1657].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1658].function,t_show_filters
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1658].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1659].function,perf_ftrace_function_call
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1659].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1660].function,perf_ftrace_function_call
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1660].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1661].function,process_preds
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1661].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1662].function,process_preds
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1662].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1663].function,trace_event_raw_event_bpf_trace_printk
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1663].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1664].function,trace_event_raw_event_bpf_trace_printk
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1664].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1665].function,perf_trace_bpf_trace_printk
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1665].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1666].function,perf_trace_bpf_trace_printk
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1666].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1667].function,bpf_trace_run1
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1667].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1668].function,bpf_trace_run1
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1668].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1669].function,bpf_trace_run9
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1669].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1670].function,bpf_trace_run9
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1670].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1671].function,bpf_trace_run8
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1671].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1672].function,bpf_trace_run8
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1672].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1673].function,bpf_trace_run7
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1673].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1674].function,bpf_trace_run7
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1674].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1675].function,bpf_trace_run6
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1675].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1676].function,bpf_trace_run6
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1676].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1677].function,bpf_trace_run5
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1677].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1678].function,bpf_trace_run5
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1678].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1679].function,bpf_trace_run4
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1679].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1680].function,bpf_trace_run4
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1680].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1681].function,bpf_trace_run3
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1681].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1682].function,bpf_trace_run3
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1682].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1683].function,bpf_trace_run2
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1683].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1684].function,bpf_trace_run2
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1684].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1685].function,bpf_trace_run12
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1685].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1686].function,bpf_trace_run12
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1686].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1687].function,bpf_trace_run11
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1687].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1688].function,bpf_trace_run11
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1688].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1689].function,bpf_trace_run10
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1689].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1690].function,bpf_trace_run10
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1690].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1691].function,trace_call_bpf
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1691].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1692].function,trace_call_bpf
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1692].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1693].function,trace_call_bpf
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1693].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1694].function,trace_call_bpf
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1694].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1695].function,trace_call_bpf
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1695].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1696].function,trace_call_bpf
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1696].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1697].function,trace_call_bpf
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1697].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1698].function,trace_call_bpf
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1698].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1699].function,bpf_perf_event_output
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1699].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1700].function,bpf_perf_event_output
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1700].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1701].function,bpf_event_output
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1701].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1702].function,bpf_event_output
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1702].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1703].function,bpf_perf_event_output_tp
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1703].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1704].function,bpf_perf_event_output_tp
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1704].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1705].function,bpf_perf_event_output_raw_tp
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1705].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1706].function,bpf_perf_event_output_raw_tp
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1706].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1707].function,perf_event_query_prog_array
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1707].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1708].function,perf_event_query_prog_array
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1708].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1709].function,perf_event_query_prog_array
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1709].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1710].function,perf_event_query_prog_array
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1710].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1711].function,bpf_put_raw_tracepoint
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1711].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1712].function,bpf_put_raw_tracepoint
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1712].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1713].function,bpf_uprobe_multi_link_attach
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1713].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1714].function,bpf_uprobe_multi_link_attach
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1714].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1715].function,bpf_uprobe_multi_link_attach
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1715].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1716].function,bpf_uprobe_multi_link_attach
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1716].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1717].function,bpf_uprobe_multi_link_attach
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1717].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1718].function,bpf_uprobe_multi_link_attach
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1718].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1719].function,bpf_uprobe_multi_link_attach
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1719].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1720].function,bpf_uprobe_multi_link_attach
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1720].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1721].function,bpf_uprobe_multi_link_fill_link_info
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1721].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1722].function,bpf_uprobe_multi_link_fill_link_info
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1722].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1723].function,bpf_uprobe_multi_link_fill_link_info
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1723].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1724].function,bpf_uprobe_multi_link_fill_link_info
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1724].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1725].function,bpf_uprobe_multi_link_fill_link_info
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1725].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1726].function,bpf_uprobe_multi_link_fill_link_info
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1726].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1727].function,bpf_uprobe_multi_link_fill_link_info
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1727].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1728].function,bpf_uprobe_multi_link_fill_link_info
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1728].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1729].function,uprobe_prog_run
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1729].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1730].function,uprobe_prog_run
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1730].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1731].function,uprobe_prog_run
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1731].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1732].function,uprobe_prog_run
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1732].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1733].function,uprobe_prog_run
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1733].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1734].function,uprobe_prog_run
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1734].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1735].function,trace_event_raw_event_error_report_template
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1735].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1736].function,trace_event_raw_event_error_report_template
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1736].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1737].function,perf_trace_error_report_template
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1737].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1738].function,perf_trace_error_report_template
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1738].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1739].function,trace_event_raw_event_wakeup_source
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1739].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1740].function,trace_event_raw_event_wakeup_source
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1740].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1741].function,perf_trace_wakeup_source
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1741].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1742].function,perf_trace_wakeup_source
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1742].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1743].function,trace_event_raw_event_suspend_resume
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1743].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1744].function,trace_event_raw_event_suspend_resume
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1744].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1745].function,perf_trace_suspend_resume
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1745].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1746].function,perf_trace_suspend_resume
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1746].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1747].function,trace_event_raw_event_pstate_sample
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1747].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1748].function,trace_event_raw_event_pstate_sample
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1748].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1749].function,perf_trace_pstate_sample
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1749].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1750].function,perf_trace_pstate_sample
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1750].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1751].function,trace_event_raw_event_pm_qos_update
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1751].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1752].function,trace_event_raw_event_pm_qos_update
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1752].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1753].function,perf_trace_pm_qos_update
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1753].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1754].function,perf_trace_pm_qos_update
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1754].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1755].function,trace_event_raw_event_guest_halt_poll_ns
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1755].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1756].function,trace_event_raw_event_guest_halt_poll_ns
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1756].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1757].function,perf_trace_guest_halt_poll_ns
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1757].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1758].function,perf_trace_guest_halt_poll_ns
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1758].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1759].function,trace_event_raw_event_dev_pm_qos_request
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1759].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1760].function,trace_event_raw_event_dev_pm_qos_request
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1760].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1761].function,perf_trace_dev_pm_qos_request
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1761].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1762].function,perf_trace_dev_pm_qos_request
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1762].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1763].function,trace_event_raw_event_cpu_latency_qos_request
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1763].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1764].function,trace_event_raw_event_cpu_latency_qos_request
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1764].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1765].function,perf_trace_cpu_latency_qos_request
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1765].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1766].function,perf_trace_cpu_latency_qos_request
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1766].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1767].function,trace_event_raw_event_cpu_idle_miss
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1767].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1768].function,trace_event_raw_event_cpu_idle_miss
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1768].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1769].function,perf_trace_cpu_idle_miss
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1769].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1770].function,perf_trace_cpu_idle_miss
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1770].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1771].function,trace_event_raw_event_cpu_frequency_limits
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1771].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1772].function,trace_event_raw_event_cpu_frequency_limits
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1772].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1773].function,perf_trace_cpu_frequency_limits
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1773].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1774].function,perf_trace_cpu_frequency_limits
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1774].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1775].function,trace_event_raw_event_cpu
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1775].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1776].function,trace_event_raw_event_cpu
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1776].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1777].function,perf_trace_cpu
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1777].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1778].function,perf_trace_cpu
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1778].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1779].function,uprobe_dispatcher
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1779].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1780].function,uprobe_dispatcher
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1780].lowering_status,not_lowered
-v-btf-field-access-20261005/full/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[1781].function,uretprobe_dispatcher

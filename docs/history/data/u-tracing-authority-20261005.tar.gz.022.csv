@@ -1,4 +1,14 @@
 member,line_in_preview,record,key,value
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_hpet.length,1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_hpet[0].btf_id,48582
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_hpet[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct irq_fwspec)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_hpet[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct irq_fwspec)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_hpet[0].type_versions.irq_fwspec,9fcca021879342302a1c8acd679128960cb70f03b8fa582f79a58632347f4afa
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_ioapic.length,1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_ioapic[0].btf_id,48583
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_ioapic[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct irq_fwspec)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_ioapic[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct irq_fwspec)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_fwspec_is_ioapic[0].type_versions.irq_fwspec,9fcca021879342302a1c8acd679128960cb70f03b8fa582f79a58632347f4afa
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_get_event_constraints.length,1
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_get_event_constraints[0].btf_id,48584
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.x86_get_event_constraints[0].canonical_prototype,"[""fn"",""ptr(struct event_constraint)"",[""ptr(struct cpu_hw_events)"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""ptr(struct perf_event)""]]"
@@ -6850,15 +6860,3 @@ u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_f
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_fixed_event_info[0].fields[3][0],enable_bit_mask
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_fixed_event_info[0].fields[3][1],"typedef u16(typedef __u16([""INT"",""short unsigned int"",2,""(none)"",0,16]))"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_fixed_event_info[0].fields[3][2],32
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_fixed_event_info[0].fields[3][3],0
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_fixed_event_info[0].size,6
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_fixed_event_info[0].version,db69ecf4ec0cf73d180c1ae619b4c591c315c02729b3ad23c9319484ed7e675a
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_ged_device.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_ged_device[0].btf_id,26070
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_ged_device[0].canonical_field_types.length,2
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_ged_device[0].canonical_field_types[0],ptr(struct device)
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_ged_device[0].canonical_field_types[1],struct list_head layout=cbdc9c4cf87fb932292f1dbef8da29885ed2ce2efb9021b72e3bdcc7fe010fb5
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_ged_device[0].fields.length,2
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_ged_device[0].fields[0].length,4
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_ged_device[0].fields[0][0],dev
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.acpi_ged_device[0].fields[0][1],ptr(struct device)

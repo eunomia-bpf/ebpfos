@@ -1,4 +1,14 @@
 member,line_in_preview,record,key,value
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.d_make_discardable[0].btf_id,31845
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.d_make_discardable[0].canonical_prototype,"[""fn"",""void"",[""ptr(struct dentry)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.d_make_discardable[0].prototype,"[""fn"",""void"",[""ptr(struct dentry)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.d_make_discardable[0].type_versions.dentry,292dd9997d831893fef57b78dac0225a60ef6a411472e5a7977df9848794c703
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.d_make_persistent.length,1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.d_make_persistent[0].btf_id,31846
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.d_make_persistent[0].canonical_prototype,"[""fn"",""ptr(struct dentry)"",[""ptr(struct dentry)"",""ptr(struct inode)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.d_make_persistent[0].prototype,"[""fn"",""ptr(struct dentry)"",[""ptr(struct dentry)"",""ptr(struct inode)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.d_make_persistent[0].type_versions.dentry,292dd9997d831893fef57b78dac0225a60ef6a411472e5a7977df9848794c703
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.d_make_persistent[0].type_versions.inode,e1d0e94b4791d72002267ad9978f08f286f42deaa7bc5261cb057bb80a723be1
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.d_make_root.length,1
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.d_make_root[0].btf_id,31847
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.d_make_root[0].canonical_prototype,"[""fn"",""ptr(struct dentry)"",[""ptr(struct inode)""]]"
@@ -5266,10 +5276,3 @@ u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ebpfos_com
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ebpfos_component_entry_address[0].type_versions.ebpfos_native_entry,9b1669f24ee790ef8f5166182877b1b9cd71413cfd9c53da778a1ceee90f4c5d
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ebpfos_component_entry_create.length,1
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ebpfos_component_entry_create[0].btf_id,33069
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ebpfos_component_entry_create[0].canonical_prototype,"[""fn"",""ptr(struct ebpfos_native_entry)"",[""ptr(struct ebpfos_executor_root_slot)"",""[\""INT\"",\""long long unsigned int\"",8,\""(none)\"",0,64]"",""ptr(struct btf)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""ptr(void)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ebpfos_component_entry_create[0].prototype,"[""fn"",""ptr(struct ebpfos_native_entry)"",[""ptr(struct ebpfos_executor_root_slot)"",""typedef u64(typedef __u64([\""INT\"",\""long long unsigned int\"",8,\""(none)\"",0,64]))"",""ptr(struct btf)"",""typedef u32(typedef __u32([\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]))"",""ptr(void)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ebpfos_component_entry_create[0].type_versions.btf,a9bf2c7015f2a3f8807ff32eecfb5c2325069f61b9a1b5b998aa71dd688fb0be
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ebpfos_component_entry_create[0].type_versions.ebpfos_executor_root_slot,19cdb64c1b1b0cbb99087443c2365c312093fa77966dab7260fcc5695c930f30
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ebpfos_component_entry_create[0].type_versions.ebpfos_native_entry,9b1669f24ee790ef8f5166182877b1b9cd71413cfd9c53da778a1ceee90f4c5d
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ebpfos_component_entry_destroy.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ebpfos_component_entry_destroy[0].btf_id,33070

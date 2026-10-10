@@ -1,4 +1,21 @@
 member,line_in_preview,record,key,value
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].fields[0][0],name_off
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].fields[0][1],"typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32])"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].fields[0][2],0
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].fields[0][3],0
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].fields[1].length,4
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].fields[1][0],type
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].fields[1][1],"typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32])"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].fields[1][2],32
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].fields[1][3],0
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].fields[2].length,4
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].fields[2][0],offset
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].fields[2][1],"typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32])"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].fields[2][2],64
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].fields[2][3],0
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].size,12
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_member[0].version,a33a475d2fa69bc1bb01f46fd720f18d20a09a061b5962bc3e96e326dca4a342
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_mod_pair.length,1
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_mod_pair[0].btf_id,29886
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_mod_pair[0].canonical_field_types.length,2
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.btf_mod_pair[0].canonical_field_types[0],ptr(struct btf)
@@ -6922,16 +6939,3 @@ u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinf
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].btf_id,31641
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].canonical_field_types.length,13
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].canonical_field_types[0],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].canonical_field_types[1],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].canonical_field_types[2],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].canonical_field_types[3],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].canonical_field_types[4],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].canonical_field_types[5],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].canonical_field_types[6],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].canonical_field_types[7],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].canonical_field_types[8],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].canonical_field_types[9],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].canonical_field_types[10],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].canonical_field_types[11],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].canonical_field_types[12],union (anon) layout=27a880f7368943a6f170d211a80b34f17253d742268c76026a75acd809b2c22c
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.cpuinfo_topology[0].fields.length,13

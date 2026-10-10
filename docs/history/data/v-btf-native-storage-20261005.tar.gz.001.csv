@@ -291,6 +291,7 @@ v-btf-native-storage-20261005/composed/build.tsv,0,json,columns[4],entry
 v-btf-native-storage-20261005/composed/build.tsv,0,json,columns[5],object
 v-btf-native-storage-20261005/composed/build.tsv,0,json,malformed_rows,0
 v-btf-native-storage-20261005/composed/build.tsv,0,json,header_recognized,true
+v-btf-native-storage-20261005/composed/build.tsv,0,json,preface.length,0
 v-btf-native-storage-20261005/composed/build.tsv,0,json,schema_known,true
 v-btf-native-storage-20261005/composed/build.tsv,0,json,schema_source,named header
 v-btf-native-storage-20261005/composed/build.tsv,0,json,counts.stage.built,747
@@ -375,6 +376,83 @@ v-btf-native-storage-20261005/composed/build.tsv,0,json,"counts.reason.error: <u
 v-btf-native-storage-20261005/composed/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x56307c1a8c10: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 v-btf-native-storage-20261005/composed/build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x56cbcd8116d0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.length,1009
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.,747
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.native_argument_count,17
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.[long values],44
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,11
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/dcache.c:1839:2: in function __d_alloc void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,52
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/v-btf-native-storage/modules/units/units/11176.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x58208554d890: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x55fcd627e460: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158858112,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:1080:2: in function __set_task_comm void (ptr, ptr, i1, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5c16f4243190: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5598a0dfa980: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5089020,11
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/drivers/char/random.c:403:4: in function _get_random_bytes void (ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1746616,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/fork.c:2113:3: in function copy_process void (ptr, i32, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/drivers/char/random.c:319:2: in function crng_make_state void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_context_result_abi,4
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,3
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x5934015622e0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x63895ffc9a00: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/include/linux/bitmap.h:286:2: in function dup_fd void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/string_helpers.c:1011:3: in function dup_task_struct void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: Cannot select: 0x58d7211786e0: i64 = ConstantPool<i32 0> 0,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158938840,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5861942,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5f3f0b72bd70: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x61dd51f7aaf0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/seq_file.c:827:3: in function t_show.7630 void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: unimplemented opcode: 22,2
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/slub.c:2650:4: in function kmem_cache_free_bulk void (ptr, i64, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x5f9522155a40: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3823699,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x56b1f31e4880: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/v-btf-native-storage/modules/units/units/11184.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x647c832cadb0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/kernel/fork.c:1170:2: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x6338cb499350: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/events/internal.h:182:2: in function perf_event_exit_event void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",2
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/arch/x86/include/asm/pgtable.h:1460:2: in function pgd_alloc void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3376852,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149592721,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158924012,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151017354,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x56697fde74a0: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x59644074e000: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149121590,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149604675,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2386096,1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x56307c1a8c10: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+v-btf-native-storage-20261005/composed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x56cbcd8116d0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 v-btf-native-storage-20261005/composed/build.tsv,0,json,small_rows.length,0
 v-btf-native-storage-20261005/composed/composed-outcomes.tsv,0,json,rows,1009
 v-btf-native-storage-20261005/composed/composed-outcomes.tsv,0,json,columns.length,5
@@ -385,6 +463,7 @@ v-btf-native-storage-20261005/composed/composed-outcomes.tsv,0,json,columns[3],d
 v-btf-native-storage-20261005/composed/composed-outcomes.tsv,0,json,columns[4],compiler_emitted
 v-btf-native-storage-20261005/composed/composed-outcomes.tsv,0,json,malformed_rows,0
 v-btf-native-storage-20261005/composed/composed-outcomes.tsv,0,json,header_recognized,true
+v-btf-native-storage-20261005/composed/composed-outcomes.tsv,0,json,preface.length,0
 v-btf-native-storage-20261005/composed/composed-outcomes.tsv,0,json,schema_known,true
 v-btf-native-storage-20261005/composed/composed-outcomes.tsv,0,json,schema_source,named header
 v-btf-native-storage-20261005/composed/composed-outcomes.tsv,0,json,counts.first_failure_stage.load,659
@@ -5070,6 +5149,7 @@ v-btf-native-storage-20261005/composed/stock-loads.tsv,0,json,columns[3],diagnos
 v-btf-native-storage-20261005/composed/stock-loads.tsv,0,json,columns[4],detail
 v-btf-native-storage-20261005/composed/stock-loads.tsv,0,json,malformed_rows,0
 v-btf-native-storage-20261005/composed/stock-loads.tsv,0,json,header_recognized,true
+v-btf-native-storage-20261005/composed/stock-loads.tsv,0,json,preface.length,0
 v-btf-native-storage-20261005/composed/stock-loads.tsv,0,json,schema_known,true
 v-btf-native-storage-20261005/composed/stock-loads.tsv,0,json,schema_source,named header
 v-btf-native-storage-20261005/composed/stock-loads.tsv,0,json,counts.failure.,20
@@ -7264,116 +7344,3 @@ v-btf-native-storage-20261005/file-sha256.json,0,json,full/11411-9.log,e3b0c4429
 v-btf-native-storage-20261005/file-sha256.json,0,json,full/11411-9.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 v-btf-native-storage-20261005/file-sha256.json,0,json,full/11411-before-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 v-btf-native-storage-20261005/file-sha256.json,0,json,full/11411-before-entry-0.stdout,d46d0cbfc0e23db0ac2cd39443ce47e141e4f6e9dc15a58210a158acd69c0eb0
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11411-codegen.log,7fba52894efaf2c052519aeb3d623d6f3d04c94f5d8cce4181b529c3ac2ac96a
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11411-codegen.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11411-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11411-entry-0.stdout,c6196c396aa3783fe2b69f75bd9f8602cc19c002c0014ccc2f129d6c1c44c683
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11411-entry-abi.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11411-entry-abi.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11411-entry.json,c723ca01cb4d9b5207f7fa04427c8edace86f26449f22c62c39c1d3e4fe5894e
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11411.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11411.stdout,51b8469e705619466497d6f7d7b464da075e36a9e93e29a1f84e291b429ffc7d
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-0.log,d547a1fdb6363a4fc574c7b7e14e43f59d6a907869cd70313c321bc4feb763a2
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-0.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-1.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-10.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-10.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-2.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-2.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-3.log,972a8039d14f884b9798d9c163d746f63fa4e72d96e973b5417a6a59e2ab7fc6
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-3.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-4.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-4.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-5.log,a24130ceb79daec28e88e482e7ec62db8f63f082662e8b55445004a8105fd168
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-5.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-6.log,318ef704b51a697fcf29a8d05754e6fc45464a21a7fa0977ff63f77b95fb42b0
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-6.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-7.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-7.stdout,fe9f504868cc6dae1d7d18fbb387a2e8189d40d0ae978255b848b7c8eb5c973c
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-8.log,423b23cbd7b2a44e18eaeaedf5c938c8e00433fb76abc12f4af11651d5e48ff3
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-8.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-9.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-9.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-before-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-before-entry-0.stdout,d0f826cb95d552a9fede54eeb8fdbd2ba79f110e58e314874ea75648de123b3b
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-codegen.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-codegen.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-entry-0.stdout,ec38b8b175189ecfbff6525fac10f641b6141e5e6c607e32452f4b2a0e9eb44b
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-entry-abi.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-entry-abi.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-entry.json,0a9ec63b342b75184518624ad481f10484b4543fa5875ced3692eb486015d671
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416-program-entry.json,dcfee37b693c79c222abcd5b5ffe21b1cb77ede2bba415f8ff39fc8266ce8e84
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11416.stdout,71608d15149ec6a1e566c57a2ad45f62efca51e665e562241201aa9cd501cb8e
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-0.log,d547a1fdb6363a4fc574c7b7e14e43f59d6a907869cd70313c321bc4feb763a2
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-0.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-1.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-10.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-10.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-2.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-2.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-3.log,8fb12b061feff52a48ccbc024b0b76d02727dfd0bc556595000a6381f7675108
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-3.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-4.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-4.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-5.log,282c3506fb32c72ee2a060142586e07ca690b94a7167ddbbac3c3e835c462daa
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-5.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-6.log,8bdfd95b63975c5f6ed96c7f455267b95d024d18eb9566a08c9281771343fc47
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-6.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-7.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-7.stdout,c70df6b28c53119cf47aa416efc4117e318d98f31c207b3e4575d2c1b9f94c9d
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-8.log,d9e91f47f41b49d12c053371a4646ebdcc4936fa5b3f01b03c9eda80691ace36
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-8.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-9.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-9.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-before-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-before-entry-0.stdout,0f203b73a645a1b267327e575243be2bd54c933938793abf8d1f99a6837fd676
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-codegen.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-codegen.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-entry-0.stdout,99744da0d21bec919a2fd23d9a8a1e4ae7610b9c5169a10499fd1471d63a9179
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-entry-abi.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-entry-abi.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-entry.json,17530e6f39db72bc3eee9e489f73a1cdaec8b31e63c9b6afa74fefd7e3c9c0fe
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435-program-entry.json,62eb0bce5a36dae91a29d812879d6d1087ba6a463937457a22c1dc5f9ffe92c5
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11435.stdout,73d812437c6c926171f04c2c822716db8c15fd74fa75ce16065de71a256b3a2a
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-0.log,d547a1fdb6363a4fc574c7b7e14e43f59d6a907869cd70313c321bc4feb763a2
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-0.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-1.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-10.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-10.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-2.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-2.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-3.log,972a8039d14f884b9798d9c163d746f63fa4e72d96e973b5417a6a59e2ab7fc6
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-3.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-4.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-4.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-5.log,e8087eb02444852a8a6a2d6756ad3e2c330303e98d7026c85c52484a0dd46a23
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-5.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-6.log,318ef704b51a697fcf29a8d05754e6fc45464a21a7fa0977ff63f77b95fb42b0
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-6.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-7.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-7.stdout,833289e10bb469aa90fab9474efb1ef3612a41039419aca5629b1face0a24742
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-8.log,d9e91f47f41b49d12c053371a4646ebdcc4936fa5b3f01b03c9eda80691ace36
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-8.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-9.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-9.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-before-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-before-entry-0.stdout,3d936317d91fa691d65561080e2685c4f390fd7d52204ba32b23afdc07715d94
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-codegen.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-codegen.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-entry-0.stdout,908a7b64704fb1aa03d64b641e74dff95f4026feef50568d1829c3c859241474
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-entry-abi.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-entry-abi.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-entry.json,914b2d28043e52ecfbd5ec7eea6fcfbbe3570834bd9f013af40f635140f88d38
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436-program-entry.json,3ef02952ccc24108ee206906ef7add1a3a4724b3e1cf19500267ae08569e682e
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11436.stdout,5fc11d49b8cbd8e9cf7ab02d83f4fc2d86aac0c1bb8d26b495f874c6e7684831
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11437-0.log,d547a1fdb6363a4fc574c7b7e14e43f59d6a907869cd70313c321bc4feb763a2
-v-btf-native-storage-20261005/file-sha256.json,0,json,full/11437-0.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855

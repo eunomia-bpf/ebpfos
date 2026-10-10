@@ -1,4 +1,9 @@
 member,line_in_preview,record,key,value
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_reclaim_retry_zone[0].canonical_prototype,"[""fn"",""void"",[""ptr(void)"",""ptr(struct zoneref)"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""_Bool\"",1,\""BOOL\"",0,8]""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_reclaim_retry_zone[0].prototype,"[""fn"",""void"",[""ptr(void)"",""ptr(struct zoneref)"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""typedef bool([\""INT\"",\""_Bool\"",1,\""BOOL\"",0,8])""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_reclaim_retry_zone[0].type_versions.zoneref,d2e2f095b817722495f1d8fd443be2566f4d5ef440ee0de00f6ff27d9b78a00a
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_rss_stat.length,1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_rss_stat[0].btf_id,46081
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_rss_stat[0].canonical_prototype,"[""fn"",""void"",[""ptr(void)"",""ptr(struct mm_struct)"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_rss_stat[0].prototype,"[""fn"",""void"",[""ptr(void)"",""ptr(struct mm_struct)"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_rss_stat[0].type_versions.mm_struct,920227cbf15a3bc6018c7957e9c01802f91781708ac56d0077a59fc121dc2eec
@@ -4697,12 +4702,3 @@ u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_p
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_put[0].canonical_prototype,"[""fn"",""void"",[""ptr(struct tty_port)""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_put[0].prototype,"[""fn"",""void"",[""ptr(struct tty_port)""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_put[0].type_versions.tty_port,960c8815c94183725bcac06373ec24c7ba7b86c3aa45a71696bf47993c751c05
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_raise_dtr_rts.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_raise_dtr_rts[0].btf_id,47208
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_raise_dtr_rts[0].canonical_prototype,"[""fn"",""void"",[""ptr(struct tty_port)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_raise_dtr_rts[0].prototype,"[""fn"",""void"",[""ptr(struct tty_port)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_raise_dtr_rts[0].type_versions.tty_port,960c8815c94183725bcac06373ec24c7ba7b86c3aa45a71696bf47993c751c05
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_register_device.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_register_device[0].btf_id,47209
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_register_device[0].canonical_prototype,"[""fn"",""ptr(struct device)"",[""ptr(struct tty_port)"",""ptr(struct tty_driver)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""ptr(struct device)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.tty_port_register_device[0].prototype,"[""fn"",""ptr(struct device)"",[""ptr(struct tty_port)"",""ptr(struct tty_driver)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""ptr(struct device)""]]"

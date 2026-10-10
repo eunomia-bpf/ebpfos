@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.store_bind[0].type_versions.device,cdb6317cf3b90c262ca21e46cbb6e257b2efd7aad7e5165b81d54856d6d2850b
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.store_bind[0].type_versions.device_attribute,c36dcfc0630d743b77ede63e14e5eb15076fc83fb027a606710177d555988cf5
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.store_boost.length,1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.store_boost[0].btf_id,44649
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.store_boost[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long int\"",8,\""SIGNED\"",0,64]"",[""ptr(struct kobject)"",""ptr(struct kobj_attribute)"",""ptr(const([\""INT\"",\""char\"",1,\""(none)\"",0,8]))"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.store_boost[0].prototype,"[""fn"",""typedef ssize_t(typedef __kernel_ssize_t(typedef __kernel_long_t([\""INT\"",\""long int\"",8,\""SIGNED\"",0,64])))"",[""ptr(struct kobject)"",""ptr(struct kobj_attribute)"",""ptr(const([\""INT\"",\""char\"",1,\""(none)\"",0,8]))"",""typedef size_t(typedef __kernel_size_t(typedef __kernel_ulong_t([\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64])))""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.store_boost[0].type_versions.kobj_attribute,5ce2dd058f3118022c60d5f204dfce1a18d2da561b6433a8f43779200091c8d9
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.store_boost[0].type_versions.kobject,1984511ad2c7fb50966b04bc5b86448e7a493eed4a6077a240d71361c97de5b3
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.store_current_governor.length,1
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.store_current_governor[0].btf_id,44650
@@ -4936,8 +4943,3 @@ u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_even
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_rcu_utilization[0].prototype,"[""fn"",""void"",[""ptr(void)"",""ptr(const([\""INT\"",\""char\"",1,\""(none)\"",0,8]))""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_reclaim_retry_zone.length,1
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_reclaim_retry_zone[0].btf_id,46080
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_reclaim_retry_zone[0].canonical_prototype,"[""fn"",""void"",[""ptr(void)"",""ptr(struct zoneref)"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""_Bool\"",1,\""BOOL\"",0,8]""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_reclaim_retry_zone[0].prototype,"[""fn"",""void"",[""ptr(void)"",""ptr(struct zoneref)"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""typedef bool([\""INT\"",\""_Bool\"",1,\""BOOL\"",0,8])""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_reclaim_retry_zone[0].type_versions.zoneref,d2e2f095b817722495f1d8fd443be2566f4d5ef440ee0de00f6ff27d9b78a00a
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_rss_stat.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.trace_event_raw_event_rss_stat[0].btf_id,46081

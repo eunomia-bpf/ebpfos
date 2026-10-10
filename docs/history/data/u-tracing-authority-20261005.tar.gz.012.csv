@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.hmac_sha256.length,1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.hmac_sha256[0].btf_id,35579
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.hmac_sha256[0].canonical_prototype,"[""fn"",""void"",[""ptr(const (anon)(struct hmac_sha256_key))"",""ptr(const([\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8]))"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""ptr([\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8])""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.hmac_sha256[0].prototype,"[""fn"",""void"",[""ptr(const (anon)(struct hmac_sha256_key))"",""ptr(const(typedef u8(typedef __u8([\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8]))))"",""typedef size_t(typedef __kernel_size_t(typedef __kernel_ulong_t([\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64])))"",""ptr(typedef u8(typedef __u8([\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8])))""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.hmac_sha256[0].type_versions.hmac_sha256_key,919551af7fdb48c0f4e52e44ba9b5d43f8725f6871534df2be79424fec2767a4
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.hmac_sha256_final.length,1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.hmac_sha256_final[0].btf_id,35581
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.hmac_sha256_final[0].canonical_prototype,"[""fn"",""void"",[""ptr(struct hmac_sha256_ctx)"",""ptr([\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8])""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.hmac_sha256_final[0].prototype,"[""fn"",""void"",[""ptr(struct hmac_sha256_ctx)"",""ptr(typedef u8(typedef __u8([\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8])))""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.hmac_sha256_final[0].type_versions.hmac_sha256_ctx,2cf830f568530e4877a75b194c5236ec2977c67b920cbf5e009a7776d4b39242
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.hmac_sha256_init_usingrawkey.length,1
@@ -5488,12 +5496,3 @@ u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.irq_domain
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.irq_domain_free_irqs_common.length,1
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.irq_domain_free_irqs_common[0].btf_id,36903
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.irq_domain_free_irqs_common[0].canonical_prototype,"[""fn"",""void"",[""ptr(struct irq_domain)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.irq_domain_free_irqs_common[0].prototype,"[""fn"",""void"",[""ptr(struct irq_domain)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.irq_domain_free_irqs_common[0].type_versions.irq_domain,67a50d0666422ecbf1ebcdd0cc7b7f4b43a7c22da74679bf094dbed69f7b0188
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.irq_domain_free_irqs_hierarchy.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.irq_domain_free_irqs_hierarchy[0].btf_id,36904
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.irq_domain_free_irqs_hierarchy[0].canonical_prototype,"[""fn"",""void"",[""ptr(struct irq_domain)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.irq_domain_free_irqs_hierarchy[0].prototype,"[""fn"",""void"",[""ptr(struct irq_domain)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.irq_domain_free_irqs_hierarchy[0].type_versions.irq_domain,67a50d0666422ecbf1ebcdd0cc7b7f4b43a7c22da74679bf094dbed69f7b0188
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.irq_domain_free_irqs_parent.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.irq_domain_free_irqs_parent[0].btf_id,36905

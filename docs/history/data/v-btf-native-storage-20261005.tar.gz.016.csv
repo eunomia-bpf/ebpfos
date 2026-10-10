@@ -1,4 +1,111 @@
 member,line_in_preview,record,key,value
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,143221,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,143221,repeated_observation,last_source_line,147310
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,147313,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,147313,repeated_observation,last_source_line,151402
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,151405,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,151405,repeated_observation,last_source_line,155494
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,155497,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,155497,repeated_observation,last_source_line,159586
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,159589,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,159589,repeated_observation,last_source_line,163678
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,163681,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,163681,repeated_observation,last_source_line,167770
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,167773,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,167773,repeated_observation,last_source_line,171862
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,171865,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,171865,repeated_observation,last_source_line,175954
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,175957,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,175957,repeated_observation,last_source_line,180046
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,180053,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,180053,repeated_observation,last_source_line,184142
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,184145,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,184145,repeated_observation,last_source_line,188234
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,188237,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,188237,repeated_observation,last_source_line,192326
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,192329,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,192329,repeated_observation,last_source_line,196418
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,196421,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,196421,repeated_observation,last_source_line,200510
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,200513,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,200513,repeated_observation,last_source_line,204602
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,204605,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,204605,repeated_observation,last_source_line,208694
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,208697,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,208697,repeated_observation,last_source_line,212786
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,212789,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,212789,repeated_observation,last_source_line,216878
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,216881,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,216881,repeated_observation,last_source_line,220970
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,220973,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,220973,repeated_observation,last_source_line,225062
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,225065,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,225065,repeated_observation,last_source_line,229154
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,229157,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,229157,repeated_observation,last_source_line,233246
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,233249,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,233249,repeated_observation,last_source_line,237338
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,237341,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,237341,repeated_observation,last_source_line,241430
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,241433,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,241433,repeated_observation,last_source_line,245522
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,245525,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,245525,repeated_observation,last_source_line,249614
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,249623,repeated_observation,occurrences,10
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,249623,repeated_observation,last_source_line,249650
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,249659,repeated_observation,occurrences,2
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,249659,repeated_observation,last_source_line,249824
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,249662,repeated_observation,occurrences,19
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,249662,repeated_observation,last_source_line,249881
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,249686,repeated_observation,occurrences,25
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,249686,repeated_observation,last_source_line,249758
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,249773,repeated_observation,occurrences,2
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,249773,repeated_observation,last_source_line,249776
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,249785,repeated_observation,occurrences,2
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,249785,repeated_observation,last_source_line,249788
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,249884,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,249884,repeated_observation,last_source_line,253973
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,253976,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,253976,repeated_observation,last_source_line,258065
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,258068,repeated_observation,occurrences,1364
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,258068,repeated_observation,last_source_line,262157
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262162,repeated_observation,occurrences,21
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262162,repeated_observation,last_source_line,269146
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262180,repeated_observation,occurrences,3
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262180,repeated_observation,last_source_line,262186
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262189,repeated_observation,occurrences,761
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262189,repeated_observation,last_source_line,269188
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262195,repeated_observation,occurrences,4
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262195,repeated_observation,last_source_line,262204
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262243,repeated_observation,occurrences,2
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262243,repeated_observation,last_source_line,262246
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262252,repeated_observation,occurrences,2
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262252,repeated_observation,last_source_line,262255
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262261,repeated_observation,occurrences,2
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262261,repeated_observation,last_source_line,262264
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262285,repeated_observation,occurrences,1527
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,262285,repeated_observation,last_source_line,269077
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,269098,repeated_observation,occurrences,2
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,269098,repeated_observation,last_source_line,269167
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,269104,repeated_observation,occurrences,2
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,269104,repeated_observation,last_source_line,269107
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,269122,repeated_observation,occurrences,2
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,269122,repeated_observation,last_source_line,269125
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,269131,repeated_observation,occurrences,2
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,269131,repeated_observation,last_source_line,269134
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,269194,repeated_observation,occurrences,2
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,269194,repeated_observation,last_source_line,269197
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,1,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_mem_disconnect void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,4093,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_pelt_irq_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,8185,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_mm_filemap_delete_from_page_cache void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,12277,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_sched_util_est_se_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,16369,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_mm_vmscan_write_folio void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,20461,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_sb_mark_inode_writeback void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,24553,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_x86_fpu_xstate_check_failed void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,28645,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_exit_mmap void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,32737,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_sched_kthread_stop void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,36829,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_irq_matrix_online void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+v-btf-native-storage-20261005/full/13720-codegen.log.gz,40921,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_pelt_cfs_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 v-btf-native-storage-20261005/full/13720-codegen.log.gz,45013,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_sched_process_free void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 v-btf-native-storage-20261005/full/13720-codegen.log.gz,49105,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_x86_fpu_before_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 v-btf-native-storage-20261005/full/13720-codegen.log.gz,53197,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_initcall_start void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
@@ -5440,85 +5547,3 @@ v-btf-native-storage-20261005/full/14163-5.log.gz,47880,observation,text,indirec
 v-btf-native-storage-20261005/full/14163-5.log.gz,47881,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_timer_expire_exit	compiled_subprogram
 v-btf-native-storage-20261005/full/14163-5.log.gz,47882,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_timer_init	compiled_subprogram
 v-btf-native-storage-20261005/full/14163-5.log.gz,47883,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_workqueue_activate_work	compiled_subprogram
-v-btf-native-storage-20261005/full/14163-5.log.gz,47884,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_workqueue_execute_start	compiled_subprogram
-v-btf-native-storage-20261005/full/14163-5.log.gz,47885,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_writeback_bdi_register	compiled_subprogram
-v-btf-native-storage-20261005/full/14163-5.log.gz,47886,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_writeback_dirty_inode_enqueue	compiled_subprogram
-v-btf-native-storage-20261005/full/14163-5.log.gz,47887,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_writeback_lazytime	compiled_subprogram
-v-btf-native-storage-20261005/full/14163-5.log.gz,47888,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_writeback_sb_inodes_requeue	compiled_subprogram
-v-btf-native-storage-20261005/full/14163-5.log.gz,47889,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_writeback_wake_background	compiled_subprogram
-v-btf-native-storage-20261005/full/14163-5.log.gz,47890,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_x86_fpu_after_save	compiled_subprogram
-v-btf-native-storage-20261005/full/14163-5.log.gz,47891,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_x86_fpu_before_save	compiled_subprogram
-v-btf-native-storage-20261005/full/14163-5.log.gz,47892,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_x86_fpu_copy_dst	compiled_subprogram
-v-btf-native-storage-20261005/full/14163-5.log.gz,47893,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_x86_fpu_dropped	compiled_subprogram
-v-btf-native-storage-20261005/full/14163-5.log.gz,47894,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_x86_fpu_regs_activated	compiled_subprogram
-v-btf-native-storage-20261005/full/14163-5.log.gz,47895,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_x86_fpu_regs_deactivated	compiled_subprogram
-v-btf-native-storage-20261005/full/14163-5.log.gz,47896,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/14163-5.log.gz,47897,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__bpf_prog_ret0_warn	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47898,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__bpf_prog_ret1	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47899,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__bus_removed_driver	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47900,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__check_hid_generic	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47901,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__device_attach_driver	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47902,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__driver_attach	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47903,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__hid_bus_driver_added	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47904,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__hid_bus_reprobe_drivers	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47905,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__ioremap_collect_map_flags	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47906,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__platform_match	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47907,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__power_supply_am_i_supplied	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47908,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__power_supply_changed_work	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47909,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__power_supply_get_supplier_property	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47910,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__power_supply_is_system_supplied	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47911,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_bpf_trace_printk	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47912,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47913,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_cpu_frequency_limits	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47914,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_exit_mmap	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47915,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_hrtimer_cancel	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47916,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_hrtimer_expire_exit	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47917,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_initcall_level	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47918,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_initcall_start	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47919,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_irq_matrix_offline	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47920,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_irq_matrix_online	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47921,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_irq_matrix_remove_reserved	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47922,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_irq_matrix_reserve	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47923,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_mem_disconnect	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47924,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_mm_filemap_add_to_page_cache	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47925,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_mm_filemap_delete_from_page_cache	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47926,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_mm_lru_activate	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47927,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_mm_lru_insertion	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47928,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_mm_page_free_batched	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47929,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_mm_setup_per_zone_wmarks	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47930,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_mm_vmscan_write_folio	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47931,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_notifier_register	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47932,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_notifier_run	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47933,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_notifier_unregister	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47934,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_oom_score_adj_update	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47935,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_pelt_cfs_tp	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47936,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_pelt_dl_tp	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47937,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_pelt_hw_tp	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47938,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_pelt_irq_tp	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47939,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_pelt_rt_tp	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47940,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_pelt_se_tp	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47941,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_percpu_create_chunk	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47942,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_percpu_destroy_chunk	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47943,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_rcu_utilization	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47944,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_sb_clear_inode_writeback	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47945,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_sb_mark_inode_writeback	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47946,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_sched_cpu_capacity_tp	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47947,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_sched_kthread_stop	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47948,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_sched_kthread_work_execute_start	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47949,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_sched_process_free	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47950,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_sched_process_wait	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47951,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_sched_util_est_cfs_tp	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47952,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_sched_util_est_se_tp	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47953,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_sched_wait_task	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47954,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_sched_wakeup	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47955,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_sched_wakeup_new	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47956,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_sched_waking	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47957,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_thermal_temperature	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47958,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_timer_cancel	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47959,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_timer_expire_exit	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47960,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_timer_init	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47961,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_workqueue_activate_work	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47962,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_workqueue_execute_start	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47963,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_writeback_bdi_register	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47964,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_writeback_dirty_inode_enqueue	native_import
-v-btf-native-storage-20261005/full/14163-5.log.gz,47965,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__traceiter_writeback_lazytime	native_import

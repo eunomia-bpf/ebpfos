@@ -31,6 +31,7 @@ v-btf-intrinsic-params-20261005/focused-final/koperation-data/opcode-manifest.ts
 v-btf-intrinsic-params-20261005/focused-final/koperation-data/opcode-manifest.tsv,0,json,columns[10],host_guard
 v-btf-intrinsic-params-20261005/focused-final/koperation-data/opcode-manifest.tsv,0,json,malformed_rows,0
 v-btf-intrinsic-params-20261005/focused-final/koperation-data/opcode-manifest.tsv,0,json,header_recognized,true
+v-btf-intrinsic-params-20261005/focused-final/koperation-data/opcode-manifest.tsv,0,json,preface.length,0
 v-btf-intrinsic-params-20261005/focused-final/koperation-data/opcode-manifest.tsv,0,json,schema_known,true
 v-btf-intrinsic-params-20261005/focused-final/koperation-data/opcode-manifest.tsv,0,json,schema_source,named header
 v-btf-intrinsic-params-20261005/focused-final/koperation-data/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -368,6 +369,7 @@ v-btf-intrinsic-params-20261005/focused-final/koperation-data/intrinsic-opcodes.
 v-btf-intrinsic-params-20261005/focused-final/koperation-data/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 v-btf-intrinsic-params-20261005/focused-final/koperation-data/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 v-btf-intrinsic-params-20261005/focused-final/koperation-data/intrinsic-opcodes.tsv,0,json,header_recognized,true
+v-btf-intrinsic-params-20261005/focused-final/koperation-data/intrinsic-opcodes.tsv,0,json,preface.length,0
 v-btf-intrinsic-params-20261005/focused-final/koperation-data/intrinsic-opcodes.tsv,0,json,schema_known,true
 v-btf-intrinsic-params-20261005/focused-final/koperation-data/intrinsic-opcodes.tsv,0,json,schema_source,named header
 v-btf-intrinsic-params-20261005/focused-final/koperation-data/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4660
@@ -7026,5 +7028,3 @@ v-btf-intrinsic-params-20261005/focused-final/koperation-data/intrinsic-opcodes.
 v-btf-intrinsic-params-20261005/focused-final/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3325].function,vfs_copy_file_range
 v-btf-intrinsic-params-20261005/focused-final/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3325].lowering_status,not_lowered
 v-btf-intrinsic-params-20261005/focused-final/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3326].function,vfs_copy_file_range
-v-btf-intrinsic-params-20261005/focused-final/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3326].lowering_status,not_lowered
-v-btf-intrinsic-params-20261005/focused-final/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3327].function,vfs_copy_file_range

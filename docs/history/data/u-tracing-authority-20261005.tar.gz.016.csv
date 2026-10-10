@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_dma_resource[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct pnp_dev)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8]"",""[\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8]""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_dma_resource[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct pnp_dev)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8]"",""[\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8]""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_dma_resource[0].type_versions.pnp_dev,72e556fac8aa2e0467f00b6fa73fe03d8b146408923f1495bf554f9d16712314
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_driver.length,1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_driver[0].btf_id,40928
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_driver[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct pnp_driver)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_driver[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct pnp_driver)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_driver[0].type_versions.pnp_driver,f1ae60acd18b5fc397f90e915ab9fa6f38833ff1184c2fd1e13611158ebfa02a
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_irq_resource.length,1
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_irq_resource[0].btf_id,40929
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.pnp_register_irq_resource[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct pnp_dev)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""ptr(typedef pnp_irq_mask_t)"",""[\""INT\"",\""unsigned char\"",1,\""(none)\"",0,8]""]]"
@@ -4845,14 +4853,3 @@ u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_get_
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_get_tree[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct fs_context)""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_get_tree[0].type_versions.fs_context,74293d92c13e1b894562b119b591e2d9a6600ff2658ba13ba71adfbd50246be1
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_init_fs_context.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_init_fs_context[0].btf_id,42026
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_init_fs_context[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct fs_context)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_init_fs_context[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct fs_context)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_init_fs_context[0].type_versions.fs_context,74293d92c13e1b894562b119b591e2d9a6600ff2658ba13ba71adfbd50246be1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_kill_sb.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_kill_sb[0].btf_id,42027
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_kill_sb[0].canonical_prototype,"[""fn"",""void"",[""ptr(struct super_block)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_kill_sb[0].prototype,"[""fn"",""void"",[""ptr(struct super_block)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_kill_sb[0].type_versions.super_block,78981dc019215a7efd1f3185443fa4035b20fbbd14b15ae81898d751e2318d09
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_mkdir.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_mkdir[0].btf_id,42028

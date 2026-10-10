@@ -7,6 +7,7 @@ u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,columns[1],c
 u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,columns[2],column_3
 u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,malformed_rows,0
 u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,header_recognized,false
+u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,preface.length,0
 u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,schema_known,false
 u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,schema_source,unknown
 u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv,0,json,outcomes.length,0

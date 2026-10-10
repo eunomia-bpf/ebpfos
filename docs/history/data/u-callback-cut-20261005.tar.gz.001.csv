@@ -1163,6 +1163,7 @@ u-callback-cut-20261005/final-build/outcomes.tsv,0,json,columns[2],first_failure
 u-callback-cut-20261005/final-build/outcomes.tsv,0,json,columns[3],detail
 u-callback-cut-20261005/final-build/outcomes.tsv,0,json,malformed_rows,0
 u-callback-cut-20261005/final-build/outcomes.tsv,0,json,header_recognized,true
+u-callback-cut-20261005/final-build/outcomes.tsv,0,json,preface.length,0
 u-callback-cut-20261005/final-build/outcomes.tsv,0,json,schema_known,true
 u-callback-cut-20261005/final-build/outcomes.tsv,0,json,schema_source,named header
 u-callback-cut-20261005/final-build/outcomes.tsv,0,json,counts.first_failure_stage.extract,843
@@ -6483,6 +6484,7 @@ u-callback-cut-20261005/final-build/build.tsv,0,json,columns[4],entry
 u-callback-cut-20261005/final-build/build.tsv,0,json,columns[5],object
 u-callback-cut-20261005/final-build/build.tsv,0,json,malformed_rows,0
 u-callback-cut-20261005/final-build/build.tsv,0,json,header_recognized,true
+u-callback-cut-20261005/final-build/build.tsv,0,json,preface.length,0
 u-callback-cut-20261005/final-build/build.tsv,0,json,schema_known,true
 u-callback-cut-20261005/final-build/build.tsv,0,json,schema_source,named header
 u-callback-cut-20261005/final-build/build.tsv,0,json,counts.stage.extract,843
@@ -6655,6 +6657,170 @@ u-callback-cut-20261005/final-build/build.tsv,0,json,counts.reason.LLVM ERROR: s
 u-callback-cut-20261005/final-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: wq_worker_running: slot_argument_not_scalar,1
 u-callback-cut-20261005/final-build/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: xattr_resolve_name: slot_result_not_u32_or_void,1
 u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.length,1031
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,843
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: ___d_drop: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.,13
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __anon_vma_interval_tree_augment_rotate: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __d_instantiate: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __d_lookup_unhash: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __d_rehash: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __file_ref_put: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,7
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __hrtimer_get_next_event: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __hrtimer_setup: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158856457,2
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __lookup_mnt: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __mod_zone_page_state: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __ns_ref_active_get: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __ns_ref_active_put: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __put_unused_fd: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __remove_hrtimer: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __task_pid_nr_ns: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.native_argument_count,5
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __vfs_getxattr: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_rseq: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: __zone_watermark_ok: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: _raw_read_unlock: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: _raw_spin_trylock: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: _raw_spin_unlock: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: _raw_spin_unlock_irq: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: _raw_spin_unlock_irqrestore: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: _raw_write_unlock_irq: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: account_process_tick: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: account_system_time: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: assign_work: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: atime_needs_update: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: avg_vruntime: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: bprm_stack_limits: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: calc_global_load_tick: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: calc_wheel_index: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: can_vma_merge_left: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: can_vma_merge_right: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: chacha_block_generic: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: chacha_permute: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: check_vma_flags: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: choose_idle_cpu: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: choose_new_asid: slot_result_btf_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: copy_from_kernel_nofault: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: copy_from_kernel_nofault_allowed: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: count_mounts: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: cp_new_stat: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,3
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: current_time: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: d_flags_for_inode: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: d_op_flags: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158881549,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: down_read_trylock: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: exact_lock: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: exact_match: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: fast_mix: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: file_close_fd_locked: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: file_init_path: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: find_filesystem: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: find_mergeable_anon_vma: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: find_submount: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: find_task_by_pid_ns: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: folio_add_new_anon_rmap: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: fpstate_reset: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,"outcomes.counts.reason.LLVM ERROR: Broken module found, compilation aborted!",1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: free_vmap_area_rb_augment_cb_rotate: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: get_pid_task: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: get_task_pid: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: get_vfs_caps_from_disk: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: get_work_pool: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: hrtimer_active: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: hrtimer_update_next_event: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: in_group_p: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.native_return_type,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: inode_init_always_gfp: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: inode_init_owner: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: inode_just_drop: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: insert_vmap_area: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: io_serial_in: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: io_serial_out: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: is_mergeable_anon_vma: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: is_valid_gup_args: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: kernel_init_pages: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: kernfs_active: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: ktime_expiry_to_cycles: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: ktime_get: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: ktime_get_coarse_real_ts64_mg: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: ktime_get_update_offsets_now: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: ktime_get_with_offset: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: lapic_next_deadline: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: lookup_constant: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: make_visible: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: memfd_check_seals_mmap: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: min_vruntime_cb_rotate: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: mmap_action_prepare: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: mnt_add_to_ns: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: mnt_get_write_access: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: mnt_put_write_access: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: mod_node_page_state: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: move_linked_works: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: mprotect_folio_pte_batch: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: mutex_trylock: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: name_to_int: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: pcpu_alloc_area: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: pcpu_block_update: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: pcpu_block_update_hint_alloc: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: pcpu_chunk_refresh_hint: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: pcpu_chunk_relocate: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: pcpu_find_block_fit: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: pcpu_free_area: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: pcpu_next_fit_region: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: pcpu_next_md_free_region: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: pid_child_should_wake: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: pid_delete_dentry: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: pid_vnr: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: place_entity: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: post_init_entity_util_avg: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: prep_compound_page: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: prep_new_page: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: prepend: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: prepend_name: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: rcu_gpnum_ovf: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: rcu_segcblist_accelerate: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: rcu_segcblist_advance: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: rcu_segcblist_extract_done_cbs: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: rcu_watching_snap_save: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: read_hpet: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: recalc_sigpending_tsk: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: reusable_anon_vma: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: rw_verify_area: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: save_fpregs_to_fpstate: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.native_parameter_type,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: set_dumpable: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: set_next_task_idle: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: set_normalized_timespec64: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: set_task_max_allowed_capacity: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: set_tracefs_inode_owner: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: shmem_file_open: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: shmem_init_inode: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: sigaction_compat_abi: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: sighand_ctor: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: simple_read_from_buffer: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: special_mapping_close: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: special_mapping_fault: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: splice_folio_into_pipe: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: task_fork_fair: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: timestamp_truncate: slot_native_argument_count,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: tracefs_d_revalidate: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: try_grab_folio: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: try_release_thread_stack_to_cache: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: unmapped_area_topdown: slot_result_not_u32_or_void,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: update_deadline: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: update_rq_clock: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: update_vsyscall: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: vdso_fault: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: vm_stat_account: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: vma_interval_tree_augment_rotate: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: vma_set_page_prot: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: vma_wants_writenotify: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: vruntime_eligible: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: workingset_activation: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: wq_worker_running: slot_argument_not_scalar,1
+u-callback-cut-20261005/final-build/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: scalar slot lowering: xattr_resolve_name: slot_result_not_u32_or_void,1
 u-callback-cut-20261005/final-build/build.tsv,0,json,small_rows.length,0
 u-callback-cut-20261005/final-build/13523-entry.json,0,json,sane_fdtable_size.error,native_btf_function_count_0
 u-callback-cut-20261005/final-build/13763-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __vfs_getxattr: slot_result_not_u32_or_void

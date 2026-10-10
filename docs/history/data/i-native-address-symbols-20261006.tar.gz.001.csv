@@ -201,6 +201,7 @@ i-native-address-symbols-20261006/fixtures/host/symbols.tsv,0,json,columns[0],co
 i-native-address-symbols-20261006/fixtures/host/symbols.tsv,0,json,columns[1],column_2
 i-native-address-symbols-20261006/fixtures/host/symbols.tsv,0,json,malformed_rows,0
 i-native-address-symbols-20261006/fixtures/host/symbols.tsv,0,json,header_recognized,false
+i-native-address-symbols-20261006/fixtures/host/symbols.tsv,0,json,preface.length,0
 i-native-address-symbols-20261006/fixtures/host/symbols.tsv,0,json,schema_known,false
 i-native-address-symbols-20261006/fixtures/host/symbols.tsv,0,json,schema_source,unknown
 i-native-address-symbols-20261006/fixtures/host/symbols.tsv,0,json,outcomes.length,0
@@ -244,6 +245,7 @@ i-native-address-symbols-20261006/fixtures/symbols.tsv,0,json,columns[0],column_
 i-native-address-symbols-20261006/fixtures/symbols.tsv,0,json,columns[1],column_2
 i-native-address-symbols-20261006/fixtures/symbols.tsv,0,json,malformed_rows,0
 i-native-address-symbols-20261006/fixtures/symbols.tsv,0,json,header_recognized,false
+i-native-address-symbols-20261006/fixtures/symbols.tsv,0,json,preface.length,0
 i-native-address-symbols-20261006/fixtures/symbols.tsv,0,json,schema_known,false
 i-native-address-symbols-20261006/fixtures/symbols.tsv,0,json,schema_source,unknown
 i-native-address-symbols-20261006/fixtures/symbols.tsv,0,json,outcomes.length,0

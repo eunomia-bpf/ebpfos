@@ -1,4 +1,15 @@
 member,line_in_preview,record,key,value
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_init_fs_context[0].btf_id,42026
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_init_fs_context[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct fs_context)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_init_fs_context[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct fs_context)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_init_fs_context[0].type_versions.fs_context,74293d92c13e1b894562b119b591e2d9a6600ff2658ba13ba71adfbd50246be1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_kill_sb.length,1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_kill_sb[0].btf_id,42027
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_kill_sb[0].canonical_prototype,"[""fn"",""void"",[""ptr(struct super_block)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_kill_sb[0].prototype,"[""fn"",""void"",[""ptr(struct super_block)""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_kill_sb[0].type_versions.super_block,78981dc019215a7efd1f3185443fa4035b20fbbd14b15ae81898d751e2318d09
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_mkdir.length,1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_mkdir[0].btf_id,42028
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_mkdir[0].canonical_prototype,"[""fn"",""ptr(struct dentry)"",[""ptr(struct mnt_idmap)"",""ptr(struct inode)"",""ptr(struct dentry)"",""[\""INT\"",\""short unsigned int\"",2,\""(none)\"",0,16]""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_mkdir[0].prototype,"[""fn"",""ptr(struct dentry)"",[""ptr(struct mnt_idmap)"",""ptr(struct inode)"",""ptr(struct dentry)"",""typedef umode_t([\""INT\"",\""short unsigned int\"",2,\""(none)\"",0,16])""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.ramfs_mkdir[0].type_versions.dentry,292dd9997d831893fef57b78dac0225a60ef6a411472e5a7977df9848794c703
@@ -5454,12 +5465,3 @@ u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.serial8250
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.serial8250_do_shutdown[0].btf_id,43392
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.serial8250_do_shutdown[0].canonical_prototype,"[""fn"",""void"",[""ptr(struct uart_port)""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.serial8250_do_shutdown[0].prototype,"[""fn"",""void"",[""ptr(struct uart_port)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.serial8250_do_shutdown[0].type_versions.uart_port,61fdcd37271b813abe6275b34fc131e0af686f11a1810d2424d3642ec2a626e6
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.serial8250_do_startup.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.serial8250_do_startup[0].btf_id,43393
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.serial8250_do_startup[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct uart_port)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.serial8250_do_startup[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct uart_port)""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.serial8250_do_startup[0].type_versions.uart_port,61fdcd37271b813abe6275b34fc131e0af686f11a1810d2424d3642ec2a626e6
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.serial8250_early_in.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.serial8250_early_in[0].btf_id,43394
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.serial8250_early_in[0].canonical_prototype,"[""fn"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",[""ptr(struct uart_port)"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]""]]"

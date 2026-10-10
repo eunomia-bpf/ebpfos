@@ -5,6 +5,7 @@ u-tracing-authority-20261005/field-load/programs.tsv,0,json,columns[0],id
 u-tracing-authority-20261005/field-load/programs.tsv,0,json,columns[1],declarations
 u-tracing-authority-20261005/field-load/programs.tsv,0,json,malformed_rows,0
 u-tracing-authority-20261005/field-load/programs.tsv,0,json,header_recognized,true
+u-tracing-authority-20261005/field-load/programs.tsv,0,json,preface.length,0
 u-tracing-authority-20261005/field-load/programs.tsv,0,json,schema_known,true
 u-tracing-authority-20261005/field-load/programs.tsv,0,json,schema_source,named header
 u-tracing-authority-20261005/field-load/programs.tsv,0,json,outcomes.length,0
@@ -24,6 +25,7 @@ u-tracing-authority-20261005/test-owned.tsv,0,json,columns[9],writer_functions
 u-tracing-authority-20261005/test-owned.tsv,0,json,columns[10],writer_sources
 u-tracing-authority-20261005/test-owned.tsv,0,json,malformed_rows,0
 u-tracing-authority-20261005/test-owned.tsv,0,json,header_recognized,true
+u-tracing-authority-20261005/test-owned.tsv,0,json,preface.length,0
 u-tracing-authority-20261005/test-owned.tsv,0,json,schema_known,true
 u-tracing-authority-20261005/test-owned.tsv,0,json,schema_source,named header
 u-tracing-authority-20261005/test-owned.tsv,0,json,counts.status.owned,1
@@ -49,6 +51,7 @@ u-tracing-authority-20261005/guest-tracing/rootfs/field-declaration.tsv,0,json,c
 u-tracing-authority-20261005/guest-tracing/rootfs/field-declaration.tsv,0,json,columns[2],column_3
 u-tracing-authority-20261005/guest-tracing/rootfs/field-declaration.tsv,0,json,malformed_rows,0
 u-tracing-authority-20261005/guest-tracing/rootfs/field-declaration.tsv,0,json,header_recognized,false
+u-tracing-authority-20261005/guest-tracing/rootfs/field-declaration.tsv,0,json,preface.length,0
 u-tracing-authority-20261005/guest-tracing/rootfs/field-declaration.tsv,0,json,schema_known,false
 u-tracing-authority-20261005/guest-tracing/rootfs/field-declaration.tsv,0,json,schema_source,unknown
 u-tracing-authority-20261005/guest-tracing/rootfs/field-declaration.tsv,0,json,outcomes.length,0
@@ -68,6 +71,7 @@ u-tracing-authority-20261005/test-field-load/programs.tsv,0,json,columns[0],id
 u-tracing-authority-20261005/test-field-load/programs.tsv,0,json,columns[1],declarations
 u-tracing-authority-20261005/test-field-load/programs.tsv,0,json,malformed_rows,0
 u-tracing-authority-20261005/test-field-load/programs.tsv,0,json,header_recognized,true
+u-tracing-authority-20261005/test-field-load/programs.tsv,0,json,preface.length,0
 u-tracing-authority-20261005/test-field-load/programs.tsv,0,json,schema_known,true
 u-tracing-authority-20261005/test-field-load/programs.tsv,0,json,schema_source,named header
 u-tracing-authority-20261005/test-field-load/programs.tsv,0,json,outcomes.length,0
@@ -79,6 +83,7 @@ u-tracing-authority-20261005/test-field-load-2/0.tsv,0,json,columns[1],column_2
 u-tracing-authority-20261005/test-field-load-2/0.tsv,0,json,columns[2],column_3
 u-tracing-authority-20261005/test-field-load-2/0.tsv,0,json,malformed_rows,0
 u-tracing-authority-20261005/test-field-load-2/0.tsv,0,json,header_recognized,false
+u-tracing-authority-20261005/test-field-load-2/0.tsv,0,json,preface.length,0
 u-tracing-authority-20261005/test-field-load-2/0.tsv,0,json,schema_known,false
 u-tracing-authority-20261005/test-field-load-2/0.tsv,0,json,schema_source,unknown
 u-tracing-authority-20261005/test-field-load-2/0.tsv,0,json,outcomes.length,0
@@ -93,6 +98,7 @@ u-tracing-authority-20261005/test-field-load-2/programs.tsv,0,json,columns[0],id
 u-tracing-authority-20261005/test-field-load-2/programs.tsv,0,json,columns[1],declarations
 u-tracing-authority-20261005/test-field-load-2/programs.tsv,0,json,malformed_rows,0
 u-tracing-authority-20261005/test-field-load-2/programs.tsv,0,json,header_recognized,true
+u-tracing-authority-20261005/test-field-load-2/programs.tsv,0,json,preface.length,0
 u-tracing-authority-20261005/test-field-load-2/programs.tsv,0,json,schema_known,true
 u-tracing-authority-20261005/test-field-load-2/programs.tsv,0,json,schema_source,named header
 u-tracing-authority-20261005/test-field-load-2/programs.tsv,0,json,outcomes.length,0
@@ -3985,5 +3991,3 @@ u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__do_sys_v
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__do_sys_vhangup[0].prototype,"[""fn"",""[\""INT\"",\""long int\"",8,\""SIGNED\"",0,64]"",[""ptr(const (anon)(struct pt_regs))""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__do_sys_vhangup[0].type_versions.pt_regs,ea111bc06223fcebac992b118e7277f571e178455a07c5054b9a51ab50bca6db
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__do_sys_vmsplice.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__do_sys_vmsplice[0].btf_id,23171
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__do_sys_vmsplice[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long int\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""ptr(const (anon)(struct iovec))"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"

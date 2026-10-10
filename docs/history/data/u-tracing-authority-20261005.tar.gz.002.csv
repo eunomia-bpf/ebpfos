@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__do_sys_vmsplice[0].btf_id,23171
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__do_sys_vmsplice[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long int\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""ptr(const (anon)(struct iovec))"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__do_sys_vmsplice[0].prototype,"[""fn"",""[\""INT\"",\""long int\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""ptr(const (anon)(struct iovec))"",""[\""INT\"",\""long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__do_sys_vmsplice[0].type_versions.iovec,192297d3cacf039b2b5be769008084cf8ffb8048f1466fe46a3cf0aa01322e01
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__do_sys_wait4.length,1
@@ -4785,5 +4787,3 @@ u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__reset_st
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__reset_stat_session[0].type_versions.stat_session,54c03141010f52fd03d4082c38f702b443a66345d3643b9c224289860df9e9cc
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__resolve_freq.length,1
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__resolve_freq[0].btf_id,24181
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__resolve_freq[0].canonical_prototype,"[""fn"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",[""ptr(struct cpufreq_policy)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__resolve_freq[0].prototype,"[""fn"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",[""ptr(struct cpufreq_policy)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"

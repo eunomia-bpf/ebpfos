@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__resolve_freq[0].canonical_prototype,"[""fn"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",[""ptr(struct cpufreq_policy)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__resolve_freq[0].prototype,"[""fn"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",[""ptr(struct cpufreq_policy)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__resolve_freq[0].type_versions.cpufreq_policy,60a464c9ce7e74646b46028b0f8fdcb8c49fad174472478b32e0700765729ca5
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__resource_contains_unbound.length,1
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__resource_contains_unbound[0].btf_id,24182
@@ -5081,8 +5083,3 @@ u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_gettime32.length,1
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_gettime32[0].btf_id,25225
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_gettime32[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long int\"",8,\""SIGNED\"",0,64]"",[""ptr(const (anon)(struct pt_regs))""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_gettime32[0].prototype,"[""fn"",""[\""INT\"",\""long int\"",8,\""SIGNED\"",0,64]"",[""ptr(const (anon)(struct pt_regs))""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_gettime32[0].type_versions.pt_regs,ea111bc06223fcebac992b118e7277f571e178455a07c5054b9a51ab50bca6db
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_settime.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_settime[0].btf_id,25226
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_settime[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long int\"",8,\""SIGNED\"",0,64]"",[""ptr(const (anon)(struct pt_regs))""]]"

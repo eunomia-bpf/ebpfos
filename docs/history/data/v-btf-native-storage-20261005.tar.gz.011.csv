@@ -1,4 +1,109 @@
 member,line_in_preview,record,key,value
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6360.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6360.stdout,ccae629be3072b06684dbb56a899bbe1a25d53ec50b56290b862c235ef89827b
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-0.log,d547a1fdb6363a4fc574c7b7e14e43f59d6a907869cd70313c321bc4feb763a2
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-0.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-1.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-2.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-2.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-3.log,972a8039d14f884b9798d9c163d746f63fa4e72d96e973b5417a6a59e2ab7fc6
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-3.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-4.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-4.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-5.log,2861b2c6ea02bb40dbc34fbc322521d7951cbd334595c14a5c5cf8b601f6fca3
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-5.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-6.log,bea5309473e56a8555d006473dcff6a385a7435a93d92776861e80bf3472e387
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-6.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-7.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-7.stdout,a351e03e35eec69c0175d391e846a7611472f684a203e2d72556197df3a97de9
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-8.log,d9e91f47f41b49d12c053371a4646ebdcc4936fa5b3f01b03c9eda80691ace36
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-8.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-before-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-before-entry-0.stdout,9225230a51d3a35ffeef5a785a77f9d6e765361ee2c7f5aea7bce79e01f7a0db
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-codegen.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-codegen.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-entry-0.stdout,ecfda26eaa361d95d4429e62d14873e20976d3d2d302a191fbebc88c2b3c47db
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-entry-abi.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-entry-abi.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-entry.json,ccdfbf526c97a95aba5661663f947789486e23b861987d2a359737d4e81b7d39
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363-program-entry.json,42ab3d0ea6868a0d584b6a4cfd4993cff02b988a4c2d129716de5ed83a37199b
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6363.stdout,a7da2aba7e9f5cd93e516bbb91c8f0dc8148c936de5879e6ddfb433f2677ee65
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-0.log,d547a1fdb6363a4fc574c7b7e14e43f59d6a907869cd70313c321bc4feb763a2
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-0.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-1.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-2.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-2.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-3.log,8fb12b061feff52a48ccbc024b0b76d02727dfd0bc556595000a6381f7675108
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-3.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-4.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-4.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-5.log,fb3dea6224435a0ebd8edd139c37151a635013ba2fbc404d8be929a9a3cfcb33
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-5.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-6.log,0d6231b0585f1486ba6ff72e62721b13e96bf593c74347a6cf1c289a30beea0c
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-6.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-7.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-7.stdout,ebace740353c88341e4ed5e2c59e77ba31033b541e1d5de8539ab8195f530f28
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-8.log,d9e91f47f41b49d12c053371a4646ebdcc4936fa5b3f01b03c9eda80691ace36
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-8.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-before-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-before-entry-0.stdout,5684d670795a4ab31ac658c8a5710f7ee3f2cfe60043d872e412670ffb7f959c
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-codegen.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-codegen.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-entry-0.stdout,a4aef6356033f9d6e1a2f3d5123e7659779b9974355c5fd2c1a1fdbd46b41217
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-entry-abi.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-entry-abi.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-entry.json,4aac686d4d3d7e56b7c74d439fd877546705cbd7a1ae2b020b4d2c2430c73fa3
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372-program-entry.json,3f43cf763acf68adb9f0cd665746daab131a7d6a80f37481ddbd1a06e0f531a8
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6372.stdout,a29b5122fde043f990be3cbe558d0158a21ef2ef5111d55e9ce76891d4af6447
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-0.log,d547a1fdb6363a4fc574c7b7e14e43f59d6a907869cd70313c321bc4feb763a2
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-0.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-1.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-2.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-2.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-3.log,a1c74adccbfca9d872217ab99240876dd38e6579dab740fd4b8e8052b5c180dd
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-3.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-4.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-4.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-5.log.gz,48bbbdc0e681ecb6c4444fd1ee4df25d0bdaa7374103d826483499cfeaef93bf
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-5.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-6.log,fb7cdebc9a26e869feadfcf3444021ccc438af8eac65a98c66acb5ea4418067b
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-6.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-7.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-7.stdout,48541e931916d724f2174bdffaa61f660f6bbb5305fac56579ab9645395b256b
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-8.log,d9e91f47f41b49d12c053371a4646ebdcc4936fa5b3f01b03c9eda80691ace36
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-8.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-before-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-before-entry-0.stdout,b699ebc13fe050f29766195a2d7585d092f9b77579bbdbd0475a81c561479f32
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-codegen.log.gz,8d413ab2194dec9b92f275220f5afb016b425d620bd9e8f0cc4f50b969b5a2d1
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-codegen.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-entry-0.stdout,94bd312ba4754d192ba62826164653a252ed6465e9cac6d34783b6fc86aa5774
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-entry-abi.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-entry-abi.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373-entry.json,0ad770fc2d623cc5ced50d1045744a042c93d041f2fca8180fdda453d90204d2
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6373.stdout,cea2202d8f26798ac91ab8b056b55364d99f2e4964c1dc20d13b046c38ed7b24
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-0.log,d547a1fdb6363a4fc574c7b7e14e43f59d6a907869cd70313c321bc4feb763a2
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-0.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-1.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-2.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-2.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-3.log,9de8e68e83191926f44c6b11c5b161580885f102519ec3bf2b25339ad431cc12
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-3.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-4.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-4.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-5.log,3d67425a1867df028a87dd508d2aa3d12b36f5ffa44cd92d07cc8d09394ccd24
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-5.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-6.log,63f02b49b5d76b4925ffd7c14e1bfa233b78ce0768c9120db55063b132face90
+v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-6.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-7.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-7.stdout,39108f43f406b348b46e0c086ff39b0b567592494965c710cad5a31b63c50640
 v-btf-native-storage-20261005/file-sha256.json,0,json,original-full/6387-8.log,d9e91f47f41b49d12c053371a4646ebdcc4936fa5b3f01b03c9eda80691ace36
@@ -7330,89 +7435,3 @@ v-btf-native-storage-20261005/full/12778-5.log.gz,2272,observation,text,indirect
 v-btf-native-storage-20261005/full/12778-5.log.gz,2273,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	vcs_poll	native_import
 v-btf-native-storage-20261005/full/12778-5.log.gz,2274,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	vcs_release	native_import
 v-btf-native-storage-20261005/full/12778-5.log.gz,2275,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	vdso_mremap	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,2276,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	version_proc_show	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,2277,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	vmalloc_info_show	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,2278,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	vmstat_show	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,2279,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	vt_console_setup	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,2280,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	vt_resize	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,2281,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	wq_affn_dfl_get	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,2282,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	wq_affn_dfl_set	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,2283,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	xol_mremap	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,2284,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	zoneinfo_show	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,2286,observation,text,indirect_target	__SCT__tp_func_cpu_frequency_limits	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,2348,observation,text,indirect_target	__SCT__tp_func_cpu_frequency_limits	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,2364,observation,text,indirect_target	__SCT__tp_func_cpu_frequency_limits	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,2426,observation,text,indirect_target	__SCT__tp_func_cpu_frequency_limits	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,3026,observation,text,indirect_target	__SCT__tp_func_exit_mmap	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,3088,observation,text,indirect_target	__SCT__tp_func_exit_mmap	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,3104,observation,text,indirect_target	__SCT__tp_func_exit_mmap	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,3166,observation,text,indirect_target	__SCT__tp_func_exit_mmap	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,3766,observation,text,indirect_target	__SCT__tp_func_hrtimer_cancel	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,3828,observation,text,indirect_target	__SCT__tp_func_hrtimer_cancel	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,3844,observation,text,indirect_target	__SCT__tp_func_hrtimer_cancel	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,3906,observation,text,indirect_target	__SCT__tp_func_hrtimer_cancel	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,4506,observation,text,indirect_target	__SCT__tp_func_hrtimer_expire_exit	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,4568,observation,text,indirect_target	__SCT__tp_func_hrtimer_expire_exit	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,4584,observation,text,indirect_target	__SCT__tp_func_hrtimer_expire_exit	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,4646,observation,text,indirect_target	__SCT__tp_func_hrtimer_expire_exit	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,5246,observation,text,indirect_target	__SCT__tp_func_initcall_level	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,5308,observation,text,indirect_target	__SCT__tp_func_initcall_level	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,5324,observation,text,indirect_target	__SCT__tp_func_initcall_level	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,5386,observation,text,indirect_target	__SCT__tp_func_initcall_level	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,5986,observation,text,indirect_target	__SCT__tp_func_initcall_start	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,6048,observation,text,indirect_target	__SCT__tp_func_initcall_start	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,6064,observation,text,indirect_target	__SCT__tp_func_initcall_start	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,6126,observation,text,indirect_target	__SCT__tp_func_initcall_start	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,6726,observation,text,indirect_target	__SCT__tp_func_irq_matrix_offline	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,6788,observation,text,indirect_target	__SCT__tp_func_irq_matrix_offline	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,6804,observation,text,indirect_target	__SCT__tp_func_irq_matrix_offline	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,6866,observation,text,indirect_target	__SCT__tp_func_irq_matrix_offline	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,7466,observation,text,indirect_target	__SCT__tp_func_irq_matrix_online	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,7528,observation,text,indirect_target	__SCT__tp_func_irq_matrix_online	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,7544,observation,text,indirect_target	__SCT__tp_func_irq_matrix_online	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,7606,observation,text,indirect_target	__SCT__tp_func_irq_matrix_online	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,8206,observation,text,indirect_target	__SCT__tp_func_irq_matrix_remove_reserved	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,8268,observation,text,indirect_target	__SCT__tp_func_irq_matrix_remove_reserved	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,8284,observation,text,indirect_target	__SCT__tp_func_irq_matrix_remove_reserved	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,8346,observation,text,indirect_target	__SCT__tp_func_irq_matrix_remove_reserved	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,8946,observation,text,indirect_target	__SCT__tp_func_irq_matrix_reserve	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,9008,observation,text,indirect_target	__SCT__tp_func_irq_matrix_reserve	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,9024,observation,text,indirect_target	__SCT__tp_func_irq_matrix_reserve	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,9086,observation,text,indirect_target	__SCT__tp_func_irq_matrix_reserve	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,9686,observation,text,indirect_target	__SCT__tp_func_mem_disconnect	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,9748,observation,text,indirect_target	__SCT__tp_func_mem_disconnect	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,9764,observation,text,indirect_target	__SCT__tp_func_mem_disconnect	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,9826,observation,text,indirect_target	__SCT__tp_func_mem_disconnect	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,10426,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,10488,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,10504,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,10566,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,11166,observation,text,indirect_target	__SCT__tp_func_mm_filemap_delete_from_page_cache	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,11228,observation,text,indirect_target	__SCT__tp_func_mm_filemap_delete_from_page_cache	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,11244,observation,text,indirect_target	__SCT__tp_func_mm_filemap_delete_from_page_cache	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,11306,observation,text,indirect_target	__SCT__tp_func_mm_filemap_delete_from_page_cache	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,11906,observation,text,indirect_target	__SCT__tp_func_mm_lru_activate	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,11968,observation,text,indirect_target	__SCT__tp_func_mm_lru_activate	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,11984,observation,text,indirect_target	__SCT__tp_func_mm_lru_activate	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,12046,observation,text,indirect_target	__SCT__tp_func_mm_lru_activate	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,12646,observation,text,indirect_target	__SCT__tp_func_mm_lru_insertion	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,12708,observation,text,indirect_target	__SCT__tp_func_mm_lru_insertion	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,12724,observation,text,indirect_target	__SCT__tp_func_mm_lru_insertion	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,12786,observation,text,indirect_target	__SCT__tp_func_mm_lru_insertion	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,13386,observation,text,indirect_target	__SCT__tp_func_mm_page_free_batched	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,13448,observation,text,indirect_target	__SCT__tp_func_mm_page_free_batched	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,13464,observation,text,indirect_target	__SCT__tp_func_mm_page_free_batched	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,13526,observation,text,indirect_target	__SCT__tp_func_mm_page_free_batched	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,14126,observation,text,indirect_target	__SCT__tp_func_mm_setup_per_zone_wmarks	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,14188,observation,text,indirect_target	__SCT__tp_func_mm_setup_per_zone_wmarks	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,14204,observation,text,indirect_target	__SCT__tp_func_mm_setup_per_zone_wmarks	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,14266,observation,text,indirect_target	__SCT__tp_func_mm_setup_per_zone_wmarks	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,14866,observation,text,indirect_target	__SCT__tp_func_mm_vmscan_write_folio	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,14928,observation,text,indirect_target	__SCT__tp_func_mm_vmscan_write_folio	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,14944,observation,text,indirect_target	__SCT__tp_func_mm_vmscan_write_folio	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,15006,observation,text,indirect_target	__SCT__tp_func_mm_vmscan_write_folio	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,15606,observation,text,indirect_target	__SCT__tp_func_notifier_register	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,15668,observation,text,indirect_target	__SCT__tp_func_notifier_register	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/12778-5.log.gz,15684,observation,text,indirect_target	__SCT__tp_func_notifier_register	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,15746,observation,text,indirect_target	__SCT__tp_func_notifier_register	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/12778-5.log.gz,16346,observation,text,indirect_target	__SCT__tp_func_notifier_run	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram

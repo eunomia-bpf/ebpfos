@@ -1,4 +1,9 @@
 member,line_in_preview,record,key,value
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_gettime32[0].prototype,"[""fn"",""[\""INT\"",\""long int\"",8,\""SIGNED\"",0,64]"",[""ptr(const (anon)(struct pt_regs))""]]"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_gettime32[0].type_versions.pt_regs,ea111bc06223fcebac992b118e7277f571e178455a07c5054b9a51ab50bca6db
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_settime.length,1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_settime[0].btf_id,25226
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_settime[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long int\"",8,\""SIGNED\"",0,64]"",[""ptr(const (anon)(struct pt_regs))""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_settime[0].prototype,"[""fn"",""[\""INT\"",\""long int\"",8,\""SIGNED\"",0,64]"",[""ptr(const (anon)(struct pt_regs))""]]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_settime[0].type_versions.pt_regs,ea111bc06223fcebac992b118e7277f571e178455a07c5054b9a51ab50bca6db
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.__x64_sys_timer_settime32.length,1
@@ -4816,7 +4821,3 @@ u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.acpi_os_ex
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.acpi_os_get_iomem.length,1
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.acpi_os_get_iomem[0].btf_id,26479
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.acpi_os_get_iomem[0].canonical_prototype,"[""fn"",""ptr(void)"",[""[\""INT\"",\""long long unsigned int\"",8,\""(none)\"",0,64]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.acpi_os_get_iomem[0].prototype,"[""fn"",""ptr(void)"",[""typedef acpi_physical_address(typedef u64(typedef __u64([\""INT\"",\""long long unsigned int\"",8,\""(none)\"",0,64])))"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.acpi_os_get_line.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.acpi_os_get_line[0].btf_id,26480
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,functions.acpi_os_get_line[0].canonical_prototype,"[""fn"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",[""ptr([\""INT\"",\""char\"",1,\""(none)\"",0,8])"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""ptr([\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32])""]]"

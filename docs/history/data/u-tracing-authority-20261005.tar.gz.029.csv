@@ -1,4 +1,18 @@
 member,line_in_preview,record,key,value
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_result_scope[0].fields[15].length,4
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_result_scope[0].fields[15][0],step
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_result_scope[0].fields[15][1],struct ebpfos_step_scope layout=5eaad38796ebce4da09cc7f8a42fca94da8ffb0f4ecdd85ea067860ef8fa76e2
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_result_scope[0].fields[15][2],896
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_result_scope[0].fields[15][3],0
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_result_scope[0].size,232
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_result_scope[0].version,880ae066611d2113bf8ad399a12e39ebebca9a28aedb6b983342194dc5a7d354
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_route.length,1
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_route[0].btf_id,33171
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_route[0].canonical_field_types.length,17
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_route[0].canonical_field_types[0],struct list_head layout=cbdc9c4cf87fb932292f1dbef8da29885ed2ce2efb9021b72e3bdcc7fe010fb5
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_route[0].canonical_field_types[1],struct ftrace_ops layout=23c1243fbadc8b6349add7cc5fbd3b998ace895325c7d77449c2e2d5d569eaee
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_route[0].canonical_field_types[2],"array[64]([""INT"",""char"",1,""(none)"",0,8])"
+u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_route[0].canonical_field_types[3],"[""INT"",""long unsigned int"",8,""(none)"",0,64]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_route[0].canonical_field_types[4],"[""INT"",""long unsigned int"",8,""(none)"",0,64]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_route[0].canonical_field_types[5],"[""INT"",""long unsigned int"",8,""(none)"",0,64]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.ebpfos_function_route[0].canonical_field_types[6],"[""INT"",""long unsigned int"",8,""(none)"",0,64]"
@@ -7182,20 +7196,3 @@ u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_pro
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc[0].fields[0][0],dlci
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc[0].fields[0][1],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
 u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc[0].fields[0][2],0
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc[0].fields[0][3],0
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc[0].layout_btf_id,2360
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc[0].size,4
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc[0].version,77ce51e8bcf637ea0f244159cb21489c70a3ac2588520bc33b83877de08ce7cb
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc_info.length,1
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc_info[0].btf_id,34408
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc_info[0].canonical_field_types.length,2
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc_info[0].canonical_field_types[0],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc_info[0].canonical_field_types[1],"array[16]([""INT"",""char"",1,""(none)"",0,8])"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc_info[0].fields.length,2
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc_info[0].fields[0].length,4
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc_info[0].fields[0][0],dlci
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc_info[0].fields[0][1],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc_info[0].fields[0][2],0
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc_info[0].fields[0][3],0
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc_info[0].fields[1].length,4
-u-tracing-authority-20261005/guest-btf-versions.json,0,json,type_versions.fr_proto_pvc_info[0].fields[1][0],master

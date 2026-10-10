@@ -6,6 +6,7 @@ u-context-lowering-20261005/u_context_report.tsv,0,json,columns[1],column_2
 u-context-lowering-20261005/u_context_report.tsv,0,json,columns[2],column_3
 u-context-lowering-20261005/u_context_report.tsv,0,json,malformed_rows,0
 u-context-lowering-20261005/u_context_report.tsv,0,json,header_recognized,false
+u-context-lowering-20261005/u_context_report.tsv,0,json,preface.length,0
 u-context-lowering-20261005/u_context_report.tsv,0,json,schema_known,false
 u-context-lowering-20261005/u_context_report.tsv,0,json,schema_source,unknown
 u-context-lowering-20261005/u_context_report.tsv,0,json,outcomes.length,0
@@ -25,6 +26,7 @@ u-context-lowering-20261005/u_real_pairs.tsv,0,json,columns[1],column_2
 u-context-lowering-20261005/u_real_pairs.tsv,0,json,columns[2],column_3
 u-context-lowering-20261005/u_real_pairs.tsv,0,json,malformed_rows,0
 u-context-lowering-20261005/u_real_pairs.tsv,0,json,header_recognized,false
+u-context-lowering-20261005/u_real_pairs.tsv,0,json,preface.length,0
 u-context-lowering-20261005/u_real_pairs.tsv,0,json,schema_known,false
 u-context-lowering-20261005/u_real_pairs.tsv,0,json,schema_source,unknown
 u-context-lowering-20261005/u_real_pairs.tsv,0,json,outcomes.length,0
@@ -45,6 +47,7 @@ u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,columns[2],binding
 u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,columns[3],native_address
 u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,malformed_rows,0
 u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,header_recognized,true
+u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,preface.length,0
 u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,schema_known,true
 u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,schema_source,named header
 u-context-lowering-20261005/u_real_effect_bindings.tsv,0,json,outcomes.length,0

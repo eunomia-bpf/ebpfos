@@ -1,4 +1,134 @@
 member,line_in_preview,record,key,value
+v-btf-native-storage-20261005/full/14439-entry.json,0,json,load_script.arguments[0],ptr
+v-btf-native-storage-20261005/full/14439-entry.json,0,json,load_script.btf_func,45320
+v-btf-native-storage-20261005/full/14439-entry.json,0,json,load_script.btf_proto,16126
+v-btf-native-storage-20261005/full/14439-entry.json,0,json,load_script.entry,ebpfos_function_entry
+v-btf-native-storage-20261005/full/14439-entry.json,0,json,load_script.entry_calling_convention,0
+v-btf-native-storage-20261005/full/14439-entry.json,0,json,load_script.result,i32
+v-btf-native-storage-20261005/full/14439-entry.json,0,json,load_script.source_calling_convention,0
+v-btf-native-storage-20261005/full/14439-program-entry.json,0,json,load_script.argument_words,1
+v-btf-native-storage-20261005/full/14439-program-entry.json,0,json,load_script.attach_btf_id,45320
+v-btf-native-storage-20261005/full/14439-program-entry.json,0,json,load_script.entry,ebpfos_program
+v-btf-native-storage-20261005/full/14439-program-entry.json,0,json,load_script.entry_mode,typed-export
+v-btf-native-storage-20261005/full/14439-program-entry.json,0,json,load_script.expected_attach_type,24
+v-btf-native-storage-20261005/full/14439-program-entry.json,0,json,load_script.program_type,26
+v-btf-native-storage-20261005/full/14439-program-entry.json,0,json,load_script.role,45320
+v-btf-native-storage-20261005/full/14439-program-entry.json,0,json,load_script.source,load_script
+v-btf-native-storage-20261005/full/14439-program-entry.json,0,json,load_script.typed_entry,ebpfos_function_entry
+v-btf-native-storage-20261005/full/14442-codegen.log,1,observation,text,"error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x56b1f31e4880: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments"
+v-btf-native-storage-20261005/full/14442-codegen.log,3,observation,text,"error: kernel-src/fs/binfmt_elf.c:1188:11: in function load_elf_binary void (ptr, ptr): 0x56b1f3266590: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1188:11 too many arguments"
+v-btf-native-storage-20261005/full/14442-codegen.log,5,observation,text,"error: kernel-src/mm/util.c:617:9: in function load_elf_binary void (ptr, ptr): 0x56b1f31e48f0: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/util.c:617:9 @[ kernel-src/fs/binfmt_elf.c:1354:11 ] too many arguments"
+v-btf-native-storage-20261005/full/14442-entry.json,0,json,load_elf_binary.arguments.length,1
+v-btf-native-storage-20261005/full/14442-entry.json,0,json,load_elf_binary.arguments[0],ptr
+v-btf-native-storage-20261005/full/14442-entry.json,0,json,load_elf_binary.btf_func,45312
+v-btf-native-storage-20261005/full/14442-entry.json,0,json,load_elf_binary.btf_proto,16126
+v-btf-native-storage-20261005/full/14442-entry.json,0,json,load_elf_binary.entry,ebpfos_function_entry
+v-btf-native-storage-20261005/full/14442-entry.json,0,json,load_elf_binary.entry_calling_convention,0
+v-btf-native-storage-20261005/full/14442-entry.json,0,json,load_elf_binary.result,i32
+v-btf-native-storage-20261005/full/14442-entry.json,0,json,load_elf_binary.source_calling_convention,0
+v-btf-native-storage-20261005/full/14443-entry.json,0,json,load_elf_phdrs.arguments.length,2
+v-btf-native-storage-20261005/full/14443-entry.json,0,json,load_elf_phdrs.arguments[0],ptr
+v-btf-native-storage-20261005/full/14443-entry.json,0,json,load_elf_phdrs.arguments[1],ptr
+v-btf-native-storage-20261005/full/14443-entry.json,0,json,load_elf_phdrs.btf_func,45315
+v-btf-native-storage-20261005/full/14443-entry.json,0,json,load_elf_phdrs.btf_proto,19901
+v-btf-native-storage-20261005/full/14443-entry.json,0,json,load_elf_phdrs.entry,ebpfos_function_entry
+v-btf-native-storage-20261005/full/14443-entry.json,0,json,load_elf_phdrs.entry_calling_convention,0
+v-btf-native-storage-20261005/full/14443-entry.json,0,json,load_elf_phdrs.result,ptr
+v-btf-native-storage-20261005/full/14443-entry.json,0,json,load_elf_phdrs.source_calling_convention,8
+v-btf-native-storage-20261005/full/14443-program-entry.json,0,json,load_elf_phdrs.argument_words,2
+v-btf-native-storage-20261005/full/14443-program-entry.json,0,json,load_elf_phdrs.attach_btf_id,45315
+v-btf-native-storage-20261005/full/14443-program-entry.json,0,json,load_elf_phdrs.entry,ebpfos_program
+v-btf-native-storage-20261005/full/14443-program-entry.json,0,json,load_elf_phdrs.entry_mode,typed-native-context
+v-btf-native-storage-20261005/full/14443-program-entry.json,0,json,load_elf_phdrs.expected_attach_type,24
+v-btf-native-storage-20261005/full/14443-program-entry.json,0,json,load_elf_phdrs.program_type,26
+v-btf-native-storage-20261005/full/14443-program-entry.json,0,json,load_elf_phdrs.role,45315
+v-btf-native-storage-20261005/full/14443-program-entry.json,0,json,load_elf_phdrs.source,load_elf_phdrs
+v-btf-native-storage-20261005/full/14443-program-entry.json,0,json,load_elf_phdrs.typed_entry,
+v-btf-native-storage-20261005/full/14446-codegen.log,1,observation,text,"error: kernel-src/mm/util.c:617:9: in function elf_load void (ptr): 0x56718cdd7b10: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/util.c:617:9 @[ kernel-src/fs/binfmt_elf.c:396:14 @[ kernel-src/fs/binfmt_elf.c:423:14 ] ] too many arguments"
+v-btf-native-storage-20261005/full/14446-codegen.log,3,observation,text,"error: kernel-src/mm/util.c:617:9: in function elf_load void (ptr): 0x56718cddad80: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/util.c:617:9 @[ kernel-src/fs/binfmt_elf.c:400:14 @[ kernel-src/fs/binfmt_elf.c:423:14 ] ] too many arguments"
+v-btf-native-storage-20261005/full/14446-codegen.log,5,observation,text,error: couldn't allocate output register for constraint '{cx}' at line 6117657
+v-btf-native-storage-20261005/full/14446-codegen.log,6,observation,text,LLVM ERROR: Named registers not implemented for this target
+v-btf-native-storage-20261005/full/14446-codegen.log,9,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/v-btf-native-storage/modules/functions/14446/10.bc -o /workspaces/repository/.build/v-btf-native-storage/modules/objects/14446.o
+v-btf-native-storage-20261005/full/14446-codegen.log,9,field,mtriple,bpf
+v-btf-native-storage-20261005/full/14446-codegen.log,9,field,mcpu,v3
+v-btf-native-storage-20261005/full/14446-codegen.log,9,field,filetype,obj
+v-btf-native-storage-20261005/full/14446-codegen.log,10,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/v-btf-native-storage/modules/functions/14446/10.bc'.
+v-btf-native-storage-20261005/full/14446-codegen.log,11,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@elf_load'
+v-btf-native-storage-20261005/full/14446-entry.json,0,json,elf_load.arguments.length,6
+v-btf-native-storage-20261005/full/14446-entry.json,0,json,elf_load.arguments[0],ptr
+v-btf-native-storage-20261005/full/14446-entry.json,0,json,elf_load.arguments[1],i64
+v-btf-native-storage-20261005/full/14446-entry.json,0,json,elf_load.arguments[2],ptr
+v-btf-native-storage-20261005/full/14446-entry.json,0,json,elf_load.arguments[3],i32
+v-btf-native-storage-20261005/full/14446-entry.json,0,json,elf_load.arguments[4],i32
+v-btf-native-storage-20261005/full/14446-entry.json,0,json,elf_load.arguments[5],i64
+v-btf-native-storage-20261005/full/14446-entry.json,0,json,elf_load.btf_func,39153
+v-btf-native-storage-20261005/full/14446-entry.json,0,json,elf_load.btf_proto,18150
+v-btf-native-storage-20261005/full/14446-entry.json,0,json,elf_load.entry,ebpfos_function_entry
+v-btf-native-storage-20261005/full/14446-entry.json,0,json,elf_load.entry_calling_convention,0
+v-btf-native-storage-20261005/full/14446-entry.json,0,json,elf_load.result,i64
+v-btf-native-storage-20261005/full/14446-entry.json,0,json,elf_load.source_calling_convention,8
+v-btf-native-storage-20261005/full/14448-codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{cx}' at line 5089020
+v-btf-native-storage-20261005/full/14448-codegen.log,2,observation,text,LLVM ERROR: Named registers not implemented for this target
+v-btf-native-storage-20261005/full/14448-codegen.log,5,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/v-btf-native-storage/modules/functions/14448/10.bc -o /workspaces/repository/.build/v-btf-native-storage/modules/objects/14448.o
+v-btf-native-storage-20261005/full/14448-codegen.log,5,field,mtriple,bpf
+v-btf-native-storage-20261005/full/14448-codegen.log,5,field,mcpu,v3
+v-btf-native-storage-20261005/full/14448-codegen.log,5,field,filetype,obj
+v-btf-native-storage-20261005/full/14448-codegen.log,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/v-btf-native-storage/modules/functions/14448/10.bc'.
+v-btf-native-storage-20261005/full/14448-codegen.log,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@create_elf_tables'
+v-btf-native-storage-20261005/full/14448-entry.json,0,json,create_elf_tables.arguments.length,5
+v-btf-native-storage-20261005/full/14448-entry.json,0,json,create_elf_tables.arguments[0],ptr
+v-btf-native-storage-20261005/full/14448-entry.json,0,json,create_elf_tables.arguments[1],ptr
+v-btf-native-storage-20261005/full/14448-entry.json,0,json,create_elf_tables.arguments[2],i64
+v-btf-native-storage-20261005/full/14448-entry.json,0,json,create_elf_tables.arguments[3],i64
+v-btf-native-storage-20261005/full/14448-entry.json,0,json,create_elf_tables.arguments[4],i64
+v-btf-native-storage-20261005/full/14448-entry.json,0,json,create_elf_tables.btf_func,36900
+v-btf-native-storage-20261005/full/14448-entry.json,0,json,create_elf_tables.btf_proto,17450
+v-btf-native-storage-20261005/full/14448-entry.json,0,json,create_elf_tables.entry,ebpfos_function_entry
+v-btf-native-storage-20261005/full/14448-entry.json,0,json,create_elf_tables.entry_calling_convention,0
+v-btf-native-storage-20261005/full/14448-entry.json,0,json,create_elf_tables.result,i32
+v-btf-native-storage-20261005/full/14448-entry.json,0,json,create_elf_tables.source_calling_convention,8
+v-btf-native-storage-20261005/full/14500-entry.json,0,json,proc_invalidate_siblings_dcache.arguments.length,2
+v-btf-native-storage-20261005/full/14500-entry.json,0,json,proc_invalidate_siblings_dcache.arguments[0],ptr
+v-btf-native-storage-20261005/full/14500-entry.json,0,json,proc_invalidate_siblings_dcache.arguments[1],ptr
+v-btf-native-storage-20261005/full/14500-entry.json,0,json,proc_invalidate_siblings_dcache.btf_func,49649
+v-btf-native-storage-20261005/full/14500-entry.json,0,json,proc_invalidate_siblings_dcache.btf_proto,20959
+v-btf-native-storage-20261005/full/14500-entry.json,0,json,proc_invalidate_siblings_dcache.entry,ebpfos_function_entry
+v-btf-native-storage-20261005/full/14500-entry.json,0,json,proc_invalidate_siblings_dcache.entry_calling_convention,0
+v-btf-native-storage-20261005/full/14500-entry.json,0,json,proc_invalidate_siblings_dcache.result,void
+v-btf-native-storage-20261005/full/14500-entry.json,0,json,proc_invalidate_siblings_dcache.source_calling_convention,0
+v-btf-native-storage-20261005/full/14500-program-entry.json,0,json,proc_invalidate_siblings_dcache.argument_words,2
+v-btf-native-storage-20261005/full/14500-program-entry.json,0,json,proc_invalidate_siblings_dcache.attach_btf_id,49649
+v-btf-native-storage-20261005/full/14500-program-entry.json,0,json,proc_invalidate_siblings_dcache.entry,ebpfos_program
+v-btf-native-storage-20261005/full/14500-program-entry.json,0,json,proc_invalidate_siblings_dcache.entry_mode,typed-export
+v-btf-native-storage-20261005/full/14500-program-entry.json,0,json,proc_invalidate_siblings_dcache.expected_attach_type,24
+v-btf-native-storage-20261005/full/14500-program-entry.json,0,json,proc_invalidate_siblings_dcache.program_type,26
+v-btf-native-storage-20261005/full/14500-program-entry.json,0,json,proc_invalidate_siblings_dcache.role,49649
+v-btf-native-storage-20261005/full/14500-program-entry.json,0,json,proc_invalidate_siblings_dcache.source,proc_invalidate_siblings_dcache
+v-btf-native-storage-20261005/full/14500-program-entry.json,0,json,proc_invalidate_siblings_dcache.typed_entry,ebpfos_function_entry
+v-btf-native-storage-20261005/full/14514-entry.json,0,json,proc_alloc_inode.arguments.length,1
+v-btf-native-storage-20261005/full/14514-entry.json,0,json,proc_alloc_inode.arguments[0],ptr
+v-btf-native-storage-20261005/full/14514-entry.json,0,json,proc_alloc_inode.btf_func,49547
+v-btf-native-storage-20261005/full/14514-entry.json,0,json,proc_alloc_inode.btf_proto,15748
+v-btf-native-storage-20261005/full/14514-entry.json,0,json,proc_alloc_inode.entry,ebpfos_function_entry
+v-btf-native-storage-20261005/full/14514-entry.json,0,json,proc_alloc_inode.entry_calling_convention,0
+v-btf-native-storage-20261005/full/14514-entry.json,0,json,proc_alloc_inode.result,ptr
+v-btf-native-storage-20261005/full/14514-entry.json,0,json,proc_alloc_inode.source_calling_convention,0
+v-btf-native-storage-20261005/full/14514-program-entry.json,0,json,proc_alloc_inode.argument_words,1
+v-btf-native-storage-20261005/full/14514-program-entry.json,0,json,proc_alloc_inode.attach_btf_id,49547
+v-btf-native-storage-20261005/full/14514-program-entry.json,0,json,proc_alloc_inode.entry,ebpfos_program
+v-btf-native-storage-20261005/full/14514-program-entry.json,0,json,proc_alloc_inode.entry_mode,typed-native-context
+v-btf-native-storage-20261005/full/14514-program-entry.json,0,json,proc_alloc_inode.expected_attach_type,24
+v-btf-native-storage-20261005/full/14514-program-entry.json,0,json,proc_alloc_inode.program_type,26
+v-btf-native-storage-20261005/full/14514-program-entry.json,0,json,proc_alloc_inode.role,49547
+v-btf-native-storage-20261005/full/14514-program-entry.json,0,json,proc_alloc_inode.source,proc_alloc_inode
+v-btf-native-storage-20261005/full/14514-program-entry.json,0,json,proc_alloc_inode.typed_entry,
+v-btf-native-storage-20261005/full/14515-entry.json,0,json,proc_free_inode.arguments.length,1
+v-btf-native-storage-20261005/full/14515-entry.json,0,json,proc_free_inode.arguments[0],ptr
+v-btf-native-storage-20261005/full/14515-entry.json,0,json,proc_free_inode.btf_func,49623
+v-btf-native-storage-20261005/full/14515-entry.json,0,json,proc_free_inode.btf_proto,13664
+v-btf-native-storage-20261005/full/14515-entry.json,0,json,proc_free_inode.entry,ebpfos_function_entry
+v-btf-native-storage-20261005/full/14515-entry.json,0,json,proc_free_inode.entry_calling_convention,0
+v-btf-native-storage-20261005/full/14515-entry.json,0,json,proc_free_inode.result,void
 v-btf-native-storage-20261005/full/14515-entry.json,0,json,proc_free_inode.source_calling_convention,0
 v-btf-native-storage-20261005/full/14515-program-entry.json,0,json,proc_free_inode.argument_words,1
 v-btf-native-storage-20261005/full/14515-program-entry.json,0,json,proc_free_inode.attach_btf_id,49623
@@ -7253,90 +7383,3 @@ v-btf-native-storage-20261005/full/4629-5.log.gz,2211,observation,text,indirect_
 v-btf-native-storage-20261005/full/4629-5.log.gz,2212,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_err_log_release	native_import
 v-btf-native-storage-20261005/full/4629-5.log.gz,2213,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_err_log_seq_show	native_import
 v-btf-native-storage-20261005/full/4629-5.log.gz,2214,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_free_buffer_release	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2215,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_last_boot_open	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2216,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_mark_open	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2217,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_mark_release	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2218,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_open	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2219,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_open_file_tr	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2220,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_open_generic	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2221,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_open_generic_tr	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2222,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_open_options	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2223,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_open_pipe	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2224,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_poll_pipe	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2225,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_release	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2226,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_release_file_tr	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2227,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_release_generic_tr	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2228,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_release_options	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2229,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_release_pipe	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2230,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_saved_cmdlines_open	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2231,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_saved_tgids_open	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2232,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_seq_release	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2233,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_single_release_tr	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2234,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_stat_open	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2235,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_stat_release	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2236,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_time_stamp_mode_open	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2237,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_time_stamp_mode_show	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2238,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_trace_options_open	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2239,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_trace_options_show	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2240,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tramp_mremap	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2241,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	trigger_show	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2242,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tty_ldiscs_seq_show	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2243,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tty_open	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2244,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tty_poll	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2245,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tty_release	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2246,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	uart_get_icount	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2247,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	uart_get_info_user	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2248,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	uart_install	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2249,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	uart_open	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2250,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	uart_port_activate	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2251,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	uart_proc_show	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2252,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	uart_set_info_user	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2253,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	umount_check	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2254,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	univ8250_console_setup	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2255,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	uptime_proc_show	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2256,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	vcs_open	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2257,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	vcs_poll	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2258,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	vcs_release	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2259,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	vdso_mremap	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2260,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	version_proc_show	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2261,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	vmalloc_info_show	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2262,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	vmstat_show	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2263,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	vt_console_setup	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2264,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	vt_resize	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2265,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	wq_affn_dfl_get	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2266,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	wq_affn_dfl_set	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2267,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	xol_mremap	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2268,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	zoneinfo_show	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2270,observation,text,indirect_target	__SCT__tp_func_cpu_frequency_limits	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,2332,observation,text,indirect_target	__SCT__tp_func_cpu_frequency_limits	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,2348,observation,text,indirect_target	__SCT__tp_func_cpu_frequency_limits	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,2410,observation,text,indirect_target	__SCT__tp_func_cpu_frequency_limits	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,3010,observation,text,indirect_target	__SCT__tp_func_exit_mmap	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,3072,observation,text,indirect_target	__SCT__tp_func_exit_mmap	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,3088,observation,text,indirect_target	__SCT__tp_func_exit_mmap	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,3150,observation,text,indirect_target	__SCT__tp_func_exit_mmap	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,3750,observation,text,indirect_target	__SCT__tp_func_hrtimer_cancel	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,3812,observation,text,indirect_target	__SCT__tp_func_hrtimer_cancel	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,3828,observation,text,indirect_target	__SCT__tp_func_hrtimer_cancel	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,3890,observation,text,indirect_target	__SCT__tp_func_hrtimer_cancel	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,4490,observation,text,indirect_target	__SCT__tp_func_hrtimer_expire_exit	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,4552,observation,text,indirect_target	__SCT__tp_func_hrtimer_expire_exit	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,4568,observation,text,indirect_target	__SCT__tp_func_hrtimer_expire_exit	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,4630,observation,text,indirect_target	__SCT__tp_func_hrtimer_expire_exit	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,5230,observation,text,indirect_target	__SCT__tp_func_initcall_level	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,5292,observation,text,indirect_target	__SCT__tp_func_initcall_level	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,5308,observation,text,indirect_target	__SCT__tp_func_initcall_level	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,5370,observation,text,indirect_target	__SCT__tp_func_initcall_level	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,5970,observation,text,indirect_target	__SCT__tp_func_initcall_start	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,6032,observation,text,indirect_target	__SCT__tp_func_initcall_start	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,6048,observation,text,indirect_target	__SCT__tp_func_initcall_start	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,6110,observation,text,indirect_target	__SCT__tp_func_initcall_start	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,6710,observation,text,indirect_target	__SCT__tp_func_irq_matrix_offline	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,6772,observation,text,indirect_target	__SCT__tp_func_irq_matrix_offline	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,6788,observation,text,indirect_target	__SCT__tp_func_irq_matrix_offline	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,6850,observation,text,indirect_target	__SCT__tp_func_irq_matrix_offline	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,7450,observation,text,indirect_target	__SCT__tp_func_irq_matrix_online	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,7512,observation,text,indirect_target	__SCT__tp_func_irq_matrix_online	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-v-btf-native-storage-20261005/full/4629-5.log.gz,7528,observation,text,indirect_target	__SCT__tp_func_irq_matrix_online	__traceiter_bpf_xdp_link_attach_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,7590,observation,text,indirect_target	__SCT__tp_func_irq_matrix_online	__traceiter_x86_fpu_xstate_check_failed	native_import
-v-btf-native-storage-20261005/full/4629-5.log.gz,8190,observation,text,indirect_target	__SCT__tp_func_irq_matrix_remove_reserved	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
