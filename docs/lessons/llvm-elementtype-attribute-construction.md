@@ -26,4 +26,4 @@ Compile the focused control against the actual LLVM headers before interpreting 
 
 ## Related lessons
 
-[Descriptor destination spans](descriptor-store-complete-destination-span.md), [materializer lookup](materializer-method-hid-body-helper.md), [C++ libbpf initialization](libbpf-options-cxx-initialization.md).
+[Descriptor destination spans](descriptor-store-complete-destination-span.md), [mixed auto declarations](mixed-auto-declarator-types.md), [materializer lookup](materializer-method-hid-body-helper.md), [C++ libbpf initialization](libbpf-options-cxx-initialization.md).
