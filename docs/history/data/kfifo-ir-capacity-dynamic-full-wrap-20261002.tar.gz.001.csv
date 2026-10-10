@@ -1,0 +1,108 @@
+member,line_in_preview,record,key,value
+kfifo-ir-capacity-dynamic-full-wrap-20261002/capacity-check.log,1,observation,text,descriptor_size=24 state_size=116 scalars=4 pointers=1
+kfifo-ir-capacity-dynamic-full-wrap-20261002/capacity-check.log,1,field,descriptor_size,24
+kfifo-ir-capacity-dynamic-full-wrap-20261002/capacity-check.log,1,field,state_size,116
+kfifo-ir-capacity-dynamic-full-wrap-20261002/capacity-check.log,1,field,scalars,4
+kfifo-ir-capacity-dynamic-full-wrap-20261002/capacity-check.log,1,field,pointers,1
+kfifo-ir-capacity-dynamic-full-wrap-20261002/sources.txt,1,observation,text,loader_commit=59f89c7
+kfifo-ir-capacity-dynamic-full-wrap-20261002/sources.txt,1,field,loader_commit,59f89c7
+kfifo-ir-capacity-dynamic-full-wrap-20261002/sources.txt,2,observation,text,source_method_result=/workspaces/repository/results/kfifo-lifecycle-persistent16migraterename-20261003
+kfifo-ir-capacity-dynamic-full-wrap-20261002/sources.txt,2,field,source_method_result,/workspaces/repository/results/kfifo-lifecycle-persistent16migraterename-20261003
+kfifo-ir-capacity-dynamic-full-wrap-20261002/sources.txt,3,observation,text,x86_descriptor_result=/workspaces/repository/results/kfifo-binding-x86-v5-wide3-20261002
+kfifo-ir-capacity-dynamic-full-wrap-20261002/sources.txt,3,field,x86_descriptor_result,/workspaces/repository/results/kfifo-binding-x86-v5-wide3-20261002
+kfifo-ir-capacity-dynamic-full-wrap-20261002/summary.txt,1,observation,text,Booting from ROM...
+kfifo-ir-capacity-dynamic-full-wrap-20261002/summary.txt,2,observation,text,KFIFO_DYNAMIC_LIFECYCLE_EXEC_PASS methods=3 sizes=2 calls=58 map_checks=58 full_empty_wrap=2
+kfifo-ir-capacity-dynamic-full-wrap-20261002/summary.txt,2,field,methods,3
+kfifo-ir-capacity-dynamic-full-wrap-20261002/summary.txt,2,field,sizes,2
+kfifo-ir-capacity-dynamic-full-wrap-20261002/summary.txt,2,field,calls,58
+kfifo-ir-capacity-dynamic-full-wrap-20261002/summary.txt,2,field,map_checks,58
+kfifo-ir-capacity-dynamic-full-wrap-20261002/summary.txt,2,field,full_empty_wrap,2
+kfifo-ir-capacity-dynamic-full-wrap-20261002/summary.txt,4,observation,text,qemu_status=1
+kfifo-ir-capacity-dynamic-full-wrap-20261002/summary.txt,4,field,qemu_status,1
+kfifo-ir-capacity-dynamic-full-wrap-20261002/console.log,13,observation,text,KFIFO_DYNAMIC_LIFECYCLE_EXEC_PASS methods=3 sizes=2 calls=58 map_checks=58 full_empty_wrap=2
+kfifo-ir-capacity-dynamic-full-wrap-20261002/console.log,13,field,methods,3
+kfifo-ir-capacity-dynamic-full-wrap-20261002/console.log,13,field,sizes,2
+kfifo-ir-capacity-dynamic-full-wrap-20261002/console.log,13,field,calls,58
+kfifo-ir-capacity-dynamic-full-wrap-20261002/console.log,13,field,map_checks,58
+kfifo-ir-capacity-dynamic-full-wrap-20261002/console.log,13,field,full_empty_wrap,2
+kfifo-ir-capacity-dynamic-full-wrap-20261002/console.log,15,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
+kfifo-ir-capacity-dynamic-full-wrap-20261002/console.log,15,field,status,0
+kfifo-ir-capacity-dynamic-full-wrap-20261002/capacity.json,0,json,callee,__kfifo_init
+kfifo-ir-capacity-dynamic-full-wrap-20261002/capacity.json,0,json,capacity_upper_bound_bytes,32
+kfifo-ir-capacity-dynamic-full-wrap-20261002/capacity.json,0,json,element_bytes,2
+kfifo-ir-capacity-dynamic-full-wrap-20261002/capacity.json,0,json,entry,kfifo_dynamic_lifecycle
+kfifo-ir-capacity-dynamic-full-wrap-20261002/capacity.json,0,json,extent_kind,range_upper_bound
+kfifo-ir-capacity-dynamic-full-wrap-20261002/capacity.json,0,json,map,state
+kfifo-ir-capacity-dynamic-full-wrap-20261002/capacity.json,0,json,state_offset,20
+kfifo-ir-capacity-dynamic-full-wrap-20261002/execution-capacity.json,0,json,callee,__kfifo_init
+kfifo-ir-capacity-dynamic-full-wrap-20261002/execution-capacity.json,0,json,capacity_upper_bound_bytes,32
+kfifo-ir-capacity-dynamic-full-wrap-20261002/execution-capacity.json,0,json,element_bytes,2
+kfifo-ir-capacity-dynamic-full-wrap-20261002/execution-capacity.json,0,json,entry,kfifo_dynamic_lifecycle
+kfifo-ir-capacity-dynamic-full-wrap-20261002/execution-capacity.json,0,json,extent_kind,range_upper_bound
+kfifo-ir-capacity-dynamic-full-wrap-20261002/execution-capacity.json,0,json,map,state
+kfifo-ir-capacity-dynamic-full-wrap-20261002/execution-capacity.json,0,json,state_offset,20
+kfifo-ir-capacity-dynamic-full-wrap-20261002/identity.txt,1,observation,text,0193e8864970f52675ffe0af13ce0faae163d19ef4a0b5313dc4525c41dedca5  /workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002/work.QcHdwq/bzImage
+kfifo-ir-capacity-dynamic-full-wrap-20261002/identity.txt,2,observation,text,53fcfcd8c9febade1ef4bfefe3131edea25e36064ee7df07aef63f1ac739e040  /workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002/analysis-wrapper.ll
+kfifo-ir-capacity-dynamic-full-wrap-20261002/identity.txt,3,observation,text,68ba1dcb56d1bc85338fefbe16aad66290e4ce0cdefcb8604893e98e0a6be4e4  /workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002/wrapper.ll
+kfifo-ir-capacity-dynamic-full-wrap-20261002/identity.txt,4,observation,text,4533650251dbceec80af58626518f6b6c0dbe316befb03ee0ce9829ab4fdfb3f  /workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002/final.ll
+kfifo-ir-capacity-dynamic-full-wrap-20261002/identity.txt,5,observation,text,d45b28378e234f46bc5138926cd7d1a9d81f1a6e4e4de4abfadeaa3cca095eac  /workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002/dynamic_lifecycle.bpf.o
+kfifo-ir-capacity-dynamic-full-wrap-20261002/identity.txt,6,observation,text,2cae24928a07ca997f106403869489120ae55894008977798dfd150c2aab1ef1  /workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002/runner
+kfifo-ir-capacity-dynamic-full-wrap-20261002/identity.txt,7,observation,text,160ce4c021778676449595c40796603323eb189a87764d98be72c79acd6a2eb4  /workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002/capacity.json
+kfifo-ir-capacity-dynamic-full-wrap-20261002/identity.txt,8,observation,text,6af90452b0f89a65aaa1e68b453b9cbe47b72fe6312ab43bc64ae9e8e1360bd8  /workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json
+kfifo-ir-capacity-dynamic-full-wrap-20261002/identity.txt,9,observation,text,d937a29e5a0c1951a4ac7b4c06dc9355c22eb9fe2dc710145a01479d21c3e367  /workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002/extract
+kfifo-ir-capacity-dynamic-full-wrap-20261002/layout.log,1,observation,text,descriptor_size=24 state_size=116 scalars=4 pointers=1
+kfifo-ir-capacity-dynamic-full-wrap-20261002/layout.log,1,field,descriptor_size,24
+kfifo-ir-capacity-dynamic-full-wrap-20261002/layout.log,1,field,state_size,116
+kfifo-ir-capacity-dynamic-full-wrap-20261002/layout.log,1,field,scalars,4
+kfifo-ir-capacity-dynamic-full-wrap-20261002/layout.log,1,field,pointers,1
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,descriptor_size,24
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,state_size,116
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars.length,4
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[0].descriptor,in
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[0].state,produced
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[0].descriptor_offset,0
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[0].state_offset,8
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[1].descriptor,out
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[1].state,consumed
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[1].descriptor_offset,4
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[1].state_offset,4
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[2].descriptor,mask
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[2].state,mask
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[2].descriptor_offset,8
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[2].state_offset,12
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[3].descriptor,esize
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[3].state,esize
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[3].descriptor_offset,12
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,scalars[3].state_offset,16
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,pointers.length,1
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,pointers[0].descriptor,data
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,pointers[0].state,data
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,pointers[0].descriptor_offset,16
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,pointers[0].state_offset,20
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,pointers[0].target_count,32
+kfifo-ir-capacity-dynamic-full-wrap-20261002/checked/binding-plan.json,0,json,pointers[0].required_capacity,32
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,descriptor_size,24
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,state_size,116
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars.length,4
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[0].descriptor,in
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[0].state,produced
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[0].descriptor_offset,0
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[0].state_offset,8
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[1].descriptor,out
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[1].state,consumed
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[1].descriptor_offset,4
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[1].state_offset,4
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[2].descriptor,mask
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[2].state,mask
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[2].descriptor_offset,8
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[2].state_offset,12
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[3].descriptor,esize
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[3].state,esize
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[3].descriptor_offset,12
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,scalars[3].state_offset,16
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,pointers.length,1
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,pointers[0].descriptor,data
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,pointers[0].state,data
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,pointers[0].descriptor_offset,16
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,pointers[0].state_offset,20
+kfifo-ir-capacity-dynamic-full-wrap-20261002/unbound/binding-plan.json,0,json,pointers[0].target_count,32

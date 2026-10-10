@@ -1,0 +1,92 @@
+member,line_in_preview,record,key,value
+kfifo-binding-source-20261002/loader-source.txt,1,observation,text,loader_commit=59f89c7
+kfifo-binding-source-20261002/loader-source.txt,1,field,loader_commit,59f89c7
+kfifo-binding-source-20261002/binding-plan.json,0,json,descriptor_size,24
+kfifo-binding-source-20261002/binding-plan.json,0,json,state_size,64
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars.length,4
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[0].descriptor,in
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[0].state,in
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[0].descriptor_offset,0
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[0].state_offset,0
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[1].descriptor,out
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[1].state,out
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[1].descriptor_offset,4
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[1].state_offset,4
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[2].descriptor,mask
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[2].state,mask
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[2].descriptor_offset,8
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[2].state_offset,8
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[3].descriptor,esize
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[3].state,esize
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[3].descriptor_offset,12
+kfifo-binding-source-20261002/binding-plan.json,0,json,scalars[3].state_offset,12
+kfifo-binding-source-20261002/binding-plan.json,0,json,pointers.length,1
+kfifo-binding-source-20261002/binding-plan.json,0,json,pointers[0].descriptor,data
+kfifo-binding-source-20261002/binding-plan.json,0,json,pointers[0].state,source
+kfifo-binding-source-20261002/binding-plan.json,0,json,pointers[0].descriptor_offset,16
+kfifo-binding-source-20261002/binding-plan.json,0,json,pointers[0].state_offset,32
+kfifo-binding-source-20261002/summary.txt,1,observation,text,Booting from ROM...
+kfifo-binding-source-20261002/summary.txt,2,observation,text,KFIFO_PERSISTENT_STATE_MISMATCH expected_in=1 actual_in=1 expected_out=0 actual_out=0 expected_byte=3 actual_byte=0
+kfifo-binding-source-20261002/summary.txt,2,field,expected_in,1
+kfifo-binding-source-20261002/summary.txt,2,field,actual_in,1
+kfifo-binding-source-20261002/summary.txt,2,field,expected_out,0
+kfifo-binding-source-20261002/summary.txt,2,field,actual_out,0
+kfifo-binding-source-20261002/summary.txt,2,field,expected_byte,3
+kfifo-binding-source-20261002/summary.txt,2,field,actual_byte,0
+kfifo-binding-source-20261002/summary.txt,4,observation,text,qemu_status=3
+kfifo-binding-source-20261002/summary.txt,4,field,qemu_status,3
+kfifo-binding-source-20261002/summary.txt,5,observation,text,binding_target=source
+kfifo-binding-source-20261002/summary.txt,5,field,binding_target,source
+kfifo-binding-source-20261002/current-layout-summary.txt,1,observation,text,descriptor_size=24 state_size=64 scalars=4 pointers=1
+kfifo-binding-source-20261002/current-layout-summary.txt,1,field,descriptor_size,24
+kfifo-binding-source-20261002/current-layout-summary.txt,1,field,state_size,64
+kfifo-binding-source-20261002/current-layout-summary.txt,1,field,scalars,4
+kfifo-binding-source-20261002/current-layout-summary.txt,1,field,pointers,1
+kfifo-binding-source-20261002/console.log,13,observation,text,KFIFO_PERSISTENT_STATE_MISMATCH expected_in=1 actual_in=1 expected_out=0 actual_out=0 expected_byte=3 actual_byte=0
+kfifo-binding-source-20261002/console.log,13,field,expected_in,1
+kfifo-binding-source-20261002/console.log,13,field,actual_in,1
+kfifo-binding-source-20261002/console.log,13,field,expected_out,0
+kfifo-binding-source-20261002/console.log,13,field,actual_out,0
+kfifo-binding-source-20261002/console.log,13,field,expected_byte,3
+kfifo-binding-source-20261002/console.log,13,field,actual_byte,0
+kfifo-binding-source-20261002/console.log,15,observation,text,EBPFOS_ISA_DEBUG_EXIT status=1
+kfifo-binding-source-20261002/console.log,15,field,status,1
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,descriptor_size,24
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,state_size,64
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars.length,4
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[0].descriptor,in
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[0].state,in
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[0].descriptor_offset,0
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[0].state_offset,0
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[1].descriptor,out
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[1].state,out
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[1].descriptor_offset,4
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[1].state_offset,4
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[2].descriptor,mask
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[2].state,mask
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[2].descriptor_offset,8
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[2].state_offset,8
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[3].descriptor,esize
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[3].state,esize
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[3].descriptor_offset,12
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,scalars[3].state_offset,12
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,pointers.length,1
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,pointers[0].descriptor,data
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,pointers[0].state,source
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,pointers[0].descriptor_offset,16
+kfifo-binding-source-20261002/current-layout/binding-plan.json,0,json,pointers[0].state_offset,32
+kfifo-binding-source-20261002/generator.txt,1,observation,text,descriptor_size=24 state_size=64 scalars=4 pointers=1
+kfifo-binding-source-20261002/generator.txt,1,field,descriptor_size,24
+kfifo-binding-source-20261002/generator.txt,1,field,state_size,64
+kfifo-binding-source-20261002/generator.txt,1,field,scalars,4
+kfifo-binding-source-20261002/generator.txt,1,field,pointers,1
+kfifo-binding-source-20261002/identity.txt,1,observation,text,849a68c8b4595664ca597b693bbc76f0dbfc66a328c1cd13f0455f41ccb3fc45  /workspaces/repository/results/kfifo-binding-source-20261002/work.cDsWhH/bzImage
+kfifo-binding-source-20261002/identity.txt,2,observation,text,77c5350630bbd8e7b1c5cfb3dfc9e6d572d7660a973e71194d9637eb81225979  /workspaces/repository/results/kfifo-binding-source-20261002/binding-plan.json
+kfifo-binding-source-20261002/identity.txt,3,observation,text,d87a2d05e17fb45a4c0c20286c041fd4251b999586b445e7897683b1595b3b04  /workspaces/repository/results/kfifo-binding-source-20261002/fifo_binding.h
+kfifo-binding-source-20261002/identity.txt,4,observation,text,4e820dc4e91cdcb1aac3dd0cd034a695d46b8431ee33de40613e9371069d3e83  /workspaces/repository/results/kfifo-binding-source-20261002/wrapper.ll
+kfifo-binding-source-20261002/identity.txt,5,observation,text,421d9e045c9770816ac0ef2d51376410d11a2bc267b2c6092fc0012b56480e0b  /workspaces/repository/results/kfifo-binding-source-20261002/final.ll
+kfifo-binding-source-20261002/identity.txt,6,observation,text,d1ee51d57ddb64c0ecacdee9df7687a3df24bb5941a5c0a6b63c5c186f4cf9fa  /workspaces/repository/results/kfifo-binding-source-20261002/lifecycle.bpf.o
+kfifo-binding-source-20261002/identity.txt,7,observation,text,ae42d26d5fcd9512f1d19d2babec6d2808a94e461988becec4647af44d93ca96  /workspaces/repository/results/kfifo-binding-source-20261002/runner
+kfifo-binding-source-20261002/identity.txt,8,observation,text,ca30e4fcf77eda805492a937c06c7ba1e0823ed26bd769f3955f1fb4ed943cc1  /workspaces/repository/results/kfifo-lifecycle-persistent16migratelayout-20261003/memcpy/expand_memcpy.so
+kfifo-binding-source-20261002/source-methods.txt,1,observation,text,source_method_result=/workspaces/repository/results/kfifo-lifecycle-persistent16migratelayout-20261003
+kfifo-binding-source-20261002/source-methods.txt,1,field,source_method_result,/workspaces/repository/results/kfifo-lifecycle-persistent16migratelayout-20261003

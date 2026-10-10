@@ -1,0 +1,101 @@
+member,line_in_preview,record,key,value
+kfifo-binding-x86-v3-capacity-20261002/loader-source.txt,1,observation,text,loader_commit=59f89c7
+kfifo-binding-x86-v3-capacity-20261002/loader-source.txt,1,field,loader_commit,59f89c7
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,descriptor_size,24
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,state_size,68
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars.length,4
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[0].descriptor,in
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[0].state,produced
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[0].descriptor_offset,0
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[0].state_offset,8
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[1].descriptor,out
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[1].state,consumed
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[1].descriptor_offset,4
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[1].state_offset,4
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[2].descriptor,mask
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[2].state,mask
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[2].descriptor_offset,8
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[2].state_offset,12
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[3].descriptor,esize
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[3].state,esize
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[3].descriptor_offset,12
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,scalars[3].state_offset,16
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,pointers.length,1
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,pointers[0].descriptor,data
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,pointers[0].state,data
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,pointers[0].descriptor_offset,16
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,pointers[0].state_offset,20
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,pointers[0].target_count,16
+kfifo-binding-x86-v3-capacity-20261002/binding-plan.json,0,json,pointers[0].required_capacity,16
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,1,observation,text,Booting from ROM...
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,2,observation,text,KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=8 map_checks=6
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,2,field,methods,3
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,2,field,calls,8
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,2,field,map_checks,6
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,4,observation,text,qemu_status=1
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,4,field,qemu_status,1
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,5,observation,text,binding_target=data
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,5,field,binding_target,data
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,6,observation,text,descriptor_source=x86
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,6,field,descriptor_source,x86
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,7,observation,text,state_layout=v3
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,7,field,state_layout,v3
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,8,observation,text,scalar_binding_mode=correct
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,8,field,scalar_binding_mode,correct
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,9,observation,text,instance_mode=single
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,9,field,instance_mode,single
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,10,observation,text,capacity_mode=checked
+kfifo-binding-x86-v3-capacity-20261002/summary.txt,10,field,capacity_mode,checked
+kfifo-binding-x86-v3-capacity-20261002/current-layout-summary.txt,1,observation,text,descriptor_size=24 state_size=68 scalars=4 pointers=1
+kfifo-binding-x86-v3-capacity-20261002/current-layout-summary.txt,1,field,descriptor_size,24
+kfifo-binding-x86-v3-capacity-20261002/current-layout-summary.txt,1,field,state_size,68
+kfifo-binding-x86-v3-capacity-20261002/current-layout-summary.txt,1,field,scalars,4
+kfifo-binding-x86-v3-capacity-20261002/current-layout-summary.txt,1,field,pointers,1
+kfifo-binding-x86-v3-capacity-20261002/console.log,13,observation,text,KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=8 map_checks=6
+kfifo-binding-x86-v3-capacity-20261002/console.log,13,field,methods,3
+kfifo-binding-x86-v3-capacity-20261002/console.log,13,field,calls,8
+kfifo-binding-x86-v3-capacity-20261002/console.log,13,field,map_checks,6
+kfifo-binding-x86-v3-capacity-20261002/console.log,15,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
+kfifo-binding-x86-v3-capacity-20261002/console.log,15,field,status,0
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,descriptor_size,24
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,state_size,68
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars.length,4
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[0].descriptor,in
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[0].state,produced
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[0].descriptor_offset,0
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[0].state_offset,8
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[1].descriptor,out
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[1].state,consumed
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[1].descriptor_offset,4
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[1].state_offset,4
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[2].descriptor,mask
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[2].state,mask
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[2].descriptor_offset,8
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[2].state_offset,12
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[3].descriptor,esize
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[3].state,esize
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[3].descriptor_offset,12
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,scalars[3].state_offset,16
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,pointers.length,1
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,pointers[0].descriptor,data
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,pointers[0].state,data
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,pointers[0].descriptor_offset,16
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,pointers[0].state_offset,20
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,pointers[0].target_count,16
+kfifo-binding-x86-v3-capacity-20261002/current-layout/binding-plan.json,0,json,pointers[0].required_capacity,16
+kfifo-binding-x86-v3-capacity-20261002/generator.txt,1,observation,text,descriptor_size=24 state_size=68 scalars=4 pointers=1
+kfifo-binding-x86-v3-capacity-20261002/generator.txt,1,field,descriptor_size,24
+kfifo-binding-x86-v3-capacity-20261002/generator.txt,1,field,state_size,68
+kfifo-binding-x86-v3-capacity-20261002/generator.txt,1,field,scalars,4
+kfifo-binding-x86-v3-capacity-20261002/generator.txt,1,field,pointers,1
+kfifo-binding-x86-v3-capacity-20261002/identity.txt,1,observation,text,849a68c8b4595664ca597b693bbc76f0dbfc66a328c1cd13f0455f41ccb3fc45  /workspaces/repository/results/kfifo-binding-x86-v3-capacity-20261002/work.rCJQK7/bzImage
+kfifo-binding-x86-v3-capacity-20261002/identity.txt,2,observation,text,7ef520e16a3eb00bfa5f68d4919bb4c7a9048c611ea5bc1b4ea70c77b8fd4446  /workspaces/repository/results/kfifo-binding-x86-v3-capacity-20261002/binding-plan.json
+kfifo-binding-x86-v3-capacity-20261002/identity.txt,3,observation,text,da16305a88b0976de43c5d0bd769c4c2390bef30a9b2cfe475f9a3fdb0a4e375  /workspaces/repository/results/kfifo-binding-x86-v3-capacity-20261002/fifo_binding.h
+kfifo-binding-x86-v3-capacity-20261002/identity.txt,4,observation,text,0c8ed9b12f4145e447172475e0541e881ef0b01b7ae0b904d31435cb3ed6ab3b  /workspaces/repository/results/kfifo-binding-x86-v3-capacity-20261002/wrapper.ll
+kfifo-binding-x86-v3-capacity-20261002/identity.txt,5,observation,text,43eac439908a6e6b58d214d564c5da24d9374d15aab4cda69ca501e3da2593c7  /workspaces/repository/results/kfifo-binding-x86-v3-capacity-20261002/final.ll
+kfifo-binding-x86-v3-capacity-20261002/identity.txt,6,observation,text,085986c07f2cdf840ae6a5a5e744733b158f76c16fb1922061a7508eb18d627b  /workspaces/repository/results/kfifo-binding-x86-v3-capacity-20261002/lifecycle.bpf.o
+kfifo-binding-x86-v3-capacity-20261002/identity.txt,7,observation,text,7dcd2ad2fcc3d8401b0b80000715ed88e0faa73591ecff9db9632b94dd47bdcb  /workspaces/repository/results/kfifo-binding-x86-v3-capacity-20261002/runner
+kfifo-binding-x86-v3-capacity-20261002/identity.txt,8,observation,text,ca30e4fcf77eda805492a937c06c7ba1e0823ed26bd769f3955f1fb4ed943cc1  /workspaces/repository/results/kfifo-lifecycle-persistent16migraterename-20261003/memcpy/expand_memcpy.so
+kfifo-binding-x86-v3-capacity-20261002/identity.txt,9,observation,text,cfd8b3a7d3fe7778297a11091674374dea49fecdf3931ec6a22e154505bff054  /workspaces/repository/results/kfifo-binding-x86-v3-capacity-20261002/kfifo-source-x86.o
+kfifo-binding-x86-v3-capacity-20261002/source-methods.txt,1,observation,text,source_method_result=/workspaces/repository/results/kfifo-lifecycle-persistent16migraterename-20261003
+kfifo-binding-x86-v3-capacity-20261002/source-methods.txt,1,field,source_method_result,/workspaces/repository/results/kfifo-lifecycle-persistent16migraterename-20261003

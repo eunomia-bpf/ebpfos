@@ -1,0 +1,43 @@
+# kfifo-binding-x86-v3-alias-20261002b.tar.gz
+
+Recorded 2026-10-10 from `results/kfifo-binding-x86-v3-alias-20261002b.tar.gz`. Run date 2026-10-02 (name); lane KFIFO; stored allocation 1,695,744 bytes.
+
+The existing committed analysis describes the experiment and its inputs:
+
+From [docs/history/toolchain-before-end-state/kfifo-lifecycle/DESCRIPTOR-BINDING.md](../../../docs/history/toolchain-before-end-state/kfifo-lifecycle/DESCRIPTOR-BINDING.md):
+
+> The eighth argument tests map object identity. With `multi`, the same
+> source methods operate on two map values selected by a request slot.
+> `results/kfifo-binding-x86-v3-multi-20261002/` passed six interleaved
+> calls and ten direct state checks in KVM; each slot retained its own data
+> and counters. With `alias`, both requests deliberately select key zero.
+> The stock verifier still loaded the program, but the guest found slot one
+> uninitialized (`mask=0`, `esize=0`, `generation=0`) after its init request
+> in `results/kfifo-binding-x86-v3-alias-20261002b/`. The single-instance
+> control passed again in
+> `results/kfifo-binding-x86-v3-single-regression-20261002/`. The slot-to-key
+> relation is hand specified in this experiment; DWARF does not infer object
+> identity.
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+Observed results (source statements, including failed attempts):
+
+- `kfifo-binding-x86-v3-alias-20261002b/summary.txt`: KFIFO_PERSISTENT_STATE_MISMATCH slot=1 expected_in=0 actual_in=0 expected_out=0 actual_out=0 actual_mask=0 actual_esize=0 actual_generation=0 expected_byte=0 actual_byte=0
+- `kfifo-binding-x86-v3-alias-20261002b/summary.txt`: Booting from ROM...
+- `kfifo-binding-x86-v3-alias-20261002b/summary.txt`: qemu_status=3
+- `kfifo-binding-x86-v3-alias-20261002b/summary.txt`: binding_target=data
+- `kfifo-binding-x86-v3-alias-20261002b/summary.txt`: descriptor_source=x86
+- `kfifo-binding-x86-v3-alias-20261002b/summary.txt`: state_layout=v3
+- `kfifo-binding-x86-v3-alias-20261002b/summary.txt`: scalar_binding_mode=correct
+- `kfifo-binding-x86-v3-alias-20261002b/summary.txt`: instance_mode=alias
+- `kfifo-binding-x86-v3-alias-20261002b/current-layout-summary.txt`: descriptor_size=24 state_size=68 scalars=4 pointers=1
+- `kfifo-binding-x86-v3-alias-20261002b/source-methods.txt`: source_method_result=/workspaces/repository/results/kfifo-lifecycle-persistent16migraterename-20261003
+
+The extract contains 108 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
+
+Inspection listed 29 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
+
+CSV extracts: [kfifo-binding-x86-v3-alias-20261002b.tar.gz.001.csv](kfifo-binding-x86-v3-alias-20261002b.tar.gz.001.csv).

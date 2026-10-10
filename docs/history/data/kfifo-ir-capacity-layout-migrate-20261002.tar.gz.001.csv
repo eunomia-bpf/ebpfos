@@ -1,0 +1,86 @@
+member,line_in_preview,record,key,value
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,type,state_value
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,old_size,116
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,new_size,120
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies.length,8
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[0].name,generation
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[0].new_name,generation
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[0].old,0
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[0].new,4
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[0].size,4
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[1].name,consumed
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[1].new_name,consumed
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[1].old,4
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[1].new,8
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[1].size,4
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[2].name,produced
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[2].new_name,produced
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[2].old,8
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[2].new,12
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[2].size,4
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[3].name,mask
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[3].new_name,mask
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[3].old,12
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[3].new,16
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[3].size,4
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[4].name,esize
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[4].new_name,esize
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[4].old,16
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[4].new,20
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[4].size,4
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[5].name,data
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[5].new_name,data
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[5].old,20
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[5].new,24
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[5].size,32
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[6].name,source
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[6].new_name,source
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[6].old,52
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[6].new,56
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[6].size,32
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[7].name,dest
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[7].new_name,dest
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[7].old,84
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[7].new,88
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,copies[7].size,32
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,init_u32.length,1
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,init_u32[0].name,epoch
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,init_u32[0].new,0
+kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json,0,json,init_u32[0].value,2
+kfifo-ir-capacity-layout-migrate-20261002/sources.txt,1,observation,text,loader_commit=59f89c7
+kfifo-ir-capacity-layout-migrate-20261002/sources.txt,1,field,loader_commit,59f89c7
+kfifo-ir-capacity-layout-migrate-20261002/sources.txt,2,observation,text,source_result=/workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002
+kfifo-ir-capacity-layout-migrate-20261002/sources.txt,2,field,source_result,/workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002
+kfifo-ir-capacity-layout-migrate-20261002/sources.txt,3,observation,text,replacement_result=/workspaces/repository/results/kfifo-ir-capacity-dynamic-layout-v2-20261002
+kfifo-ir-capacity-layout-migrate-20261002/sources.txt,3,field,replacement_result,/workspaces/repository/results/kfifo-ir-capacity-dynamic-layout-v2-20261002
+kfifo-ir-capacity-layout-migrate-20261002/sources.txt,4,observation,text,mapping_mode=layout
+kfifo-ir-capacity-layout-migrate-20261002/sources.txt,4,field,mapping_mode,layout
+kfifo-ir-capacity-layout-migrate-20261002/summary.txt,1,observation,text,KFIFO_DYNAMIC_MIGRATE_EXEC_PASS loads=2 migrations=1 calls=44 map_checks=24 sizes=1
+kfifo-ir-capacity-layout-migrate-20261002/summary.txt,1,field,loads,2
+kfifo-ir-capacity-layout-migrate-20261002/summary.txt,1,field,migrations,1
+kfifo-ir-capacity-layout-migrate-20261002/summary.txt,1,field,calls,44
+kfifo-ir-capacity-layout-migrate-20261002/summary.txt,1,field,map_checks,24
+kfifo-ir-capacity-layout-migrate-20261002/summary.txt,1,field,sizes,1
+kfifo-ir-capacity-layout-migrate-20261002/summary.txt,3,observation,text,qemu_status=1
+kfifo-ir-capacity-layout-migrate-20261002/summary.txt,3,field,qemu_status,1
+kfifo-ir-capacity-layout-migrate-20261002/summary.txt,4,observation,text,mapping_mode=layout
+kfifo-ir-capacity-layout-migrate-20261002/summary.txt,4,field,mapping_mode,layout
+kfifo-ir-capacity-layout-migrate-20261002/console.log,14,observation,text,KFIFO_DYNAMIC_MIGRATE_EXEC_PASS loads=2 migrations=1 calls=44 map_checks=24 sizes=1
+kfifo-ir-capacity-layout-migrate-20261002/console.log,14,field,loads,2
+kfifo-ir-capacity-layout-migrate-20261002/console.log,14,field,migrations,1
+kfifo-ir-capacity-layout-migrate-20261002/console.log,14,field,calls,44
+kfifo-ir-capacity-layout-migrate-20261002/console.log,14,field,map_checks,24
+kfifo-ir-capacity-layout-migrate-20261002/console.log,14,field,sizes,1
+kfifo-ir-capacity-layout-migrate-20261002/console.log,16,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
+kfifo-ir-capacity-layout-migrate-20261002/console.log,16,field,status,0
+kfifo-ir-capacity-layout-migrate-20261002/migration-generator.log,1,observation,text,old_size=116 new_size=120 copied_fields=8 initialized_fields=1
+kfifo-ir-capacity-layout-migrate-20261002/migration-generator.log,1,field,old_size,116
+kfifo-ir-capacity-layout-migrate-20261002/migration-generator.log,1,field,new_size,120
+kfifo-ir-capacity-layout-migrate-20261002/migration-generator.log,1,field,copied_fields,8
+kfifo-ir-capacity-layout-migrate-20261002/migration-generator.log,1,field,initialized_fields,1
+kfifo-ir-capacity-layout-migrate-20261002/identity.txt,1,observation,text,0c4d58bb32bd6b2e7c0aa21a2ea9b02145108255a3064631ad2694b5c75ce668  /workspaces/repository/results/kfifo-ir-capacity-layout-migrate-20261002/work.CZGmFM/bzImage
+kfifo-ir-capacity-layout-migrate-20261002/identity.txt,2,observation,text,d45b28378e234f46bc5138926cd7d1a9d81f1a6e4e4de4abfadeaa3cca095eac  /workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002/dynamic_lifecycle.bpf.o
+kfifo-ir-capacity-layout-migrate-20261002/identity.txt,3,observation,text,160eb581bb92ee6a8a655089c7bca16503c14257b975bff0456c50dec346d22d  /workspaces/repository/results/kfifo-ir-capacity-dynamic-layout-v2-20261002/dynamic_lifecycle.bpf.o
+kfifo-ir-capacity-layout-migrate-20261002/identity.txt,4,observation,text,1c691c899db5f68c9fce793a0d3dad735ee771464d1d1a19e98485aa80b368cf  /workspaces/repository/results/kfifo-ir-capacity-layout-migrate-20261002/migration-plan.json
+kfifo-ir-capacity-layout-migrate-20261002/identity.txt,5,observation,text,197c8b124e2c681381b779add46ddad9bba1ad84d4142776409dc4ef6e2c5f07  /workspaces/repository/results/kfifo-ir-capacity-layout-migrate-20261002/migration_plan.h
+kfifo-ir-capacity-layout-migrate-20261002/identity.txt,6,observation,text,26b8d4a89a72c40a78ac753d82bc33709238ee8c3ad42a3bb84bc600a48f0aa2  /workspaces/repository/results/kfifo-ir-capacity-layout-migrate-20261002/runner
