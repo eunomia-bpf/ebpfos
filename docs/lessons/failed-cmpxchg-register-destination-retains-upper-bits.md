@@ -1,0 +1,5 @@
+# A failed register CMPXCHG did not clear the destination's upper bits
+
+The [native register-alias control](../history/data/px3-cmpxchg-register-aliases-20261010-01.md) executes CMPXCHG in a four-vCPU KVM guest. Its oracle applies a 32-bit destination write even after mismatch. Captured failed 32-bit comparisons instead retain the full destination while writing the observed destination into EAX, clearing the accumulator's upper half. The native probe reports value failures and module initialization fails; both retained invocations keep those failures.
+
+A written 32-bit register clears its upper half, but operand width alone does not prove that a conditional destination was written. Track the actual compare result and accumulator/source/destination aliases. These are scoped native observations and an exposed probe hypothesis, not a successful compiler replacement or universal hardware proof. Preserve actual full-register results, original expectations and failed verdicts together before correcting an oracle.

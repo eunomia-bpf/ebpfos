@@ -1,39 +1,11 @@
-# px3-cmpxchg-register-aliases-20261010-01
+# CMPXCHG register aliases expose a failed destination-write expectation
 
-Recorded 2026-10-10 from `results/px3-cmpxchg-register-aliases-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-cmpxchg-register-aliases-20261010-01/`. A GCC 13.3.0 native module runs register CMPXCHG controls at 8/16/32/64 bits on four-vCPU KVM Linux 7.1.8-00269-gb809cfaaf37b-dirty #63. Task and hard-timer controls retain accumulator/source/destination aliases and full register/flag snapshots. The same guest retains two module invocations, each failing its value expectation; its terminal exit is one.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 cmpxchg register aliases 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
+The [case extract](px3-cmpxchg-register-aliases-20261010-01.cases.csv) preserves actual registers beside the probe's expected registers, without replacing a failed expectation. Failed 32-bit comparisons retain the destination's upper bits while accumulator writes clear its upper half. The source oracle instead applies a narrow write to the destination on mismatch. The [verdicts](px3-cmpxchg-register-aliases-20261010-01.verdicts.csv) and [independent audit](px3-cmpxchg-register-aliases-20261010-01.audit.csv) retain both failing invocations and rejected-hypothesis observations; they are not passing instruction or migration controls.
 
-Recorded command/input/tool observations:
+Current assessment: native evidence against the probe's unconditional destination-write hypothesis. Operand width must be combined with actual conditional write and alias semantics, as recorded in the [lesson](../../lessons/failed-cmpxchg-register-destination-retains-upper-bits.md). Corrected expectation and a subsequent passing run remain unmeasured in this snapshot. No compiler replacement, BPF load, stock admission or WK gain follows; measured elapsed values do not establish instruction cycles.
 
-- `px3-cmpxchg-register-aliases-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-cmpxchg-register-aliases-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `px3-cmpxchg-register-aliases-20261010-01/audit-summary.json.gz`: totals_by_invocation.1.mismatches=288
-- `px3-cmpxchg-register-aliases-20261010-01/audit-summary.json.gz`: totals_by_invocation.1.failed32_destination_clears=0
-- `px3-cmpxchg-register-aliases-20261010-01/linux-console.log.gz`: insmod: can't insert '/probe.ko': Invalid argument
-- `px3-cmpxchg-register-aliases-20261010-01/linux-summary.txt.gz`: PX3_EXIT=1
-- `px3-cmpxchg-register-aliases-20261010-01/audit-summary.json.gz`: totals_by_invocation.1.cases=512
-- `px3-cmpxchg-register-aliases-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.129306] PX3_CXREG_TAIL context=1 width=64 form=3 mode=7 trial=1 value_errors=0 flag_errors=0 elapsed=40 wait_ns=526320 context_errors=0 timeout=0
-- `px3-cmpxchg-register-aliases-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.129308] PX3_CXREG_RESULT cases=512 interrupts=256 successes=224 mismatches=288 failed32_destination_clears=0 failed32_accumulator_clears=72 failures=72
-- `px3-cmpxchg-register-aliases-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.139829] busybox (74) used greatest stack depth: 13688 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 17 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px3-cmpxchg-register-aliases-20261010-01.001.csv](px3-cmpxchg-register-aliases-20261010-01.001.csv), [px3-cmpxchg-register-aliases-20261010-01.002.csv](px3-cmpxchg-register-aliases-20261010-01.002.csv), [px3-cmpxchg-register-aliases-20261010-01.003.csv](px3-cmpxchg-register-aliases-20261010-01.003.csv), [px3-cmpxchg-register-aliases-20261010-01.004.csv](px3-cmpxchg-register-aliases-20261010-01.004.csv), [px3-cmpxchg-register-aliases-20261010-01.005.csv](px3-cmpxchg-register-aliases-20261010-01.005.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
