@@ -10,6 +10,6 @@ Canonical BusyBox `20261006-2d3e88d9f`, Linux `2d3e88d9f`, LLVM 18.1.3. The read
 
 Mutable memory, parameter/memory flows, cycles and dynamic registration remain open. Tracepoint iterator/probe ABI mismatches remain explicit. Initializers and observed candidates are not exhaustive permitted target sets. This census establishes zero compiler admissions or KVM executions.
 
-Raw: `results/sc-registration-effects-20261007.tar.gz`, member `sc-registration-effects-20261007/discovery.json`; it retains every key, candidate, field, source position and registration/update flow. The full explanation and key table remain in history.
+Raw: [results/sc-registration-effects-20261007.tar.gz](../../results/sc-registration-effects-20261007.tar.gz), member `sc-registration-effects-20261007/discovery.json`; it retains every key, candidate, field, source position and registration/update flow. The full explanation and key table remain in history.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-sc-static-calls-rounds.md#discovery).
