@@ -1,0 +1,125 @@
+scope,metric,value
+original_ir,denominator,20965
+original_ir,measured,20965
+original_ir,compiled,13932
+original_ir,admitted,2904
+original_ir,closure_complete,2696
+auxiliary,measured,344
+auxiliary,compiled,217
+auxiliary,admitted,10
+auxiliary,closure_complete,9
+configured_image,total,21462
+configured_image,measured,20984
+configured_image,admitted,2912
+configured_image,closure_complete,2704
+core,total,1928
+core,measured,1926
+core,compiled,779
+core,admitted,73
+core,closure_complete,59
+batch_comparison,compiled_added,36
+batch_comparison,compiled_removed,0
+batch_comparison,admissions_added,38
+batch_comparison,admissions_removed,0
+batch_comparison,admission_net,38
+batch_comparison,closures_added,37
+batch_comparison,closures_removed,0
+batch_comparison,shared_state_visibility_changed,False
+failure:libbpf_failure,unresolved_symbol,9489
+failure:assembly-requirements,assembly: typed CPU/context storage binding required,3711
+failure:types,LLVM ERROR: unresolved indirect call target set before BPF code generation,2168
+failure:not_checked,load_entry,379
+failure:verifier_failure,pointer_provenance,374
+failure:assembly-requirements,assembly: opcode=TRAP; memory instruction requires its lowering: TRAP,252
+failure:verifier_failure,loop_bound,184
+failure:verifier_failure,no_diagnostic_store,147
+failure:verifier_failure,offset_bounds,133
+failure:codegen,unimplemented opcode,109
+failure:assembly-requirements,assembly: opcode=STAC; effect instruction requires its lowering: STAC,89
+failure:codegen,unsupported argument ABI,75
+failure:assembly-requirements,"assembly: Linux exception recovery (RDMSR, type 9)",68
+failure:verifier_failure,return_abi,66
+failure:link_failure,linked_types,64
+failure:verifier_failure,other,63
+failure:assembly-requirements,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,61
+failure:verifier_failure,memory_bounds,60
+failure:assembly-requirements,assembly: opcode=CLI; effect instruction requires its lowering: CLI,60
+failure:assembly-requirements,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,41
+failure:verifier_failure,verifier_limit,38
+failure:assembly-requirements,"assembly: Linux exception recovery (WRMSR, type 8)",31
+failure:assembly-requirements,assembly: locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding,29
+failure:codegen,only small returns supported,26
+failure:assembly-requirements,assembly: opcode=OUT8rr; missing KOperation descriptor: OUT8rr,23
+failure:assembly-requirements,assembly: opcode=STI; effect instruction requires its lowering: STI,22
+failure:assembly-requirements,assembly: opcode=OUT8ir; missing KOperation descriptor: OUT8ir,21
+failure:assembly-requirements,assembly: opcode=IN8rr; missing KOperation descriptor: IN8rr,20
+failure:libbpf_failure,elf_section,18
+failure:assembly-requirements,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding,18
+failure:codegen,BPF stack limit exceeded,16
+failure:assembly-requirements,"assembly: Linux exception recovery (RDMSR, type 11)",13
+failure:assembly-requirements,assembly: opcode=IN32rr; missing KOperation descriptor: IN32rr,12
+failure:assembly-requirements,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,12
+failure:assembly-requirements,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,11
+failure:codegen,aggregate returns are not supported,9
+failure:assembly-requirements,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,8
+failure:assembly-requirements,assembly: opcode=IN8ri; missing KOperation descriptor: IN8ri,8
+failure:assembly-requirements,assembly: opcode=OUT32rr; missing KOperation descriptor: OUT32rr,8
+failure:assembly-requirements,assembly: opcode=OUT16rr; missing KOperation descriptor: OUT16rr,8
+failure:assembly-requirements,"assembly: Linux exception recovery (WRMSR, type 10)",7
+failure:codegen,unsupported LLVM opcode,7
+failure:assembly-requirements,"assembly: Linux exception recovery (MOV64rm, type 20)",7
+failure:assembly-requirements,assembly: opcode=MOV32rs; effect instruction requires its lowering: MOV32rs,6
+failure:assembly-requirements,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,5
+failure:assembly-requirements,assembly: opcode=XADD64rm; KOperation binding missing: local_add64,5
+failure:verifier_failure,no_diagnostic,5
+failure:assembly-requirements,assembly: opcode=CMPXCHG64rm; KOperation binding missing: local_cmpxchg64,4
+failure:assembly-requirements,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,4
+failure:assembly-requirements,"assembly: Linux exception recovery (MOV32rm, type 3)",4
+failure:verifier_failure,stack,4
+failure:assembly-requirements,assembly: opcode=INC64m; KOperation binding missing: local_add64,4
+failure:assembly-requirements,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,3
+failure:assembly-requirements,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,3
+failure:assembly-requirements,assembly: opcode=RDRAND64r; missing KOperation descriptor: RDRAND64r,3
+failure:assembly-requirements,assembly: opcode=BTS64mr; KOperation binding missing: local_bit64_carry,3
+failure:assembly-requirements,assembly: opcode=ADD64mr; KOperation binding missing: local_add64,2
+failure:assembly-requirements,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2
+failure:assembly-requirements,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,2
+failure:assembly-requirements,"assembly: Linux exception recovery (XRSTORS64, type 15)",2
+failure:assembly-requirements,assembly: opcode=WBINVD; memory instruction requires its lowering: WBINVD,2
+failure:verifier_failure,btf_prototype,2
+failure:assembly-requirements,assembly: MC instruction parse failed,2
+failure:assembly-requirements,assembly: opcode=IN16rr; missing KOperation descriptor: IN16rr,2
+failure:assembly-requirements,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,2
+failure:assembly-requirements,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,1
+failure:assembly-requirements,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1
+failure:assembly-requirements,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,1
+failure:assembly-requirements,"assembly: Linux exception recovery (XSAVE64, type 17)",1
+failure:assembly-requirements,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,1
+failure:assembly-requirements,"assembly: Linux exception recovery (XSAVES64, type 15)",1
+failure:assembly-requirements,"assembly: Linux exception recovery (MOV32sr, type 5)",1
+failure:verifier_failure,lock_state,1
+failure:assembly-requirements,assembly: opcode=ADD64mi32; KOperation binding missing: local_add64,1
+failure:assembly-requirements,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,1
+failure:assembly-requirements,"assembly: Linux exception recovery (WAIT, type 1)",1
+failure:assembly-requirements,assembly: opcode=DEC64m; KOperation binding missing: local_add64,1
+failure:assembly-requirements,assembly: locked opcode=XOR8mr; atomic memory update requires typed storage or instruction-result binding,1
+failure:assembly-requirements,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1
+failure:assembly-requirements,assembly: opcode=OUTSB; missing KOperation descriptor: OUTSB,1
+failure:assembly-requirements,assembly: opcode=OUTSL; missing KOperation descriptor: OUTSL,1
+failure:assembly-requirements,assembly: opcode=OUTSW; missing KOperation descriptor: OUTSW,1
+failure:assembly-requirements,assembly: opcode=INSB; missing KOperation descriptor: INSB,1
+failure:assembly-requirements,assembly: opcode=INSL; missing KOperation descriptor: INSL,1
+failure:assembly-requirements,assembly: opcode=INSW; missing KOperation descriptor: INSW,1
+failure:assembly-requirements,assembly: opcode=WBNOINVD; memory instruction requires its lowering: WBNOINVD,1
+failure:assembly-requirements,assembly: opcode=BTC64mr; KOperation binding missing: local_btc64,1
+failure:not_global,global_linkage,1
+failure:assembly-requirements,assembly: opcode=BTR64mr; KOperation binding missing: local_bit64_carry,1
+failure:assembly-requirements,assembly: opcode=MOVNTI_64mr; missing KOperation descriptor: MOVNTI_64mr,1
+graph,graph_nodes,21309
+graph,ranked_nodes,22125
+graph,common_nodes,2051
+graph,seed_reach,14345
+graph,core_scc_nodes,1501
+graph,unresolved_indirect_bodies,335
+graph,assembly_bodies,1202
+graph,missing_graph_bodies,103
