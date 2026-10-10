@@ -1,0 +1,60 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,3,observation,text,Question: does an admitted typed field read preserve an exception load's
+original-report.md,17,observation,text,"Result: a real four-vCPU x86 KVM guest completed 1,280 compiled calls with"
+original-report.md,29,observation,text,The verifier logs `untrusted_ptr_timespec64()` for the cast result and admits
+original-report.md,30,observation,text,the read. A plain C cast still rejects as `invalid mem access 'scalar'`;
+original-report.md,31,observation,text,a store through the typed result rejects with `only read is supported`.
+original-report.md,47,observation,text,passed; its initial report parser expected the word `write` in the store
+original-report.md,56,observation,text,"serial, native diagnostics, verifier logs, object and admitted machine bytes,"
+original-report.md,57,observation,text,plus `summary.json` and commands. The failed NULL control is retained under
+current-report.md,14,observation,text,"Result: a real four-vCPU x86 KVM guest completed 1,280 compiled calls with"
+current-report.md,26,observation,text,The verifier logs `untrusted_ptr_timespec64()` for the cast result and admits
+current-report.md,27,observation,text,the read. A plain C cast still rejects as `invalid mem access 'scalar'`;
+current-report.md,28,observation,text,a store through the typed result rejects with `only read is supported`.
+current-report.md,36,observation,text,passed; its initial report parser expected the word `write` in the store
+current-report.md,44,observation,text,"serial, native diagnostics, verifier logs, object and admitted machine bytes,"
+current-report.md,45,observation,text,plus `summary.json` and commands. The failed NULL control is retained under
+preservation.json,0,json,original_path,experiments/proto/untrusted-btf-faults/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-untrusted-btf-faults-rounds.md
+preservation.json,0,json,original_sha256,a412b0649cbfe00d1d82a3efbf5948198fefb7438fddd7dab19d05dac2679452
+preservation.json,0,json,original_words,570
+preservation.json,0,json,current_words,484
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0
+cleanup-counts.csv,0,json,rows,5
+cleanup-counts.csv,0,json,columns.length,2
+cleanup-counts.csv,0,json,columns[0],metric
+cleanup-counts.csv,0,json,columns[1],value
+cleanup-counts.csv,0,json,malformed_rows,0
+cleanup-counts.csv,0,json,header_recognized,true
+cleanup-counts.csv,0,json,preface.length,0
+cleanup-counts.csv,0,json,schema_known,true
+cleanup-counts.csv,0,json,schema_source,named header
+cleanup-counts.csv,0,json,outcomes.length,0
+cleanup-counts.csv,0,json,small_rows.length,5
+cleanup-counts.csv,0,json,small_rows[0].length,2
+cleanup-counts.csv,0,json,small_rows[0][0],original_words
+cleanup-counts.csv,0,json,small_rows[0][1],570
+cleanup-counts.csv,0,json,small_rows[1].length,2
+cleanup-counts.csv,0,json,small_rows[1][0],current_words
+cleanup-counts.csv,0,json,small_rows[1][1],484
+cleanup-counts.csv,0,json,small_rows[2].length,2
+cleanup-counts.csv,0,json,small_rows[2][0],new_compiler_runs
+cleanup-counts.csv,0,json,small_rows[2][1],0
+cleanup-counts.csv,0,json,small_rows[3].length,2
+cleanup-counts.csv,0,json,small_rows[3][0],new_kvm_runs
+cleanup-counts.csv,0,json,small_rows[3][1],0
+cleanup-counts.csv,0,json,small_rows[4].length,2
+cleanup-counts.csv,0,json,small_rows[4][0],original_table_rows
+cleanup-counts.csv,0,json,small_rows[4][1],5
+docs-cleanup-untrusted-btf-faults-20261010.tar.gz:artifact-counts,0,json,regular_files,7
+docs-cleanup-untrusted-btf-faults-20261010.tar.gz:artifact-counts,0,json,member_bytes,23038
+docs-cleanup-untrusted-btf-faults-20261010.tar.gz:artifact-counts,0,json,extensions..md,4
+docs-cleanup-untrusted-btf-faults-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-untrusted-btf-faults-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-untrusted-btf-faults-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1

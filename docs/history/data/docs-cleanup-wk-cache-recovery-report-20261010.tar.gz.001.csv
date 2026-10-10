@@ -1,0 +1,75 @@
+member,line_in_preview,record,key,value
+original-report.md,3,observation,text,"Completed: compiled **13851/20,965**; own-body admitted **2813/20,965**; closure-complete **2605/20,965**. All-eBPF boot/BusyBox untested."
+original-report.md,5,observation,text,Previous full-run delta (same IR/BTF/guest): compiled -42 (17 gained/59 lost); own-body admitted -16 (37 gained/53 lost); closure-complete +3 (23 gained/20 lost). Per-rule attribution unavailable.
+original-report.md,9,observation,text,"Initial cache population: 11315.8s before reporting/audit; 10208 reused stock loads/3796 new KVM loads. Cached logs: identical named-body/closure audit. Single-pass trial `033216` interrupted after 728.4s at 21,321/21,322 compile rows by a zero-byte generated cache output; repaired `putname` completes compilation, but admission timing remains unmeasured. Cache output recovery and executable modes repaired; newer compiler batch `035509` active, followed by a separately timed fresh one-plugin comparison."
+original-report.md,15,observation,text,| types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2168 | SC |
+original-report.md,18,observation,text,| loop_bound: infinite loop detected at insn # | 185 | U |
+original-report.md,19,observation,text,| pointer_provenance: # invalid mem access 'mem_or_null' | 171 | V |
+original-report.md,22,observation,text,| pointer_provenance: # invalid mem access 'scalar' | 119 | V |
+original-report.md,23,observation,text,| offset_bounds: math between map_value pointer and register with unbounded min value is not allowed | 110 | V |
+original-report.md,26,observation,text,| codegen: unsupported argument ABI | 90 | V |
+original-report.md,29,observation,text,"| pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first | 69 | V |"
+original-report.md,31,observation,text,| verifier_limit: BPF program is too large. Processed # insn | 64 | U |
+original-report.md,32,observation,text,| linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object | 63 | V |
+original-report.md,36,observation,text,Closure-complete conjoins recorded source/auxiliary admissions; open edges block it. `results/wk-20261010T001808Z/summary.json.gz` retains ranks; adjacent per-function/verdict tables and compressed KVM logs. Completed logs/rows/link records: gzip-member ZIPs; objects/units discarded. Two completed raw runs retained; historical comparisons kept. Cache repair evidence: `results/wk-cache-faults-20261010/`.
+current-report.md,3,observation,text,"Completed: compiled **13851/20,965**; own-body admitted **2813/20,965**; closure-complete **2605/20,965**. All-eBPF boot/BusyBox untested."
+current-report.md,5,observation,text,"Delta, same IR/BTF/guest: compiled -42 (17 gained/59 lost); own-body admitted -16 (37 gained/53 lost); closure-complete +3 (23 gained/20 lost). Per-rule attribution unavailable."
+current-report.md,20,observation,text,| types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2168 | SC |
+current-report.md,23,observation,text,| loop_bound: infinite loop detected at insn # | 185 | U |
+current-report.md,24,observation,text,| pointer_provenance: # invalid mem access 'mem_or_null' | 171 | V |
+current-report.md,27,observation,text,| pointer_provenance: # invalid mem access 'scalar' | 119 | V |
+current-report.md,28,observation,text,| offset_bounds: math between map_value pointer and register with unbounded min value is not allowed | 110 | V |
+current-report.md,31,observation,text,| codegen: unsupported argument ABI | 90 | V |
+current-report.md,34,observation,text,"| pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first | 69 | V |"
+current-report.md,36,observation,text,| verifier_limit: BPF program is too large. Processed # insn | 64 | U |
+current-report.md,37,observation,text,| linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object | 63 | V |
+current-report.md,46,observation,text,Closure-complete conjoins recorded source/auxiliary verdicts; open edges block it. `results/wk-20261010T001808Z/summary.json.gz` retains ranks; adjacent per-function/verdict tables and compressed KVM logs. Completed logs/rows/link records: gzip-member ZIPs; objects/units discarded. Two completed raw runs/history retained. Cache repair evidence: `results/wk-cache-faults-20261010/`.
+references.txt,2,observation,text,"docs/history/2026-10-10-lessons-effects-and-observation-followup.md:43:At the boundary [WK status](https://github.com/eunomia-bpf/ebpfos/blob/0da8e37c/experiments/wk-whole-kernel/STATUS.md) reports **13,851 compiled / 2,813 own-body admitted / 2,605 closure-complete**, each out of 20,965 original functions. On the same IR/BTF/stock guest cohort, deltas are **-42 compiled** (17 gained/59 lost), **-16 admitted** (37 gained/53 lost) and **+3 closure-complete** (23 gained/20 lost). A closure increase does not erase the admission losses. The run reuses 10,208 raw loads and performs 3,796 new KVM loads; its test entries are never executed. All-eBPF boot, BusyBox and compiled switching remain open."
+references.txt,4,observation,text,"docs/history/2026-10-10-lessons-fault-and-control-followup.md:45:At the boundary [WK status](https://github.com/eunomia-bpf/ebpfos/blob/cd117a69/experiments/wk-whole-kernel/STATUS.md) still reports **13,851 compiled / 2,813 own-body admitted / 2,605 closure-complete**, each out of 20,965 original functions. The completed deltas remain **-42 / -16 / +3**, without per-rule attribution. [U's extracted losses](https://github.com/eunomia-bpf/ebpfos/blob/cd117a69/experiments/u-imports/STATUS.md) distinguish body failures from 27 pre-body/unmeasured stops. Recovering one diagnostic changes attribution rather than these counts."
+references.txt,15,observation,text,docs/implementation.md:18:`experiments/wk-whole-kernel/STATUS.md`): functions admitted on their own
+references.txt,17,observation,text,"docs/lessons/compiler-watcher-input-omission.md:9:The watcher now includes both used files. A recorded regression changes each independently, confirms unrelated prose leaves the key unchanged, and passes all 72 WK tests. Host evidence: `results/wk-watcher-input-control-20261010/result.json.gz`, actual Clang dependency output and omitted paths; [the frozen report](https://github.com/eunomia-bpf/ebpfos/blob/27cbae8c/experiments/wk-whole-kernel/STATUS.md). The fix takes effect on watcher reload. It did not alter the active frozen batch, stock semantics or measured admissions, and this lesson lane did not rerun the tests."
+references.txt,19,observation,text,"docs/lessons/missing-load-group-bodies.md:11:`clear_stack_for_all_offs` emitted 320 slots but was not checked after a different global's return-ABI error in a saturated log. Two complete raw verdicts were reusable; the transient log-capacity result remained uncached. Evidence: `results/wk-newly-compiled-stock-20261010/summary.json.gz`, including its explicit `load_scope_note`, and [WK report](../../experiments/wk-whole-kernel/STATUS.md). No placeholder bodies or execution were used."
+references.txt,20,observation,text,"docs/lessons/partial-stock-cohort-scope.md:11:[d201500e](https://github.com/eunomia-bpf/ebpfos/commit/d201500e) corrected M2's description from active compilation-only results to active partial results, retaining its completed stock coverage. Evidence: `results/wk-early-stock-20261010T0144/summary.json.gz`, [WK report](../../experiments/wk-whole-kernel/STATUS.md), [M2 report](../../experiments/m2-busybox-set/STATUS.md), and [retained WK rounds](../history/2026-10-10-wk-whole-kernel-rounds.md). The lessons lane read the compressed summary; it did not rerun the loads."
+references.txt,22,observation,text,"docs/lessons/regressions-before-new-rules.md:9:On 2026-10-10 [0da8e37c](https://github.com/eunomia-bpf/ebpfos/commit/0da8e37c) publishes the completed `wk-20261010T001808Z` batch: 13,851 compiled original bodies, 2,813 own-body admitted and 2,605 closure-complete, each out of 20,965. On the same IR/BTF/stock guest cohort, compilation changed by -42 (17 gained/59 lost), admission by -16 (37 gained/53 lost) and closure-complete by +3 (23 gained/20 lost). The closure increase does not erase the admission losses. No per-rule attribution is available. Raw named rows and summary remain under `results/wk-20261010T001808Z/`; [the committed status](https://github.com/eunomia-bpf/ebpfos/blob/0da8e37c/experiments/wk-whole-kernel/STATUS.md) keeps source execution and all-eBPF boot untested."
+references.txt,23,observation,text,"docs/lessons/verifier-driver-budget-before-root.md:7:The completed WK `20261009T212020Z` report retained one own-admission loss, `bpf_prog_ksym_find`, with a 15-instruction compiled body. Its driver reached the stock 8,193-jump limit before that body, so the function was unmeasured and no closure loss was reported. The 2026-10-10 [76df28b5 correction](https://github.com/eunomia-bpf/ebpfos/commit/76df28b5) identified the unmeasured loss; [retained WK rounds](../history/2026-10-10-wk-whole-kernel-rounds.md) and `results/wk-20261009T212020Z/summary.json.gz` preserve the scope. [WK's report at 71eb9723](https://github.com/eunomia-bpf/ebpfos/blob/71eb9723/experiments/wk-whole-kernel/STATUS.md) still carries it. Test entries were never executed; this lessons lane did not rerun verification."
+checks.json,0,json,original_path,experiments/wk-whole-kernel/STATUS.md
+checks.json,0,json,history_path,docs/history/2026-10-10-wk-whole-kernel-rounds.md
+checks.json,0,json,original_sha256,c5762163d0f3d125d3b34f95a825401cb58181f839c1951be13c86587910f56b
+checks.json,0,json,original_words,507
+checks.json,0,json,current_words,473
+checks.json,0,json,full_original_retained,true
+checks.json,0,json,rule_table_row_count_unchanged,true
+checks.json,0,json,new_compiler_runs,0
+checks.json,0,json,new_kvm_runs,0
+cleanup-counts.csv,0,json,rows,5
+cleanup-counts.csv,0,json,columns.length,2
+cleanup-counts.csv,0,json,columns[0],metric
+cleanup-counts.csv,0,json,columns[1],value
+cleanup-counts.csv,0,json,malformed_rows,0
+cleanup-counts.csv,0,json,header_recognized,true
+cleanup-counts.csv,0,json,preface.length,0
+cleanup-counts.csv,0,json,schema_known,true
+cleanup-counts.csv,0,json,schema_source,named header
+cleanup-counts.csv,0,json,outcomes.length,0
+cleanup-counts.csv,0,json,small_rows.length,5
+cleanup-counts.csv,0,json,small_rows[0].length,2
+cleanup-counts.csv,0,json,small_rows[0][0],original_words
+cleanup-counts.csv,0,json,small_rows[0][1],507
+cleanup-counts.csv,0,json,small_rows[1].length,2
+cleanup-counts.csv,0,json,small_rows[1][0],current_words
+cleanup-counts.csv,0,json,small_rows[1][1],473
+cleanup-counts.csv,0,json,small_rows[2].length,2
+cleanup-counts.csv,0,json,small_rows[2][0],new_compiler_runs
+cleanup-counts.csv,0,json,small_rows[2][1],0
+cleanup-counts.csv,0,json,small_rows[3].length,2
+cleanup-counts.csv,0,json,small_rows[3][0],new_kvm_runs
+cleanup-counts.csv,0,json,small_rows[3][1],0
+cleanup-counts.csv,0,json,small_rows[4].length,2
+cleanup-counts.csv,0,json,small_rows[4][0],original_table_rows
+cleanup-counts.csv,0,json,small_rows[4][1],22
+docs-cleanup-wk-cache-recovery-report-20261010.tar.gz:artifact-counts,0,json,regular_files,5
+docs-cleanup-wk-cache-recovery-report-20261010.tar.gz:artifact-counts,0,json,member_bytes,16518
+docs-cleanup-wk-cache-recovery-report-20261010.tar.gz:artifact-counts,0,json,extensions..md,2
+docs-cleanup-wk-cache-recovery-report-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-wk-cache-recovery-report-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-wk-cache-recovery-report-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1

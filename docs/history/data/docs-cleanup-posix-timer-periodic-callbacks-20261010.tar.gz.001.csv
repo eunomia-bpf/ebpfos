@@ -1,0 +1,47 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,126,observation,text,"serial interruptions instead of omitting cases. Raw console, summary and"
+current-report.md,3,observation,text,**Native KVM result:** stopping one registration did not drain its entered
+preservation.json,0,json,original_path,experiments/proto/posix-timer-periodic-callbacks/analysis.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-posix-timer-periodic-callbacks-rounds.md
+preservation.json,0,json,original_sha256,51d21d827ae8902eb38847d50cdc2601da67e9f3eaf47ecafe518b0343d8cf78
+preservation.json,0,json,original_words,1210
+preservation.json,0,json,current_words,499
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0
+cleanup-counts.csv,0,json,rows,5
+cleanup-counts.csv,0,json,columns.length,2
+cleanup-counts.csv,0,json,columns[0],metric
+cleanup-counts.csv,0,json,columns[1],value
+cleanup-counts.csv,0,json,malformed_rows,0
+cleanup-counts.csv,0,json,header_recognized,true
+cleanup-counts.csv,0,json,preface.length,0
+cleanup-counts.csv,0,json,schema_known,true
+cleanup-counts.csv,0,json,schema_source,named header
+cleanup-counts.csv,0,json,outcomes.length,0
+cleanup-counts.csv,0,json,small_rows.length,5
+cleanup-counts.csv,0,json,small_rows[0].length,2
+cleanup-counts.csv,0,json,small_rows[0][0],original_words
+cleanup-counts.csv,0,json,small_rows[0][1],1210
+cleanup-counts.csv,0,json,small_rows[1].length,2
+cleanup-counts.csv,0,json,small_rows[1][0],current_words
+cleanup-counts.csv,0,json,small_rows[1][1],499
+cleanup-counts.csv,0,json,small_rows[2].length,2
+cleanup-counts.csv,0,json,small_rows[2][0],new_compiler_runs
+cleanup-counts.csv,0,json,small_rows[2][1],0
+cleanup-counts.csv,0,json,small_rows[3].length,2
+cleanup-counts.csv,0,json,small_rows[3][0],new_kvm_runs
+cleanup-counts.csv,0,json,small_rows[3][1],0
+cleanup-counts.csv,0,json,small_rows[4].length,2
+cleanup-counts.csv,0,json,small_rows[4][0],original_table_rows
+cleanup-counts.csv,0,json,small_rows[4][1],12
+docs-cleanup-posix-timer-periodic-callbacks-20261010.tar.gz:artifact-counts,0,json,regular_files,7
+docs-cleanup-posix-timer-periodic-callbacks-20261010.tar.gz:artifact-counts,0,json,member_bytes,28780
+docs-cleanup-posix-timer-periodic-callbacks-20261010.tar.gz:artifact-counts,0,json,extensions..md,4
+docs-cleanup-posix-timer-periodic-callbacks-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-posix-timer-periodic-callbacks-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-posix-timer-periodic-callbacks-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1

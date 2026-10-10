@@ -1,0 +1,51 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,87,observation,text,## What the result establishes and its limits
+original-report.md,119,observation,text,[    1.266712] probe (73) used greatest stack depth: 13568 bytes left
+original-report.md,125,observation,text,raw output nor the runner's summary is edited; the summary consequently
+current-report.md,3,observation,text,**Native KVM result:** deletion/disarming did not drain an entered callback.
+current-report.md,36,observation,text,its task exit before releasing the old gate. All eight cases passed.
+current-report.md,59,observation,text,"the parsing view; all records/terminal counts checked, raw/summary unchanged."
+preservation.json,0,json,original_path,experiments/proto/posix-timer-running-callback/analysis.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-posix-timer-running-callback-rounds.md
+preservation.json,0,json,original_sha256,f71df21a889441a0400fd04179b0eac64c069a7c953ea29b78c281c1878c9749
+preservation.json,0,json,original_words,1121
+preservation.json,0,json,current_words,496
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0
+cleanup-counts.csv,0,json,rows,5
+cleanup-counts.csv,0,json,columns.length,2
+cleanup-counts.csv,0,json,columns[0],metric
+cleanup-counts.csv,0,json,columns[1],value
+cleanup-counts.csv,0,json,malformed_rows,0
+cleanup-counts.csv,0,json,header_recognized,true
+cleanup-counts.csv,0,json,preface.length,0
+cleanup-counts.csv,0,json,schema_known,true
+cleanup-counts.csv,0,json,schema_source,named header
+cleanup-counts.csv,0,json,outcomes.length,0
+cleanup-counts.csv,0,json,small_rows.length,5
+cleanup-counts.csv,0,json,small_rows[0].length,2
+cleanup-counts.csv,0,json,small_rows[0][0],original_words
+cleanup-counts.csv,0,json,small_rows[0][1],1121
+cleanup-counts.csv,0,json,small_rows[1].length,2
+cleanup-counts.csv,0,json,small_rows[1][0],current_words
+cleanup-counts.csv,0,json,small_rows[1][1],496
+cleanup-counts.csv,0,json,small_rows[2].length,2
+cleanup-counts.csv,0,json,small_rows[2][0],new_compiler_runs
+cleanup-counts.csv,0,json,small_rows[2][1],0
+cleanup-counts.csv,0,json,small_rows[3].length,2
+cleanup-counts.csv,0,json,small_rows[3][0],new_kvm_runs
+cleanup-counts.csv,0,json,small_rows[3][1],0
+cleanup-counts.csv,0,json,small_rows[4].length,2
+cleanup-counts.csv,0,json,small_rows[4][0],original_table_rows
+cleanup-counts.csv,0,json,small_rows[4][1],12
+docs-cleanup-posix-timer-running-callback-20261010.tar.gz:artifact-counts,0,json,regular_files,8
+docs-cleanup-posix-timer-running-callback-20261010.tar.gz:artifact-counts,0,json,member_bytes,27898
+docs-cleanup-posix-timer-running-callback-20261010.tar.gz:artifact-counts,0,json,extensions..md,4
+docs-cleanup-posix-timer-running-callback-20261010.tar.gz:artifact-counts,0,json,extensions..txt,2
+docs-cleanup-posix-timer-running-callback-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-posix-timer-running-callback-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1

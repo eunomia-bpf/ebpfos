@@ -1,0 +1,223 @@
+member,line_in_preview,record,key,value
+lessons-entry-and-transport-review-20261010/historical-availability.json.gz,0,json,removed_source_files.length,0
+lessons-entry-and-transport-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live.length,4
+lessons-entry-and-transport-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[0],docs/lessons/optional-junit-file-attribute.md
+lessons-entry-and-transport-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[1],docs/lessons/spindle-write-only-fixtures.md
+lessons-entry-and-transport-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[2],docs/lessons/dmtcp-shared-result-mapping.md
+lessons-entry-and-transport-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[3],docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-entry-and-transport-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/optional-junit-file-attribute.md,4d1587c8c8714512475436f8c9fa02c3df0bee12^:docs/lessons/optional-junit-file-attribute.md
+lessons-entry-and-transport-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/spindle-write-only-fixtures.md,8b241233b66cb4aba184a1704431b61472028e71^:docs/lessons/spindle-write-only-fixtures.md
+lessons-entry-and-transport-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-shared-result-mapping.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-shared-result-mapping.md
+lessons-entry-and-transport-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-internal-plugin-activation.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-entry-and-transport-review-20261010/historical-availability.json.gz,0,json,document_targets_unavailable_live.length,0
+lessons-entry-and-transport-review-20261010/checks.log.gz,5,observation,text,"AssertionError: [('docs/lessons/selected-constant-table-addresses.md', '../../experiments/v-verifier/SELECTED-TABLES-20261010.md', 'missing current and historical target'), ('docs/lessons/constant-storage-address-chains.md', '../../experiments/v-verifier/SELECTED-TABLES-20261010.md', 'missing current and historical target')]"
+lessons-entry-and-transport-review-20261010/checks.log.gz,7,observation,text,"PASS: reviewed structures/date/evidence, current index summaries/uniqueness/surviving-source membership, current document links/anchors and historical Git targets for later removed documents. Removed paths are not claimed available in the live tree. Documentation checks only; no product or guest execution."
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,summary.source,fad15c6a491b02ae21e7ce0c4d63fead62b8740e
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,summary.base,09e303f216c3ae65b65f47b1aec70cdd1c089e3f
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,58
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,5610
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,2552
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,summary.history_files,7282
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,2227
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,44
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,3155489988
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,1021
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,records.length,7314
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs.length,44
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,23803
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23652
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,22789
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22050
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,21301
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,17026
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,15317
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,12274
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12090
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,9466
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,23162
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,21305
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,20406
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20138
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,19864
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19861
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19064
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,17998
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17866
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17865
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17756
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17126
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,15895
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,14945
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14233
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,12795
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12879
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,14369
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,12575
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,11736
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11737
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,10587
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10065
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,9552
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,4866
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4547
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4296
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,0
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,false
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,8720
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8522
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,6180
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6157
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,5823
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5807
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,chronology.length,5610
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,58
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],34e10788bc0bb687eae8f08fe4cf107a47d26774 2026-10-10 docs(data): record 40 retained runs through 2026-10-05
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],666d688ea0c524865db663ba7bbfb248a855bfb5 2026-10-10 docs(data): record cleanup of 3 published raw entries
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],7ec25bcefb3443e0e798e1e4040e1cdfcf40cfc2 2026-10-10 docs: collect source range and fresh-call rollback traps retired October 1
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],076a627fa003f5e42ad40829f792ac91cc11c0e4 2026-10-10 docs(data): recover three pre-fix compiler diagnostic extracts
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],2ef0a8fb733cf48beec2c0e5a6d25d91d3c7de7e 2026-10-10 docs: preserve loop progress and restoration audit limits
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],b219f2c8cd33470f376f512aaa2ee9b4d3b1d5f7 2026-10-10 proto: measure remote TLB request versus completion
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],bc3ee69f4317e44ee75fed5125be6f2d13937ef1 2026-10-10 docs(data): index recovered pre-fix compiler controls
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],3b74b97b05d2c12552b9f0dfd2fb57da37859da8 2026-10-10 SC: retain safe MSR exception semantics in callback effects
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],8df2d98c71ac14e1a6893d308645ec656814b2b5 2026-10-10 docs: record retained compiler-log extraction repairs
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],09b49a196d548a0c6f10314c8a21330c5ff00bbd 2026-10-10 docs: extend operand diagnosis and deferred iterator binding lessons
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],26d287cb5df7a9f11be4c4cb0f39a491896ef121 2026-10-10 docs: record whole early-retirement source and model review
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],abd2bf48c63c34a80771ff5d6fafe79b49a8632d 2026-10-10 docs: separate scalar port effects and immutable record proof structure
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],"97f18a85f49c42dd846f1cd65cc952bdb7aa77c7 2026-10-10 docs: distinguish September guest, emulator and monitor outcomes"
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],6ab8c948457b49cd2ef8a257f2b276dfccac7ca6 2026-10-10 docs: separate Boolean host result ABI from global input normalization
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],86f7e962a8e703179b578fc3c4501baf9dbd71e5 2026-10-10 docs: retain early pointer lowering and September ABI and coordination findings
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],dbba39bd71a97c31027fd3656afc040e2de0fdd9 2026-10-10 docs: complete callback and queue identity lessons with switching trade-offs
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],a42f9fe79e82df52f8c7a9bfead642b2aa56b2e8 2026-10-10 docs: include standalone scan dependencies in the snapshot lesson
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],219bb776df8f6abe4ff36e2aedeac7a5a83afad8 2026-10-10 docs: complete synchronous workqueue join scope and contract limits
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],19698f281acfcafadb2a16e27218e1194261419e 2026-10-10 docs(data): record 40 retained runs through 2026-10-05
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],f5b677b0b8a1c06d81365fd26668ed623e8c4b2a 2026-10-10 docs: complete warmed translation lesson and distinct machine effects
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],d4fce22e505ad39ef0f1cfddc894e933e9960c0d 2026-10-10 docs: keep September alternatives with their lesson trade-offs
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],b61e1d2263d5f82e741afe983516ad33864ef4f5 2026-10-10 docs: record requested versus discovered guest CPU counts
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],ead1165232436716240ce2f001cf3df4a434b742 2026-10-10 proto: measure inherited pipe waits across creation views
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],3fce7980b233f6c67c202b11d32c73326427c794 2026-10-10 docs: index and cross-check volatile outlining evidence without speed claims
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],b399cf8684afc6b899f978768b4e5894de3b040c 2026-10-10 docs(data): record cleanup of 19 published raw entries
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],31d99357050f45ac455711fcfb394d0b052d0327 2026-10-10 docs: finish the pre-October source-to-lesson follow-up
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],de5efbb8087224a041dae82d58044b9c1d19da18 2026-10-10 docs: retain unsupported controls and permissive cast evidence
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],76e85540312dbdcb0775986e6984448db4386901 2026-10-10 docs(data): decode archived binding tables and stream nested compressed tables
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],5efac13ebd735db818fce30b533d7c7193d45a9a 2026-10-10 docs: extend JIT return dependency and removed runner lessons
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],a2104c6ea714235b1ff9270e5b7cc98ee738e187 2026-10-10 docs: separate repeated diagnostic volume and missed host summary traps
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],d7811ed7d3d0b6e84e8deaed776278e085ccf59d 2026-10-10 docs(data): record 40 retained runs through 2026-10-05
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],91e8cd56825a8a4d7b4cfd492198cccd22f7bf5b 2026-10-10 docs(data): record cleanup of 14 published raw entries
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],ec06ea491bf02a750abaa9f7d67d808bdb98a519 2026-10-10 docs: route distinct assembly and extraction problems to their own lessons
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],3ba58b597f4a3a963a76aa4415543314e7b1533f 2026-10-10 proto: inject real NMIs across SWAPGS entry states
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],2777f98b078a6ded31446c0f00ca184e4ba27e91 2026-10-10 docs: record whole era fixture and kernel configuration review
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],54cbc3c8ee87b2e2eb17ae4845b94690f3930b10 2026-10-10 docs: connect current source record and memory model evidence to rule owners
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],6e34a786c1c3d54ba337daf749219c7de87e1347 2026-10-10 wk: reuse terminal per-function compilation outcomes
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],4920937f0a624cb7c88dc72a3551e5bd64f156e6 2026-10-10 docs: identify metadata repair within current immutable record extraction
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],7a9ce1719cddad1bd8de3f9c1178a1cb05f0fea7 2026-10-10 docs: record September ELF identity and narrow pointer-spill problems
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],959fd122e3f53510a3d945d35c42bed69f3e5d5c 2026-10-10 docs: finish public call dump indexing and debug ownership cross-links
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],"4d2a9f299cde5a2342993c3f227c2de553a282c9 2026-10-10 docs: retain September mutable calls, compiler barriers and BTF remapping"
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],7ac5d170b2916c8bee93a1a074704f42e4e4e59c 2026-10-10 docs: retain stale compiler fixtures and original load errors
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],dae39bd1b72f1ee8a12324822f22548dbdbd5088 2026-10-10 docs(data): record newly aged byte-region diagnostics and KVM control
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],32a674d6936b0690e535a0dce65f2ba0e2af4ff2 2026-10-10 proto: measure inherited reader signal restart and wait cleanup
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],9b1574f6b6536f0ffaff7697bdb1cd9e98f4a5d1 2026-10-10 docs: consolidate the duplicated fresh-call rollback problem
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],520d9ea84161b420de47ac190b8377938be376e7 2026-10-10 docs(data): index two newly aged byte-region records
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],5e68f0d950f7e31a9530f55aed7e32b39194eecd 2026-10-10 wk: record terminal-restore payload cleanup after publication
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],95e764ce79e9b7f0900cbb8774a5f2ece6c4247a 2026-10-10 docs: collect the caller-stack self-reference admission trap
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],29717546ad9aa7fbc9c613a72c40844b66db69a5 2026-10-10 docs: publish bindings and joins history review with bounded check data
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],ba3561342d0c24a8edbfb76f7a4c32fba7ce6ef3 2026-10-10 docs: retain complete September package preparation and entry environments
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],6824cbc8d3efd193676e739077200709c7b018c0 2026-10-10 docs: retain loop-specific obligations and emitted call-frame evidence
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],6f97305af57bf0e432ec99db33d789780e69aa7a 2026-10-10 V: lower unobserved pointer prototypes to scalar zero at every arity
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],9403d7de217f3144704522b70b73eb107eb300a8 2026-10-10 docs: record whole retired design and evaluation review
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],338836d7257f71af49f9c7f5d5b3642d4b5e7bff 2026-10-10 docs: advance current-era review pointers and preserve newer prototype index lines
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],b410e1c71073d357e11f583cbb057d0a16734141 2026-10-10 docs: finish the September compiler and OS source review
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],f30446a636858cf985460ba3448027ddde244846 2026-10-10 docs: retain later manual index check separately from frozen history scope
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],c5aaffcbabb9942e7d681be529f082f90b05b421 2026-10-10 proto: measure GS page-table and stack handoff at SYSCALL
+lessons-entry-and-transport-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],fad15c6a491b02ae21e7ce0c4d63fead62b8740e 2026-10-10 docs(data): record 40 retained runs through 2026-10-06
+lessons-entry-and-transport-review-20261010:artifact-counts,0,json,regular_files,3
+lessons-entry-and-transport-review-20261010:artifact-counts,0,json,member_bytes,521767
+lessons-entry-and-transport-review-20261010:artifact-counts,0,json,extensions..gz,3

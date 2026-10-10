@@ -1,0 +1,47 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,22,observation,text,"**Result:** 36 cases completed, 72 owners reaped, 72 waiters joined; final wakes"
+current-report.md,19,observation,text,"**Result:** 36 cases completed, 72 owners reaped, 72 waiters joined; final wakes"
+preservation.json,0,json,original_path,experiments/proto/robust-futex-broken-chain/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-robust-futex-broken-chain-rounds.md
+preservation.json,0,json,original_sha256,a5c5b8ace5b73933e464998ef275b2e6e741e9d5116917854b30a6e19c176295
+preservation.json,0,json,original_words,559
+preservation.json,0,json,current_words,500
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0
+cleanup-counts.csv,0,json,rows,5
+cleanup-counts.csv,0,json,columns.length,2
+cleanup-counts.csv,0,json,columns[0],metric
+cleanup-counts.csv,0,json,columns[1],value
+cleanup-counts.csv,0,json,malformed_rows,0
+cleanup-counts.csv,0,json,header_recognized,true
+cleanup-counts.csv,0,json,preface.length,0
+cleanup-counts.csv,0,json,schema_known,true
+cleanup-counts.csv,0,json,schema_source,named header
+cleanup-counts.csv,0,json,outcomes.length,0
+cleanup-counts.csv,0,json,small_rows.length,5
+cleanup-counts.csv,0,json,small_rows[0].length,2
+cleanup-counts.csv,0,json,small_rows[0][0],original_words
+cleanup-counts.csv,0,json,small_rows[0][1],559
+cleanup-counts.csv,0,json,small_rows[1].length,2
+cleanup-counts.csv,0,json,small_rows[1][0],current_words
+cleanup-counts.csv,0,json,small_rows[1][1],500
+cleanup-counts.csv,0,json,small_rows[2].length,2
+cleanup-counts.csv,0,json,small_rows[2][0],new_compiler_runs
+cleanup-counts.csv,0,json,small_rows[2][1],0
+cleanup-counts.csv,0,json,small_rows[3].length,2
+cleanup-counts.csv,0,json,small_rows[3][0],new_kvm_runs
+cleanup-counts.csv,0,json,small_rows[3][1],0
+cleanup-counts.csv,0,json,small_rows[4].length,2
+cleanup-counts.csv,0,json,small_rows[4][0],original_table_rows
+cleanup-counts.csv,0,json,small_rows[4][1],8
+docs-cleanup-robust-futex-broken-chain-20261010.tar.gz:artifact-counts,0,json,regular_files,7
+docs-cleanup-robust-futex-broken-chain-20261010.tar.gz:artifact-counts,0,json,member_bytes,22847
+docs-cleanup-robust-futex-broken-chain-20261010.tar.gz:artifact-counts,0,json,extensions..md,4
+docs-cleanup-robust-futex-broken-chain-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-robust-futex-broken-chain-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-robust-futex-broken-chain-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1

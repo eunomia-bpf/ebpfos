@@ -1,0 +1,201 @@
+member,line_in_preview,record,key,value
+lessons-delay-and-permission-review-20261010/checks.log.gz,2,observation,text,"PASS: structure/date/evidence, summaries/uniqueness/source membership, local document links/anchors and historical Git citations. Documentation checks only; no product or guest execution."
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,summary.source,926ae33a527490e4ecf13aca14ee70646ea17e0b
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,summary.base,6885107dff8f1d3dfb2be161d7a3187380d23d4a
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,48
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,5355
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,2297
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,summary.history_files,4293
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,1365
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,44
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,1763896579
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,894
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,records.length,4325
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs.length,44
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,23803
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23652
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,22789
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22050
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,21301
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,17026
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,15317
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,12274
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12090
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,9466
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,23162
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,21305
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,20406
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20138
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,19864
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19861
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19064
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,17998
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17866
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17865
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17756
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17126
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,15895
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,14945
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14233
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,12795
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12879
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,14369
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,12575
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,11736
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11737
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,10587
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10065
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,9552
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,4866
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4547
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4296
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,0
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,false
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,8720
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8522
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,6180
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6157
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,5823
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5807
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,chronology.length,5355
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,48
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],f04dee257565a0bbd2cee90b6b695eb19a7bed7a 2026-10-10 docs(data): record 40 retained runs through 2026-10-04
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],79b19fae92a593565431773de2024dfba6e87805 2026-10-10 docs(data): record complete scanner counts at their diagnostic scope
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],41978ee01cd51c74b390e75aa3f79e7e12367b69 2026-10-10 WK: measure prepared compilation gains in stock KVM
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],2ef7aaa0f749634b48ab7cacde8b2670a5da2855 2026-10-10 proto: measure thirty-two-step loop elimination and proof costs
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],e726093ea1833b791d1de358ce9d3cba31789cef 2026-10-10 docs(data): index twenty October 7 source and prerequisite records
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],d5bd2c4eb3b09d1620c0db5f9e063b9cd3d6552c 2026-10-10 docs: retain source forwarding and GS operand scope in early lessons
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],cc3eb453242493d9310ed86910366db39aa017a8 2026-10-10 docs(data): reread records affected by the old log reader
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],cc28e580b1c42124c3907a3ac12e04d6a5b84f57 2026-10-10 docs: separate field write-site publication from cache retention
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],170372f043695233fb4f69147125de48c3495f94 2026-10-10 WK: record checkpoint payload cleanup after data publication
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],"4d2794d486f1030e7347daf2b60ae644ca2c5712 2026-10-10 docs(data): record October 7 inline, inode, FIFO and SHA evidence"
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],"abe9cc79f1a2c6579a7628ea32ed276a4ed9ec51 2026-10-10 docs(data): record October 7 load exports, layouts and migration lemmas"
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],492dcc8dac5365c3699f395ca6b5ff18189a9ca6 2026-10-10 docs: complete eight- and sixteen-step verifier cost lessons
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],f05ef67b91bdcd3d6b0fa2e6ac9ff3cc6723d6d9 2026-10-10 docs(data): index twenty October 7 inline and migration records
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],10624bc4765f1b5a1bfe4d69b1b0e1eb2a900a46 2026-10-10 docs: separate failed-store effects from user-helper authority
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],4234a00dbefb539ae7d6b7f5d21f55e4fa8f3289 2026-10-10 proto: measure delayed work cancellation and nested disables
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],a3b2d14cb49dca4f32a7df48dabb52bcfd5bf2ff 2026-10-10 SC: withhold merge-type candidate after core writer comparison
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],dc680cf2cf449e92b935357d988453977a54b180 2026-10-10 docs(data): record 40 retained runs through 2026-10-04
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],"36762bd97e38198e56c884bdd732335a69109179 2026-10-10 docs(data): record October 7 minmax, per-CPU and pipe evidence"
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],2323b85cbc4be7231155adc16faea6258fa13c6f 2026-10-10 docs: complete outstanding work retirement and flush-result lessons
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],091af6788e215868c3d757d1489322ea65cc9519 2026-10-10 docs: complete private module-call dependency lesson
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],"4807d6209e8e42fd26e28fabe6aafd68ceedbf33 2026-10-10 docs(data): record October 7 pipe, pointer and population observations"
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],67d8b2f8c9183befc45bca084198177e653d495c 2026-10-10 docs: complete reader recovery and outcome extraction lessons
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],1afb136f090fd9e4b3d160bcb71bd7cebb14fdec 2026-10-10 docs(data): preserve numbered rejection diagnostics before cleanup
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],3b4d9505e9bfdfd82e3868fcac0d012d46fc007b 2026-10-10 docs(data): record post-publication removal of ten reviewed archives
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],7e6a20e090d1fbd7542fbd776f88e48fca6165e9 2026-10-10 docs: retain completed compiler scope without admission credit
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],6c7cfcdf95fa882c7b40b3ce9404156766569a9d 2026-10-10 proto: measure loop restoration when thirty-two-step count widens
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],99ba922331dbf765b60bf3ed7e38588087df0b63 2026-10-10 docs(data): record seven raw removals and keep the live SC input
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],"c885e6e9016ef709c6d20649daf4d29e7a8bbc17 2026-10-10 docs: separate access path, stored tag and assembly write census mistakes"
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],4e77e96e2efadd4cf12d84980d629c5f77c1f174 2026-10-10 WK: preserve published control data through compact raw archival
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],"bb76a97de983365e4e503347e181bb1a24cbdcf1 2026-10-10 docs: separate reference family, inlined effect and volatile summary lessons"
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],6b7692cd9ae0c82a8111c81b5216e0e4d9c6a984 2026-10-10 proto: measure nofault stores through read-only aliases
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],f1c5c883be3d86b18b9e2d8e9a8caca945fc5e12 2026-10-10 docs(data): index seventeen published raw removals and live SC input
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],"bb34712605dd4a24ee95e169bab11b50eb829fff 2026-10-10 docs(data): record October 7 RCU, record and refcount evidence"
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],cf871062323a3071e0c62bfadeae84b39b38f282 2026-10-10 docs: retain full census limits in idiom and closure lessons
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],08c9abff10eaf276f889c2d2c54f246333ef27a2 2026-10-10 docs(data): record October 7 migration and RTC controls
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],14d4b5efae2779b7ddfe32bbdfc964e4ab33a1cb 2026-10-10 docs(data): index twenty October 7 pipe and pointer records
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],"8d9d757d00ce757ad8f56b38bf899669cd5d16c3 2026-10-10 docs: continue pre-October review of thread-mount-view-impossibility, task-epoch-versus-request-boundary, async-worker-versus-submitting-task"
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],7e82891cad17dff602e2938d0d0d3014a69a3752 2026-10-10 docs(data): record 40 retained runs through 2026-10-04
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],132d3cb5fd7cd20e895607f128288fa335da4092 2026-10-10 proto: measure delayed work modification return and disable semantics
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],84d9d0ab3fc70f0ca7bb0bfa782571d05b37cf5b 2026-10-10 docs(data): record cleanup of 20 published raw entries
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],5dde1240fd415e32333ec6bd2cc2ad5028e15865 2026-10-10 docs(data): record cleanup of 10 published raw entries
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],a4ac0710459c736f9e638ddb1d657cf984678cb6 2026-10-10 docs: publish producer and store review with key data
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],0dc7ecc0b88cb9fbe9cf623c59b2817102a461be 2026-10-10 docs(data): index twenty October 7 RCU and migration records
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],"dc8c701f150bbb075013334ceb13734b80ae83f1 2026-10-10 docs: continue pre-October review of shared-kernel-view-versus-tenant-isolation, capacity-extrapolation-versus-observed-limit, global-hook-enable-versus-cgroup-scope"
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],84274755f615aa80fe65b7a218ec31f9b306b9a7 2026-10-10 docs: separate the invalid assembly census fixture from write detection
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],01a6e5b3aec5f33c02a588fada80d77b535dff30 2026-10-10 docs: advance producer and store history coverage
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],506d615cddb74091481718423696f1f8bf9f1a7d 2026-10-10 docs(data): read independent archives in two report worker processes
+lessons-delay-and-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],926ae33a527490e4ecf13aca14ee70646ea17e0b 2026-10-10 docs(data): record October 7 failed shifts and frozen-switch diagnostics
+lessons-delay-and-permission-review-20261010:artifact-counts,0,json,regular_files,2
+lessons-delay-and-permission-review-20261010:artifact-counts,0,json,member_bytes,405243
+lessons-delay-and-permission-review-20261010:artifact-counts,0,json,extensions..gz,2

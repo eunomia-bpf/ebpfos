@@ -1,0 +1,53 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,8,observation,text,"Eight branches select mask, mixed seed and result addition before one"
+original-report.md,19,observation,text,"**Result:** All eight loads passed, each matching 4,096 native cases:"
+original-report.md,26,observation,text,"| Mask assignment | Linkage | Processed instructions, single / paired | Total / peak states, single → paired | Max states/instruction, single / paired |"
+original-report.md,41,observation,text,"(processed limit 1,000,000). Complete level-one logs are 101/169 bytes for"
+current-report.md,5,observation,text,"Eight branches select mask, mixed seed and result addition before one"
+current-report.md,16,observation,text,"**Result:** All eight loads passed, each matching 4,096 native cases:"
+current-report.md,23,observation,text,"| Mask assignment | Linkage | Processed instructions, single / paired | Total / peak states, single → paired | Max states/instruction, single / paired |"
+current-report.md,38,observation,text,"(processed limit 1,000,000). Complete level-one logs are 101/169 bytes for"
+preservation.json,0,json,original_path,experiments/proto/loop-pairing/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-loop-pairing-rounds.md
+preservation.json,0,json,original_sha256,446443cdca8d78edef21d2639f8b47aade2c5f01d2bea3236dac48121dbc6c40
+preservation.json,0,json,original_words,575
+preservation.json,0,json,current_words,483
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0
+cleanup-counts.csv,0,json,rows,5
+cleanup-counts.csv,0,json,columns.length,2
+cleanup-counts.csv,0,json,columns[0],metric
+cleanup-counts.csv,0,json,columns[1],value
+cleanup-counts.csv,0,json,malformed_rows,0
+cleanup-counts.csv,0,json,header_recognized,true
+cleanup-counts.csv,0,json,preface.length,0
+cleanup-counts.csv,0,json,schema_known,true
+cleanup-counts.csv,0,json,schema_source,named header
+cleanup-counts.csv,0,json,outcomes.length,0
+cleanup-counts.csv,0,json,small_rows.length,5
+cleanup-counts.csv,0,json,small_rows[0].length,2
+cleanup-counts.csv,0,json,small_rows[0][0],original_words
+cleanup-counts.csv,0,json,small_rows[0][1],575
+cleanup-counts.csv,0,json,small_rows[1].length,2
+cleanup-counts.csv,0,json,small_rows[1][0],current_words
+cleanup-counts.csv,0,json,small_rows[1][1],483
+cleanup-counts.csv,0,json,small_rows[2].length,2
+cleanup-counts.csv,0,json,small_rows[2][0],new_compiler_runs
+cleanup-counts.csv,0,json,small_rows[2][1],0
+cleanup-counts.csv,0,json,small_rows[3].length,2
+cleanup-counts.csv,0,json,small_rows[3][0],new_kvm_runs
+cleanup-counts.csv,0,json,small_rows[3][1],0
+cleanup-counts.csv,0,json,small_rows[4].length,2
+cleanup-counts.csv,0,json,small_rows[4][0],original_table_rows
+cleanup-counts.csv,0,json,small_rows[4][1],6
+docs-cleanup-loop-pairing-20261010.tar.gz:artifact-counts,0,json,regular_files,7
+docs-cleanup-loop-pairing-20261010.tar.gz:artifact-counts,0,json,member_bytes,22355
+docs-cleanup-loop-pairing-20261010.tar.gz:artifact-counts,0,json,extensions..md,4
+docs-cleanup-loop-pairing-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-loop-pairing-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-loop-pairing-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1

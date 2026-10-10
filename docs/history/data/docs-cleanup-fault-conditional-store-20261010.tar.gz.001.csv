@@ -1,0 +1,53 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,3,observation,text,Question: can an admitted recovered load value replace the source fault
+original-report.md,20,observation,text,"Stores stay in private result maps. No product compiler, verifier or JIT changes."
+original-report.md,22,observation,text,Result: real four-vCPU x86 KVM; all five components admitted and completed
+original-report.md,56,observation,text,"build/object disassembly, serial, verifier logs, own objects, admitted"
+original-report.md,59,observation,text,and compiled count/value/status record. This sole run passed: the measured
+current-report.md,17,observation,text,"Stores stay in private result maps. No product compiler, verifier or JIT changes."
+current-report.md,19,observation,text,Result: real four-vCPU x86 KVM; all five components admitted and completed
+current-report.md,52,observation,text,"build/object disassembly, serial, verifier logs, own objects, admitted"
+preservation.json,0,json,original_path,experiments/proto/fault-conditional-store/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-fault-conditional-store-rounds.md
+preservation.json,0,json,original_sha256,cdaf6377b2548ab0134ff071f51631cadd112106502fbde211b56318a1fdef21
+preservation.json,0,json,original_words,525
+preservation.json,0,json,current_words,491
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0
+cleanup-counts.csv,0,json,rows,5
+cleanup-counts.csv,0,json,columns.length,2
+cleanup-counts.csv,0,json,columns[0],metric
+cleanup-counts.csv,0,json,columns[1],value
+cleanup-counts.csv,0,json,malformed_rows,0
+cleanup-counts.csv,0,json,header_recognized,true
+cleanup-counts.csv,0,json,preface.length,0
+cleanup-counts.csv,0,json,schema_known,true
+cleanup-counts.csv,0,json,schema_source,named header
+cleanup-counts.csv,0,json,outcomes.length,0
+cleanup-counts.csv,0,json,small_rows.length,5
+cleanup-counts.csv,0,json,small_rows[0].length,2
+cleanup-counts.csv,0,json,small_rows[0][0],original_words
+cleanup-counts.csv,0,json,small_rows[0][1],525
+cleanup-counts.csv,0,json,small_rows[1].length,2
+cleanup-counts.csv,0,json,small_rows[1][0],current_words
+cleanup-counts.csv,0,json,small_rows[1][1],491
+cleanup-counts.csv,0,json,small_rows[2].length,2
+cleanup-counts.csv,0,json,small_rows[2][0],new_compiler_runs
+cleanup-counts.csv,0,json,small_rows[2][1],0
+cleanup-counts.csv,0,json,small_rows[3].length,2
+cleanup-counts.csv,0,json,small_rows[3][0],new_kvm_runs
+cleanup-counts.csv,0,json,small_rows[3][1],0
+cleanup-counts.csv,0,json,small_rows[4].length,2
+cleanup-counts.csv,0,json,small_rows[4][0],original_table_rows
+cleanup-counts.csv,0,json,small_rows[4][1],7
+docs-cleanup-fault-conditional-store-20261010.tar.gz:artifact-counts,0,json,regular_files,7
+docs-cleanup-fault-conditional-store-20261010.tar.gz:artifact-counts,0,json,member_bytes,23027
+docs-cleanup-fault-conditional-store-20261010.tar.gz:artifact-counts,0,json,extensions..md,4
+docs-cleanup-fault-conditional-store-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-fault-conditional-store-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-fault-conditional-store-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1

@@ -1,0 +1,225 @@
+member,line_in_preview,record,key,value
+lessons-entry-lifetimes-review-20261010/historical-availability.json.gz,0,json,removed_source_files.length,0
+lessons-entry-lifetimes-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live.length,4
+lessons-entry-lifetimes-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[0],docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-entry-lifetimes-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[1],docs/lessons/spindle-write-only-fixtures.md
+lessons-entry-lifetimes-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[2],docs/lessons/dmtcp-shared-result-mapping.md
+lessons-entry-lifetimes-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[3],docs/lessons/optional-junit-file-attribute.md
+lessons-entry-lifetimes-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-internal-plugin-activation.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-entry-lifetimes-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/spindle-write-only-fixtures.md,8b241233b66cb4aba184a1704431b61472028e71^:docs/lessons/spindle-write-only-fixtures.md
+lessons-entry-lifetimes-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-shared-result-mapping.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-shared-result-mapping.md
+lessons-entry-lifetimes-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/optional-junit-file-attribute.md,4d1587c8c8714512475436f8c9fa02c3df0bee12^:docs/lessons/optional-junit-file-attribute.md
+lessons-entry-lifetimes-review-20261010/historical-availability.json.gz,0,json,document_targets_unavailable_live.length,0
+lessons-entry-lifetimes-review-20261010/checks.log.gz,2,repeated_observation,occurrences,2
+lessons-entry-lifetimes-review-20261010/checks.log.gz,2,repeated_observation,last_source_line,4
+lessons-entry-lifetimes-review-20261010/checks.log.gz,2,observation,text,"PASS: reviewed structures/date/evidence, current index summaries/uniqueness/surviving-source membership, current document links/anchors and historical Git targets for later removed documents. Removed paths are not claimed available in the live tree. Documentation checks only; no product or guest execution."
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,summary.source,0c34d6d6cc37c3c491ff93ee3721da291a181f42
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,summary.base,fad15c6a491b02ae21e7ce0c4d63fead62b8740e
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,56
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,5666
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,2608
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,summary.history_files,8145
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,2388
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,44
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,3712843441
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,871
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,records.length,8177
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs.length,44
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,23803
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23652
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,22789
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22050
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,21301
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,17026
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,15317
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,12274
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12090
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,9466
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,23162
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,21305
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,20406
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20138
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,19864
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19861
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19064
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,17998
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17866
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17865
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17756
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17126
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,15895
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,14945
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14233
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,12795
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12879
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,14369
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,12575
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,11736
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11737
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,10587
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10065
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,9552
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,4866
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4547
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4296
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,0
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,false
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,8720
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8522
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,6180
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6157
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,5823
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5807
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,chronology.length,5666
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,56
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],c4cbccb3d06fb03c8657c168e97a6a6e7818962b 2026-10-10 docs(data): record cleanup of 19 published raw entries
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],7f37be4a34aa26fe6805edfa2c426dc3a640f4f7 2026-10-10 docs: collect withdrawn source rewriting and loaded helper duplication
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],b8dccdc7b73f7b8cc5ec070607d2d170451e171e 2026-10-10 Summarize pure guarded subtraction loops with quotient and remainder
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],dae0caf03505cd84c851b65f617d742d7cd24ff2 2026-10-10 docs: collect scalar caller-range loss at global verification
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],466571f4336f67d1e85f2adde1ac337dfc28276b 2026-10-10 Normalize subtraction-loop evidence CSV line endings
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],e4aaf5567e9eba353eda594b0f15580a19fa0d3f 2026-10-10 proto: measure volatile loop call granularity cycles in KVM
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],18a6b8cc804f6177274df5a536d15ceade9ee8cb 2026-10-10 docs: retain freplace update limits and scalar ABI mismatch evidence
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],99d2ed6ebe4cc7ba1f5cc51d95d5febbe370f867 2026-10-10 docs: separate unused pointer prototypes and safe MSR fault effects
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],133e258d42e4a428167a8d20da0de2242ae3a471 2026-10-10 Propagate native register facts through C tail callers
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],ba07677aef10e1b5f3aade702da3cd0f912c2d60 2026-10-10 docs: record the source error contract lost by pointer guards
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],dfc905e27fb189019c076a43de7f285fae386a3c 2026-10-10 proto: measure descriptor rebinding across signal restart
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],4ba839b542a7fbc69c24331971a901e814711a2b 2026-10-10 docs: record all era primary-design revisions and corrections
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],152c259c90115d7dea5ea6a89a1455ce3aa40e9c 2026-10-10 docs: complete remote invalidation and NMI ownership trade-offs
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],ffb9acebcf463806d767b20843467ff284d776bf 2026-10-10 wk: record named RDSEED stock admission during active batch
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],4f4a31bdafd2205e94ef7aaa14a25ee50e6cbf85 2026-10-10 docs: complete and index syscall machine handoff lesson
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],92cb2af08dca972853620a7976cb771866dc2ade 2026-10-10 docs: extend pointer and producer lessons with September source repairs
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],1d947b164e92d74022f8e282d619830db46e8f83 2026-10-10 wk: record post-publication RDSEED checkpoint cleanup
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],be537278fe064d4e909982648c31b123a9ceadcc 2026-10-10 docs: complete inherited object lifetime and signal restart lessons
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],30e7b45f9e6b5aaf429d9d898bc58620a80fdd6f 2026-10-10 docs: separate import mock setup and nested compressed table traps
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],b1cdae252f4082f3d330a878c52f6fe4fec30b6e 2026-10-10 docs: record optional call metadata and silent launch preparation
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],d8bf1342514456decba3477888ce85470a027840 2026-10-10 docs(data): record 40 retained runs through 2026-10-06
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],5d47ec493ada01460a54868285f5adbeba404d03 2026-10-10 docs(data): record cleanup of 13 published raw entries
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],9a2c38e761ac6d5c7e19afa5d897d3e27bc19060 2026-10-10 docs: route distinct prototype and fault effects to individual compiler lessons
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],fc5fe1907c6d8871face5b65e58d82ab1890160f 2026-10-10 docs: extend final-call and executed-program history
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],34ca85172ab06d21e632367adb0b2c42494fb79d 2026-10-10 docs: connect terminal cache timing and live runner state evidence
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],a7645173c9824a5a6b6c8a4fddd7af22e8234b6d 2026-10-10 docs: record failed launch state mutation
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],22c65d4795e0256f1bd2de8477735647eeade104 2026-10-10 docs: retain archived table schemas and guest applet recurrence
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],4852fb18a04992529c9cbe9a28fb13b399e68644 2026-10-10 docs: close the September source-effects and runtime repair audit
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],33f36fc3b91c460ff2ed6b78456491723ee84bd6 2026-10-10 docs(data): record assembly-effect diagnostics and argument-read controls
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],3ddc290c200e09b0a8ca3bea6a90fc4362a464d3 2026-10-10 docs(data): index two newly aged SC and V records
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],70864fa4f37040dff337d467547553fbb6ec194b 2026-10-10 docs: record early root-sentinel and bitfield identity problems
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],4d60ccd24f6553b56d40a95414d55c8aa071e2f3 2026-10-10 docs: retain unexplained early Clang build failure
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],3ce6d537956d6f8dd70e77eccc1e94b39fdddb71 2026-10-10 proto: measure NMI stacks and roots during syscall handoff
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],7e11873a3fc9642f1830c531b0944afb5346968e 2026-10-10 docs: preserve early architecture and closure comparison limits
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],43938cfa87a47212e64d394f2eabe2d4eba30ef9 2026-10-10 docs: separate early abort retention from reverse migration
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],fea1381a0125e9f6ca43c4d36f5cfdb89d38a907 2026-10-10 proto: measure entered read lifetime under threaded fd replacement
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],61c5eb11b66fdfc96971c9ba60876adb240ce7f6 2026-10-10 proto: measure shared volatile remainder bodies in KVM
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],5676a738540e47659c1813e384782e312ab91d54 2026-10-10 docs: record complete early-lane revision review
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],05fc5795e9b008289ba84172c38d7c8daeb41b78 2026-10-10 wk: finish selected KVM feedback for all compilation gains
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],ec314cd7d277e56bcc638dd3e361e91b25780327 2026-10-10 docs(data): record 40 retained runs through 2026-10-06
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],8b223913a4f2c8f0c914f907a657769df4919008 2026-10-10 docs(data): classify stored object headers as build diagnostics
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],88383e793ac529f390684d0cd40ceb13b8eeb731 2026-10-10 docs(data): record cleanup of 12 published raw entries
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],3d67b717143e468edaebc3804df4c0a7ae6e9773 2026-10-10 wk: record final selected checkpoint cleanup after publication
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],d0dfd26ec47c2e630bd1d11b9f63c1deb07e522a 2026-10-10 docs: extend layout and freestanding-build history with source repairs
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],59f9448a69d09f01425aacbd08076497acd92f3f 2026-10-10 V: fold scalar reads through selected immutable tables
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],1414d66f2b0bef8d2f9212d2997b94b85e964d62 2026-10-10 docs: record CPU and package failure-attribution defects
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],c1cd60d12a6051322a6b7a9146bf2fd79819d5a0 2026-10-10 docs: record entry and evidence transport history review
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],0bdf7fae06d4f818e8b166c59143e099f7c21b30 2026-10-10 docs: index entry transport review and later prototype lessons
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],f1de5a65fd9bb20096389cfad8ea00f57d1fe4a8 2026-10-10 wk: measure unchanged preparation reuse for 8604 real loads
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],9cf8e42ef522a75b9778dff314f94208e441322e 2026-10-10 docs(data): record 40 retained runs through 2026-10-08
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],d2b38f468c77069a59353505f39d17d3cc686df7 2026-10-10 docs(data): record cleanup of 3 published raw entries
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],57e3efd41ad4809e2ad8fca54f4b5f0f668610e1 2026-10-10 docs(data): record 40 retained runs through 2026-10-08
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],838181249d72989dd27c79189ba7e6e6ad376ee8 2026-10-10 docs(data): record cleanup of 20 published raw entries
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],09da9aaab48426b04d23ff4581005b9858c8df87 2026-10-10 docs(data): record cleanup of 7 published raw entries
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],35a5ba2e25ece4a76443d2b2f6efd133924f346f 2026-10-10 docs(data): record 40 retained runs through 2026-10-08
+lessons-entry-lifetimes-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],0c34d6d6cc37c3c491ff93ee3721da291a181f42 2026-10-10 docs(data): record 40 retained runs through 2026-10-09
+lessons-entry-lifetimes-review-20261010/delta-commits.log.gz,55,observation,text,docs: retain freplace update limits and scalar ABI mismatch evidence
+lessons-entry-lifetimes-review-20261010/delta-commits.log.gz,79,observation,text,docs: record the source error contract lost by pointer guards
+lessons-entry-lifetimes-review-20261010/delta-commits.log.gz,207,observation,text,docs: record failed launch state mutation
+lessons-entry-lifetimes-review-20261010:artifact-counts,0,json,regular_files,4
+lessons-entry-lifetimes-review-20261010:artifact-counts,0,json,member_bytes,557208
+lessons-entry-lifetimes-review-20261010:artifact-counts,0,json,extensions..gz,4

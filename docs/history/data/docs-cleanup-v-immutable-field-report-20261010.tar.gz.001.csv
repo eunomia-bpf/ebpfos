@@ -1,0 +1,79 @@
+member,line_in_preview,record,key,value
+original-report.md,3,observation,text,"Completed WK `212020`: **2,829 admitted / 2,602 closed**; +20 (21 gained/one lost), unattributed. Loss unmeasured (U jump limit)."
+original-report.md,6,observation,text,| Rule | Functions newly admitted | Differential test |
+original-report.md,8,observation,text,"| Exact immutable scalar fields in mixed/padded records; shared row-offset proof | Pending WK: one offset failure (`intel_pt_validate_hw_cap`); three reads folded, focused global admits (46→153 slots in the diagnostic pipeline) | Varied capability words: 4,096 matching KVM pairs/all 18 descriptors/both returns; global independently verified, 2,348 processed. Original: 4,096 matches, zero-initialized words only; baseline rejects unbounded offset. Host: 61 pairs/five exclusions; six existing table tests pass |"
+original-report.md,9,observation,text,"| Mutable record fields/constant source addresses; non-power-of-two strides: no-wrap bounds |  two offset failures (`ktime_get_ntp_seconds`, `ntp_tick_length`), 7→4 slots each; focused NTP independent admission | Updates: 4,096 pairs match/six words; two exports independently verified, 266 processed. Original NTP: 4,096 matching pairs/zero-initialized field only; baseline rejects unbounded offset. Host: 5,200 pairs/100 updates; wrapped 24-byte stride counterexample retained |"
+original-report.md,10,observation,text,"| Finite mutable-array constant-address reads; retain storage/updates | three offset failures (`cachemode2protval`, Intel/Zhaoxin event maps); original cache-mode global admits, 9→46 slots | Cache mode: 4,096 pairs/eight valid inputs, match/six words; 50 processed. Baseline rejects unbounded offset. Host: 352 mutable-update/wrapped-address pairs; eleven exclusions |"
+original-report.md,11,observation,text,"| Checked products: modular/high-word multiplication/overflow flags | `adjust_scalar_min_max_vals` lowers ten intrinsics; 1,701 slots; baseline: four failed `__multi3` calls | 4,096 matches/six words; 64 signed-minimum × −1 cases; three globals admitted, 452 processed; 214,380 host pairs/exhaustive byte inputs |"
+original-report.md,12,observation,text,"| Public aggregate inlining; retain exports/prototypes/write attribution | 36 failures; `bpf_mkobj_ops`/`make_bad_inode` 174 slots each; standalone aggregate exports unsupported | 4,096 matches/six words, nested returns/volatile writes; containing global admitted/38 processed; 18 host cases/1,024 native pairs |"
+original-report.md,13,observation,text,"| Chained/dense homogeneous tables; modular offsets | `base64_encode`/`HUF_selectDecoder` nine/four loads removed; 132→1,068/27→458 slots. Decoder admitted; base64 execution untested | Decoder: 4,096 pairs, match, 16 rows/both returns; global admitted, 7,330 processed. Generic: 4,096 matches/three globals admitted; 1,290 host cases/eight exclusions |"
+original-report.md,14,observation,text,"| Nested-array modular addresses/NULL/coalescing | `inat_get_escape_attribute`/`inat_get_group_attribute`, four reads removed; 38→103/43→432 slots | 4,096 matches/six words; three globals admitted, 297 processed; 181 host pairs/nine exclusions |"
+original-report.md,15,observation,text,"| Independent extension promises removed; widths/caller extensions preserved | `inat_get_opcode_attribute`/`inat_get_last_prefix_id` byte masks; 7/11 slots unchanged. Baseline admits `bpf_opcode_in_insntable` (six slots); no new rule | Opcode: 4,096 matches/six words/all 256 byte inputs; global admitted/12 processed. Driver integer widths 1–64. Prior: 4,096 matches/three globals, 46 processed; signed-offset failure retained |"
+original-report.md,16,observation,text,"| Narrow immutable cells: ≤32 scalar-word packing | `put_dec_trunc8`/`put_dec_full8`, eight reads removed; 60→451/45→457 slots | 8,192 matches/six words; three globals admitted, 21,013 processed; 867 host cases/exclusions |"
+original-report.md,17,observation,text,"| Private aggregate inlining; calls/scopes/writes preserved | `vsnprintf`, `bstr_printf` emit BPF; standalone exports unsupported; four drivers compile | 4,096 matches/six words; two globals admitted, 40 processed; 1,024 host pairs/eligibility checks |"
+original-report.md,19,observation,text,"| Frozen pointer/address words: closed read graphs | `perf_event_groups_first`, four reads | Existing 4,096 matches; globals/readers admitted |"
+original-report.md,23,observation,text,Stock limits unchanged. **Open:** WK gains/driver regressions/typed-memory; selected-pointer tables lose bounds (failed control retained). [Overflow raw](../../results/v-overflow-results-20261010.tar.gz). Image-admission/boot unclaimed. Exclusions: writer/escape/atomic/unknown-call/annotation; inlining preserves effects.
+original-report.md,26,observation,text,"[immutable fields](../../results/v-constant-fields-20261010.tar.gz) (`summary.json`, `wk-affected.json`, `differential-{baseline,original,control}/`, `host/`, `regression-*/`, `native-before.log`),"
+original-report.md,29,observation,text,"[byte export](../../results/v-selected-tables-20261010.tar.gz) (baseline admitted; dense-view withheld/1,112 host-only pairs),"
+current-report.md,3,observation,text,"Completed WK `001808`: **2,813 admitted/2,605 closed**; -16 admitted/+3 closed, unattributed. Gains pending; separate native/BPF KVM pairs."
+current-report.md,5,observation,text,| Rule | Functions newly admitted | Differential test |
+current-report.md,7,observation,text,"| Immutable fields/mixed padded records/shared offset proof | `intel_pt_validate_hw_cap`: one offset failure/three folded reads; focused global admits/diagnostic 46→153 slots | Varied capabilities: 4,096 matches/all 18 descriptors/both returns; independent global/2,348 processed. Original: 4,096 matches/zero-initialized words only; baseline: unbounded-offset rejection. Host: 61 pairs/five exclusions; six table tests pass |"
+current-report.md,8,observation,text,"| Mutable record fields/constant addresses/non-power-of-two no-wrap bounds |  two offset failures (`ktime_get_ntp_seconds`, `ntp_tick_length`), 7→4 slots each; focused NTP independent admission | Updates: 4,096 matches/six words; two independent exports/266 processed. Original NTP: 4,096 matches/zero field only; baseline: unbounded-offset rejection. Host: 5,200 pairs/100 updates; wrapped 24-byte stride counterexample retained |"
+current-report.md,9,observation,text,"| Finite mutable-array constant-address reads/storage/updates retained | three offset failures (`cachemode2protval`, Intel/Zhaoxin event maps); original cache-mode global admits, 9→46 slots | Cache mode: 4,096 matches/eight inputs/six words; 50 processed. Baseline rejects unbounded offset. Host: 352 update/wrapped-address pairs/eleven exclusions |"
+current-report.md,10,observation,text,"| Checked products/modular/high-word multiplication/overflow flags | `adjust_scalar_min_max_vals` lowers ten intrinsics; 1,701 slots; baseline: four __multi3 failures | 4,096 matches/six words; 64 signed-minimum × −1 cases; three globals admitted, 452 processed; 214,380 host pairs/exhaustive byte inputs |"
+current-report.md,11,observation,text,"| Public aggregate inlining/exports/prototypes/write-attribution retained | 36 failures; `bpf_mkobj_ops`/`make_bad_inode` 174 slots each; standalone aggregate-exports unsupported | 4,096 matches/six words, nested returns/volatile writes; containing global admitted/38 processed; 18 host cases/1,024 native pairs |"
+current-report.md,12,observation,text,"| Chained/dense tables/modular offsets | `base64_encode`/`HUF_selectDecoder` nine/four loads removed; 132→1,068/27→458 slots. Decoder admitted; base64 execution untested | Decoder: 4,096 matches/16 rows/both returns; global admitted/7,330 processed. Generic: 4,096 matches/three globals admitted; 1,290 host/eight exclusions |"
+current-report.md,13,observation,text,"| Nested-array modular addresses/NULL/coalescing | `inat_get_escape_attribute`/`inat_get_group_attribute`, four reads removed; 38→103/43→432 slots | 4,096 matches/six words; three globals admitted, 297 processed; 181 host pairs/nine exclusions |"
+current-report.md,14,observation,text,"| Independent extensions removed; widths/caller-extensions retained | `inat_get_opcode_attribute`/`inat_get_last_prefix_id` byte masks/7/11 slots unchanged. Baseline admits bpf_opcode_in_insntable (six slots); no new rule | Opcode: 4,096 matches/six words/all 256 byte inputs; global admitted/12 processed; widths 1–64. Prior: 4,096 matches/three globals, 46 processed; signed-offset failure retained |"
+current-report.md,15,observation,text,"| Narrow immutable cells/≤32-word packing | `put_dec_trunc8`/`put_dec_full8`, eight removed reads; 60→451/45→457 slots | 8,192 matches/six words; three globals admitted, 21,013 processed; 867 host cases/exclusions |"
+current-report.md,16,observation,text,"| Private aggregate inlining/calls/scopes/writes preserved | `vsnprintf`, `bstr_printf` emit BPF; standalone exports unsupported; four drivers compile | 4,096 matches/six words; two globals admitted, 40 processed; 1,024 host pairs/eligibility checks |"
+current-report.md,18,observation,text,"| Frozen pointer/address reads/closed graphs | `perf_event_groups_first`, four reads | Existing 4,096 matches; globals/readers admitted |"
+current-report.md,22,observation,text,Stock limits unchanged. **Open:** WK gains/driver-regressions/typed-memory; selected-pointer bounds fail (control retained). [Overflow raw](../../results/v-overflow-results-20261010.tar.gz). Image-admission/boot unclaimed. Exclusions: writer/escape/atomic/unknown-call/annotation; inlining preserves effects.
+current-report.md,28,observation,text,"[bytes](../../results/v-selected-tables-20261010.tar.gz) (baseline admitted; dense-view withheld/1,112 host-only pairs),"
+references.txt,15,observation,text,"docs/history/data/inventory.csv:2470:v-type-next-20261010.tar.gz,20394155,20402176,2026-10-10,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md;docs/lessons/constant-storage-address-chains.md;docs/lessons/multivariate-input-sampling.md;docs/lessons/target-triple-before-specific-pass.md;experiments/v-verifier/WHOLE-IMAGE.md,2026-10-10T01:36:08.263469+00:00,0"
+references.txt,20,observation,text,"docs/lessons/current-baseline-before-candidate.md:9:The original baseline matched all six observed words for 4,096 separate native/BPF KVM inputs covering all 256 byte values. The candidate was withheld and never executed in KVM; no further compiler rule or target admission gain was committed. Evidence: `results/v-selected-tables-20261010.tar.gz`, `summary.json`, `differential-baseline/`, `candidate.patch`, `views/summary.json`, and the [frozen type-rule report](https://github.com/eunomia-bpf/ebpfos/blob/83770964/experiments/v-verifier/WHOLE-IMAGE.md)."
+references.txt,21,observation,text,"docs/lessons/extracted-global-definition.md:7:The 2026-10-10 public-result control recorded in [dd62a596](https://github.com/eunomia-bpf/ebpfos/commit/dd62a596) selected containing functions with `llvm-extract` but left `register_effect` as an external declaration. Libbpf rejected the missing BTF extern before any eBPF case ran. Selecting the global definition as well preserved its initializer and volatile accesses; corrected separate KVM runs matched 4,096 native/eBPF pairs. Failed and corrected logs, frozen source and commands are in `results/v-pure-results-20261010.tar.gz`; [rule report](../../experiments/v-verifier/WHOLE-IMAGE.md). These are diagnostic extraction results, not a whole-image gain."
+references.txt,22,observation,text,"docs/lessons/public-aggregate-call-binding.md:9:The nested public-helper control matched 4,096 separate native/eBPF KVM pairs, including volatile writes. Its scalar containing global admitted at 38 processed instructions. Host eligibility/effect controls also passed. Evidence: [rule table](../../experiments/v-verifier/WHOLE-IMAGE.md), `results/v-pure-results-20261010.tar.gz`, and the commit's `register_results.h` and tests. Full-image admission gains remained pending WK."
+references.txt,23,observation,text,"docs/lessons/selected-constant-table-addresses.md:7:On 2026-10-10 [779078b2](https://github.com/eunomia-bpf/ebpfos/commit/779078b2) recorded an overflow differential control whose optimized switch formed constant-table reads through pointer selects. The existing table pass did not fold those reads, and the stock verifier rejected the address bounds. The failed attempt remains in `results/v-overflow-results-20261010.tar.gz`, `differential-corner/`, alongside the final control. The [frozen rule report](https://github.com/eunomia-bpf/ebpfos/blob/779078b2/experiments/v-verifier/WHOLE-IMAGE.md) explicitly leaves selected-pointer bounds open."
+references.txt,24,observation,text,"docs/lessons/selected-constant-table-addresses.md:21:Leave the selected-address failure open in the [type-rule report](../../experiments/v-verifier/WHOLE-IMAGE.md). The complete-address argument lives in [the constant-table idiom](../idioms/constant-tables.md); the product pass is [constant_table_loads.cpp](../../tools/componentizer/idioms/constant_table_loads.cpp). Apply the faithful static-lowering requirement in [Design Verification](../design.md#verification), and label the repaired fixture's scope separately from this unresolved form."
+checks.json,0,json,original_path,experiments/v-verifier/WHOLE-IMAGE.md
+checks.json,0,json,history_path,docs/history/2026-10-10-v-verifier-rounds.md
+checks.json,0,json,original_sha256,56b9826b626541d01f29e41828a6e3ca33429f4d60c7436b89482ceafbaffc2a
+checks.json,0,json,original_words,572
+checks.json,0,json,current_words,499
+checks.json,0,json,full_original_retained,true
+checks.json,0,json,rule_table_row_count_unchanged,true
+checks.json,0,json,new_compiler_runs,0
+checks.json,0,json,new_kvm_runs,0
+cleanup-counts.csv,0,json,rows,5
+cleanup-counts.csv,0,json,columns.length,2
+cleanup-counts.csv,0,json,columns[0],metric
+cleanup-counts.csv,0,json,columns[1],value
+cleanup-counts.csv,0,json,malformed_rows,0
+cleanup-counts.csv,0,json,header_recognized,true
+cleanup-counts.csv,0,json,preface.length,0
+cleanup-counts.csv,0,json,schema_known,true
+cleanup-counts.csv,0,json,schema_source,named header
+cleanup-counts.csv,0,json,outcomes.length,0
+cleanup-counts.csv,0,json,small_rows.length,5
+cleanup-counts.csv,0,json,small_rows[0].length,2
+cleanup-counts.csv,0,json,small_rows[0][0],original_words
+cleanup-counts.csv,0,json,small_rows[0][1],572
+cleanup-counts.csv,0,json,small_rows[1].length,2
+cleanup-counts.csv,0,json,small_rows[1][0],current_words
+cleanup-counts.csv,0,json,small_rows[1][1],499
+cleanup-counts.csv,0,json,small_rows[2].length,2
+cleanup-counts.csv,0,json,small_rows[2][0],new_compiler_runs
+cleanup-counts.csv,0,json,small_rows[2][1],0
+cleanup-counts.csv,0,json,small_rows[3].length,2
+cleanup-counts.csv,0,json,small_rows[3][0],new_kvm_runs
+cleanup-counts.csv,0,json,small_rows[3][1],0
+cleanup-counts.csv,0,json,small_rows[4].length,2
+cleanup-counts.csv,0,json,small_rows[4][0],original_table_rows
+cleanup-counts.csv,0,json,small_rows[4][1],16
+docs-cleanup-v-immutable-field-report-20261010.tar.gz:artifact-counts,0,json,regular_files,5
+docs-cleanup-v-immutable-field-report-20261010.tar.gz:artifact-counts,0,json,member_bytes,19491
+docs-cleanup-v-immutable-field-report-20261010.tar.gz:artifact-counts,0,json,extensions..md,2
+docs-cleanup-v-immutable-field-report-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-v-immutable-field-report-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-v-immutable-field-report-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1

@@ -1,0 +1,70 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,7,observation,text,"BPF v3 components. The module supplies a raw tracepoint, native result oracle"
+original-report.md,10,observation,text,each admitted component 512 times. The timer starts after task entries finish;
+original-report.md,18,observation,text,"**Result.** All 12,288 compiled calls pass with zero value, storage or depth"
+original-report.md,25,observation,text,| `implicit` | Parent passed to task storage under entry protection | Accepted | 150 / 659 |
+original-report.md,26,observation,text,| `local` | Parent passed to task storage inside a local RCU scope | Accepted | 161 / 727 |
+original-report.md,28,observation,text,"| `reload` | Parent reloaded after unlock, then passed to task storage | Accepted | 154 / 694 |"
+original-report.md,29,observation,text,"| `stale` | Parent loaded inside the scope, passed to task storage after unlock | `-EACCES` (-13) | Not executed |"
+original-report.md,31,observation,text,"The rejection says `R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_`."
+original-report.md,31,field,type,untrusted_ptr_
+original-report.md,31,field,expected,"ptr_,"
+original-report.md,32,observation,text,The admitted scalar read also uses an explicitly untrusted pointer in its
+original-report.md,54,observation,text,"bytecode and exact JIT bytes, plus `summary.json` and the KVM command."
+current-report.md,4,observation,text,"BPF v3 components. The module supplies a raw tracepoint, native result oracle"
+current-report.md,7,observation,text,each admitted component 512 times. The timer starts after task entries finish;
+current-report.md,12,observation,text,"**Result.** All 12,288 compiled calls pass with zero value, storage or depth"
+current-report.md,19,observation,text,| `implicit` | Parent passed to task storage under entry protection | Accepted | 150 / 659 |
+current-report.md,20,observation,text,| `local` | Parent passed to task storage inside a local RCU scope | Accepted | 161 / 727 |
+current-report.md,22,observation,text,"| `reload` | Parent reloaded after unlock, then passed to task storage | Accepted | 154 / 694 |"
+current-report.md,23,observation,text,"| `stale` | Parent loaded inside the scope, passed to task storage after unlock | `-EACCES` (-13) | Not executed |"
+current-report.md,25,observation,text,"The rejection says `R2 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_`."
+current-report.md,25,field,type,untrusted_ptr_
+current-report.md,25,field,expected,"ptr_,"
+current-report.md,26,observation,text,The admitted scalar read also uses an explicitly untrusted pointer in its
+current-report.md,48,observation,text,"bytecode and exact JIT bytes, plus `summary.json` and the KVM command."
+references.txt,7,observation,text,"docs/lessons/rcu-pointer-qualifier-after-unlock.md:3:Entry protection, local scope ownership and a saved pointer's verifier qualifier are distinct. A pointer can remain readable after a local unlock yet fail an operation requiring a stronger argument contract. Replacing the saved value with a new load can change Linux semantics. [Prototype](../../experiments/proto/interrupt-rcu-pointers/README.md)."
+preservation.json,0,json,original_path,experiments/proto/interrupt-rcu-pointers/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-interrupt-rcu-pointers-rounds.md
+preservation.json,0,json,original_sha256,536f20ed98d1d237668748c630a118b422717ae4de82fbc4537f5aff8764b7d2
+preservation.json,0,json,original_words,526
+preservation.json,0,json,current_words,488
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0
+cleanup-counts.csv,0,json,rows,5
+cleanup-counts.csv,0,json,columns.length,2
+cleanup-counts.csv,0,json,columns[0],metric
+cleanup-counts.csv,0,json,columns[1],value
+cleanup-counts.csv,0,json,malformed_rows,0
+cleanup-counts.csv,0,json,header_recognized,true
+cleanup-counts.csv,0,json,preface.length,0
+cleanup-counts.csv,0,json,schema_known,true
+cleanup-counts.csv,0,json,schema_source,named header
+cleanup-counts.csv,0,json,outcomes.length,0
+cleanup-counts.csv,0,json,small_rows.length,5
+cleanup-counts.csv,0,json,small_rows[0].length,2
+cleanup-counts.csv,0,json,small_rows[0][0],original_words
+cleanup-counts.csv,0,json,small_rows[0][1],526
+cleanup-counts.csv,0,json,small_rows[1].length,2
+cleanup-counts.csv,0,json,small_rows[1][0],current_words
+cleanup-counts.csv,0,json,small_rows[1][1],488
+cleanup-counts.csv,0,json,small_rows[2].length,2
+cleanup-counts.csv,0,json,small_rows[2][0],new_compiler_runs
+cleanup-counts.csv,0,json,small_rows[2][1],0
+cleanup-counts.csv,0,json,small_rows[3].length,2
+cleanup-counts.csv,0,json,small_rows[3][0],new_kvm_runs
+cleanup-counts.csv,0,json,small_rows[3][1],0
+cleanup-counts.csv,0,json,small_rows[4].length,2
+cleanup-counts.csv,0,json,small_rows[4][0],original_table_rows
+cleanup-counts.csv,0,json,small_rows[4][1],7
+docs-cleanup-interrupt-rcu-pointers-20261010.tar.gz:artifact-counts,0,json,regular_files,7
+docs-cleanup-interrupt-rcu-pointers-20261010.tar.gz:artifact-counts,0,json,member_bytes,24317
+docs-cleanup-interrupt-rcu-pointers-20261010.tar.gz:artifact-counts,0,json,extensions..md,4
+docs-cleanup-interrupt-rcu-pointers-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-interrupt-rcu-pointers-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-interrupt-rcu-pointers-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1

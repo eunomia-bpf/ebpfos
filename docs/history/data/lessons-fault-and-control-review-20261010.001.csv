@@ -1,0 +1,228 @@
+member,line_in_preview,record,key,value
+lessons-fault-and-control-review-20261010/checks.log.gz,2,observation,text,"PASS: structure/date/evidence, summaries/uniqueness/source membership, local document links/anchors and historical Git citations. Documentation checks only; no product or guest execution."
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,summary.source,cd117a69816f0e30dbb3a3c31a82bc7a4ceddc7a
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,summary.base,0da8e37c1e01327b7e202c61bc8537ecc60236e6
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,76
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,5079
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,2021
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,summary.history_files,1555
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,750
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,30
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,44
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,203636876
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,737
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,records.length,1585
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs.length,44
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[0].revision,6243b3af87a57b879b204394e93372459510eac5
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[0].blob,166d475cda39d049ba0c1961aed49d8312a05f55
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,23803
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[1].revision,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[1].blob,a5523fe8a4e8660edfeac647031fc539350a0312
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23652
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[2].revision,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[2].blob,41b250e44ce34a60ae3e9f1171441e87922c96c1
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,22789
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[3].revision,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[3].blob,da42b5231c842e263d8c372a509ca2bd460a3773
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22050
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[4].revision,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[4].blob,3f68e02acc467d972dab1a2c55256f24869cabcd
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,21301
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[5].revision,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[5].blob,19d54972770acb3e80928d724cfd69af96dde36c
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,17026
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[6].revision,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[6].blob,366a67ac47350359c43a9da93589d3c9f45fb1c0
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,15317
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[7].revision,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[7].blob,cf95ac32f99d448c6c5a9d61750da8cda6cfde68
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,12274
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[8].revision,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[8].blob,d9d4ddd9b6cec60a52c3cfe8641d06d60dcdb6f4
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12090
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[9].revision,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[9].blob,6d31e5df47e5ead20449a16a991e1db7f3344efa
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,9466
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[10].revision,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[10].blob,ac21436f6d0daa3b2296be9668738d348991a8f3
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,23162
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[11].revision,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[11].blob,b9d6da95ec3386ee73b2e45694db761ae4606720
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,21305
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[12].revision,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[12].blob,1ab7ac32ef04c49b6db4ca0fceb83cbb6f647baf
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,20406
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[13].revision,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[13].blob,6afb6881fe105f5c225548ab21953b63ec736d1d
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20138
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[14].revision,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[14].blob,01028b2799a93f49874968dec4792601ca04614d
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,19864
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[15].revision,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[15].blob,ba92a9e8945b87d4d16e2af6cb8d0f24e7ef3cdb
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19861
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[16].revision,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[16].blob,9ed1d72d5d3e1dfb5d50c17ce60933acf6d905f8
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19064
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[17].revision,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[17].blob,b31e5ddf9c511ed638cb016db771e8953327ccca
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,17998
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[18].revision,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[18].blob,a149a06f1ab951f741e9059b0f55136066fa7d03
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17866
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[19].revision,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[19].blob,cb1dc825ac46995b5e6567b8d36ee7b1030d490b
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17865
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[20].revision,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[20].blob,ca26fbb79a3176821fbf0a585da2e13d018301a4
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17756
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[21].revision,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[21].blob,651c8aea711b927243c686852a6e426bbe938685
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17126
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[22].revision,1997f434b10095e893aa660cc731d45262c11af4
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[22].blob,567ef7e69669edbf0f9a868d79fd0af7d39867c4
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,15895
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[23].revision,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[23].blob,1d38edc890dbe07a0c6eb2239d42ca5f84177172
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,14945
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[24].revision,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[24].blob,643ba03aa091be554dfa0b716185547d52425e47
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14233
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[25].revision,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[25].blob,ef9c88b92be3a6848323132b5258248dc19822da
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,12795
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[26].revision,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[26].blob,0ec32a620073f5ff2933cb83ad555b092c68f733
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12879
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[27].revision,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[27].blob,0ecffca22d1120b0fb94ac334642c8e111ce7996
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,14369
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[28].revision,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[28].blob,72235b43c77da9cebc7e296a03090b4ee37a858a
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,12575
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[29].revision,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[29].blob,2624a33a95a8eee2f7fb2e0ba5053a4df3bc44a8
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,11736
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[30].revision,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[30].blob,7aabf5c44d2c539dbe43198d4ef36709e515e97d
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11737
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[31].revision,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[31].blob,e1cdbceb7d8dcd3bd0feec9acd08fa424dabe741
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,10587
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[32].revision,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[32].blob,ce145a1e614d4fd2ba0cabb51b5378d118eb5a7a
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10065
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[33].revision,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[33].blob,8f2fa211857ea9e07494b2998ab41d0c7088ed19
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,9552
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[34].revision,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[34].blob,b8bcdba48913f33abb6cef15bfb502ebf61826fe
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,4866
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[35].revision,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[35].blob,3c6eb82ed08ec94f007d77a5bdf0ae78b354e5a9
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4547
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[36].revision,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[36].blob,e78e3afa03bcb6fa7a2834548e29697a2cc027a5
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4296
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[37].revision,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[37].blob,1210203d1be2e83d0cac2363e6d8021cc458a82f
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,8720
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[38].revision,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[38].blob,1210203d1be2e83d0cac2363e6d8021cc458a82f
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,8720
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[39].revision,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[39].blob,8285f211ac5ec42ac83a1f773a62c23592ff9c67
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8522
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[40].revision,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[40].blob,eb395f5183493d8e69de1ca15237dd9bdae995f1
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,6180
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[41].revision,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[41].blob,4a1703b0e0cf9efece864c14cd2e3dce8e3b4639
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6157
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[42].revision,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[42].blob,178b913c00739eb4def5405621c44cef459ac3ba
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,5823
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[43].revision,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[43].blob,9c98b46fa3e87e2939154e1e35b06e0c1f22ae8c
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5807
+lessons-fault-and-control-review-20261010/source-inventory.json.gz,0,json,delta_chronology,"da3197d4 2026-10-10 docs: continue pre-October review of published-summary-without-replay-inputs, recursive-evidence-count-versus-direct-validation, service-response-without-reload-evidence
+34bd2b54 2026-10-10 proto: measure branch-likelihood hints on bounded BPF loops
+11f185b4 2026-10-10 docs: extend existing lessons with pre-October evidence
+321d121a 2026-10-10 docs: preserve call clobber and BPF emission failures
+3fb08236 2026-10-10 docs: continue pre-October review of generation-root-selection-pinned-directory-descriptor, rollback-payload-versus-object-identity, private-publication-files-versus-payload-namespace
+0f944b1c 2026-10-10 docs(data): inventory retained runs and committed reference candidates
+07acc6f8 2026-10-10 docs: separate array-container recovery from union views
+1d2c3836 2026-10-10 docs: continue pre-October review of multiline-make-call-leading-whitespace, read-access-time-versus-object-preservation, policy-map-capacity-versus-workload-scale
+91c5c262 2026-10-10 docs: continue pre-October review of cached-build-versus-repeated-action-execution, baseline-added-write-denial, skipped-upstream-feature-tests
+05806c0b 2026-10-10 docs: separate record-stride wrap from nested table indices
+c7ae9808 2026-10-10 docs: continue pre-October review of renamed-protocol-reset-attempt-budget, direct-files-passed-as-nested-evidence-count, benchmark-label-versus-source-operation
+49f03372 2026-10-10 SC: refresh completed WK hub and regression priorities
+379ec0c4 2026-10-10 proto: measure robust cleanup identities across list reordering
+56d13791 2026-10-10 proto: compare untrusted BTF faults with value and status loads
+e5b39b1f 2026-10-10 docs(data): analyze October 1 substrate and arena runs with CSV evidence
+8d75cdbd 2026-10-10 docs(data): record raw cleanup after published October 1 analyses
+b829de75 2026-10-10 docs: extend existing lessons with pre-October evidence
+3399a2c3 2026-10-10 docs: separate random observations from untested failure behavior
+5fbbfe1f 2026-10-10 docs: complete loop direction and helper-import lessons
+ca77009b 2026-10-10 docs: connect July ownership, build and uncertainty evidence
+beecad52 2026-10-10 SC: commit compact source-effect and WK evidence extracts
+1b83f55b 2026-10-10 M2: join completed WK 001808 verdicts and retain core CSV extracts
+bc8f3343 2026-10-10 docs: complete robust layout and traversal lessons and index controls
+e25b45d0 2026-10-10 proto: measure paired recurrence steps with committed data
+bd7f93b4 2026-10-10 docs: continue pre-October review of selected-target-skipped-symlink-stack-cleanup, inherited-barrier-pipe-writers-hid-child-failure, single-read-versus-complete-payload
+078b809c 2026-10-10 docs: condense wk-completed-001808-report and preserve full rule table
+947fbaa2 2026-10-10 docs: complete RCU entry and saved-pointer qualifier lessons
+4ef50508 2026-10-10 docs: continue pre-October review of mdtest-warnings-counted-as-work, slowest-rank-throughput-aggregate, heterogeneous-core-baseline-placement
+74668b54 2026-10-10 U: retain unreadable-register verdicts and publish evidence extracts
+c28e384b 2026-10-10 docs: extend existing lessons with pre-October evidence
+5af8a549 2026-10-10 docs: condense p-hardware-random-report and preserve full rule table
+c592fea8 2026-10-10 docs: record bit-count, narrow-register and module BTF failures
+fffd24d4 2026-10-10 docs: complete bytecode export and UART transport lessons
+3a7f7a04 2026-10-10 docs: retain the unresolved QMP failure in the lesson index
+04ddaef7 2026-10-10 V: fold exact immutable scalar fields from mixed record tables
+2e60e41f 2026-10-10 docs: condense interrupt-rcu-pointers report and retain full evidence
+693b3777 2026-10-10 docs: condense loop-branch-likelihood report and retain full evidence
+ed0990f0 2026-10-10 docs: condense loop-counter-direction report and retain full evidence
+29971003 2026-10-10 docs: continue pre-October review of process-count-versus-rank-membership, conflicting-mpi-placement-options, nonmatching-summary-row-overwrote-match
+3134fd12 2026-10-10 docs: condense robust-futex-broken-chain report and retain full evidence
+47647d0f 2026-10-10 docs: extract original lessons review check data
+39b03ed1 2026-10-10 docs: condense u-completed-loss-scope-report and preserve full rule table
+b977e2e5 2026-10-10 docs: condense sc-callback-producer-priority and preserve full rule table
+f76a8fec 2026-10-10 docs: continue pre-October review of changing-thread-set-resource-delta, variable-dirent-header-size, first-after-acknowledgement-was-already-probed
+a51aa0e8 2026-10-10 docs: extract follow-up and entry review check data
+4cf2f0dc 2026-10-10 docs: condense loop-pairing report and retain full evidence
+f691ca77 2026-10-10 docs(data): preserve oldest differential, carrier and ownership observations
+810068d5 2026-10-10 docs: extract registration and ownership review check data
+b8c8f697 2026-10-10 docs: continue pre-October review of success-class-erased-numeric-syscall-results, shared-fixtures-between-differential-arms, cleanup-summary-without-operation-records
+ec52dce2 2026-10-10 docs: condense v-immutable-field-report and preserve full rule table
+aabf4587 2026-10-10 docs: condense robust-futex-list-order report and retain full evidence
+20a97c2d 2026-10-10 docs: condense untrusted-btf-faults report and retain full evidence
+0a827ae8 2026-10-10 proto: measure narrow signed loads at kernel page boundaries
+f6eafc1f 2026-10-10 docs: retain completed admission losses and likelihood index summary
+bc9ea00c 2026-10-10 docs: continue pre-October review of copied-test-tree-versus-source-created-cache, staged-object-inventory-omitted-loader-dependencies, embedded-build-paths-in-runtime-bundle
+4f91959a 2026-10-10 docs(data): record published raw cleanup for 19 runs
+14917cb4 2026-10-10 WK: allow independent cache input hashes to proceed concurrently
+22c17a58 2026-10-10 docs(data): record October 1 FIFO and device observations
+3153bd39 2026-10-10 docs(data): record published raw cleanup for 22 runs
+6915b092 2026-10-10 docs: condense narrow-signed-faults report and retain full evidence
+01cb3e4b 2026-10-10 docs(data): record 40 retained runs from 2026-10-01 and earlier
+6b6d3ece 2026-10-10 docs(data): record published raw cleanup for 22 runs
+7c1ee27e 2026-10-10 docs(data): record 40 retained runs from 2026-10-01 and earlier
+d8a12f6c 2026-10-10 docs(data): record published raw cleanup for 32 runs
+6ada4c14 2026-10-10 docs(data): record 40 retained runs from 2026-10-02 and earlier
+57c391a8 2026-10-10 docs(data): record published raw cleanup for 37 runs
+2c9b962e 2026-10-10 docs: publish effects and observation review with CSV evidence
+7d431b0b 2026-10-10 docs(data): record 40 retained runs from 2026-10-02 and earlier
+01021c22 2026-10-10 docs(data): record published raw cleanup for 36 runs
+f2747aa7 2026-10-10 proto: measure odd-step placement around paired loops
+63d40c45 2026-10-10 docs: advance lessons lane to completed effects review
+47979988 2026-10-10 proto: measure deferred POSIX timer notification invalidation
+17c282bd 2026-10-10 docs(data): record 40 retained runs from 2026-10-02 and earlier
+362fefff 2026-10-10 docs(data): record published raw cleanup for 19 runs
+9bbe7683 2026-10-10 docs: separate emission accounting and retain failed era orchestration
+cd117a69 2026-10-10 docs(data): preserve middle-of-log failures in streamed run records
+"
+lessons-fault-and-control-review-20261010:artifact-counts,0,json,regular_files,2
+lessons-fault-and-control-review-20261010:artifact-counts,0,json,member_bytes,200849
+lessons-fault-and-control-review-20261010:artifact-counts,0,json,extensions..gz,2

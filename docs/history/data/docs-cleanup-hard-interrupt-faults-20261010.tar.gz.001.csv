@@ -1,0 +1,55 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,23,observation,text,"Result: real four-vCPU x86 KVM, 3,072 compiled reads, zero value/status/depth"
+original-report.md,39,observation,text,"the helper has 125/553, including context and result instrumentation."
+original-report.md,49,observation,text,Run 01 rejected the first component with `-EACCES` before any test read or
+original-report.md,51,observation,text,register remained unbounded at the indexed result access. Run 02 uses an
+original-report.md,60,observation,text,"build/disassembly, serial, verifier logs, own objects, admitted machine"
+current-report.md,18,observation,text,"Result: real four-vCPU x86 KVM, 3,072 compiled reads, zero value/status/depth"
+current-report.md,34,observation,text,"the helper has 125/553, including context and result instrumentation."
+current-report.md,44,observation,text,Run 01 rejected the first component with `-EACCES` before any test read or
+current-report.md,46,observation,text,register remained unbounded at the indexed result access. Run 02 uses an
+current-report.md,55,observation,text,"build/disassembly, serial, verifier logs, own objects, admitted machine"
+preservation.json,0,json,original_path,experiments/proto/hard-interrupt-faults/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-hard-interrupt-faults-rounds.md
+preservation.json,0,json,original_sha256,8b484942732b9242606501d7163ed5c099354b3b638e114584ce8be85cfc631b
+preservation.json,0,json,original_words,543
+preservation.json,0,json,current_words,485
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0
+cleanup-counts.csv,0,json,rows,5
+cleanup-counts.csv,0,json,columns.length,2
+cleanup-counts.csv,0,json,columns[0],metric
+cleanup-counts.csv,0,json,columns[1],value
+cleanup-counts.csv,0,json,malformed_rows,0
+cleanup-counts.csv,0,json,header_recognized,true
+cleanup-counts.csv,0,json,preface.length,0
+cleanup-counts.csv,0,json,schema_known,true
+cleanup-counts.csv,0,json,schema_source,named header
+cleanup-counts.csv,0,json,outcomes.length,0
+cleanup-counts.csv,0,json,small_rows.length,5
+cleanup-counts.csv,0,json,small_rows[0].length,2
+cleanup-counts.csv,0,json,small_rows[0][0],original_words
+cleanup-counts.csv,0,json,small_rows[0][1],543
+cleanup-counts.csv,0,json,small_rows[1].length,2
+cleanup-counts.csv,0,json,small_rows[1][0],current_words
+cleanup-counts.csv,0,json,small_rows[1][1],485
+cleanup-counts.csv,0,json,small_rows[2].length,2
+cleanup-counts.csv,0,json,small_rows[2][0],new_compiler_runs
+cleanup-counts.csv,0,json,small_rows[2][1],0
+cleanup-counts.csv,0,json,small_rows[3].length,2
+cleanup-counts.csv,0,json,small_rows[3][0],new_kvm_runs
+cleanup-counts.csv,0,json,small_rows[3][1],0
+cleanup-counts.csv,0,json,small_rows[4].length,2
+cleanup-counts.csv,0,json,small_rows[4][0],original_table_rows
+cleanup-counts.csv,0,json,small_rows[4][1],8
+docs-cleanup-hard-interrupt-faults-20261010.tar.gz:artifact-counts,0,json,regular_files,7
+docs-cleanup-hard-interrupt-faults-20261010.tar.gz:artifact-counts,0,json,member_bytes,24245
+docs-cleanup-hard-interrupt-faults-20261010.tar.gz:artifact-counts,0,json,extensions..md,4
+docs-cleanup-hard-interrupt-faults-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-hard-interrupt-faults-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-hard-interrupt-faults-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1

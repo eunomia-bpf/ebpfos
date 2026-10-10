@@ -1,0 +1,58 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,8,observation,text,"Eight branches select mask, seed mixing and result addition before one"
+original-report.md,19,observation,text,"**Result:** Four u32 controls loaded and matched **16,384 native cases**"
+original-report.md,21,observation,text,input fields unchanged. **All four u8 programs failed** with
+original-report.md,24,observation,text,"| Mask assignment | Linkage | Processed instructions, u32 / u8 | Total / peak states, u32 → u8 | Maximum states/instruction, u32 / u8 |"
+original-report.md,36,observation,text,"limit (8,192) is reached before 1,000,000 processed instructions."
+original-report.md,42,observation,text,"the terminal error. Single retry verification times are observations,"
+current-report.md,5,observation,text,"Eight branches select mask, seed mixing and result addition before one"
+current-report.md,16,observation,text,"**Result:** Four u32 controls loaded and matched **16,384 native cases**"
+current-report.md,18,observation,text,input fields unchanged. **All four u8 programs failed** with
+current-report.md,21,observation,text,"| Mask assignment | Linkage | Processed instructions, u32 / u8 | Total / peak states, u32 → u8 | Maximum states/instruction, u32 / u8 |"
+current-report.md,33,observation,text,"limit (8,192) is reached before 1,000,000 processed instructions."
+current-report.md,39,observation,text,"the terminal error. Single retry verification times are observations,"
+preservation.json,0,json,original_path,experiments/proto/paired-byte-counter/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-paired-byte-counter-rounds.md
+preservation.json,0,json,original_sha256,271371407469de804eb384f0df27b1fff0d3521ace598380b706eba6a1000e64
+preservation.json,0,json,original_words,578
+preservation.json,0,json,current_words,499
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,1
+preservation.json,0,json,existing_lessons_indexed[0],lessons/px2-paired-byte-counter.md
+cleanup-counts.csv,0,json,rows,5
+cleanup-counts.csv,0,json,columns.length,2
+cleanup-counts.csv,0,json,columns[0],metric
+cleanup-counts.csv,0,json,columns[1],value
+cleanup-counts.csv,0,json,malformed_rows,0
+cleanup-counts.csv,0,json,header_recognized,true
+cleanup-counts.csv,0,json,preface.length,0
+cleanup-counts.csv,0,json,schema_known,true
+cleanup-counts.csv,0,json,schema_source,named header
+cleanup-counts.csv,0,json,outcomes.length,0
+cleanup-counts.csv,0,json,small_rows.length,5
+cleanup-counts.csv,0,json,small_rows[0].length,2
+cleanup-counts.csv,0,json,small_rows[0][0],original_words
+cleanup-counts.csv,0,json,small_rows[0][1],578
+cleanup-counts.csv,0,json,small_rows[1].length,2
+cleanup-counts.csv,0,json,small_rows[1][0],current_words
+cleanup-counts.csv,0,json,small_rows[1][1],499
+cleanup-counts.csv,0,json,small_rows[2].length,2
+cleanup-counts.csv,0,json,small_rows[2][0],new_compiler_runs
+cleanup-counts.csv,0,json,small_rows[2][1],0
+cleanup-counts.csv,0,json,small_rows[3].length,2
+cleanup-counts.csv,0,json,small_rows[3][0],new_kvm_runs
+cleanup-counts.csv,0,json,small_rows[3][1],0
+cleanup-counts.csv,0,json,small_rows[4].length,2
+cleanup-counts.csv,0,json,small_rows[4][0],original_table_rows
+cleanup-counts.csv,0,json,small_rows[4][1],6
+docs-cleanup-paired-byte-counter-20261010.tar.gz:artifact-counts,0,json,regular_files,7
+docs-cleanup-paired-byte-counter-20261010.tar.gz:artifact-counts,0,json,member_bytes,25015
+docs-cleanup-paired-byte-counter-20261010.tar.gz:artifact-counts,0,json,extensions..md,4
+docs-cleanup-paired-byte-counter-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-paired-byte-counter-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-paired-byte-counter-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1

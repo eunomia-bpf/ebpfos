@@ -1,0 +1,59 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,8,observation,text,"Eight branches select mask, mixed seed and result addition, then make one"
+original-report.md,20,observation,text,"**Result:** All eight loads passed, each matching 4,096 native cases:"
+original-report.md,27,observation,text,"| Mask assignment | Linkage | Processed instructions, up / down | Total / peak states, up → down | Max states/instruction, up / down |"
+original-report.md,38,observation,text,report independent `recurrence` success. No limit reached; processed limit
+original-report.md,46,observation,text,**What it teaches:** Countdown saves 170/188 processed instructions for
+original-report.md,56,observation,text,"native comparisons, summary and audit. After guest completion, a Python"
+current-report.md,5,observation,text,"Eight branches select mask, mixed seed and result addition, then make one"
+current-report.md,16,observation,text,"**Result:** All eight loads passed, each matching 4,096 native cases:"
+current-report.md,23,observation,text,"| Mask assignment | Linkage | Processed instructions, up / down | Total / peak states, up → down | Max states/instruction, up / down |"
+current-report.md,34,observation,text,report independent `recurrence` success. No limit reached; processed limit
+current-report.md,42,observation,text,"**Open:** Countdown saves 170/188 static processed instructions, adds 61 global, without changing BPF/JIT size. Direction has no universal proof benefit; emitted CFG/context matter. Bounded evidence, no product rule/WK gain;"
+current-report.md,46,observation,text,"(~2.7 MiB, compressed): sources, IR/objects/disassembly, commands, KVM/verifier logs, translated BPF, native results/summary/audit. After guest completion, a Python"
+references.txt,5,observation,text,"docs/lessons/px2-loop-counter-direction.md:39:Keeping the upward form avoids a rewrite; counting down changes the emitted control flow and has opposite measured proof-work effects in the two contexts. Choosing from source syntax alone is cheap but unsupported. Comparing both forms costs compiler and KVM controls, preserves this fixture's arithmetic and keeps stock limits unchanged. The design requires source-equivalent lowering and actual measurements; these size/proof counts supply no runtime-performance comparison. [Design](../design.md), [prototype](../../experiments/proto/loop-counter-direction/README.md)."
+references.txt,7,observation,text,docs/lessons/px2-prototype-helper-import-shadowing.md:3:An orchestration import can select another lane's module without a syntax error. The resulting host-report failure must remain separate from already completed guest loads. Explicit helper loading protects the observed report-layout mismatch without changing compiler or verifier behavior. [Control](../../experiments/proto/loop-counter-direction/README.md).
+preservation.json,0,json,original_path,experiments/proto/loop-counter-direction/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-loop-counter-direction-rounds.md
+preservation.json,0,json,original_sha256,5acfb2d96750dbd564a92b3bf089a05c5daab41988684a30645b561bc13c3fea
+preservation.json,0,json,original_words,569
+preservation.json,0,json,current_words,499
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0
+cleanup-counts.csv,0,json,rows,5
+cleanup-counts.csv,0,json,columns.length,2
+cleanup-counts.csv,0,json,columns[0],metric
+cleanup-counts.csv,0,json,columns[1],value
+cleanup-counts.csv,0,json,malformed_rows,0
+cleanup-counts.csv,0,json,header_recognized,true
+cleanup-counts.csv,0,json,preface.length,0
+cleanup-counts.csv,0,json,schema_known,true
+cleanup-counts.csv,0,json,schema_source,named header
+cleanup-counts.csv,0,json,outcomes.length,0
+cleanup-counts.csv,0,json,small_rows.length,5
+cleanup-counts.csv,0,json,small_rows[0].length,2
+cleanup-counts.csv,0,json,small_rows[0][0],original_words
+cleanup-counts.csv,0,json,small_rows[0][1],569
+cleanup-counts.csv,0,json,small_rows[1].length,2
+cleanup-counts.csv,0,json,small_rows[1][0],current_words
+cleanup-counts.csv,0,json,small_rows[1][1],499
+cleanup-counts.csv,0,json,small_rows[2].length,2
+cleanup-counts.csv,0,json,small_rows[2][0],new_compiler_runs
+cleanup-counts.csv,0,json,small_rows[2][1],0
+cleanup-counts.csv,0,json,small_rows[3].length,2
+cleanup-counts.csv,0,json,small_rows[3][0],new_kvm_runs
+cleanup-counts.csv,0,json,small_rows[3][1],0
+cleanup-counts.csv,0,json,small_rows[4].length,2
+cleanup-counts.csv,0,json,small_rows[4][0],original_table_rows
+cleanup-counts.csv,0,json,small_rows[4][1],6
+docs-cleanup-loop-counter-direction-20261010.tar.gz:artifact-counts,0,json,regular_files,7
+docs-cleanup-loop-counter-direction-20261010.tar.gz:artifact-counts,0,json,member_bytes,25366
+docs-cleanup-loop-counter-direction-20261010.tar.gz:artifact-counts,0,json,extensions..md,4
+docs-cleanup-loop-counter-direction-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-loop-counter-direction-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-loop-counter-direction-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1

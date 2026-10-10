@@ -1,0 +1,68 @@
+member,line_in_preview,record,key,value
+original-report.md,4,observation,text,"`001808Z`: **13,851 compiled / 2,813 own-body admitted / 2,605 closure-complete**"
+original-report.md,5,observation,text,"of 20,965. Compared with `212020Z`: -42 compiled, -16 admitted (37 gained,"
+original-report.md,8,observation,text,| Rule | Functions newly admitted | Differential test |
+original-report.md,10,observation,text,"| Preserve complete-record copy ABI before address lowering | **1 restored in scoped stock KVM:** `copy_irq_alloc_info`, WK ready-checkpoint store regression. Frozen body rejects at instruction 22; corrected body admits (`processed 36 insns`). **Full WK delta pending.** Rebuild preparation and packet consumers. | **512/512** actual canonical-body outputs match separate four-vCPU native/BPF guests: copy and NULL-source clearing, all 72 bytes, source unchanged. No new write authority or memory representation. |"
+original-report.md,11,observation,text,"| Call-scoped lifetimes for compiler-owned scalar packets | **Pending WK.** Restores compilation: `show_stat` (33 packets, **384-byte** stack) and `event_trace_init_fields` (11, **80-byte**, 221 instructions). `perf_event_ksymbol` and `bpf_is_state_visited` still fail stack limits; follow-ups ended. | **256/256** generic mixed-width, sequential/nested-call outputs match separate four-vCPU native/BPF KVM; old pass fails the stack limit. Original-body execution unmeasured. |"
+original-report.md,12,observation,text,| Typed-object memory model | **0; candidate rejected as unsafe.** Allowed pointer field also admits scalar `7`; no new write/provenance contracts or current-task-only binding. | **64/64** valid `device_is_bound` outputs and **5/5** current-task KOperation + original inlined `task_prio` outputs match separate guests. Writes load-only; global BTF ambiguity remains open. [Combined verdicts](../../docs/idioms/kernel-writes.md). |
+original-report.md,13,observation,text,"| Retire per-variable CPU arrays; keep original Linux layout | **0 new functions; blocked.** Stock rejects the whole-DATASEC producer BTF. Removed the dormant array-selection analysis; no substitute representation. | Seven host controls pass **1,436 checks**; both compiler consumers build. No end-state execution claim. [Rule/control](../../docs/idioms/per-cpu-pointers.md). |"
+original-report.md,14,observation,text,"| Existing frame-address lowering with matching L1 descriptors | **Pending WK.** Clean kernel pin `c8da94d59`, canonical configuration, image #32. Three affected core bodies compile; 104 RETURNADDR rows are candidates, not predicted admissions. | Four-vCPU KVM: two scalar observations admitted/executed; two dereferences rejected (`invalid mem access 'scalar'`). JIT contains each MOV. No source-PC differential claim. |"
+original-report.md,23,observation,text,"(`map_lsapic_id`, instruction 17, **`R0 !read_ok`** recovered from the cached"
+original-report.md,26,observation,text,"These are verdict scopes, not per-rule attribution. CPU losses need sound"
+original-report.md,31,observation,text,WK's diagnostic parser omitted `!read_ok`; its fix passes **49 host report
+original-report.md,35,observation,text,"106 opcode failures: 104 RETURNADDR (`opcode: 22`) lack canonical descriptors; two also fail ABI. WK needs fresh compilation with `--kernel-build /workspaces/repository/.build/u-endstate-kernel`. Frozen passes/matching BTF emit `stop_one_cpu`, `__kmalloc_cache_noprof`, `__kmalloc_cache_node_noprof`. No native replacement, new representation, full run, loop probe or narrow memory contract."
+original-report.md,55,observation,text,[Packet replay](replay-packet-lifetimes.py) changes one frozen pass.
+current-report.md,4,observation,text,"`001808Z`: **13,851 compiled / 2,813 own-body admitted / 2,605 closure-complete**"
+current-report.md,5,observation,text,"of 20,965. Compared with `212020Z`: -42 compiled, -16 admitted (37 gained,"
+current-report.md,8,observation,text,| Rule | Functions newly admitted | Differential test |
+current-report.md,10,observation,text,"| Preserve complete-record copy ABI before address lowering | **1 restored in scoped stock KVM:** `copy_irq_alloc_info`, WK ready-checkpoint store regression. Frozen body rejects at instruction 22; corrected body admits (`processed 36 insns`). **Full WK delta pending.** Rebuild preparation and packet consumers. | **512/512** actual canonical-body outputs match separate four-vCPU native/BPF guests: copy and NULL-source clearing, all 72 bytes, source unchanged. No new write authority or memory representation. |"
+current-report.md,11,observation,text,"| Call-scoped lifetimes for compiler-owned scalar packets | **Pending WK.** Restores compilation: `show_stat` (33 packets, **384-byte** stack) and `event_trace_init_fields` (11, **80-byte**, 221 instructions). `perf_event_ksymbol` and `bpf_is_state_visited` still fail stack limits; follow-ups ended. | **256/256** generic mixed-width, sequential/nested-call outputs match separate four-vCPU native/BPF KVM; old pass fails the stack limit. Original-body execution unmeasured. |"
+current-report.md,12,observation,text,| Typed-object memory model | **0; candidate rejected as unsafe.** Allowed pointer field also admits scalar `7`; no new write/provenance contracts or current-task-only binding. | **64/64** valid `device_is_bound` outputs and **5/5** current-task KOperation + original inlined `task_prio` outputs match separate guests. Writes load-only; global BTF ambiguity remains open. [Combined verdicts](../../docs/idioms/kernel-writes.md). |
+current-report.md,13,observation,text,"| Retire per-variable CPU arrays; keep original Linux layout | **0 new functions; blocked.** Stock rejects the whole-DATASEC producer BTF. Removed the dormant array-selection analysis; no substitute representation. | Seven host controls pass **1,436 checks**; both compiler consumers build. No end-state execution claim. [Rule/control](../../docs/idioms/per-cpu-pointers.md). |"
+current-report.md,14,observation,text,"| Existing frame-address lowering with matching L1 descriptors | **Pending WK.** Clean kernel pin `c8da94d59`, canonical configuration, image #32. Three affected core bodies compile; 104 RETURNADDR rows are candidates, not predicted admissions. | Four-vCPU KVM: two scalar observations admitted/executed; two dereferences rejected (`invalid mem access 'scalar'`). JIT contains each MOV. No source-PC differential claim. |"
+current-report.md,18,observation,text,"Fourteen earlier bodies restored. Completed [53 losses](wk-001808-losses.csv), from WK per-function rows/delta: eight GS compile failures, 13 offset rejections, three scalar-pointer rejections, copy store loss above, one `map_lsapic_id` return-register stop (instruction 17, cached **R0 !read_ok**), 27 bodies unmeasured after entry/earlier limits. Not rule attribution; CPU memory remains unresolved, arrays alter addresses. Round predates copy/packet fixes; their next admission pending. Copy ABI repair must precede memcpy expansion."
+current-report.md,20,observation,text,"Parser omitted !read_ok; fix: 49 host tests, no admission change. CSV retains empty/recovered messages. Of 106 opcode failures, 104 RETURNADDR (`opcode: 22`) lack descriptors; two also fail ABI. WK needs fresh compilation with `--kernel-build /workspaces/repository/.build/u-endstate-kernel`; frozen passes/BTF emit `stop_one_cpu`, `__kmalloc_cache_noprof`, `__kmalloc_cache_node_noprof`. No representation/native substitute/full run."
+references.txt,7,observation,text,"docs/lessons/module-packet-count-versus-frame.md:7:On 2026-10-10 [98c9234e](https://github.com/eunomia-bpf/ebpfos/commit/98c9234e) retained a negative replay of `bpf_is_state_visited` using WK's frozen `001808Z` recipe. Fifteen packet sites spanned nine functions. Both the old and corrected packet plugins still failed the root's stack limit; no object was emitted or loaded. Evidence: `results/u-packet-state-replay-20261010.tar.gz`, retained `summary.json`, and the [frozen U table](https://github.com/eunomia-bpf/ebpfos/blob/98c9234e/experiments/u-imports/STATUS.md)."
+references.txt,9,observation,text,"docs/lessons/scalar-argument-packet-lifetimes.md:7:On 2026-10-10 [5c2a8c44](https://github.com/eunomia-bpf/ebpfos/commit/5c2a8c44) replayed WK's frozen `001808Z` recipe for `show_stat`. Two exact-trip unrolls produced 33 scalar packets, each allocated at entry and retained until exit. Call-scoped LLVM lifetime markers restored emission, with maximum stack offset 384 bytes. The existing ABI suite passed. A 24-call/nested-call control that the old pass failed to emit matched 256 separate native/eBPF four-vCPU KVM results after the correction. Original `show_stat` admission and execution remained unmeasured. Evidence: [U report](../../experiments/u-imports/STATUS.md), `results/u-packet-lifetimes-20261010.tar.gz`, retained `summary.json`, and the commit's C++ packet pass and tests."
+references.txt,10,observation,text,"docs/lessons/separate-extractions-duplicate-state.md:9:Failed and corrected commands are in `results/u-percpu-retirement-20261010.tar.gz`; [the frozen U report](https://github.com/eunomia-bpf/ebpfos/blob/f187c14e/experiments/u-imports/STATUS.md) records seven host controls/1,436 checks and builds of both compiler consumers for the overall retirement step. Those totals do not establish stock admission, per-CPU section-base production or execution of these extracted functions. This lane did not rerun the control."
+checks.json,0,json,original_path,experiments/u-imports/STATUS.md
+checks.json,0,json,history_path,docs/history/2026-10-10-u-imports-rounds.md
+checks.json,0,json,original_sha256,77f6d905ab5840ef0adedb3a908378bc3aa1980aa5ac474388a2e1c1495ed682
+checks.json,0,json,original_words,651
+checks.json,0,json,current_words,491
+checks.json,0,json,full_original_retained,true
+checks.json,0,json,rule_table_row_count_unchanged,true
+checks.json,0,json,new_compiler_runs,0
+checks.json,0,json,new_kvm_runs,0
+cleanup-counts.csv,0,json,rows,5
+cleanup-counts.csv,0,json,columns.length,2
+cleanup-counts.csv,0,json,columns[0],metric
+cleanup-counts.csv,0,json,columns[1],value
+cleanup-counts.csv,0,json,malformed_rows,0
+cleanup-counts.csv,0,json,header_recognized,true
+cleanup-counts.csv,0,json,preface.length,0
+cleanup-counts.csv,0,json,schema_known,true
+cleanup-counts.csv,0,json,schema_source,named header
+cleanup-counts.csv,0,json,outcomes.length,0
+cleanup-counts.csv,0,json,small_rows.length,5
+cleanup-counts.csv,0,json,small_rows[0].length,2
+cleanup-counts.csv,0,json,small_rows[0][0],original_words
+cleanup-counts.csv,0,json,small_rows[0][1],651
+cleanup-counts.csv,0,json,small_rows[1].length,2
+cleanup-counts.csv,0,json,small_rows[1][0],current_words
+cleanup-counts.csv,0,json,small_rows[1][1],491
+cleanup-counts.csv,0,json,small_rows[2].length,2
+cleanup-counts.csv,0,json,small_rows[2][0],new_compiler_runs
+cleanup-counts.csv,0,json,small_rows[2][1],0
+cleanup-counts.csv,0,json,small_rows[3].length,2
+cleanup-counts.csv,0,json,small_rows[3][0],new_kvm_runs
+cleanup-counts.csv,0,json,small_rows[3][1],0
+cleanup-counts.csv,0,json,small_rows[4].length,2
+cleanup-counts.csv,0,json,small_rows[4][0],original_table_rows
+cleanup-counts.csv,0,json,small_rows[4][1],7
+docs-cleanup-u-completed-loss-scope-report-20261010.tar.gz:artifact-counts,0,json,regular_files,5
+docs-cleanup-u-completed-loss-scope-report-20261010.tar.gz:artifact-counts,0,json,member_bytes,13928
+docs-cleanup-u-completed-loss-scope-report-20261010.tar.gz:artifact-counts,0,json,extensions..md,2
+docs-cleanup-u-completed-loss-scope-report-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-u-completed-loss-scope-report-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-u-completed-loss-scope-report-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1

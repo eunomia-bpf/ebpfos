@@ -1,0 +1,227 @@
+member,line_in_preview,record,key,value
+lessons-bootstrap-and-dispatch-review-20261010/check-document-scope.json.gz,0,json,publication_source,8020918deee2696aef27ccbf05a5c541f4b3efdf
+lessons-bootstrap-and-dispatch-review-20261010/historical-availability.json.gz,0,json,removed_source_files.length,0
+lessons-bootstrap-and-dispatch-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live.length,4
+lessons-bootstrap-and-dispatch-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[0],docs/lessons/optional-junit-file-attribute.md
+lessons-bootstrap-and-dispatch-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[1],docs/lessons/dmtcp-shared-result-mapping.md
+lessons-bootstrap-and-dispatch-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[2],docs/lessons/spindle-write-only-fixtures.md
+lessons-bootstrap-and-dispatch-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[3],docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-bootstrap-and-dispatch-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/optional-junit-file-attribute.md,4d1587c8c8714512475436f8c9fa02c3df0bee12^:docs/lessons/optional-junit-file-attribute.md
+lessons-bootstrap-and-dispatch-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-shared-result-mapping.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-shared-result-mapping.md
+lessons-bootstrap-and-dispatch-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/spindle-write-only-fixtures.md,8b241233b66cb4aba184a1704431b61472028e71^:docs/lessons/spindle-write-only-fixtures.md
+lessons-bootstrap-and-dispatch-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-internal-plugin-activation.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-bootstrap-and-dispatch-review-20261010/historical-availability.json.gz,0,json,document_targets_unavailable_live.length,0
+lessons-bootstrap-and-dispatch-review-20261010/checks.log.gz,7,repeated_observation,occurrences,2
+lessons-bootstrap-and-dispatch-review-20261010/checks.log.gz,7,repeated_observation,last_source_line,9
+lessons-bootstrap-and-dispatch-review-20261010/checks.log.gz,5,observation,text,"AssertionError: [('docs/history/2026-10-10-lessons-bootstrap-and-dispatch-followup.md', '2026-10-10-lessons-bootstrap-and-dispatch-followup.csv', 'missing current and historical target')]"
+lessons-bootstrap-and-dispatch-review-20261010/checks.log.gz,7,observation,text,"PASS: reviewed structures/date/evidence, current index summaries/uniqueness/surviving-source membership, current document links/anchors and historical Git targets for later removed documents. Removed paths are not claimed available in the live tree. Documentation checks only; no product or guest execution."
+lessons-bootstrap-and-dispatch-review-20261010/publication-index-check.json.gz,0,json,publication_source,8020918deee2696aef27ccbf05a5c541f4b3efdf
+lessons-bootstrap-and-dispatch-review-20261010/publication-index-check.json.gz,0,json,initial_missing.length,2
+lessons-bootstrap-and-dispatch-review-20261010/publication-index-check.json.gz,0,json,initial_missing[0],docs/lessons/px1-mapping-move-owners.md
+lessons-bootstrap-and-dispatch-review-20261010/publication-index-check.json.gz,0,json,initial_missing[1],docs/lessons/px2-bpf-dispatch-hint-target-mismatch.md
+lessons-bootstrap-and-dispatch-review-20261010/publication-index-check.json.gz,0,json,initial_duplicates,0
+lessons-bootstrap-and-dispatch-review-20261010/publication-index-check.json.gz,0,json,remaining_missing.length,0
+lessons-bootstrap-and-dispatch-review-20261010/publication-index-check.json.gz,0,json,duplicates,0
+lessons-bootstrap-and-dispatch-review-20261010/publication-index-check.json.gz,0,json,manual_source_omission_repairs,3
+lessons-bootstrap-and-dispatch-review-20261010/publication-index-check.json.gz,0,json,manual_later_repairs,2
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,summary.source,c8dff9d06b2e43b379c5ba37e223925eab1ee96c
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,summary.base,83dbaf1fa3e0387dec62838099654b89d62fba5a
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,45
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,6201
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,3143
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,summary.history_files,14035
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,2980
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,8224837175
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,422
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,records.length,14067
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,chronology.length,6201
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,45
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],d6524917868a514eb7ba68919ffff8d79937e957 2026-10-10 docs(data): record cleanup of 16 published raw entries
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],9a6e443a88976d5681755248355a474cdfbc83d5 2026-10-10 proto: measure native Boolean dispatch probability hint
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],68cd272132200cd430ff55d1dc75791155b7ddaa 2026-10-10 docs: record published known-target and minmax raw retirement
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],870da48775be24c7d76be72b66ff41bdd05b4619 2026-10-10 docs: audit sentinel result liveness and shared caller extents
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],0478ed9f6d2516931425641f87e2ceeefdb214c7 2026-10-10 docs: index recovered known-target and minmax evidence retirement
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],114dcb80e23df0d078256efd861e9ec99f6de482 2026-10-10 docs: condense newly aged SC archive-audit record
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],411eab702c7e13a33aa7aec56d18bf89b33881e5 2026-10-10 docs: record published SC call-effects audit raw retirement
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],9b79086cce86b2b16309bf8d7037f3bc73a1c07b 2026-10-10 docs: index newly aged SC audit-file retirement
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],4cf5589ed0356b99c955ccd77de3675fb0c92468 2026-10-10 docs: distinguish address type diagnostics from Linux arithmetic
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],d440f01ceea6bc79560aa6cb7e23c3050e400c3b 2026-10-10 docs: update approved memory model and retain source-width regression evidence
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],c2ce521e4e558331041e7105d0451f7ada7271ce 2026-10-10 docs: retain early matching-BTF and native veth dependency evidence
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],b56fc456519fdcf4a1c2e073960cf5e268f5a6bc 2026-10-10 docs: record complete October module report review
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],7f4ad51398bdc51e913287c9e557b130684fbaba 2026-10-10 proto: measure inherited mapping lifetime across exec outcomes
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],48f33d0ca82d2e8096a6342d461d86e9803546a2 2026-10-10 docs: retire published late MC and memory-control raw archives
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],dc77a94878174311082eb0a6c599ef10f5d24989 2026-10-10 docs: index aged MC and memory-control archive retirement
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],61cbbc809f0d9929fbab070678cd189c1d109b36 2026-10-10 docs: checkpoint September sentinel and address history audit
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],37834a89066e1dca08693eddda716d9bb4d82e73 2026-10-10 docs: record M2 retirement and newly aged data audit
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],1d485f538362e842857343f1b9c3bb9cbae16068 2026-10-10 docs: complete mapping and inherited fault ownership lessons
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],3a3ba8755ab3aa98e161015f040107428cad04e8 2026-10-10 docs: distinguish assembly inventory omissions from class corrections
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],d09d06328b16a9d5653aba4178776a5101116092 2026-10-10 docs: complete hint-loss control and separate LLVM attribute build failure
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],04974be37b6f6689771fbcbebed19ba22e409b28 2026-10-10 docs: record complete October assembly report review
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],f703ac659c47865ab25765aef5265185e8603b5d 2026-10-10 docs: separate incremental stock work from changed object scope
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],51d4eca1c49830151b6004f9f336d3e67f435842 2026-10-10 WK: reuse saturated stock logs as explicit limited measurements
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],643720bf693fa80247bbe9306f3a5fea420e3632 2026-10-10 docs: distinguish spill facts from nullable caller arguments
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],1a39a428147695f91d7f9fe1d4204adbaa68c653 2026-10-10 docs(data): recover saved capacity and default JSON fields
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],995a47064a078a96dde4b0ea3541e6ad0a66d684 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],d030635410bcf5d4e863416c5d29a7a063c530f9 2026-10-10 docs(data): retire published capacity and default archives
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],2630e604e622071d7774fdbaf9f8114a12459702 2026-10-10 docs(data): record cleanup of 6 published raw entries
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],fd4c1ad3f3e69b1882b88cc1052d2899026d252e 2026-10-10 docs(data): recognize canonical field declaration output directory
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],610949c6e8a48622ecee8b70778b3ef68574ebe6 2026-10-10 docs(data): index capacity and default extracts and retirement
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],f95cf0f36f01f399bd6176d87397f7bc434497cd 2026-10-10 docs: retain planner weight ties and unmatched field trace observations
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],1c96c56c75b286f848dfd953dde86d7a1cdf3462 2026-10-10 WK: retire published limited-verdict control payloads
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],7cde30780b7143cbeb3f8f9a041c504b574cc193 2026-10-10 proto: measure BPF Boolean dispatch code and proof work
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],4f71f2edb5da292b4c6b06c95ae9898aca1f86d2 2026-10-10 proto: measure verifier clock prerequisites during bootstrap
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],b1d2338d6f35f342e8e980e9f3cd08f7c08aa687 2026-10-10 docs: distinguish local planner cuts from registered implementation closures
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],1d4e5ba684c8fb362cb2d7db2e75582335319b9b 2026-10-10 docs(data): recover embedding and load-export snapshot fields
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],974f11823162fd702c52dd9ab13bfd1d8de9030f 2026-10-10 docs: record backward copy cursor alignment defect
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],b61755db477d47a6e6370a5ba95f7d181d3bdb6b 2026-10-10 docs(data): record embedding and load-export raw retirement
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],5bdfbde1d8a3ad3d3c93015887517af1c519819e 2026-10-10 docs(data): index embedding and load-export extracts and retirement
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],593c0149acd90ae20b94b52595a4138a24cb6e74 2026-10-10 docs: publish typed-store mapping and incremental scope review
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],77a70e3da1ec98730f21c23a92cee9afd1eb1936 2026-10-10 docs: record complete October planner report review
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],ec559d5488e59497c3489753c831ae9bd49a8d98 2026-10-10 proto: measure file ownership through mapping splits
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],75b88756b2baa9a30f44988e750a50d308b99a40 2026-10-10 docs: link memory and mapping review while preserving current lane rows
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],ae3626f24fcbfbdfd75ccc59d90cd0c9ea4560c6 2026-10-10 docs: separate recovered source from withdrawn verifier claims
+lessons-bootstrap-and-dispatch-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],c8dff9d06b2e43b379c5ba37e223925eab1ee96c 2026-10-10 docs(data): recover local/per-CPU JSON and correct inventory scope
+lessons-bootstrap-and-dispatch-review-20261010/delta-commits.txt.gz,31,observation,text,docs: audit sentinel result liveness and shared caller extents
+lessons-bootstrap-and-dispatch-review-20261010/delta-commits.txt.gz,255,observation,text,WK: retire published limited-verdict control payloads
+lessons-bootstrap-and-dispatch-review-20261010:artifact-counts,0,json,regular_files,6
+lessons-bootstrap-and-dispatch-review-20261010:artifact-counts,0,json,member_bytes,772133
+lessons-bootstrap-and-dispatch-review-20261010:artifact-counts,0,json,extensions..gz,6

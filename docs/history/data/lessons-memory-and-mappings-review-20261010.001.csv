@@ -1,0 +1,239 @@
+member,line_in_preview,record,key,value
+lessons-memory-and-mappings-review-20261010/check-document-scope.json.gz,0,json,publication_source,51d4eca1c49830151b6004f9f336d3e67f435842
+lessons-memory-and-mappings-review-20261010/historical-availability.json.gz,0,json,removed_source_files.length,0
+lessons-memory-and-mappings-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live.length,4
+lessons-memory-and-mappings-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[0],docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-memory-and-mappings-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[1],docs/lessons/dmtcp-shared-result-mapping.md
+lessons-memory-and-mappings-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[2],docs/lessons/spindle-write-only-fixtures.md
+lessons-memory-and-mappings-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[3],docs/lessons/optional-junit-file-attribute.md
+lessons-memory-and-mappings-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-internal-plugin-activation.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-memory-and-mappings-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-shared-result-mapping.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-shared-result-mapping.md
+lessons-memory-and-mappings-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/spindle-write-only-fixtures.md,8b241233b66cb4aba184a1704431b61472028e71^:docs/lessons/spindle-write-only-fixtures.md
+lessons-memory-and-mappings-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/optional-junit-file-attribute.md,4d1587c8c8714512475436f8c9fa02c3df0bee12^:docs/lessons/optional-junit-file-attribute.md
+lessons-memory-and-mappings-review-20261010/historical-availability.json.gz,0,json,document_targets_unavailable_live.length,0
+lessons-memory-and-mappings-review-20261010/checks.log.gz,3,repeated_observation,occurrences,2
+lessons-memory-and-mappings-review-20261010/checks.log.gz,3,repeated_observation,last_source_line,6
+lessons-memory-and-mappings-review-20261010/checks.log.gz,3,observation,text,"PASS: reviewed structures/date/evidence, current index summaries/uniqueness/surviving-source membership, current document links/anchors and historical Git targets for later removed documents. Removed paths are not claimed available in the live tree. Documentation checks only; no product or guest execution."
+lessons-memory-and-mappings-review-20261010/publication-index-check.json.gz,0,json,publication_source,51d4eca1c49830151b6004f9f336d3e67f435842
+lessons-memory-and-mappings-review-20261010/publication-index-check.json.gz,0,json,initial_missing.length,2
+lessons-memory-and-mappings-review-20261010/publication-index-check.json.gz,0,json,initial_missing[0],docs/lessons/px1-scm-rights-cycle-mapping-exec.md
+lessons-memory-and-mappings-review-20261010/publication-index-check.json.gz,0,json,initial_missing[1],docs/lessons/px2-native-boolean-dispatch-hint.md
+lessons-memory-and-mappings-review-20261010/publication-index-check.json.gz,0,json,duplicates,0
+lessons-memory-and-mappings-review-20261010/publication-index-check.json.gz,0,json,remaining_missing.length,0
+lessons-memory-and-mappings-review-20261010/publication-index-check.json.gz,0,json,manual_later_repairs,2
+lessons-memory-and-mappings-review-20261010/publication-index-check.json.gz,0,json,manual_source_omission_repairs,1
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,summary.source,83dbaf1fa3e0387dec62838099654b89d62fba5a
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,summary.base,fb0a629d3c0c3b42d1509d0285461f4ad7925518
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,61
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,6156
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,3098
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,summary.history_files,14076
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,2978
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,1
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,8271620737
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,3001
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,records.length,14108
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,chronology.length,6156
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,61
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],"84d7786fcd7a4180c8c558034b4069d5f6130988 2026-10-10 design: memory model (b), one generic upstreamable typed-pointer-store rule"
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],5c26b78332f66f4a31a6c51aefe30c5b4b4ad35c 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],9058a24d885d7c0d094d1cd09d06124f6321fee0 2026-10-10 docs(data): index preparation log recovery and retirement
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],c3b14ee8ce295fdd9dd6ab2904cbfbc43290d9a2 2026-10-10 docs(data): record cleanup of 20 published raw entries
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],53960f5f4f3a172abac05bddfa0a726915863f9a 2026-10-10 docs(data): record cleanup of 12 published raw entries
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],b2b80e72a47b6633079b95f2d52d9668eb34621e 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],43679c1e01b4293d86546652f22a3b86611482b3 2026-10-10 docs(data): record cleanup of 20 published raw entries
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],0b2524d4e1784d1fe46cbbaaa53fd3403345e525 2026-10-10 docs(data): record cleanup of 12 published raw entries
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],b1d298f88f8b129c1fd84d2210f139289513f01b 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],29e7bacc367ff385bdad2c056976b86feb557496 2026-10-10 docs: record M2 preparation log recovery and cleanup
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],0e8cb6c44670b973810ef35f2da59c712fa5fc87 2026-10-10 docs(data): record cleanup of 20 published raw entries
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],5fca9ddde81043a629d3a4cee2d8590c8bc3c502 2026-10-10 docs(data): record cleanup of 13 published raw entries
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],5d089a61fa863ef147d5262a634c893317c9dc34 2026-10-10 docs: distinguish scoped source pilots from idiom-family proof
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],be0cbb1df6acb192536cf505692e7603385c16d0 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],5994468414c55ba2e0f2ce3a3efbaaeefbe7e259 2026-10-10 docs(data): record cleanup of 20 published raw entries
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],0b2556557dee26032cf959eab912b7356aea4302 2026-10-10 docs(data): record cleanup of 3 published raw entries
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],9da0fe8451e485c868c0ce1ee7ab7a19739f92d6 2026-10-10 docs: separate immediate port operands from source register state
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],9ee028998179c9ac92b73f94d5aa5dde4b9348e8 2026-10-10 docs: retain census denominator and immediate-callee scope limits
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],8949bc51d42d65624255ea3603dab8ba5b7933eb 2026-10-10 docs: explain source atomic alignment across fields and control flow
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],619c6f5a1d201699e0d16d374b7f2a7d33f4ae8d 2026-10-10 docs: distinguish disabled IRQ flags from interrupt copy semantics
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],6f6937df5c69c455406fe35261b306aee3635145 2026-10-10 U: start approved typed-store control and remove stale hold
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],e05343a422deaa4947dc4372287d2c44c5be039a 2026-10-10 proto: retain mapped reader methods after socket cycle collection
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],26bbe8699a07821b6c838d7906beebe7c2bbbb8c 2026-10-10 docs: separate missing source constructors from slab freelist corruption
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],ce3a6356e99edc6b75f7e69dbf0a3d2a9dc64a51 2026-10-10 docs: complete retained and sleeping reader ownership lessons
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],6b6543cce16cc0db560fa8c5e0297f7b637848e8 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],cdcc91f863d4e73b1e255513c36ea4b47b72a305 2026-10-10 docs: complete multiple entered users and host name collision
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],83d9f147993c517a0a56a4089756299b1303c7ce 2026-10-10 docs: complete whole-version M2 census reading audit
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],e710753dc8f3b37b1b1720447350b17c0e119474 2026-10-10 docs(data): record cleanup of 8 published raw entries
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],1d4b0612b0c659cd0c2366d53df12a3435fd8005 2026-10-10 docs: record later worker survival without compiler delivery
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],59d680b016a017224ed72bef2214cd5571540cdf 2026-10-10 docs: repair allocation link and refresh September lesson index
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],6078db7b75db41fddbe2f4f26fcd0503a455b825 2026-10-10 docs: recover saved borrow and clone round JSON fields
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],f473d64d8c21d2c520f2ccaa5df37123c05866ac 2026-10-10 docs: record published borrow and clone raw retirement
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],15d4d3643a5851fcc23d2484314ebb80ca0f8cc6 2026-10-10 proto: measure native numeric-switch probability hint loss
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],17a1677b8accb9dd787c2d827b97989f5b8ea7e1 2026-10-10 docs: checkpoint September alignment and constructor history audit
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],6d692b57fd4e3018d9230029e94e66559e4a5b83 2026-10-10 docs: index recovered borrow and clone evidence retirement
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],1dad7bea9d049346426ebfd65376ff095c1cc49b 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],a205f55c30208601eab32aabb4d119f9aec8f7f7 2026-10-10 docs: record M2 snapshot retirement and age audit
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],2d8aa0caccb2617bb10c3fe8ea8869d31d47342e 2026-10-10 docs(data): record cleanup of 20 published raw entries
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],878047e25fde4edd80150071220cb1626654f0ee 2026-10-10 docs: complete dispatch history frequency and path lessons
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],7271287100946a4785fa82782fd8de02808d20a2 2026-10-10 docs: record interrupted V input and selected-object consumers
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],6acd31b09452e6ac5059499762fe24e372170162 2026-10-10 docs: retain V map-census correction and pointer reload limits
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],3aa53b3addc46efd804efef3668fc21c1b3279de 2026-10-10 V: preserve bounded narrow indices with source-width argument loads
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],774348bffad85c9ef4cb2973d8f6578130afd54a 2026-10-10 docs: retire published SC archive-audit raw files
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],486992069ecc42ec18e0788e73f273546828bd8e 2026-10-10 docs: index SC audit-file raw retirement
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],8fb6c9ed35d8e079dd71894d06992133a7964906 2026-10-10 docs: record unproved source ceiling in September slab lowering
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],ec7f366a24178e5015a4336c59cde04a0bd62f29 2026-10-10 docs: complete whole-version V report reading audit
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],6786de7de2ac10320c3f8bc0ebd9c84588ec61e4 2026-10-10 docs: separate fixture label replacement from timing evidence
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],7cd12986c840a3964b61c59166d70f1f768a16e1 2026-10-10 docs: connect image bindings callback uses and named admissions
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],8259d5bd58859c9d032c8a63d67ee021fa730d99 2026-10-10 WK: publish completed incremental timing with frozen-plugin and cache-miss scope
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],f950874fd253249140b67a0bd7aabe93b9e2a703 2026-10-10 docs: condense SC archive-audit records to their saved scope
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],c77fc7656cdfce49b3ca8578b675549f39375eeb 2026-10-10 docs: recover saved copy and renamed-layout round JSON fields
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],aeb10991a44b2ae743c0c5c6602b7882166c5f3a 2026-10-10 docs: distinguish runtime map relocation and arena cast authority
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],030562bd9b16b892af6f004ee988ebea85dd446e 2026-10-10 docs: record published copy and renamed-layout raw retirement
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],e87cd7ff7d9bea90a22bf1c5988be1431610adf7 2026-10-10 docs: index copy and renamed-layout evidence retirement
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],b2d1d5346418e9a6b5c935663c634eded462fd0d 2026-10-10 proto: measure reader mapping inherited across fork
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],d618258a152036d84b129a63d738b7c6a5ffda05 2026-10-10 docs: record M2 raw retirement and current age audit
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],859de728ba954a160106f6baa3ebd900fd77e3f0 2026-10-10 docs: checkpoint September source bounds and stored pointer audit
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],90009b17b9a0bda12ac2d96c067a204feeefc89c 2026-10-10 docs: publish ports entered-call and dispatch review evidence
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[58],d214c61a06448e1ad8df307a3d9412a6d526cf44 2026-10-10 docs: link ports and entered-call review without replacing lane entries
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[59],aa2128ea4a557c9f6eb2155172b181384be351e9 2026-10-10 docs: recover saved known-target and minmax JSON fields
+lessons-memory-and-mappings-review-20261010/source-inventory.json.gz,0,json,delta_chronology[60],83dbaf1fa3e0387dec62838099654b89d62fba5a 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-memory-and-mappings-review-20261010:artifact-counts,0,json,regular_files,6
+lessons-memory-and-mappings-review-20261010:artifact-counts,0,json,member_bytes,771830
+lessons-memory-and-mappings-review-20261010:artifact-counts,0,json,extensions..gz,6

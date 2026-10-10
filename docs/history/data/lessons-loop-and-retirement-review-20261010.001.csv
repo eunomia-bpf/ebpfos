@@ -1,0 +1,244 @@
+member,line_in_preview,record,key,value
+lessons-loop-and-retirement-review-20261010/checks.log.gz,2,observation,text,"PASS: structure/date/evidence, summaries/uniqueness/source membership, local document links/anchors and historical Git citations. Documentation checks only; no product or guest execution."
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,summary.source,a95e05cb298b93eea513b8c46f7f3c98966eb8cd
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,summary.base,3c5d7dbb8712066aee23a73cd742107c9c138063
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,91
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,5248
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,2190
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,summary.history_files,2880
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,1052
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,44
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,918516117
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,4192
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,records.length,2912
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs.length,44
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,23803
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23652
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,22789
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22050
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,21301
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,17026
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,15317
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,12274
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12090
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,9466
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,23162
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,21305
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,20406
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20138
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,19864
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19861
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19064
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,17998
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17866
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17865
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17756
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17126
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,15895
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,14945
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14233
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,12795
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12879
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,14369
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,12575
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,11736
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11737
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,10587
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10065
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,9552
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,4866
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4547
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4296
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,0
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,false
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,8720
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8522
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,6180
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6157
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,5823
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5807
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,chronology.length,5248
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,91
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],cf2a02b8d51221682a143892897826d9d3def02b 2026-10-10 proto: measure widening of upward byte counters
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],7f4d2eea298c54200466b236356bb5fda4a080c1 2026-10-10 lessons: retain member paths and distinguish load from composition setup
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],"31a467b9685feff773c1d30a008323c7b8677005 2026-10-10 docs: continue pre-October review of locally-valid-reads-without-global-history, clear-scope-coupled-independent-tests, trace-window-wider-than-kernel-operation"
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],f128128888f35c984e12b571824b73da63293191 2026-10-10 WK: retain interrupted replay timing and queue a fresh comparison
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],"1ffe4976dc3dfa7c7b0939350980323e785cfe2a 2026-10-10 docs: continue pre-October review of resource-window-included-observer-work, successful-tests-with-incomplete-cleanup, rcu-entry-versus-completed-pathwalk"
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],d4e298957ab6b88ef10a35953854e293231adb35 2026-10-10 lessons: retain independent argument facts and actual inlined source views
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],e05289ad256ea4b7a03aba242ad95a3b40a447be 2026-10-10 docs: separate scoped extraction from compilation-unit design
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],4bc79307e6034b30eb9ee1230d11dc78eb781546 2026-10-10 docs: condense wk-cache-recovery-report and preserve full rule table
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],"4cfab196e791a4eae76e924a8a7a037df7174378 2026-10-10 docs: continue pre-October review of default-read-only-workload-mount, explanatory-notation-as-log-syntax"
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],271d441754c98cae2c6766b73c50c4b411c984b4 2026-10-10 docs: extend existing lessons with pre-October evidence
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],a9afd3f9fb5c85cecbc4f0aa6e72e75d145daf27 2026-10-10 docs: complete paired counter width and failed byte narrowing lessons
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],88683c581d52d246adf250eabd3ee98d43fd1233 2026-10-10 docs: complete checked-index and hard-interrupt recovery lessons
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],dcc9204f7e6bb4f8193eaab5e969d2ff45ca28dc 2026-10-10 WK: publish cache recovery and interrupted trial data before cleanup
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],62a7355f97e42c55a3a882dbfa9407ccc9d7cd8d 2026-10-10 lessons: preserve guest startup and partial admission lifetimes
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],740315bda5e4f2cf4e7a67c9abfc9206574c51ee 2026-10-10 proto: measure callback rearm during timer stop
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],dc2df0a4a66c377c3234bbc3b3caa0380985527e 2026-10-10 proto: measure nofault reads inside inherited pagefault scopes
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],a73fa44a53c672ac460a9cc506c1aecce95a8c07 2026-10-10 lessons: validate actual BTF tags and distinguish void from unknown types
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],"e5701d706fe342c4ad36245c145829187caff0c1 2026-10-10 docs: continue pre-October review of slab-slot-geometry-versus-flat-pool, model-excluded-post-rollback-acquisition, dictionary-order-dependent-record-digest"
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],53c7f82280fb00a3dc55429504ab5dc4b7a2f422 2026-10-10 docs: complete entered and periodic callback lifetime lessons
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],3d85ba88f4b1cd74ae73540723d7a19c95940892 2026-10-10 lessons: add raw BTF width and synchronous scratch evidence
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],"1caf05db9afb218a2e33518d7df7378ce5a01f28 2026-10-10 docs: continue pre-October review of llvm-text-ir-version-upgrade, callx-operand-version-encoding, atomic-return-required-bpf-isa-target"
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],3f022ef7ea1ec7f00388c94714a57c0445bcd535 2026-10-10 lessons: preserve complete object and fault contracts across call boundaries
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],9945c8c8bca90b620bd9295aa8adbb6d7f89f487 2026-10-10 docs: retain September load contracts and earlier failure dates
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],ec18016bdc0da2e08bf58961b4586035184b955e 2026-10-10 docs: distinguish fault status from final-value store observations
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],d70a8d18f9cd085bd27b0f470aa1519b2fcc064e 2026-10-10 proto: measure retained byte equality loop admission and proof cost
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],e6e9bff074f045591e90671641a3e39451501d90 2026-10-10 WK: record compacted interrupted trial and active incremental batch
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],"0058099e8896855de808ebf424e27cf45ad07e53 2026-10-10 docs: continue pre-October review of percpu-bootstrap-missing-secondary-cpu-state, fixture-bypassed-production-pass-order, atomic-result-aggregate-layout"
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],b5bc65c6bab23d664ad105540345d725d739b91d 2026-10-10 lessons: retain effect tags and actual data dependency bounds
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],a0ed5150b8d36e483631290ec1b2f18637fc517b 2026-10-10 docs: separate report availability and raw-row enrichment traps
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],"23bc1ee67339d2f6fa061d50ce5907958b83b865 2026-10-10 docs: continue pre-October review of unique-predecessor-walk-missed-dominating-facts, compiler-wrapper-induced-pointer-analysis-opacity, nested-pointer-array-analysis-gap"
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],ddc40ec46f394cc30c812c3f8cc338d3ec2b1d19 2026-10-10 docs: extend existing lessons with pre-October evidence
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],e601e732f0186b419d54baa796448e33f07890aa 2026-10-10 U: verify packet repair against active WK compiler recipe
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],aad18616aefd2aa77c38738d94723f74470036e1 2026-10-10 docs: separate interrupted request lifecycle from damaged cache outputs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],181dfcc68f74d3bdb4652bbc1d8f47f437c5349e 2026-10-10 docs: complete headerless evidence-table lesson
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],4afe679d3baede70cbedc2545ee464d1b42dd60f 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],e24e9b952a2abfe68d6413639d170507ad64b062 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],1abc6a72633503dff94a70bfb7d17cb0d4adfe80 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],112dcd5f29edcfb021fa2971bf981432c4e742a0 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],4ea9cfff1c399345e1543e09d08dd745e055575c 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],60bbea6fad714240f1e96574d15d392f7a039ef5 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],b571efbe2ffc86041d11ab7f9681f777de1d3658 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],3c3b569cd47b7a37a797a5356001d47d2050b066 2026-10-10 V: repair late read-call expansion and physical void return ABI
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],eba81ef1de1784ef23b59f71935a6d9a8aece2f2 2026-10-10 proto: measure byte bound effect on equality loop code and proof work
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],1cfa4b297f842191b85badde70dba69407f8daaf 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],0a72dd280515ff23c068cd09b111886447b98326 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],be7b2bbb347912b3946f97b8d81b0ff75174950d 2026-10-10 SC: withhold code-producer transport candidate without core applicability
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],5f0506098ee27359e032352a85e0ada05c6e12f7 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],b9d68cd26527abeebe3d67fdcf321e45b2631061 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],b1da8ed7a8bf4e634861dabd59ce86db51b53287 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],73fd7e593d7d3a89dc53d100f7d178722de651a3 2026-10-10 lessons: separate host API and retry reporting failures
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],1ba28ba48dbe5ff28ef0da06ba2eca815c502c7b 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],9f5853f9e61dfd34813c3f5ccd820aa6d86524e0 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],e997c38e332abaebac24503af71b65127bbc846d 2026-10-10 proto: measure kernel timer draining and shutdown
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],2a66e3b8c94b48ebfc0c87d12c50b64fb06a0147 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],51919b7beeecff83f22489f2970c273330811661 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],eedf8bed007adcd2f625ada634e72b0b62ece3ae 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],07ece63351b3977c272c82903ee5275516c0bc05 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],085c37eef3165e0bec159ef68b6a98f8b09e99b0 2026-10-10 docs: cite published parameter and inlined-container reports
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[58],dffbe1f1ef18d6c1ff5e478def853c755967d4b8 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[59],f8bce3df19e84995053c4d3c6a3182d73fd4d52d 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[60],869f7750793f6b446e5de67d789d2350f7ebdaf6 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[61],b01909434a941e9219c32f4558faa9a1b2948e35 2026-10-10 proto: compare partial native and BPF nofault copy destinations
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[62],59cd7101bb0d316355faa9d59ca4e3ce86eaa46a 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[63],"1deae5ef6414b3b4f73ea0216d893533edecda01 2026-10-10 docs: continue pre-October review of design-action-set-outran-implemented-abi, missing-writing-entry-baseline, rewrite-erased-semantic-obligations"
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[64],8d79451ae430ab398a7a7305bc26b8fe2a8070b4 2026-10-10 docs: correct marker and field-recovery report revisions
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[65],c416269eac048ed0665b5a8b53ec31e4b52a12f2 2026-10-10 lessons: record native guest prerequisites and overlapping JIT audits
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[66],fbe32ae59b659b264d9d09cfeadf4c85d418c3a3 2026-10-10 lessons: retain cold consumer inputs and actual guest storage roles
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[67],bb18c243956be154bf6fddd6783b753a9703ee29 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[68],762c4bf9b72c8c258acbddfe2500b28274770b33 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[69],dfcd6c21bf78c9260f55339221eb7e6693298cf1 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[70],ca4f41fe066ac5b82bdf632a64474cc492afb903 2026-10-10 WK: publish run analysis and CSV before automatic raw cleanup
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[71],f62f82e7b1b9d179fc99fd0c3069b7c33163824f 2026-10-10 docs: extend existing lessons with pre-October evidence
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[72],"bcc57ae669b9369acd418d8ca881026537a70eb6 2026-10-10 lessons: extend frame, target context and lease failure evidence"
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[73],d626a726eace874036f9f61ef967638ac1d0a1c7 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[74],5e82142b3ec1ed57a3e5959cfc80d4fc7d49a844 2026-10-10 U: present end-state memory model options for operator decision
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[75],c2e5cfe4445527d73e260db95393ef1d30e1a893 2026-10-10 lessons: merge duplicate void alias evidence into source type recovery
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[76],c72c3b2bfa08508b693c8f35e3bb17c45a757a3f 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[77],"d8ccc0da8c3dc27d0aee734ba99e9f835105d910 2026-10-10 docs: continue pre-October review of qemu-exit-ignored-after-success-markers, launch-adapter-outside-source-analysis, missing-comparison-as-performance-evidence"
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[78],ff6f59e75fc27fffc649800b55922c702d6fac98 2026-10-10 MC: preserve native register facts across inline call alternatives
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[79],137cc1bf49bae90eb389ada6e9c2254e443789b3 2026-10-10 proto: measure quartet loop proof work and remainder code cost
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[80],5c6af4ba7956f2347de33341151cf649de870e42 2026-10-10 docs(data): retain compact key observations for 20 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[81],8223a91409319180ba901277e57f0262ba8312ed 2026-10-10 lessons: record global pointer and indirect import boundary omissions
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[82],b85e8b1111efe73d8538c8642b68c7fb3d9d367e 2026-10-10 docs(data): retain compact key observations for 18 runs
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[83],a230ba09f333d9594c3885f6a43156d6fccac066 2026-10-10 lessons: separate incomplete logs and lost experimental controls
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[84],"068f9c151a7bb06a4a12790f7dd3e06610e4629c 2026-10-10 docs: continue pre-October review of undefined-design-shorthand-obscured-behavior, implementation-description-replaced-by-run-workflow, bibliography-metadata-versus-primary-source"
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[85],64cb1c858d9703efe3353f568811de15c8e4d16e 2026-10-10 docs(data): record eight October 7 M2 runs with bounded key extracts
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[86],57768d84e2cc3e09667b97f00957d9914fbec0e5 2026-10-10 docs: publish state and cache lessons review with key data
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[87],fa949c6838bd13ba77643e93594d03b762af7ea5 2026-10-10 docs: record the current-era lessons review boundary
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[88],936c15ad96a0b67ac41d25f5c87e77199b5d0162 2026-10-10 U: record packet compilation in WK active batch
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[89],bdc0671ba70187c9c57d24cd174bcbd77c45298b 2026-10-10 lessons: extend actual ownership and final debug boundary evidence
+lessons-loop-and-retirement-review-20261010/source-inventory.json.gz,0,json,delta_chronology[90],a95e05cb298b93eea513b8c46f7f3c98966eb8cd 2026-10-10 docs(data): index eight reviewed October 7 M2 records
+lessons-loop-and-retirement-review-20261010:artifact-counts,0,json,regular_files,2
+lessons-loop-and-retirement-review-20261010:artifact-counts,0,json,member_bytes,351118
+lessons-loop-and-retirement-review-20261010:artifact-counts,0,json,extensions..gz,2

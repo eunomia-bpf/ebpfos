@@ -1,0 +1,63 @@
+member,line_in_preview,record,key,value
+original-report.md,4,observation,text,"**13,893/20,965 compiled; 2,829 own-body admitted; 2,602 closure-complete**."
+original-report.md,6,observation,text,Its 58 GS losses include eight previously admitted/five closed bodies.
+original-report.md,9,observation,text,| Rule | Functions newly admitted | Differential test |
+original-report.md,11,observation,text,"| MC RDRAND/RDSEED64 register and flag results; one-byte SETCCm stores; distinct RDRAND KOperation | **1 scoped admission:** `bpf_ebpfos_x86_rdseed64` (24 instructions). **4/4 newly compiled**, including `extract_entropy` (175 reached closures). Other three unmeasured: unresolved `do_clear_cpu_cap`, `_raw_spin_lock_irqsave`, `blake2s_update`. Canonical compiles only the RDSEED wrapper; WK full-run gain pending | **1,024 separate native/eBPF KVM pairs**, zero flag/value-relationship failures; register/memory SETcc and all defined condition flags. Stock rejects a one-byte store past its map. Random words/availability are independent. No hardware failures observed, so failure-return path untested. Five host constraint tests/three descriptor tests pass |"
+original-report.md,12,observation,text,"| Classify missing memory KOperations with MC/constraints; rank first assembly failure | **0; semantics unchanged.** Four already-compiled core bodies on matching L1: `rb_commit`, `rb_move_tail`, `perf_swevent_event`, `perf_swevent_set_period`. Canonical lacks `local_add64`/`local_cmpxchg64`; pointer exchanges `wake_q_add`/`mark_oom_victim` need V storage/alignment. Read-only WK classification corrects 238 owners, including `copy_from_kernel_nofault` → U | Ten host memory-family/48 report tests pass; four paired objects byte-identical. Stock KVM: two nullable-pointer rejections, one unresolved IRQ binding, one entry complexity failure (no own-body verdict). No instruction semantics change/execution |"
+original-report.md,13,observation,text,"| Unlocked BTS/BTR64: CF/inverted CF, including nonvolatile memory-clobber sites | **0 scoped admissions; 4/4 newly compiled:** `xas_set_mark`, `xas_clear_mark`, `do_clear_cpu_cap`, `vt_kdskbsent`. XArray rejects nullable parameter read at instruction 10 (V); others unmeasured: recursion/unresolved `strlen`. WK gain pending | **1,024 separate native/eBPF KVM pairs, zero differences**; signed indices/immediate wrap/aligned/unaligned words/neighbor bytes. Stock out-of-bounds control rejects; six bit tests and real-BTF binding controls pass |"
+original-report.md,14,observation,text,"| Initialized padding-free byte/short global arrays: MC LOCK AND/OR/XOR8 word spans | **3 scoped original bodies:** `native_calibrate_tsc` (80 instructions), `rfds_apply_mitigation` (19), `tsa_apply_mitigation` (41). **21/23 newly compiled**; 18 loads stop at unresolved callees; two still need a pointer span. WK full-run gain pending | **1,024 separate native/eBPF KVM pairs, zero differences**; SF/ZF, all array bytes and surrounding guards; seven host controls pass |"
+original-report.md,15,observation,text,| Route missing typed CPU/storage contracts to U; retain other MC/recovery failures with P | **0.** All eight prior admissions remain blocked. Eleven original-function checks distinguish retired preparation from current GS requirements; 44 report tests pass | No instruction semantics changed; no new differential execution |
+original-report.md,35,observation,text,retains incoming fault-result context (P7).
+current-report.md,3,observation,text,"Completed `001808`: **13,851/20,965 compiled; 2,813 own-body admitted; 2,605 closure-complete**. Scoped gains unattributed; full WK gains pending. Pairs below use separate native/BPF KVM. Retired CPU arrays violate design; U owns routing."
+current-report.md,5,observation,text,| Rule | Functions newly admitted | Differential test |
+current-report.md,7,observation,text,"| RDRAND/RDSEED64 register/flags; one-byte SETCCm; RDRAND KOperation | **1 scoped admission:** `bpf_ebpfos_x86_rdseed64` (24 instructions). **4/4 newly compiled**, including `extract_entropy` (175 reached closures). Other three unmeasured: unresolved `do_clear_cpu_cap`, `_raw_spin_lock_irqsave`, `blake2s_update`. Canonical: only RDSEED wrapper compiles; gain pending | **1,024 pairs**, zero flag/value-relationship failures; register/memory SETcc and all defined condition flags. Stock rejects a one-byte store past its map. Random words/availability are independent. No hardware failures; failure-return path untested. Five host constraint tests/three descriptor tests pass |"
+current-report.md,8,observation,text,"| MC/constraint memory-KOperation classification; first-failure rank | **0; unchanged.** Four already-compiled matching-L1 core bodies: `rb_commit`, `rb_move_tail`, `perf_swevent_event`, `perf_swevent_set_period`. Canonical lacks `local_add64`/`local_cmpxchg64`; pointer exchanges `wake_q_add`/`mark_oom_victim` need V storage/alignment. Read-only WK classification corrects 238 owners, including `copy_from_kernel_nofault` → U | Ten host memory-family/48 report tests pass; four paired objects byte-identical. Stock KVM: two nullable-pointer rejections, one unresolved IRQ binding, one entry complexity failure (no own-body verdict). Semantics unchanged; unexecuted |"
+current-report.md,9,observation,text,"| Unlocked BTS/BTR64: CF/inverted CF, including nonvolatile memory-clobber sites | **0 scoped admissions; 4/4 newly compiled:** `xas_set_mark`, `xas_clear_mark`, `do_clear_cpu_cap`, `vt_kdskbsent`. XArray rejects nullable parameter read at instruction 10 (V); others unmeasured: recursion/unresolved `strlen`. full gain pending | **1,024 matching pairs**; signed indices/immediate wrap/aligned/unaligned words/neighbor bytes. Stock out-of-bounds control rejects; six bit tests and real-BTF binding controls pass |"
+current-report.md,10,observation,text,"| Padding-free initialized byte/short arrays: LOCK AND/OR/XOR8 word spans | **3 scoped original bodies:** `native_calibrate_tsc` (80 instructions), `rfds_apply_mitigation` (19), `tsa_apply_mitigation` (41). **21/23 newly compiled**; 18 loads stop at unresolved callees; two still need a pointer span. full gain pending | **1,024 matching pairs**; SF/ZF, all array bytes and surrounding guards; seven host controls pass |"
+current-report.md,11,observation,text,| Typed CPU/storage contracts → U; other MC/recovery failures → P | **0.** Eight prior admissions blocked. Eleven original-function checks distinguish retired preparation from current GS requirements; 44 report tests pass | Semantics unchanged; differential unrun |
+current-report.md,20,observation,text,"Canonical lacks `fault_mov64` (25 bindings); matching L1 has 59. `c8da94d59` adds `local_bit64_carry`, retaining void/locked contracts; RDRAND adds descriptor. Matching image/BTF: `.build/p-rng-kernel-20261010/` (61 bindings); WK needs `--kernel-build .build/p-rng-kernel-20261010`. Canonical carry controls: four unmapped; numeric IDs differ, no replay/headline gain. `copy_from_kernel_nofault`/`_prb_read_valid` first reach GS (U); former retains P7 fault-result context."
+references.txt,11,observation,text,"docs/lessons/initialized-array-atomic-span.md:9:The scoped replay compiled 21 of 23 previously failed units. Three original bodies independently admitted: `native_calibrate_tsc` (80 instructions), `rfds_apply_mitigation` (19) and `tsa_apply_mitigation` (41). Eighteen loads stopped at unresolved callees; two units still needed a pointer span. A sequential array-family differential matched 1,024 separate native/eBPF KVM pairs, including all bytes, surrounding guards and SF/ZF. Seven host controls passed. Evidence: [P batch](../../experiments/p-asm-files/BATCH.md), `results/p-bitword-20261010.tar.gz`. WK full-image attribution remained pending; the differential is not a concurrency proof."
+references.txt,12,observation,text,"docs/lessons/linked-mc-pcs.md:7:On 2026-10-10 [37b6cc4d](https://github.com/eunomia-bpf/ebpfos/commit/37b6cc4d) repaired linked-ELF branch decoding. The first native-register control failed; after virtual-PC evaluation and mapping the target executable section into the logical CFG, eleven host controls passed. The KVM family lifted selected cross-section JMPs from linked ELF extents and reported 1,024 separate native/eBPF pairs with zero differences. Raw controls are in `results/p-inert-ex-20261010.tar.gz`; [the configured test](../../tools/componentizer/plan/test_asm_configured_cfg.py) and [P batch](../../experiments/p-asm-files/BATCH.md) retain scope."
+references.txt,13,observation,text,"docs/lessons/random-instruction-differential.md:9:`results/p-rng-20261010.tar.gz` retains identity, frozen sources, summaries and the separate native/eBPF KVM guests: 1,024 input pairs passed defined flag/value relationship checks. Counts were retained separately rather than comparing random words. With the recorded matching L1 build, four original bodies compiled; only the RDSEED wrapper admitted. The other three stopped on unresolved callees before stock verification. Canonical-image compilation remained a different observation. The memory-output negative control rejected a one-byte store at offset 40 of a 40-byte map value. [Source control](../../experiments/p-inline-asm/random_driver.c), [assembly record](../../experiments/p-asm-files/BATCH.md)."
+references.txt,14,observation,text,"docs/lessons/unlocked-bit-carry-contract.md:9:Evidence: `results/p-local-carry-20261010.tar.gz`, the [frozen P table](https://github.com/eunomia-bpf/ebpfos/blob/9064e0f8/experiments/p-asm-files/BATCH.md), six host controls, real-BTF binding controls, and 1,024 separate native/eBPF KVM pairs with zero differences. Four original bodies newly compiled, but zero scoped bodies admitted: XArray next rejected a nullable parameter read. The out-of-bounds bit-offset control rejected and never executed. These are different outcomes, not a whole-image gain."
+checks.json,0,json,original_path,experiments/p-asm-files/BATCH.md
+checks.json,0,json,history_path,docs/history/2026-10-10-p-asm-files-rounds.md
+checks.json,0,json,original_sha256,836574dff57751867ef5a81ec733951441c2162e73df1b780ac10250194343e0
+checks.json,0,json,original_words,614
+checks.json,0,json,current_words,500
+checks.json,0,json,full_original_retained,true
+checks.json,0,json,rule_table_row_count_unchanged,true
+checks.json,0,json,new_compiler_runs,0
+checks.json,0,json,new_kvm_runs,0
+cleanup-counts.csv,0,json,rows,5
+cleanup-counts.csv,0,json,columns.length,2
+cleanup-counts.csv,0,json,columns[0],metric
+cleanup-counts.csv,0,json,columns[1],value
+cleanup-counts.csv,0,json,malformed_rows,0
+cleanup-counts.csv,0,json,header_recognized,true
+cleanup-counts.csv,0,json,preface.length,0
+cleanup-counts.csv,0,json,schema_known,true
+cleanup-counts.csv,0,json,schema_source,named header
+cleanup-counts.csv,0,json,outcomes.length,0
+cleanup-counts.csv,0,json,small_rows.length,5
+cleanup-counts.csv,0,json,small_rows[0].length,2
+cleanup-counts.csv,0,json,small_rows[0][0],original_words
+cleanup-counts.csv,0,json,small_rows[0][1],614
+cleanup-counts.csv,0,json,small_rows[1].length,2
+cleanup-counts.csv,0,json,small_rows[1][0],current_words
+cleanup-counts.csv,0,json,small_rows[1][1],500
+cleanup-counts.csv,0,json,small_rows[2].length,2
+cleanup-counts.csv,0,json,small_rows[2][0],new_compiler_runs
+cleanup-counts.csv,0,json,small_rows[2][1],0
+cleanup-counts.csv,0,json,small_rows[3].length,2
+cleanup-counts.csv,0,json,small_rows[3][0],new_kvm_runs
+cleanup-counts.csv,0,json,small_rows[3][1],0
+cleanup-counts.csv,0,json,small_rows[4].length,2
+cleanup-counts.csv,0,json,small_rows[4][0],original_table_rows
+cleanup-counts.csv,0,json,small_rows[4][1],8
+docs-cleanup-p-hardware-random-report-20261010.tar.gz:artifact-counts,0,json,regular_files,5
+docs-cleanup-p-hardware-random-report-20261010.tar.gz:artifact-counts,0,json,member_bytes,16370
+docs-cleanup-p-hardware-random-report-20261010.tar.gz:artifact-counts,0,json,extensions..md,2
+docs-cleanup-p-hardware-random-report-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-p-hardware-random-report-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-p-hardware-random-report-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1

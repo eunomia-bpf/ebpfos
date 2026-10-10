@@ -1,0 +1,48 @@
+member,line_in_preview,record,key,value
+original-report.md,37,observation,text,open despite its two observed targets being admitted. Closing clock's target
+original-report.md,52,observation,text,"`results/sc-wk-hubs-20261010.tar.gz` (summary, losses, target verdicts)."
+original-report.md,58,observation,text,"(`delta.json`, `summary.json`, controls). Both leading bindings remain open;"
+current-report.md,36,observation,text,"Unknown updates/writes and NULL initialization keep APIC open despite two admitted targets. Clock closure retains four unfinished dependencies. APIC NULL requires initialization, not a return-zero target."
+current-report.md,49,observation,text,"`results/sc-wk-hubs-20261010.tar.gz` (summary, losses, target verdicts)."
+current-report.md,55,observation,text,"(`delta.json`, `summary.json`, controls). Both leading bindings remain open;"
+checks.json,0,json,original_path,experiments/sc-static-calls/PRIORITY.md
+checks.json,0,json,history_path,docs/history/2026-10-10-sc-static-calls-rounds.md
+checks.json,0,json,original_sha256,569e1c02c2f986a074571d6923b8112f1389119cdb6ee7e2c44236f16488d7fa
+checks.json,0,json,original_words,501
+checks.json,0,json,current_words,489
+checks.json,0,json,full_original_retained,true
+checks.json,0,json,rule_table_row_count_unchanged,true
+checks.json,0,json,new_compiler_runs,0
+checks.json,0,json,new_kvm_runs,0
+cleanup-counts.csv,0,json,rows,5
+cleanup-counts.csv,0,json,columns.length,2
+cleanup-counts.csv,0,json,columns[0],metric
+cleanup-counts.csv,0,json,columns[1],value
+cleanup-counts.csv,0,json,malformed_rows,0
+cleanup-counts.csv,0,json,header_recognized,true
+cleanup-counts.csv,0,json,preface.length,0
+cleanup-counts.csv,0,json,schema_known,true
+cleanup-counts.csv,0,json,schema_source,named header
+cleanup-counts.csv,0,json,outcomes.length,0
+cleanup-counts.csv,0,json,small_rows.length,5
+cleanup-counts.csv,0,json,small_rows[0].length,2
+cleanup-counts.csv,0,json,small_rows[0][0],original_words
+cleanup-counts.csv,0,json,small_rows[0][1],501
+cleanup-counts.csv,0,json,small_rows[1].length,2
+cleanup-counts.csv,0,json,small_rows[1][0],current_words
+cleanup-counts.csv,0,json,small_rows[1][1],489
+cleanup-counts.csv,0,json,small_rows[2].length,2
+cleanup-counts.csv,0,json,small_rows[2][0],new_compiler_runs
+cleanup-counts.csv,0,json,small_rows[2][1],0
+cleanup-counts.csv,0,json,small_rows[3].length,2
+cleanup-counts.csv,0,json,small_rows[3][0],new_kvm_runs
+cleanup-counts.csv,0,json,small_rows[3][1],0
+cleanup-counts.csv,0,json,small_rows[4].length,2
+cleanup-counts.csv,0,json,small_rows[4][0],original_table_rows
+cleanup-counts.csv,0,json,small_rows[4][1],22
+docs-cleanup-sc-callback-producer-priority-20261010.tar.gz:artifact-counts,0,json,regular_files,5
+docs-cleanup-sc-callback-producer-priority-20261010.tar.gz:artifact-counts,0,json,member_bytes,11962
+docs-cleanup-sc-callback-producer-priority-20261010.tar.gz:artifact-counts,0,json,extensions..md,2
+docs-cleanup-sc-callback-producer-priority-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-sc-callback-producer-priority-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-sc-callback-producer-priority-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1
