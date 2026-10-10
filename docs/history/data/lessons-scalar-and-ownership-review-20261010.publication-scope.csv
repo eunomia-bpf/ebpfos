@@ -1,0 +1,2 @@
+source,publication_source,publication_files,indexed_lines,missing
+publication-scope.json.gz,7e363c6b2f821902c220e8d2d63b7a028e310bcf,1240,1235,"[""distinct-bit-updates-share-a-memory-word.md"", ""memory-xadd-needs-lock-for-shared-tickets.md"", ""pipe-page-reference-count-includes-non-pipe-holders.md"", ""px2-carried-cursor-reduces-work-with-larger-code.md"", ""px2-scalar-end-restores-private-sixteen-visit-admission.md""]"
