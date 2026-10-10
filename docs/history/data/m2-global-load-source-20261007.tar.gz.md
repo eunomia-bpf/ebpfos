@@ -24,7 +24,7 @@ The original source control covers `do_timer`, `calc_global_load`: 2 compiled, 2
 | `m2-global-load-source-20261007/producer-summary.json` | `compiled` | 2 |
 | `m2-global-load-source-20261007/producer-summary.json` | `admitted` | 2 |
 
-[Key extract](m2-global-load-source-20261007.tar.gz.key.csv): 687 rows, 68,089 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-global-load-source-20261007.tar.gz.key.csv): 689 rows, 68,289 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

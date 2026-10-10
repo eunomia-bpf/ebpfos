@@ -18,7 +18,7 @@ Canonical stock-load evidence for the private file-mode control: 7,467 processed
 | `m2-file-mode-canonical-load-20261007/canonical.json` | `count` | 1012 |
 | `m2-file-mode-canonical-load-20261007/stock-verifier.log` | `diagnostic` | processed 7467 insns (limit 1000000) max_states_per_insn 4 total_states 137 peak_states 130 mark_read 0 |
 
-[Key extract](m2-file-mode-canonical-load-20261007.tar.gz.key.csv): 73 rows, 7,822 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-file-mode-canonical-load-20261007.tar.gz.key.csv): 75 rows, 8,033 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
