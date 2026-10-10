@@ -1,0 +1,29 @@
+scope,check,function,before,after,detail,evidence
+WK073245,image counts,,13875/2840/2639,13885/2856/2650,compiled/own-body/closure; 20965 originals; mixed changes,docs/history/wk-runs/wk-20261010T073245Z-delta.csv
+WK073245,regression status,regsafe,,admitted,,wk-selected-rows.json
+WK073245,regression status,regs_exact,,admitted,,wk-selected-rows.json
+WK073245,regression status,map_lsapic_id,,admitted,,wk-selected-rows.json
+WK073245,regression status,acpi_pnp_match,,not_checked,BPF program is too large. Processed 1000001 insn,wk-selected-rows.json
+WK073245,regression status,inat_get_avx_attribute,,rejected,"invalid access to map value, value_size=1024 off=8160 size=8",wk-selected-rows.json
+WK073245,regression status,init_scattered_cpuid_features,,rejected,R2 bitwise operator |= on pointer prohibited,wk-selected-rows.json
+stock scoped before,load verdict,init_scattered_cpuid_features,,-13,never executed; independent named root safe=False,cpuid-stock/before.verifier
+stock scoped before,processed instructions,init_scattered_cpuid_features,,61,budget 1000000 unchanged,cpuid-stock/before.verifier
+stock scoped before,translated instructions,init_scattered_cpuid_features,,508,includes diagnostic test entry,cpuid-stock/before.json
+stock scoped after,load verdict,init_scattered_cpuid_features,,0,never executed; independent named root safe=True,cpuid-stock/after.verifier
+stock scoped after,processed instructions,init_scattered_cpuid_features,,5010,budget 1000000 unchanged,cpuid-stock/after.verifier
+stock scoped after,translated instructions,init_scattered_cpuid_features,,419,includes diagnostic test entry,cpuid-stock/after.json
+representative KVM,paired cases,array_selected,,4096,separate native/eBPF boots; six output words,stack-generic/comparison.json
+representative KVM,differences,array_selected,,0,full outputs,stack-generic/comparison.json
+representative KVM,distinct returns,array_selected,,123,sample variation,stack-generic/comparison.json
+representative KVM,independent globals,array_selected,,2,named stock prototype verification,stack-generic/stock-verifier.log
+representative KVM,processed instructions,array_selected,,57,limits unchanged,stack-generic/stock-verifier.log
+host,paired cases,array_selected,,6144,zero differences; source returns also checked for index 4/5,stack-host/summary.json
+host,exclusions,private arrays,,8,volatile/atomic/large/multiple/dynamic/partial/view/pointers,stack-host/summary.json
+host,existing finite globals,,,352,zero differences; six global reads and eleven exclusions unchanged,finite-global/summary.json
+acceptance,WK delta,private stack array reads,,pending,focused restored body; next whole run required,experiments/wk-whole-kernel/STATUS.md
+identity,stock/native image,,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,read in place; derived compiler binary retained
+identity,test-run BPF image,,,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,.build/kernel-x86_64/arch/x86/boot/bzImage,read in place; derived compiler binary retained
+identity,array ABI plugin,,,d0a15a80426e2375e8d69a5902550b9e4dcbf9e963d73aceac34f4a977ecc1dd,.build/v-abi-next-20261010/stack-abi.so,read in place; derived compiler binary retained
+identity,relay packet plugin,,,5005b7cdc2eeea2697d3d338bbb2328eadf1490a70d0671a8efafc0c416505a9,.build/v-abi-next-20261010/forward-final.so,read in place; derived compiler binary retained
+development,setup/collection failures,,,retained,"60-second initial boot timeout; missing BusyBox gzip; tar warning polluted base64, recovered from saved serial without another load",cpuid-stock-console.log;cpuid-stock-missing-gzip/;cpuid-stock-warning-prefix.py;cpuid-stock/recovery.json
+archive,verified files and SHA256,,3163,70fed017d864596f2ad41c49bd01e0cc25a1c79c72f1f9a6bab897bf245d6f56,56072583 bytes; complete streaming member verification,results/v-code-forwarding-20261010.tar.gz

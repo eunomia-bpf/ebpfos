@@ -36,3 +36,12 @@ Host tests cover nested read-only constants, aligned OR, positive and negative
 offsets, modular wraparound, PHI uses and the rejected pointer forms. Kernel
 execution and the unavailable AVX512 native oracle are recorded separately
 in the assembly lane's [status](../../experiments/p-asm-files/STATUS.md).
+
+For a fixed stack array, even a bounded variable index can become a prohibited
+pointer OR during BPF instruction selection. The late ABI pass reuses finite
+array dispatch for nonvolatile integer reads: each branch executes the
+original load at its constant source address. It does not read other cells
+speculatively or move the array. Actual static allocations, full scalar fields
+and the existing modular-address/32-row checks are required; dynamic arrays,
+partial views, pointer loads and atomic/volatile reads remain unchanged.
+[Regression control/CSV](../../experiments/v-verifier/STACK-ARRAY-REGRESSION-20261010.md).

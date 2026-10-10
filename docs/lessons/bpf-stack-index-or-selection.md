@@ -15,6 +15,22 @@ BPF disassembly alongside it. This attempt stopped before measurement.
 
 The 2026-10-10 string-port family independently hit the same stock pointer-OR rejection at instruction 316. Typed pointer PHIs inside REP did not fix the fixture's initial aligned array index. An explicit `aligned(1)` attribute still left its large x86 arrays at LLVM alignment 16. Packed buffers with prefix/suffix guards supplied actual alignment-one storage, covering unaligned word/dword IO; this changed the diagnostic layout, not a kernel function. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md) cite `results/p-string-ports-20261010.tar.gz`, `pointer-before/`, `typed-pointer-before/`, `alignment-before/` and the final passing family. This does not repair general stack pointer OR.
 
+The completed WK `073245` run then lost the real
+`init_scattered_cpuid_features` body at this same operation: an aligned
+four-word CPUID stack array became frame pointer OR a scaled index. The
+compiler now reuses finite-array load lowering late in the ABI pass, keeping
+one actual selected read in each constant-address block. Scoped canonical
+stock KVM reproduces the old rejection at instruction 218 and accepts the
+repaired global, processing 5,010 instructions with unchanged limits. A
+generic private-array control matches 4,096 separate native/eBPF KVM pairs;
+6,144 host comparisons and eight excluded shapes pass. This repairs the
+nonvolatile integer-read subset without moving its storage or inventing a
+memory contract. Volatile/atomic accesses, pointer payloads, dynamic/multiple
+allocations, partial views and arrays above the existing 32-row threshold
+remain outside it. Whole-image recovery awaits WK. [Analysis/CSV](../../experiments/v-verifier/STACK-ARRAY-REGRESSION-20261010.md),
+raw `results/v-code-forwarding-20261010.tar.gz`, `cpuid-stock/` and
+`stack-generic/`.
+
 ## Root cause
 
 Inference: the backend's address optimization used the aligned stack base's
@@ -37,7 +53,7 @@ Preserving the original pointer addition could retain both Linux address semanti
 
 ## Decision and rule location
 
-[Design Compilation and Verification](../design.md) require generic faithful lowering into stock-supported operations. The [prototype report](../../experiments/proto/stack-barrier-entry/README.md) retains this rejected baseline and labels its replacement as a diagnostic. No product repair was implemented here.
+[Design Compilation and Verification](../design.md) require generic faithful lowering into stock-supported operations. The [prototype report](../../experiments/proto/stack-barrier-entry/README.md) retains this rejected baseline and labels its replacement as a diagnostic. The initial prototype implemented no product repair; the later compiler repair and its measured subset are recorded above.
 
 ## Notice it early
 

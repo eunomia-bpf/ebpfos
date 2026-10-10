@@ -21,8 +21,10 @@ struct FiniteGlobalRead {
   llvm::WeakTrackingVH index;
   uint64_t stride;
   llvm::SmallVector<llvm::Constant *, 4> members;
+  llvm::AllocaInst *stack = nullptr;
 };
-inline std::optional<FiniteGlobalRead> finiteGlobalRead(llvm::LoadInst &read) {
+inline std::optional<FiniteGlobalRead> finiteGlobalRead(llvm::LoadInst &read,
+                                                     bool local = false) {
   using namespace llvm;
   auto *load = &read;
   const auto &layout = load->getModule()->getDataLayout();
@@ -33,7 +35,9 @@ inline std::optional<FiniteGlobalRead> finiteGlobalRead(llvm::LoadInst &read) {
   auto *address = dyn_cast<GEPOperator>(load->getPointerOperand());
   if (!address || address->getNumIndices() < 2) return std::nullopt;
   auto *global = dyn_cast<GlobalVariable>(address->getPointerOperand());
-  auto *array = global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
+  auto *stack = local ? dyn_cast<AllocaInst>(address->getPointerOperand()) : nullptr;
+  auto *array = stack ? dyn_cast<ArrayType>(stack->getAllocatedType()) :
+      !local && global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
   auto *first = dyn_cast<ConstantInt>(address->getOperand(1));
   Value *index = address->getOperand(2);
   Type *cell = address->getResultElementType();
@@ -49,8 +53,12 @@ inline std::optional<FiniteGlobalRead> finiteGlobalRead(llvm::LoadInst &read) {
     } else break;
   }
   if (!array || cell != load->getType() ||
-      address->getSourceElementType() != array || !first || !first->isZero() || !global->hasDefinitiveInitializer() ||
-      global->isThreadLocal() || global->getAddressSpace() ||
+      address->getSourceElementType() != array || !first || !first->isZero() ||
+      (local ? !stack || !stack->isStaticAlloca() ||
+          !isa<ConstantInt>(stack->getArraySize()) ||
+          !cast<ConstantInt>(stack->getArraySize())->isOne() :
+          !global || !global->hasDefinitiveInitializer() || global->isThreadLocal()) ||
+      address->getPointerAddressSpace() ||
       !array->getNumElements() || array->getNumElements() > 32 ||
       isa<Constant>(index) || !index->getType()->isIntegerTy() ||
       index->getType()->getIntegerBitWidth() > 64) return std::nullopt;
@@ -81,20 +89,20 @@ inline std::optional<FiniteGlobalRead> finiteGlobalRead(llvm::LoadInst &read) {
         (maximum * stride.getFixedValue() + offset.zext(128)).getActiveBits() > 64)
       return std::nullopt;
   }
-  return FiniteGlobalRead{load, global, array, index, stride.getFixedValue(), members};
+  return FiniteGlobalRead{load, global, array, index, stride.getFixedValue(), members, stack};
 }
 // Keep mutable array reads as real loads, with constant source addresses in
 // separate blocks. Shared storage, writers and load metadata stay intact.
-inline unsigned lowerFiniteGlobalLoads(llvm::Function &function) {
+inline unsigned lowerFiniteArrayLoads(llvm::Function &function, bool local) {
   using namespace llvm;
   const auto &layout = function.getParent()->getDataLayout();
   SmallVector<FiniteGlobalRead, 8> plans;
   for (Instruction &instruction : instructions(function)) {
     auto *load = dyn_cast<LoadInst>(&instruction);
-    auto plan = load ? finiteGlobalRead(*load) : std::nullopt;
-    if (!plan || plan->global->isConstant()) continue;
+    auto plan = load ? finiteGlobalRead(*load, local) : std::nullopt;
+    if (!plan || (!local && plan->global->isConstant())) continue;
     auto known = computeKnownBits(plan->index, layout, 0, nullptr, load);
-    if (known.isNonNegative() &&
+    if (!local && known.isNonNegative() &&
         known.getMaxValue().zextOrTrunc(64).ult(plan->array->getNumElements())) continue;
     plans.push_back(*plan);
   }
@@ -123,8 +131,10 @@ inline unsigned lowerFiniteGlobalLoads(llvm::Function &function) {
       auto *read = cast<LoadInst>(load->clone());
       SmallVector<Constant *, 8> indices{builder.getInt64(0), builder.getInt64(i)};
       indices.append(plan.members);
-      read->setOperand(0, ConstantExpr::getGetElementPtr(plan.array, plan.global, indices));
       builder.SetInsertPoint(cell);
+      Value *allocation = plan.stack ? static_cast<Value *>(plan.stack) : plan.global;
+      SmallVector<Value *, 8> field(indices.begin(), indices.end());
+      read->setOperand(0, builder.CreateGEP(plan.array, allocation, field));
       builder.Insert(read, "array.read");
       builder.CreateBr(after);
       phi->addIncoming(read, cell);
@@ -137,5 +147,15 @@ inline unsigned lowerFiniteGlobalLoads(llvm::Function &function) {
     if (oldAddress) RecursivelyDeleteTriviallyDeadInstructions(oldAddress);
   }
   return plans.size();
+}
+inline unsigned lowerFiniteGlobalLoads(llvm::Function &function) {
+  return lowerFiniteArrayLoads(function, false);
+}
+// LLVM can select OR(frame-address, scaled-index) for an aligned stack
+// array, even with an already bounded index. Stock BPF forbids pointer OR.
+// Keep the original selected load in its own constant-address block instead;
+// never speculate reads of other, potentially uninitialized stack cells.
+inline unsigned lowerFiniteStackLoads(llvm::Function &function) {
+  return lowerFiniteArrayLoads(function, true);
 }
 }

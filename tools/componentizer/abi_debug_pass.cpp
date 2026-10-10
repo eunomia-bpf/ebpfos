@@ -4,6 +4,7 @@
 #include "component_link/value_debug.h"
 #include "component_link/overflow_results.h"
 #include "idioms/byval_arguments.h"
+#include "idioms/finite_global_loads.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallBitVector.h"
 #include "llvm/IR/DIBuilder.h"
@@ -42,6 +43,11 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
             }
         }
     for (Function &function : module) {
+      if (Triple(module.getTargetTriple()).isBPF())
+        if (unsigned reads = ebpfos::lowerFiniteStackLoads(function)) {
+          errs() << "finite_stack_reads " << function.getName() << " reads=" << reads << '\n';
+          changed = true;
+        }
       changed |= component_link::normalizeVoidResultABI(function);
       changed |= component_link::normalizeIntegerWrapperABI(function);
       if (Triple(module.getTargetTriple()).isBPF())
