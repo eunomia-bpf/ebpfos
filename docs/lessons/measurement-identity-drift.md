@@ -32,6 +32,15 @@ On October 6 the 6531 scalar-write round found its shared ABI dictionary overwri
 
 On 2026-10-03 df0bce05 reported a 127→129 compilation gain for volatile per-CPU 64-bit reads. The candidate also contained another lane's in-progress per-CPU add rule, which the control lacked. A clean paired 1,021-function rerun used the committed add source a4d4280d in both arms, identical F/P/U/arena passes and options, and the same Linux 7.1.8 image and LLVM 18.1.3. Each arm emitted 129 objects and had twenty actual stock admissions in two completed four-vCPU KVM batches. Raw: `results/m2-busybox-percpu-volatile64-clean-20261003/{control,candidate}/`. The control table printed nineteen because clocksource printk split d_flags_for_inode's pass line; its raw LOAD_RESULT 0 and zero case return, plus the identical candidate object's intact pass, retained the twentieth observation. The volatile-read rule was reverted: its isolated compilation/admission delta was zero/zero. No live source replacement was run. [Whole volatile-read correction](https://github.com/eunomia-bpf/ebpfos/blob/04fe5fdc72f8678f1d0fcaf63fd36e2ed3beaf31/experiments/m2-busybox-set/percpu-volatile64-round.md), [04fe5fdc](https://github.com/eunomia-bpf/ebpfos/commit/04fe5fdc72f8678f1d0fcaf63fd36e2ed3beaf31).
 
+The [SC priority refresh](../../experiments/sc-static-calls/PRIORITY.md) reused M2's
+reachability on saved WK `035509` preparation rows and the current 1,928-member
+image core. Its twelve displayed barrier counts were unchanged from an older
+2,081-member core. Equal leading counts did not establish equal root sets.
+The [2,182-group CSV](../../experiments/sc-static-calls/priority-035509.csv) retains
+actual unresolved call-site groups; all saved M2 node counts and four independent
+traversals agree. Raw: `results/sc-call-priority-035509-20261010.tar.gz`. This is a
+priority update with no compiler, admission or execution gain.
+
 ## Root cause
 
 Inference: shared names and totals concealed changed experiment inputs. More observed calls can come from a different measurement window, not improved code.

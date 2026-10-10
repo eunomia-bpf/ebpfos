@@ -1,9 +1,25 @@
 # SC call barriers, ranked against CORE.md
 
-WK 212020 graph: **2,081 core image members / 21,462 image roots**.
-M2's existing reachability tool counted distinct roots reaching recorded open
-owners. Sets overlap; earlier C++ site projections can overcount owners with
-mixed open/closed calls. These are priorities, not predicted admissions.
+WK `035509` preparation graph: **1,928 CORE.md image members / 21,462 image roots**.
+M2's existing reachability tool counts distinct roots reaching actual unresolved
+call sites or incomplete static binding entries. Mixed field flows stay grouped;
+fieldless flows are grouped by their caller. Sets overlap; these are priorities,
+not predicted admissions. The twelve counts below are unchanged from the earlier
+graph, although its 2,081-member core is no longer the current CORE.md set.
+
+| Rule | Functions newly admitted | Differential test |
+| --- | ---: | --- |
+| Refresh priorities from saved WK call sites using M2's graph tool | 0; compiler unchanged | Four independent graph traversals; no execution |
+
+[All 2,182 groups, sites and source reasons](priority-035509.csv) cover 3,514
+unresolved indirect sites and 374 incomplete static bindings. Raw analysis:
+`results/sc-call-priority-035509-20261010/summary.json`, retained as
+`results/sc-call-priority-035509-20261010.tar.gz` after publication.
+[Report script](rank-call-barriers.py) imports M2's `reachability` and `brute`;
+all 22,128 saved M2 node counts match. Inputs are
+`results/wk-20261010T035509Z/{functions.tsv,field-bindings.json,static-bindings.json}.gz`,
+`results/m2-core-wk-035509-20261010.tar.gz`, and [CORE-035509.csv](../m2-busybox-set/CORE-035509.csv).
+No IR/BTF/image copy, compiler or verifier batch.
 
 | Binding / value source | Core roots | Image roots |
 | --- | ---: | ---: |
