@@ -1,0 +1,2 @@
+member,line_in_preview,record,key,value
+p-local-btf-20261002/negative.log,2,observation,text,local_btf_linkage.py: error: expected exactly one internal definition

@@ -1,8 +1,0 @@
-member,line_in_preview,record,key,value
-p-local-btf-20261002/negative.log,2,observation,text,local_btf_linkage.py: error: expected exactly one internal definition
-p-local-btf-20261002/checks.txt,1,observation,text,metadata_match_rc=0
-p-local-btf-20261002/checks.txt,1,field,metadata_match_rc,0
-p-local-btf-20261002/checks.txt,2,observation,text,idempotent_rc=0
-p-local-btf-20261002/checks.txt,2,field,idempotent_rc,0
-p-local-btf-20261002/checks.txt,3,observation,text,global_rejection_rc=2
-p-local-btf-20261002/checks.txt,3,field,global_rejection_rc,2
