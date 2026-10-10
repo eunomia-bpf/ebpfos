@@ -124,6 +124,6 @@ Keep the successful type-load dump separate from each program-load attempt. A pr
 
 The 2026-10-10 [guarded subtraction summary](guarded-subtraction-loops.md) keeps its independent body admission separate from the saturated execution-wrapper log. [Wrong saved-attempt selection](postprocessing-wrong-saved-attempt.md) owns the later host parser error; a saved-log selection fix changes no verifier outcome.
 
-[global verification attribution](global-verification-attribution.md), [guest output attribution](guest-output-attribution.md).
+[global verification attribution](global-verification-attribution.md), [guest output attribution](interleaved-serial-records.md).
 
 Label each load attempt with its own errno, logging mode and true/captured size. Preserve the first syscall failure before reporting or retrying, and avoid printing the same saturated buffer twice over serial. An unchanged-million-instruction limit does not mean every complexity budget was reached: this retained request hit the jump-sequence limit at 100,617 processed instructions. These are diagnostic observations from the [retained console](https://github.com/eunomia-bpf/ebpfos/blob/4408fdf4bfd18f2c75cfa094abc7769adbcf209f/results/jit-call-result-traversal-65ff-diagnostic-kvm-20260921/stdout.txt), not a new load.

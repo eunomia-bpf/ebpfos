@@ -64,7 +64,7 @@ Delete actions and clocks took 0.630–5.200 us; signalfd stale-event reads
 1.360–6.210 us. All timing outliers remain; these are not retirement bounds.
 Three precisely recorded serial insertions required parsing-view repairs;
 raw output is unchanged. That repeats the
-[existing attribution lesson](guest-output-attribution.md), not a new verdict.
+[existing attribution lesson](interleaved-serial-records.md), not a new verdict.
 
 ## Notice it early
 
@@ -72,4 +72,4 @@ Confirm pending state before removal, inspect readiness immediately after it, th
 
 ## Related lessons
 
-[Effect retirement](effect-ledger-retirement.md), [periodic expiry counts](px1-periodic-expiry-count.md), [unread timer counts](px1-timer-disarm-unread-count.md), [publication versus retirement](px1-rcu-publication-retirement.md), [guest output attribution](guest-output-attribution.md).
+[Effect retirement](effect-ledger-retirement.md), [periodic expiry counts](px1-periodic-expiry-count.md), [unread timer counts](px1-timer-disarm-unread-count.md), [publication versus retirement](px1-rcu-publication-retirement.md), [guest output attribution](interleaved-serial-records.md).

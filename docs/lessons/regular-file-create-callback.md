@@ -24,4 +24,4 @@ Trace the configured syscall-to-filesystem path before choosing the counter; dis
 
 ## Related lessons
 
-[workload oracle boundaries](workload-oracle-boundaries.md), [guest output attribution](guest-output-attribution.md).
+[workload oracle boundaries](workload-oracle-boundaries.md), [guest output attribution](interleaved-serial-records.md).

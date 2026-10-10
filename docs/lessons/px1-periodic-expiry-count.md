@@ -16,7 +16,7 @@ Retaining phase, period and accumulated/returned counts preserved this timerfd b
 
 ## Decision and rule location
 
-[Design Safety](../design.md) owns abstract-state and effect preservation. The serial split by a kernel notice was repaired in analysis with both raw fragments retained, following [guest-output attribution](guest-output-attribution.md).
+[Design Safety](../design.md) owns abstract-state and effect preservation. The serial split by a kernel notice was repaired in analysis with both raw fragments retained, following [guest-output attribution](interleaved-serial-records.md).
 
 ## Notice it early
 

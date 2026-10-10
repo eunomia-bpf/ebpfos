@@ -58,7 +58,7 @@ collision differs from [duplicate main-module state](python-main-module-state.md
 
 Check binary/plugin names in the script directory too: `types.so` can shadow the standard library before the intended replay begins. The recorded `python3 -P` repair removes that unsafe search entry without changing product code or stock acceptance. Host import evidence remains separate from the later completed [subtraction-loop control](guarded-subtraction-loops.md).
 
-[Loop direction](px2-loop-counter-direction.md), [IR function order](ir-function-order-reporting.md), [Python main-module state](python-main-module-state.md), [guest output attribution](guest-output-attribution.md).
+[Loop direction](px2-loop-counter-direction.md), [IR function order](ir-function-order-reporting.md), [Python main-module state](python-main-module-state.md), [guest output attribution](interleaved-serial-records.md).
 
 The [integer-field ABI diagnostic/CSV](../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md)
 repeated `PyInit_types` before launching a guest. Moving its orchestration
