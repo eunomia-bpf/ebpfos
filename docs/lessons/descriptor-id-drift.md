@@ -6,6 +6,8 @@ Numeric BTF function IDs are local to an image. Reusing a frozen object against 
 
 The [unified round history](../history/m2-busybox-unified-rounds.md) and [M2 archive](../history/2026-10-10-m2-busybox-set-rounds.md) record `flush_tlb_one_user` carrying an old INVLPG ID 29797 that later named `cmp_mask`. One round’s wrong-descriptor raw admission was explicitly not a semantic gain; another rejected EINVAL before instruction verification. [U archive](../history/2026-10-10-u-imports-rounds.md) records 127 frozen objects with stale IDs after rebuilding registrations. These are October 2026 matching-image lessons.
 
+The same failure was observed before October. On 2026-09-19 [e947950b](https://github.com/eunomia-bpf/ebpfos/commit/e947950b) records a rebuilt kernel turning old ID 23563 into bpf_dynptr_write instead of the intended KOperation. On 09-20 [68a16395](https://github.com/eunomia-bpf/ebpfos/commit/68a16395) found the request’s recorded kernel hash matched while its header still carried a stale ID naming a FUNC_PROTO. [4be1e33b](https://github.com/eunomia-bpf/ebpfos/commit/4be1e33b) found another stale ID that named a valid FUNC with the wrong semantics. Resolving the actual name/type and header-to-call binding addressed these observed defects; a matching identity label or merely any FUNC did not. Historical preflight audits do not authorize today’s retired provenance gate machinery.
+
 ## Root cause
 
 Inference: numeric identity was treated as a stable API across image changes. Type/prototype and actual descriptor binding were the relevant semantics.

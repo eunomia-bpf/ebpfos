@@ -8,6 +8,8 @@ On 2026-09-20 [232d79b1](https://github.com/eunomia-bpf/ebpfos/commit/232d79b1) 
 
 The [successor retrospective](../history/successor-retrospective.md) describes this retired route’s limitations. This lane inspected the retained commit and did not execute its fixture.
 
+The initial producer diagnosis was narrowed on 2026-09-20. [c12c50c9](https://github.com/eunomia-bpf/ebpfos/commit/c12c50c9) found the real source path_lookupat memcpy present on the success path, correcting the impression that Linux omitted it. [077c9def](https://github.com/eunomia-bpf/ebpfos/commit/077c9def) traced the missing field to forest-root promotion: calls from path_init to nd_jump_root and then set_root became ktime helper stubs. Its request census contained 5,610 stubs and 4,155 real calls. The root cause was severed producer effects in packing, not a missing Linux write; present-day P2/P4 forbids restoring this structure-hiding approach.
+
 ## Root cause
 
 The transformed producer omitted a real source effect. The consumer correctly encountered a zero field, so the rejection was not evidence of a stock LLVM or verifier defect.
