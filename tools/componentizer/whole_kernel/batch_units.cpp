@@ -7,6 +7,7 @@
 #include "../static_calls/binding.h"
 #include "../idioms/percpu_sources.h"
 #include "../idioms/address_value_arguments.h"
+#include "../idioms/scalar_index_arguments.h"
 #include "../idioms/checked_pointer_reads.h"
 #include "../idioms/constant_pointer_arguments.h"
 #include "../idioms/byval_arguments.h"
@@ -137,6 +138,7 @@ int main(int argc, char **argv) {
     errs() << "CURSOR_RESULT_CONTRACTS functions=" << ebpfos::lowerCursorResultOffsets(*source) << '\n';
     errs() << "NUMERIC_GRAPH_CONTRACTS arguments="
            << ebpfos::markNumericGraphContracts(*source) << '\n';
+    errs() << "SCALAR_INDEX_ARGUMENTS arguments=" << ebpfos::markScalarIndexArguments(*source) << '\n';
     unsigned addresses = 0;
     while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
     unsigned specializations = ebpfos::specializeNullPointerArguments(*source);

@@ -12,8 +12,23 @@ extensions are retained. Source-valid calls still pass exactly the same low
 bits; normalization preserves their values. Other register bits cannot become
 pointer or write authority.
 
+A narrow argument used both in an unsigned constant comparison and as a
+zero-extended address index can otherwise be masked into two different BPF
+registers. The check then bounds only one copy. `scalar_index_arguments.h`
+selects the existing caller-owned scalar buffer for these 8-, 16- and 32-bit
+arguments. The callee loads the field directly at its source width, once;
+the source comparison and index use that same value. Callers still initialize
+the complete word, and big-endian loads select its low bytes. Preparation
+retains the slot choice on declarations and calls through extraction. Logical
+source prototypes remain intact; the physical argument-buffer ABI changes.
+The slot annotation supplies no bound, pointer provenance or write authority.
+
 Static helpers retain their caller-context ABI, and declarations and native
 compilation retain their attributes. This rule supplies no index restriction,
 memory contract or verifier change; unrelated signed-offset failures remain
 open. WK measures image admission; the [type table](../../experiments/v-verifier/WHOLE-IMAGE.md)
 records the focused compiler and separate KVM differential evidence.
+
+[The byte-index regression result](../../experiments/v-verifier/SCALAR-REGRESSION-20261010.md)
+records independent admission of `inat_get_avx_attribute`, separate native/eBPF
+KVM comparison, and the pending WK measurement.

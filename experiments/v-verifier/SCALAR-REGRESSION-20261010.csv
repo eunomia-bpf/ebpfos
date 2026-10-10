@@ -1,0 +1,37 @@
+kind,name,verdict,count,details,evidence
+focused-kvm,direct/inat_get_avx_attribute-baseline.json,-13,66,processed=25; named_safe=,direct/inat_get_avx_attribute-baseline.json
+focused-kvm,direct/inat_get_avx_attribute-fixed.json,-13,66,processed=25; named_safe=,direct/inat_get_avx_attribute-fixed.json
+focused-kvm,inat_get_avx_attribute-baseline.json,-13,66,processed=25; named_safe=,inat_get_avx_attribute-baseline.json
+focused-kvm,inat_get_avx_attribute-fixed.json,-13,66,processed=25; named_safe=,inat_get_avx_attribute-fixed.json
+focused-kvm,materialized-boolean/inat_get_avx_attribute-fixed.json,-13,66,processed=25; named_safe=,materialized-boolean/inat_get_avx_attribute-fixed.json
+focused-kvm,prepared-source-width/inat_get_avx_attribute-baseline.json,-13,66,processed=25; named_safe=,prepared-source-width/inat_get_avx_attribute-baseline.json
+focused-kvm,prepared-source-width/inat_get_avx_attribute-fixed.json,0,65,processed=66; named_safe=__wk_btf_696e61745f6765745f6176785f617474726962757465;__wk_btf_5f5f656270666f735f726561645f33325f6134,prepared-source-width/inat_get_avx_attribute-fixed.json
+focused-kvm,source-width/inat_get_avx_attribute-baseline.json,-13,66,processed=25; named_safe=,source-width/inat_get_avx_attribute-baseline.json
+focused-kvm,source-width/inat_get_avx_attribute-fixed.json,0,65,processed=66; named_safe=__wk_btf_696e61745f6765745f6176785f617474726962757465;__wk_btf_5f5f656270666f735f726561645f33325f6134,source-width/inat_get_avx_attribute-fixed.json
+focused-kvm,tail/inat_get_avx_attribute-baseline.json,-13,66,processed=25; named_safe=,tail/inat_get_avx_attribute-baseline.json
+focused-kvm,tail/inat_get_avx_attribute-fixed.json,-13,73,processed=32; named_safe=,tail/inat_get_avx_attribute-fixed.json
+focused-kvm,wide/inat_get_avx_attribute-baseline.json,-13,66,processed=25; named_safe=,wide/inat_get_avx_attribute-baseline.json
+focused-kvm,wide/inat_get_avx_attribute-fixed.json,-13,64,processed=25; named_safe=,wide/inat_get_avx_attribute-fixed.json
+host-diagnostic,host-index,passed,4044,"{""big_endian_fields"": true, ""differences"": 0, ""execution"": ""host diagnostic; not KVM evidence"", ""extracted_callers"": 3, ""host_pairs"": 4044, ""idempotent"": true, ""native_unchanged"": true, ""source_widths"": [8, 16, 32], ""unchanged_controls"": 3}",host-index/summary.json
+host-diagnostic,host-address,passed,,"{""callback_table_source_prototype_preserved"": true, ""excluded_cases"": 34, ""excluded_returned_view_profiles"": 16, ""explicit_narrow_address_roundtrip_excluded"": true, ""extracted_logical_abi_preserved"": true, ""idempotent"": true, ""ignored_forwarding_propagates_in_either_module_order_and_rechecks_bodies"": true, ""linker_refuses_pointer_record_mismatch"": true, ""loaded_indices_keep_input_interface_and_packed_records_are_not_repacked"": true, ""narrowed_alignment_indices_and_forwarded_views_retained"": true, ""null_and_reconstructed_index_bases_excluded"": true, ""pointer_derived_indices_use_prepared_address_words_after_extraction"": true, ""pointer_promises_do_not_change_prepared_result_interface"": true, ""pointer_result_and_source_prototype_retained"": true, ""positive_cases"": 23, ""prepared_reader_slot_retained_and_body_rechecked"": true, ""read_address_argument_type_checks"": true, ""read_forwarding_declarations_retained_and_changed_bodies_rechecked"": true, ""returned_call_results_checked_for_writes"": true, ""returned_view_profiles"": 14, ""returned_views_lower_in_either_module_order_and_after_extraction"": true, ""scalar_return_callers_close_returned_view_uses"": true, ""stock_admission_claim"": false, ""unused_argument_linker_refuses_pointer_record_mismatch"": true, ""unused_call_preserves_operand_effects"": true}",host-address/summary.json
+host-diagnostic,host-packets,passed,,"{""declaration_debug_scope"": true, ""idempotent"": true, ""late_pointers_retained_in_registers"": true, ""mixed_width_tail"": true, ""native_unchanged"": true, ""nullable_packet_guard"": true, ""sequential_and_nested_packets_fit_stock_stack"": true, ""stock_admission_claim"": false, ""typed_linker_refuses_tail_width_and_extension_mismatches"": true, ""unsupported_shapes_unchanged"": true}",host-packets/summary.json
+host-diagnostic,host,passed,1168,"{""excluded"": [""pointer"", ""unknown"", ""shared""], ""functions"": 3, ""idempotent"": true, ""kvm_claim"": false, ""native_ir_pairs"": 1168, ""native_unchanged"": true, ""phi_values_preserved"": true, ""results_and_effects_equal"": true}",host/summary.json
+kvm-differential,compound_unsigned_bounds,zero_differences,4096,six output words; OR/AND error and valid paths; 257 distinct returns,"generic-source-width/comparison.json; generic-source-width/{native,bpf}-kvm.log"
+execution-identity,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage,,,generic-source-width/comparison.json
+execution-identity,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,,,generic-source-width/comparison.json
+execution-identity,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,,,generic-source-width/comparison.json
+execution-identity,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,,,generic-source-width/comparison.json
+failed-kvm-control,generic,rejected,,"invalid access to map value, value_size=1024 off=10200 size=8",generic/stock-verifier.log
+failed-kvm-control,generic-direct,rejected,,"invalid access to map value, value_size=1024 off=10200 size=8",generic-direct/stock-verifier.log
+failed-build,build-tail.log,rejected,,LLVM Argument::hasAttribute does not accept a string attribute; corrected to AttributeList::hasParamAttr,build-tail.log
+failed-build,build-units-tail.log,rejected,,LLVM Argument::hasAttribute does not accept a string attribute; corrected to AttributeList::hasParamAttr,build-units-tail.log
+wk-regression,inat_get_avx_attribute,prior_admitted_current_rejected,1,Expected recovery one admitted/closed source; actual next full delta pending,docs/history/wk-runs/wk-20261010T035509Z-delta.csv
+compiler-snapshot,arg-packets-new.so,05c29a02d540828e2b6074b9c3533ef7b11c5454d68a77d506a6e2d1a8500b14,,SHA256 of actual artifact/source,compiler/arg-packets-new.so
+compiler-snapshot,units-new,09c2173b5fc7c9c6304f8a643e6d4e2432722fca1a2f7b0809b1246bd2ef4db9,,SHA256 of actual artifact/source,compiler/units-new
+compiler-snapshot,arg-packets.so,128dd114d6c9f2db46b81c165d85389782a54f12e67619a9649e815bc1c754cc,,SHA256 of actual artifact/source,compiler/arg-packets.so
+compiler-snapshot,subprograms.so,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf,,SHA256 of actual artifact/source,compiler/subprograms.so
+compiler-snapshot,scalar_arg_packets.cpp,ab0ee3a569ceb52b10e4bc53581bf3eadcb5b27a4a5012a1d00bf7b320bfc48e,,SHA256 of actual artifact/source,compiler/scalar_arg_packets.cpp
+compiler-snapshot,scalar_index_arguments.h,0fd9c852a2afe0f97f50f660f3554c2fc29f67fde3b97e009e9be5bae53cccf8,,SHA256 of actual artifact/source,compiler/scalar_index_arguments.h
+compiler-snapshot,batch_units.cpp,35e339c7a5893a695c8e1d8925bd85b8bfd40279a5819058d253563d8d47c9c3,,SHA256 of actual artifact/source,compiler/batch_units.cpp
+compiler,LLVM,18.1.3,,BPF v3; verifier limits unchanged,generic-source-width/comparison.json; stages.json; prepared-source-width/commands.json
+raw,archive,,,"compressed raw and scoped inputs; canonical IR/BTF/images referenced, not copied",results/v-guard-regression-20261010.tar.gz

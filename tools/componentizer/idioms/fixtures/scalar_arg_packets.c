@@ -37,6 +37,34 @@ __attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input
   p->result = code_accumulator;
   return 0;
 }
+#elif defined(COMPOUND_BOUNDS_CONTROL)
+static volatile u64 guarded_table[32][4];
+__attribute__((noinline)) void v_guard_configure(u64 seed) {
+#pragma clang loop unroll(full)
+  for (unsigned i = 0; i < 32; ++i) {
+#pragma clang loop unroll(full)
+    for (unsigned j = 0; j < 4; ++j)
+      guarded_table[i][j] = seed ^ (i * 65537ULL + j * 257ULL);
+  }
+}
+__attribute__((noinline)) u64 v_guard_or(unsigned char row, unsigned char column) {
+  if (row > 31 || column > 3) return ~0ULL;
+  return guarded_table[row][column];
+}
+__attribute__((noinline)) u64 v_guard_and(unsigned char row, unsigned char column) {
+  if (row < 32 && column < 4) return guarded_table[row][column] ^ 0x12345ULL;
+  return 17;
+}
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *p) {
+  v_guard_configure(p->argument[2]);
+  p->result = v_guard_or((unsigned char)(p->argument[0] & 63),
+                        (unsigned char)(p->argument[1] & 7));
+  p->argument[3] = v_guard_and((unsigned char)(p->argument[1] & 63),
+                             (unsigned char)(p->argument[4] & 7));
+  p->argument[4] = v_guard_or((unsigned char)(p->argument[2] & 63),
+                            (unsigned char)(p->argument[0] & 7));
+  return 0;
+}
 #elif defined(ALIGNMENT_VIEW_CONTROL)
 static unsigned char alignment_bytes[32] __attribute__((aligned(8)));
 __attribute__((noinline)) void v_alignment_configure(u64 seed) {

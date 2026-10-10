@@ -3,6 +3,7 @@
 #include "../debug_linkage.h"
 #include "../component_link/parameter_debug.h"
 #include "address_value_arguments.h"
+#include "scalar_index_arguments.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
@@ -30,7 +31,8 @@ Shape shape(FunctionType *type, AttributeList attributes = {}) {
       if (type->getParamType(i)->isPointerTy()) result.registers.push_back(i);
   for (unsigned i = 0; i < type->getNumParams(); ++i)
     if (result.registers.size() < 4 && !is_contained(result.registers, i) &&
-        !attributes.hasParamAttr(i, "ebpfos.address.word"))
+        !attributes.hasParamAttr(i, "ebpfos.address.word") &&
+        !attributes.hasParamAttr(i, "ebpfos.scalar.index-tail"))
       result.registers.push_back(i);
   for (unsigned i = 0; i < type->getNumParams(); ++i)
     if (!is_contained(result.registers, i)) result.tail.push_back(i);
@@ -40,7 +42,8 @@ bool eligible(FunctionType *type, AttributeList attributes = {}) {
   if (type->isVarArg()) return false;
   bool addressWord = false;
   for (unsigned i=0;i<type->getNumParams();++i)
-    addressWord |= attributes.hasParamAttr(i,"ebpfos.address.word");
+    addressWord |= attributes.hasParamAttr(i,"ebpfos.address.word") ||
+        attributes.hasParamAttr(i,"ebpfos.scalar.index-tail");
   if (type->getNumParams()<=5 && !addressWord) return false;
   auto word = [](Type *t) {
     return (t->isIntegerTy() && t->getIntegerBitWidth() <= 64) ||
@@ -182,6 +185,7 @@ void describePacket(Function &function, FunctionType *original, const Shape &pla
 struct ScalarPackets : PassInfoMixin<ScalarPackets> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     if (!Triple(module.getTargetTriple()).isBPF()) return PreservedAnalyses::all();
+    unsigned indexArguments=ebpfos::markScalarIndexArguments(module);
     unsigned parameters = 0;
     component_link::PointerSourceDescriptions pointers(module);
     for (Function &f : module)
@@ -307,7 +311,15 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
           } else {
             unsigned index = llvm::find(plan.tail, arg.getArgNo()) - plan.tail.begin();
             auto *slot = b.CreateConstInBoundsGEP2_32(storage, packet, 0, index);
-            replacement = b.CreateTruncOrBitCast(b.CreateAlignedLoad(b.getInt64Ty(), slot, Align(8)), arg.getType());
+            if (old->getAttributes().hasParamAttr(arg.getArgNo(), "ebpfos.scalar.index-tail") &&
+                (arg.getType()->isIntegerTy(8) || arg.getType()->isIntegerTy(16) ||
+                 arg.getType()->isIntegerTy(32))) {
+              unsigned bytes=arg.getType()->getIntegerBitWidth()/8;
+              unsigned offset=module.getDataLayout().isLittleEndian()?0:8-bytes;
+              Value *field=offset?b.CreateConstGEP1_32(b.getInt8Ty(),slot,offset):slot;
+              replacement=b.CreateAlignedLoad(arg.getType(),field,commonAlignment(Align(8),offset));
+            } else
+              replacement = b.CreateTruncOrBitCast(b.CreateAlignedLoad(b.getInt64Ty(), slot, Align(8)), arg.getType());
           }
           arg.replaceAllUsesWith(replacement);
         }
@@ -353,7 +365,8 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
     if (verifyModule(module, &errs())) report_fatal_error("invalid scalar packet ABI");
     errs() << "SCALAR_ARG_PACKETS functions=" << functions.size() << " calls=" << calls.size()
            << " parameter_projections=" << parameters << " address_values=" << addressValues << '\n';
-    return functions.empty() && calls.empty() && !parameters && !addressValues ? PreservedAnalyses::all() : PreservedAnalyses::none();
+    if(indexArguments)errs() << "SCALAR_INDEX_ARGUMENTS arguments=" << indexArguments << '\n';
+    return functions.empty() && calls.empty() && !parameters && !addressValues && !indexArguments ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
 };
 }
