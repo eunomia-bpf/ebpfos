@@ -42,6 +42,23 @@ no measured runtime cost. [2026-10-10 implementation](https://github.com/eunomia
 
 ## Decision and rule location
 
+For the 2026-10-10 scalar-storage instance, [5f221e8d](https://github.com/eunomia-bpf/ebpfos/commit/5f221e8d773d16971e42d443d72db404e5868c7f)
+recovers integer cells from the exact linked allocation before applying the
+existing refinement. Requiring an actual array type is simpler but missed
+Linux's single-word and nested bitmaps. Treating any cast as a larger array
+would invent capacity; the selected recursive layout check requires matching
+integer leaves, contiguous offsets and the complete allocation extent.
+Full-cell source loads and supported RMW ordering remain intact, while mixed
+or padded storage, partial accesses, wrapping/escaping addresses and CPU
+storage retain their barriers. This adds generic compiler analysis without
+new pointer/write authority or a verifier change. `test_taint` shrinks 17→12
+translated slots, with 11 rejected→10 accepted processed instructions; these
+are scoped code/work results, with runtime cost unmeasured. Its 8,192 actual
+Linux pairs cover all 64 bit positions and 121 word patterns, each position
+both zero and one. `dirty_sched_domain_sysctl` retains its separate atomic
+call rejection. [Analysis and both CSVs](../../experiments/v-verifier/SCALAR-STORAGE-BOUNDS-20261010.md)
+keep these subjects separate from WK's pending containing-run delta.
+
 The 2026-10-10 [75a6a58f](https://github.com/eunomia-bpf/ebpfos/commit/75a6a58fd2b94b2d9b5cded6b7d3729f84b20378)
 [loop-array extension and CSV](../../experiments/v-verifier/LOOP-ARRAY-BOUNDS-20261010.md)
 add LLVM ScalarEvolution's signed index range when KnownBits cannot establish
