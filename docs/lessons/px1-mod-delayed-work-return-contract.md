@@ -1,5 +1,10 @@
 # A false delay modification could schedule or suppress work
 
+A delay modification can create new work after cancellation, and its Boolean reports prior pending state rather than a universal scheduling verdict. The same false return can accompany a successful new schedule or suppression by a disable hold; preserving only the Boolean loses the source effect and request accounting needed for retirement.
+
+## What happened
+
+On 2026-10-10 [132d3cb5](https://github.com/eunomia-bpf/ebpfos/commit/132d3cb5) published
 The [native KVM prototype](../../experiments/proto/delayed-work-modify/README.md),
 [analysis](../../experiments/proto/delayed-work-modify/analysis.md) and adjacent
 [48-row CSV](../../experiments/proto/delayed-work-modify/measurements.csv)
@@ -16,12 +21,20 @@ modifications returned false and ran once. All 48 observed callbacks retained
 their tags. Pending 500-tick timers changed to 49–50 ticks remaining for
 50 ms updates; zero-delay updates instead submitted work immediately.
 
+## Root cause
+
 The [Linux implementation](../../kernel/kernel/workqueue.c) returns prior
 pending state from `work_grab_pending`. It tests the disable count afterward
 before arming or queueing. Thus false is neither an unconditional rejection
 nor an unconditional successful schedule. The zero-delay path skips the timer
 but still goes through the disable check. Compiler lowering must preserve
 both the return contract and the separate enqueue effect.
+
+## Options and trade-offs
+
+Using the return alone simplifies bookkeeping but misclassifies both new schedules and disabled suppression. Recording the source state transition, actual pending effect and captured producer references costs more analysis and ledger work while preserving Linux behavior. Cancellation drains/removes the current instance but leaves this producer open; persistent disabling closes submissions for these states and requires later balanced release. Explicit resume creates new work; treating it as recovered old requests would lose canceled deadline/order semantics. A faithful C++ lowering must retain the return and effects within unchanged stock lifetime/context checks, fitting [Design P3/P4/P5/Safety](../design.md). Native timings include clocks and scheduling and establish no compiled runtime cost or admission improvement.
+
+## Decision and rule location
 
 For component retirement, cancellation permits this producer to create new
 work; disabling closed it for the tested idle/pending states. That closure did
@@ -38,4 +51,12 @@ physical old-code reclamation, BTF migration and request recovery are untested.
 
 This extends [disable-depth semantics](px1-delayed-work-disable-depth.md) and
 [enqueue versus requests](px1-work-enqueue-not-request.md), under
-[design P4/P5/Safety](../design.md). The LS-owned index is unchanged.
+[design P4/P5/Safety](../design.md), which owns source-effect preservation and retirement. This control implements no compiled ledger discovery or switching.
+
+## Notice it early
+
+Cross idle, canceled, disabled and timer-pending states with zero/nonzero delay. Hold the queue so target entry cannot obscure the post-modification state; check timer/work flags, the Boolean and eventual tagged entries independently. Separate the disabled observation interval from explicit resume timing: an eventual body does not mean the suppressed request executed.
+
+## Related lessons
+
+[Nested disable holds](px1-delayed-work-disable-depth.md), [timer stage](px1-delayed-work-timer-stage.md), [enqueue versus requests](px1-work-enqueue-not-request.md), [timer rearm after disarm](px1-timer-rearm-after-disarm.md), [flush return versus completion](flush-return-versus-work-completion.md).

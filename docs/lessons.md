@@ -300,6 +300,8 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 - [A task lifetime was treated as an application request boundary](lessons/task-epoch-versus-request-boundary.md) — Pinning a pathname generation to a Linux task does not identify where an application request starts and ends.
 - [Timer shutdown does not drain its workqueue](lessons/px1-timer-shutdown-leaves-work.md) — Closing future timer arms left queued or sleeping old work to be joined separately.
 - [A pending delayed item was absent from the queue flush](lessons/px1-delayed-work-timer-stage.md) — The timer stage retained callback and queue references before workqueue submission.
+- [A false disable still acquired a hold](lessons/px1-delayed-work-disable-depth.md) — Pending-state Booleans did not replace balanced nested disable holds or separate producer retirement.
+- [A false delay modification could schedule or suppress work](lessons/px1-mod-delayed-work-return-contract.md) — Prior-pending return values differed from actual enqueue effects on idle and disabled items.
 
 - [Disarming a timer left its running callback able to rearm](lessons/px1-timer-rearm-after-disarm.md) — Draining or serializing the active producer closed a rearm interval that a stop flag alone left open.
 - [Kernel timer deletion drained a callback but left rearm valid](lessons/px1-kernel-timer-drain-and-shutdown.md) — Current callback draining and future arm suppression required distinct Linux API semantics.
