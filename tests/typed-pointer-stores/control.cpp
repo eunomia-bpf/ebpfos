@@ -16,6 +16,7 @@ static bpf_insn op(unsigned char code,unsigned d,unsigned s,short off,int imm) {
   bpf_insn i={};i.code=code;i.dst_reg=d;i.src_reg=s;i.off=off;i.imm=imm;return i;
 }
 static int syscall_bpf(int cmd,bpf_attr &a) {return syscall(__NR_bpf,cmd,&a,sizeof(a));}
+static int member_offset(const btf *types,int id,const char *name);
 static void log(const std::string &name) {
   std::ofstream file(name+".verifier");file<<logbuf.data();
 }
@@ -97,7 +98,6 @@ static void calibrate(const btf *kernel) {
     printf("CALIBRATION mode=%u admitted=%d errno=%d executed=0\n",mode,fd>=0,fd<0?error:0);
     log("calibration-"+std::to_string(mode));if(fd>=0)close(fd);
   }
-  btf__free(types);
   int taskvar=btf__find_by_name_kind(kernel,"current_task",BTF_KIND_VAR);
   if(taskvar>0) {
     std::vector<bpf_insn> code={
@@ -132,6 +132,27 @@ static void calibrate(const btf *kernel) {
       log(std::string(name)+(write?"-write":"-read"));if(fd>=0)close(fd);
     }
   }
+  int variable=btf__find_by_name_kind(kernel,"rcu_data",BTF_KIND_VAR);
+  int type=btf__find_by_name_kind(kernel,"rcu_data",BTF_KIND_STRUCT);
+  int offset=type>0 ? member_offset(kernel,type,"cpu") : -1;
+  if(variable>0 && offset>=0)for(unsigned write=0;write<2;write++) {
+    std::vector<bpf_insn> code={
+      op(BPF_LD|BPF_DW|BPF_IMM,1,BPF_PSEUDO_BTF_ID,0,variable),op(0,0,0,0,0),
+      op(BPF_JMP|BPF_CALL,0,0,0,BPF_FUNC_this_cpu_ptr)};
+    if(write)code.push_back(op(BPF_ST|BPF_W|BPF_MEM,0,0,offset,0));
+    code.push_back(op(BPF_LDX|BPF_W|BPF_MEM,0,0,offset,0));
+    code.push_back(op(BPF_JMP|BPF_EXIT,0,0,0,0));
+    bpf_ebpfos_field_access f={static_cast<__u32>(type),static_cast<__u32>(offset),4,0};
+    bpf_attr a={};a.prog_type=BPF_PROG_TYPE_NETFILTER+1;a.prog_flags=BPF_F_EBPFOS_COMPONENT;
+    a.insns=(__u64)code.data();a.insn_cnt=code.size();a.license=(__u64)"GPL";
+    a.prog_btf_fd=btf__fd(types);a.func_info=(__u64)&info;a.func_info_cnt=1;a.func_info_rec_size=sizeof(info);
+    if(write){a.ebpfos_field_accesses=(__u64)&f;a.ebpfos_field_access_cnt=1;}
+    a.log_buf=(__u64)logbuf.data();a.log_size=logbuf.size();a.log_level=2;
+    memset(logbuf.data(),0,logbuf.size());int fd=syscall_bpf(BPF_PROG_LOAD,a);int error=errno;
+    printf("CALIBRATION scalar_slot=percpu_struct write=%u admitted=%d errno=%d executed=0\n",write,fd>=0,fd<0?error:0);
+    log(std::string("percpu_struct")+(write?"-write":"-read"));if(fd>=0)close(fd);
+  }
+  btf__free(types);
 }
 static void matrix(const btf *kernel) {
   int list=btf__find_by_name_kind(kernel,"list_head",BTF_KIND_STRUCT);
@@ -181,6 +202,7 @@ static void matrix(const btf *kernel) {
     memset(logbuf.data(),0,logbuf.size());int fd=syscall_bpf(BPF_PROG_LOAD,a);int error=errno;
     printf("MATRIX case=%s admitted=%d errno=%d btf_fd=%d executed=0\n",name,fd>=0,fd<0?error:0,btf__fd(types));
     log("matrix-"+mode);if(fd>=0)close(fd);
+    if(fd>=0 && mode!="null" && mode!="list-live")std::exit(3);
   }
   btf__free(types);
 }
@@ -202,8 +224,11 @@ static void lifetime_matrix(const btf *kernel,bool nullability_only=false) {
   btf__add_decl_tag(types,"arg:ctx",writer,0);
   if(btf__load_into_kernel(types)<0)return;
   bpf_func_info info[]={{0,static_cast<__u32>(entry)},{2,static_cast<__u32>(writer)}};
-  for(auto *name:{"live-rcu-publication","expired-rcu","live-reference-publication","expired-reference","null-nonnullable-group-leader"}) {
-    bool null_case=std::string(name)=="null-nonnullable-group-leader";
+  for(auto *name:{"live-rcu-publication","expired-rcu","live-reference-publication","expired-reference",
+                 "null-nonnullable-group-leader","null-nonnullable-real-parent",
+                 "null-nonnullable-cgroups","null-nonnullable-cpus-ptr",
+                 "immediate-null-nonnullable-group-leader"}) {
+    bool null_case=std::string(name).find("null-nonnullable-")!=std::string::npos;
     if(nullability_only && !null_case)continue;
     std::string mode=name;bool reference=mode.find("reference")!=std::string::npos;
     int acquire=btf__find_by_name_kind(kernel,reference?"bpf_task_acquire":"bpf_rcu_read_lock",BTF_KIND_FUNC);
@@ -228,11 +253,17 @@ static void lifetime_matrix(const btf *kernel,bool nullability_only=false) {
       code.push_back(op(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,release));
     }
     if(reference)code[branch].off=code.size()-branch-1;
+    int target=leader;
+    if(mode=="null-nonnullable-real-parent")target=parent;
+    if(mode=="null-nonnullable-cgroups")target=member_offset(kernel,task,"cgroups");
+    if(mode=="null-nonnullable-cpus-ptr")target=member_offset(kernel,task,"cpus_ptr");
+    if(target<0){printf("MATRIX case=%s prerequisite_missing=1\n",name);continue;}
     if(null_case)code={op(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_CALL,0,1),op(BPF_JMP|BPF_EXIT,0,0,0,0),
       op(BPF_LDX|BPF_DW|BPF_MEM,6,1,8,0),op(BPF_ALU64|BPF_MOV|BPF_K,7,0,0,0),
-      op(BPF_STX|BPF_DW|BPF_MEM,6,7,leader,0)};
+      mode.find("immediate-")==0 ? op(BPF_ST|BPF_DW|BPF_MEM,6,0,target,0)
+                                : op(BPF_STX|BPF_DW|BPF_MEM,6,7,target,0)};
     code.push_back(op(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,0));code.push_back(op(BPF_JMP|BPF_EXIT,0,0,0,0));
-    bpf_ebpfos_field_access f={static_cast<__u32>(task),static_cast<__u32>(leader),8,1};
+    bpf_ebpfos_field_access f={static_cast<__u32>(task),static_cast<__u32>(target),8,1};
     bpf_prog_load_opts opts={};opts.sz=sizeof(opts);
     opts.log_level=2;opts.log_size=logbuf.size();opts.log_buf=logbuf.data();
     opts.prog_btf_fd=btf__fd(types);opts.func_info=info;opts.func_info_cnt=2;opts.func_info_rec_size=sizeof(info[0]);
@@ -241,7 +272,7 @@ static void lifetime_matrix(const btf *kernel,bool nullability_only=false) {
     int fd=bpf_prog_load(static_cast<bpf_prog_type>(BPF_PROG_TYPE_NETFILTER+1),"lifetime","GPL",code.data(),code.size(),&opts);
     printf("MATRIX case=%s admitted=%d errno=%d btf_fd=%d executed=0\n",name,fd>=0,fd<0?errno:0,btf__fd(types));
     log("matrix-"+mode);if(fd>=0)close(fd);
-    if(null_case && fd>=0)std::exit(3);
+    if(fd>=0 && (null_case || mode.find("expired")!=std::string::npos))std::exit(3);
   }
   btf__free(types);
 }

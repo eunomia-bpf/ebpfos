@@ -1,0 +1,3 @@
+kind,case,verdict,executed,evidence
+host,canonical configuration plus L1,olddefconfig completed,0,results/u-typed-store-read-facts-20261010/olddefconfig.log
+control,shared read-side nullability,KVM pending,0,results/u-typed-store-read-facts-20261010/

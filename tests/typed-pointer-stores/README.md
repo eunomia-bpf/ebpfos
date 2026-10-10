@@ -3,6 +3,14 @@
 **Failed diagnostic; do not land this patch.** NULL into stock-never-NULL
 `task_struct.group_leader` admits; never executed. Implementation stopped.
 
+The renewed option-(b) control uses `l1-read-facts-control.patch`, which reuses
+stock read-side field predicates for store nullability. It is a separate
+diagnostic, not the failed patch's replacement in the product kernel. The
+expanded matrix covers four stock-never-NULL task fields and an immediate
+NULL store; wrong-value or expired-pointer admissions stop the runner. Its
+persistent-publication check still rejects unmodeled list/LRU writes. See
+[retry evidence](../../experiments/u-imports/typed-store-read-facts-20261010.md).
+
 This is the decisive control for the approved option (b), using the canonical
 configuration and unchanged verifier budgets. The archived `l1-control.patch`
 adds a generic value-aware check before access hooks, function-scoped L1 field

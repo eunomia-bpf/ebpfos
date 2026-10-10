@@ -1,0 +1,536 @@
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 9778b4793..ec8f2995d 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -3239,6 +3239,10 @@ int btf_struct_access(struct bpf_verifier_log *log,
+ 		      const struct bpf_reg_state *reg,
+ 		      int off, int size, enum bpf_access_type atype,
+ 		      u32 *next_btf_id, enum bpf_type_flag *flag, const char **field_name);
++int btf_struct_store_access(struct bpf_verifier_log *log,
++			    const struct bpf_reg_state *reg, int off, int size,
++			    u32 *pointee_id, enum bpf_type_flag *flag, bool *nullable,
++			    const char **field_name);
+ int ebpfos_btf_struct_access(const struct bpf_prog *prog,
+ 			     struct bpf_verifier_log *log,
+ 			     const struct bpf_reg_state *reg,
+diff --git a/include/linux/bpf_types.h b/include/linux/bpf_types.h
+index b13de31e1..0ac87091e 100644
+--- a/include/linux/bpf_types.h
++++ b/include/linux/bpf_types.h
+@@ -79,6 +79,10 @@ BPF_PROG_TYPE(BPF_PROG_TYPE_LSM, lsm,
+ #endif
+ BPF_PROG_TYPE(BPF_PROG_TYPE_SYSCALL, bpf_syscall,
+ 	      void *, void *)
++#ifdef CONFIG_EBPFOS
++BPF_PROG_TYPE(BPF_PROG_TYPE_EBPFOS_COMPONENT, ebpfos_memory_control,
++	      void *, void *)
++#endif
+ #ifdef CONFIG_NETFILTER_BPF_LINK
+ BPF_PROG_TYPE(BPF_PROG_TYPE_NETFILTER, netfilter,
+ 	      struct bpf_nf_ctx, struct bpf_nf_ctx)
+diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
+index c7b5b7e80..368a25662 100644
+--- a/include/uapi/linux/bpf.h
++++ b/include/uapi/linux/bpf.h
+@@ -1091,6 +1091,7 @@ enum bpf_prog_type {
+ 	BPF_PROG_TYPE_SK_LOOKUP,
+ 	BPF_PROG_TYPE_SYSCALL, /* a program that can execute syscalls */
+ 	BPF_PROG_TYPE_NETFILTER,
++	BPF_PROG_TYPE_EBPFOS_COMPONENT,
+ 	__MAX_BPF_PROG_TYPE
+ };
+ 
+@@ -1520,14 +1521,14 @@ enum {
+ 	BPF_STREAM_STDERR = 2,
+ };
+ 
+-/* A scalar field write declaration for BPF_F_EBPFOS_COMPONENT programs.
++/* A field write declaration for BPF_F_EBPFOS_COMPONENT programs.
+  * BTF IDs refer to the vmlinux BTF of the kernel that loads the program.
+  */
+ struct bpf_ebpfos_field_access {
+ 	__u32 btf_id;
+ 	__u32 offset;
+ 	__u32 size;
+-	__u32 reserved;
++	__u32 func_info_idx;
+ };
+ 
+ union bpf_attr {
+diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+index cd1df9a0c..e285c11e1 100644
+--- a/kernel/bpf/btf.c
++++ b/kernel/bpf/btf.c
+@@ -6320,6 +6320,7 @@ static int btf_validate_prog_ctx_type(struct bpf_verifier_log *log, const struct
+ 		break;
+ 	case BPF_PROG_TYPE_TRACEPOINT:
+ 	case BPF_PROG_TYPE_SYSCALL:
++	case BPF_PROG_TYPE_EBPFOS_COMPONENT:
+ 	case BPF_PROG_TYPE_EXT:
+ 		return 0; /* anything goes */
+ 	default:
+@@ -7115,7 +7116,7 @@ enum bpf_struct_walk_result {
+ static int btf_struct_walk(struct bpf_verifier_log *log, const struct btf *btf,
+ 			   const struct btf_type *t, int off, int size,
+ 			   u32 *next_btf_id, enum bpf_type_flag *flag,
+-			   const char **field_name)
++			   const char **field_name, bool *nullable)
+ {
+ 	u32 i, moff, mtrue_end, msize = 0, total_nelems = 0;
+ 	const struct btf_type *mtype, *elem_type = NULL;
+@@ -7329,20 +7330,42 @@ static int btf_struct_walk(struct bpf_verifier_log *log, const struct btf *btf,
+ 
+ 			/* check type tag */
+ 			t = btf_type_by_id(btf, mtype->type);
++			if (nullable) {
++				*nullable = true;
++				while (t && (btf_type_is_modifier(t) || btf_type_is_type_tag(t))) {
++					if (btf_type_is_type_tag(t) && !btf_type_kflag(t)) {
++						tag_value = __btf_name_by_offset(btf, t->name_off);
++						if (!strcmp(tag_value, "user"))
++							tmp_flag |= MEM_USER;
++						if (!strcmp(tag_value, "percpu"))
++							tmp_flag |= MEM_PERCPU;
++						if (!strcmp(tag_value, "rcu"))
++							tmp_flag |= MEM_RCU;
++						if (!strcmp(tag_value, "nonnull"))
++							*nullable = false;
++					}
++					t = btf_type_by_id(btf, t->type);
++				}
++				t = btf_type_by_id(btf, mtype->type);
++			}
+ 			if (btf_type_is_type_tag(t) && !btf_type_kflag(t)) {
+ 				tag_value = __btf_name_by_offset(btf, t->name_off);
+ 				/* check __user tag */
+ 				if (strcmp(tag_value, "user") == 0)
+-					tmp_flag = MEM_USER;
++					tmp_flag |= MEM_USER;
+ 				/* check __percpu tag */
+ 				if (strcmp(tag_value, "percpu") == 0)
+-					tmp_flag = MEM_PERCPU;
++					tmp_flag |= MEM_PERCPU;
+ 				/* check __rcu tag */
+ 				if (strcmp(tag_value, "rcu") == 0)
+-					tmp_flag = MEM_RCU;
++					tmp_flag |= MEM_RCU;
+ 			}
+ 
+ 			stype = btf_type_skip_modifiers(btf, mtype->type, &id);
++			if (nullable) {
++				*next_btf_id = id;
++				*flag |= tmp_flag;
++			}
+ 			if (btf_type_is_struct(stype)) {
+ 				*next_btf_id = id;
+ 				*flag |= tmp_flag;
+@@ -7409,7 +7432,7 @@ int btf_struct_access(struct bpf_verifier_log *log,
+ 
+ 	t = btf_type_by_id(btf, id);
+ 	do {
+-		err = btf_struct_walk(log, btf, t, off, size, &id, &tmp_flag, field_name);
++		err = btf_struct_walk(log, btf, t, off, size, &id, &tmp_flag, field_name, NULL);
+ 
+ 		switch (err) {
+ 		case WALK_PTR:
+@@ -7450,6 +7473,33 @@ int btf_struct_access(struct bpf_verifier_log *log,
+ 	return -EINVAL;
+ }
+ 
++/* Describe a stored pointer even where the read ABI deliberately returns a
++ * scalar (local allocated objects). This grants no write or lifetime rights.
++ */
++int btf_struct_store_access(struct bpf_verifier_log *log,
++			    const struct bpf_reg_state *reg, int off, int size,
++			    u32 *pointee_id, enum bpf_type_flag *flag,
++			    bool *nullable, const char **field_name)
++{
++	const struct btf_type *t = btf_type_by_id(reg->btf, reg->btf_id);
++	u32 id = reg->btf_id;
++	int ret;
++
++	do {
++		ret = btf_struct_walk(log, reg->btf, t, off, size, &id, flag,
++				      field_name, nullable);
++		if (ret == WALK_PTR || ret == WALK_PTR_UNTRUSTED) {
++			*pointee_id = id;
++			return PTR_TO_BTF_ID;
++		}
++		if (ret != WALK_STRUCT)
++			return ret;
++		t = btf_type_by_id(reg->btf, id);
++		off = 0;
++	} while (t);
++	return -EINVAL;
++}
++
+ /* Check that two BTF types, each specified as an BTF object + id, are exactly
+  * the same. Trivial ID check is not enough due to module BTFs, because we can
+  * end up with two different module BTFs, but IDs point to the common type in
+@@ -7487,7 +7537,7 @@ bool btf_struct_ids_match(struct bpf_verifier_log *log,
+ 	type = btf_type_by_id(btf, id);
+ 	if (!type)
+ 		return false;
+-	err = btf_struct_walk(log, btf, type, off, 1, &id, &flag, NULL);
++	err = btf_struct_walk(log, btf, type, off, 1, &id, &flag, NULL, NULL);
+ 	if (err != WALK_STRUCT)
+ 		return false;
+ 
+@@ -9064,6 +9114,7 @@ static int bpf_prog_type_to_kfunc_hook(enum bpf_prog_type prog_type)
+ 	case BPF_PROG_TYPE_STRUCT_OPS:
+ 		return BTF_KFUNC_HOOK_STRUCT_OPS;
+ 	case BPF_PROG_TYPE_TRACING:
++	case BPF_PROG_TYPE_EBPFOS_COMPONENT:
+ 	case BPF_PROG_TYPE_TRACEPOINT:
+ 	case BPF_PROG_TYPE_RAW_TRACEPOINT:
+ 	case BPF_PROG_TYPE_PERF_EVENT:
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index b7e1dec10..9261b460e 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -2931,7 +2931,8 @@ static int bpf_prog_load(union bpf_attr *attr, bpfptr_t uattr, u32 uattr_size)
+ 		return -EINVAL;
+ 	if (attr->ebpfos_field_access_cnt &&
+ 	    (!(attr->prog_flags & BPF_F_EBPFOS_COMPONENT) ||
+-	     (type != BPF_PROG_TYPE_SYSCALL &&
++	     (type != BPF_PROG_TYPE_EBPFOS_COMPONENT &&
++	      type != BPF_PROG_TYPE_SYSCALL &&
+ 	      type != BPF_PROG_TYPE_RAW_TRACEPOINT &&
+ 	      (type != BPF_PROG_TYPE_TRACING ||
+ 	       attr->expected_attach_type != BPF_TRACE_FENTRY)) ||
+@@ -2953,7 +2954,9 @@ static int bpf_prog_load(union bpf_attr *attr, bpfptr_t uattr, u32 uattr_size)
+ 				 BPF_F_TOKEN_FD))
+ 		return -EINVAL;
+ 	if ((attr->prog_flags & BPF_F_EBPFOS_COMPONENT) &&
+-	    !((type == BPF_PROG_TYPE_SYSCALL &&
++	    !((type == BPF_PROG_TYPE_EBPFOS_COMPONENT &&
++	       !(attr->prog_flags & BPF_F_SLEEPABLE)) ||
++	      (type == BPF_PROG_TYPE_SYSCALL &&
+ 	       (attr->prog_flags & BPF_F_SLEEPABLE)) ||
+ 	      (type == BPF_PROG_TYPE_RAW_TRACEPOINT &&
+ 	       !(attr->prog_flags & BPF_F_SLEEPABLE)) ||
+@@ -3092,7 +3095,7 @@ static int bpf_prog_load(union bpf_attr *attr, bpfptr_t uattr, u32 uattr_size)
+ 			goto free_prog;
+ 		}
+ 		for (u32 i = 0; i < attr->ebpfos_field_access_cnt; i++) {
+-			if (!fields[i].btf_id || fields[i].reserved ||
++			if (!fields[i].btf_id || fields[i].func_info_idx >= attr->func_info_cnt ||
+ 			    !fields[i].size || fields[i].size > 8) {
+ 				kvfree(fields);
+ 				err = -EINVAL;
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index ca2a9e593..e41285a50 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -6537,7 +6537,7 @@ BTF_TYPE_SAFE_TRUSTED_OR_NULL(struct vm_area_struct) {
+ };
+ 
+ static bool type_is_rcu(struct bpf_verifier_env *env,
+-			struct bpf_reg_state *reg,
++			const struct bpf_reg_state *reg,
+ 			const char *field_name, u32 btf_id)
+ {
+ 	BTF_TYPE_EMIT(BTF_TYPE_SAFE_RCU(struct task_struct));
+@@ -6549,7 +6549,7 @@ static bool type_is_rcu(struct bpf_verifier_env *env,
+ }
+ 
+ static bool type_is_rcu_or_null(struct bpf_verifier_env *env,
+-				struct bpf_reg_state *reg,
++				const struct bpf_reg_state *reg,
+ 				const char *field_name, u32 btf_id)
+ {
+ 	BTF_TYPE_EMIT(BTF_TYPE_SAFE_RCU_OR_NULL(struct mm_struct));
+@@ -6560,7 +6560,7 @@ static bool type_is_rcu_or_null(struct bpf_verifier_env *env,
+ }
+ 
+ static bool type_is_trusted(struct bpf_verifier_env *env,
+-			    struct bpf_reg_state *reg,
++			    const struct bpf_reg_state *reg,
+ 			    const char *field_name, u32 btf_id)
+ {
+ 	BTF_TYPE_EMIT(BTF_TYPE_SAFE_TRUSTED(struct bpf_iter_meta));
+@@ -6572,7 +6572,7 @@ static bool type_is_trusted(struct bpf_verifier_env *env,
+ }
+ 
+ static bool type_is_trusted_or_null(struct bpf_verifier_env *env,
+-				    struct bpf_reg_state *reg,
++				    const struct bpf_reg_state *reg,
+ 				    const char *field_name, u32 btf_id)
+ {
+ 	BTF_TYPE_EMIT(BTF_TYPE_SAFE_TRUSTED_OR_NULL(struct socket));
+@@ -6583,6 +6583,114 @@ static bool type_is_trusted_or_null(struct bpf_verifier_env *env,
+ 					  "__safe_trusted_or_null");
+ }
+ 
++/* A field permission is not a stored-value capability. Run this check before
++ * any subsystem write hook, including for allocated objects whose reads use
++ * the scalar ABI. Unmodelled persistent ownership/RCU publication fails closed.
++ */
++static int check_btf_pointer_store(struct bpf_verifier_env *env,
++				   struct bpf_reg_state *dst,
++				   struct bpf_reg_state *value,
++				   int off, int size, bool *pointer_field)
++{
++	enum bpf_type_flag flags = 0;
++	const char *field_name = NULL;
++	u32 pointee = 0;
++	bool nullable = true;
++	int ret;
++
++	ret = btf_struct_store_access(&env->log, dst, off, size,
++				      &pointee, &flags, &nullable, &field_name);
++	if (ret < 0)
++		return ret;
++	*pointer_field = ret == PTR_TO_BTF_ID;
++	if (!*pointer_field)
++		return 0;
++	/* A store must preserve facts a later read may acquire, even when this
++	 * writer is currently outside RCU. Reuse the exact stock field/type
++	 * predicates used below by read typing; do not duplicate their tables.
++	 */
++	if (field_name && (type_is_trusted(env, dst, field_name, pointee) ||
++			   type_is_rcu(env, dst, field_name, pointee)))
++		nullable = false;
++	if (!value) {
++		/* Immediate stores cannot carry pointer provenance. */
++		const struct bpf_insn *insn = &env->prog->insnsi[env->insn_idx];
++
++		if (BPF_CLASS(insn->code) != BPF_ST || BPF_MODE(insn->code) != BPF_MEM ||
++		    insn->imm || !nullable) {
++			verbose(env, "pointer store: immediate is not a nullable null pointer\n");
++			return -EACCES;
++		}
++		return 0;
++	}
++	if (value->type == SCALAR_VALUE && tnum_is_const(value->var_off) &&
++	    !value->var_off.value) {
++		if (nullable)
++			return 0;
++		verbose(env, "pointer store: NULL violates read-side nonnull field\n");
++		return -EACCES;
++	}
++	if (base_type(value->type) != PTR_TO_BTF_ID) {
++		verbose(env, "pointer store: stored value is not a BTF pointer\n");
++		return -EACCES;
++	}
++	if (!nullable && type_may_be_null(value->type)) {
++		verbose(env, "pointer store: nullable value for nonnull field\n");
++		return -EACCES;
++	}
++	if ((value->type & (MEM_USER | MEM_PERCPU)) != (flags & (MEM_USER | MEM_PERCPU))) {
++		verbose(env, "pointer store: incompatible address space\n");
++		return -EACCES;
++	}
++	if (!tnum_is_const(value->var_off) || !pointee ||
++	    !btf_struct_ids_match(&env->log, value->btf, value->btf_id,
++				 value->var_off.value,
++				 dst->btf, pointee, false)) {
++		verbose(env, "pointer store: incompatible BTF pointee\n");
++		return -EACCES;
++	}
++	/* A self/interior link within one owning allocation cannot escape that
++	 * allocation's lifetime. A live reference to a different object is not
++	 * enough: release later would leave a dangling pointer in this field.
++	 * Generic cross-object transfer has no model for ordinary Linux fields.
++	 */
++	if (!type_is_alloc(dst->type) || !type_is_alloc(value->type) ||
++	    !dst->ref_obj_id || dst->ref_obj_id != value->ref_obj_id ||
++	    !find_reference_state(env->cur_state, value->ref_obj_id) ||
++	    (value->type & (PTR_UNTRUSTED | MEM_RCU | NON_OWN_REF))) {
++		verbose(env, "pointer store: destination lifetime or ownership transfer is unmodelled\n");
++		return -EACCES;
++	}
++	return 0;
++}
++
++static int check_component_field_authority(struct bpf_verifier_env *env,
++					  const struct bpf_reg_state *dst,
++					  int off, int size)
++{
++	u32 owner = env->cur_state->frame[env->cur_state->curframe]->subprogno;
++	const struct bpf_prog_aux *aux = env->prog->aux;
++
++	if (dst->type & (MEM_RDONLY | PTR_UNTRUSTED | PTR_MAYBE_NULL)) {
++		verbose(env, "pointer store: destination is not writable\n");
++		return -EACCES;
++	}
++	if (!is_trusted_reg(dst) && !is_rcu_reg(dst)) {
++		verbose(env, "pointer store: destination lifetime is unmodelled\n");
++		return -EACCES;
++	}
++	for (u32 i = 0; i < aux->ebpfos_field_access_cnt; i++) {
++		const struct bpf_ebpfos_field_access *f = &aux->ebpfos_field_accesses[i];
++		if (f->func_info_idx == owner &&
++		    btf_types_are_same(dst->btf, dst->btf_id, bpf_get_btf_vmlinux(), f->btf_id) &&
++		    f->offset == off && f->size == size)
++			return 0;
++	}
++	verbose(env, "pointer store: field authority missing for func#%u type=%u off=%d size=%d\n",
++		owner, dst->btf_id, off, size);
++	return -EACCES;
++}
++
+ static int check_ptr_to_btf_access(struct bpf_verifier_env *env,
+ 				   struct bpf_reg_state *regs,
+ 				   int regno, int off, int size,
+@@ -6595,6 +6703,7 @@ static int check_ptr_to_btf_access(struct bpf_verifier_env *env,
+ 	const char *field_name = NULL;
+ 	enum bpf_type_flag flag = 0;
+ 	u32 btf_id = 0;
++	bool pointer_field = false;
+ 	int ret;
+ 
+ 	if (!env->allow_ptr_leaks) {
+@@ -6643,6 +6752,24 @@ static int check_ptr_to_btf_access(struct bpf_verifier_env *env,
+ 		return -EACCES;
+ 	}
+ 
++	if (atype == BPF_WRITE) {
++		if (env->prog->aux->ebpfos_component) {
++			ret = check_component_field_authority(env, reg, off, size);
++			if (ret)
++				return ret;
++		}
++		ret = check_btf_pointer_store(env, reg,
++					    value_regno < 0 ? NULL : regs + value_regno,
++					    off, size, &pointer_field);
++		if (ret)
++			return ret;
++		/* L1 supplies authority; the generic verifier above checks values.
++		 * Allocated special fields still go through the stock checks below.
++		 */
++		if (env->prog->aux->ebpfos_component && !type_is_alloc(reg->type))
++			return 0;
++	}
++
+ 	if (env->ops->btf_struct_access && !type_is_alloc(reg->type) && atype == BPF_WRITE) {
+ 		if (!btf_is_kernel(reg->btf)) {
+ 			verifier_bug(env, "reg->btf must be kernel btf");
+diff --git a/kernel/ebpfos/Makefile b/kernel/ebpfos/Makefile
+index f477849c0..576abc81d 100644
+--- a/kernel/ebpfos/Makefile
++++ b/kernel/ebpfos/Makefile
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ # Component publication algorithms; no native function or object routes.
+ obj-y += admission.o component_graph.o executor_root.o core.o step_scope.o
++obj-y += memory_control.o
+ obj-$(CONFIG_EBPFOS_KOPERATION) += koperation.o pointer_tag.o fault_loads.o fault_rep.o fault_stores.o sfence.o
+ obj-$(CONFIG_EBPFOS_KOPERATION) += fault_movzx.o
+ obj-$(CONFIG_EBPFOS_KOPERATION) += fault_prefetch.o
+diff --git a/tools/include/uapi/linux/bpf.h b/tools/include/uapi/linux/bpf.h
+index 51c8b4aef..b03779ff9 100644
+--- a/tools/include/uapi/linux/bpf.h
++++ b/tools/include/uapi/linux/bpf.h
+@@ -1523,7 +1523,7 @@ struct bpf_ebpfos_field_access {
+ 	__u32 btf_id;
+ 	__u32 offset;
+ 	__u32 size;
+-	__u32 reserved;
++	__u32 func_info_idx;
+ };
+ 
+ union bpf_attr {
+diff --git a/kernel/ebpfos/memory_control.c b/kernel/ebpfos/memory_control.c
+new file mode 100644
+index 000000000..6c2041f27
+--- /dev/null
++++ b/kernel/ebpfos/memory_control.c
+@@ -0,0 +1,97 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* EXPERIMENT ONLY. This candidate is not the component execution runtime.
++ * Objects below are private test inputs, never objects taken over from Linux.
++ * No write-policy hook is installed. Stores use the generic verifier check.
++ */
++#include <linux/bpf.h>
++#include <linux/bpf_verifier.h>
++#include <linux/btf.h>
++#include <linux/filter.h>
++#include <linux/sched.h>
++#include <linux/slab.h>
++#include <linux/uaccess.h>
++#include "../../drivers/base/base.h"
++#include "../bpf/bpf_lru_list.h"
++
++struct memory_control_ctx {
++	struct device *device;
++	struct task_struct *task;
++	struct list_head *list;
++	u64 value;
++	struct bpf_lru_list *lru;
++	struct bpf_lru_node *node;
++	struct list_head *free;
++};
++
++static bool memory_control_access(int off, int size, enum bpf_access_type type,
++		const struct bpf_prog *prog, struct bpf_insn_access_aux *info)
++{
++	static const char * const names[] = { "device", "task_struct", "list_head",
++		NULL, "bpf_lru_list", "bpf_lru_node", "list_head" };
++	struct btf *btf = bpf_get_btf_vmlinux();
++	int id;
++
++	if (type != BPF_READ || size != 8 || off < 0 || off % 8 || off >= 56)
++		return false;
++	if (off == 24)
++		return true;
++	id = btf_find_by_name_kind(btf, names[off / 8], BTF_KIND_STRUCT);
++	if (id <= 0)
++		return false;
++	info->reg_type = PTR_TO_BTF_ID | PTR_TRUSTED;
++	info->btf = btf;
++	info->btf_id = id;
++	return true;
++}
++
++static int memory_control_run(struct bpf_prog *prog, const union bpf_attr *attr,
++		union bpf_attr __user *uattr)
++{
++	struct device *dev;
++	struct device_private *private;
++	struct list_head nodes[3];
++	struct bpf_lru_list lru = {};
++	struct bpf_lru_node node = {};
++	struct memory_control_ctx ctx;
++	u64 input;
++	u32 result;
++	int err = -ENOMEM;
++
++	/* This diagnostic executes reads only. Even admitted write controls
++	 * cannot run while the candidate's stored-value safety is unresolved.
++	 */
++	if (prog->aux->ebpfos_field_access_cnt)
++		return -EOPNOTSUPP;
++	if (attr->test.ctx_size_in != sizeof(input) || attr->test.data_in ||
++	    attr->test.ctx_out || attr->test.repeat || attr->test.flags)
++		return -EINVAL;
++	if (copy_from_user(&input, u64_to_user_ptr(attr->test.ctx_in), sizeof(input)))
++		return -EFAULT;
++	dev = kzalloc(sizeof(*dev), GFP_KERNEL);
++	private = kzalloc(sizeof(*private), GFP_KERNEL);
++	if (!dev || !private)
++		goto out;
++	dev->p = input & 1 ? private : NULL;
++	private->knode_driver.n_klist = input & 2 ? &private->klist_children : NULL;
++	for (int i = 0; i < 3; i++) {
++		nodes[i].next = &nodes[(i + 1) % 3];
++		nodes[i].prev = &nodes[(i + 2) % 3];
++	}
++	ctx = (struct memory_control_ctx){ dev, current, nodes, input, &lru, &node, &nodes[2] };
++	rcu_read_lock();
++	result = bpf_prog_run_pin_on_cpu(prog, &ctx);
++	rcu_read_unlock();
++	err = copy_to_user(&uattr->test.retval, &result, sizeof(result)) ? -EFAULT : 0;
++out:
++	kfree(private);
++	kfree(dev);
++	return err;
++}
++
++const struct bpf_verifier_ops ebpfos_memory_control_verifier_ops = {
++	.get_func_proto = tracing_prog_func_proto,
++	.is_valid_access = memory_control_access,
++};
++const struct bpf_prog_ops ebpfos_memory_control_prog_ops = {
++	.test_run = memory_control_run,
++};
