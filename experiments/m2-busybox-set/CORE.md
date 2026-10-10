@@ -1,10 +1,10 @@
 # Common core — 2026-10-10
 
-**WK's last completed (`035509`) preparation graph has a minimal lock-dependent set of 2,051
+**WK's last completed (`073245`) preparation graph has a minimal lock-dependent set of 2,051
 nodes: 1,928 image functions and 123 other nodes. Every member is reached by
 14,345/21,462 image roots (66.84%).** This is a dependency priority, not admission.
 
-Input: `results/wk-20261010T035509Z/functions.tsv.gz` (21,322 prepared bodies).
+Input: `results/wk-20261010T073245Z/functions.tsv.gz` (21,322 prepared bodies).
 The reader also streams compressed WK batches without extraction.
 Canonical LLVM 18.1.3 IR stays at `/workspaces/canonical/20261006-2d3e88d9f/`.
 Saved image membership supplies 21,462 roots, including bodies absent from WK.
@@ -36,15 +36,15 @@ in WK's graph, including binding entries and `copy_mc_enhanced_fast_string` /
 presence is not a lowering failure. Missing targets can enlarge the closure.
 These counts are neither BusyBox call frequency nor predicted admission gains.
 
-[Raw ranking](../../results/m2-core-wk-035509-20261010.tar.gz): full `ranked-functions.tsv` (22,128
+[Raw ranking](../../results/m2-core-wk-073245-20261010.tar.gz): full `ranked-functions.tsv` (22,128
 names), `majority-core.tsv`, `common-core.tsv`, summary and report script.
-[Previous snapshot](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#core-before-completed-wk-035509-join).
+[Previous snapshot](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#core-before-completed-wk-073245-join).
 SCC bitsets agree with independent traversal of 31 actual image roots.
-Only `adjust_scalar_min_max_vals` changes its recorded callee set from the previous completed batch, removing `tnum_mul` and `zext_32_to_64`. Common-core membership, reach and obstruction fields are unchanged; full ranking retains the new graph. This is not an admission gain.
+Common-core membership, reach and obstruction fields are unchanged from the prior completed batch; the full ranking now uses WK's new preparation graph. Admission is joined separately in STATUS. This is not a compiler rule or an admission gain.
 Graph ranking does not establish admission or source equivalence.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | ---: | --- |
 | Completed WK graph ranking; no compiler change | 0 | Report traversal checks; no execution claimed |
 
-[Committed core CSV](CORE-035509.csv) lists each common-core member with its reach and obstruction counts.
+[Committed core CSV](CORE-073245.csv) lists each common-core member with its reach and obstruction counts.
