@@ -1,5 +1,7 @@
 # m3-vq-inventory-20261001.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/m3-vq-inventory-20261001.tar.gz`. Run date 2026-10-01 (name); lane M3; stored allocation 4,673,536 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -33,7 +35,7 @@ Observed results (source statements, including failed attempts):
 - `m3-vq-inventory-20261001/automated/drivers/block/virtio_blk/sources/drivers/block/virtio_blk/forms.tsv`: 24 data rows; columns: module_asm, LnNlY3Rpb24JIi5pbml0Y2FsbDYuaW5pdCIsICJhIgkJ, , , <module>, 1, module
 - `m3-vq-inventory-20261001/automated/callbacks.tsv`: 12 data rows; columns: source, callback, registration, IR_store_sites, raw_closure_imports, first_boundary
 
-The extract contains 603 observation/field/table rows from 7 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 433 observation/field/table rows from 7 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -44,4 +46,4 @@ Extraction limitations; raw is retained for further review:
 - m3-vq-inventory-20261001/drivers_net_virtio_net/sources/drivers/net/virtio_net/forms.tsv: structured text exceeds the preview; full table extraction pending
 - m3-vq-inventory-20261001/automated/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv: structured text exceeds the preview; full table extraction pending
 
-CSV extracts: [m3-vq-inventory-20261001.tar.gz.001.csv](m3-vq-inventory-20261001.tar.gz.001.csv).
+CSV extracts: [m3-vq-inventory-20261001.tar.gz.key-001.csv](m3-vq-inventory-20261001.tar.gz.key-001.csv).
