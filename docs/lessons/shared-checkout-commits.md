@@ -41,6 +41,15 @@ did not isolate the two edits within this shared file.
 
 The index and remote main ref are shared mutable state. Inference: rechecking status alone does not prevent a race after inspection; committing an explicit pathspec limits which staged changes enter the commit.
 
+On 2026-10-10, LS's [bf7d69f6c assembly/callback lesson batch](https://github.com/eunomia-bpf/ebpfos/commit/bf7d69f6c)
+also captured a concurrent index line for `native-record-padding-and-debug-slices.md`
+while that target was untracked. The file was subsequently committed by its
+owner; LS preserved the index line and checked the target's committed presence.
+This repeats the shared-file boundary above: an explicit path isolates files,
+not their authors' hunks. Subsequent LS index/status steps select and inspect
+only owned hunks before committing. This publication mistake supplied no
+compiler or guest result and does not validate the other lane's lesson claims.
+
 The kernel commit explicitly attributes the include/guard to shared-file staging. Inference: staging only an owned filename was insufficient because another lane's incomplete edits occupied the same file; the measured owned build snapshot and the committed file diverged. [Kernel repair](https://github.com/eunomia-bpf/ebpfos-linux/commit/f69c1b89772c6ea2167e45b739b81f1e073715f1).
 
 ## Options and trade-offs

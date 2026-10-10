@@ -22,21 +22,11 @@ The linker adopted referenced-record checks without deleting or renaming BTF rec
 
 Compile two units with the same tag and different layouts, retain both records, and inspect the signature's actual references. Change the referenced layout while leaving an unrelated correct record present; that combination must not appear compatible.
 
-## A core pointer merge retains two actual record identities
+## Related lessons
 
-The scoped [SC source-contract check](../../experiments/sc-static-calls/CORE-TYPE-FLOW-20261010.md)
-on 2026-10-10 follows the canonical `fwnode_full_name_string` parameter to BTF
-41803 and its `fwnode_get_nth_parent` return to 41804. Both describe
-`fwnode_handle`; `ImageTypes::sameStorage` matches their complete graphs.
-The PHI nevertheless has no single nominal identity, and all three ops calls
-lose their source fields. `ktime_get_with_offset` retains `clocksource.read`
-in the same query. Raw `results/sc-guarded-objects-20261010.tar.gz` includes
-both query versions, binary-BTF member/prototype observations and their checks;
-the adjacent CSV retains all four sites.
-
-This distinguishes lost field discovery from an unavailable clock field.
-Choosing either merge input by its name or equal storage would bypass the
-separate prototype and producer-set obligations. A repair must retain every
-actual input's fields and verify the callable contract independently. No
-identity-merging rule, stock admission gain or differential execution is
-claimed; APIC/clock's unknown effects remain blockers.
+The separate [equal-storage pointer-merge lesson](equal-storage-graphs-do-not-close-callback-merge.md)
+owns the 2026-10-10 firmware callback-field loss and its open producer/prototype
+obligations. Its [source-contract report and CSV](../../experiments/sc-static-calls/CORE-TYPE-FLOW-20261010.md)
+retain all four host query sites with no product rule, stock gain or execution.
+[Canonical global ambiguity](canonical-global-btf-ambiguity.md) concerns a
+different independently checked boundary.
