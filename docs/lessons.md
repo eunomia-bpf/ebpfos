@@ -322,6 +322,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Measurement
 
+- [Different diagnostic wording could reject equal source outcomes](lessons/prose-detail-versus-semantic-outcome.md) — A differential comparator that treats diagnostic prose as the semantic result can reject two arms that satisfy the same object-identity contract.
 - [Head and tail previews omitted the middle of diagnostic logs](lessons/bounded-log-previews.md) — Bounded full-log extraction preserves middle diagnostics and distinguishes source coordinates from preview coordinates.
 - [Parent wait4 did not account for unreaped FxMark workers](lessons/wait4-without-reaped-workers-omitted-client-work.md) — A parent process resource record is not automatically the aggregate work of a multiprocess benchmark.
 - [An unreadable error log was treated as containing no error](lessons/unreadable-log-treated-as-no-error.md) — A log search needs to distinguish no matching error from failure to read the log.
@@ -506,6 +507,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Infrastructure
 
+- [The filesystem check searched a header-shaped string in data rows](lessons/findmnt-header-versus-data-column.md) — A table parser can reject the correct mounted filesystem by searching for its column heading beside the value.
 - [One metadata lock serialized independent cache input reads](lessons/cache-global-hash-lock.md) — Moving hashing outside the digest-map lock restored independent reads without a measured whole-image speedup.
 - [A text wrapper queried an absent tar-stream method](lessons/streaming-tar-text-wrapper.md) — Decoding sequential binary member lines avoided a seekability query that stopped CSV extraction.
 - [Default CSV line endings failed the Git whitespace check](lessons/csv-writer-git-whitespace.md) — An explicit LF record terminator preserved parsed values and repaired publication formatting.
@@ -679,6 +681,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Process
 
+- [Review findings used the wrong data domain and execution state](lessons/review-data-domain-and-execution-order.md) — A review can report a blocker when it mistakes a mask for a count, a per-boot assertion for an aggregate, or a reused variable’s later value for its earlier state.
 - [Renaming an unchanged protocol would reset its attempt history](lessons/renamed-protocol-reset-attempt-budget.md) — A new target or result-family name does not make an unchanged experiment scientifically distinct.
 - [Several documents appeared to own the current claims](lessons/competing-current-claim-documents.md) — Keeping old plans and drafts at active entry points can leave several incompatible descriptions of the project looking authoritative, even when routing comments point to the newest one.
 - [Writing refinement silently narrowed the research goal](lessons/silent-goal-narrowing.md) — A milestone can become a replacement objective when cautious wording and review edits reduce the intended system to the subset already implemented.

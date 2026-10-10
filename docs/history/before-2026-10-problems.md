@@ -204,6 +204,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-01:** [The first-after-update sample followed an earlier state probe](../lessons/first-after-acknowledgement-was-already-probed.md) — Historical observation order repaired; later paired run remained invalid for resources.
 - **08-01:** [Success/error normalization erased syscall return values](../lessons/success-class-erased-numeric-syscall-results.md) — Historical comparator repaired in fresh V2; V1 retains its narrower claim.
 - **08-01:** [Differential arms shared a supposedly independent fixture](../lessons/shared-fixtures-between-differential-arms.md) — Historical fixtures separated in fresh V2; no actual V1 cross-arm mutation was reported.
+- **08-01:** [Review findings used the wrong data domain and execution state](../lessons/review-data-domain-and-execution-order.md) — False review findings withdrawn; later real ownership failure retained.
+- **08-01:** [The filesystem check searched a header-shaped string in data rows](../lessons/findmnt-header-versus-data-column.md) — Host parser corrected against captured data; failed preflight preserved.
+- **08-01:** [Different diagnostic wording could reject equal source outcomes](../lessons/prose-detail-versus-semantic-outcome.md) — Pre-formal comparator wording repaired; actual source values remain required.
 - **08-02:** [A missing preload library did not identify the plugin doing translation](../lessons/dmtcp-internal-plugin-activation.md) — Fixed in the recorded scope.
 - **08-02:** [DMTCP private state could not use the host-shared result filesystem](../lessons/dmtcp-shared-result-mapping.md) — Fixed in the recorded scope.
 - **08-02:** [A remaining process-group member did not establish a live Spindle process](../lessons/process-group-zombie-completion.md) — Fixed in the recorded scope.
