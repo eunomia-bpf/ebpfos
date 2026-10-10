@@ -104,9 +104,12 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-02:** [Passing application tests left a container behind](../lessons/successful-tests-with-incomplete-cleanup.md) — Recorded container removed; upstream cleanup cause remains undiagnosed.
 - **07-10:** [Writing refinement silently narrowed the research goal](../lessons/silent-goal-narrowing.md) — Historical framing corrected; full compiler and runtime obligations remain open.
 - **07-10:** [Citations remained undefined without a bibliography command](../lessons/missing-bibliography-command.md) — Bibliography integration repaired; rendering remained separate from citation verification.
+- **07-12:** [The described action set exceeded the implemented ABI](../lessons/design-action-set-outran-implemented-abi.md) — Historical claims corrected; hook retired. Full source behavior remains open.
 - **07-13:** [A Make dry-run executed recursive recipes](../lessons/recursive-make-dry-run.md) — Dry-run execution behavior recorded; the diagnostic supplied no guest result.
 - **07-13:** [Selected children worked while their directory root failed](../lessons/selected-directory-final-operation-gap.md) — Final-directory operations repaired in the retired selection prototype.
 - **07-14:** [Aggregate operation latency included sample output](../lessons/sample-output-inside-operation-timer.md) — Both historical runners repaired aggregate latency; broad performance remained unproven.
+- **07-14:** [A writing review lacked its starting baseline](../lessons/missing-writing-entry-baseline.md) — Historical process repaired; no current runtime snapshot requirement.
+- **07-14:** [A rewrite removed required semantic observations](../lessons/rewrite-erased-semantic-obligations.md) — Historical omissions restored; full compiled-source coverage remains open.
 - **07-21:** [The completion check required an event the runner never emitted](../lessons/completion-event-name-drift.md) — Producer and completion names aligned; three scoped KVM runs completed.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-26:** [Each experiment copied its privileged lifecycle](../lessons/copied-privileged-experiment-lifecycle.md) — Shared lifecycle repaired in the historical experiments; no unsafe detach established.

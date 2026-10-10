@@ -755,6 +755,9 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Process
 
+- [A rewrite removed required semantic observations](lessons/rewrite-erased-semantic-obligations.md) — A clearer or shorter document can lose a required behavior or measurement while still retaining its research question and compiling successfully.
+- [A writing review lacked its starting baseline](lessons/missing-writing-entry-baseline.md) — A final review cannot reliably detect what a rewrite removed if it has no record of the text at entry.
+- [The described action set exceeded the implemented ABI](lessons/design-action-set-outran-implemented-abi.md) — A design can describe useful actions that the current program cannot express.
 - [Public suite lists disagreed with executable evidence levels](lessons/suite-registry-versus-executed-workloads.md) — Separate lists of suite targets, cleanup, clean-source prerequisites and README status can disagree.
 - [Review findings used the wrong data domain and execution state](lessons/review-data-domain-and-execution-order.md) — A review can report a blocker when it mistakes a mask for a count, a per-boot assertion for an aggregate, or a reused variable’s later value for its earlier state.
 - [Renaming an unchanged protocol would reset its attempt history](lessons/renamed-protocol-reset-attempt-budget.md) — A new target or result-family name does not make an unchanged experiment scientifically distinct.
