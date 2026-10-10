@@ -1,0 +1,5 @@
+ordinal,argv
+0,"[""make"", ""-s"", ""-C"", ""/workspaces/repository/kernel"", ""O=/workspaces/repository/.build/kvm-test-kernel-x86_64"", ""M=/workspaces/repository/results/px1-rcu-work-timer-shutdown-20261010a/px1-swu66kvh/module"", ""-j2"", ""modules""]"
+1,"[""g++"", ""-std=c++17"", ""-O2"", ""-static"", ""-pthread"", ""-Wall"", ""-Wextra"", ""-Werror"", ""/workspaces/repository/experiments/proto/rcu-work-timer-shutdown/client.cpp"", ""-o"", ""/workspaces/repository/results/px1-rcu-work-timer-shutdown-20261010a/px1-swu66kvh/root/client""]"
+2,"[""cpio"", ""--null"", ""-o"", ""-H"", ""newc"", ""--quiet""]"
+3,"[""qemu-system-x86_64"", ""-enable-kvm"", ""-cpu"", ""host"", ""-smp"", ""4"", ""-m"", ""512"", ""-kernel"", ""/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage"", ""-initrd"", ""/workspaces/repository/results/px1-rcu-work-timer-shutdown-20261010a/px1-swu66kvh/initrd.gz"", ""-append"", ""console=ttyS0 loglevel=7 panic=-1 kunit.enable=0"", ""-nographic"", ""-no-reboot""]"
