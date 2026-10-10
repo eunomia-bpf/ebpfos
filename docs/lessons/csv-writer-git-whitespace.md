@@ -15,6 +15,8 @@ committed analysis cites that run and its adjacent CSV.
 
 The pre-October lessons lane encountered the same default on 2026-10-10 while publishing its [940-path reading register](../history/before-2026-10-reading.md). Git flagged 941 CSV lines, including the header; explicit LF reduced 182,386 bytes to 181,445 with identical parsed records. The compressed diagnostic linked from that coverage analysis preserves the host publication failure. No experiment or Linux output changed.
 
+The SC [core prototype check](../../experiments/sc-static-calls/effect-prerequisites.md) repeated this default in `csv.writer`: all 55 lines failed the staged whitespace check. Re-emitting with an explicit LF terminator preserved all 55 parsed records, including the header. `results/sc-core-prototype-20261010.tar.gz` retains the original CSV, the reproduced Git diagnostic and the parsed-record comparison in `checks.json`. The 54 compiler comparison verdicts remain unchanged; this is a publication repair, with no admission or execution gain.
+
 ## Root cause
 
 Setting `lineterminator='\n'` explicitly produced LF records, reduced the
