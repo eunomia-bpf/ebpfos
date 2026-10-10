@@ -18,6 +18,8 @@ comparisons and measurement scope. They retain the original distinction between
 host diagnostics, stock admission and KVM execution. No new compiler or guest
 experiment was performed by this lane.
 
+The later newly aged `u-writer-next4-20261009.tar.gz` archive was also retired after its analysis and extract were pushed; its retirement is recorded in the CSV.
+
 This pass prioritized retirement of already-published raw, then new records
 and newly aged output. It did not reread old archives to improve extracts.
 Reporting code now links the extracts without repeating their row counts or
