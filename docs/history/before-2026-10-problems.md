@@ -60,7 +60,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **07-01:** [CTest knew test names before their executables existed](../lessons/ctest-registration-versus-built-tests.md) — Correct build and directory produced ten executed tests.
 - **07-01:** [The selected QEMU binary lacked the network backend](../lessons/qemu-build-missing-network-backend.md) — System QEMU bypassed the missing backend; later compat tests passed.
 - **07-01:** [A booted guest was not ready to run the workload](../lessons/guest-boot-versus-service-readiness.md) — Later compat readiness passed; earlier connection-reset diagnosis remains **open**.
-- **07-01:** [The booted image lacked tools needed by the guest build](../lessons/guest-image-without-build-tools.md) — Guest build dependencies installed; later compat mounted tests passed.
+- **07-01:** [An available tool environment lacked its build dependencies](../lessons/guest-image-without-build-tools.md) — Guest build dependencies installed; later compat mounted tests passed.
 - **07-02:** [A source wildcard compiled generated module files](../lessons/generated-module-source-wildcard.md) — Generated-input pollution repaired; an upstream source-list fix is unestablished.
 - **07-02:** [Fixing the Dockerfile path would have broken its build context](../lessons/dockerfile-path-versus-build-context.md) — Dockerfile selection repaired while retaining repository build inputs.
 - **07-08:** [A task lifetime was treated as an application request boundary](../lessons/task-epoch-versus-request-boundary.md) — Universal black-box promise withdrawn; application request binding remains **open** and outside the current compiler requirement.

@@ -746,7 +746,7 @@ The [entry-lifetimes review](history/2026-10-10-lessons-entry-lifetimes-followup
 - [Distilled module BTF had several matching base types](lessons/distilled-module-btf-ambiguity.md) — IRQ fixtures failed at module load before exercising their gate.
 - [Citations remained undefined without a bibliography command](lessons/missing-bibliography-command.md) — A bibliography database does not make citations render by itself.
 - [Fixing the Dockerfile path would have broken its build context](lessons/dockerfile-path-versus-build-context.md) — A Docker build’s Dockerfile location and input context are separate.
-- [The booted image lacked tools needed by the guest build](lessons/guest-image-without-build-tools.md) — A guest image that boots and accepts commands can still lack the compiler, build tool or matching headers required by an upstream workload.
+- [An available tool environment lacked its build dependencies](lessons/guest-image-without-build-tools.md) — A guest image that boots and accepts commands can still lack the compiler, build tool or matching headers required by an upstream workload.
 - [A Make dry-run executed recursive recipes](lessons/recursive-make-dry-run.md) — GNU Make’s dry-run mode can execute recipe lines containing recursive Make invocations.
 - [A source wildcard compiled generated module files](lessons/generated-module-source-wildcard.md) — External kernel-module builds leave C files beside sources.
 - [A booted guest was not ready to run the workload](lessons/guest-boot-versus-service-readiness.md) — Cloud-init completion and a login prompt do not establish that the host can execute commands or access the shared filesystem inside a guest.
