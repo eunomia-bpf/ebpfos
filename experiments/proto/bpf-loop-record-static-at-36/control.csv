@@ -1,0 +1,3 @@
+entry,prior_entry,prior_raw,current_admitted,prior_admitted,current_text_bytes,prior_text_bytes,equal_entry_relocations,equal_relocations_after_record_symbol_normalization,differing_byte_offsets,prior_processed,current_processed
+n36_guard_inline,n35_guard_inline,results/proto-bpf-loop-record-static-at-35-20261010,0,1,1200,1200,1,1,76;84,576971,1000001
+s36_guard_inline,s35_guard_inline,results/proto-bpf-loop-record-static-at-35-20261010,1,1,1200,1200,1,1,76;84,497877,654630

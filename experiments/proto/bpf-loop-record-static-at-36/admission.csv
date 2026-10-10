@@ -1,0 +1,12 @@
+entry,shape,max_visits,count_bits,visit_group_width,remainder_placement,record_dispatch,arg_nonnull,record_argument,command_addressing,command_ordinal_bits,command_ordinal_signedness,entry_overflow_flags,dispatch,style,rc,errno,verifier_tail,translated_slots,jit_bytes,entry_jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+n36_guard_inline,n36,36,64,4,last,global-noinline,1,nonnull-record-pointer,pointer,,,-fno-strict-overflow,guard,inline,-7,7,"118: (0c) w9 += w2                    ; R2=22 R9=277
+;  @ entries.c:0
+119: (bc) w2 = w9                     ; R2=277 R9=277
+120: (54) w2 &= 255                   ; R2=21
+; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+121: (27) r2 *= 24                    ; R2=504
+122: (18) r1 = 0xffffc900000fe000     ; R1=map_value(ks=4,vs=6424)
+124: (0f) r1 += r2
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 30 total_states 35014 peak_states 226 mark_read 0",,,,1000001,1000000,30,35014,226,0
+s36_guard_inline,s36,36,64,4,last,static-noinline,0,record-pointer,pointer,,,-fno-strict-overflow,guard,inline,0,22,,770,4388,708,654630,1000000,63,32275,1533,0

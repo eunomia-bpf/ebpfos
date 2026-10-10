@@ -1,0 +1,833 @@
+entry,selection,line_number,slot,text
+n36_guard_inline,complete-failure-log,1,,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+n36_guard_inline,complete-failure-log,2,0,0: R1=ctx() R10=fp0
+n36_guard_inline,complete-failure-log,3,,; if (((unsigned long *)ctx)[1] != 39) return 0; @ entries.c:38
+n36_guard_inline,complete-failure-log,4,0,0: (79) r1 = *(u64 *)(r1 +8)          ; R1=scalar()
+n36_guard_inline,complete-failure-log,5,1,1: (55) if r1 != 0x27 goto pc+146     ; R1=39
+n36_guard_inline,complete-failure-log,6,2,2: (b7) r6 = 0                        ; R6=0
+n36_guard_inline,complete-failure-log,7,,; unsigned long records = data.records & (INPUTS - 1); @ entries.c:40
+n36_guard_inline,complete-failure-log,8,3,"3: (18) r1 = 0xffffc900000fe000       ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,9,5,"5: (79) r2 = *(u64 *)(r1 +6416)       ; R1=map_value(ks=4,vs=6424) R2=scalar()"
+n36_guard_inline,complete-failure-log,10,6,6: (bf) r3 = r2                       ; R2=scalar(id=1) R3=scalar(id=1)
+n36_guard_inline,complete-failure-log,11,7,"7: (57) r3 &= 255                     ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+n36_guard_inline,complete-failure-log,12,,; if (records > MAX_VISITS) { data.result = 0; return 0; } @ entries.c:41
+n36_guard_inline,complete-failure-log,13,8,"8: (bf) r1 = r3                       ; R1=scalar(id=2,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=scalar(id=2,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+n36_guard_inline,complete-failure-log,14,9,"9: (07) r1 += -37                     ; R1=scalar(id=2-37,smin=smin32=-37,smax=smax32=218)"
+n36_guard_inline,complete-failure-log,15,10,"10: (a5) if r1 < 0xffffffdc goto pc+134       ; R1=scalar(id=2-37,smin=smin32=-36,smax=smax32=-1,umin=0xffffffffffffffdc,umin32=0xffffffdc,var_off=(0xffffffffffffffc0; 0x3f)) R3=scalar(id=2,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=36,var_off=(0x0; 0x3f))"
+n36_guard_inline,complete-failure-log,16,11,11: (b4) w4 = 0                       ; R4=0
+n36_guard_inline,complete-failure-log,17,12,"12: (18) r8 = 0xffffc900000fe000      ; R8=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,18,14,"14: (07) r8 += 6144                   ; R8=map_value(ks=4,vs=6424,imm=6144)"
+n36_guard_inline,complete-failure-log,19,,; unsigned long remainder = records % 4; @ entries.c:45
+n36_guard_inline,complete-failure-log,20,15,"15: (57) r2 &= 3                      ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,21,16,"16: (7b) *(u64 *)(r10 -40) = r2       ; R10=fp0 fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,22,,; for (; groups != 0; --groups) { @ entries.c:62
+n36_guard_inline,complete-failure-log,23,17,"17: (a5) if r3 < 0x4 goto pc+21       ; R3=scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=36,var_off=(0x0; 0x3f))"
+n36_guard_inline,complete-failure-log,24,18,18: (b7) r1 = 0                       ; R1=0
+n36_guard_inline,complete-failure-log,25,19,19: (b4) w9 = 0                       ; R9=0
+n36_guard_inline,complete-failure-log,26,20,"20: (18) r8 = 0xffffc900000fe000      ; R8=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,27,22,"22: (07) r8 += 6144                   ; R8=map_value(ks=4,vs=6424,imm=6144)"
+n36_guard_inline,complete-failure-log,28,,; unsigned long groups = records / 4; @ entries.c:60
+n36_guard_inline,complete-failure-log,29,23,"23: (77) r3 >>= 2                     ; R3=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))"
+n36_guard_inline,complete-failure-log,30,24,24: (05) goto pc+34
+n36_guard_inline,complete-failure-log,31,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,32,59,59: (7b) *(u64 *)(r10 -24) = r1       ; R1=0 R10=fp0 fp-24=0
+n36_guard_inline,complete-failure-log,33,60,"60: (7b) *(u64 *)(r10 -16) = r3       ; R3=scalar(id=4,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf)) R10=fp0 fp-16=scalar(id=4,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))"
+n36_guard_inline,complete-failure-log,34,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,35,61,61: (bf) r2 = r9                      ; R2=0 R9=0
+n36_guard_inline,complete-failure-log,36,62,62: (27) r2 *= 24                     ; R2=0
+n36_guard_inline,complete-failure-log,37,63,"63: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,38,65,"65: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424) R2=0"
+n36_guard_inline,complete-failure-log,39,66,66: (85) call pc+83
+n36_guard_inline,complete-failure-log,40,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,41,67,67: R0=scalar()
+n36_guard_inline,complete-failure-log,42,67,67: (bf) r6 = r0                      ; R0=scalar(id=5) R6=scalar(id=5)
+n36_guard_inline,complete-failure-log,43,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,44,68,"68: (71) r1 = *(u8 *)(r8 +0)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6144)"
+n36_guard_inline,complete-failure-log,45,69,"69: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,46,70,70: (b4) w7 = 1                       ; R7=1
+n36_guard_inline,complete-failure-log,47,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,48,71,71: (16) if w1 == 0x0 goto pc+1       ; R1=1
+n36_guard_inline,complete-failure-log,49,72,72: (b4) w7 = 255                     ; R7=255
+n36_guard_inline,complete-failure-log,50,73,73: (0c) w7 += w9                     ; R7=255 R9=0
+n36_guard_inline,complete-failure-log,51,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,52,74,74: (bc) w2 = w7                      ; R2=255 R7=255
+n36_guard_inline,complete-failure-log,53,75,75: (54) w2 &= 255                    ; R2=255
+n36_guard_inline,complete-failure-log,54,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,55,76,76: (27) r2 *= 24                     ; R2=6120
+n36_guard_inline,complete-failure-log,56,77,"77: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,57,79,"79: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=6120) R2=6120"
+n36_guard_inline,complete-failure-log,58,80,80: (85) call pc+69
+n36_guard_inline,complete-failure-log,59,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,60,81,81: R0=scalar()
+n36_guard_inline,complete-failure-log,61,81,81: (7b) *(u64 *)(r10 -32) = r0       ; R0=scalar(id=6) R10=fp0 fp-32=scalar(id=6)
+n36_guard_inline,complete-failure-log,62,82,"82: (7b) *(u64 *)(r10 -8) = r8        ; R8=map_value(ks=4,vs=6424,imm=6144) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6144)"
+n36_guard_inline,complete-failure-log,63,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,64,83,"83: (71) r1 = *(u8 *)(r8 +1)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6144)"
+n36_guard_inline,complete-failure-log,65,84,"84: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,66,85,85: (b4) w8 = 1                       ; R8=1
+n36_guard_inline,complete-failure-log,67,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,68,86,"86: (16) if w1 == 0x0 goto pc+1 88: R6=scalar() R7=255 R8=1 R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6144) fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf)) fp-24=0 fp-32=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,69,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,70,88,88: (0c) w8 += w7                     ; R7=255 R8=256
+n36_guard_inline,complete-failure-log,71,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,72,89,89: (bc) w2 = w8                      ; R2=256 R8=256
+n36_guard_inline,complete-failure-log,73,90,90: (54) w2 &= 255                    ; R2=0
+n36_guard_inline,complete-failure-log,74,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,75,91,91: (27) r2 *= 24                     ; R2=0
+n36_guard_inline,complete-failure-log,76,92,"92: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,77,94,"94: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424) R2=0"
+n36_guard_inline,complete-failure-log,78,95,95: (85) call pc+54
+n36_guard_inline,complete-failure-log,79,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,80,96,96: R0=scalar()
+n36_guard_inline,complete-failure-log,81,96,96: (bf) r7 = r0                      ; R0=scalar(id=97784) R7=scalar(id=97784)
+n36_guard_inline,complete-failure-log,82,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,83,97,"97: (79) r1 = *(u64 *)(r10 -8)        ; R1=map_value(ks=4,vs=6424,imm=6144) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6144)"
+n36_guard_inline,complete-failure-log,84,98,"98: (71) r1 = *(u8 *)(r1 +2)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+n36_guard_inline,complete-failure-log,85,99,"99: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,86,100,100: (b4) w9 = 1                      ; R9=1
+n36_guard_inline,complete-failure-log,87,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,88,101,"101: (16) if w1 == 0x0 goto pc+1 103: R6=scalar() R7=scalar() R8=256 R9=1 R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6144) fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf)) fp-24=0 fp-32=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,89,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,90,103,103: (0c) w9 += w8                    ; R8=256 R9=257
+n36_guard_inline,complete-failure-log,91,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,92,104,104: (bc) w2 = w9                     ; R2=257 R9=257
+n36_guard_inline,complete-failure-log,93,105,105: (54) w2 &= 255                   ; R2=1
+n36_guard_inline,complete-failure-log,94,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,95,106,106: (27) r2 *= 24                    ; R2=24
+n36_guard_inline,complete-failure-log,96,107,"107: (18) r1 = 0xffffc900000fe000     ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,97,109,"109: (0f) r1 += r2                    ; R1=map_value(ks=4,vs=6424,imm=24) R2=24"
+n36_guard_inline,complete-failure-log,98,110,110: (85) call pc+39
+n36_guard_inline,complete-failure-log,99,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,100,111,111: R0=scalar()
+n36_guard_inline,complete-failure-log,101,111,"111: (79) r8 = *(u64 *)(r10 -8)       ; R8=map_value(ks=4,vs=6424,imm=6144) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6144)"
+n36_guard_inline,complete-failure-log,102,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,103,112,"112: (71) r1 = *(u8 *)(r8 +3)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6144)"
+n36_guard_inline,complete-failure-log,104,113,"113: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,105,114,114: (b4) w4 = 1                      ; R4=1
+n36_guard_inline,complete-failure-log,106,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,107,115,"115: (16) if w1 == 0x0 goto pc-91 25: R0=scalar() R4=1 R6=scalar() R7=scalar() R8=map_value(ks=4,vs=6424,imm=6144) R9=257 R10=fp0 fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf)) fp-24=0 fp-32=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,108,25,25: (79) r1 = *(u64 *)(r10 -24)       ; R1=0 R10=fp0 fp-24=0
+n36_guard_inline,complete-failure-log,109,26,26: (0f) r6 += r1                     ; R1=0 R6=scalar()
+n36_guard_inline,complete-failure-log,110,27,27: (79) r1 = *(u64 *)(r10 -32)       ; R1=scalar(id=97807) R10=fp0 fp-32=scalar(id=97807)
+n36_guard_inline,complete-failure-log,111,28,28: (0f) r6 += r1                     ; R1=scalar(id=97807) R6=scalar()
+n36_guard_inline,complete-failure-log,112,29,29: (0f) r6 += r7                     ; R6=scalar() R7=scalar()
+n36_guard_inline,complete-failure-log,113,30,30: (0f) r6 += r0                     ; R0=scalar() R6=scalar()
+n36_guard_inline,complete-failure-log,114,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,115,31,31: (0c) w4 += w9                     ; R4=258 R9=257
+n36_guard_inline,complete-failure-log,116,,; ++command; @ entries.c:71
+n36_guard_inline,complete-failure-log,117,32,"32: (07) r8 += 4                      ; R8=map_value(ks=4,vs=6424,imm=6148)"
+n36_guard_inline,complete-failure-log,118,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,119,33,33: (54) w4 &= 255                    ; R4=2
+n36_guard_inline,complete-failure-log,120,34,"34: (79) r3 = *(u64 *)(r10 -16)       ; R3=scalar(id=97808,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf)) R10=fp0 fp-16=scalar(id=97808,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))"
+n36_guard_inline,complete-failure-log,121,,; for (; groups != 0; --groups) { @ entries.c:62
+n36_guard_inline,complete-failure-log,122,35,"35: (07) r3 += -1                     ; R3=scalar(id=97808-1,smin=smin32=0,smax=umax=smax32=umax32=8,var_off=(0x0; 0xf))"
+n36_guard_inline,complete-failure-log,123,36,36: (bc) w9 = w4                      ; R4=2 R9=2
+n36_guard_inline,complete-failure-log,124,37,37: (bf) r1 = r6                      ; R1=scalar(id=97809) R6=scalar(id=97809)
+n36_guard_inline,complete-failure-log,125,38,"38: (55) if r3 != 0x0 goto pc+20 59: R1=scalar() R3=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=8,var_off=(0x0; 0xf)) R4=2 R8=map_value(ks=4,vs=6424,imm=6148) R9=2 R10=fp0 fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,126,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,127,59,59: (7b) *(u64 *)(r10 -24) = r1       ; R1=scalar(id=97817) R10=fp0 fp-24=scalar(id=97817)
+n36_guard_inline,complete-failure-log,128,60,"60: (7b) *(u64 *)(r10 -16) = r3       ; R3=scalar(id=97818,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=8,var_off=(0x0; 0xf)) R10=fp0 fp-16=scalar(id=97818,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=8,var_off=(0x0; 0xf))"
+n36_guard_inline,complete-failure-log,129,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,130,61,61: (bf) r2 = r9                      ; R2=2 R9=2
+n36_guard_inline,complete-failure-log,131,62,62: (27) r2 *= 24                     ; R2=48
+n36_guard_inline,complete-failure-log,132,63,"63: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,133,65,"65: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=48) R2=48"
+n36_guard_inline,complete-failure-log,134,66,66: (85) call pc+83
+n36_guard_inline,complete-failure-log,135,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,136,67,67: R0=scalar()
+n36_guard_inline,complete-failure-log,137,67,67: (bf) r6 = r0                      ; R0=scalar(id=97819) R6=scalar(id=97819)
+n36_guard_inline,complete-failure-log,138,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,139,68,"68: (71) r1 = *(u8 *)(r8 +0)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6148)"
+n36_guard_inline,complete-failure-log,140,69,"69: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,141,70,70: (b4) w7 = 1                       ; R7=1
+n36_guard_inline,complete-failure-log,142,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,143,71,"71: (16) if w1 == 0x0 goto pc+1 73: R6=scalar() R7=1 R8=map_value(ks=4,vs=6424,imm=6148) R9=2 R10=fp0 fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=8,var_off=(0x0; 0xf)) fp-24=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,144,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,145,73,73: (0c) w7 += w9                     ; R7=3 R9=2
+n36_guard_inline,complete-failure-log,146,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,147,74,74: (bc) w2 = w7                      ; R2=3 R7=3
+n36_guard_inline,complete-failure-log,148,75,75: (54) w2 &= 255                    ; R2=3
+n36_guard_inline,complete-failure-log,149,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,150,76,76: (27) r2 *= 24                     ; R2=72
+n36_guard_inline,complete-failure-log,151,77,"77: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,152,79,"79: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=72) R2=72"
+n36_guard_inline,complete-failure-log,153,80,80: (85) call pc+69
+n36_guard_inline,complete-failure-log,154,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,155,81,81: R0=scalar()
+n36_guard_inline,complete-failure-log,156,81,81: (7b) *(u64 *)(r10 -32) = r0       ; R0=scalar(id=97875) R10=fp0 fp-32=scalar(id=97875)
+n36_guard_inline,complete-failure-log,157,82,"82: (7b) *(u64 *)(r10 -8) = r8        ; R8=map_value(ks=4,vs=6424,imm=6148) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6148)"
+n36_guard_inline,complete-failure-log,158,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,159,83,"83: (71) r1 = *(u8 *)(r8 +1)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6148)"
+n36_guard_inline,complete-failure-log,160,84,"84: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,161,85,85: (b4) w8 = 1                       ; R8=1
+n36_guard_inline,complete-failure-log,162,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,163,86,"86: (16) if w1 == 0x0 goto pc+1 88: R6=scalar() R7=3 R8=1 R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6148) fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=8,var_off=(0x0; 0xf)) fp-24=scalar() fp-32=scalar(id=97875) fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,164,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,165,88,88: (0c) w8 += w7                     ; R7=3 R8=4
+n36_guard_inline,complete-failure-log,166,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,167,89,89: (bc) w2 = w8                      ; R2=4 R8=4
+n36_guard_inline,complete-failure-log,168,90,90: (54) w2 &= 255                    ; R2=4
+n36_guard_inline,complete-failure-log,169,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,170,91,91: (27) r2 *= 24                     ; R2=96
+n36_guard_inline,complete-failure-log,171,92,"92: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,172,94,"94: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=96) R2=96"
+n36_guard_inline,complete-failure-log,173,95,95: (85) call pc+54
+n36_guard_inline,complete-failure-log,174,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,175,96,96: R0=scalar()
+n36_guard_inline,complete-failure-log,176,96,96: (bf) r7 = r0                      ; R0=scalar(id=97876) R7=scalar(id=97876)
+n36_guard_inline,complete-failure-log,177,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,178,97,"97: (79) r1 = *(u64 *)(r10 -8)        ; R1=map_value(ks=4,vs=6424,imm=6148) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6148)"
+n36_guard_inline,complete-failure-log,179,98,"98: (71) r1 = *(u8 *)(r1 +2)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+n36_guard_inline,complete-failure-log,180,99,"99: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,181,100,100: (b4) w9 = 1                      ; R9=1
+n36_guard_inline,complete-failure-log,182,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,183,101,"101: (16) if w1 == 0x0 goto pc+1 103: R6=scalar() R7=scalar(id=97876) R8=4 R9=1 R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6148) fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=8,var_off=(0x0; 0xf)) fp-24=scalar() fp-32=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,184,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,185,103,103: (0c) w9 += w8                    ; R8=4 R9=5
+n36_guard_inline,complete-failure-log,186,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,187,104,104: (bc) w2 = w9                     ; R2=5 R9=5
+n36_guard_inline,complete-failure-log,188,105,105: (54) w2 &= 255                   ; R2=5
+n36_guard_inline,complete-failure-log,189,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,190,106,106: (27) r2 *= 24                    ; R2=120
+n36_guard_inline,complete-failure-log,191,107,"107: (18) r1 = 0xffffc900000fe000     ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,192,109,"109: (0f) r1 += r2                    ; R1=map_value(ks=4,vs=6424,imm=120) R2=120"
+n36_guard_inline,complete-failure-log,193,110,110: (85) call pc+39
+n36_guard_inline,complete-failure-log,194,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,195,111,111: R0=scalar()
+n36_guard_inline,complete-failure-log,196,111,"111: (79) r8 = *(u64 *)(r10 -8)       ; R8=map_value(ks=4,vs=6424,imm=6148) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6148)"
+n36_guard_inline,complete-failure-log,197,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,198,112,"112: (71) r1 = *(u8 *)(r8 +3)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6148)"
+n36_guard_inline,complete-failure-log,199,113,"113: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,200,114,114: (b4) w4 = 1                      ; R4=1
+n36_guard_inline,complete-failure-log,201,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,202,115,"115: (16) if w1 == 0x0 goto pc-91 25: R0=scalar() R4=1 R6=scalar() R7=scalar() R8=map_value(ks=4,vs=6424,imm=6148) R9=5 R10=fp0 fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=8,var_off=(0x0; 0xf)) fp-24=scalar() fp-32=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,203,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,204,25,25: (79) r1 = *(u64 *)(r10 -24)       ; R1=scalar(id=97881) R10=fp0 fp-24=scalar(id=97881)
+n36_guard_inline,complete-failure-log,205,26,26: (0f) r6 += r1                     ; R1=scalar(id=97881) R6=scalar()
+n36_guard_inline,complete-failure-log,206,27,27: (79) r1 = *(u64 *)(r10 -32)       ; R1=scalar(id=97882) R10=fp0 fp-32=scalar(id=97882)
+n36_guard_inline,complete-failure-log,207,28,28: (0f) r6 += r1                     ; R1=scalar(id=97882) R6=scalar()
+n36_guard_inline,complete-failure-log,208,29,29: (0f) r6 += r7                     ; R6=scalar() R7=scalar()
+n36_guard_inline,complete-failure-log,209,30,30: (0f) r6 += r0                     ; R0=scalar() R6=scalar()
+n36_guard_inline,complete-failure-log,210,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,211,31,31: (0c) w4 += w9                     ; R4=6 R9=5
+n36_guard_inline,complete-failure-log,212,,; ++command; @ entries.c:71
+n36_guard_inline,complete-failure-log,213,32,"32: (07) r8 += 4                      ; R8=map_value(ks=4,vs=6424,imm=6152)"
+n36_guard_inline,complete-failure-log,214,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,215,33,33: (54) w4 &= 255                    ; R4=6
+n36_guard_inline,complete-failure-log,216,34,"34: (79) r3 = *(u64 *)(r10 -16)       ; R3=scalar(id=97883,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=8,var_off=(0x0; 0xf)) R10=fp0 fp-16=scalar(id=97883,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=8,var_off=(0x0; 0xf))"
+n36_guard_inline,complete-failure-log,217,,; for (; groups != 0; --groups) { @ entries.c:62
+n36_guard_inline,complete-failure-log,218,35,"35: (07) r3 += -1                     ; R3=scalar(id=97883-1,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))"
+n36_guard_inline,complete-failure-log,219,36,36: (bc) w9 = w4                      ; R4=6 R9=6
+n36_guard_inline,complete-failure-log,220,37,37: (bf) r1 = r6                      ; R1=scalar(id=97884) R6=scalar(id=97884)
+n36_guard_inline,complete-failure-log,221,38,"38: (55) if r3 != 0x0 goto pc+20 59: R1=scalar(id=97884) R3=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R4=6 R8=map_value(ks=4,vs=6424,imm=6152) R9=6 R10=fp0 fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,222,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,223,59,59: (7b) *(u64 *)(r10 -24) = r1       ; R1=scalar(id=97884) R10=fp0 fp-24=scalar(id=97884)
+n36_guard_inline,complete-failure-log,224,60,"60: (7b) *(u64 *)(r10 -16) = r3       ; R3=scalar(id=97892,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R10=fp0 fp-16=scalar(id=97892,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))"
+n36_guard_inline,complete-failure-log,225,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,226,61,61: (bf) r2 = r9                      ; R2=6 R9=6
+n36_guard_inline,complete-failure-log,227,62,62: (27) r2 *= 24                     ; R2=144
+n36_guard_inline,complete-failure-log,228,63,"63: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,229,65,"65: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=144) R2=144"
+n36_guard_inline,complete-failure-log,230,66,66: (85) call pc+83
+n36_guard_inline,complete-failure-log,231,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,232,67,67: R0=scalar()
+n36_guard_inline,complete-failure-log,233,67,67: (bf) r6 = r0                      ; R0=scalar(id=97893) R6=scalar(id=97893)
+n36_guard_inline,complete-failure-log,234,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,235,68,"68: (71) r1 = *(u8 *)(r8 +0)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6152)"
+n36_guard_inline,complete-failure-log,236,69,"69: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,237,70,70: (b4) w7 = 1                       ; R7=1
+n36_guard_inline,complete-failure-log,238,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,239,71,"71: (16) if w1 == 0x0 goto pc+1 73: R6=scalar(id=97893) R7=1 R8=map_value(ks=4,vs=6424,imm=6152) R9=6 R10=fp0 fp-16=scalar(id=97892,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) fp-24=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,240,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,241,73,73: (0c) w7 += w9                     ; R7=7 R9=6
+n36_guard_inline,complete-failure-log,242,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,243,74,74: (bc) w2 = w7                      ; R2=7 R7=7
+n36_guard_inline,complete-failure-log,244,75,75: (54) w2 &= 255                    ; R2=7
+n36_guard_inline,complete-failure-log,245,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,246,76,76: (27) r2 *= 24                     ; R2=168
+n36_guard_inline,complete-failure-log,247,77,"77: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,248,79,"79: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=168) R2=168"
+n36_guard_inline,complete-failure-log,249,80,80: (85) call pc+69
+n36_guard_inline,complete-failure-log,250,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,251,81,81: R0=scalar()
+n36_guard_inline,complete-failure-log,252,81,81: (7b) *(u64 *)(r10 -32) = r0       ; R0=scalar(id=97956) R10=fp0 fp-32=scalar(id=97956)
+n36_guard_inline,complete-failure-log,253,82,"82: (7b) *(u64 *)(r10 -8) = r8        ; R8=map_value(ks=4,vs=6424,imm=6152) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6152)"
+n36_guard_inline,complete-failure-log,254,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,255,83,"83: (71) r1 = *(u8 *)(r8 +1)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6152)"
+n36_guard_inline,complete-failure-log,256,84,"84: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,257,85,85: (b4) w8 = 1                       ; R8=1
+n36_guard_inline,complete-failure-log,258,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,259,86,"86: (16) if w1 == 0x0 goto pc+1 88: R6=scalar() R7=7 R8=1 R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6152) fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) fp-24=scalar() fp-32=scalar(id=97956) fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,260,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,261,88,88: (0c) w8 += w7                     ; R7=7 R8=8
+n36_guard_inline,complete-failure-log,262,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,263,89,89: (bc) w2 = w8                      ; R2=8 R8=8
+n36_guard_inline,complete-failure-log,264,90,90: (54) w2 &= 255                    ; R2=8
+n36_guard_inline,complete-failure-log,265,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,266,91,91: (27) r2 *= 24                     ; R2=192
+n36_guard_inline,complete-failure-log,267,92,"92: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,268,94,"94: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=192) R2=192"
+n36_guard_inline,complete-failure-log,269,95,95: (85) call pc+54
+n36_guard_inline,complete-failure-log,270,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,271,96,96: R0=scalar()
+n36_guard_inline,complete-failure-log,272,96,96: (bf) r7 = r0                      ; R0=scalar(id=97957) R7=scalar(id=97957)
+n36_guard_inline,complete-failure-log,273,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,274,97,"97: (79) r1 = *(u64 *)(r10 -8)        ; R1=map_value(ks=4,vs=6424,imm=6152) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6152)"
+n36_guard_inline,complete-failure-log,275,98,"98: (71) r1 = *(u8 *)(r1 +2)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+n36_guard_inline,complete-failure-log,276,99,"99: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,277,100,100: (b4) w9 = 1                      ; R9=1
+n36_guard_inline,complete-failure-log,278,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,279,101,"101: (16) if w1 == 0x0 goto pc+1 103: R6=scalar() R7=scalar(id=97957) R8=8 R9=1 R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6152) fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) fp-24=scalar() fp-32=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,280,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,281,103,103: (0c) w9 += w8                    ; R8=8 R9=9
+n36_guard_inline,complete-failure-log,282,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,283,104,104: (bc) w2 = w9                     ; R2=9 R9=9
+n36_guard_inline,complete-failure-log,284,105,105: (54) w2 &= 255                   ; R2=9
+n36_guard_inline,complete-failure-log,285,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,286,106,106: (27) r2 *= 24                    ; R2=216
+n36_guard_inline,complete-failure-log,287,107,"107: (18) r1 = 0xffffc900000fe000     ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,288,109,"109: (0f) r1 += r2                    ; R1=map_value(ks=4,vs=6424,imm=216) R2=216"
+n36_guard_inline,complete-failure-log,289,110,110: (85) call pc+39
+n36_guard_inline,complete-failure-log,290,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,291,111,111: R0=scalar()
+n36_guard_inline,complete-failure-log,292,111,"111: (79) r8 = *(u64 *)(r10 -8)       ; R8=map_value(ks=4,vs=6424,imm=6152) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6152)"
+n36_guard_inline,complete-failure-log,293,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,294,112,"112: (71) r1 = *(u8 *)(r8 +3)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6152)"
+n36_guard_inline,complete-failure-log,295,113,"113: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,296,114,114: (b4) w4 = 1                      ; R4=1
+n36_guard_inline,complete-failure-log,297,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,298,115,"115: (16) if w1 == 0x0 goto pc-91 25: R0=scalar() R4=1 R6=scalar() R7=scalar() R8=map_value(ks=4,vs=6424,imm=6152) R9=9 R10=fp0 fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) fp-24=scalar() fp-32=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,299,25,25: (79) r1 = *(u64 *)(r10 -24)       ; R1=scalar(id=97963) R10=fp0 fp-24=scalar(id=97963)
+n36_guard_inline,complete-failure-log,300,26,26: (0f) r6 += r1                     ; R1=scalar(id=97963) R6=scalar()
+n36_guard_inline,complete-failure-log,301,27,27: (79) r1 = *(u64 *)(r10 -32)       ; R1=scalar(id=97964) R10=fp0 fp-32=scalar(id=97964)
+n36_guard_inline,complete-failure-log,302,28,28: (0f) r6 += r1                     ; R1=scalar(id=97964) R6=scalar()
+n36_guard_inline,complete-failure-log,303,29,29: (0f) r6 += r7                     ; R6=scalar() R7=scalar()
+n36_guard_inline,complete-failure-log,304,30,30: (0f) r6 += r0                     ; R0=scalar() R6=scalar()
+n36_guard_inline,complete-failure-log,305,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,306,31,31: (0c) w4 += w9                     ; R4=10 R9=9
+n36_guard_inline,complete-failure-log,307,,; ++command; @ entries.c:71
+n36_guard_inline,complete-failure-log,308,32,"32: (07) r8 += 4                      ; R8=map_value(ks=4,vs=6424,imm=6156)"
+n36_guard_inline,complete-failure-log,309,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,310,33,33: (54) w4 &= 255                    ; R4=10
+n36_guard_inline,complete-failure-log,311,34,"34: (79) r3 = *(u64 *)(r10 -16)       ; R3=scalar(id=97965,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R10=fp0 fp-16=scalar(id=97965,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))"
+n36_guard_inline,complete-failure-log,312,,; for (; groups != 0; --groups) { @ entries.c:62
+n36_guard_inline,complete-failure-log,313,35,"35: (07) r3 += -1                     ; R3=scalar(id=97965-1,smin=smin32=0,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7))"
+n36_guard_inline,complete-failure-log,314,36,36: (bc) w9 = w4                      ; R4=10 R9=10
+n36_guard_inline,complete-failure-log,315,37,37: (bf) r1 = r6                      ; R1=scalar(id=97966) R6=scalar(id=97966)
+n36_guard_inline,complete-failure-log,316,38,"38: (55) if r3 != 0x0 goto pc+20 59: R1=scalar(id=97966) R3=scalar(id=97965-1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7)) R4=10 R8=map_value(ks=4,vs=6424,imm=6156) R9=10 R10=fp0 fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,317,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,318,59,59: (7b) *(u64 *)(r10 -24) = r1       ; R1=scalar(id=97966) R10=fp0 fp-24=scalar(id=97966)
+n36_guard_inline,complete-failure-log,319,60,"60: (7b) *(u64 *)(r10 -16) = r3       ; R3=scalar(id=97974,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7)) R10=fp0 fp-16=scalar(id=97974,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7))"
+n36_guard_inline,complete-failure-log,320,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,321,61,61: (bf) r2 = r9                      ; R2=10 R9=10
+n36_guard_inline,complete-failure-log,322,62,62: (27) r2 *= 24                     ; R2=240
+n36_guard_inline,complete-failure-log,323,63,"63: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,324,65,"65: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=240) R2=240"
+n36_guard_inline,complete-failure-log,325,66,66: (85) call pc+83
+n36_guard_inline,complete-failure-log,326,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,327,67,67: R0=scalar()
+n36_guard_inline,complete-failure-log,328,67,67: (bf) r6 = r0                      ; R0=scalar(id=97975) R6=scalar(id=97975)
+n36_guard_inline,complete-failure-log,329,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,330,68,"68: (71) r1 = *(u8 *)(r8 +0)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6156)"
+n36_guard_inline,complete-failure-log,331,69,"69: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,332,70,70: (b4) w7 = 1                       ; R7=1
+n36_guard_inline,complete-failure-log,333,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,334,71,"71: (16) if w1 == 0x0 goto pc+1 73: R6=scalar(id=97975) R7=1 R8=map_value(ks=4,vs=6424,imm=6156) R9=10 R10=fp0 fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7)) fp-24=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,335,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,336,73,73: (0c) w7 += w9                     ; R7=11 R9=10
+n36_guard_inline,complete-failure-log,337,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,338,74,74: (bc) w2 = w7                      ; R2=11 R7=11
+n36_guard_inline,complete-failure-log,339,75,75: (54) w2 &= 255                    ; R2=11
+n36_guard_inline,complete-failure-log,340,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,341,76,76: (27) r2 *= 24                     ; R2=264
+n36_guard_inline,complete-failure-log,342,77,"77: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,343,79,"79: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=264) R2=264"
+n36_guard_inline,complete-failure-log,344,80,80: (85) call pc+69
+n36_guard_inline,complete-failure-log,345,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,346,81,81: R0=scalar()
+n36_guard_inline,complete-failure-log,347,81,81: (7b) *(u64 *)(r10 -32) = r0       ; R0=scalar(id=98040) R10=fp0 fp-32=scalar(id=98040)
+n36_guard_inline,complete-failure-log,348,82,"82: (7b) *(u64 *)(r10 -8) = r8        ; R8=map_value(ks=4,vs=6424,imm=6156) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6156)"
+n36_guard_inline,complete-failure-log,349,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,350,83,"83: (71) r1 = *(u8 *)(r8 +1)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6156)"
+n36_guard_inline,complete-failure-log,351,84,"84: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,352,85,85: (b4) w8 = 1                       ; R8=1
+n36_guard_inline,complete-failure-log,353,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,354,86,"86: (16) if w1 == 0x0 goto pc+1 88: R6=scalar() R7=11 R8=1 R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6156) fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7)) fp-24=scalar() fp-32=scalar(id=98040) fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,355,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,356,88,88: (0c) w8 += w7                     ; R7=11 R8=12
+n36_guard_inline,complete-failure-log,357,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,358,89,89: (bc) w2 = w8                      ; R2=12 R8=12
+n36_guard_inline,complete-failure-log,359,90,90: (54) w2 &= 255                    ; R2=12
+n36_guard_inline,complete-failure-log,360,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,361,91,91: (27) r2 *= 24                     ; R2=288
+n36_guard_inline,complete-failure-log,362,92,"92: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,363,94,"94: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=288) R2=288"
+n36_guard_inline,complete-failure-log,364,95,95: (85) call pc+54
+n36_guard_inline,complete-failure-log,365,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,366,96,96: R0=scalar()
+n36_guard_inline,complete-failure-log,367,96,96: (bf) r7 = r0                      ; R0=scalar(id=98042) R7=scalar(id=98042)
+n36_guard_inline,complete-failure-log,368,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,369,97,"97: (79) r1 = *(u64 *)(r10 -8)        ; R1=map_value(ks=4,vs=6424,imm=6156) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6156)"
+n36_guard_inline,complete-failure-log,370,98,"98: (71) r1 = *(u8 *)(r1 +2)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+n36_guard_inline,complete-failure-log,371,99,"99: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,372,100,100: (b4) w9 = 1                      ; R9=1
+n36_guard_inline,complete-failure-log,373,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,374,101,"101: (16) if w1 == 0x0 goto pc+1 103: R6=scalar() R7=scalar() R8=12 R9=1 R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6156) fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7)) fp-24=scalar() fp-32=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,375,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,376,103,103: (0c) w9 += w8                    ; R8=12 R9=13
+n36_guard_inline,complete-failure-log,377,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,378,104,104: (bc) w2 = w9                     ; R2=13 R9=13
+n36_guard_inline,complete-failure-log,379,105,105: (54) w2 &= 255                   ; R2=13
+n36_guard_inline,complete-failure-log,380,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,381,106,106: (27) r2 *= 24                    ; R2=312
+n36_guard_inline,complete-failure-log,382,107,"107: (18) r1 = 0xffffc900000fe000     ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,383,109,"109: (0f) r1 += r2                    ; R1=map_value(ks=4,vs=6424,imm=312) R2=312"
+n36_guard_inline,complete-failure-log,384,110,110: (85) call pc+39
+n36_guard_inline,complete-failure-log,385,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,386,111,111: R0=scalar()
+n36_guard_inline,complete-failure-log,387,111,"111: (79) r8 = *(u64 *)(r10 -8)       ; R8=map_value(ks=4,vs=6424,imm=6156) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6156)"
+n36_guard_inline,complete-failure-log,388,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,389,112,"112: (71) r1 = *(u8 *)(r8 +3)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6156)"
+n36_guard_inline,complete-failure-log,390,113,"113: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,391,114,114: (b4) w4 = 1                      ; R4=1
+n36_guard_inline,complete-failure-log,392,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,393,115,"115: (16) if w1 == 0x0 goto pc-91 25: R0=scalar() R4=1 R6=scalar() R7=scalar() R8=map_value(ks=4,vs=6424,imm=6156) R9=13 R10=fp0 fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7)) fp-24=scalar() fp-32=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,394,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,395,25,25: (79) r1 = *(u64 *)(r10 -24)       ; R1=scalar(id=98049) R10=fp0 fp-24=scalar(id=98049)
+n36_guard_inline,complete-failure-log,396,26,26: (0f) r6 += r1                     ; R1=scalar(id=98049) R6=scalar()
+n36_guard_inline,complete-failure-log,397,27,27: (79) r1 = *(u64 *)(r10 -32)       ; R1=scalar(id=98050) R10=fp0 fp-32=scalar(id=98050)
+n36_guard_inline,complete-failure-log,398,28,28: (0f) r6 += r1                     ; R1=scalar(id=98050) R6=scalar()
+n36_guard_inline,complete-failure-log,399,29,29: (0f) r6 += r7                     ; R6=scalar() R7=scalar()
+n36_guard_inline,complete-failure-log,400,30,30: (0f) r6 += r0                     ; R0=scalar() R6=scalar()
+n36_guard_inline,complete-failure-log,401,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,402,31,31: (0c) w4 += w9                     ; R4=14 R9=13
+n36_guard_inline,complete-failure-log,403,,; ++command; @ entries.c:71
+n36_guard_inline,complete-failure-log,404,32,"32: (07) r8 += 4                      ; R8=map_value(ks=4,vs=6424,imm=6160)"
+n36_guard_inline,complete-failure-log,405,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,406,33,33: (54) w4 &= 255                    ; R4=14
+n36_guard_inline,complete-failure-log,407,34,"34: (79) r3 = *(u64 *)(r10 -16)       ; R3=scalar(id=98051,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7)) R10=fp0 fp-16=scalar(id=98051,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7))"
+n36_guard_inline,complete-failure-log,408,,; for (; groups != 0; --groups) { @ entries.c:62
+n36_guard_inline,complete-failure-log,409,35,"35: (07) r3 += -1                     ; R3=scalar(id=98051-1,smin=smin32=0,smax=umax=smax32=umax32=5,var_off=(0x0; 0x7))"
+n36_guard_inline,complete-failure-log,410,36,36: (bc) w9 = w4                      ; R4=14 R9=14
+n36_guard_inline,complete-failure-log,411,37,37: (bf) r1 = r6                      ; R1=scalar(id=98052) R6=scalar(id=98052)
+n36_guard_inline,complete-failure-log,412,38,"38: (55) if r3 != 0x0 goto pc+20 59: R1=scalar(id=98052) R3=scalar(id=98051-1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=5,var_off=(0x0; 0x7)) R4=14 R8=map_value(ks=4,vs=6424,imm=6160) R9=14 R10=fp0 fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,413,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,414,59,59: (7b) *(u64 *)(r10 -24) = r1       ; R1=scalar(id=98052) R10=fp0 fp-24=scalar(id=98052)
+n36_guard_inline,complete-failure-log,415,60,"60: (7b) *(u64 *)(r10 -16) = r3       ; R3=scalar(id=98060,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=5,var_off=(0x0; 0x7)) R10=fp0 fp-16=scalar(id=98060,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=5,var_off=(0x0; 0x7))"
+n36_guard_inline,complete-failure-log,416,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,417,61,61: (bf) r2 = r9                      ; R2=14 R9=14
+n36_guard_inline,complete-failure-log,418,62,62: (27) r2 *= 24                     ; R2=336
+n36_guard_inline,complete-failure-log,419,63,"63: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,420,65,"65: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=336) R2=336"
+n36_guard_inline,complete-failure-log,421,66,66: (85) call pc+83
+n36_guard_inline,complete-failure-log,422,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,423,67,67: R0=scalar()
+n36_guard_inline,complete-failure-log,424,67,67: (bf) r6 = r0                      ; R0=scalar(id=98061) R6=scalar(id=98061)
+n36_guard_inline,complete-failure-log,425,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,426,68,"68: (71) r1 = *(u8 *)(r8 +0)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6160)"
+n36_guard_inline,complete-failure-log,427,69,"69: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,428,70,70: (b4) w7 = 1                       ; R7=1
+n36_guard_inline,complete-failure-log,429,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,430,71,71: (16) if w1 == 0x0 goto pc+1       ; R1=1
+n36_guard_inline,complete-failure-log,431,72,72: (b4) w7 = 255                     ; R7=255
+n36_guard_inline,complete-failure-log,432,73,73: (0c) w7 += w9                     ; R7=269 R9=14
+n36_guard_inline,complete-failure-log,433,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,434,74,74: (bc) w2 = w7                      ; R2=269 R7=269
+n36_guard_inline,complete-failure-log,435,75,75: (54) w2 &= 255                    ; R2=13
+n36_guard_inline,complete-failure-log,436,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,437,76,76: (27) r2 *= 24                     ; R2=312
+n36_guard_inline,complete-failure-log,438,77,"77: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,439,79,"79: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=312) R2=312"
+n36_guard_inline,complete-failure-log,440,80,80: (85) call pc+69
+n36_guard_inline,complete-failure-log,441,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,442,81,81: R0=scalar()
+n36_guard_inline,complete-failure-log,443,81,81: (7b) *(u64 *)(r10 -32) = r0       ; R0=scalar(id=98062) R10=fp0 fp-32=scalar(id=98062)
+n36_guard_inline,complete-failure-log,444,82,"82: (7b) *(u64 *)(r10 -8) = r8        ; R8=map_value(ks=4,vs=6424,imm=6160) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6160)"
+n36_guard_inline,complete-failure-log,445,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,446,83,"83: (71) r1 = *(u8 *)(r8 +1)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6160)"
+n36_guard_inline,complete-failure-log,447,84,"84: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,448,85,85: (b4) w8 = 1                       ; R8=1
+n36_guard_inline,complete-failure-log,449,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,450,86,"86: (16) if w1 == 0x0 goto pc+1 88: R6=scalar() R7=269 R8=1 R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6160) fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=5,var_off=(0x0; 0x7)) fp-24=scalar() fp-32=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,451,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,452,88,88: (0c) w8 += w7                     ; R7=269 R8=270
+n36_guard_inline,complete-failure-log,453,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,454,89,89: (bc) w2 = w8                      ; R2=270 R8=270
+n36_guard_inline,complete-failure-log,455,90,90: (54) w2 &= 255                    ; R2=14
+n36_guard_inline,complete-failure-log,456,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,457,91,91: (27) r2 *= 24                     ; R2=336
+n36_guard_inline,complete-failure-log,458,92,"92: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,459,94,"94: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=336) R2=336"
+n36_guard_inline,complete-failure-log,460,95,95: (85) call pc+54
+n36_guard_inline,complete-failure-log,461,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,462,96,96: R0=scalar()
+n36_guard_inline,complete-failure-log,463,96,96: (bf) r7 = r0                      ; R0=scalar(id=98374) R7=scalar(id=98374)
+n36_guard_inline,complete-failure-log,464,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,465,97,"97: (79) r1 = *(u64 *)(r10 -8)        ; R1=map_value(ks=4,vs=6424,imm=6160) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6160)"
+n36_guard_inline,complete-failure-log,466,98,"98: (71) r1 = *(u8 *)(r1 +2)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+n36_guard_inline,complete-failure-log,467,99,"99: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,468,100,100: (b4) w9 = 1                      ; R9=1
+n36_guard_inline,complete-failure-log,469,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,470,101,"101: (16) if w1 == 0x0 goto pc+1 103: R6=scalar() R7=scalar() R8=270 R9=1 R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6160) fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=5,var_off=(0x0; 0x7)) fp-24=scalar() fp-32=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,471,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,472,103,103: (0c) w9 += w8                    ; R8=270 R9=271
+n36_guard_inline,complete-failure-log,473,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,474,104,104: (bc) w2 = w9                     ; R2=271 R9=271
+n36_guard_inline,complete-failure-log,475,105,105: (54) w2 &= 255                   ; R2=15
+n36_guard_inline,complete-failure-log,476,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,477,106,106: (27) r2 *= 24                    ; R2=360
+n36_guard_inline,complete-failure-log,478,107,"107: (18) r1 = 0xffffc900000fe000     ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,479,109,"109: (0f) r1 += r2                    ; R1=map_value(ks=4,vs=6424,imm=360) R2=360"
+n36_guard_inline,complete-failure-log,480,110,110: (85) call pc+39
+n36_guard_inline,complete-failure-log,481,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,482,111,111: R0=scalar()
+n36_guard_inline,complete-failure-log,483,111,"111: (79) r8 = *(u64 *)(r10 -8)       ; R8=map_value(ks=4,vs=6424,imm=6160) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6160)"
+n36_guard_inline,complete-failure-log,484,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,485,112,"112: (71) r1 = *(u8 *)(r8 +3)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6160)"
+n36_guard_inline,complete-failure-log,486,113,"113: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,487,114,114: (b4) w4 = 1                      ; R4=1
+n36_guard_inline,complete-failure-log,488,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,489,115,"115: (16) if w1 == 0x0 goto pc-91 25: R0=scalar() R4=1 R6=scalar() R7=scalar() R8=map_value(ks=4,vs=6424,imm=6160) R9=271 R10=fp0 fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=5,var_off=(0x0; 0x7)) fp-24=scalar() fp-32=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,490,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,491,25,25: (79) r1 = *(u64 *)(r10 -24)       ; R1=scalar(id=98608) R10=fp0 fp-24=scalar(id=98608)
+n36_guard_inline,complete-failure-log,492,26,26: (0f) r6 += r1                     ; R1=scalar(id=98608) R6=scalar()
+n36_guard_inline,complete-failure-log,493,27,27: (79) r1 = *(u64 *)(r10 -32)       ; R1=scalar(id=98609) R10=fp0 fp-32=scalar(id=98609)
+n36_guard_inline,complete-failure-log,494,28,28: (0f) r6 += r1                     ; R1=scalar(id=98609) R6=scalar()
+n36_guard_inline,complete-failure-log,495,29,29: (0f) r6 += r7                     ; R6=scalar() R7=scalar()
+n36_guard_inline,complete-failure-log,496,30,30: (0f) r6 += r0                     ; R0=scalar() R6=scalar()
+n36_guard_inline,complete-failure-log,497,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,498,31,31: (0c) w4 += w9                     ; R4=272 R9=271
+n36_guard_inline,complete-failure-log,499,,; ++command; @ entries.c:71
+n36_guard_inline,complete-failure-log,500,32,"32: (07) r8 += 4                      ; R8=map_value(ks=4,vs=6424,imm=6164)"
+n36_guard_inline,complete-failure-log,501,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,502,33,33: (54) w4 &= 255                    ; R4=16
+n36_guard_inline,complete-failure-log,503,34,"34: (79) r3 = *(u64 *)(r10 -16)       ; R3=scalar(id=98610,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=5,var_off=(0x0; 0x7)) R10=fp0 fp-16=scalar(id=98610,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=5,var_off=(0x0; 0x7))"
+n36_guard_inline,complete-failure-log,504,,; for (; groups != 0; --groups) { @ entries.c:62
+n36_guard_inline,complete-failure-log,505,35,"35: (07) r3 += -1                     ; R3=scalar(id=98610-1,smin=smin32=0,smax=umax=smax32=umax32=4,var_off=(0x0; 0x7))"
+n36_guard_inline,complete-failure-log,506,36,36: (bc) w9 = w4                      ; R4=16 R9=16
+n36_guard_inline,complete-failure-log,507,37,37: (bf) r1 = r6                      ; R1=scalar(id=98611) R6=scalar(id=98611)
+n36_guard_inline,complete-failure-log,508,38,"38: (55) if r3 != 0x0 goto pc+20 59: R1=scalar(id=98611) R3=scalar(id=98610-1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4,var_off=(0x0; 0x7)) R4=16 R8=map_value(ks=4,vs=6424,imm=6164) R9=16 R10=fp0 fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,509,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,510,59,59: (7b) *(u64 *)(r10 -24) = r1       ; R1=scalar(id=98611) R10=fp0 fp-24=scalar(id=98611)
+n36_guard_inline,complete-failure-log,511,60,"60: (7b) *(u64 *)(r10 -16) = r3       ; R3=scalar(id=98619,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4,var_off=(0x0; 0x7)) R10=fp0 fp-16=scalar(id=98619,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4,var_off=(0x0; 0x7))"
+n36_guard_inline,complete-failure-log,512,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,513,61,61: (bf) r2 = r9                      ; R2=16 R9=16
+n36_guard_inline,complete-failure-log,514,62,62: (27) r2 *= 24                     ; R2=384
+n36_guard_inline,complete-failure-log,515,63,"63: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,516,65,"65: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=384) R2=384"
+n36_guard_inline,complete-failure-log,517,66,66: (85) call pc+83
+n36_guard_inline,complete-failure-log,518,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,519,67,67: R0=scalar()
+n36_guard_inline,complete-failure-log,520,67,67: (bf) r6 = r0                      ; R0=scalar(id=98620) R6=scalar(id=98620)
+n36_guard_inline,complete-failure-log,521,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,522,68,"68: (71) r1 = *(u8 *)(r8 +0)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6164)"
+n36_guard_inline,complete-failure-log,523,69,"69: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,524,70,70: (b4) w7 = 1                       ; R7=1
+n36_guard_inline,complete-failure-log,525,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,526,71,71: (16) if w1 == 0x0 goto pc+1       ; R1=1
+n36_guard_inline,complete-failure-log,527,72,72: (b4) w7 = 255                     ; R7=255
+n36_guard_inline,complete-failure-log,528,73,73: (0c) w7 += w9                     ; R7=271 R9=16
+n36_guard_inline,complete-failure-log,529,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,530,74,74: (bc) w2 = w7                      ; R2=271 R7=271
+n36_guard_inline,complete-failure-log,531,75,75: (54) w2 &= 255                    ; R2=15
+n36_guard_inline,complete-failure-log,532,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,533,76,76: (27) r2 *= 24                     ; R2=360
+n36_guard_inline,complete-failure-log,534,77,"77: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,535,79,"79: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=360) R2=360"
+n36_guard_inline,complete-failure-log,536,80,80: (85) call pc+69
+n36_guard_inline,complete-failure-log,537,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,538,81,81: R0=scalar()
+n36_guard_inline,complete-failure-log,539,81,81: (7b) *(u64 *)(r10 -32) = r0       ; R0=scalar(id=98621) R10=fp0 fp-32=scalar(id=98621)
+n36_guard_inline,complete-failure-log,540,82,"82: (7b) *(u64 *)(r10 -8) = r8        ; R8=map_value(ks=4,vs=6424,imm=6164) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6164)"
+n36_guard_inline,complete-failure-log,541,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,542,83,"83: (71) r1 = *(u8 *)(r8 +1)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6164)"
+n36_guard_inline,complete-failure-log,543,84,"84: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,544,85,85: (b4) w8 = 1                       ; R8=1
+n36_guard_inline,complete-failure-log,545,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,546,86,"86: (16) if w1 == 0x0 goto pc+1 88: R6=scalar(id=98620) R7=271 R8=1 R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6164) fp-16=scalar(id=98619,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4,var_off=(0x0; 0x7)) fp-24=scalar(id=98611) fp-32=scalar(id=98621) fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,547,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,548,88,88: (0c) w8 += w7                     ; R7=271 R8=272
+n36_guard_inline,complete-failure-log,549,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,550,89,89: (bc) w2 = w8                      ; R2=272 R8=272
+n36_guard_inline,complete-failure-log,551,90,90: (54) w2 &= 255                    ; R2=16
+n36_guard_inline,complete-failure-log,552,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,553,91,91: (27) r2 *= 24                     ; R2=384
+n36_guard_inline,complete-failure-log,554,92,"92: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,555,94,"94: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=384) R2=384"
+n36_guard_inline,complete-failure-log,556,95,95: (85) call pc+54
+n36_guard_inline,complete-failure-log,557,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,558,96,96: R0=scalar()
+n36_guard_inline,complete-failure-log,559,96,96: (bf) r7 = r0                      ; R0=scalar(id=98653) R7=scalar(id=98653)
+n36_guard_inline,complete-failure-log,560,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,561,97,"97: (79) r1 = *(u64 *)(r10 -8)        ; R1=map_value(ks=4,vs=6424,imm=6164) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6164)"
+n36_guard_inline,complete-failure-log,562,98,"98: (71) r1 = *(u8 *)(r1 +2)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+n36_guard_inline,complete-failure-log,563,99,"99: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,564,100,100: (b4) w9 = 1                      ; R9=1
+n36_guard_inline,complete-failure-log,565,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,566,101,"101: (16) if w1 == 0x0 goto pc+1 103: R6=scalar(id=98620) R7=scalar(id=98653) R8=272 R9=1 R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6164) fp-16=scalar(id=98619,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4,var_off=(0x0; 0x7)) fp-24=scalar(id=98611) fp-32=scalar(id=98621) fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,567,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,568,103,103: (0c) w9 += w8                    ; R8=272 R9=273
+n36_guard_inline,complete-failure-log,569,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,570,104,104: (bc) w2 = w9                     ; R2=273 R9=273
+n36_guard_inline,complete-failure-log,571,105,105: (54) w2 &= 255                   ; R2=17
+n36_guard_inline,complete-failure-log,572,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,573,106,106: (27) r2 *= 24                    ; R2=408
+n36_guard_inline,complete-failure-log,574,107,"107: (18) r1 = 0xffffc900000fe000     ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,575,109,"109: (0f) r1 += r2                    ; R1=map_value(ks=4,vs=6424,imm=408) R2=408"
+n36_guard_inline,complete-failure-log,576,110,110: (85) call pc+39
+n36_guard_inline,complete-failure-log,577,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,578,111,111: R0=scalar()
+n36_guard_inline,complete-failure-log,579,111,"111: (79) r8 = *(u64 *)(r10 -8)       ; R8=map_value(ks=4,vs=6424,imm=6164) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6164)"
+n36_guard_inline,complete-failure-log,580,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,581,112,"112: (71) r1 = *(u8 *)(r8 +3)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6164)"
+n36_guard_inline,complete-failure-log,582,113,"113: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,583,114,114: (b4) w4 = 1                      ; R4=1
+n36_guard_inline,complete-failure-log,584,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,585,115,"115: (16) if w1 == 0x0 goto pc-91 25: R0=scalar() R4=1 R6=scalar(id=98620) R7=scalar(id=98653) R8=map_value(ks=4,vs=6424,imm=6164) R9=273 R10=fp0 fp-16=scalar(id=98619,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4,var_off=(0x0; 0x7)) fp-24=scalar(id=98611) fp-32=scalar(id=98621) fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,586,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,587,25,25: (79) r1 = *(u64 *)(r10 -24)       ; R1=scalar(id=98611) R10=fp0 fp-24=scalar(id=98611)
+n36_guard_inline,complete-failure-log,588,26,26: (0f) r6 += r1                     ; R1=scalar(id=98611) R6=scalar()
+n36_guard_inline,complete-failure-log,589,27,27: (79) r1 = *(u64 *)(r10 -32)       ; R1=scalar(id=98621) R10=fp0 fp-32=scalar(id=98621)
+n36_guard_inline,complete-failure-log,590,28,28: (0f) r6 += r1                     ; R1=scalar(id=98621) R6=scalar()
+n36_guard_inline,complete-failure-log,591,29,29: (0f) r6 += r7                     ; R6=scalar() R7=scalar(id=98653)
+n36_guard_inline,complete-failure-log,592,30,30: (0f) r6 += r0                     ; R0=scalar() R6=scalar()
+n36_guard_inline,complete-failure-log,593,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,594,31,31: (0c) w4 += w9                     ; R4=274 R9=273
+n36_guard_inline,complete-failure-log,595,,; ++command; @ entries.c:71
+n36_guard_inline,complete-failure-log,596,32,"32: (07) r8 += 4                      ; R8=map_value(ks=4,vs=6424,imm=6168)"
+n36_guard_inline,complete-failure-log,597,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,598,33,33: (54) w4 &= 255                    ; R4=18
+n36_guard_inline,complete-failure-log,599,34,"34: (79) r3 = *(u64 *)(r10 -16)       ; R3=scalar(id=98619,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4,var_off=(0x0; 0x7)) R10=fp0 fp-16=scalar(id=98619,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4,var_off=(0x0; 0x7))"
+n36_guard_inline,complete-failure-log,600,,; for (; groups != 0; --groups) { @ entries.c:62
+n36_guard_inline,complete-failure-log,601,35,"35: (07) r3 += -1                     ; R3=scalar(id=98619-1,smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,602,36,36: (bc) w9 = w4                      ; R4=18 R9=18
+n36_guard_inline,complete-failure-log,603,37,37: (bf) r1 = r6                      ; R1=scalar(id=98667) R6=scalar(id=98667)
+n36_guard_inline,complete-failure-log,604,38,"38: (55) if r3 != 0x0 goto pc+20 59: R1=scalar(id=98667) R3=scalar(id=98619-1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3)) R4=18 R8=map_value(ks=4,vs=6424,imm=6168) R9=18 R10=fp0 fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,605,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,606,59,59: (7b) *(u64 *)(r10 -24) = r1       ; R1=scalar(id=98667) R10=fp0 fp-24=scalar(id=98667)
+n36_guard_inline,complete-failure-log,607,60,"60: (7b) *(u64 *)(r10 -16) = r3       ; R3=scalar(id=98675,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3)) R10=fp0 fp-16=scalar(id=98675,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,608,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,609,61,61: (bf) r2 = r9                      ; R2=18 R9=18
+n36_guard_inline,complete-failure-log,610,62,62: (27) r2 *= 24                     ; R2=432
+n36_guard_inline,complete-failure-log,611,63,"63: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,612,65,"65: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=432) R2=432"
+n36_guard_inline,complete-failure-log,613,66,66: (85) call pc+83
+n36_guard_inline,complete-failure-log,614,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,615,67,67: R0=scalar()
+n36_guard_inline,complete-failure-log,616,67,67: (bf) r6 = r0                      ; R0=scalar(id=98676) R6=scalar(id=98676)
+n36_guard_inline,complete-failure-log,617,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,618,68,"68: (71) r1 = *(u8 *)(r8 +0)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6168)"
+n36_guard_inline,complete-failure-log,619,69,"69: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,620,70,70: (b4) w7 = 1                       ; R7=1
+n36_guard_inline,complete-failure-log,621,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,622,71,71: (16) if w1 == 0x0 goto pc+1       ; R1=1
+n36_guard_inline,complete-failure-log,623,72,72: (b4) w7 = 255                     ; R7=255
+n36_guard_inline,complete-failure-log,624,73,73: (0c) w7 += w9                     ; R7=273 R9=18
+n36_guard_inline,complete-failure-log,625,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,626,74,74: (bc) w2 = w7                      ; R2=273 R7=273
+n36_guard_inline,complete-failure-log,627,75,75: (54) w2 &= 255                    ; R2=17
+n36_guard_inline,complete-failure-log,628,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,629,76,76: (27) r2 *= 24                     ; R2=408
+n36_guard_inline,complete-failure-log,630,77,"77: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,631,79,"79: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=408) R2=408"
+n36_guard_inline,complete-failure-log,632,80,80: (85) call pc+69
+n36_guard_inline,complete-failure-log,633,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,634,81,81: R0=scalar()
+n36_guard_inline,complete-failure-log,635,81,81: (7b) *(u64 *)(r10 -32) = r0       ; R0=scalar(id=98677) R10=fp0 fp-32=scalar(id=98677)
+n36_guard_inline,complete-failure-log,636,82,"82: (7b) *(u64 *)(r10 -8) = r8        ; R8=map_value(ks=4,vs=6424,imm=6168) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6168)"
+n36_guard_inline,complete-failure-log,637,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,638,83,"83: (71) r1 = *(u8 *)(r8 +1)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6168)"
+n36_guard_inline,complete-failure-log,639,84,"84: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,640,85,85: (b4) w8 = 1                       ; R8=1
+n36_guard_inline,complete-failure-log,641,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,642,86,"86: (16) if w1 == 0x0 goto pc+1 88: R6=scalar(id=98676) R7=273 R8=1 R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6168) fp-16=scalar(id=98675,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3)) fp-24=scalar(id=98667) fp-32=scalar(id=98677) fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,643,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,644,88,88: (0c) w8 += w7                     ; R7=273 R8=274
+n36_guard_inline,complete-failure-log,645,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,646,89,89: (bc) w2 = w8                      ; R2=274 R8=274
+n36_guard_inline,complete-failure-log,647,90,90: (54) w2 &= 255                    ; R2=18
+n36_guard_inline,complete-failure-log,648,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,649,91,91: (27) r2 *= 24                     ; R2=432
+n36_guard_inline,complete-failure-log,650,92,"92: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,651,94,"94: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=432) R2=432"
+n36_guard_inline,complete-failure-log,652,95,95: (85) call pc+54
+n36_guard_inline,complete-failure-log,653,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,654,96,96: R0=scalar()
+n36_guard_inline,complete-failure-log,655,96,96: (bf) r7 = r0                      ; R0=scalar(id=98698) R7=scalar(id=98698)
+n36_guard_inline,complete-failure-log,656,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,657,97,"97: (79) r1 = *(u64 *)(r10 -8)        ; R1=map_value(ks=4,vs=6424,imm=6168) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6168)"
+n36_guard_inline,complete-failure-log,658,98,"98: (71) r1 = *(u8 *)(r1 +2)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+n36_guard_inline,complete-failure-log,659,99,"99: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,660,100,100: (b4) w9 = 1                      ; R9=1
+n36_guard_inline,complete-failure-log,661,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,662,101,"101: (16) if w1 == 0x0 goto pc+1 103: R6=scalar(id=98676) R7=scalar(id=98698) R8=274 R9=1 R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6168) fp-16=scalar(id=98675,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3)) fp-24=scalar(id=98667) fp-32=scalar(id=98677) fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,663,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,664,103,103: (0c) w9 += w8                    ; R8=274 R9=275
+n36_guard_inline,complete-failure-log,665,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,666,104,104: (bc) w2 = w9                     ; R2=275 R9=275
+n36_guard_inline,complete-failure-log,667,105,105: (54) w2 &= 255                   ; R2=19
+n36_guard_inline,complete-failure-log,668,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,669,106,106: (27) r2 *= 24                    ; R2=456
+n36_guard_inline,complete-failure-log,670,107,"107: (18) r1 = 0xffffc900000fe000     ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,671,109,"109: (0f) r1 += r2                    ; R1=map_value(ks=4,vs=6424,imm=456) R2=456"
+n36_guard_inline,complete-failure-log,672,110,110: (85) call pc+39
+n36_guard_inline,complete-failure-log,673,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,674,111,111: R0=scalar()
+n36_guard_inline,complete-failure-log,675,111,"111: (79) r8 = *(u64 *)(r10 -8)       ; R8=map_value(ks=4,vs=6424,imm=6168) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6168)"
+n36_guard_inline,complete-failure-log,676,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,677,112,"112: (71) r1 = *(u8 *)(r8 +3)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6168)"
+n36_guard_inline,complete-failure-log,678,113,"113: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,679,114,114: (b4) w4 = 1                      ; R4=1
+n36_guard_inline,complete-failure-log,680,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,681,115,"115: (16) if w1 == 0x0 goto pc-91 25: R0=scalar() R4=1 R6=scalar() R7=scalar() R8=map_value(ks=4,vs=6424,imm=6168) R9=275 R10=fp0 fp-16=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3)) fp-24=scalar() fp-32=scalar() fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,682,25,25: (79) r1 = *(u64 *)(r10 -24)       ; R1=scalar(id=98713) R10=fp0 fp-24=scalar(id=98713)
+n36_guard_inline,complete-failure-log,683,26,26: (0f) r6 += r1                     ; R1=scalar(id=98713) R6=scalar()
+n36_guard_inline,complete-failure-log,684,27,27: (79) r1 = *(u64 *)(r10 -32)       ; R1=scalar(id=98714) R10=fp0 fp-32=scalar(id=98714)
+n36_guard_inline,complete-failure-log,685,28,28: (0f) r6 += r1                     ; R1=scalar(id=98714) R6=scalar()
+n36_guard_inline,complete-failure-log,686,29,29: (0f) r6 += r7                     ; R6=scalar() R7=scalar()
+n36_guard_inline,complete-failure-log,687,30,30: (0f) r6 += r0                     ; R0=scalar() R6=scalar()
+n36_guard_inline,complete-failure-log,688,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,689,31,31: (0c) w4 += w9                     ; R4=276 R9=275
+n36_guard_inline,complete-failure-log,690,,; ++command; @ entries.c:71
+n36_guard_inline,complete-failure-log,691,32,"32: (07) r8 += 4                      ; R8=map_value(ks=4,vs=6424,imm=6172)"
+n36_guard_inline,complete-failure-log,692,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,693,33,33: (54) w4 &= 255                    ; R4=20
+n36_guard_inline,complete-failure-log,694,34,"34: (79) r3 = *(u64 *)(r10 -16)       ; R3=scalar(id=98715,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3)) R10=fp0 fp-16=scalar(id=98715,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,695,,; for (; groups != 0; --groups) { @ entries.c:62
+n36_guard_inline,complete-failure-log,696,35,"35: (07) r3 += -1                     ; R3=scalar(id=98715-1,smin=smin32=0,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,697,36,36: (bc) w9 = w4                      ; R4=20 R9=20
+n36_guard_inline,complete-failure-log,698,37,37: (bf) r1 = r6                      ; R1=scalar(id=98716) R6=scalar(id=98716)
+n36_guard_inline,complete-failure-log,699,38,"38: (55) if r3 != 0x0 goto pc+20 59: R1=scalar(id=98716) R3=scalar(id=98715-1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3)) R4=20 R8=map_value(ks=4,vs=6424,imm=6172) R9=20 R10=fp0 fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,700,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,701,59,59: (7b) *(u64 *)(r10 -24) = r1       ; R1=scalar(id=98716) R10=fp0 fp-24=scalar(id=98716)
+n36_guard_inline,complete-failure-log,702,60,"60: (7b) *(u64 *)(r10 -16) = r3       ; R3=scalar(id=98724,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3)) R10=fp0 fp-16=scalar(id=98724,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,703,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,704,61,61: (bf) r2 = r9                      ; R2=20 R9=20
+n36_guard_inline,complete-failure-log,705,62,62: (27) r2 *= 24                     ; R2=480
+n36_guard_inline,complete-failure-log,706,63,"63: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,707,65,"65: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=480) R2=480"
+n36_guard_inline,complete-failure-log,708,66,66: (85) call pc+83
+n36_guard_inline,complete-failure-log,709,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,710,67,67: R0=scalar()
+n36_guard_inline,complete-failure-log,711,67,67: (bf) r6 = r0                      ; R0=scalar(id=98725) R6=scalar(id=98725)
+n36_guard_inline,complete-failure-log,712,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,713,68,"68: (71) r1 = *(u8 *)(r8 +0)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6172)"
+n36_guard_inline,complete-failure-log,714,69,"69: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,715,70,70: (b4) w7 = 1                       ; R7=1
+n36_guard_inline,complete-failure-log,716,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,717,71,"71: (16) if w1 == 0x0 goto pc+1 73: R6=scalar(id=98725) R7=1 R8=map_value(ks=4,vs=6424,imm=6172) R9=20 R10=fp0 fp-16=scalar(id=98724,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3)) fp-24=scalar(id=98716) fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,718,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,719,73,73: (0c) w7 += w9                     ; R7=21 R9=20
+n36_guard_inline,complete-failure-log,720,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,721,74,74: (bc) w2 = w7                      ; R2=21 R7=21
+n36_guard_inline,complete-failure-log,722,75,75: (54) w2 &= 255                    ; R2=21
+n36_guard_inline,complete-failure-log,723,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,724,76,76: (27) r2 *= 24                     ; R2=504
+n36_guard_inline,complete-failure-log,725,77,"77: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,726,79,"79: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=504) R2=504"
+n36_guard_inline,complete-failure-log,727,80,80: (85) call pc+69
+n36_guard_inline,complete-failure-log,728,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,729,81,81: R0=scalar()
+n36_guard_inline,complete-failure-log,730,81,81: (7b) *(u64 *)(r10 -32) = r0       ; R0=scalar(id=98726) R10=fp0 fp-32=scalar(id=98726)
+n36_guard_inline,complete-failure-log,731,82,"82: (7b) *(u64 *)(r10 -8) = r8        ; R8=map_value(ks=4,vs=6424,imm=6172) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6172)"
+n36_guard_inline,complete-failure-log,732,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,733,83,"83: (71) r1 = *(u8 *)(r8 +1)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6172)"
+n36_guard_inline,complete-failure-log,734,84,"84: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,735,85,85: (b4) w8 = 1                       ; R8=1
+n36_guard_inline,complete-failure-log,736,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,737,86,86: (16) if w1 == 0x0 goto pc+1       ; R1=1
+n36_guard_inline,complete-failure-log,738,87,87: (b4) w8 = 255                     ; R8=255
+n36_guard_inline,complete-failure-log,739,88,88: (0c) w8 += w7                     ; R7=21 R8=276
+n36_guard_inline,complete-failure-log,740,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,741,89,89: (bc) w2 = w8                      ; R2=276 R8=276
+n36_guard_inline,complete-failure-log,742,90,90: (54) w2 &= 255                    ; R2=20
+n36_guard_inline,complete-failure-log,743,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,744,91,91: (27) r2 *= 24                     ; R2=480
+n36_guard_inline,complete-failure-log,745,92,"92: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,746,94,"94: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=480) R2=480"
+n36_guard_inline,complete-failure-log,747,95,95: (85) call pc+54
+n36_guard_inline,complete-failure-log,748,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,749,96,96: R0=scalar()
+n36_guard_inline,complete-failure-log,750,96,96: (bf) r7 = r0                      ; R0=scalar(id=98727) R7=scalar(id=98727)
+n36_guard_inline,complete-failure-log,751,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,752,97,"97: (79) r1 = *(u64 *)(r10 -8)        ; R1=map_value(ks=4,vs=6424,imm=6172) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6172)"
+n36_guard_inline,complete-failure-log,753,98,"98: (71) r1 = *(u8 *)(r1 +2)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+n36_guard_inline,complete-failure-log,754,99,"99: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,755,100,100: (b4) w9 = 1                      ; R9=1
+n36_guard_inline,complete-failure-log,756,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,757,101,"101: (16) if w1 == 0x0 goto pc+1 103: R6=scalar(id=98725) R7=scalar(id=98727) R8=276 R9=1 R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6172) fp-16=scalar(id=98724,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3)) fp-24=scalar(id=98716) fp-32=scalar(id=98726) fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,758,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,759,103,103: (0c) w9 += w8                    ; R8=276 R9=277
+n36_guard_inline,complete-failure-log,760,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,761,104,104: (bc) w2 = w9                     ; R2=277 R9=277
+n36_guard_inline,complete-failure-log,762,105,105: (54) w2 &= 255                   ; R2=21
+n36_guard_inline,complete-failure-log,763,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,764,106,106: (27) r2 *= 24                    ; R2=504
+n36_guard_inline,complete-failure-log,765,107,"107: (18) r1 = 0xffffc900000fe000     ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,766,109,"109: (0f) r1 += r2                    ; R1=map_value(ks=4,vs=6424,imm=504) R2=504"
+n36_guard_inline,complete-failure-log,767,110,110: (85) call pc+39
+n36_guard_inline,complete-failure-log,768,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,769,111,111: R0=scalar()
+n36_guard_inline,complete-failure-log,770,111,"111: (79) r8 = *(u64 *)(r10 -8)       ; R8=map_value(ks=4,vs=6424,imm=6172) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6172)"
+n36_guard_inline,complete-failure-log,771,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,772,112,"112: (71) r1 = *(u8 *)(r8 +3)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6172)"
+n36_guard_inline,complete-failure-log,773,113,"113: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,774,114,114: (b4) w4 = 1                      ; R4=1
+n36_guard_inline,complete-failure-log,775,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,776,115,"115: (16) if w1 == 0x0 goto pc-91 25: R0=scalar() R4=1 R6=scalar(id=98725) R7=scalar(id=98727) R8=map_value(ks=4,vs=6424,imm=6172) R9=277 R10=fp0 fp-16=scalar(id=98724,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3)) fp-24=scalar(id=98716) fp-32=scalar(id=98726) fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,777,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,778,25,25: (79) r1 = *(u64 *)(r10 -24)       ; R1=scalar(id=98716) R10=fp0 fp-24=scalar(id=98716)
+n36_guard_inline,complete-failure-log,779,26,26: (0f) r6 += r1                     ; R1=scalar(id=98716) R6=scalar()
+n36_guard_inline,complete-failure-log,780,27,27: (79) r1 = *(u64 *)(r10 -32)       ; R1=scalar(id=98726) R10=fp0 fp-32=scalar(id=98726)
+n36_guard_inline,complete-failure-log,781,28,28: (0f) r6 += r1                     ; R1=scalar(id=98726) R6=scalar()
+n36_guard_inline,complete-failure-log,782,29,29: (0f) r6 += r7                     ; R6=scalar() R7=scalar(id=98727)
+n36_guard_inline,complete-failure-log,783,30,30: (0f) r6 += r0                     ; R0=scalar() R6=scalar()
+n36_guard_inline,complete-failure-log,784,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,785,31,31: (0c) w4 += w9                     ; R4=278 R9=277
+n36_guard_inline,complete-failure-log,786,,; ++command; @ entries.c:71
+n36_guard_inline,complete-failure-log,787,32,"32: (07) r8 += 4                      ; R8=map_value(ks=4,vs=6424,imm=6176)"
+n36_guard_inline,complete-failure-log,788,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,789,33,33: (54) w4 &= 255                    ; R4=22
+n36_guard_inline,complete-failure-log,790,34,"34: (79) r3 = *(u64 *)(r10 -16)       ; R3=scalar(id=98724,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3)) R10=fp0 fp-16=scalar(id=98724,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,791,,; for (; groups != 0; --groups) { @ entries.c:62
+n36_guard_inline,complete-failure-log,792,35,"35: (07) r3 += -1                     ; R3=scalar(id=98724-1,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,793,36,36: (bc) w9 = w4                      ; R4=22 R9=22
+n36_guard_inline,complete-failure-log,794,37,37: (bf) r1 = r6                      ; R1=scalar(id=98739) R6=scalar(id=98739)
+n36_guard_inline,complete-failure-log,795,38,38: (55) if r3 != 0x0 goto pc+20      ; R3=0
+n36_guard_inline,complete-failure-log,796,39,"39: (79) r9 = *(u64 *)(r10 -40)       ; R9=scalar(id=98740,smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3)) R10=fp0 fp-40=scalar(id=98740,smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,797,,; if (remainder != 0) { @ entries.c:75
+n36_guard_inline,complete-failure-log,798,40,"40: (15) if r9 == 0x0 goto pc+104     ; R9=scalar(id=98740,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3)) fp-40=scalar(id=98740,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+n36_guard_inline,complete-failure-log,799,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,800,41,41: (bf) r2 = r4                      ; R2=22 R4=22
+n36_guard_inline,complete-failure-log,801,42,42: (27) r2 *= 24                     ; R2=528
+n36_guard_inline,complete-failure-log,802,43,"43: (18) r1 = 0xffffc900000fe000      ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,803,45,"45: (0f) r1 += r2                     ; R1=map_value(ks=4,vs=6424,imm=528) R2=528"
+n36_guard_inline,complete-failure-log,804,46,46: (bf) r7 = r4                      ; R4=22 R7=22
+n36_guard_inline,complete-failure-log,805,47,47: (85) call pc+102
+n36_guard_inline,complete-failure-log,806,,Func#1 ('nonnull_record') is global and assumed valid.
+n36_guard_inline,complete-failure-log,807,48,48: R0=scalar()
+n36_guard_inline,complete-failure-log,808,48,48: (bf) r2 = r7                      ; R2=22 R7=22
+n36_guard_inline,complete-failure-log,809,49,49: (bf) r7 = r0                      ; R0=scalar(id=98741) R7=scalar(id=98741)
+n36_guard_inline,complete-failure-log,810,50,50: (0f) r7 += r6                     ; R6=scalar() R7=scalar()
+n36_guard_inline,complete-failure-log,811,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,812,51,"51: (71) r1 = *(u8 *)(r8 +0)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=map_value(ks=4,vs=6424,imm=6176)"
+n36_guard_inline,complete-failure-log,813,52,52: (bf) r6 = r7                      ; R6=scalar(id=98742) R7=scalar(id=98742)
+n36_guard_inline,complete-failure-log,814,,; if (remainder >= 2) { @ entries.c:78
+n36_guard_inline,complete-failure-log,815,53,"53: (15) if r9 == 0x1 goto pc+91      ; R9=scalar(id=98740,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1)) fp-40=scalar(id=98740,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1))"
+n36_guard_inline,complete-failure-log,816,,; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:30
+n36_guard_inline,complete-failure-log,817,54,"54: (54) w1 &= 1                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+n36_guard_inline,complete-failure-log,818,55,55: (b4) w9 = 1                       ; R9=1
+n36_guard_inline,complete-failure-log,819,,; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:31
+n36_guard_inline,complete-failure-log,820,56,56: (16) if w1 == 0x0 goto pc+61      ; R1=1
+n36_guard_inline,complete-failure-log,821,57,57: (b4) w9 = 255                     ; R9=255
+n36_guard_inline,complete-failure-log,822,58,58: (05) goto pc+59
+n36_guard_inline,complete-failure-log,823,118,118: (0c) w9 += w2                    ; R2=22 R9=277
+n36_guard_inline,complete-failure-log,824,,;  @ entries.c:0
+n36_guard_inline,complete-failure-log,825,119,119: (bc) w2 = w9                     ; R2=277 R9=277
+n36_guard_inline,complete-failure-log,826,120,120: (54) w2 &= 255                   ; R2=21
+n36_guard_inline,complete-failure-log,827,,; *sum += RECORD(RECORD_ARGUMENT(index)); @ entries.c:29
+n36_guard_inline,complete-failure-log,828,121,121: (27) r2 *= 24                    ; R2=504
+n36_guard_inline,complete-failure-log,829,122,"122: (18) r1 = 0xffffc900000fe000     ; R1=map_value(ks=4,vs=6424)"
+n36_guard_inline,complete-failure-log,830,124,124: (0f) r1 += r2
+n36_guard_inline,complete-failure-log,831,,BPF program is too large. Processed 1000001 insn
+n36_guard_inline,complete-failure-log,832,,processed 1000001 insns (limit 1000000) max_states_per_insn 30 total_states 35014 peak_states 226 mark_read 0

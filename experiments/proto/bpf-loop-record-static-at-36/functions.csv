@@ -1,0 +1,11 @@
+entry,name,translated_slots,jit_bytes,address
+s36_guard_inline,s36_guard_inline_entry,150,708,18446744072098938900
+s36_guard_inline,static_record,28,136,18446744072098939676
+s36_guard_inline,inline_rec1,74,443,18446744072098939892
+s36_guard_inline,inline_rec5,74,443,18446744072098940400
+s36_guard_inline,inline_rec3,74,443,18446744072098940912
+s36_guard_inline,inline_rec7,74,443,18446744072098941400
+s36_guard_inline,inline_rec0,74,443,18446744072098941928
+s36_guard_inline,inline_rec4,74,443,18446744072098942456
+s36_guard_inline,inline_rec2,74,443,18446744072098942964
+s36_guard_inline,inline_rec6,74,443,18446744072098943476

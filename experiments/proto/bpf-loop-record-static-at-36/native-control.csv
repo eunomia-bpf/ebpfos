@@ -1,0 +1,3 @@
+shape,prior_shape,prior_raw,native_cases,equal_domain_results_and_unchanged_flags
+n36,n40,results/proto-bpf-loop-record-nonnull-work-20261010,592,1
+s36,s40,results/proto-bpf-loop-record-nonnull-work-20261010,592,1
