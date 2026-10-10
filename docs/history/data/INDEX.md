@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-10T14:09:58.647888+00:00. 2918 entries.
+Inventory updated 2026-10-10T14:10:22.451049+00:00. 2918 entries.
 
-Recorded retained storage: 25,757,470,720 allocated bytes (23.989 GiB). Raw storage freed and recorded in this inventory: 58,383,335,424 allocated bytes (54.374 GiB).
+Recorded retained storage: 25,757,466,624 allocated bytes (23.989 GiB). Raw storage freed and recorded in this inventory: 58,383,339,520 allocated bytes (54.374 GiB).
 
 Coverage and remaining evidence limits: [review](REVIEW.md), [totals](review.csv).
 
@@ -2086,7 +2086,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | u-opcode-targeted-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-opcode-targeted-20261009 | [u-opcode-targeted-20261009.tar.gz.md](../../../docs/history/data/u-opcode-targeted-20261009.tar.gz.md) | [u-opcode-targeted-20261009.tar.gz.001.csv](../../../docs/history/data/u-opcode-targeted-20261009.tar.gz.001.csv) | retained archive |
 | u-percpu-base-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-percpu-base-20261009 | [u-percpu-base-20261009.tar.gz.md](../../../docs/history/data/u-percpu-base-20261009.tar.gz.md) | [u-percpu-base-20261009.tar.gz.001.csv](../../../docs/history/data/u-percpu-base-20261009.tar.gz.001.csv) | retained archive |
 | u-percpu-callviews-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-percpu-callviews-20261009 | [u-percpu-callviews-20261009.tar.gz.md](../../../docs/history/data/u-percpu-callviews-20261009.tar.gz.md) | [u-percpu-callviews-20261009.tar.gz.001.csv](../../../docs/history/data/u-percpu-callviews-20261009.tar.gz.001.csv) | retained archive |
-| u-percpu-ranges-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-percpu-ranges-20261009 | [u-percpu-ranges-20261009.tar.gz.md](../../../docs/history/data/u-percpu-ranges-20261009.tar.gz.md) | [u-percpu-ranges-20261009.tar.gz.001.csv](../../../docs/history/data/u-percpu-ranges-20261009.tar.gz.001.csv) | retained archive |
+| u-percpu-ranges-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-percpu-ranges-20261009 | [u-percpu-ranges-20261009.tar.gz.md](../../../docs/history/data/u-percpu-ranges-20261009.tar.gz.md) | [u-percpu-ranges-20261009.tar.gz.001.csv](../../../docs/history/data/u-percpu-ranges-20261009.tar.gz.001.csv) | deleted after analysis/extract push 73732c42 |
 | u-pointer-choice-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-pointer-choice-20261009 | [u-pointer-choice-20261009.tar.gz.md](../../../docs/history/data/u-pointer-choice-20261009.tar.gz.md) | [u-pointer-choice-20261009.tar.gz.001.csv](../../../docs/history/data/u-pointer-choice-20261009.tar.gz.001.csv) | deleted after analysis/extract push a5ac1b40 |
 | u-pointer-difference-20261009.tar.gz | 8,192 | 2026-10-09 | U: u-pointer-difference-20261009 | [u-pointer-difference-20261009.tar.gz.md](../../../docs/history/data/u-pointer-difference-20261009.tar.gz.md) | [u-pointer-difference-20261009.tar.gz.001.csv](../../../docs/history/data/u-pointer-difference-20261009.tar.gz.001.csv) | deleted after analysis/extract push a02961e0 |
 | u-record-effects-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-record-effects-20261009 | [u-record-effects-20261009.tar.gz.md](../../../docs/history/data/u-record-effects-20261009.tar.gz.md) | [u-record-effects-20261009.tar.gz.001.csv](../../../docs/history/data/u-record-effects-20261009.tar.gz.001.csv) | retained archive |
