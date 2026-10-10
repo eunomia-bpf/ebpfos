@@ -21,11 +21,7 @@ no admission or execution claim. The implementation is
 `tools/componentizer/idioms/integer_result_abi.h`, published in
 [ee9658b](https://github.com/eunomia-bpf/ebpfos/commit/ee9658b).
 
-The [SRet follow-up/CSV](../../experiments/v-verifier/INTEGER-SRET-ABI-20261010.md)
-retains another LLVM 18.1.3 tuple-wrapper build failure: its iterator has no
-random-access `begin() + 1`. Indexed access copied the remaining source types
-without dropping parameter descriptions. Failed `build-abi.log`, corrected
-build and ABI controls are in `results/v-sret-results-20261010.tar.gz`.
+The SRet follow-up's distinct [iterator-arithmetic failure](llvm-debug-tuple-iterator-not-random-access.md) has its own evidence and trade-offs: accepting a range does not make its iterators random-access.
 
 ## Root cause
 
