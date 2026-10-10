@@ -31,6 +31,15 @@ The candidate is removed and retained only as a failed test patch; the question 
 
 ## Notice it early
 
+The renewed [read-facts control](../../experiments/u-imports/typed-store-read-facts-20261010.md)
+reuses stock `type_is_trusted` / `type_is_rcu` predicates for stores, including
+outside the writer's RCU section, because later readers can enter that section.
+Four NULL contradictions now reject in four-vCPU KVM, while nullable-list NULL
+still admits. Its 39 verdicts and 64 matching reads do **not** solve publication:
+the real LRU writer and loaded-pointer insertion still reject. No product
+kernel patch landed. This narrows the counterexample without promoting the
+diagnostic to a complete memory model.
+
 List the effective facts stock reads attach to each field and test stores that contradict each one, alongside permitted NULL and valid-publication positives. Require real global BTF validation and distinguish rejected expired pointers from rejection of every publication. A matrix of rejected bad types plus successful reads does not establish safe pointer writes. [Actual cases and exclusions](../idioms/memory-model.md).
 
 ## Related lessons

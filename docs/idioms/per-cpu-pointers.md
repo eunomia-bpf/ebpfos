@@ -1,6 +1,6 @@
 # Per-CPU pointers
 
-The approved typed-store diagnostic [stopped on a wrong-null admission](memory-model.md).
+The renewed typed-store diagnostic [rejects wrong NULL but leaves publication lifetime open](memory-model.md).
 Per-CPU implementation remains held; no alternative representation is adopted.
 
 ## Rule and stock control, 2026-10-10

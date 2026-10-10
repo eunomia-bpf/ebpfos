@@ -1,8 +1,8 @@
 # Typed memory model: combined control and decision
 
-**Current, 2026-10-10:** the operator-approved generic typed-store control
-[stopped on an admitted wrong NULL](memory-model.md). The kernel diagnostic
-patch is removed; no pointer-write rollout. The matrix below is the earlier,
+**Current, 2026-10-10:** the renewed generic typed-store control
+[rejects the wrong-NULL probes but still rejects valid publication](memory-model.md).
+The kernel diagnostic patch is removed; no pointer-write rollout. The matrix below is the earlier,
 rejected destination-only candidate, retained as historical evidence.
 ## Candidate and complete verdicts
 

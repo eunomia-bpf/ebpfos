@@ -20,6 +20,14 @@ Reuse saves build effort and disk but is valid only for compatible source/layout
 
 ## Notice it early
 
+The [typed-store retry](../../experiments/u-imports/typed-store-read-facts-20261010.md)
+also selected `task_struct.cgroups` from the stock read-safe field list, but
+canonical `CONFIG_CGROUPS=n` removes that actual source field. The runner prints
+`prerequisite_missing=1`; no program is submitted. Its extractor originally
+had only an admission Boolean, which could label this absence as a rejection.
+The new CSV explicitly records **not tested**, separately from 39 real verifier
+verdicts. Raw serial, configuration and the adjacent CSV retain this finding.
+
 Compare configuration and relevant BTF fields before blaming a missing type or offset on pointer analysis. Keep mismatched-image failures separate from the deciding control.
 
 ## Related lessons

@@ -6,8 +6,9 @@
 The renewed option-(b) control uses `l1-read-facts-control.patch`, which reuses
 stock read-side field predicates for store nullability. It is a separate
 diagnostic, not the failed patch's replacement in the product kernel. The
-expanded matrix covers four stock-never-NULL task fields and an immediate
-NULL store; wrong-value or expired-pointer admissions stop the runner. Its
+expanded matrix selects four stock-never-NULL task fields and an immediate
+NULL store (`cgroups` is absent from this configured source and untested);
+wrong-value or expired-pointer admissions stop the runner. Its
 persistent-publication check still rejects unmodeled list/LRU writes. See
 [retry evidence](../../experiments/u-imports/typed-store-read-facts-20261010.md).
 
@@ -20,6 +21,12 @@ ordinary-field ownership transfer are deliberately rejected when unmodeled.
 
 Apply the patch to kernel `286c34d8b17eef102e5e6f235f85dc34032fb309`, build with
 LLVM 18 and the canonical configuration plus L1 options, then:
+
+For the renewed control, apply `l1-read-facts-control.patch` instead of
+`l1-control.patch`. Use `u-typed-store-read-facts-kernel` and
+`u-typed-store-read-facts-control` as the respective build directories and
+`results/u-typed-store-read-facts-20261010` as the output below. Do not apply
+both patches.
 
 ```sh
 python3 -P tests/typed-pointer-stores/run.py \
