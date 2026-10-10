@@ -88,3 +88,9 @@ cache operation,link/codegen_reused,8,operations,summary.json.gz
 cache operation,stock_load_reused,9912,operations,summary.json.gz
 cache operation,stock_load_executed,4125,operations,summary.json.gz
 before report/audit,elapsed,10474.703421480954,seconds,summary.json.gz
+completed single-plugin comparison,changed_plugin,loop-counts.so,artifact,single-pass-timing.json.gz
+completed single-plugin comparison,elapsed,2106.159049632959,seconds,single-pass-timing.json.gz
+single-plugin phase,compilation,653.9650302128866,seconds,single-pass-timing.json.gz
+single-plugin phase,load_preparation,317.78399855829775,seconds,single-pass-timing.json.gz
+single-plugin phase,stock_verdicts,690.6575101017952,seconds,single-pass-timing.json.gz
+single-plugin phase,audit,91.06691349484026,seconds,single-pass-timing.json.gz
