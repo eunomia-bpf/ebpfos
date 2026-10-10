@@ -212,6 +212,8 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Components and switching
 
+- [A bounded owner-death walk made list order observable](lessons/px1-robust-futex-bounded-order.md) — Swapping boundary nodes preserved words and membership but changed cleanup and wake identities at Linux's traversal limit.
+- [Timer removal left readiness until obsolete notification dequeue](lessons/px1-posix-timer-pending-invalidation.md) — Deletion invalidated old timer events while pending readiness persisted until dequeue, with unrelated notifications retained.
 - [A cached FUSE open could finish after withdrawal acknowledgement](lessons/cached-open-revocation-linearization.md) — Checking a dynamic permission only in lookup misses opens through a cached inode.
 - [Deleting a selection rule exposed the ordinary lower file](lessons/removed-selection-rule-exposed-lower-file.md) — Withdrawing a selected target by removing its policy rule does not hide the pathname when missing rules mean PASS.
 - [A list-wide robust offset could not describe two lock layouts](lessons/px1-robust-futex-mixed-offsets.md) — One head offset stranded a mixed-layout lock or changed an unrelated owner-matching field.
