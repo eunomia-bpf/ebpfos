@@ -9939,3 +9939,5 @@ p-addsub-kop-20261009/baseline-mc.json,0,json,opcodes[118].function_names[70],ad
 p-addsub-kop-20261009/baseline-mc.json,0,json,opcodes[118].function_names[71],add_sysfs_param
 p-addsub-kop-20261009/baseline-mc.json,0,json,opcodes[118].function_names[72],alloc_low_pages
 p-addsub-kop-20261009/baseline-mc.json,0,json,opcodes[118].function_names[73],alloc_vmap_area
+p-addsub-kop-20261009.tar.gz,0,retention,freed_allocated_bytes,3428352
+p-addsub-kop-20261009.tar.gz,0,retention,deleted_after_pushed_commit,14bd644b6418d633828385b03410edc0bf27dbbf

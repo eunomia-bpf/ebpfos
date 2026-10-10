@@ -11,3 +11,6 @@ Saved host run: `results/p-addsub-kop-20261009.tar.gz`. This review ran no compi
 The baseline codegen control fails because `lock;` remains in the output; its assertion and original IR remain in CSV. Register and signed-immediate forms retain their own observations. Host success and the bounded guest comparison do not prove arbitrary alignment, concurrent atomicity, interrupt behavior, whole-kernel closure or BusyBox boot. Saved identities and missing invocation/outcome evidence retain their original scope.
 
 All indexed extract pages are unchanged. Prior reader corrections remain in Git history. Repeated log observations retain counts and first/last source coordinates rather than repetition ordering. No canonical IR/BTF/images or objects were copied.
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `14bd644b`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
