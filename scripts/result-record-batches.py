@@ -135,7 +135,10 @@ def refresh(batch_size, jobs, cleanup_after_batch=False):
                and not (ROOT / "results" / row["run"]).is_symlink()
                and ("Reader inspection version: 9." not in (ROOT / row["analysis"]).read_text()
                     or ("further review" in row["raw_status"]
-                        and "Table format revision: 2." not in (ROOT / row["analysis"]).read_text()))]
+                        and "Table format revision: 2." not in (ROOT / row["analysis"]).read_text())
+                    or (row["lane"] == "SC"
+                        and "Key-data format revision: 2." not in (ROOT / row["analysis"]).read_text()
+                        and sum((ROOT / path).stat().st_size for path in row["extract"].split(";") if path and (ROOT / path).exists()) > 20_000_000))]
     for start in range(0, len(pending), batch_size):
         batch = pending[start:start+batch_size]
         with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as pool:

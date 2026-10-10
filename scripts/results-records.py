@@ -506,11 +506,34 @@ def analyze(names, refresh=False):
                                 # These cells are compiler input assembly
                                 # inventories, not verdicts or timings.
                                 return
-                            outcome_list = bool(value and isinstance(value[0], dict) and
-                                                any(re.search(r"status|verdict|admit|mismatch|native_result|bpf_result|first_failure", k, re.I) for k in value[0]))
-                            if len(value) > 1000 and not outcome_list:
-                                # Large source/type/instruction collections are
-                                # input inventories; retain their size only.
+                            outcome_pattern = r"status|verdict|admit|mismatch|(?:^|_)(?:native|bpf)(?:_|$)|first_failure|expected|actual|differences|errno"
+                            outcome_list = bool(re.search(outcome_pattern, key, re.I) or
+                                                (value and isinstance(value[0], dict) and
+                                                 any(re.search(outcome_pattern, k, re.I) for k in value[0])))
+                            if len(value) > 100 and not outcome_list:
+                                # Nested compiler input inventories can expand
+                                # small JSONs into millions of repeated cells.
+                                # Keep their size and categorical source facts.
+                                counters = collections.defaultdict(collections.Counter)
+                                def collect(item, field=""):
+                                    if isinstance(item, dict):
+                                        for name, cell in item.items():
+                                            collect(cell, name)
+                                    elif isinstance(item, list):
+                                        for cell in item:
+                                            collect(cell, field)
+                                    elif (re.search(r"status|verdict|closed|unknown|reason|kind|category|failure|error", field, re.I)
+                                          and isinstance(item, (str, bool, int))):
+                                        counter = counters[field]
+                                        label = json.dumps(item) if not isinstance(item, str) else item
+                                        if len(label) > 200:
+                                            label = "[long values]"
+                                        counter[label if label in counter or len(counter) < 200 else "[other values]"] += 1
+                                for item in value:
+                                    collect(item)
+                                for field, counter in counters.items():
+                                    for label, count in counter.items():
+                                        values.append([member, 0, "json", f"{key}.counts.{field}.{label}", str(count)])
                                 return
                             for i, v in enumerate(value):
                                 flatten(v, f"{key}[{i}]")
@@ -691,7 +714,7 @@ def analyze(names, refresh=False):
             lines += ["Stored artifact counts and ELF header classifications are build/input diagnostics. "
                       "They do not establish stock admission or guest execution; missing invocation and outcome logs "
                       "remain missing. No object instructions, images or canonical input bytes were copied.", ""]
-        lines += [f"Reader inspection version: {data.get('inspection_version', 1)}.", ""]
+        lines += ["Key-data format revision: 2.", "", f"Reader inspection version: {data.get('inspection_version', 1)}.", ""]
         if data.get("table_format_revision"):
             lines += [f"Table format revision: {data['table_format_revision']}.", ""]
         if limitations:
