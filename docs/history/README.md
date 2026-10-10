@@ -36,6 +36,7 @@ Current results stay under `experiments/`. Complete technical content and round 
 | Periodic timer rollback prototype | [Record](2026-10-10-proto-periodic-timer-rollback-rounds.md) |
 | Epoll timer alias prototype | [Record](2026-10-10-proto-epoll-timer-alias-rounds.md) |
 | Cold error outlining prototype | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+| Jit load placement prototype | [Record](2026-10-10-proto-jit-load-placement-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
