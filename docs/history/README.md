@@ -63,6 +63,7 @@ Prototype diagnostics follow lane records.
 | Robust futex relocation | [Record](2026-10-10-proto-robust-futex-relocation-rounds.md) |
 | Call bound mask placement | [Record](2026-10-10-proto-call-bound-mask-placement-rounds.md) |
 | Loop counter width | [Record](2026-10-10-proto-loop-counter-width-rounds.md) |
+| Robust futex pending | [Record](2026-10-10-proto-robust-futex-pending-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
