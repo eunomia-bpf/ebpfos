@@ -1,0 +1,84 @@
+member,line_in_preview,record,key,value
+u-cpu-context-20261009/archive.json,0,json,path,results/u-cpu-context-20261009.tar.gz
+u-cpu-context-20261009/archive.json,0,json,bytes,6578746
+u-cpu-context-20261009/archive.json,0,json,sha256,19af5b49c68e698bdb653cb4245745779e8bc802f751f726ad27c1130166c902
+u-cpu-context-20261009/summary.json,0,json,disposition,discarded; no product rule kept
+u-cpu-context-20261009/summary.json,0,json,compiler,LLVM 18.1.3
+u-cpu-context-20261009/summary.json,0,json,source,WK151459 prepared image; canonical IR/BTF referenced in place
+u-cpu-context-20261009/summary.json,0,json,whole_asm.before_lowered,18434
+u-cpu-context-20261009/summary.json,0,json,whole_asm.after_lowered,18541
+u-cpu-context-20261009/summary.json,0,json,whole_asm.before_unmapped,15236
+u-cpu-context-20261009/summary.json,0,json,whole_asm.after_unmapped,15129
+u-cpu-context-20261009/summary.json,0,json,whole_asm.affected_functions,91
+u-cpu-context-20261009/summary.json,0,json,storage.before_objects,93
+u-cpu-context-20261009/summary.json,0,json,storage.after_objects,94
+u-cpu-context-20261009/summary.json,0,json,compiled.before,1
+u-cpu-context-20261009/summary.json,0,json,compiled.after,19
+u-cpu-context-20261009/summary.json,0,json,compiled.gained_linux.length,8
+u-cpu-context-20261009/summary.json,0,json,compiled.gained_linux[0],tick_periodic
+u-cpu-context-20261009/summary.json,0,json,compiled.gained_linux[1],bpf_async_schedule_op
+u-cpu-context-20261009/summary.json,0,json,compiled.gained_linux[2],bpf_timer_cancel
+u-cpu-context-20261009/summary.json,0,json,compiled.gained_linux[3],acpi_idle_lpi_enter
+u-cpu-context-20261009/summary.json,0,json,compiled.gained_linux[4],fn_show_ptregs
+u-cpu-context-20261009/summary.json,0,json,compiled.gained_linux[5],va_alloc
+u-cpu-context-20261009/summary.json,0,json,compiled.gained_linux[6],acpi_idle_enter
+u-cpu-context-20261009/summary.json,0,json,compiled.gained_linux[7],acpi_idle_enter_s2idle
+u-cpu-context-20261009/summary.json,0,json,compiled.gained_removed_transitional,10
+u-cpu-context-20261009/summary.json,0,json,compiled.lost.length,0
+u-cpu-context-20261009/summary.json,0,json,stock.newly_admitted_measured,0
+u-cpu-context-20261009/summary.json,0,json,stock.unmeasured_new_bodies,8
+u-cpu-context-20261009/summary.json,0,json,stock.load_summary,load-summary.json
+u-cpu-context-20261009/summary.json,0,json,stock.raw,kvm/candidate.tar.gz
+u-cpu-context-20261009/summary.json,0,json,stock.image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-cpu-context-20261009/summary.json,0,json,stock.image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-cpu-context-20261009/summary.json,0,json,differential,not run: candidate did not meet admission criterion
+u-cpu-context-20261009/summary.json,0,json,host.effects,157
+u-cpu-context-20261009/summary.json,0,json,host.indexed_views,123
+u-cpu-context-20261009/summary.json,0,json,host.local_atomic,fails in baseline and candidate; both raw logs retained
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions.length,4
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[0].index,28
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[0].name,cppc_perf_ctrs_in_pcc
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[0].variant,before
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[0].source_id,17419
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[0].admitted,false
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[0].rc,-22
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[0].stage,load
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[0].failure.length,2
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[0].failure[0],infinite loop detected at insn 38
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[0].failure[1],36
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[1].index,29
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[1].name,cppc_perf_ctrs_in_pcc
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[1].variant,after
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[1].source_id,17419
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[1].admitted,true
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[1].rc,-13
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[1].stage,load
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[1].failure.length,2
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[1].failure[0],"R2 unbounded memory access, make sure to bounds check any such access"
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[1].failure[1],106
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[2].index,30
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[2].name,hybrid_set_capacity_of_cpus
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[2].variant,before
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[2].source_id,20116
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[2].admitted,false
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[2].rc,-13
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[2].stage,load
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[2].failure.length,2
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[2].failure[0],R1 invalid mem access 'scalar'
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[2].failure[1],68
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[3].index,31
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[3].name,hybrid_set_capacity_of_cpus
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[3].variant,after
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[3].source_id,20116
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[3].admitted,false
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[3].rc,-13
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[3].stage,load
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[3].failure.length,2
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[3].failure[0],R1 invalid mem access 'scalar'
+u-cpu-context-20261009/summary.json,0,json,remaining_regressions[3].failure[1],94
+u-cpu-context-20261009/summary.json,0,json,regression_totals.previous_named_restored,14
+u-cpu-context-20261009/summary.json,0,json,regression_totals.additional_named_restored,1
+u-cpu-context-20261009/summary.json,0,json,regression_totals.total_named_restored,15
+u-cpu-context-20261009/summary.json,0,json,regression_totals.complete_objects,13
+u-cpu-context-20261009/summary.json,0,json,regression_totals.pending,next full WK
+u-cpu-context-20261009/summary.json,0,json,regression_totals.differential,"Existing nr_processes 4096 separate native/BPF KVM pairs, zero differences: results/u-regressions-20261009.tar.gz"

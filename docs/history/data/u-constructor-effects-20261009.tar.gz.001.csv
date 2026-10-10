@@ -1,0 +1,51 @@
+member,line_in_preview,record,key,value
+u-constructor-effects-20261009/summary.json,0,json,rule,closed cross-record constructors with scalar effects and decoded KOperation memory footprints
+u-constructor-effects-20261009/summary.json,0,json,entry,tlb_gather_mmu_fullmm
+u-constructor-effects-20261009/summary.json,0,json,stock_verdicts.before.rc,-13
+u-constructor-effects-20261009/summary.json,0,json,stock_verdicts.before.own_body_verdict,rejected
+u-constructor-effects-20261009/summary.json,0,json,stock_verdicts.before.global_root_verified,false
+u-constructor-effects-20261009/summary.json,0,json,stock_verdicts.before.verifier_class,no_diagnostic_store
+u-constructor-effects-20261009/summary.json,0,json,stock_verdicts.after.rc,0
+u-constructor-effects-20261009/summary.json,0,json,stock_verdicts.after.own_body_verdict,admitted
+u-constructor-effects-20261009/summary.json,0,json,stock_verdicts.after.global_root_verified,true
+u-constructor-effects-20261009/summary.json,0,json,stock_verdicts.after.verifier_class,null
+u-constructor-effects-20261009/summary.json,0,json,writable_extents.length,2
+u-constructor-effects-20261009/summary.json,0,json,writable_extents[0],128
+u-constructor-effects-20261009/summary.json,0,json,writable_extents[1],1216
+u-constructor-effects-20261009/summary.json,0,json,original_native_body_llvm_diff_empty,true
+u-constructor-effects-20261009/summary.json,0,json,before_after_llvm_diff_empty,true
+u-constructor-effects-20261009/summary.json,0,json,before_after_executable_bytes_identical,true
+u-constructor-effects-20261009/summary.json,0,json,paired_cases,4096
+u-constructor-effects-20261009/summary.json,0,json,differences,0
+u-constructor-effects-20261009/summary.json,0,json,observations,11
+u-constructor-effects-20261009/summary.json,0,json,observation_windows,3
+u-constructor-effects-20261009/summary.json,0,json,vcpus,4
+u-constructor-effects-20261009/summary.json,0,json,host.contracts,6
+u-constructor-effects-20261009/summary.json,0,json,host.excluded,22
+u-constructor-effects-20261009/summary.json,0,json,host.stock_admission_claim,false
+u-constructor-effects-20261009/summary.json,0,json,host.kvm_execution_claim,false
+u-constructor-effects-20261009/summary.json,0,json,regression_suite.writer_contracts,26
+u-constructor-effects-20261009/summary.json,0,json,regression_suite.source_layout_contracts,27
+u-constructor-effects-20261009/summary.json,0,json,regression_suite.exclusions,21
+u-constructor-effects-20261009/summary.json,0,json,regression_suite.writer_instructions_unchanged,true
+u-constructor-effects-20261009/summary.json,0,json,regression_suite.read_only_retained_reader_uses_supported_outlining,true
+u-constructor-effects-20261009/summary.json,0,json,regression_suite.source_null_pointer_semantics_unchanged,true
+u-constructor-effects-20261009/summary.json,0,json,regression_suite.idempotent,true
+u-constructor-effects-20261009/summary.json,0,json,regression_suite.definition_order_independent,true
+u-constructor-effects-20261009/summary.json,0,json,regression_suite.one_body_extraction_tested,true
+u-constructor-effects-20261009/summary.json,0,json,regression_suite.stock_admission_claim,false
+u-constructor-effects-20261009/summary.json,0,json,next_full_wk_gain,pending; WK is the only full-image runner
+u-constructor-effects-20261009/summary.json,0,json,frozen_pipeline,wk-20261009T212020Z with locally built type pass
+u-constructor-effects-20261009/summary.json,0,json,llvm,18.1.3
+u-constructor-effects-20261009/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-constructor-effects-20261009/summary.json,0,json,canonical_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-constructor-effects-20261009/summary.json,0,json,differential_image_sha256,07ec62c0109aea7a24606d726de070883b6720525298fb7c62655de8440d748f
+u-constructor-effects-20261009/summary.json,0,json,type_plugin_sha256,c8783372a752d88c027f6b7f90d5c2584f8dc9182c9b2d389fb83e5dc1dae4bb
+u-constructor-effects-20261009/summary.json,0,json,native_body_sha256,4a1f0ea85f52e9b61c6e5b3832b3302b63a7d3d7f6a77fa84d4e340bc81d2f22
+u-constructor-effects-20261009/summary.json,0,json,failed_attempts.length,2
+u-constructor-effects-20261009/summary.json,0,json,failed_attempts[0],"Initial differential used canonical numeric KOperation IDs against existing L1 execution image: rejected before instructions, BTF ID mismatch; final unit recompiled against matching image BTF."
+u-constructor-effects-20261009/summary.json,0,json,failed_attempts[1],BTF host object emission of excluded atomic pointer store failed instruction selection; graph refusal retained and unsupported negative removed only from diagnostic object inspection.
+u-constructor-effects-20261009/summary.json,0,json,limitations.length,3
+u-constructor-effects-20261009/summary.json,0,json,limitations[0],"Private source-sized input objects; sequential effects only, no concurrent ownership/lifetime guarantee."
+u-constructor-effects-20261009/summary.json,0,json,limitations[1],"No full-image U run, no loop/limit probe or per-CPU extension."
+u-constructor-effects-20261009/summary.json,0,json,limitations[2],All-eBPF kernel boot/BusyBox untested.

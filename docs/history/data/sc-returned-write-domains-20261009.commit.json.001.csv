@@ -1,0 +1,12 @@
+member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009.commit.json,0,json,commit,96fa50f836839290847782928019ae4e43bbccd9
+sc-returned-write-domains-20261009.commit.json,0,json,pushed_to_origin_main,true
+sc-returned-write-domains-20261009.commit.json,0,json,report_diff_matches_commit,true
+sc-returned-write-domains-20261009.commit.json,0,json,archive_audit.archive,/workspaces/repository/results/sc-returned-write-domains-20261009.tar.gz
+sc-returned-write-domains-20261009.commit.json,0,json,archive_audit.bytes,25543971
+sc-returned-write-domains-20261009.commit.json,0,json,archive_audit.sha256,51cf5bd14a87c638ad581ffb900476f78976c9b96154cbbac8cd6ad398f6c062
+sc-returned-write-domains-20261009.commit.json,0,json,archive_audit.files_verified,1631
+sc-returned-write-domains-20261009.commit.json,0,json,archive_audit.expanded_bytes,468814336
+sc-returned-write-domains-20261009.commit.json,0,json,archive_audit.gzip_crc_valid,true
+sc-returned-write-domains-20261009.commit.json,0,json,candidate_installed,false
+sc-returned-write-domains-20261009.commit.json,0,json,expanded_removed,true

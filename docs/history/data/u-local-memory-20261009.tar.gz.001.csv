@@ -1,0 +1,201 @@
+member,line_in_preview,record,key,value
+u-local-memory-20261009/identity.json,0,json,source_head,4e3a2f29daaed4e48c6a5ed9b982877eb63b5218
+u-local-memory-20261009/identity.json,0,json,kernel_head,da496fc4bd54403d8cc12e6b359b6a0f043b3f6d
+u-local-memory-20261009/identity.json,0,json,image_path,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-local-memory-20261009/identity.json,0,json,image_sha256,1a7c0f27d05f8f7f21858912a5a05b9df5802a6723d4054f9d18e97c8972edfa
+u-local-memory-20261009/identity.json,0,json,btf_path,/workspaces/repository/.build/u-endstate-kernel/vmlinux
+u-local-memory-20261009/identity.json,0,json,btf_sha256,636fb569457a3badae6ccf66fbe684cd7f373d56c197c5f1591c980dacb4c2eb
+u-local-memory-20261009/identity.json,0,json,canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-local-memory-20261009/identity.json,0,json,prepared_ir_path,/workspaces/repository/.build/wk-whole-kernel/20261009T151459Z/prepared/linked.bc
+u-local-memory-20261009/identity.json,0,json,prepared_ir_sha256,efe4ce18b0edd56ccf42be77c1991ae46ea093cb29dda1a6f5bbf1ab5db51349
+u-local-memory-20261009/identity.json,0,json,source_hashes.tools/componentizer/idioms/percpu_local_bits.h,5bc835168507f840ce1443871d5ed97f3cb9a9255a0ad2488695aa19eadb1906
+u-local-memory-20261009/identity.json,0,json,source_hashes.tools/componentizer/idioms/percpu_local_effects.h,9e2eb2501bdcff2ea85a10eeae441c387206e2ccb1af089c0d2bd614856d4b20
+u-local-memory-20261009/identity.json,0,json,source_hashes.tools/componentizer/idioms/x86_local_effects.h,7b4f55576c94814650daa33af7b0409534f0dfea70039286fa8197fc3466ec54
+u-local-memory-20261009/identity.json,0,json,source_hashes.tools/componentizer/plan/koperation_result.h,971726a9d7dede6352b45b07f8986cc31cd9be7dac2cdedb7fa560855dcc1346
+u-local-memory-20261009/identity.json,0,json,source_hashes.tools/componentizer/plan/asm_lifter.h,03c357ba5419a51a78f92a445a3db30dede3013fa59d399da6f455de4061c05d
+u-local-memory-20261009/identity.json,0,json,source_hashes.tools/componentizer/idioms/wide_divide.h,3fdf96b802f4ea347ca2245c4b07489775a1d0572f16935569da6065708bc99c
+u-local-memory-20261009/identity.json,0,json,source_hashes.tools/componentizer/idioms/test_wide_divide.cpp,258ea4879a46f6ff90cecf323181161c4062c5864100e9de1f58a3ea0e7adb71
+u-local-memory-20261009/identity.json,0,json,source_hashes.tools/componentizer/idioms/test_wide_divide_native.c,6b8fa47411d16cc3c1172cfcdd01a1f067814250693fc0dc106929afb2f2ad37
+u-local-memory-20261009/identity.json,0,json,source_hashes.tools/componentizer/idioms/test_local_write_footprints.cpp,6a3d94fc352f7e7208d08088ca26eccbc68bca586c6f4124bbc6a6ff06497033
+u-local-memory-20261009/identity.json,0,json,source_hashes.tools/componentizer/whole_kernel/scalar_writer_test_driver.cpp,818b17f1f00f3839bce78f8821d3a2282c7293ddf4b2614d5179ddf4396cc4ad
+u-local-memory-20261009/identity.json,0,json,plugin_hashes.before-assembly.so,2179eb77f9da37f17d936498550ca308a33239db73b271de94f9eb6b3cfd7e55
+u-local-memory-20261009/identity.json,0,json,plugin_hashes.footprint-assembly.so,cd4b2fce5866f57a44c2ff43a858a2e3079cbe42a5dc629e71005be361801a15
+u-local-memory-20261009/identity.json,0,json,plugin_hashes.assembly.so,24bae1f866c782eaf5b29939e4eb3c770bc3eaed6ad882e3f6114425e4097ebf
+u-local-memory-20261009/identity.json,0,json,plugin_hashes.kop-bindings.so,d6385efa5d730ab699846ba24c37164889f641890f2a013b4f2fa5b2f3de4b22
+u-local-memory-20261009/identity.json,0,json,plugin_hashes.types.so,b6a47be3535b295d3b8e314e0fc5a70527932d79cfbbb8560f7bb2c6e14c18a8
+u-local-memory-20261009/identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-local-memory-20261009/archive.json,0,json,archive,results/u-local-memory-20261009.tar.gz
+u-local-memory-20261009/archive.json,0,json,bytes,13417441
+u-local-memory-20261009/archive.json,0,json,sha256,5c49858912f7ae21887f4a58a09cb9a548960aac0a4ff2c26f74a018357048e2
+u-local-memory-20261009/summary.json,0,json,rule,fixed local scalar write footprints and radix-2^32 constant-word DIV64r lowering
+u-local-memory-20261009/summary.json,0,json,compiled_before,9
+u-local-memory-20261009/summary.json,0,json,compiled_after,9
+u-local-memory-20261009/summary.json,0,json,affected_write_calls,3835
+u-local-memory-20261009/summary.json,0,json,affected_write_functions,1547
+u-local-memory-20261009/summary.json,0,json,writer_profiles_before,1741
+u-local-memory-20261009/summary.json,0,json,writer_profiles_after,1752
+u-local-memory-20261009/summary.json,0,json,writer_profiles_lost.length,0
+u-local-memory-20261009/summary.json,0,json,writer_profiles_gained.length,11
+u-local-memory-20261009/summary.json,0,json,writer_profiles_gained[0],__icl_update_topdown_event	0
+u-local-memory-20261009/summary.json,0,json,writer_profiles_gained[1],cpu_clock_event_read	0
+u-local-memory-20261009/summary.json,0,json,writer_profiles_gained[2],cpu_clock_event_update	0
+u-local-memory-20261009/summary.json,0,json,writer_profiles_gained[3],intel_pmu_topdown_event_update	0
+u-local-memory-20261009/summary.json,0,json,writer_profiles_gained[4],msr_event_del	0
+u-local-memory-20261009/summary.json,0,json,writer_profiles_gained[5],msr_event_stop	0
+u-local-memory-20261009/summary.json,0,json,writer_profiles_gained[6],msr_event_update	0
+u-local-memory-20261009/summary.json,0,json,writer_profiles_gained[7],perf_swevent_set_period	0
+u-local-memory-20261009/summary.json,0,json,writer_profiles_gained[8],task_clock_event_read	0
+u-local-memory-20261009/summary.json,0,json,writer_profiles_gained[9],task_clock_event_update	0
+u-local-memory-20261009/summary.json,0,json,writer_profiles_gained[10],x86_perf_event_update	0
+u-local-memory-20261009/summary.json,0,json,word_division_sites,2
+u-local-memory-20261009/summary.json,0,json,word_division_functions.length,1
+u-local-memory-20261009/summary.json,0,json,word_division_functions[0],__icl_update_topdown_event
+u-local-memory-20261009/summary.json,0,json,paired_admitted_before,0
+u-local-memory-20261009/summary.json,0,json,paired_admitted_after,1
+u-local-memory-20261009/summary.json,0,json,full_wk_delta,pending; configured L1 image required for local instruction descriptors
+u-local-memory-20261009/summary.json,0,json,stock.admitted,true
+u-local-memory-20261009/summary.json,0,json,stock.rc,0
+u-local-memory-20261009/summary.json,0,json,stock.message,processed 110 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+u-local-memory-20261009/summary.json,0,json,differential.entry,__icl_update_topdown_event
+u-local-memory-20261009/summary.json,0,json,differential.paired_cases,4096
+u-local-memory-20261009/summary.json,0,json,differential.differences,0
+u-local-memory-20261009/summary.json,0,json,differential.scalar_input_limit,null
+u-local-memory-20261009/summary.json,0,json,differential.observation_start,null
+u-local-memory-20261009/summary.json,0,json,differential.observation_selector,false
+u-local-memory-20261009/summary.json,0,json,differential.writer_view,.build/u-local-memory-20261009/after/443/types.bc
+u-local-memory-20261009/summary.json,0,json,differential.pinned_guest_cpu,null
+u-local-memory-20261009/summary.json,0,json,differential.verifier_entry,__wk_btf_5f5f69636c5f7570646174655f746f70646f776e5f6576656e74
+u-local-memory-20261009/summary.json,0,json,differential.distinct_results.length,1
+u-local-memory-20261009/summary.json,0,json,differential.distinct_results[0],0000000000000000
+u-local-memory-20261009/summary.json,0,json,differential.first_argument_range.length,2
+u-local-memory-20261009/summary.json,0,json,differential.first_argument_range[0],0
+u-local-memory-20261009/summary.json,0,json,differential.first_argument_range[1],63
+u-local-memory-20261009/summary.json,0,json,differential.vcpus,4
+u-local-memory-20261009/summary.json,0,json,differential.native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-local-memory-20261009/summary.json,0,json,differential.native_scalar_global_inputs.length,0
+u-local-memory-20261009/summary.json,0,json,differential.bpf_unit,/workspaces/repository/results/u-local-memory-20261009/word-divide/unit.bc.gz
+u-local-memory-20261009/summary.json,0,json,differential.bpf_control_bitcode,null
+u-local-memory-20261009/summary.json,0,json,differential.image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-local-memory-20261009/summary.json,0,json,differential.image_sha256,1a7c0f27d05f8f7f21858912a5a05b9df5802a6723d4054f9d18e97c8972edfa
+u-local-memory-20261009/summary.json,0,json,differential.native_image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-local-memory-20261009/summary.json,0,json,differential.native_image_sha256,1a7c0f27d05f8f7f21858912a5a05b9df5802a6723d4054f9d18e97c8972edfa
+u-local-memory-20261009/summary.json,0,json,differential.compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-local-memory-20261009/summary.json,0,json,differential.plugin_sha256,bc542882ee7f6fb8e908b3ff97b2e7ac536267a97ad8c8eba5f62769eeef96a9
+u-local-memory-20261009/summary.json,0,json,coverage.cases,4096
+u-local-memory-20261009/summary.json,0,json,coverage.scaled_path_cases,512
+u-local-memory-20261009/summary.json,0,json,coverage.counter_writes,1333
+u-local-memory-20261009/summary.json,0,json,coverage.scaled_counter_writes,39
+u-local-memory-20261009/summary.json,0,json,coverage.distinct_counter_outputs,654
+u-local-memory-20261009/summary.json,0,json,negative_caller.rc,-22
+u-local-memory-20261009/summary.json,0,json,negative_caller.message,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-local-memory-20261009/summary.json,0,json,negative_caller.admitted,false
+u-local-memory-20261009/summary.json,0,json,host_controls.local_write,32
+u-local-memory-20261009/summary.json,0,json,host_controls.local_bits,536
+u-local-memory-20261009/summary.json,0,json,host_controls.native_word_division_pairs,800000
+u-local-memory-20261009/summary.json,0,json,limits_unchanged,true
+u-local-memory-20261009/summary.json,0,json,notes.length,5
+u-local-memory-20261009/summary.json,0,json,notes[0],Footprints alone moved three measured bodies past pointer/write checks but admitted none; the word-division rule admits the topdown body.
+u-local-memory-20261009/summary.json,0,json,notes[1],First differential used the source name instead of encoded BTF name and stopped after admission; raw logs retained.
+u-local-memory-20261009/summary.json,0,json,notes[2],Corrected name corpus missed the scaled-metric branch; final corpus selects all indices 48..55 and contains 512 scaled cases and 39 scaled writes.
+u-local-memory-20261009/summary.json,0,json,notes[3],Native body matches original extracted body under LLVM diff.
+u-local-memory-20261009/summary.json,0,json,notes[4],Task/current-CPU storage identity and reference lifetime remain unresolved.

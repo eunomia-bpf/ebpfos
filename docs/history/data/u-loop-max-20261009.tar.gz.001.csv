@@ -1,0 +1,185 @@
+member,line_in_preview,record,key,value
+u-loop-max-20261009/summary.json,0,json,rule,"compiler-proven maximum loop bounds, retaining original exits"
+u-loop-max-20261009/summary.json,0,json,compiled_before,11
+u-loop-max-20261009/summary.json,0,json,compiled_after,11
+u-loop-max-20261009/summary.json,0,json,loaded_before,0
+u-loop-max-20261009/summary.json,0,json,loaded_after,0
+u-loop-max-20261009/summary.json,0,json,newly_admitted,0
+u-loop-max-20261009/summary.json,0,json,product_probe_reverted,true
+u-loop-max-20261009/summary.json,0,json,differential,not run: zero admission gain
+u-loop-max-20261009/summary.json,0,json,writer_profile_before,36
+u-loop-max-20261009/summary.json,0,json,writer_profile_after,36
+u-loop-max-20261009/summary.json,0,json,writer_probes.length,5
+u-loop-max-20261009/summary.json,0,json,writer_probes[0],root union
+u-loop-max-20261009/summary.json,0,json,writer_probes[1],closed address comparisons
+u-loop-max-20261009/summary.json,0,json,writer_probes[2],integer vector spans
+u-loop-max-20261009/summary.json,0,json,writer_probes[3],read-only callee forwarding
+u-loop-max-20261009/summary.json,0,json,writer_probes[4],zero-extent array markers
+u-loop-max-20261009/summary.json,0,json,whole_WK.compiled,13761
+u-loop-max-20261009/summary.json,0,json,whole_WK.own_body_admitted,2382
+u-loop-max-20261009/summary.json,0,json,whole_WK.closure_complete,2228
+u-loop-max-20261009/summary.json,0,json,whole_WK.run,wk-20261008T215402Z
+u-loop-max-20261009/summary.json,0,json,active_WK,wk-20261009T004617Z full admission pending
+u-loop-max-20261009/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f/
+u-loop-max-20261009/summary.json,0,json,functions.length,22
+u-loop-max-20261009/summary.json,0,json,functions[0].function,intel_find_matching_signature
+u-loop-max-20261009/summary.json,0,json,functions[0].variant,before
+u-loop-max-20261009/summary.json,0,json,functions[0].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[0].rc,-7
+u-loop-max-20261009/summary.json,0,json,functions[0].diagnostic_tail.length,3
+u-loop-max-20261009/summary.json,0,json,functions[0].diagnostic_tail[0],Validating __wk_btf_696e74656c5f66696e645f6d61746368696e675f7369676e6174757265() func#1...
+u-loop-max-20261009/summary.json,0,json,functions[0].diagnostic_tail[1],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[0].diagnostic_tail[2],processed 35501 insns (limit 1000000) max_states_per_insn 4 total_states 553 peak_states 553 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[1].function,intel_find_matching_signature
+u-loop-max-20261009/summary.json,0,json,functions[1].variant,after
+u-loop-max-20261009/summary.json,0,json,functions[1].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[1].rc,-28
+u-loop-max-20261009/summary.json,0,json,functions[1].diagnostic_tail.length,2
+u-loop-max-20261009/summary.json,0,json,functions[1].diagnostic_tail[0],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[1].diagnostic_tail[1],processed 30731 insns (limit 1000000) max_states_per_insn 4 total_states 519 peak_states 519 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[2].function,cred_fscmp
+u-loop-max-20261009/summary.json,0,json,functions[2].variant,before
+u-loop-max-20261009/summary.json,0,json,functions[2].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[2].rc,-7
+u-loop-max-20261009/summary.json,0,json,functions[2].diagnostic_tail.length,3
+u-loop-max-20261009/summary.json,0,json,functions[2].diagnostic_tail[0],Validating __wk_btf_637265645f6673636d70() func#1...
+u-loop-max-20261009/summary.json,0,json,functions[2].diagnostic_tail[1],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[2].diagnostic_tail[2],processed 65514 insns (limit 1000000) max_states_per_insn 4 total_states 1038 peak_states 1038 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[3].function,cred_fscmp
+u-loop-max-20261009/summary.json,0,json,functions[3].variant,after
+u-loop-max-20261009/summary.json,0,json,functions[3].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[3].rc,-28
+u-loop-max-20261009/summary.json,0,json,functions[3].diagnostic_tail.length,2
+u-loop-max-20261009/summary.json,0,json,functions[3].diagnostic_tail[0],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[3].diagnostic_tail[1],processed 85968 insns (limit 1000000) max_states_per_insn 4 total_states 1243 peak_states 1243 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[4].function,traceprobe_get_entry_data_size
+u-loop-max-20261009/summary.json,0,json,functions[4].variant,before
+u-loop-max-20261009/summary.json,0,json,functions[4].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[4].rc,-7
+u-loop-max-20261009/summary.json,0,json,functions[4].diagnostic_tail.length,3
+u-loop-max-20261009/summary.json,0,json,functions[4].diagnostic_tail[0],Validating __wk_btf_747261636570726f62655f6765745f656e7472795f646174615f73697a65() func#1...
+u-loop-max-20261009/summary.json,0,json,functions[4].diagnostic_tail[1],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[4].diagnostic_tail[2],processed 53268 insns (limit 1000000) max_states_per_insn 4 total_states 1031 peak_states 1031 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[5].function,traceprobe_get_entry_data_size
+u-loop-max-20261009/summary.json,0,json,functions[5].variant,after
+u-loop-max-20261009/summary.json,0,json,functions[5].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[5].rc,-28
+u-loop-max-20261009/summary.json,0,json,functions[5].diagnostic_tail.length,2
+u-loop-max-20261009/summary.json,0,json,functions[5].diagnostic_tail[0],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[5].diagnostic_tail[1],processed 49172 insns (limit 1000000) max_states_per_insn 4 total_states 825 peak_states 825 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[6].function,bpf_prog_mark_insn_arrays_ready
+u-loop-max-20261009/summary.json,0,json,functions[6].variant,before
+u-loop-max-20261009/summary.json,0,json,functions[6].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[6].rc,-7
+u-loop-max-20261009/summary.json,0,json,functions[6].diagnostic_tail.length,3
+u-loop-max-20261009/summary.json,0,json,functions[6].diagnostic_tail[0],Validating __wk_btf_6270665f70726f675f6d61726b5f696e736e5f6172726179735f7265616479() func#1...
+u-loop-max-20261009/summary.json,0,json,functions[6].diagnostic_tail[1],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[6].diagnostic_tail[2],processed 80295 insns (limit 1000000) max_states_per_insn 4 total_states 1001 peak_states 1001 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[7].function,bpf_prog_mark_insn_arrays_ready
+u-loop-max-20261009/summary.json,0,json,functions[7].variant,after
+u-loop-max-20261009/summary.json,0,json,functions[7].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[7].rc,-28
+u-loop-max-20261009/summary.json,0,json,functions[7].diagnostic_tail.length,2
+u-loop-max-20261009/summary.json,0,json,functions[7].diagnostic_tail[0],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[7].diagnostic_tail[1],processed 68285 insns (limit 1000000) max_states_per_insn 4 total_states 966 peak_states 966 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[8].function,bpf_jit_get_kop_payload
+u-loop-max-20261009/summary.json,0,json,functions[8].variant,before
+u-loop-max-20261009/summary.json,0,json,functions[8].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[8].rc,-7
+u-loop-max-20261009/summary.json,0,json,functions[8].diagnostic_tail.length,3
+u-loop-max-20261009/summary.json,0,json,functions[8].diagnostic_tail[0],Validating __wk_btf_6270665f6a69745f6765745f6b6f705f7061796c6f6164() func#1...
+u-loop-max-20261009/summary.json,0,json,functions[8].diagnostic_tail[1],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[8].diagnostic_tail[2],processed 47136 insns (limit 1000000) max_states_per_insn 4 total_states 923 peak_states 923 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[9].function,bpf_jit_get_kop_payload
+u-loop-max-20261009/summary.json,0,json,functions[9].variant,after
+u-loop-max-20261009/summary.json,0,json,functions[9].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[9].rc,-28
+u-loop-max-20261009/summary.json,0,json,functions[9].diagnostic_tail.length,2
+u-loop-max-20261009/summary.json,0,json,functions[9].diagnostic_tail[0],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[9].diagnostic_tail[1],processed 57375 insns (limit 1000000) max_states_per_insn 4 total_states 1038 peak_states 1038 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[10].function,btf_find_next_decl_tag
+u-loop-max-20261009/summary.json,0,json,functions[10].variant,before
+u-loop-max-20261009/summary.json,0,json,functions[10].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[10].rc,-2
+u-loop-max-20261009/summary.json,0,json,functions[10].diagnostic_tail.length,0
+u-loop-max-20261009/summary.json,0,json,functions[11].function,btf_find_next_decl_tag
+u-loop-max-20261009/summary.json,0,json,functions[11].variant,after
+u-loop-max-20261009/summary.json,0,json,functions[11].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[11].rc,-2
+u-loop-max-20261009/summary.json,0,json,functions[11].diagnostic_tail.length,0
+u-loop-max-20261009/summary.json,0,json,functions[12].function,btf_name_valid_identifier
+u-loop-max-20261009/summary.json,0,json,functions[12].variant,before
+u-loop-max-20261009/summary.json,0,json,functions[12].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[12].rc,-7
+u-loop-max-20261009/summary.json,0,json,functions[12].diagnostic_tail.length,3
+u-loop-max-20261009/summary.json,0,json,functions[12].diagnostic_tail[0],Validating __wk_btf_6274665f6e616d655f76616c69645f6964656e746966696572() func#1...
+u-loop-max-20261009/summary.json,0,json,functions[12].diagnostic_tail[1],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[12].diagnostic_tail[2],processed 36889 insns (limit 1000000) max_states_per_insn 4 total_states 626 peak_states 626 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[13].function,btf_name_valid_identifier
+u-loop-max-20261009/summary.json,0,json,functions[13].variant,after
+u-loop-max-20261009/summary.json,0,json,functions[13].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[13].rc,-28
+u-loop-max-20261009/summary.json,0,json,functions[13].diagnostic_tail.length,2
+u-loop-max-20261009/summary.json,0,json,functions[13].diagnostic_tail[0],infinite loop detected at insn 15
+u-loop-max-20261009/summary.json,0,json,functions[13].diagnostic_tail[1],processed 29656 insns (limit 1000000) max_states_per_insn 16 total_states 1599 peak_states 207 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[14].function,acpi_lpat_temp_to_raw
+u-loop-max-20261009/summary.json,0,json,functions[14].variant,before
+u-loop-max-20261009/summary.json,0,json,functions[14].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[14].rc,-7
+u-loop-max-20261009/summary.json,0,json,functions[14].diagnostic_tail.length,3
+u-loop-max-20261009/summary.json,0,json,functions[14].diagnostic_tail[0],Validating __wk_btf_616370695f6c7061745f74656d705f746f5f726177() func#1...
+u-loop-max-20261009/summary.json,0,json,functions[14].diagnostic_tail[1],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[14].diagnostic_tail[2],processed 32785 insns (limit 1000000) max_states_per_insn 4 total_states 826 peak_states 826 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[15].function,acpi_lpat_temp_to_raw
+u-loop-max-20261009/summary.json,0,json,functions[15].variant,after
+u-loop-max-20261009/summary.json,0,json,functions[15].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[15].rc,-28
+u-loop-max-20261009/summary.json,0,json,functions[15].diagnostic_tail.length,2
+u-loop-max-20261009/summary.json,0,json,functions[15].diagnostic_tail[0],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[15].diagnostic_tail[1],processed 43708 insns (limit 1000000) max_states_per_insn 4 total_states 918 peak_states 918 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[16].function,acpi_lpat_raw_to_temp
+u-loop-max-20261009/summary.json,0,json,functions[16].variant,before
+u-loop-max-20261009/summary.json,0,json,functions[16].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[16].rc,-7
+u-loop-max-20261009/summary.json,0,json,functions[16].diagnostic_tail.length,3
+u-loop-max-20261009/summary.json,0,json,functions[16].diagnostic_tail[0],Validating __wk_btf_616370695f6c7061745f7261775f746f5f74656d70() func#1...
+u-loop-max-20261009/summary.json,0,json,functions[16].diagnostic_tail[1],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[16].diagnostic_tail[2],processed 29511 insns (limit 1000000) max_states_per_insn 4 total_states 738 peak_states 738 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[17].function,acpi_lpat_raw_to_temp
+u-loop-max-20261009/summary.json,0,json,functions[17].variant,after
+u-loop-max-20261009/summary.json,0,json,functions[17].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[17].rc,-28
+u-loop-max-20261009/summary.json,0,json,functions[17].diagnostic_tail.length,2
+u-loop-max-20261009/summary.json,0,json,functions[17].diagnostic_tail[0],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[17].diagnostic_tail[1],processed 36066 insns (limit 1000000) max_states_per_insn 4 total_states 829 peak_states 829 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[18].function,input_mt_get_slot_by_key
+u-loop-max-20261009/summary.json,0,json,functions[18].variant,before
+u-loop-max-20261009/summary.json,0,json,functions[18].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[18].rc,-7
+u-loop-max-20261009/summary.json,0,json,functions[18].diagnostic_tail.length,3
+u-loop-max-20261009/summary.json,0,json,functions[18].diagnostic_tail[0],Validating __wk_btf_696e7075745f6d745f6765745f736c6f745f62795f6b6579() func#1...
+u-loop-max-20261009/summary.json,0,json,functions[18].diagnostic_tail[1],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[18].diagnostic_tail[2],processed 24589 insns (limit 1000000) max_states_per_insn 4 total_states 551 peak_states 551 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[19].function,input_mt_get_slot_by_key
+u-loop-max-20261009/summary.json,0,json,functions[19].variant,after
+u-loop-max-20261009/summary.json,0,json,functions[19].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[19].rc,-28
+u-loop-max-20261009/summary.json,0,json,functions[19].diagnostic_tail.length,2
+u-loop-max-20261009/summary.json,0,json,functions[19].diagnostic_tail[0],The sequence of 8193 jumps is too complex.
+u-loop-max-20261009/summary.json,0,json,functions[19].diagnostic_tail[1],processed 61447 insns (limit 1000000) max_states_per_insn 4 total_states 1176 peak_states 1176 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[20].function,hid_check_keys_pressed
+u-loop-max-20261009/summary.json,0,json,functions[20].variant,before
+u-loop-max-20261009/summary.json,0,json,functions[20].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[20].rc,-22
+u-loop-max-20261009/summary.json,0,json,functions[20].diagnostic_tail.length,3
+u-loop-max-20261009/summary.json,0,json,functions[20].diagnostic_tail[0],Validating __wk_btf_6869645f636865636b5f6b6579735f70726573736564() func#1...
+u-loop-max-20261009/summary.json,0,json,functions[20].diagnostic_tail[1],infinite loop detected at insn 30
+u-loop-max-20261009/summary.json,0,json,functions[20].diagnostic_tail[2],processed 191 insns (limit 1000000) max_states_per_insn 1 total_states 12 peak_states 12 mark_read 0
+u-loop-max-20261009/summary.json,0,json,functions[21].function,hid_check_keys_pressed
+u-loop-max-20261009/summary.json,0,json,functions[21].variant,after
+u-loop-max-20261009/summary.json,0,json,functions[21].loaded,false
+u-loop-max-20261009/summary.json,0,json,functions[21].rc,-22
+u-loop-max-20261009/summary.json,0,json,functions[21].diagnostic_tail.length,3
+u-loop-max-20261009/summary.json,0,json,functions[21].diagnostic_tail[0],Validating __wk_btf_6869645f636865636b5f6b6579735f70726573736564() func#1...
+u-loop-max-20261009/summary.json,0,json,functions[21].diagnostic_tail[1],infinite loop detected at insn 43
+u-loop-max-20261009/summary.json,0,json,functions[21].diagnostic_tail[2],processed 298 insns (limit 1000000) max_states_per_insn 2 total_states 16 peak_states 16 mark_read 0

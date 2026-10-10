@@ -1,0 +1,11 @@
+member,line_in_preview,record,key,value
+sc-source-pointer-storage-20261009.commit.json,0,json,commit,ce33e3339dfb90b15cd90efe83f70703d800953f
+sc-source-pointer-storage-20261009.commit.json,0,json,pushed,true
+sc-source-pointer-storage-20261009.commit.json,0,json,paths.length,2
+sc-source-pointer-storage-20261009.commit.json,0,json,paths[0],experiments/sc-static-calls/PRIORITY.md
+sc-source-pointer-storage-20261009.commit.json,0,json,paths[1],experiments/sc-static-calls/STATUS.md
+sc-source-pointer-storage-20261009.commit.json,0,json,archive_sha256,8604fd6d3a218eff7615a49312c5f7c5579603dbc5007bfe73e56ff0e09098c5
+sc-source-pointer-storage-20261009.commit.json,0,json,candidate_deferred,true
+sc-source-pointer-storage-20261009.commit.json,0,json,product_cpp_unchanged,true
+sc-source-pointer-storage-20261009.commit.json,0,json,two_failed_checks_preserved,true
+sc-source-pointer-storage-20261009.commit.json,0,json,archive_verified,true

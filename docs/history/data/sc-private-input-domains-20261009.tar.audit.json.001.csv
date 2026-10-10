@@ -1,0 +1,12 @@
+member,line_in_preview,record,key,value
+sc-private-input-domains-20261009.tar.audit.json,0,json,archive,results/sc-private-input-domains-20261009.tar.gz
+sc-private-input-domains-20261009.tar.audit.json,0,json,compressed_bytes,19612533
+sc-private-input-domains-20261009.tar.audit.json,0,json,sha256,4919a6a759b9911aec17023602a64bed325cc9da7a409892b3f41cceb4ad3e75
+sc-private-input-domains-20261009.tar.audit.json,0,json,regular_files_read,637
+sc-private-input-domains-20261009.tar.audit.json,0,json,member_bytes_read,304536178
+sc-private-input-domains-20261009.tar.audit.json,0,json,gzip_expanded_bytes_read,305725440
+sc-private-input-domains-20261009.tar.audit.json,0,json,all_members_complete,true
+sc-private-input-domains-20261009.tar.audit.json,0,json,full_gzip_crc_checked,true
+sc-private-input-domains-20261009.tar.audit.json,0,json,owned_source_and_reports_match_worktree,true
+sc-private-input-domains-20261009.tar.audit.json,0,json,canonical_inputs_not_copied,true
+sc-private-input-domains-20261009.tar.audit.json,0,json,expanded_directory_removed,true

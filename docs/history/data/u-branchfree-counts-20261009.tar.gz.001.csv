@@ -1,0 +1,21 @@
+member,line_in_preview,record,key,value
+u-branchfree-counts-20261009/archive.json,0,json,archive,results/u-branchfree-counts-20261009.tar.gz
+u-branchfree-counts-20261009/archive.json,0,json,sha256,a580e4a39dce663edf20813d78e79067dfe2bfa5a0af9bbdbdeb50aa9d17d230
+u-branchfree-counts-20261009/archive.json,0,json,members,4281
+u-branchfree-counts-20261009/summary.json,0,json,rule,branch-free zero counts in whole-image loop/complexity cohort
+u-branchfree-counts-20261009/summary.json,0,json,selected,385
+u-branchfree-counts-20261009/summary.json,0,json,compiled.before,385
+u-branchfree-counts-20261009/summary.json,0,json,compiled.after,385
+u-branchfree-counts-20261009/summary.json,0,json,changed,13
+u-branchfree-counts-20261009/summary.json,0,json,complete_kvm_records,26
+u-branchfree-counts-20261009/summary.json,0,json,changed_admitted.before,0
+u-branchfree-counts-20261009/summary.json,0,json,changed_admitted.after,0
+u-branchfree-counts-20261009/summary.json,0,json,gains.length,0
+u-branchfree-counts-20261009/summary.json,0,json,losses.length,0
+u-branchfree-counts-20261009/summary.json,0,json,identical_objects,372
+u-branchfree-counts-20261009/summary.json,0,json,unchanged_admissions,not remeasured; exact same ELF in both variants
+u-branchfree-counts-20261009/summary.json,0,json,full_wk_delta_pending,true
+u-branchfree-counts-20261009/summary.json,0,json,vcpus,4
+u-branchfree-counts-20261009/summary.json,0,json,product_change_discarded,true
+u-branchfree-counts-20261009/summary.json,0,json,differential_execution,not run; no admission gain
+u-branchfree-counts-20261009/summary.json,0,json,candidate_host_value_cases,279152

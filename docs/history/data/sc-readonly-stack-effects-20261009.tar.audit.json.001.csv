@@ -1,0 +1,13 @@
+member,line_in_preview,record,key,value
+sc-readonly-stack-effects-20261009.tar.audit.json,0,json,archive,results/sc-readonly-stack-effects-20261009.tar.gz
+sc-readonly-stack-effects-20261009.tar.audit.json,0,json,compressed_bytes,31727652
+sc-readonly-stack-effects-20261009.tar.audit.json,0,json,sha256,cc4442e2b0a883d055d26366e79add0b62b31c802db03852ea9da81ed1011a98
+sc-readonly-stack-effects-20261009.tar.audit.json,0,json,regular_files_read,812
+sc-readonly-stack-effects-20261009.tar.audit.json,0,json,member_bytes_read,501548432
+sc-readonly-stack-effects-20261009.tar.audit.json,0,json,gzip_expanded_bytes_read,503070720
+sc-readonly-stack-effects-20261009.tar.audit.json,0,json,all_members_complete,true
+sc-readonly-stack-effects-20261009.tar.audit.json,0,json,full_gzip_crc_checked,true
+sc-readonly-stack-effects-20261009.tar.audit.json,0,json,all_members_match_expanded_files,true
+sc-readonly-stack-effects-20261009.tar.audit.json,0,json,owned_source_and_reports_match_worktree,true
+sc-readonly-stack-effects-20261009.tar.audit.json,0,json,canonical_inputs_not_copied,true
+sc-readonly-stack-effects-20261009.tar.audit.json,0,json,expanded_directory_removed,true

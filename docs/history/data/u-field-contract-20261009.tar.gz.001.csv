@@ -1,0 +1,16 @@
+member,line_in_preview,record,key,value
+u-field-contract-20261009/summary.json,0,json,wk_completed,wk-20261009T181325Z
+u-field-contract-20261009/summary.json,0,json,wk_pending,wk-20261009T212020Z
+u-field-contract-20261009/summary.json,0,json,new_compiler_rule,false
+u-field-contract-20261009/summary.json,0,json,new_admission_claim,false
+u-field-contract-20261009/summary.json,0,json,new_execution_claim,false
+u-field-contract-20261009/summary.json,0,json,current_contracts_observed.init_rt_rq,1664
+u-field-contract-20261009/summary.json,0,json,current_contracts_observed.hrtimer_update_next_event,640
+u-field-contract-20261009/summary.json,0,json,current_contracts_observed.__hrtimer_get_next_event,640
+u-field-contract-20261009/summary.json,0,json,core_remaining_examples.rcu_segcblist_entrain,store through loaded tail pointer
+u-field-contract-20261009/summary.json,0,json,core_remaining_examples.rcu_segcblist_extract_done_cbs,stores through loaded callback/list pointers
+u-field-contract-20261009/summary.json,0,json,core_remaining_examples.trace_seq_putc,store through loaded buffer pointer
+u-field-contract-20261009/summary.json,0,json,core_remaining_examples.get_push_task,atomic update through loaded task pointer
+u-field-contract-20261009/summary.json,0,json,opcode_cluster_recorded.unimplemented_opcode_22,104
+u-field-contract-20261009/summary.json,0,json,opcode_cluster_recorded.canonical_return_address_descriptor,absent; matching-image compilation already recorded
+u-field-contract-20261009/summary.json,0,json,checks,Read existing WK rows and derived units only; no full run or compile/load batch launched.

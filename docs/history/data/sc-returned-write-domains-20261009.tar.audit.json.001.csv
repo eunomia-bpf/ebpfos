@@ -1,0 +1,7 @@
+member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009.tar.audit.json,0,json,archive,/workspaces/repository/results/sc-returned-write-domains-20261009.tar.gz
+sc-returned-write-domains-20261009.tar.audit.json,0,json,bytes,25543971
+sc-returned-write-domains-20261009.tar.audit.json,0,json,sha256,51cf5bd14a87c638ad581ffb900476f78976c9b96154cbbac8cd6ad398f6c062
+sc-returned-write-domains-20261009.tar.audit.json,0,json,files_verified,1631
+sc-returned-write-domains-20261009.tar.audit.json,0,json,expanded_bytes,468814336
+sc-returned-write-domains-20261009.tar.audit.json,0,json,gzip_crc_valid,true

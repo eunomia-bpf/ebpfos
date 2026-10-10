@@ -1,0 +1,18 @@
+member,line_in_preview,record,key,value
+u-gs-image-20261009/summary.json,0,json,measurement,LLVM lowering diagnostics only; no new admission or execution claim
+u-gs-image-20261009/summary.json,0,json,existing_local_arithmetic.matching_image_sites,3550
+u-gs-image-20261009/summary.json,0,json,existing_local_arithmetic.functions,1481
+u-gs-image-20261009/summary.json,0,json,existing_local_arithmetic.canonical_image_sites,0
+u-gs-image-20261009/summary.json,0,json,existing_local_arithmetic.alignment_candidate_sites,3550
+u-gs-image-20261009/summary.json,0,json,existing_local_arithmetic.candidate_reverted,true
+u-gs-image-20261009/summary.json,0,json,bounded_field_candidate.before_eligible,93
+u-gs-image-20261009/summary.json,0,json,bounded_field_candidate.after_eligible,94
+u-gs-image-20261009/summary.json,0,json,bounded_field_candidate.only_new_object,cached_stacks
+u-gs-image-20261009/summary.json,0,json,bounded_field_candidate.candidate_reverted,true
+u-gs-image-20261009/summary.json,0,json,bounded_field_candidate.pointer_provenance_remains_unresolved,true
+u-gs-image-20261009/summary.json,0,json,full_wk,181325Z load preparation; admission pending
+u-gs-image-20261009/summary.json,0,json,next_full_run,python3 experiments/wk-whole-kernel/run.py --kernel-build .build/u-endstate-kernel
+u-gs-image-20261009/summary.json,0,json,inputs./workspaces/repository/.build/wk-whole-kernel/20261009T181325Z/prepared/linked.bc,ca80f94ccdcac3653b9d0d970b305867fbd2df937acb30cfd38a54f2c4d9d275
+u-gs-image-20261009/summary.json,0,json,inputs./workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+u-gs-image-20261009/summary.json,0,json,inputs./workspaces/repository/.build/u-endstate-kernel/vmlinux,636fb569457a3badae6ccf66fbe684cd7f373d56c197c5f1591c980dacb4c2eb
+u-gs-image-20261009/summary.json,0,json,inputs./workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage,1a7c0f27d05f8f7f21858912a5a05b9df5802a6723d4054f9d18e97c8972edfa

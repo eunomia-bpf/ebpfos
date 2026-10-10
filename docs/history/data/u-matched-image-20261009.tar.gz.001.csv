@@ -1,0 +1,16 @@
+member,line_in_preview,record,key,value
+u-matched-image-20261009/summary.json,0,json,full_round,results/wk-20261009T200059Z
+u-matched-image-20261009/summary.json,0,json,full_round_pid,1310515
+u-matched-image-20261009/summary.json,0,json,full_round_status,preparation; admissions pending
+u-matched-image-20261009/summary.json,0,json,kernel_pin,8ec9354cba0c4ec78bf081b4c80c0ee149445c34
+u-matched-image-20261009/summary.json,0,json,image_sha256,07ec62c0109aea7a24606d726de070883b6720525298fb7c62655de8440d748f
+u-matched-image-20261009/summary.json,0,json,btf_sha256,e65b2423f2e8e567d760e5897bea74a64c7515889fede847514a2f0cb682da6d
+u-matched-image-20261009/summary.json,0,json,host_tests,49
+u-matched-image-20261009/summary.json,0,json,differential.entry,__icl_update_topdown_event
+u-matched-image-20261009/summary.json,0,json,differential.paired_cases,4096
+u-matched-image-20261009/summary.json,0,json,differential.differences,0
+u-matched-image-20261009/summary.json,0,json,differential.vcpus,4
+u-matched-image-20261009/summary.json,0,json,differential.named_body_admitted,true
+u-matched-image-20261009/summary.json,0,json,differential.counter_changed_cases,1498
+u-matched-image-20261009/summary.json,0,json,differential.native_body_llvm_diff_rc,0
+u-matched-image-20261009/summary.json,0,json,failed_attempt,Expected original name; stock success uses emitted __wk_btf_ name. Corrected runner name; no compiler change.

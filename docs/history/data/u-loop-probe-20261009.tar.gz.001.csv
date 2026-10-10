@@ -1,0 +1,120 @@
+member,line_in_preview,record,key,value
+u-loop-probe-20261009/archive.json,0,json,path,results/u-loop-probe-20261009.tar.gz
+u-loop-probe-20261009/archive.json,0,json,bytes,127215041
+u-loop-probe-20261009/archive.json,0,json,sha256,c8fc95557dcf9047f1816dd76b942e8c2e8ca4fcd30d1ae50c506e618efa12e5
+u-loop-probe-20261009/archive.json,0,json,canonical_inputs_copied,false
+u-loop-probe-20261009/summary.json,0,json,rule,diagnostic extension of compiler-proven exact integer loop counts
+u-loop-probe-20261009/summary.json,0,json,cohort,"WK 20261009T061904Z loop and jump messages, retained types units from 20261009T091650Z"
+u-loop-probe-20261009/summary.json,0,json,selected,267
+u-loop-probe-20261009/summary.json,0,json,retained,265
+u-loop-probe-20261009/summary.json,0,json,compiled_before,265
+u-loop-probe-20261009/summary.json,0,json,compiled_after,265
+u-loop-probe-20261009/summary.json,0,json,identical_objects,262
+u-loop-probe-20261009/summary.json,0,json,changed_objects,3
+u-loop-probe-20261009/summary.json,0,json,complete_stock_kvm_records,268
+u-loop-probe-20261009/summary.json,0,json,own_body_admitted.before,0
+u-loop-probe-20261009/summary.json,0,json,own_body_admitted.after,0
+u-loop-probe-20261009/summary.json,0,json,newly_admitted.length,0
+u-loop-probe-20261009/summary.json,0,json,lost.length,0
+u-loop-probe-20261009/summary.json,0,json,changed.length,3
+u-loop-probe-20261009/summary.json,0,json,changed[0].id,15175
+u-loop-probe-20261009/summary.json,0,json,changed[0].function,sg_nents_for_dma
+u-loop-probe-20261009/summary.json,0,json,changed[0].before_compiled,true
+u-loop-probe-20261009/summary.json,0,json,changed[0].after_compiled,true
+u-loop-probe-20261009/summary.json,0,json,changed[0].identical,false
+u-loop-probe-20261009/summary.json,0,json,changed[0].before_load_id,15175
+u-loop-probe-20261009/summary.json,0,json,changed[0].after_load_id,45175
+u-loop-probe-20261009/summary.json,0,json,changed[0].named_admission.before,false
+u-loop-probe-20261009/summary.json,0,json,changed[0].named_admission.after,false
+u-loop-probe-20261009/summary.json,0,json,changed[0].before_record.rc,-28
+u-loop-probe-20261009/summary.json,0,json,changed[0].before_record.errno,28
+u-loop-probe-20261009/summary.json,0,json,changed[0].before_record.stage,load
+u-loop-probe-20261009/summary.json,0,json,changed[0].before_record.load_instructions,50
+u-loop-probe-20261009/summary.json,0,json,changed[0].before_record.global_functions,0
+u-loop-probe-20261009/summary.json,0,json,changed[0].before_libbpf,"libbpf: elf: skipping unrecognized data section(22) .eh_frame
+libbpf: elf: skipping relo section(23) .rel.eh_frame for section(22) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/15175.o'
+"
+u-loop-probe-20261009/summary.json,0,json,changed[0].after_record.rc,-28
+u-loop-probe-20261009/summary.json,0,json,changed[0].after_record.errno,28
+u-loop-probe-20261009/summary.json,0,json,changed[0].after_record.stage,load
+u-loop-probe-20261009/summary.json,0,json,changed[0].after_record.load_instructions,57
+u-loop-probe-20261009/summary.json,0,json,changed[0].after_record.global_functions,0
+u-loop-probe-20261009/summary.json,0,json,changed[0].after_libbpf,"libbpf: elf: skipping unrecognized data section(22) .eh_frame
+libbpf: elf: skipping relo section(23) .rel.eh_frame for section(22) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/45175.o'
+"
+u-loop-probe-20261009/summary.json,0,json,changed[1].id,17031
+u-loop-probe-20261009/summary.json,0,json,changed[1].function,acpi_tb_validate_rsdp
+u-loop-probe-20261009/summary.json,0,json,changed[1].before_compiled,true
+u-loop-probe-20261009/summary.json,0,json,changed[1].after_compiled,true
+u-loop-probe-20261009/summary.json,0,json,changed[1].identical,false
+u-loop-probe-20261009/summary.json,0,json,changed[1].before_load_id,17031
+u-loop-probe-20261009/summary.json,0,json,changed[1].after_load_id,47031
+u-loop-probe-20261009/summary.json,0,json,changed[1].named_admission.before,false
+u-loop-probe-20261009/summary.json,0,json,changed[1].named_admission.after,false
+u-loop-probe-20261009/summary.json,0,json,changed[1].before_record.rc,-2
+u-loop-probe-20261009/summary.json,0,json,changed[1].before_record.errno,2
+u-loop-probe-20261009/summary.json,0,json,changed[1].before_record.stage,open
+u-loop-probe-20261009/summary.json,0,json,changed[1].before_record.load_instructions,0
+u-loop-probe-20261009/summary.json,0,json,changed[1].before_record.global_functions,0
+u-loop-probe-20261009/summary.json,0,json,changed[1].before_libbpf,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'strncmp' [29] section: -2
+"
+u-loop-probe-20261009/summary.json,0,json,changed[1].after_record.rc,-2
+u-loop-probe-20261009/summary.json,0,json,changed[1].after_record.errno,2
+u-loop-probe-20261009/summary.json,0,json,changed[1].after_record.stage,open
+u-loop-probe-20261009/summary.json,0,json,changed[1].after_record.load_instructions,0
+u-loop-probe-20261009/summary.json,0,json,changed[1].after_record.global_functions,0
+u-loop-probe-20261009/summary.json,0,json,changed[1].after_libbpf,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'strncmp' [29] section: -2
+"
+u-loop-probe-20261009/summary.json,0,json,changed[2].id,20361
+u-loop-probe-20261009/summary.json,0,json,changed[2].function,hidinput_count_leds
+u-loop-probe-20261009/summary.json,0,json,changed[2].before_compiled,true
+u-loop-probe-20261009/summary.json,0,json,changed[2].after_compiled,true
+u-loop-probe-20261009/summary.json,0,json,changed[2].identical,false
+u-loop-probe-20261009/summary.json,0,json,changed[2].before_load_id,20361
+u-loop-probe-20261009/summary.json,0,json,changed[2].after_load_id,50361
+u-loop-probe-20261009/summary.json,0,json,changed[2].named_admission.before,false
+u-loop-probe-20261009/summary.json,0,json,changed[2].named_admission.after,false
+u-loop-probe-20261009/summary.json,0,json,changed[2].before_record.rc,-7
+u-loop-probe-20261009/summary.json,0,json,changed[2].before_record.errno,7
+u-loop-probe-20261009/summary.json,0,json,changed[2].before_record.stage,load
+u-loop-probe-20261009/summary.json,0,json,changed[2].before_record.load_instructions,88
+u-loop-probe-20261009/summary.json,0,json,changed[2].before_record.global_functions,0
+u-loop-probe-20261009/summary.json,0,json,changed[2].before_libbpf,"libbpf: elf: skipping unrecognized data section(22) .eh_frame
+libbpf: elf: skipping relo section(23) .rel.eh_frame for section(22) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -E2BIG
+libbpf: prog '__wk_load_test': failed to load: -E2BIG
+libbpf: failed to load object '/objects/20361.o'
+"
+u-loop-probe-20261009/summary.json,0,json,changed[2].after_record.rc,-7
+u-loop-probe-20261009/summary.json,0,json,changed[2].after_record.errno,7
+u-loop-probe-20261009/summary.json,0,json,changed[2].after_record.stage,load
+u-loop-probe-20261009/summary.json,0,json,changed[2].after_record.load_instructions,97
+u-loop-probe-20261009/summary.json,0,json,changed[2].after_record.global_functions,0
+u-loop-probe-20261009/summary.json,0,json,changed[2].after_libbpf,"libbpf: elf: skipping unrecognized data section(22) .eh_frame
+libbpf: elf: skipping relo section(23) .rel.eh_frame for section(22) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -E2BIG
+libbpf: prog '__wk_load_test': failed to load: -E2BIG
+libbpf: failed to load object '/objects/50361.o'
+"
+u-loop-probe-20261009/summary.json,0,json,vcpus,4
+u-loop-probe-20261009/summary.json,0,json,image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-loop-probe-20261009/summary.json,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-loop-probe-20261009/summary.json,0,json,product_rule_landed,false
+u-loop-probe-20261009/summary.json,0,json,differential_execution_claim,false
+u-loop-probe-20261009/summary.json,0,json,probe_discarded,true
+u-loop-probe-20261009/summary.json,0,json,other_host_probes.fixed_global_address_copies.source_writer_rows,155
+u-loop-probe-20261009/summary.json,0,json,other_host_probes.fixed_global_address_copies.new_contracts,0
+u-loop-probe-20261009/summary.json,0,json,other_host_probes.nullable_source_roots.new_profiles,4
+u-loop-probe-20261009/summary.json,0,json,other_host_probes.nullable_source_roots.admission_unmeasured,true
+u-loop-probe-20261009/summary.json,0,json,other_host_probes.bit_shrinking_recurrences.matched_functions,4
+u-loop-probe-20261009/summary.json,0,json,other_host_probes.bit_shrinking_recurrences.lowering_not_implemented,true

@@ -1,0 +1,18 @@
+member,line_in_preview,record,key,value
+u-gs-core-20261009/summary.json,0,json,entry,bpf_preempt_disable
+u-gs-core-20261009/summary.json,0,json,paired_cases,4096
+u-gs-core-20261009/summary.json,0,json,differences,0
+u-gs-core-20261009/summary.json,0,json,vcpus,4
+u-gs-core-20261009/summary.json,0,json,pinned_guest_cpu,1
+u-gs-core-20261009/summary.json,0,json,named_body_admitted,true
+u-gs-core-20261009/summary.json,0,json,counter_changed_cases,4096
+u-gs-core-20261009/summary.json,0,json,expected_increment_mismatches,0
+u-gs-core-20261009/summary.json,0,json,native_body_llvm_diff_rc,0
+u-gs-core-20261009/summary.json,0,json,image_sha256,07ec62c0109aea7a24606d726de070883b6720525298fb7c62655de8440d748f
+u-gs-core-20261009/summary.json,0,json,btf_sha256,e65b2423f2e8e567d760e5897bea74a64c7515889fede847514a2f0cb682da6d
+u-gs-core-20261009/summary.json,0,json,instances,8
+u-gs-core-20261009/summary.json,0,json,host_tests,50
+u-gs-core-20261009/summary.json,0,json,full_wk,results/wk-20261009T200059Z
+u-gs-core-20261009/summary.json,0,json,full_admission_delta,pending
+u-gs-core-20261009/summary.json,0,json,compiler_rule_changed,false
+u-gs-core-20261009/summary.json,0,json,limits,Private scalar template at native GS base zero; current compiled instance. Pinned CPU 1; no concurrency or pointer-lifetime claim.

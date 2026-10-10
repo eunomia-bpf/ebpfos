@@ -1,0 +1,9 @@
+member,line_in_preview,record,key,value
+sc-source-pointer-storage-20261009.tar.audit.json,0,json,archive,/workspaces/repository/results/sc-source-pointer-storage-20261009.tar.gz
+sc-source-pointer-storage-20261009.tar.audit.json,0,json,sha256,8604fd6d3a218eff7615a49312c5f7c5579603dbc5007bfe73e56ff0e09098c5
+sc-source-pointer-storage-20261009.tar.audit.json,0,json,bytes,20683278
+sc-source-pointer-storage-20261009.tar.audit.json,0,json,checked_members,646
+sc-source-pointer-storage-20261009.tar.audit.json,0,json,raw_bytes,331515383
+sc-source-pointer-storage-20261009.tar.audit.json,0,json,member_hashes_match,true
+sc-source-pointer-storage-20261009.tar.audit.json,0,json,gzip_crc_pass,true
+sc-source-pointer-storage-20261009.tar.audit.json,0,json,canonical_copied,false

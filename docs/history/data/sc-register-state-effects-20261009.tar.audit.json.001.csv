@@ -1,0 +1,12 @@
+member,line_in_preview,record,key,value
+sc-register-state-effects-20261009.tar.audit.json,0,json,archive,results/sc-register-state-effects-20261009.tar.gz
+sc-register-state-effects-20261009.tar.audit.json,0,json,compressed_bytes,23529567
+sc-register-state-effects-20261009.tar.audit.json,0,json,sha256,e1fb666b40b180b05d7d5d15c92b1f739d179cfa0055dc14216654c5ff04f42f
+sc-register-state-effects-20261009.tar.audit.json,0,json,regular_files_read,794
+sc-register-state-effects-20261009.tar.audit.json,0,json,member_bytes_read,355226709
+sc-register-state-effects-20261009.tar.audit.json,0,json,gzip_expanded_bytes_read,356710400
+sc-register-state-effects-20261009.tar.audit.json,0,json,all_members_complete,true
+sc-register-state-effects-20261009.tar.audit.json,0,json,full_gzip_crc_checked,true
+sc-register-state-effects-20261009.tar.audit.json,0,json,owned_source_and_reports_match_worktree,true
+sc-register-state-effects-20261009.tar.audit.json,0,json,canonical_inputs_not_copied,true
+sc-register-state-effects-20261009.tar.audit.json,0,json,expanded_directory_removed,true

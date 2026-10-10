@@ -1,0 +1,253 @@
+member,line_in_preview,record,key,value
+u-bit-effects-20261009/identities.json,0,json,.build/u-bit-effects-20261009/assembly.so,d3d02a3ea3868600223636b53b77fb338fe8a03cf33831b426407bcf2b5a2447
+u-bit-effects-20261009/identities.json,0,json,.build/wk-whole-kernel/20261009T181325Z/assembly.so,0fa38def04c24cfa31230007d4cea4ee027658bb103b8d2b4ce7e4a1fddba2be
+u-bit-effects-20261009/identities.json,0,json,.build/wk-whole-kernel/20261009T181325Z/kop-bindings.so,83cc7b815769ba5e8943e03135d2ae925ee2d3ffee86a8e634e25335431832c4
+u-bit-effects-20261009/identities.json,0,json,.build/wk-whole-kernel/20261009T181325Z/types.so,590c98820d01b8fd9474a8c74f96351251ca9b9f9f21768b199a110b913a63c6
+u-bit-effects-20261009/identities.json,0,json,.build/wk-whole-kernel/20261009T181325Z/subprograms.so,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+u-bit-effects-20261009/identities.json,0,json,.build/u-bit-effects-20261009/writer-driver,ba67a98f42d00f93f825772979dc2de123a794acdc736d844f8560a7748303fc
+u-bit-effects-20261009/identities.json,0,json,.build/u-endstate-kernel/arch/x86/boot/bzImage,1a7c0f27d05f8f7f21858912a5a05b9df5802a6723d4054f9d18e97c8972edfa
+u-bit-effects-20261009/identities.json,0,json,.build/u-endstate-kernel/vmlinux,636fb569457a3badae6ccf66fbe684cd7f373d56c197c5f1591c980dacb4c2eb
+u-bit-effects-20261009/identities.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+u-bit-effects-20261009/identities.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+u-bit-effects-20261009/identities.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-bit-effects-20261009/archive.json,0,json,archive,results/u-bit-effects-20261009.tar.gz
+u-bit-effects-20261009/archive.json,0,json,sha256,22bb670395cf848458675e47089a0f4298a2ed872b2e78e2447a5d32bf76455c
+u-bit-effects-20261009/archive.json,0,json,bytes,7139683
+u-bit-effects-20261009/summary.json,0,json,rule,exact signed bit-string word selection and eight-byte write footprints for existing BTS/BTR instruction descriptors
+u-bit-effects-20261009/summary.json,0,json,affected_calls,530
+u-bit-effects-20261009/summary.json,0,json,affected_functions,263
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained.length,6
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[0].length,5
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[0][0],init_scattered_cpuid_features
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[0][1],0
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[0][2],0
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[0][3],8240
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[0][4],1
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[1].length,5
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[1][0],bpf_cpumask_clear_cpu
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[1][1],1
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[1][2],0
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[1][3],536870912
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[1][4],1
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[2].length,5
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[2][0],bpf_cpumask_set_cpu
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[2][1],1
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[2][2],0
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[2][3],536870912
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[2][4],1
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[3].length,5
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[3][0],bpf_cpumask_test_and_clear_cpu
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[3][1],1
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[3][2],0
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[3][3],536870912
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[3][4],1
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[4].length,5
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[4][0],bpf_cpumask_test_and_set_cpu
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[4][1],1
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[4][2],0
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[4][3],536870912
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[4][4],1
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[5].length,5
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[5][0],acpi_get_psd_map
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[5][1],1
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[5][2],0
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[5][3],536871000
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.gained[5][4],1
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.lost.length,0
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.before,1921
+u-bit-effects-20261009/summary.json,0,json,prepared_profiles.after,1927
+u-bit-effects-20261009/summary.json,0,json,paired_candidates,7
+u-bit-effects-20261009/summary.json,0,json,paired_named_before,0
+u-bit-effects-20261009/summary.json,0,json,paired_named_after,6
+u-bit-effects-20261009/summary.json,0,json,paired_complete_before,0
+u-bit-effects-20261009/summary.json,0,json,paired_complete_after,5
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.2514.function,mm_free_global_asid
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.2514.stage,load
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.2514.message,
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.2514.rc,0
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.2514.errno,22
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.2514.load_instructions,6
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.2514.global_functions,2
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.2514.named,true
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.12414.function,reusable_anon_vma
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.12414.stage,load
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.12414.message,
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.12414.rc,0
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.12414.errno,22
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.12414.load_instructions,107
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.12414.global_functions,7
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.before.12414.named,true
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.2514.function,mm_free_global_asid
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.2514.stage,load
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.2514.message,
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.2514.rc,0
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.2514.errno,22
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.2514.load_instructions,6
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.2514.global_functions,2
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.2514.named,true
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.12414.function,reusable_anon_vma
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.12414.stage,load
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.12414.message,
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.12414.rc,0
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.12414.errno,22
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.12414.load_instructions,107
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.12414.global_functions,7
+u-bit-effects-20261009/summary.json,0,json,previously_admitted.after.12414.named,true
+u-bit-effects-20261009/summary.json,0,json,differential.entry,init_rt_rq
+u-bit-effects-20261009/summary.json,0,json,differential.paired_cases,4096
+u-bit-effects-20261009/summary.json,0,json,differential.differences,0
+u-bit-effects-20261009/summary.json,0,json,differential.scalar_input_limit,null
+u-bit-effects-20261009/summary.json,0,json,differential.observation_start,null
+u-bit-effects-20261009/summary.json,0,json,differential.observation_selector,true
+u-bit-effects-20261009/summary.json,0,json,differential.writer_view,.build/u-bit-effects-20261009/execution-4576/types.bc
+u-bit-effects-20261009/summary.json,0,json,differential.pinned_guest_cpu,null
+u-bit-effects-20261009/summary.json,0,json,differential.verifier_entry,__wk_btf_696e69745f72745f7271
+u-bit-effects-20261009/summary.json,0,json,differential.distinct_results.length,1
+u-bit-effects-20261009/summary.json,0,json,differential.distinct_results[0],0000000000000000
+u-bit-effects-20261009/summary.json,0,json,differential.first_argument_range.length,2
+u-bit-effects-20261009/summary.json,0,json,differential.first_argument_range[0],0
+u-bit-effects-20261009/summary.json,0,json,differential.first_argument_range[1],127
+u-bit-effects-20261009/summary.json,0,json,differential.vcpus,4
+u-bit-effects-20261009/summary.json,0,json,differential.native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-bit-effects-20261009/summary.json,0,json,differential.native_scalar_global_inputs.length,0
+u-bit-effects-20261009/summary.json,0,json,differential.bpf_unit,/workspaces/repository/results/u-bit-effects-20261009/4576.execution.unit.bc.gz
+u-bit-effects-20261009/summary.json,0,json,differential.bpf_control_bitcode,null
+u-bit-effects-20261009/summary.json,0,json,differential.image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-bit-effects-20261009/summary.json,0,json,differential.image_sha256,1a7c0f27d05f8f7f21858912a5a05b9df5802a6723d4054f9d18e97c8972edfa
+u-bit-effects-20261009/summary.json,0,json,differential.native_image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-bit-effects-20261009/summary.json,0,json,differential.native_image_sha256,1a7c0f27d05f8f7f21858912a5a05b9df5802a6723d4054f9d18e97c8972edfa
+u-bit-effects-20261009/summary.json,0,json,differential.compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-bit-effects-20261009/summary.json,0,json,differential.plugin_sha256,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+u-bit-effects-20261009/summary.json,0,json,corpus.cases,4096
+u-bit-effects-20261009/summary.json,0,json,corpus.fields,208
+u-bit-effects-20261009/summary.json,0,json,corpus.windows,42
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window.length,42
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[0],128
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[1],128
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[2],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[3],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[4],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[5],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[6],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[7],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[8],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[9],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[10],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[11],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[12],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[13],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[14],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[15],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[16],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[17],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[18],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[19],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[20],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[21],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[22],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[23],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[24],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[25],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[26],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[27],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[28],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[29],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[30],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[31],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[32],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[33],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[34],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[35],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[36],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[37],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[38],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[39],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[40],96
+u-bit-effects-20261009/summary.json,0,json,corpus.cases_by_window[41],96
+u-bit-effects-20261009/summary.json,0,json,corpus.bitmap_word_changed_cases.length,2
+u-bit-effects-20261009/summary.json,0,json,corpus.bitmap_word_changed_cases[0],124
+u-bit-effects-20261009/summary.json,0,json,corpus.bitmap_word_changed_cases[1],128
+u-bit-effects-20261009/summary.json,0,json,corpus.bitmap_word_results.length,2
+u-bit-effects-20261009/summary.json,0,json,corpus.bitmap_word_results[0].length,1
+u-bit-effects-20261009/summary.json,0,json,corpus.bitmap_word_results[0][0],0x0
+u-bit-effects-20261009/summary.json,0,json,corpus.bitmap_word_results[1].length,1
+u-bit-effects-20261009/summary.json,0,json,corpus.bitmap_word_results[1][0],0x1000000000
+u-bit-effects-20261009/summary.json,0,json,corpus.delimiter_bit,100
+u-bit-effects-20261009/summary.json,0,json,instruction_family.paired_cases,1024
+u-bit-effects-20261009/summary.json,0,json,instruction_family.differences,0
+u-bit-effects-20261009/summary.json,0,json,instruction_family.family,locked-bits
+u-bit-effects-20261009/summary.json,0,json,instruction_family.late_memory,false
+u-bit-effects-20261009/summary.json,0,json,instruction_family.following_alignment,false
+u-bit-effects-20261009/summary.json,0,json,instruction_family.instructions.length,4
+u-bit-effects-20261009/summary.json,0,json,instruction_family.instructions[0],BTS64mr
+u-bit-effects-20261009/summary.json,0,json,instruction_family.instructions[1],BTS64mi8
+u-bit-effects-20261009/summary.json,0,json,instruction_family.instructions[2],BTR64mr
+u-bit-effects-20261009/summary.json,0,json,instruction_family.instructions[3],BTR64mi8
+u-bit-effects-20261009/summary.json,0,json,instruction_family.canonical_stock_load,false
+u-bit-effects-20261009/summary.json,0,json,instruction_family.stock_load,true
+u-bit-effects-20261009/summary.json,0,json,instruction_family.admission_btf,/workspaces/repository/.build/u-endstate-kernel/vmlinux
+u-bit-effects-20261009/summary.json,0,json,instruction_family.admission_image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-bit-effects-20261009/summary.json,0,json,instruction_family.bit_descriptor,true
+u-bit-effects-20261009/summary.json,0,json,instruction_family.misaligned_words_rejected.length,1
+u-bit-effects-20261009/summary.json,0,json,instruction_family.misaligned_words_rejected[0],64
+u-bit-effects-20261009/summary.json,0,json,instruction_family.observables,"signed register bit-string offsets from -256 through 255, immediate wrapping of 255 to bit 63, CF and inverted CF together, void updates, all nine words and unchanged outer-word digest; with and without compiler memory clobbers, no helper alignment facts; sequential differential, not a concurrency proof"
+u-bit-effects-20261009/summary.json,0,json,host_checks,440
+u-bit-effects-20261009/summary.json,0,json,inline_asm_controls,3
+u-bit-effects-20261009/summary.json,0,json,full_wk_gain,pending next snapshot; active 181325Z predates the rule
+u-bit-effects-20261009/summary.json,0,json,limits.length,6
+u-bit-effects-20261009/summary.json,0,json,limits[0],Canonical paired init_scattered_cpuid_features is named safe before a driver complexity rejection; matching L1 differential object loads completely.
+u-bit-effects-20261009/summary.json,0,json,limits[1],acpi_get_psd_map retains a bounds failure.
+u-bit-effects-20261009/summary.json,0,json,limits[2],The four cpumask bodies currently require a conservative 512 MB memory ABI; these diagnostic loads do not prove real source callers can supply that span.
+u-bit-effects-20261009/summary.json,0,json,limits[3],Initial multi-object guest lost three records and hit one ENOMEM; individual retries are consolidated and both attempts retained.
+u-bit-effects-20261009/summary.json,0,json,limits[4],The initial CPUID differential has no observed bitmap updates on this CPU. Scheduler init_rt_rq is the representative write-path test.
+u-bit-effects-20261009/summary.json,0,json,limits[5],Sequential instruction-family comparisons do not prove concurrent linearizability.

@@ -1,0 +1,40 @@
+member,line_in_preview,record,key,value
+u-bounded-effects-20261009/archive.json,0,json,archive,results/u-bounded-effects-20261009.tar.gz
+u-bounded-effects-20261009/archive.json,0,json,bytes,42808456
+u-bounded-effects-20261009/archive.json,0,json,sha256,8cb0511f1116468aa4ab521c3d2fb3c379a805d8520628d08c518de823354079
+u-bounded-effects-20261009/archive.json,0,json,retained.length,2
+u-bounded-effects-20261009/archive.json,0,json,retained[0],summary.json
+u-bounded-effects-20261009/archive.json,0,json,retained[1],archive.json
+u-bounded-effects-20261009/summary.json,0,json,rule,upstream full unrolling of compiler-proven small maximum memory-effect counts
+u-bounded-effects-20261009/summary.json,0,json,selected,427
+u-bounded-effects-20261009/summary.json,0,json,complete_kvm_records,437
+u-bounded-effects-20261009/summary.json,0,json,main_records,433
+u-bounded-effects-20261009/summary.json,0,json,additional_read_records,4
+u-bounded-effects-20261009/summary.json,0,json,compiled.before,427
+u-bounded-effects-20261009/summary.json,0,json,compiled.after,427
+u-bounded-effects-20261009/summary.json,0,json,compiled.memory,427
+u-bounded-effects-20261009/summary.json,0,json,admitted.before,7
+u-bounded-effects-20261009/summary.json,0,json,admitted.after,7
+u-bounded-effects-20261009/summary.json,0,json,admitted.memory,7
+u-bounded-effects-20261009/summary.json,0,json,gains.after.length,0
+u-bounded-effects-20261009/summary.json,0,json,gains.memory.length,0
+u-bounded-effects-20261009/summary.json,0,json,losses.after.length,0
+u-bounded-effects-20261009/summary.json,0,json,losses.memory.length,0
+u-bounded-effects-20261009/summary.json,0,json,changed_write_functions.length,6
+u-bounded-effects-20261009/summary.json,0,json,changed_write_functions[0],rcu_segcblist_entrain
+u-bounded-effects-20261009/summary.json,0,json,changed_write_functions[1],rcu_segcblist_insert_done_cbs
+u-bounded-effects-20261009/summary.json,0,json,changed_write_functions[2],rcu_segcblist_merge
+u-bounded-effects-20261009/summary.json,0,json,changed_write_functions[3],bpf_remove_fastcall_spills_fills
+u-bounded-effects-20261009/summary.json,0,json,changed_write_functions[4],states_equal
+u-bounded-effects-20261009/summary.json,0,json,changed_write_functions[5],seq_buf_putmem_hex
+u-bounded-effects-20261009/summary.json,0,json,additional_changed_read_functions.length,4
+u-bounded-effects-20261009/summary.json,0,json,additional_changed_read_functions[0],rcu_segcblist_entrain
+u-bounded-effects-20261009/summary.json,0,json,additional_changed_read_functions[1],trackpoint_is_dt_capable
+u-bounded-effects-20261009/summary.json,0,json,additional_changed_read_functions[2],hid_check_keys_pressed
+u-bounded-effects-20261009/summary.json,0,json,additional_changed_read_functions[3],insn_get_prefixes
+u-bounded-effects-20261009/summary.json,0,json,admission_method,existing WK global_root_verified exact stock named success matcher; all raw loads complete; identical objects reuse one measurement
+u-bounded-effects-20261009/summary.json,0,json,candidate_host_test,"12,544 event-order cases plus atomic and unknown-bound controls, host only"
+u-bounded-effects-20261009/summary.json,0,json,restored_baseline_host_test,"test_finite_effect_loops.py: 1 test, OK"
+u-bounded-effects-20261009/summary.json,0,json,product_change_discarded,true
+u-bounded-effects-20261009/summary.json,0,json,differential_execution,not run; no admission gain
+u-bounded-effects-20261009/summary.json,0,json,vcpus,4
