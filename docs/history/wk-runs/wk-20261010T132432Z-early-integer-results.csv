@@ -93,3 +93,25 @@ selected normalized causes,dependency not compiled,,0,no rejected or unmeasured 
 selected normalized causes,inline assembly,,0,no rejected or unmeasured selected body; full ranks stay in STATUS
 selected normalized causes,codegen: unimplemented opcode,,0,no rejected or unmeasured selected body; full ranks stay in STATUS
 selected blocking callees,uncompiled blockers,,0,both actual source graphs are closed leaves
+cleanup after pushed publication,frozen_binary_links,,30,compressed original logs/table/audit/recipes and real cache retained
+cleanup after pushed publication,generated_raw_bytes,,23038,compressed original logs/table/audit/recipes and real cache retained
+cleanup after pushed publication,generated_raw_files,,8,compressed original logs/table/audit/recipes and real cache retained
+cleanup after pushed publication,parent_compiled_object_count,,5645,compressed original logs/table/audit/recipes and real cache retained
+cleanup after pushed publication,parent_watcher_alive,,True,compressed original logs/table/audit/recipes and real cache retained
+cleanup after pushed publication,private_build_bytes,,33880,compressed original logs/table/audit/recipes and real cache retained
+cleanup after pushed publication,private_build_files,,10,compressed original logs/table/audit/recipes and real cache retained
+cleanup after pushed publication,private_scripts_log_bytes,,12715,compressed original logs/table/audit/recipes and real cache retained
+cleanup after pushed publication,private_scripts_logs,,4,compressed original logs/table/audit/recipes and real cache retained
+cleanup after pushed publication,publication,,312ffe2cf,compressed original logs/table/audit/recipes and real cache retained
+later parent compilation reuse,cache_key,tnum_const,72ca40e33f86ff0d676cff25190c1b755e94102888eb6c06c29079cfbd55d649,saved-output audit only; no compiler/KVM or row mutation
+later parent compilation reuse,cache_origin,tnum_const,/workspaces/repository/results/wk-20261010T132432Z/early-integer-results,saved-output audit only; no compiler/KVM or row mutation
+later parent compilation reuse,compilation_cached,tnum_const,True,saved-output audit only; no compiler/KVM or row mutation
+later parent compilation reuse,elapsed_seconds,tnum_const,0.0021041929721832275,saved-output audit only; no compiler/KVM or row mutation
+later parent compilation reuse,exact_object_and_typed_unit,tnum_const,True,saved-output audit only; no compiler/KVM or row mutation
+later parent compilation reuse,function,tnum_const,tnum_const,saved-output audit only; no compiler/KVM or row mutation
+later parent compilation reuse,generated_checkpoint_payloads_already_retired,tnum_const,True,saved-output audit only; no compiler/KVM or row mutation
+later parent compilation reuse,id,tnum_const,9029,saved-output audit only; no compiler/KVM or row mutation
+later parent compilation reuse,input_ir_hash,tnum_const,08092a7dc3052a9bd8c2482b49066830b98bfd7ca5d4595d400ee57274cd5b1c,saved-output audit only; no compiler/KVM or row mutation
+later parent compilation reuse,original_stage_logs,tnum_const,6,saved-output audit only; no compiler/KVM or row mutation
+later parent compilation reuse,parent_rows_modified,tnum_const,False,saved-output audit only; no compiler/KVM or row mutation
+later parent compilation reuse,scope,tnum_const,saved terminal-result integration readback; zero compiler/KVM calls,saved-output audit only; no compiler/KVM or row mutation
