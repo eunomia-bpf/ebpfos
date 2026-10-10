@@ -49,9 +49,11 @@ migration, occupied/failed resize, eBPF switch or code retirement.
 
 The [occupied-ring shrink control](../history/data/px1-pipe-ring-shrink-rejection-20261010a.md) and [cases](../history/data/px1-pipe-ring-shrink-rejection-20261010a.cases.csv) extend this boundary: two queued file-backed buffers prevent a one-slot shrink even when each carries one byte. The failed shrink retains ring/capacity/accounting, queued page/method/range state and separately cached anonymous pages; a two-slot shrink succeeds and preserves queued history/cache ownership. Wrapped indices and actual RCU grace are included. Tiny queued-byte counts cannot replace slot occupancy, and queue traversal still cannot enumerate the separate cache. No compiled switch, BTF migration or concurrent retirement was tested.
 
-The occupied-shrink evidence above is a saved assessment, not a fresh reading
-of its later producer invocation. It concerns two queued slots regardless
-of their tiny byte ranges; cache slots remain independent of both measures.
+The [later producer analysis](../../experiments/proto/pipe-ring-shrink-rejection/analysis.md)
+now separately covers both 48-case runs, their writer-label repair and original
+failure. That supplemental reading extends the saved first-run assessment;
+two queued slots constrain shrink regardless of their tiny byte ranges.
+The separate [rollback lesson](px1-pipe-shrink-rollback.md) owns that transition.
 
 ## Options and trade-offs
 
@@ -91,4 +93,4 @@ unmeasured physical reclamation.
 [Empty pipe cache](px1-empty-pipe-page-cache.md),
 [page reference holders](pipe-page-reference-count-includes-non-pipe-holders.md),
 [splice method transfer](px1-splice-operations-transfer.md),
-[duplicate log keys](duplicate-log-keys-overwrite-inputs.md).
+[case input/snapshot collision](case-input-snapshot-name-collision.md).
