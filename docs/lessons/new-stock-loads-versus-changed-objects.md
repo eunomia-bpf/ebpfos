@@ -50,6 +50,23 @@ semantics, stock budgets or cache permission.
 
 ## Options and trade-offs
 
+At the source cutoff for the next current-image run, the 2026-10-10 `162136`
+[compiler checkpoint and CSV](../history/wk-runs/wk-20261010T162136Z-compiler-checkpoint.md),
+published in [c9be9d7dc](https://github.com/eunomia-bpf/ebpfos/commit/c9be9d7dc87e254a2d0347deabdb69c3a8093fde),
+has 21,320 terminal original/auxiliary rows: 13,964 original and 228 auxiliary
+definitions emit BPF. The +32 original compile gains have no losses against
+canonical `132432`; stock loads are still pending at this checkpoint. Six
+changed compiler artifacts and eleven additional assembly auxiliaries prevent
+attributing those gains to one rule. All 21,320 terminal keys miss even though
+19,388 original input-unit hashes match. Stage reuse, terminal misses, input
+changes and compilation gains have distinct meanings. Its 1,737.819-second
+cache clock includes setup/preparation/compilation and excludes admission,
+report/audit/publication: it is not completed incremental latency. Canonical
+13,932/2,904/2,696 counts remain separate. No entry execution, memory-model arm
+or BusyBox run occurred in this checkpoint. The alternatives remain actual
+byte/stage joins with host effort, or cheap aggregate counts that cannot answer
+the causal question; neither changes source semantics or stock permission.
+
 Counting guest loads is cheap and measures actual transport/verifier work, but cannot count changed code. Joining exact objects, hit flags and named outcomes costs host audit effort and preserves that distinction without extra guest runs. Reusing every terminal errno would save work but could fossilize a transient preparation/log outcome; excluding it costs repeated KVM work even when bytes match. Discarding the earlier evidence would hide eleven named admissions. None of these reporting/cache choices changes Linux semantics, verifier budgets or acceptance rules. Actual-input reuse fits [Design Measurement](../design.md); runtime code caches remain prohibited. Speedup claims need comparable full timings, not hit/miss counts alone.
 
 ## Decision and rule location

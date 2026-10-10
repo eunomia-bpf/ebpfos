@@ -4,6 +4,12 @@ Equal verifier counters and stack frames do not predict execution cycles.
 Changing argument placement can affect a complete invocation differently
 across step sizes and between native and BPF execution.
 
+## What happened
+
+On 2026-10-10 [60f9f7ce9](https://github.com/eunomia-bpf/ebpfos/commit/60f9f7ce971c5018b712626b44c77371cf97cfc1)
+published the six-form cycle comparison. Its nineteen CSVs retain every
+sample, control, admission, code comparison and final-state check.
+
 The [argument-cycles prototype](../../experiments/proto/bpf-private-continuation-argument-cycles/README.md)
 times six admitted private steps at sizes 1/4/16, pairing pointer-first and
 pointer-last five-argument interfaces. Source reads, stores, state and call
@@ -48,6 +54,48 @@ authority, a compiler rule or WK gain. [Design Performance and Verification](../
 retain those obligations. Reversing window order with the same loaded code is
 a separate test of timing-order sensitivity.
 
-Related: [argument-swap counters](px2-argument-swap-keeps-private-step-work.md),
+## Root cause
+
+Stock counters summarize checking work, whereas cycles include actual native
+or JIT code and the full entry/state/dispatch path. Code differs despite equal
+frames and counters. The observed sign changes establish that these counters
+cannot choose an order. They do not identify which move, spill or placement
+caused a difference. Uncontrolled host load/code addresses and separate windows
+remain limits, not assigned causes. [Paired data and scope](../../experiments/proto/bpf-private-continuation-argument-cycles/README.md).
+
+## Options and trade-offs
+
+The inferred implementation choices are either physical argument order or a
+workload-specific choice after measuring admitted code. Both preserve this
+fixture's source effects and stock admission; neither has a consistent cycle
+advantage. Selecting by verifier counters is inexpensive but supplies no
+execution-cost comparison. Rotating paired windows with same-kind controls
+costs measurement effort and reduces some ordering/baseline effects; it does
+not isolate a call instruction or remove placement and host noise. Native and
+BPF controls have different entry paths, so their adjusted gap is a complete
+fixture comparison, not a kernel performance ratio. Reversing order with the
+same loaded code is a useful further control, not an executed result in this
+report. [Design Performance](../design.md) requires measured overhead while
+retaining Linux effects and stock semantics.
+
+## Decision and rule location
+
+The [timing prototype](../../experiments/proto/bpf-private-continuation-argument-cycles/README.md)
+keeps both orders, every sample and separate hardware cycles/TSC ticks. The
+existing [performance design](../design.md) owns the measurement obligation;
+no product ABI rule follows. Middle halves are descriptive distributions,
+not statistical significance or guarantees for future replays.
+
+## Notice it early
+
+Compare paired trials across cheap/heavy workloads and multiple step sizes.
+Keep actual perf enabled/running durations, missing clocksource identity,
+controls, code shape and final-check scope. A matching snapshot after 64
+invocations does not observe every intermediate repetition.
+[Samples and execution extracts](../../experiments/proto/bpf-private-continuation-argument-cycles/README.md).
+
+## Related lessons
+
+[Argument-swap counters](px2-argument-swap-keeps-private-step-work.md),
 [performance attribution](performance-attribution.md),
 [native continuation costs](px2-native-continuation-size-and-cost.md).

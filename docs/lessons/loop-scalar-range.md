@@ -36,6 +36,13 @@ Inference: exact arithmetic equivalence did not preserve verifier-visible correl
 
 ## Options and trade-offs
 
+Caller-qualified assembly variants preserve an actual caller's range and phase
+facts without assigning them to an independent entry. Tracking iteration-correct
+PHI correlations costs compiler analysis but can discharge a frame bound;
+carrying facts from another iteration is unsound. This is distinct from finding
+a loop count and still leaves stock stack/call restrictions. [Detailed frame
+lesson and controls](assembly-frame-bounds-need-path-and-phi-correlations.md).
+
 Normalizing every loop is simple but can regress existing scalar proofs. Restricting exact-count rewriting to address-derived exit tests preserves useful source scalar branches with analysis effort. Static exact counts preserve semantics; arbitrary caps do not. Resumable unbounded work requires a compiled continuation with unchanged effects and context. These choices fit P3/P4; compare stock outcomes and measure re-entry cost.
 
 ## Decision and rule location
@@ -48,4 +55,4 @@ Compare bounds at every memory access before and after a loop rewrite. Test back
 
 ## Related lessons
 
-[regressions before new rules](regressions-before-new-rules.md), [loop caps short io](loop-caps-short-io.md), [pointer roundtrip origin](pointer-roundtrip-origin.md).
+[regressions before new rules](regressions-before-new-rules.md), [loop caps short io](loop-caps-short-io.md), [pointer roundtrip origin](pointer-roundtrip-origin.md), [caller and PHI frame bounds](assembly-frame-bounds-need-path-and-phi-correlations.md).
