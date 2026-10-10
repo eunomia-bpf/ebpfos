@@ -329,6 +329,8 @@ def analyze(names):
                 significant = bool(IMPORTANT.search(line))
                 if not (is_input or is_summary or significant or "=" in line):
                     continue
+                if re.match(r"(?:%[^ ]+\s*=|define\s|declare\s|target (?:triple|datalayout)|@[^ ]+\s*=)", line):
+                    continue
                 # Do not turn an IR dump, a compiler stack trace or a boot
                 # configuration line into an execution conclusion.
                 if len(line.encode()) > 16000:
@@ -444,7 +446,11 @@ def analyze(names):
                   "They preserve key observations rather than large raw logs.", ""]
         if limitations:
             lines += ["Extraction limitations; raw is retained for further review:", ""]
-            lines += ["- " + s for s in dict.fromkeys(limitations)] + [""]
+            unique = list(dict.fromkeys(limitations))
+            lines += ["- " + s for s in unique[:8]] + [""]
+            if len(unique) > 8:
+                lines += [f"{len(unique):,} limitations in total; large-text/table limitations are recorded in the CSV. "
+                          "The displayed list is abbreviated.", ""]
         lines += ["CSV extracts: " + ", ".join(f"[{Path(p).name}]({Path(p).name})" for p in extract_paths) + ".", ""]
         report = DATA / (name + ".md")
         report.write_text("\n".join(line.rstrip() for line in lines))
