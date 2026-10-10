@@ -28,3 +28,7 @@ Reader inspection version: 9.
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [Adjacent extract pages listed in the data index](INDEX.md). Each source-page link remains in that run's indexed entry.
+
+## Retention
+
+Raw removed after the analysis and all linked CSVs were pushed. The [data index](INDEX.md) records publication and retirement; historical raw paths identify the original run. No rerun is claimed.
