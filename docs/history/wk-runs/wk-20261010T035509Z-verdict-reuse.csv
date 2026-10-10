@@ -10935,3 +10935,5 @@ blocking_callee,,mod_node_page_state,,,not compiled,functions_blocked,6831
 blocking_callee,,strncpy_from_user,,,not compiled,functions_blocked,6829
 blocking_callee,,ktime_get,,,not compiled,functions_blocked,6828
 blocking_callee,,__wake_up_common,,,not compiled,functions_blocked,6827
+metric,,,,,,borrowed_links_removed,2
+metric,,,,,,generated_payload_bytes_removed,0
