@@ -1,0 +1,5 @@
+source,source_line,function,synthetic_address_hex,scope
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,1,first,1000,"constructed host identity input, not native-image address"
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,2,second,2000,"constructed host identity input, not native-image address"
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,3,shared,3000,"constructed host identity input, not native-image address"
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,4,unrelated,4000,"constructed host identity input, not native-image address"

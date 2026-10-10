@@ -1,59 +1,13 @@
-# lk-cpp-unit-constants-20261005.tar.gz
+# Immutable aggregate constants compare after LLVM type and symbol mapping
 
-Recorded 2026-10-10 from `results/lk-cpp-unit-constants-20261005.tar.gz`. Run date 2026-10-05 (name); lane LK; stored allocation 45,056 bytes.
+Recorded from `results/lk-cpp-unit-constants-20261005.tar.gz`. Clang/LLVM 18.1.3 host fixtures parse equivalent `options` aggregates and referenced `choices` constants from separate units. Historical LK's C++ comparison maps values into the destination type/symbol space before ordinary LLVM linking. Implementation identity across separately parsed named structs is not source-layout or initializer equality. Read-only duplicates can coalesce; writable duplicates still require explicit storage binding.
 
-The existing committed analysis describes the experiment and its inputs:
+The [host observations](lk-cpp-unit-constants-20261005.tar.gz.host-observations.csv) retain the initial false type mismatch, later missing-PIC shared-oracle failure and a malformed negative initializer rejected by Clang before LK. The [intended refusals](lk-cpp-unit-constants-20261005.tar.gz.intended-refusals.csv) separately preserve completed changed-value, GEP index, symbol, layout and writable-state controls. Passing `-fPIC` only while linking did not repair the input bitcode; subsequent source compilation requests it. The expanded [PIC lesson](../../lessons/pic-libbpf-shared-llvm-plugin.md) retains that boundary.
 
-From [docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md](../../../docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md):
+The [link/layout tables](lk-cpp-unit-constants-20261005.tar.gz.link-tables.csv) and [emitted symbols](lk-cpp-unit-constants-20261005.tar.gz.elf-symbols.csv) preserve whole/per-function unit assembly and coalesced object symbols. The [synthetic identities](lk-cpp-unit-constants-20261005.tar.gz.synthetic-addresses.csv) are headerless symbol/hexadecimal host inputs from the [historical unit writer](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-units.py), not native-image addresses or pointer authority. Legacy entry, type/ABI, writable-state and typed-root controls remain host diagnostics.
 
-> Actual Clang/source and C++ U-cut controls pass twenty native result cases and
-> retain one ELF object symbol per constant. ABI, writable-state refusal, legacy
-> entries and typed admission-root controls pass, including the rebuilt publication
-> pass from `fbf1d53a` (standard subprogram text). Raw
-> `results/lk-cpp-unit-constants-20261005/`; intermediate missing-PIC and invalid
-> negative initializer failures are retained as harness issues. No removed
-> generator restored/called. No new KVM loads/admissions/costs or canonical running
-> count. Latest retained fixture: 2 active/6 cumulative programs, 3 admitted global
-> members (0 static), duplication 4/3; body-inclusive costs 2.77/18.75/18.48 ns
-> native/owned/borrowed, BusyBox composed 0. Full linked cohort remains unmeasured.
+Current assessment: the [committed producer handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) reports completed native host comparisons and constant symbol checks; individual return records are not retained as a guest trace. The [structural-type lesson](../../lessons/llvm-unit-type-identity.md) already records this repair and its fixture failures. Equivalent LLVM instances must be mapped structurally, while names/sizes or immutable initializer bytes alone do not establish source identity. There is no new KVM load, invocation or timing in this archive; the handoff's earlier scalar-slot measurements belong to other evidence. Native coexistence is retired today. No complete Linux closure admission, eBPF BusyBox boot or WK gain follows.
 
-Recorded command/input/tool observations:
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
 
-- `lk-cpp-unit-constants-20261005/legacy/controls.log`: !7 = !{!"Ubuntu clang version 18.1.3 (1ubuntu1)"}
-- `lk-cpp-unit-constants-20261005/legacy/controls.log`: !8 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
-- `lk-cpp-unit-constants-20261005/legacy/controls.log`: !10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
-
-Observed results (source statements, including failed attempts):
-
-- `lk-cpp-unit-constants-20261005/legacy/controls.log`: component member address identity mismatch or unavailable: shared
-- `lk-cpp-unit-constants-20261005/legacy/controls.log`: component unit ABI mismatch: shared
-- `lk-cpp-unit-constants-20261005/legacy/units.tsv`: rows=3
-- `lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv`: rows=5
-- `lk-cpp-unit-constants-20261005/legacy/layout.tsv`: rows=3
-- `lk-cpp-unit-constants-20261005.tar.gz:artifact-counts`: member_bytes=262303
-- `lk-cpp-unit-constants-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=8
-- `lk-cpp-unit-constants-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_1=1
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 79 regular files and read 55 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- lk-cpp-unit-constants-20261005/legacy/addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [lk-cpp-unit-constants-20261005.tar.gz.001.csv](lk-cpp-unit-constants-20261005.tar.gz.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

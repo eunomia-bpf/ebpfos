@@ -35,3 +35,5 @@ For a bitcode-based oracle, inspect the source compilation options as well as th
 ## Related lessons
 
 [Static-library dependencies](static-library-source-dependencies.md), [shared-library drift](frozen-tool-shared-library-drift.md), [frozen headers](frozen-compiler-header-layout.md), [typed-store read facts](typed-store-read-facts.md).
+
+The [read-only aggregate-unit run](../history/data/lk-cpp-unit-constants-20261005.tar.gz.md) retains the same input-versus-link distinction. Its [host observations](../history/data/lk-cpp-unit-constants-20261005.tar.gz.host-observations.csv) show `R_X86_64_PC32` against `settings` after the structural constant repair, while `-fPIC` appears only on the failed shared-library link. Later commands compile the input bitcode with `-fPIC` and reach the source-unit and refusal controls. The shared-oracle packaging failure is distinct from immutable-data remapping and from stock verification; no warning, linker flag or successful host result supplies guest admission.

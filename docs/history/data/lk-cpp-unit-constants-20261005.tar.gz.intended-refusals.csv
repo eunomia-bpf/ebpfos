@@ -1,0 +1,27 @@
+source,scope,diagnostic
+lk-cpp-unit-constants-20261005/after-final/symbol-refusal.log,"intended host refusal, not stock rejection","component unit duplicate state needs binding: settings
+"
+lk-cpp-unit-constants-20261005/after-final/value-refusal.log,"intended host refusal, not stock rejection","component unit duplicate state needs binding: settings
+"
+lk-cpp-unit-constants-20261005/after-final/offset-refusal.log,"intended host refusal, not stock rejection","component unit duplicate state needs binding: settings
+"
+lk-cpp-unit-constants-20261005/admission-current/stale-refusal.log,"intended host refusal, not stock rejection","compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
+"
+lk-cpp-unit-constants-20261005/types/fields-refusal.log,"intended host refusal, not stock rejection","component unit ABI mismatch: shared
+"
+lk-cpp-unit-constants-20261005/types/packed-refusal.log,"intended host refusal, not stock rejection","component unit ABI mismatch: shared
+"
+lk-cpp-unit-constants-20261005/types/size-refusal.log,"intended host refusal, not stock rejection","component unit ABI mismatch: shared
+"
+lk-cpp-unit-constants-20261005/admission/stale-refusal.log,"intended host refusal, not stock rejection","compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
+"
+lk-cpp-unit-constants-20261005/final/symbol-refusal.log,"intended host refusal, not stock rejection","component unit duplicate state needs binding: settings
+"
+lk-cpp-unit-constants-20261005/final/value-refusal.log,"intended host refusal, not stock rejection","component unit duplicate state needs binding: settings
+"
+lk-cpp-unit-constants-20261005/final/mutable-refusal.log,"intended host refusal, not stock rejection","component unit duplicate state needs binding: settings
+"
+lk-cpp-unit-constants-20261005/final/offset-refusal.log,"intended host refusal, not stock rejection","component unit duplicate state needs binding: settings
+"
+lk-cpp-unit-constants-20261005/final/layout-refusal.log,"intended host refusal, not stock rejection","component unit data type mismatch: settings
+"
