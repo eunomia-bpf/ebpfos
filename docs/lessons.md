@@ -311,7 +311,9 @@ The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-fo
 - [The runtime BTF retained a function signature but lost its effect tags](lessons/effect-tags-lost-at-btf-emission.md) — Final signatures do not establish that source effect annotations survived emission.
 - [Source inventories did not establish exclusive ownership](lessons/source-census-authority.md) — Missing pointer members, interior aliases and ambiguous views limited discovery claims.
 - [Pointer canonicalization erased an explicit first-field path](lessons/zero-offset-member-path.md) — Equal byte addresses can retain different source member paths.
+- [A bitfield access was labeled with the storage word's first member](lessons/bitfield-storage-word-versus-member-identity.md) — Recover the actual member and bit span before converting a word-level observation into a typed field import.
 - [An arena reservation was not a trapping guard page](lessons/reserved-arena-guard.md) — Allocation exclusion did not detect invalid accesses.
+- [A valid arena offset zero collided with the missing-root sentinel](lessons/zero-arena-offset-versus-missing-root.md) — The first allocation was live at offset zero, which the handle table also used for absence.
 - [Hard interrupts can arrive during softirq processing](lessons/hardirq-nests-over-softirq.md) — The recorded failed assumption treated interrupt context bits as mutually exclusive.
 - [Machine instruction results need different verifier contracts](lessons/koperation-scalar-and-irq-token.md) — integer machine results, pointer capabilities and saved IRQ-state tokens cannot share one abstract contract.
 - [Context conversion remains part of a compiled entry's ABI](lessons/syscall-prototype-context.md) — The verifier rewrote source context accesses to the socket-filter runtime context layout.
