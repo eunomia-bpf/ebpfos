@@ -40,6 +40,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [One LLVM module did not contain every possible callback](lessons/module-local-callback-closure.md) — A linked two-module counterexample disproved signature-wide dispatch over one module’s candidates.
 - [LLVM callx was not stock-verifier input](lessons/indirect-callx.md) — Function-pointer calls require a closed, typed dispatch before BPF code generation.
 - [Native call ABIs exceeded BPF registers and return forms](lessons/bpf-call-abi.md) — Wide arguments and aggregate returns needed generic compiler lowering.
+- [An odd direct-entry address selected the wrong x86 ftrace form](lessons/ftrace-direct-address-encoding.md) — The reserved address bit carried an entry convention beyond the C prototype.
 - [Address lowering erased a complete record-copy interface](lessons/copy-reader-abi-precedence.md) — Competing copy readers lost the original extent and loaded a pointer from representation bytes.
 - [NULL contracts across argument packing](lessons/nullable-contract-argument-packing.md) — Map source parameters through aggregate and hidden-result lowering.
 - [Bound public aggregate calls still needed ABI lowering](lessons/public-aggregate-call-binding.md) — Public visibility had excluded fixed definitions from faithful result inlining while their standalone export ABI remained unsupported.
@@ -380,6 +381,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [An unknown workload generated an empty passing comparison](lessons/empty-workload-oracle.md) — Warning with status zero let a misspelled kind compare two empty traces.
 - [Background packets contaminated a deterministic network oracle](lessons/network-background-counters.md) — Device counters included ARP and IPv6 frames outside the submitted trace.
 - [Call-shape and noisy timings did not establish product speed](lessons/performance-attribution.md) — Clock selection, baseline compilation and workload windows affected comparisons.
+- [Disabled timing probes still executed branch conditions](lessons/disabled-probe-branches.md) — Disabled static keys did not become NOPs in the configured image.
 - [Four CPU workers did not necessarily execute concurrently](lessons/concurrent-worker-overlap.md) — Independently launched pinned processes lacked a common execution interval.
 - [Dividing a wrapped checksum lost the function’s return bits](lessons/wrapped-checksum-return-oracle.md) — A modular sum could not recover an arbitrary full-width return by division.
 - [Resident copies of one BPF object reversed the timing comparison](lessons/px2-resident-jit-timing-spread.md) — Narrow timing spreads within each unchanged code copy missed a larger variation between loaded copies.
