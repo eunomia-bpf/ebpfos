@@ -331,6 +331,8 @@ The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-fo
 
 ## Components and switching
 
+- [The CPU handoff replaced its real failure status with -1](lessons/cpu-failure-status-collapsed.md) — The assembly bridge must retain the executor's signed returned status.
+- [Rollback did not retain which package admission stage failed](lessons/rollback-lost-admission-stage.md) — Candidate cleanup and errno preservation did not identify the failed check.
 - [A launch that lacked executable code was already marked started](lessons/failed-launch-marked-started.md) — A rejecting availability check followed launch-state and diagnostic mutations.
 - [The pathname worker was mistaken for the submitting task](lessons/async-worker-versus-submitting-task.md) — A pathname operation executed by an asynchronous worker need not run in the task that submitted the application work.
 - [A task lifetime was treated as an application request boundary](lessons/task-epoch-versus-request-boundary.md) — Pinning a pathname generation to a Linux task does not identify where an application request starts and ends.
