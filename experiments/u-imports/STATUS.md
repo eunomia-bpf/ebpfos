@@ -6,6 +6,10 @@ of 20,965. Compared with `001808Z`: +24 compiled, +27 admitted (30 gained,
 3 lost), +34 closed. No exclusive U attribution; all-eBPF boot/BusyBox untested.
 [Completed U follow-up and 16-row CSV](wk-035509-effects-20261010.md).
 
+[Active WK `073245Z` follow-up/CSV](wk-073245-effects-20261010.md): SHA compilation
+restored (2,800 instructions), subtraction body emits 54 instructions; all
+eight tracked bodies compile. Stock admission and closure deltas remain pending.
+
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | Exact population-count progress for finite bit-mask walks (discarded) | **0 scoped**: core `hrtimer_bases_first` moves from infinite-loop rejection to jump complexity, then the processed-instruction limit. No product rule/full run. | None; candidates rejected, not executed. O2 recreated the branch scan and lost the count's range mask. [Report/CSV](bit-iteration-20261010.md). |

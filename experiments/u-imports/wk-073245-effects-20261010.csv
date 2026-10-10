@@ -1,0 +1,17 @@
+run,function,scope,compiled,instructions,input_ir_hash,own_body_verdict,closure_complete,compiler_message,load_verifier_message
+wk-20261010T035509Z,copy_irq_alloc_info,completed stock loads,True,30,0cd2b25f485161aa5a344d2533011b4e7313a69b0f276e3d3890199f00d26851,admitted,True,,
+wk-20261010T035509Z,tk_xtime_add,completed stock loads,True,57,f50693df382e2e0d73fb017d89cdb64cc1bda94242e13ee36c97c153d5e1b4dd,rejected,False,,infinite loop detected at insn 35
+wk-20261010T035509Z,sha256_blocks_generic,completed stock loads,False,,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,not_compiled,False,"error: kernel-src/lib/crypto/sha256.c:0:0: in function sha256_blocks_generic void (ptr, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",
+wk-20261010T035509Z,btf_resolve_size,completed stock loads,True,2,c9929133164d600c3c5ae41ad19266876e6024560f433e5b166d1235fcf49eb6,not_checked,False,,BPF program is too large. Processed 1000001 insn
+wk-20261010T035509Z,calculate_node_totalpages,completed stock loads,True,103,035d56eb81b7d380ebfb380e28665c1704bc2f5d8198aa804f0e694420d0033d,not_checked,False,,The sequence of 8193 jumps is too complex.
+wk-20261010T035509Z,inat_get_avx_attribute,completed stock loads,True,53,ac8bcd3ec4c7d6d4747563f0ce25e76f0f9c067a7b705778197907f47dc58a40,rejected,False,,"invalid access to map value, value_size=1024 off=8160 size=8"
+wk-20261010T035509Z,show_stat,completed stock loads,True,1061,aae698f7407382d00c715858d686df7704259476e39ec3d00c98219fed66cd32,not_checked,False,,libbpf: failed to find BTF for extern 'arch_irq_stat_cpu' [50] section: -2
+wk-20261010T035509Z,event_trace_init_fields,completed stock loads,True,221,8990778c480cd2548c4804eadebe16ff7ad46c80a1d591181774fba7608a6d42,not_checked,False,,libbpf: failed to find BTF for extern '__trace_define_field' [12] section: -2
+wk-20261010T073245Z,copy_irq_alloc_info,compilation only; stock load pending,True,30,d058adfdf860382deeefd702287682df2af7f4cbc86a5cb00d515cdd3fdf3666,pending,pending,,
+wk-20261010T073245Z,tk_xtime_add,compilation only; stock load pending,True,54,fb79cdbc588ed6f0dd88ce4ab55f32a1983215ede7d3a69a35a6b5a8dfef4175,pending,pending,,
+wk-20261010T073245Z,sha256_blocks_generic,compilation only; stock load pending,True,2800,4a9ef9f8e82b7da0f3c42333a467cadf048aea517993b827bd5755fb4930c285,pending,pending,,
+wk-20261010T073245Z,btf_resolve_size,compilation only; stock load pending,True,2,4e3449a30373418b6363a73bdd7a70d1a34baed3f77b82d7a030f388e7aeec81,pending,pending,,
+wk-20261010T073245Z,calculate_node_totalpages,compilation only; stock load pending,True,103,24bf54da2efbbf72f7969ed83a448cc0538404f61b300ca3f6347031fa6ac544,pending,pending,,
+wk-20261010T073245Z,inat_get_avx_attribute,compilation only; stock load pending,True,56,f3900b6229500e157fd0ddbdf429221b84c2a1525737a659e0f835d27da903aa,pending,pending,,
+wk-20261010T073245Z,show_stat,compilation only; stock load pending,True,1075,7193c31c6e8307669a376f995372e4cc9c7003ce511efca05ef4dfd8c2c24a16,pending,pending,,
+wk-20261010T073245Z,event_trace_init_fields,compilation only; stock load pending,True,221,f2a03174ea3fbd7f379dfa43e2d3055b1999feb85db9b8bac6b125db31972f8e,pending,pending,,
