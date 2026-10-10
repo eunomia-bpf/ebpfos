@@ -1,12 +1,12 @@
 # Whole-image batch
 
-Last completed run: compiled **13851/20,965**; own-body admitted **2813/20,965**; closure-complete **2605/20,965**. All-eBPF boot/BusyBox untested.
+Completed: compiled **13851/20,965**; own-body admitted **2813/20,965**; closure-complete **2605/20,965**. All-eBPF boot/BusyBox untested.
 
-Delta from previous full run on the same IR/BTF/guest image: compiled -42 (17 gained/59 lost); own-body admitted -16 (37 gained/53 lost); closure-complete +3 (23 gained/20 lost). No per-rule attribution.
+Previous full-run delta (same IR/BTF/guest): compiled -42 (17 gained/59 lost); own-body admitted -16 (37 gained/53 lost); closure-complete +3 (23 gained/20 lost). Per-rule attribution unavailable.
 
-Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
+LLVM 18.1.3/canonical IR/BTF; stock Linux `2d3e88d9f` KVM, unchanged limits. Named-global own-body success counts despite later callee load rejection. Real callees stay global; compiler-kept static helpers use caller context. Missing bodies/bindings and pre-body stops are unmeasured; no placeholders or entry execution.
 
-Initial compile-cache population: 11315.8s before reporting/audit; 10208 reused stock loads, 3796 new KVM loads. Cached raw logs undergo the same named-body/closure audit.
+Initial cache population: 11315.8s before reporting/audit; 10208 reused stock loads/3796 new KVM loads. Cached logs: identical named-body/closure audit.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -31,8 +31,8 @@ Initial compile-cache population: 11315.8s before reporting/audit; 10208 reused 
 | verifier_limit: BPF program is too large. Processed # insn | 64 | U |
 | linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object | 63 | V |
 
-Blocking callees and extern bindings ranked by compiled functions blocked (overlapping sets): `sized_strscpy` 8910 (not compiled, P); `__ebpfos_bound_apic_call_read` 8895 (unavailable body or binding, SC); `copy_from_kernel_nofault` 8895 (not compiled, U); `_prb_read_valid` 8892 (not compiled, U); `__mod_zone_page_state` 8891 (not compiled, U). Unresolved extern bindings to compiled functions (SC): `acpi_fwnode_device_is_available` 14; `rcu_sr_normal_gp_cleanup_work` 11; `ftrace_stub` 9.
+Callee/binding ranks by blocked compiled functions (overlap): `sized_strscpy` 8910 (not compiled, P); `__ebpfos_bound_apic_call_read` 8895 (unavailable body or binding, SC); `copy_from_kernel_nofault` 8895 (not compiled, U); `_prb_read_valid` 8892 (not compiled, U); `__mod_zone_page_state` 8891 (not compiled, U). Unresolved extern bindings to compiled functions (SC): `acpi_fwnode_device_is_available` 14; `rcu_sr_normal_gp_cleanup_work` 11; `ftrace_stub` 9.
 
-U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261010T001808Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
+Owners: U effects/opcodes; V types; P inline assembly (effects with U); SC bindings/CALLX. Closure-complete conjoins source/auxiliary admissions over the recorded graph; open edges block it. `results/wk-20261010T001808Z/summary.json.gz` retains full cause/diagnostic/idiom/callee ranks; adjacent per-function/verdict tables and compressed KVM logs. Completed compiler logs/rows/link records: ZIPs of original gzip members; objects/units discarded. Two completed raw runs retained; historical comparisons kept. Single-pass loop timing queued after cache population.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores). Single-pass loop-rule timing queued after initial cache population.
+[Full report/rounds](../../docs/history/2026-10-10-wk-whole-kernel-rounds.md#completed-001808-report-before-condensation). [Cleanup audit](../../results/docs-cleanup-wk-completed-001808-report-20261010.tar.gz); [CSV](cleanup-wk-completed-001808-report.csv).
