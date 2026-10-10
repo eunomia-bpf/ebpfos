@@ -118,6 +118,16 @@ The 2026-10-10 [f1de5a65](https://github.com/eunomia-bpf/ebpfos/commit/f1de5a65)
 
 Change a pass, callee, image or log protocol independently and confirm only valid unchanged evidence is reused. Missing/killed outputs stay missing until measured.
 
+The [final preparation import](../history/wk-runs/wk-20261010T073245Z-terminal-preparation-import-final.md),
+committed in [37ce4a51](https://github.com/eunomia-bpf/ebpfos/commit/37ce4a51)
+on 2026-10-10, also shows why a valid prefix cache is not complete coverage.
+Compare its ready-object count with the completed preparation phase before
+retiring that phase's payload. Here all 14,037 ready objects were imported;
+the 74 failures remain distinct. Reloading the running watcher could adopt
+new code sooner but would change the in-flight recipe; importing finished
+outputs under their actual old keys preserves that baseline at extra host
+work. Neither option establishes a new stock verdict or a changed-rule clock.
+
 ## Related lessons
 
 [Equivalent unbounded options](unbounded-option-cache-recipe.md) records the separate diagnostic recipe mismatch in [874ed400](https://github.com/eunomia-bpf/ebpfos/commit/874ed400); its 579.305-second unchanged host restore establishes no changed-rule end-to-end or stock metric.
