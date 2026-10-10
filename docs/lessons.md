@@ -203,6 +203,7 @@ The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-fo
 
 ## Verification model
 
+- [A call-free component was required to advertise kfunc calls](lessons/optional-kfunc-relocations.md) — Optional call counts and relocations must describe the selected closure.
 - [Masked pointer words retained a pointer kind before narrow spills](lessons/masked-pointer-narrow-stack-spill.md) — Source numeric bits and stack width did not remove the verifier pointer kind.
 - [A memory fence left a warmed translation active after the PTE changed](lessons/pte-fence-versus-tlb-invalidation.md) — Native warmed accesses retained old permissions and physical destinations until explicit invalidation, despite an intervening fence.
 - [A remote invalidation request and its queue lock do not establish completion](lessons/remote-tlb-request-completion.md) — A cleared dispatch lock and fresh access preceded the remote invalidation acknowledgment in native controls.
@@ -639,6 +640,7 @@ The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-fo
 
 ## Infrastructure
 
+- [Guest launch prerequisites failed without a useful diagnostic](lessons/silent-guest-launch-preconditions.md) — Bare shell tests hid which preparation condition failed before QEMU.
 - [Replacing the import resolver broke the test framework's next patch](lessons/mock-import-resolver-self-interference.md) — A global resolver mock redirected fixture setup before the orchestration handoff test could run.
 - [Compiler fixtures lagged the committed call contract](lessons/compiler-fixtures-lagged-call-contract.md) — Positional arguments and required metadata lagged the actual tool before its pointer controls ran.
 - [A Boolean control read the whole return byte instead of the declared bit](lessons/boolean-ffi-result-width.md) — Matching the LLVM result declaration to the C Boolean ABI repaired a host oracle whose meaningful low bits already agreed.

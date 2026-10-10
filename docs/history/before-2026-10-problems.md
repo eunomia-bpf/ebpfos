@@ -254,6 +254,8 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-20:** [Concurrent Git operations needed explicit-path commits and retries](../lessons/shared-checkout-commits.md) — Explicit-path commits/retries adopted; concurrent ownership remains an operational obligation.
 - **09-20:** [Synthetic probes were counted as source admission](../lessons/source-less-admissions.md) — Synthetic/empty-body credit removed; actual compiled bodies required.
 - **09-20:** [Compiler fixtures lagged the committed call contract](../lessons/compiler-fixtures-lagged-call-contract.md) — Host call/schema repair reported both suites passing; no new KVM admission.
+- **09-21:** [A call-free component was required to advertise kfunc calls](../lessons/optional-kfunc-relocations.md) — Optional request metadata scoped to real calls; old service retired; full faithful closure admission remains **open**.
+- **09-21:** [Guest launch prerequisites failed without a useful diagnostic](../lessons/silent-guest-launch-preconditions.md) — Preparation errors named and statuses retained; injected host controls establish no KVM execution.
 - **09-21:** [Native call ABIs exceeded BPF registers and return forms](../lessons/bpf-call-abi.md) — Entry adapter repaired one boundary; general faithful call lowering remains **open**.
 - **09-21:** [Cold CPU entry was invoked on CPUs already online](../lessons/cold-entry-on-online-cpu.md) — Historical re-entry repaired; correct compiled bootstrap remains **open**.
 - **09-21:** [Enabling interrupts exposed inherited timer state](../lessons/inherited-interrupt-handoff.md) — Inherited state exposed; faithful compiled IRQ/device handoff remains **open**.
