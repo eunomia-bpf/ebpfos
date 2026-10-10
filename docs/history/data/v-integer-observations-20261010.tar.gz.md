@@ -2,6 +2,8 @@
 
 Recorded 2026-10-10 from `results/v-integer-observations-20261010.tar.gz`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
+This completed archive follows the earlier preparation directory. Numeric address bits observed only in declared integer fields use the existing scalar argument tail while preserving stores and logical prototypes. The original bpf_image_ksym_init body reproduces its baseline reference-size refusal and independently admits in scoped stock KVM after repair; that Linux diagnostic entry is never executed. Separate native/eBPF fixture guests compare record words through independently safe construct/capture/observe exports. Initial loaded-but-zero-BPF-case attempts, mixed-plugin interference, missing typedef widths and host target-attribute failures remain distinct from the corrected executed run. The CSV also preserves host positive/exclusion, extraction, stale-descriptor and repeat controls. A containing WK admission delta and pointer authority remain unestablished.
+
 The existing committed document records experiment context and inputs:
 
 From [experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md](../../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md):
@@ -42,3 +44,5 @@ Reader inspection version: 9.
 Table format revision: 2.
 
 CSV extracts: [v-integer-observations-20261010.tar.gz.001.csv](v-integer-observations-20261010.tar.gz.001.csv).
+
+Published [experiment analysis](../../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md) and [experiment CSV](../../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.csv) preserve the scoped before/after outcomes and failed preliminary diagnostics.

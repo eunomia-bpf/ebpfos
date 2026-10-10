@@ -23,3 +23,5 @@ Reader inspection version: 9.
 Table format revision: 2.
 
 CSV extracts: [v-integer-observations-20261010.001.csv](v-integer-observations-20261010.001.csv).
+
+The later [completed archive record](v-integer-observations-20261010.tar.gz.md) analyzes subsequently captured compiler and guest results. This initial preparation snapshot supplies no such execution evidence.
