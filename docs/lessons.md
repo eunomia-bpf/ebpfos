@@ -240,6 +240,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [A Search-capable server did not make grep use its index](lessons/feature-present-but-unexercised-backend.md) — A workload can produce correct output on a server that offers a feature while calling a different implementation path.
 - [Module-wide packet counts did not describe one function's stack](lessons/module-packet-count-versus-frame.md) — Fifteen sites across nine functions did not predict reusable storage or compilation of the selected root.
 - [The released image and test patch assumed different source states](lessons/patched-image-versus-test-patch-input.md) — A test script that applies a patch requires a compatible initial tree.
 - [Exported agent transcripts lacked explicit replay commands](lessons/trajectory-transcript-without-replay-actions.md) — A downloadable transcript can retain observations while omitting the command invocations needed for deterministic workload replay.
@@ -328,6 +329,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [A changed server error string broke missing-index recovery](lessons/text-error-classification-drift.md) — A client that recognizes recoverable states by exact error text can treat a newer server’s equivalent message as an unexpected fatal failure.
+- [An upstream benchmark called retired CLI commands](lessons/stale-workload-cli-contract.md) — A benchmark stored in a source repository can lag behind that same repository’s current command-line interface.
 - [Public benchmark tasks omitted the environments needed to execute them](lessons/benchmark-task-data-without-environments.md) — A benchmark dataset can publish tasks and patches while omitting the generated environments its evaluator consumes.
 - [A bare image name looked unavailable until its namespace was found](lessons/image-tag-without-registry-namespace.md) — An image tag without its publisher’s registry namespace can resolve to the wrong repository and produce access-denied or not-found errors.
 - [The conformance harness expected a different FUSE mount source](lessons/fuse-mount-source-name-mismatch.md) — A filesystem may mount correctly while a harness rejects it because the configured source name differs from the source recorded in the mount table.
