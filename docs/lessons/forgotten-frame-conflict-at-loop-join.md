@@ -10,6 +10,8 @@ The whole [historical analysis function](https://github.com/eunomia-bpf/ebpfos/b
 
 ## Root cause
 
+The era-end [merge and both worklists](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/tools/component-gen/target_upstream_jit_request.py) retain the same distinction: persistent conflict sets in the first worklist, the original merge in the contextual and saved-caller paths. This confirms the source-coverage gap at September 30; it does not establish a reachable repeating input or an actual hung run.
+
 Inference from the [complete function](https://github.com/eunomia-bpf/ebpfos/blob/4a357656b9a6c761f9e013d46a75fa2070af289d/tools/component-gen/target_upstream_jit_request.py): a missing dictionary entry represented both “no fact seen” and “origins disagree.” Merging origins A then B removed the entry; merging A again restored it. A loop repeatedly delivering those states could therefore undo the earlier loss of precision. This is a host-analysis state-domain error, not stock verifier nontermination or permission to alter its analyses.
 
 ## Options and trade-offs

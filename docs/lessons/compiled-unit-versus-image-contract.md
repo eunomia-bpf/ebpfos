@@ -10,6 +10,8 @@ The complete patch added comparisons in request derivation and in the binder rea
 
 ## Root cause
 
+The whole era-end [binder](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/scripts/bind-successor-role-artifacts.py) and [request derivation script](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/scripts/derive-successor-role-requests.py) retain these optional-field comparisons. This confirms the inferred coverage limit at the era boundary, without claiming that absent fields actually caused a wrong placement.
+
 Both stages accepted independently supplied artifacts without establishing the relation between the unit's originating image, the role contract and the manifest supplying the address base. The commit's overlapping-identity case is conditional: a common identity could conceal the mismatch. No silent wrong-image placement is reported as executed. Inference from the patch: its optional-field bypass also means the added comparison was not a complete guarantee for older inputs. [Repair and stated failure mechanism](https://github.com/eunomia-bpf/ebpfos/commit/08c95cfa4036a19a2cb1f332c33c1f75fdee8ddd).
 
 ## Options and trade-offs
