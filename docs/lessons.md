@@ -188,6 +188,8 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 - [Seeing a callee did not remove its call-boundary spills](lessons/px2-visible-callee-call-boundary.md) — Stronger inferred effects left caller allocation unchanged when the call was retained.
 - [The final GEP did not describe the complete constant-storage address](lessons/constant-storage-address-chains.md) — Separated row/cell addresses and dense record fields escaped the table matcher.
 - [Mixed records did not require flattening every field](lessons/immutable-record-field-selection.md) — Exact immutable scalar-field selection preserved supported reads without flattening pointer neighbors or padding.
+- [A real record sentinel and a read-only predicate needed separate proof structure](lessons/immutable-record-sentinel-predicates.md) — An actual immutable terminator and ordinary predicate outlining restored one independent body while its complete load still rejected.
+- [Scalar port I/O was mistaken for access to callback storage](lessons/scalar-port-callback-effects.md) — Decoded scalar I/O narrowed storage effects without erasing register changes, string I/O or unresolved writers.
 - [Constant scalar muxes can exhaust an otherwise compiling frame](lessons/constant-scalar-mux-live-values.md) — Ordinary CFG choices restored emission for select and bit-mask trees at greater code size, without an original SHA admission claim.
 
 
