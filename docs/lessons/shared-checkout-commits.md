@@ -17,6 +17,13 @@ On 2026-10-05 [kernel f69c1b897](https://github.com/eunomia-bpf/ebpfos-linux/com
 
 ## Root cause
 
+On 2026-10-10 [cc7bba40c](https://github.com/eunomia-bpf/ebpfos/commit/cc7bba40c)
+captured a concurrent U-row update while committing SC's row in the shared
+`docs/implementation.md`. SC's scoped audit does not validate that U-row claim.
+Later commits had already followed, so the row was preserved and its attribution
+recorded rather than rewriting another lane's history. Explicit paths alone
+did not isolate the two edits within this shared file.
+
 The index and remote main ref are shared mutable state. Inference: rechecking status alone does not prevent a race after inspection; committing an explicit pathspec limits which staged changes enter the commit.
 
 The kernel commit explicitly attributes the include/guard to shared-file staging. Inference: staging only an owned filename was insufficient because another lane's incomplete edits occupied the same file; the measured owned build snapshot and the committed file diverged. [Kernel repair](https://github.com/eunomia-bpf/ebpfos-linux/commit/f69c1b89772c6ea2167e45b739b81f1e073715f1).
