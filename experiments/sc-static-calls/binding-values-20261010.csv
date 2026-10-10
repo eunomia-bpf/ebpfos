@@ -18,12 +18,12 @@ __SCK__apic_call_read,other_instruction_uses,1,incomplete declaration retained
 __SCK__apic_call_read,constant_uses,0,incomplete declaration retained
 __SCK__apic_call_read,remaining_trampoline_uses,0,incomplete declaration retained
 __schedule,replaced_dependencies,1,__SCT__tp_func_sched_switch -> __ebpfos_bound_tp_func_sched_switch
-ttwu_do_activate,replaced_dependencies,0, -> 
-__alloc_pages_noprof,replaced_dependencies,0, -> 
-apic_install_driver,replaced_dependencies,0, -> 
+ttwu_do_activate,replaced_dependencies,0,unchanged
+__alloc_pages_noprof,replaced_dependencies,0,unchanged
+apic_install_driver,replaced_dependencies,0,unchanged
 setup_local_APIC,replaced_dependencies,1,__SCT__apic_call_read -> __ebpfos_bound_apic_call_read
 native_apic_icr_read,replaced_dependencies,1,__SCT__apic_call_read -> __ebpfos_bound_apic_call_read
-ktime_get_with_offset,replaced_dependencies,0, -> 
+ktime_get_with_offset,replaced_dependencies,0,unchanged
 update_static_calls,replaced_dependencies,1,__SCT__apic_call_read -> __ebpfos_bound_apic_call_read
 __ebpfos_bound_sample,instructions,2,host BPF object; not loaded
 __ebpfos_bound_sample,calls,1,host BPF object; not loaded
