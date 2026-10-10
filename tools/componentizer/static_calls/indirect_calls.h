@@ -300,7 +300,7 @@ struct IndirectAnalysis {
       if(btf_member_bitfield_size(record,index) || bit%8 || width<0)return false;
       uint64_t start=bit/8;
       if(start>uint64_t(size) || uint64_t(width)>uint64_t(size)-start)return false;
-      if(offset>=start+uint64_t(width) || offset+bytes<=start)continue;
+      if(!width || offset>=start+uint64_t(width) || offset+bytes<=start)continue;
       auto *leaf=a.btf.type(a.btf.strip(member.type));if(!leaf)return false;
       if(btf_is_struct(leaf) || btf_is_union(leaf) || btf_is_array(leaf)) {
         if(offset<start || !transportSlots(member.type,offset-start,bytes,slots,depth+1))return false;
@@ -633,7 +633,7 @@ struct IndirectAnalysis {
           end=start+uint64_t(memberSize);
         }
         if(end>uint64_t(size))return false;
-        if(offset>=end || offset+bytes<=start)continue;
+        if(end==start || offset>=end || offset+bytes<=start)continue;
         if(erasedCodeFields.count({type,i}))return false;
         if(!width && !dataSpan(member.type,std::max(offset,start)-start,
             std::min(offset+bytes,end)-std::max(offset,start),depth+1))return false;
@@ -689,7 +689,7 @@ struct IndirectAnalysis {
           end=start+uint64_t(extent);
         }
         if(end>uint64_t(size))return false;
-        if(offset>=end || offset+bytes<=start)continue;
+        if(end==start || offset>=end || offset+bytes<=start)continue;
         // A stored code value may have an ordinary pointer/integer source
         // type. Keep the unknown value on that storage field without granting
         // it a callable prototype; native callback overlays are visited too.
@@ -957,21 +957,66 @@ struct IndirectAnalysis {
                                          Instruction *use,const SpanVisitor &visit) {
     auto *gep=dyn_cast<GEPOperator>(base);
     if(!gep || gep->getPointerAddressSpace() || !isa<StructType>(gep->getSourceElementType()) ||
-       gep->getNumIndices()<2 || isa<ConstantInt>(gep->idx_begin()->get()))return {};
-    // The first index selects an instance. All following indices must select
-    // constant members of that record; byte/inner-array walks keep their
-    // ordinary interval proof. No inbounds flag or index bound is assumed.
-    for(auto it=std::next(gep->idx_begin());it!=gep->idx_end();++it)
-      if(!isa<ConstantInt>(it->get()))return {};
+       gep->getNumIndices()<2)return {};
     auto &layout=a.m.getDataLayout();auto extent=layout.getTypeAllocSize(gep->getSourceElementType());
     if(extent.isScalable() || !extent.getFixedValue() || extent.getFixedValue()>INT64_MAX ||
        layout.getIndexTypeSizeInBits(gep->getType())!=64 || spanInstances.size()>=24 ||
        !spanInstances.insert(base).second)return {};
     auto leave=make_scope_exit([&]{spanInstances.erase(base);});
-    MapVector<Value *,APInt> indices;APInt constant(64,0);
-    if(!gep->collectOffset(layout,64,indices,constant) || indices.size()!=1 ||
-       indices.front().first!=gep->idx_begin()->get() ||
-       indices.front().second!=APInt(64,extent.getFixedValue()))return {};
+    SmallVector<int64_t,8> offsets;
+    auto *first=dyn_cast<ConstantInt>(gep->idx_begin()->get());
+    if(!first) {
+      // A variable first index selects a record instance; all remaining
+      // indices must name constant members. Byte walks retain interval proof.
+      for(auto it=std::next(gep->idx_begin());it!=gep->idx_end();++it)
+        if(!isa<ConstantInt>(it->get()))return {};
+      MapVector<Value *,APInt> indices;APInt constant(64,0);
+      if(!gep->collectOffset(layout,64,indices,constant) || indices.size()!=1 ||
+         indices.front().first!=gep->idx_begin()->get() ||
+         indices.front().second!=APInt(64,extent.getFixedValue()))return {};
+      offsets.push_back(constant.getSExtValue());
+    } else {
+      // A native array member has the same field producers in each element.
+      // Project every element, including overlapping declarations; selecting
+      // its index supplies no bounds or pointer authority to generated code.
+      if(!first->isZero())return {};
+      Type *physical=gep->getSourceElementType();offsets.push_back(0);bool variable=false;
+      for(auto it=std::next(gep->idx_begin());it!=gep->idx_end();++it) {
+        auto *index=dyn_cast<ConstantInt>(it->get());
+        if(auto *record=dyn_cast<StructType>(physical)) {
+          if(!index || index->getValue().getActiveBits()>32 ||
+             index->getZExtValue()>=record->getNumElements())return {};
+          unsigned member=index->getZExtValue();
+          auto adjustment=layout.getStructLayout(record)->getElementOffset(member);
+          for(auto &offset:offsets)if(adjustment>INT64_MAX ||
+              __builtin_add_overflow(offset,int64_t(adjustment),&offset))return {};
+          physical=record->getElementType(member);
+        } else if(auto *array=dyn_cast<ArrayType>(physical)) {
+          auto stride=layout.getTypeAllocSize(array->getElementType());
+          if(stride.isScalable() || !stride.getFixedValue() || stride.getFixedValue()>INT64_MAX ||
+             !array->getNumElements())return {};
+          uint64_t count=index ? 1 : array->getNumElements();
+          if(count>512 || offsets.size()>512/count)return {};
+          if(index && (index->isNegative() || index->getValue().getActiveBits()>63 ||
+                       index->getZExtValue()>=array->getNumElements()))return {};
+          SmallVector<int64_t,8> projected;
+          for(auto offset:offsets)for(uint64_t element=0;element<count;++element) {
+            int64_t adjustment,at;
+            if(__builtin_mul_overflow(int64_t(index ? index->getZExtValue() : element),
+                                      int64_t(stride.getFixedValue()),&adjustment) ||
+               __builtin_add_overflow(offset,adjustment,&at))return {};
+            projected.push_back(at);
+          }
+          offsets=std::move(projected);variable |= !index;physical=array->getElementType();
+        } else return {};
+      }
+      if(!variable)return {};
+      auto memberExtent=layout.getTypeAllocSize(physical);
+      // A displaced or widened write must still fit the selected member.
+      // It cannot use this projection to cross into an adjacent array field.
+      if(memberExtent.isScalable() || displacement<0 || uint64_t(displacement)>memberExtent.getFixedValue() ||
+         bytes>memberExtent.getFixedValue()-uint64_t(displacement))return {};
+    }
     if(!a.sourceTypes)a.sourceTypes=std::make_unique<ImageTypes>(a.btfPath.c_str(),layout);
     std::set<unsigned> records;
     // Prove the seed's entire native storage domain before projecting a
@@ -987,12 +1032,13 @@ struct IndirectAnalysis {
         records.insert(a.btf.strip(type));return true;
       });
     if(!complete || records.empty())return {};
-    int64_t offset;
-    if(__builtin_add_overflow(constant.getSExtValue(),displacement,&offset) || offset<0 ||
-       uint64_t(offset)>extent.getFixedValue() || bytes>extent.getFixedValue()-uint64_t(offset))return false;
     // This classifies T.f at every T instance; it changes neither IR nor
     // pointer types and grants no allocation/bounds authority to BPF code.
-    for(unsigned record:records)if(!visit(record,offset,bytes))return false;
+    for(auto offset:offsets) {
+      if(__builtin_add_overflow(offset,displacement,&offset) || offset<0 ||
+         uint64_t(offset)>extent.getFixedValue() || bytes>extent.getFixedValue()-uint64_t(offset))return false;
+      for(unsigned record:records)if(!visit(record,offset,bytes))return false;
+    }
     return true;
   }
   bool writeSpanFields(Value *address,uint64_t bytes,int64_t displacement,Instruction *use,std::set<Field> &affected) {

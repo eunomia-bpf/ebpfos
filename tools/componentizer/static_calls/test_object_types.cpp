@@ -1952,6 +1952,75 @@ int main(int argc,char **argv) {
   recovered.effectSourceViews.erase(identityPhi);
   errs()<<"identity_phi_container_effects_and_refusals=pass\n";
   errs()<<"indexed_record_field_effects_code_transport_and_refusals=pass\n";
+  // Variable native array indices retain the selected fields in every
+  // element and every complete storage alternative, including code overlays.
+  int memberArray=btf__add_array(types.data,word,mergeParent,2);
+  int memberAlternativeArray=btf__add_array(types.data,word,instanceAlternative,2);
+  int emptyMarker=btf__add_array(types.data,word,word,0);
+  int memberRecord=btf__add_struct(types.data,"native_member_array",56);
+  if(memberArray<0 || memberAlternativeArray<0 || emptyMarker<0 || memberRecord<0 ||
+     btf__add_field(types.data,"head",word,0,0)<0 ||
+     btf__add_field(types.data,"empty",emptyMarker,64,0)<0 ||
+     btf__add_field(types.data,"elements",memberArray,64,0)<0)return 2;
+  int memberAlternative=btf__add_struct(types.data,"native_member_array",56);
+  if(memberAlternative<0 || btf__add_field(types.data,"head",word,0,0)<0 ||
+     btf__add_field(types.data,"empty",emptyMarker,64,0)<0 ||
+     btf__add_field(types.data,"elements",memberAlternativeArray,64,0)<0)return 2;
+  uint32_t memberBTFSize=0;auto *memberBTF=btf__raw_data(types.data,&memberBTFSize);
+  if(!memberBTF)return 2;
+  auto memberPath=std::string(argv[2])+".arrays.btf";
+  raw_fd_ostream memberOutput(memberPath,error);if(error)return 2;
+  memberOutput.write(static_cast<const char *>(memberBTF),memberBTFSize);memberOutput.close();
+  recovered.sourceTypes=std::make_unique<ImageTypes>(memberPath.c_str(),module->getDataLayout());
+  auto *memberFunction=Function::Create(FunctionType::get(builder.getVoidTy(),
+    {add->getType(),builder.getInt64Ty()},false),GlobalValue::ExternalLinkage,
+    "native_array_member_span_controls",*module);
+  auto *memberEntry=BasicBlock::Create(context,"entry",memberFunction);
+  IRBuilder<> memberBuilder(memberEntry);auto *memberRoot=memberFunction->getArg(0);
+  auto *memberLayout=StructType::get(builder.getInt64Ty(),ArrayType::get(builder.getInt64Ty(),0),ArrayType::get(instanceUnionLayout,2));
+  auto *memberData=memberBuilder.CreateGEP(memberLayout,memberRoot,
+    {builder.getInt64(0),builder.getInt32(2),memberFunction->getArg(1),builder.getInt32(0)});
+  auto *memberCode=memberBuilder.CreateGEP(memberLayout,memberRoot,
+    {builder.getInt64(0),builder.getInt32(2),memberFunction->getArg(1),builder.getInt32(1),builder.getInt32(0),builder.getInt32(1)});
+  auto *memberWrite=memberBuilder.CreateStore(builder.getInt8(1),memberCode);
+  memberBuilder.CreateRetVoid();
+  recovered.effectSourceViews[memberRoot]={{memberRoot,0,unsigned(memberRecord),{cast<Instruction>(memberData)}},
+    {memberRoot,0,unsigned(memberAlternative),{cast<Instruction>(memberData)}}};
+  IndirectAnalysis memberEffects(recovered);json::Object memberRow;
+  std::set<IndirectAnalysis::Field> completeMemberFields;
+  if(!memberEffects.codeSpanFields(memberRecord,0,56,completeMemberFields) ||
+     completeMemberFields.empty() || !memberEffects.nonCodeSpan(memberRoot,16,0,memberWrite) ||
+     memberEffects.dataSpan(emptyMarker,0,1) ||
+     memberEffects.codeSpanFields(emptyMarker,0,1,completeMemberFields) ||
+     !memberEffects.nonCodeSpan(memberData,8,0,memberWrite) ||
+     memberEffects.nonCodeSpan(memberCode,1,0,memberWrite) ||
+     !memberEffects.scopeUnknownWrite(memberCode,1,memberWrite,memberRow) ||
+     memberEffects.nonCodeSpan(memberData,9,0,memberWrite) ||
+     memberEffects.nonCodeSpan(memberData,8,-1,memberWrite)) {
+    errs()<<"native array member lost field/overlay/extent distinction\n";return 1;
+  }
+  IRBuilder<> memberBefore(memberWrite);
+  auto *memberErased=memberBefore.CreateStore(memberBefore.CreatePtrToInt(firstCallback,builder.getInt64Ty()),memberData);
+  memberEffects.markErasedCode(memberData,memberErased);
+  if(memberEffects.nonCodeSpan(memberData,8,0,memberWrite) ||
+     !memberEffects.erasedCodeFields.count({unsigned(mergeParent),0}) ||
+     !memberEffects.erasedCodeFields.count({unsigned(instanceAlternative),0})) {
+    errs()<<"native array member dropped transported code in a storage alternative\n";return 1;
+  }
+  memberEffects.erasedCodeFields.clear();memberErased->eraseFromParent();
+  recovered.effectSourceViews.erase(memberRoot);
+  if(memberEffects.nonCodeSpan(memberData,8,0,memberWrite)) {
+    errs()<<"unknown array input supplied a native member schema\n";return 1;
+  }
+  recovered.effectSourceViews[memberRoot]={{memberRoot,0,unsigned(memberRecord),{cast<Instruction>(memberData)}}};
+  auto *wrongMemberLayout=StructType::get(builder.getInt64Ty(),ArrayType::get(builder.getInt64Ty(),0),ArrayType::get(instanceUnionLayout,3));
+  auto *wrongMember=memberBefore.CreateGEP(wrongMemberLayout,memberRoot,
+    {builder.getInt64(0),builder.getInt32(2),memberFunction->getArg(1),builder.getInt32(0)});
+  if(memberEffects.nonCodeSpan(wrongMember,8,0,memberWrite)) {
+    errs()<<"changed native array extent supplied a member schema\n";return 1;
+  }
+  recovered.effectSourceViews.erase(memberRoot);
+  errs()<<"native_array_member_fields_code_transport_and_refusals=pass\n";
   // Incoming declarations name actual objects on the selected PHI path.
   // Neither branch's declaration dominates the final write on its own.
   auto *edgeFunction=Function::Create(FunctionType::get(builder.getVoidTy(),
