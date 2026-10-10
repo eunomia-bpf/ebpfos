@@ -8,6 +8,8 @@ On 2026-10-10 [304162e2](https://github.com/eunomia-bpf/ebpfos/commit/304162e2) 
 
 ## Root cause
 
+The 2026-10-10 [heavy-warmup timing report](../../experiments/proto/bpf-private-continuation-heavy-warmup/README.md) records the same compact-data problem with repeated constant columns. Its first aggregate export was 1,001,995 bytes and failed the size assertion. Removing repeated recurrence/target/walk settings from aggregate tables produced 990,514 bytes across 28 CSVs; those settings remain in `timing-execution.csv`, and every window/control remains. Raw `results/proto-bpf-private-continuation-heavy-warmup-20261010/` retains failed and repaired reporters. No fixture/controller or guest run changed. Store invariant settings once with their cohort relationship; dropping measured samples to meet a size limit would change the evidence. This is report effort and storage, not a Linux/compiler/verifier optimization.
+
 Filtering out register traces fixed a different selection problem but did not aggregate repeated relevant text. The [reader diff](https://github.com/eunomia-bpf/ebpfos/commit/304162e2) adds per-member exact-text counting; differing function names and diagnostic text remain separate. Inference: per-file CSV page limits alone cannot control a run's useful-data volume because identical selected content can fill arbitrarily many pages.
 
 ## Options and trade-offs
