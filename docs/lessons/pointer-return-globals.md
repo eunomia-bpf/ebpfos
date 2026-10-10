@@ -18,6 +18,8 @@ controls remain under `results/v-allocation-abi-20261010/` (`generic/` and
 
 ## Root cause
 
+The separate [ab5f03a2](https://github.com/eunomia-bpf/ebpfos/commit/ab5f03a211d4eda79aafee452e81ccf7b6faa658) 2026-10-10 control is already static; that visibility alone does not eliminate a generated path returning scalar zero. Its real recorded failure is `R0 invalid mem access 'scalar'` at the consumer, with zero executed BPF cases in `generic/`. The revised control's six-word equality and return-nullness observations in `generic-published/` deliberately leave heap contents and dereferences untested. These are different outcomes, not evidence that the original pointer consumer was repaired. [Actual failure and revised comparison](../../experiments/v-verifier/ALLOCATION-ABI-20261010.md).
+
 Inference: making every function external was treated as enough for independent verification, while pointer-return contracts require context the global rule does not accept.
 
 ## Options and trade-offs
@@ -31,6 +33,8 @@ Keeping the function static preserves caller-derived pointer provenance but coup
 ## Notice it early
 
 Inspect return kinds before selecting global linkage. Keep caller-context evidence separate from named independent checks.
+
+For a static pointer-returning call, inspect every emitted return path, including compiler-created packet-error paths, before treating the result as dereferenceable. Compare actual dereference tests separately from nullness and argument-effect controls. [First and revised fixture scopes](../../experiments/v-verifier/ALLOCATION-ABI-20261010.csv).
 
 ## Related lessons
 
