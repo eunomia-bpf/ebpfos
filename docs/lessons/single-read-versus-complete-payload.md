@@ -1,0 +1,23 @@
+# One read did not establish complete payload contents
+
+A successful read may return only part of a regular or FUSE file. Comparing one returned chunk without reaching EOF can omit trailing data or confuse short I/O with complete contents.
+
+## What happened
+
+The July 30 [XDG source-oracle implementation review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-30-application-file-sharing-source-oracle-rq1-implementation-review.md) found both controllers used one read instead of reading through EOF. The [repair](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-30-application-file-sharing-source-oracle-rq1-implementation.md) made both arms consume the full payload; [formal review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-30-application-file-sharing-source-oracle-rq1-formal01-result-review.md) then retained exact complete 27-byte comparisons in three KVM boots under results/experiments/application-file-sharing-source-oracle-rq1/20260730T-xdg-source-formal01/. The initial defect was found by review, not an observed accepted trailing-byte mismatch.
+
+## Root cause
+
+The adapter treated one I/O return as the entire file contract and did not observe the end boundary.
+
+## Options and trade-offs
+
+Loop through EOF with explicit short-read/error handling and compare full bytes/length, at bounded I/O effort. A fixed-length record can use an exact-length protocol but still needs a deliberate rule for extra bytes. Metadata or one-chunk checks have narrower scope. Today’s compiled Linux must preserve ordinary short-I/O behavior; stock safety alone cannot establish complete content equality. These small correctness probes measured no runtime speed.
+
+## Decision and rule location
+
+The historical source and policy controllers used complete reads. [Design P4 and Measurement](../design.md) and [AGENTS.md Execution evidence](../../AGENTS.md) own the actual byte contract.
+
+## Notice it early
+
+Test a file with matching prefix and extra trailing bytes, plus short reads and an error after a partial read. Require the declared complete content or an explicit I/O failure.

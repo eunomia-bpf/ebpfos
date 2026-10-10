@@ -164,7 +164,10 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-29:** [An upstream test command skipped the required filesystem tests](../lessons/skipped-upstream-feature-tests.md) — Dependency tests executed after setup repair; matched source grant/revoke evidence is separate.
 - **07-29:** [Renaming an unchanged protocol would reset its attempt history](../lessons/renamed-protocol-reset-attempt-budget.md) — Proposal rejected; focal checkpoint execution remained open, and old caps are not current authorization gates.
 - **07-29:** [A suite passed direct boot files as the nested-evidence count](../lessons/direct-files-passed-as-nested-evidence-count.md) — Caller repaired; failed original root retained and excluded from formal results.
+- **07-29:** [Selected-target traversal skipped completed symlink cleanup](../lessons/selected-target-skipped-symlink-stack-cleanup.md) — Historical lifetime branch repaired and bounded functional cases passed.
+- **07-29:** [Inherited pipe ends prevented a barrier from seeing child failure](../lessons/inherited-barrier-pipe-writers-hid-child-failure.md) — Historical controller repaired; paired start is not measured overlap.
 - **07-30:** [Delaying affinity verification did not repair malformed QMP requests](../lessons/vcpu-affinity-control.md) — Fixed in the recorded scope.
+- **07-30:** [One read did not establish complete payload contents](../lessons/single-read-versus-complete-payload.md) — Both historical controllers repaired and bounded complete-byte source comparison passed.
 - **07-31:** [Concurrent lookup did not demonstrate survival of an old borrowed path](../lessons/borrowed-target-overlap-oracle.md) — Oracle repaired in scope; the full sanitizer matrix remained negative.
 - **07-31:** [A PTY put the VM launcher into a stopped process group](../lessons/pty-background-guest-launch.md) — Fixed in the recorded scope.
 - **07-31:** [A clean workload oracle coexisted with unresolved sanitizer races](../lessons/sanitizer-window-versus-report-attribution.md) — **Open historical diagnosis**; strict-KCSAN races unresolved, route retired.

@@ -127,6 +127,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Verification model
 
+- [Selected-target traversal skipped completed symlink cleanup](lessons/selected-target-skipped-symlink-stack-cleanup.md) — A new early-return path in pathname lookup must release the traversal state held by the normal path.
 - [Invalid target errors depended on pathname walk mode](lessons/zero-target-error-walk-mode.md) — Validation placed after a pathname fast-path branch can give one malformed request different errors depending on cache and RCU state.
 - [A fixed denylist did not establish a declared-input sandbox](lessons/denylist-versus-declared-input-sandbox.md) — Hiding one known private file does not establish that a build action can access only its declared inputs.
 - [A registry counter error could bypass required dispatch](lessons/negative-filter-counter-fail-open.md) — A zero counter can enable a fast-path rejection only when it faithfully means no applicable registry entries.
@@ -298,6 +299,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Measurement
 
+- [One read did not establish complete payload contents](lessons/single-read-versus-complete-payload.md) — A successful read may return only part of a regular or FUSE file.
 - [Independent hardware-random calls need relationship checks](lessons/random-instruction-differential.md) — Separate native and compiled random words cannot serve as equal replay inputs, so the control checks defined flags and value relationships.
 - [A passing random sample never exercised failure](lessons/random-failure-unobserved.md) — Zero observed failures leave the carry-clear return branch untested despite passing conditional assertions.
 - [The benchmark label did not identify the actual operation](lessons/benchmark-label-versus-source-operation.md) — A paper description or workload name can differ from the pinned benchmark’s source operation.
@@ -449,6 +451,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Infrastructure
 
+- [Inherited pipe ends prevented a barrier from seeing child failure](lessons/inherited-barrier-pipe-writers-hid-child-failure.md) — A parent waiting for a child’s ready byte can block after that child exits if another process retains an unused write end of the pipe.
 - [A shared helper search path selected the wrong audit module](lessons/px2-prototype-helper-import-shadowing.md) — Changing import order redirected postprocessing to WK's audit after the prototype's guest results were complete.
 - [A suite passed direct boot files as the nested-evidence count](lessons/direct-files-passed-as-nested-evidence-count.md) — A shared validator parameter can be misused when its meaning is unclear: the total number of boot observations is not the count of additional nested observation files.
 - [An upstream test command skipped the required filesystem tests](lessons/skipped-upstream-feature-tests.md) — A successful upstream test invocation can skip every relevant subtest when a device or privilege dependency is unavailable.
