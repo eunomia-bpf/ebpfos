@@ -1,0 +1,5 @@
+function,canonical_instruction,full_span_resolved,callback_fields,data_only,newly_admitted,differential
+tracepoint_add_func,123,False,0,False,0,not_run
+tracepoint_add_func,193,False,0,False,0,not_run
+tracepoint_probe_unregister,195,False,0,False,0,not_run
+tracepoint_probe_unregister,304,True,0,True,0,not_run
