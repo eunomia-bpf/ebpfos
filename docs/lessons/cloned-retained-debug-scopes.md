@@ -28,6 +28,22 @@ The current source transformation is [3061e803](https://github.com/eunomia-bpf/e
 
 On 2026-10-10, replacing only the subprogram and instruction locations of an LLVM CodeExtractor predicate left inlined variables and loop locations owned by its earlier scope. LLVM verification rejected the ACPI extraction. The existing `rebaseDebugSubprogram` remaps the full ownership graph and preserves the source debug inventory with the physical helper prototype. Bare-IR host controls also exposed a missing Debug Info Version flag; generating that flag keeps the new prototype from being discarded on re-read. Final host checks retain metadata and are idempotent; the real KVM control independently admits its outlined predicate. Evidence: `results/v-acpi-regression-20261010.tar.gz`, `outline-retry-0.log`, `record-test-outlining/fixed-object.log`, `record-test-final/` and `differential-complete/stock-verifier.log`; [analysis and CSV](../../experiments/v-verifier/ACPI-REGRESSION-20261010.md).
 
+## SHA diagnostic compile-unit identity
+
+On 2026-10-10, generic LLVM `MapMetadata` used to internalize the SHA diagnostic
+cloned a `DICompileUnit` outside `llvm.dbg.cu`. `llc-18` reported
+`DICompileUnit not listed in llvm.dbg.cu` and discarded all debug/BTF even
+though the earlier `opt -passes=verify` invocation returned zero. Its two
+metadata-free KVM loads did not test typed contracts. Using the existing
+`normalizeDebugLinkage` preserves compile-unit/type identity while rebasing
+local scopes. Final objects retain BTF, report static root linkage and admit
+in canonical stock KVM; the original-source differential matches 256 cases.
+The global object remains rejected by the instruction limit. Require actual
+emitted metadata and distinguish static execution from independent globals.
+[Analysis/CSV](../../experiments/u-imports/sha-source-control-20261010.md),
+raw `results/u-sha-source-control-20261010.tar.gz`: `static-1-build-final.log`,
+`debug-scope-payloads/`, `stock-btf/`.
+
 ## Related lessons
 
 [Immutable record predicates](immutable-record-sentinel-predicates.md), [debug fragments](debug-fragment-whole-variable.md), [physical result prototypes](physical-void-result-btf.md), [complete debug graphs](recursive-debug-graph-construction.md).

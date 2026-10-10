@@ -31,3 +31,8 @@ into BPF core); native source runs separately in canonical Linux. Initial
 filename comparison, license symbol and unsupported `ctx_out` harness failures
 are retained. No whole-image run or batch launched. Three pipeline recovery
 tests pass. V's uncommitted table files were read and built, without alteration.
+
+Follow-up: [original-source SHA control and CSV](sha-source-control-20261010.md)
+now execute fixed one/two-block callers (256 matching results). The independent
+global object remains rejected; this does not change the historical scalar
+control or supply a WK admission delta.

@@ -49,6 +49,20 @@ Compare the physical entry frame, input/output extents and status convention at 
 
 Include integer return-width mismatches in binding controls and inspect actual emitted BTF, alongside the source logical type. Distinguish verifier load compatibility from the stronger source call contract the compiler and linker must preserve. [Whole LK initial and multi-entry record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md).
 
+## Source order versus lowered packet order
+
+The 2026-10-10 SHA source diagnostic initially called the physical
+`(state pointer, block count, scalar tail pointer)` prototype as if its second
+argument still held the logical input address. The real tail carries that
+address. Canonical KVM correctly rejected address 1/2 at the read helper:
+`R1 invalid mem access 'scalar'`. Reading the prepared definition/call sites
+and passing `(state, count, packet-with-input-address)` preserves the source
+ABI; final one/two-block controls admit and match 256 native results.
+[Analysis/CSV](../../experiments/u-imports/sha-source-control-20261010.md),
+raw `results/u-sha-source-control-20261010.tar.gz`: `setup-payloads/`,
+`canonical/` versus `stock-btf/`. This is harness correction, not a new ABI
+rule or independent global admission.
+
 ## Related lessons
 
 [pointer return globals](pointer-return-globals.md), [native caller bridges](native-caller-bridges.md), [debug type recovery](debug-type-recovery.md).
