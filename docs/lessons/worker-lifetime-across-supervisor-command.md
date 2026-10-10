@@ -1,0 +1,27 @@
+# A compiler worker disappeared without a completion event
+
+A launched process was counted as ongoing compiler work, then disappeared after reading source without delivering an implementation or a normal completion event. A replacement launch survived the launching command, but the record did not establish why the original process died or whether the replacement would survive later supervisor turns. Process lifetime and compiler delivery need separate observations. [September 9 recovery](https://github.com/eunomia-bpf/ebpfos/commit/a1b3779e587a9142364741b4ec5e139d73b966a8).
+
+## What happened
+
+At 2026-09-09 14:12 UTC, the [contemporary task record](https://github.com/eunomia-bpf/ebpfos/blob/a1b3779e587a9142364741b4ec5e139d73b966a8/docs/implementation.md) says PID480495 disappeared after source reads, with no implementation result or normal completion event. Its exact termination cause was explicitly unrecorded. The existing OpenCode session was resumed on the configured Qwen27 route as PID482512, with an independent process session, detached stdin and file-backed output. PPID1 and SID482512 were observed after the launch command. The same record explicitly leaves survival across subsequent supervisor turns unverified; these are historical observations, not processes inspected or launched by this documentation lane.
+
+The recovery retained the worker's cache-publication task and alias findings: `slab.slab_cache` and a field-sensitive stack copy through `detached_freelist.s`. It named the event path `/tmp/opencode/cache-publication-20260909/detached.jsonl`; this temporary path is an attributed historical location, not a retained results dataset or an assertion that it still exists. Source inspection did not complete publication/lifetime closure, produce new product code or supply BusyBox/KVM evidence. The [commit](https://github.com/eunomia-bpf/ebpfos/commit/a1b3779e587a9142364741b4ec5e139d73b966a8) added launch guidance to the [historical milestone skill](https://github.com/eunomia-bpf/ebpfos/blob/a1b3779e587a9142364741b4ec5e139d73b966a8/.agents/skills/ebpfos-milestone-delivery/SKILL.md); that skill is read here as historical evidence, not invoked as a current workflow.
+
+## Root cause
+
+The termination cause remains unknown. The demonstrated reporting problem was accepting a prior running process as evidence of durable progress without a completion result. Inference: an independent session and detached I/O address a possible coupling to the launch command's lifetime, but the available process observations do not prove that coupling killed PID480495 or that every future supervisor boundary is safe. [Recovery evidence and explicit uncertainty](https://github.com/eunomia-bpf/ebpfos/commit/a1b3779e587a9142364741b4ec5e139d73b966a8).
+
+## Options and trade-offs
+
+Keeping a long task in the command's attached session is simple and gives immediate output, but its temporary tool identifier does not establish lifetime beyond that command. Relaunching a fresh worker can recover execution but risks losing the existing compiler findings or duplicating ownership. Resuming the same worker session with independent process lifetime and file-backed events preserves continuity with little launch plumbing; it still requires observed progress/completion, and detachment alone cannot diagnose termination. Adding a scheduler would increase infrastructure and maintenance effort without evidence that the recorded recovery needed one. These are organization and availability trade-offs, with no measured throughput or cost in this record. [Historical launch guidance](https://github.com/eunomia-bpf/ebpfos/blob/a1b3779e587a9142364741b4ec5e139d73b966a8/.agents/skills/ebpfos-milestone-delivery/SKILL.md).
+
+Worker recovery changes how authorized compiler work continues; it supplies no Linux semantic equivalence, stock-verifier admission or allocator authority. Preserving existing findings reduces repeated source-analysis effort, while completed compilation and real kernel evidence remain independent product obligations under [design P2/P3/P4](../design.md) and [AGENTS.md execution evidence](../../AGENTS.md).
+
+## Decision and rule location
+
+The historical launch was repaired and observed beyond command exit. The original termination diagnosis and later-turn survival remain **open in the retained evidence**. Current [AGENTS.md](../../AGENTS.md) requires continuing authorized work, coordinating through committed files and reporting execution honestly; [implementation.md](../implementation.md) owns active tasks. The historical skill contains the specific launch decision, rather than a new rule or runner added by this lesson. The earlier [supervisor activity/retry lesson](automation-activity-and-retry.md) covers stale process ownership and retry timing separately.
+
+## Notice it early
+
+A worker that ceases producing actual progress without a completion event needs investigation before its previous PID is treated as delivery. Observe lifetime after the boundary the launch must cross and preserve existing task/session events on recovery. A post-command PID observation establishes that boundary only; future-turn survival and completed compiler output need their own evidence. These observations follow the recorded failure and recovery, not a newly executed durability test. [September 9 record](https://github.com/eunomia-bpf/ebpfos/blob/a1b3779e587a9142364741b4ec5e139d73b966a8/docs/implementation.md).
