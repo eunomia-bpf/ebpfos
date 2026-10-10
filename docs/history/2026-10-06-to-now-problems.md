@@ -18,6 +18,8 @@ The [fault/control follow-up](2026-10-10-lessons-fault-and-control-followup.md)
 continues through source `cd117a69`, completing current compiler, loop, cleanup, fault and infrastructure records with its adjacent CSV.
 The [state/cache follow-up](2026-10-10-lessons-state-and-cache-followup.md)
 continues through source `3c5d7dbb`, completing current counter, fault, callback, reporting and cache records with its adjacent CSV.
+The [loop/retirement follow-up](2026-10-10-lessons-loop-and-retirement-followup.md)
+continues through source `a95e05cb`, completing current ABI, loop, copy-effect, producer and retention records with its adjacent CSV.
 H1 owns [the pre-October collection](before-2026-10-problems.md); H2 owns
 [October 1–6](2026-10-01-to-06-problems.md). October 6 overlaps deliberately:
 H2 records the abandoned routes, while this review follows the end-state
