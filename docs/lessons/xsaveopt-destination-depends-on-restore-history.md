@@ -214,3 +214,37 @@ state, with coincident format offsets. No larger-layout conversion, altered-
 image restore, isolated opcode price, interrupt-side ownership, admission or
 boot result was established. This is an existing lesson extension, with no
 product rule or duplicate file.
+
+## Identical copies at different addresses
+
+The [address-copy control](../../experiments/proto/xsaveopt-address-copies/README.md),
+[analysis](../../experiments/proto/xsaveopt-address-copies/analysis.md) and
+[CSV](../../experiments/proto/xsaveopt-address-copies/measurements.csv) cite
+`results/px3-xsaveopt-address-copies-20261010-01/`: one AMD/KVM guest, 384
+native task pairs / 768 studied saves, zero state/register/flag/context failures.
+Each case copies a valid seed into a second independent page, restores either
+copy, overwrites both sets of vector words, then confirms all 4 KiB match.
+No overwritten image is restored; valid originals are restored before C.
+
+All 96 standard-history same-address cases retain overwritten payload, while
+all 96 different-address cases refresh selected words, in both A→B and B→A
+directions. All 192 compacted-history cases refresh selected words. The 192
+matched destination-switch pairs retain equal measured YMM0/MXCSR, seed
+headers and reconstructed 832-byte before images; only the 96 standard pairs
+change their observed save effects when the destination changes.
+
+The address dependency therefore survives exact image-byte equality. Intel
+includes the linear address in recorded restore history and requires it to
+match for XSAVEOPT modified-state reuse. A compiler cannot replace that
+history with equal current register values or equal destination contents;
+changing a source save's destination needs its own semantic justification.
+This is the same restore-history problem, with no new product rule.
+[Intel SDM volume 1, §§13.8.3–13.9](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-1-manual.pdf)
+
+Raw/CSV retain one pre-probe clock watchdog notice and whole-window
+1,090/1,120/23,260 ns minimum/median/maximum. Checks pass for the maximum;
+its cause and any watchdog connection remain unestablished. Timing includes
+copying/comparison and restoration, not an isolated opcode cost. Independent
+pages do not test virtual aliases. Only AVX extends legacy state; no larger
+layout, altered-image restore, fault atomicity, interrupt-side ownership,
+stock admission or boot result was established.
