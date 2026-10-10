@@ -66,10 +66,13 @@ inline std::string inlineAssemblyRequirement(CallBase &call, InlineAsm &assembly
   // distinction between a local update and a remote atomic operation.
   // Preserve it even when the narrow instruction's effect has no rule.
   constexpr unsigned lockPrefix=0x10; // LLVM 18 X86 MC flag, also used by liftMemoryRmw.
-  bool logicalMemory=false;
-  for (StringRef operation:{"AND","OR","XOR"}) for (unsigned bits:{8U,16U,32U,64U})
-    for (StringRef form:{"mr","mi","mi8","mi32"})
-      logicalMemory|=opcode==operation.str()+std::to_string(bits)+form.str();
+  auto logicalMemoryOpcode=[](StringRef name) {
+    for (StringRef operation:{"AND","OR","XOR"}) for (unsigned bits:{8U,16U,32U,64U})
+      for (StringRef form:{"mr","mi","mi8","mi32"})
+        if (name==operation.str()+std::to_string(bits)+form.str()) return true;
+    return false;
+  };
+  bool logicalMemory=logicalMemoryOpcode(opcode);
   if (first.getFlags()==lockPrefix && logicalMemory && description.mayLoad() && description.mayStore())
     return "locked opcode="+opcode.str()+"; atomic memory update requires typed storage or instruction-result binding";
   if (opcode.starts_with("CMPXCHG")) liftCmpxchg(&call, &assembly, nullptr, &requirement);
@@ -81,6 +84,23 @@ inline std::string inlineAssemblyRequirement(CallBase &call, InlineAsm &assembly
   else if (opcode.starts_with("BTS") || opcode.starts_with("BTR") ||
            opcode.starts_with("BTC"))
     liftLocalMemoryBitUpdate(&call, &assembly, &requirement);
+  // Reuse the actual failed lifting attempt. The first instruction in a
+  // multi-instruction site can be supported while a later one refuses.
+  // Keep the precise exception, segmented and atomic contracts above; a
+  // whole-function SSA/ABI proof failure has no single refused opcode.
+  if (auto *refusal=call.getMetadata("ebpfos.asm.mc-refusal"))
+    if (refusal->getNumOperands()==3)
+      if (auto *failed=dyn_cast<MDString>(refusal->getOperand(0)))
+        if (auto *why=dyn_cast<MDString>(refusal->getOperand(1))) {
+          if (auto *flags=mdconst::dyn_extract<ConstantInt>(refusal->getOperand(2)))
+            if ((flags->getZExtValue()&lockPrefix) && logicalMemoryOpcode(failed->getString()))
+              return "locked opcode="+failed->getString().str()+
+                  "; atomic memory update requires typed storage or instruction-result binding";
+          if (!failed->getString().empty() &&
+              (failed->getString()!=opcode || requirement.empty()))
+            return "opcode="+failed->getString().str()+"; "+why->getString().str();
+          if (requirement.empty()) requirement=why->getString().str();
+        }
   return "opcode=" + opcode.str() +
       "; " + (requirement.empty() ? "instruction or operand lowering required" : requirement);
 }

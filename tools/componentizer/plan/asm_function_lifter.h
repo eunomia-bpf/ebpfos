@@ -416,6 +416,10 @@ namespace asm_lifter {
 // x86 register/flags state is IR storage promoted to SSA after lifting.
 // Unbound incoming state is a frozen unknown. Reject it when it remains live
 // after removing dead state, before any optimization can choose a value.
+struct InstructionRefusal {
+  std::string opcode;
+  unsigned flags=0;
+};
 class FunctionEmitter {
   Function &function;
   ObjectDecoder &decoder;
@@ -618,7 +622,8 @@ public:
     volatileMemoryAccesses(volatileMemoryAccesses),
     constantOwner(separateConstants?MDNode::getDistinct(function.getContext(),{}):nullptr) {}
   bool emit(ArrayRef<FunctionInstruction> instructions,const FunctionRegisterABI &abi,
-            std::string &failure) {
+            std::string &failure,InstructionRefusal *refusal=nullptr) {
+    if (refusal) *refusal={};
     SmallVector<WeakVH> memoryWords;
     auto loadWord=[&](unsigned bits,Value *pointer)->Value * {
       auto *load=builder.CreateAlignedLoad(builder.getIntNTy(bits),pointer,Align(1),volatileMemoryAccesses);
@@ -630,7 +635,12 @@ public:
       memoryWords.emplace_back(word);
       return word;
     };
-    auto fail=[&](Twine why) {failure=why.str(); function.deleteBody();return false;};
+    auto fail=[&](Twine why) {
+      failure=why.str();
+      if (refusal && current)
+        *refusal={decoder.opcodes->getName(current->inst.getOpcode()).str(),current->inst.getFlags()};
+      function.deleteBody();return false;
+    };
     if (abi.inputs.size()!=function.arg_size() || function.isVarArg())
       return fail("ABI does not match function type");
     std::set<uint64_t> boundaries{0};
@@ -661,6 +671,7 @@ public:
     };
     for (unsigned i=0;i<instructions.size();++i) {
       const auto &item=instructions[i];indices[item.offset]=i;
+      current=&item;
       auto &desc=decoder.opcodes->get(item.inst.getOpcode());
       if (item.branch) boundaries.insert(*item.branch);
       if (item.recovery) {
@@ -701,6 +712,7 @@ public:
       if (item.hasRelocation && !desc.isBranch() && !desc.isCall() && !item.data)
         return fail("symbolic data relocation requires typed data binding");
     }
+    current=nullptr;
     for (auto offset:boundaries) if (!indices.count(offset))
       return fail("branch target is not an instruction boundary");
     if (!frames.analyze(instructions,abi,function,decoder,error)) return fail(error);
@@ -1632,6 +1644,9 @@ public:
       }
       if (!builder.GetInsertBlock()->getTerminator()) return fail("function falls past its symbol extent");
     }
+    // SSA, frame and entry-state proofs concern the whole function. The
+    // last emitted instruction is not the cause of a later proof failure.
+    current=nullptr;
     DominatorTree tree(function);SmallVector<AllocaInst *> promote;
     for (auto &slot:registers) promote.push_back(slot);
     for (auto &parts:aliases) for (auto &slot:parts) promote.push_back(slot);

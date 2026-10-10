@@ -1261,15 +1261,22 @@ struct Lower : PassInfoMixin<Lower> {
           if (x86Source && liftTimestampKoperation(call, assembly, timestampBtfIds)) {
             ++changed; continue;
           }
+          std::string mcFailure;
+          asm_lifter::InstructionRefusal mcRefusal;
+          call->setMetadata("ebpfos.asm.mc-refusal",nullptr);
           if (asm_lifter::liftFaultLoad(call, assembly) ||
               asm_lifter::liftNarrowLockedBits(call, assembly) ||
               asm_lifter::liftLockedMemoryBitUpdate(call, assembly) ||
               asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
               asm_lifter::liftLocalMemoryBitUpdate(call, assembly) ||
               asm_lifter::lift(call, assembly) ||
-              asm_lifter::liftInlineComputation(call, assembly, nullptr,
+              asm_lifter::liftInlineComputation(call, assembly, &mcFailure,
                   machineFeatures?&*machineFeatures:nullptr,
-                  &deadRegisterOps,clearDirectionSites.count(call))) { ++changed; continue; }
+                  &deadRegisterOps,clearDirectionSites.count(call),&mcRefusal)) { ++changed; continue; }
+          if (!mcFailure.empty())
+            call->setMetadata("ebpfos.asm.mc-refusal",MDNode::get(M.getContext(),{
+                MDString::get(M.getContext(),mcRefusal.opcode),MDString::get(M.getContext(),mcFailure),
+                ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(M.getContext()),mcRefusal.flags))}));
           // Keep unsupported source instructions explicit. In particular,
           // do not bypass MC's memory, ABI or exception checks by matching
           // an old assembly-template table or replacing a complete helper.

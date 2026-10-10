@@ -15,7 +15,9 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
                                   std::string *diagnostic=nullptr,
                                   const MachineFeatures *features=nullptr,
                                   SmallVectorImpl<Instruction *> *deadRegisters=nullptr,
-                                  bool directionFlagClear=false) {
+                                  bool directionFlagClear=false,
+                                  InstructionRefusal *refusal=nullptr) {
+  if (refusal) *refusal={};
   auto fail=[&](Twine why) {if (diagnostic) *diagnostic=why.str();return false;};
   auto *branch=dyn_cast<CallBrInst>(call);
   if ((!isa<CallInst>(call) && !branch) || assembly->getDialect()!=InlineAsm::AD_ATT || assembly->canThrow() ||
@@ -25,7 +27,7 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
     if (auto indirect=bindIndirectRegisterOutputs(*source,*assembly)) {
       if (!liftInlineComputation(indirect->call,
           cast<InlineAsm>(indirect->call->getCalledOperand()),diagnostic,features,
-          deadRegisters,directionFlagClear)) {
+          deadRegisters,directionFlagClear,refusal)) {
         // A rejected instruction leaves the original source site intact.
         // Only this temporary allocation and its result stores are removed.
         while (source->getPrevNode()!=indirect->call) source->getPrevNode()->eraseFromParent();
@@ -98,9 +100,29 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   auto decoded=decodeObjectFunction(object,*symbol,decoder,features);
   if (!decoded) return fail(toString(decoded.takeError()));
   bool writesStack=false;
+  InstructionRefusal checkedInstruction;
+  auto refuseInstruction=[&](Twine why) {
+    if (refusal) *refusal=checkedInstruction;
+    return fail(why);
+  };
   for (const auto &item:*decoded) {
     const auto &desc=decoder.opcodes->get(item.inst.getOpcode());
     StringRef opcode=decoder.opcodes->getName(item.inst.getOpcode());
+    checkedInstruction={opcode.str(),item.inst.getFlags()};
+    if (opcode=="LOCK_PREFIX") {
+      // LLVM's disassembler can return the standalone prefix separately.
+      // Report its contiguous memory update, retaining LOCK. This does not
+      // grant the update a lowering or change decoded instruction boundaries.
+      const auto *next=&item+1;
+      if (!item.rangeEnd && !item.inst.getFlags() && !item.inst.getNumOperands() &&
+          next<decoded->data()+decoded->size() && next->offset==item.offset+item.size) {
+        const auto &following=decoder.opcodes->get(next->inst.getOpcode());
+        if (following.mayLoad() && following.mayStore())
+          checkedInstruction={decoder.opcodes->getName(next->inst.getOpcode()).str(),
+                              next->inst.getFlags()|0x10U};
+      }
+      return refuseInstruction("locked instruction requires its atomic effect lowering");
+    }
     for (unsigned n=0;n<desc.getNumDefs();++n) {
       const auto &operand=item.inst.getOperand(n);
       if (operand.isReg()) {
@@ -115,28 +137,28 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
     if (opcode=="MOVSB" || opcode=="MOVSW" || opcode=="MOVSL" || opcode=="MOVSQ" ||
         opcode=="STOSB" || opcode=="STOSW" || opcode=="STOSL" || opcode=="STOSQ") {
       if (!assembly->hasSideEffects() || !directionFlagClear)
-        return fail("string memory instruction requires side effects and a proved clear direction flag");
+        return refuseInstruction("string memory instruction requires side effects and a proved clear direction flag");
       continue; // Shared emitter validates the address/REP operands and state.
     }
     if (stringPortWidth(opcode)) {
       if (!assembly->hasSideEffects() || !directionFlagClear)
-        return fail("string port instruction requires side effects and a proved clear direction flag");
+        return refuseInstruction("string port instruction requires side effects and a proved clear direction flag");
       continue;
     }
     if (registerPortWidth(opcode)) {
-      if (!assembly->hasSideEffects()) return fail("port instruction requires a side-effecting source");
+      if (!assembly->hasSideEffects()) return refuseInstruction("port instruction requires a side-effecting source");
       continue;
     }
     if (opcode=="RDMSR" || opcode=="WRMSR" || opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID" || opcode=="RDSEED64r" || opcode=="RDRAND64r" || opcode=="LFENCE" || opcode=="SFENCE" ||
         opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB" ||
         opcode=="PREFETCHT0" || opcode=="PREFETCHW") {
       if (opcode!="CPUID" && opcode!="RDSEED64r" && opcode!="RDRAND64r" && !assembly->hasSideEffects())
-        return fail("machine instruction requires a side-effecting source");
+        return refuseInstruction("machine instruction requires a side-effecting source");
       continue; // FunctionEmitter binds each opcode to its own descriptor.
     }
     if (desc.isCall()) {
       if (!assembly->hasSideEffects() || !directionFlagClear)
-        return fail("C call requires side effects and a proved clear direction flag");
+        return refuseInstruction("C call requires side effects and a proved clear direction flag");
       continue; // Shared emitter checks relocation, prototype and live state.
     }
     bool scalarStore=streamingStoreWidth(opcode)!=0 || opcode=="SETCCm";
@@ -162,17 +184,17 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
         for (unsigned source:{8U,16U,32U})
           scalar|=source<bits && opcode=="MOVZX"+width+"rm"+std::to_string(source);
       }
-      if (!scalar && !scalarStore) return fail(Twine("memory instruction requires its lowering: ")+opcode);
+      if (!scalar && !scalarStore) return refuseInstruction(Twine("memory instruction requires its lowering: ")+opcode);
       for (const auto &operand:item.inst) if (operand.isReg() && operand.getReg()) {
         StringRef reg=decoder.registers->getName(operand.getReg());
-        if (reg=="GS" || reg=="FS") return fail("segmented memory needs a typed machine context");
+        if (reg=="GS" || reg=="FS") return refuseInstruction("segmented memory needs a typed machine context");
       }
     }
     bool carryOnly=opcode=="CLC" || opcode=="STC" || opcode=="CMC";
     if ((desc.mayStore() && !scalarStore) || desc.isCall() ||
         (desc.hasUnmodeledSideEffects() && opcode!="RET64" && !carryOnly) ||
         opcode=="RET64")
-      return fail(Twine("effect instruction requires its lowering: ")+opcode);
+      return refuseInstruction(Twine("effect instruction requires its lowering: ")+opcode);
   }
   SmallVector<Type *> types;
   for (auto *argument:binding.arguments) types.push_back(argument->getType());
@@ -182,7 +204,7 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   auto *signature=FunctionType::get(resultType,types,false);
   auto *helper=Function::Create(signature,GlobalValue::PrivateLinkage,"p.inline.mc",call->getModule());
   FunctionEmitter emitter(*helper,decoder,object,assembly->hasSideEffects(),true);std::string failure;
-  if (!emitter.emit(*decoded,binding.abi,failure)) {helper->eraseFromParent();return fail(failure);}
+  if (!emitter.emit(*decoded,binding.abi,failure,refusal)) {helper->eraseFromParent();return fail(failure);}
   helper->addFnAttr("ebpfos.asm.register-abi");
   auto originalInputs=binding.abi.inputs,originalOutputs=binding.abi.outputs;
   auto projection=branch?RegisterResultProjection{}:projectRegisterResults(helper,binding.abi);

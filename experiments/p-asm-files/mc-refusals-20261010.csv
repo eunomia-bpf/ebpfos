@@ -1,0 +1,199 @@
+kind,function,site,old,new,value
+site,__early_make_pgtable,0,opcode=MOV64rc; instruction or operand lowering required,opcode=MOV64rc; effect instruction requires its lowering: MOV64rc,1
+site,__early_make_pgtable,1,opcode=MOV64cr; instruction or operand lowering required,opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,1
+site,__early_make_pgtable,2,opcode=MOV64cr; instruction or operand lowering required,opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,1
+site,__early_make_pgtable,3,opcode=MOV64cr; instruction or operand lowering required,opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,1
+site,__memcpy_flushcache,0,opcode=DS_PREFIX; instruction or operand lowering required,opcode=CLWB; missing KOperation descriptor: CLWB,1
+site,__memcpy_flushcache,1,opcode=MOV64rm; instruction or operand lowering required,opcode=MOVNTI_64mr; missing KOperation descriptor: MOVNTI_64mr,1
+site,__memcpy_flushcache,2,opcode=MOV64rm; instruction or operand lowering required,opcode=MOVNTI_64mr; missing KOperation descriptor: MOVNTI_64mr,1
+site,__memcpy_flushcache,3,opcode=MOV32rm; instruction or operand lowering required,opcode=MOVNTImr; missing KOperation descriptor: MOVNTImr,1
+site,__memcpy_flushcache,4,opcode=DS_PREFIX; instruction or operand lowering required,opcode=CLWB; missing KOperation descriptor: CLWB,1
+site,__static_call_transform,0,MC instruction parse failed,MC instruction parse failed,0
+site,__static_call_transform,1,opcode=MOV32rs; instruction or operand lowering required,opcode=MOV32rs; effect instruction requires its lowering: MOV32rs,1
+site,_prb_read_valid,0,segmented opcode=MOV32rm; typed CPU/context storage binding required,segmented opcode=MOV32rm; typed CPU/context storage binding required,0
+site,alt_reloc_selftest,0,opcode=LEA64r; instruction or operand lowering required,opcode=CALL64pcrel32; call requires a linked scalar C register ABI,1
+site,bpf_ebpfos_x86_reload_cr3,0,opcode=MOV64rc; instruction or operand lowering required,opcode=MOV64rc; effect instruction requires its lowering: MOV64rc,1
+site,cache_disable,0,opcode=MOV64rc; instruction or operand lowering required,opcode=MOV64rc; effect instruction requires its lowering: MOV64rc,1
+site,cache_disable,1,opcode=MOV64cr; instruction or operand lowering required,opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,1
+site,cache_disable,2,opcode=WBINVD; instruction or operand lowering required,opcode=WBINVD; memory instruction requires its lowering: WBINVD,1
+site,cache_disable,3,opcode=MOV64rc; instruction or operand lowering required,opcode=MOV64rc; effect instruction requires its lowering: MOV64rc,1
+site,cache_disable,4,segmented opcode=MOV32rm; typed CPU/context storage binding required,segmented opcode=MOV32rm; typed CPU/context storage binding required,0
+site,cache_disable,5,opcode=PUSHF64; instruction or operand lowering required,opcode=PUSHF64; effect instruction requires its lowering: PUSHF64,1
+site,cache_disable,6,segmented opcode=MOV16rm; typed CPU/context storage binding required,segmented opcode=MOV16rm; typed CPU/context storage binding required,0
+site,cache_disable,7,opcode=MOV64rc; instruction or operand lowering required,opcode=MOV64rc; effect instruction requires its lowering: MOV64rc,1
+site,cache_disable,8,opcode=MOV64cr; instruction or operand lowering required,opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,1
+site,cache_disable,9,opcode=WBINVD; instruction or operand lowering required,opcode=WBINVD; memory instruction requires its lowering: WBINVD,1
+site,copy_from_kernel_nofault,0,segmented opcode=MOV64rm; typed CPU/context storage binding required,segmented opcode=MOV64rm; typed CPU/context storage binding required,0
+site,copy_from_kernel_nofault,1,exception opcode=MOV64rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding,exception opcode=MOV64rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding,0
+site,copy_from_kernel_nofault,2,exception opcode=MOV32rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding,exception opcode=MOV32rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding,0
+site,copy_from_kernel_nofault,3,exception opcode=MOV16rm type=3 data=3 fixup=.text:5; recovery successor and register result require binding,exception opcode=MOV16rm type=3 data=3 fixup=.text:5; recovery successor and register result require binding,0
+site,copy_from_kernel_nofault,4,exception opcode=MOV8rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding,exception opcode=MOV8rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding,0
+site,delay_halt_tpause,0,MC instruction parse failed,MC instruction parse failed,0
+site,disable_trace_on_warning,0,opcode=LEA64r; instruction or operand lowering required,opcode=LEA64r; non-general-purpose memory base requires typed data binding,1
+site,do_sync_core,0,MC instruction parse failed,MC instruction parse failed,0
+site,do_sync_core,1,opcode=MOV32rs; instruction or operand lowering required,opcode=MOV32rs; effect instruction requires its lowering: MOV32rs,1
+site,exc_debug,0,opcode=MOV64rd; instruction or operand lowering required,opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,1
+site,exc_debug,1,opcode=MOV64dr; instruction or operand lowering required,opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,1
+site,ftrace_modify_code_direct,0,MC instruction parse failed,MC instruction parse failed,0
+site,ftrace_modify_code_direct,1,opcode=MOV32rs; instruction or operand lowering required,opcode=MOV32rs; effect instruction requires its lowering: MOV32rs,1
+site,get_segment_selector,0,opcode=MOV32rs; instruction or operand lowering required,opcode=MOV32rs; effect instruction requires its lowering: MOV32rs,1
+site,get_segment_selector,1,opcode=MOV32rs; instruction or operand lowering required,opcode=MOV32rs; effect instruction requires its lowering: MOV32rs,1
+site,get_segment_selector,2,segmented opcode=MOV32rs; typed CPU/context storage binding required,segmented opcode=MOV32rs; typed CPU/context storage binding required,0
+site,get_segment_selector,3,segmented opcode=MOV32rs; typed CPU/context storage binding required,segmented opcode=MOV32rs; typed CPU/context storage binding required,0
+site,native_write_cr0,0,opcode=MOV64cr; instruction or operand lowering required,opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,1
+site,native_write_cr4,0,opcode=MOV64cr; instruction or operand lowering required,opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,1
+site,native_write_cr4,1,opcode=MOV64cr; instruction or operand lowering required,opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,1
+site,noist_exc_debug,0,opcode=MOV64rd; instruction or operand lowering required,opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,1
+site,noist_exc_debug,1,opcode=MOV64dr; instruction or operand lowering required,opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,1
+site,patch_site,0,MC instruction parse failed,MC instruction parse failed,0
+site,patch_site,1,opcode=MOV32rs; instruction or operand lowering required,opcode=MOV32rs; effect instruction requires its lowering: MOV32rs,1
+site,sha256_blocks_phe,0,MC instruction parse failed,MC instruction parse failed,0
+site,sized_strscpy,0,exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding,exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding,0
+site,text_poke_early,0,MC instruction parse failed,MC instruction parse failed,0
+site,text_poke_early,1,opcode=MOV32rs; instruction or operand lowering required,opcode=MOV32rs; effect instruction requires its lowering: MOV32rs,1
+site,write_cr0,0,opcode=MOV64cr; instruction or operand lowering required,opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,1
+metric,selected_functions,,,,22
+metric,residual_sites,,,,53
+metric,changed_requirements,,,,35
+metric,different_opcodes,,,,6
+metric,mc_controls,,,,33
+metric,mc_test_methods,,,,6
+metric,report_tests,,,,50
+metric,ntstore_methods,,,,2
+metric,fault_rep_methods,,,,2
+metric,new_original_admissions,,,,0
+metric,ir_equal_without_refusal_metadata,,,,1
+metric,successful_bpf_object_equal,,,,1
+paired_ir,baseline,,84876c66524619fff0dabb39f8624580d091c483895463b3e60f687d4555c4c0,,0
+paired_ir,candidate,,84876c66524619fff0dabb39f8624580d091c483895463b3e60f687d4555c4c0,,53
+all_120_metric,selected,,120,120,0
+all_120_metric,lifted,,34,34,0
+all_120_metric,assembly_aliases,,47,47,0
+all_120_metric,unavailable,,39,39,0
+all_120_metric,caller_variants,,1,1,0
+all_120_metric,native_inline_register_sites,,79,79,0
+all_120_body,copy_mc_enhanced_fast_string,,,unavailable,0
+all_120_body,__switch_to_asm,,,unavailable,0
+all_120_body,blake2s_compress_avx512,,,lifted,1
+all_120_body,blake2s_compress_ssse3,,,lifted,1
+all_120_body,asm_load_gs_index,,,unavailable,0
+all_120_body,ibt_selftest,,,unavailable,0
+all_120_body,int3_selftest_asm,,,unavailable,0
+all_120_body,copy_to_nontemporal,,,lifted,1
+all_120_body,csum_partial_copy_generic,,,lifted,1
+all_120_body,asm_acpi_mp_play_dead,,,unavailable,0
+all_120_body,rdmsr_safe_regs,,,lifted,1
+all_120_body,wrmsr_safe_regs,,,lifted,1
+all_120_body,__memcpy,,,lifted,1
+all_120_body,__pi_startup_64_load_idt,,,unavailable,0
+all_120_body,copy_page,,,lifted,1
+all_120_body,sha256_ni_finup2x,,,unavailable,0
+all_120_body,sha256_ni_transform,,,lifted,1
+all_120_body,sha256_transform_avx,,,lifted,1
+all_120_body,sha256_transform_rorx,,,lifted,1
+all_120_body,sha256_transform_ssse3,,,lifted,1
+all_120_body,write_ibpb,,,unavailable,0
+all_120_body,__WARN_trap,,,unavailable,0
+all_120_body,__clear_pages_unrolled,,,lifted,1
+all_120_body,__fentry__,,,lifted,1
+all_120_body,__get_user_1,,,unavailable,0
+all_120_body,__get_user_2,,,unavailable,0
+all_120_body,__get_user_4,,,unavailable,0
+all_120_body,__get_user_8,,,unavailable,0
+all_120_body,__get_user_nocheck_1,,,unavailable,0
+all_120_body,__get_user_nocheck_2,,,unavailable,0
+all_120_body,__get_user_nocheck_4,,,unavailable,0
+all_120_body,__get_user_nocheck_8,,,unavailable,0
+all_120_body,__memmove,,,lifted,1
+all_120_body,__memset,,,lifted,1
+all_120_body,__pi___startup_64,,,unavailable,0
+all_120_body,__pi_memcpy,,,lifted,1
+all_120_body,__pi_memset,,,lifted,1
+all_120_body,__pi_startup_64_setup_gdt_idt,,,unavailable,0
+all_120_body,__put_user_1,,,unavailable,0
+all_120_body,__put_user_2,,,unavailable,0
+all_120_body,__put_user_4,,,unavailable,0
+all_120_body,__put_user_8,,,unavailable,0
+all_120_body,__put_user_nocheck_1,,,unavailable,0
+all_120_body,__put_user_nocheck_2,,,unavailable,0
+all_120_body,__put_user_nocheck_4,,,unavailable,0
+all_120_body,__put_user_nocheck_8,,,unavailable,0
+all_120_body,__static_call_return,,,lifted,1
+all_120_body,__sw_hweight32,,,lifted,1
+all_120_body,__sw_hweight64,,,lifted,1
+all_120_body,arch_bpf_timed_may_goto,,,unavailable,0
+all_120_body,clear_bhb_loop,,,unavailable,0
+all_120_body,compat_sys_epoll_pwait,,,assembly alias,0
+all_120_body,compat_sys_epoll_pwait2,,,assembly alias,0
+all_120_body,compat_sys_fadvise64_64,,,assembly alias,0
+all_120_body,compat_sys_fanotify_mark,,,assembly alias,0
+all_120_body,compat_sys_get_robust_list,,,assembly alias,0
+all_120_body,compat_sys_getitimer,,,assembly alias,0
+all_120_body,compat_sys_getsockopt,,,assembly alias,0
+all_120_body,compat_sys_io_pgetevents,,,assembly alias,0
+all_120_body,compat_sys_io_pgetevents_time64,,,assembly alias,0
+all_120_body,compat_sys_io_setup,,,assembly alias,0
+all_120_body,compat_sys_io_submit,,,assembly alias,0
+all_120_body,compat_sys_ipc,,,assembly alias,0
+all_120_body,compat_sys_kexec_load,,,assembly alias,0
+all_120_body,compat_sys_keyctl,,,assembly alias,0
+all_120_body,compat_sys_mq_getsetattr,,,assembly alias,0
+all_120_body,compat_sys_mq_notify,,,assembly alias,0
+all_120_body,compat_sys_mq_open,,,assembly alias,0
+all_120_body,compat_sys_msgctl,,,assembly alias,0
+all_120_body,compat_sys_msgrcv,,,assembly alias,0
+all_120_body,compat_sys_msgsnd,,,assembly alias,0
+all_120_body,compat_sys_old_msgctl,,,assembly alias,0
+all_120_body,compat_sys_old_semctl,,,assembly alias,0
+all_120_body,compat_sys_old_shmctl,,,assembly alias,0
+all_120_body,compat_sys_open_by_handle_at,,,assembly alias,0
+all_120_body,compat_sys_ppoll_time32,,,assembly alias,0
+all_120_body,compat_sys_process_vm_readv,,,assembly alias,0
+all_120_body,compat_sys_process_vm_writev,,,assembly alias,0
+all_120_body,compat_sys_pselect6_time32,,,assembly alias,0
+all_120_body,compat_sys_recv,,,assembly alias,0
+all_120_body,compat_sys_recvfrom,,,assembly alias,0
+all_120_body,compat_sys_recvmmsg_time32,,,assembly alias,0
+all_120_body,compat_sys_recvmmsg_time64,,,assembly alias,0
+all_120_body,compat_sys_recvmsg,,,assembly alias,0
+all_120_body,compat_sys_rt_sigtimedwait_time32,,,assembly alias,0
+all_120_body,compat_sys_s390_ipc,,,assembly alias,0
+all_120_body,compat_sys_semctl,,,assembly alias,0
+all_120_body,compat_sys_sendmmsg,,,assembly alias,0
+all_120_body,compat_sys_sendmsg,,,assembly alias,0
+all_120_body,compat_sys_set_robust_list,,,assembly alias,0
+all_120_body,compat_sys_setitimer,,,assembly alias,0
+all_120_body,compat_sys_setsockopt,,,assembly alias,0
+all_120_body,compat_sys_shmat,,,assembly alias,0
+all_120_body,compat_sys_shmctl,,,assembly alias,0
+all_120_body,compat_sys_signalfd,,,assembly alias,0
+all_120_body,compat_sys_signalfd4,,,assembly alias,0
+all_120_body,compat_sys_socketcall,,,assembly alias,0
+all_120_body,compat_sys_timer_create,,,assembly alias,0
+all_120_body,copy_page_regs,,,lifted,1
+all_120_body,ftrace_caller,,,unavailable,0
+all_120_body,ftrace_regs_caller,,,unavailable,0
+all_120_body,ftrace_stub,,,lifted,1
+all_120_body,ftrace_stub_direct_tramp,,,unavailable,0
+all_120_body,ftrace_stub_graph,,,lifted,1
+all_120_body,int3_selftest_callee,,,lifted,1
+all_120_body,memcpy,,,lifted,1
+all_120_body,memcpy_orig,,,lifted,1
+all_120_body,memmove,,,lifted,1
+all_120_body,memset,,,lifted,1
+all_120_body,memset_orig,,,lifted,1
+all_120_body,native_save_fl,,,unavailable,0
+all_120_body,nop_func,,,lifted,1
+all_120_body,preempt_schedule_notrace_thunk,,,lifted,1
+all_120_body,preempt_schedule_thunk,,,lifted,1
+all_120_body,rep_movs_alternative,,,unavailable,0
+all_120_body,rep_stos_alternative,,,lifted,1
+all_120_body,sev_verify_cbit,,,unavailable,0
+all_120_body,this_cpu_cmpxchg16b_emu,,,unavailable,0
+all_120_body,verify_cpu,,,unavailable,0
+all_120_body,warn_thunk_thunk,,,unavailable,0
+wk_073245_metric,compiled,,,,13885
+wk_073245_metric,own_body_admitted,,,,2856
+wk_073245_metric,closure_complete,,,,2650
+wk_073245_metric,p_owned_losses,,,,0
+wk_073245_loss,init_scattered_cpuid_features,,admitted,V: bitwise operator |= on pointer prohibited,0

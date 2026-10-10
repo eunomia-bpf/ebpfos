@@ -20,6 +20,20 @@ The 2026-10-04–05 [V whole status](https://github.com/eunomia-bpf/ebpfos/blob/
 
 On 2026-10-10 the first site in `__memcpy_flushcache` began with a supported MOV64 load, so its diagnostic said `MOV64rm`. A scoped C++ lowering probe found the actual refusal later in the same site: ordinary `MOVNTI_64mr`/`MOVNTImr` had no emitter rule, although protected stores already lowered. The generic ordinary-store rule compiles the original to 172 BPF instructions; its KVM load then stops at an unrelated missing `boot_cpu_data` binding. The representative family's old rule similarly reported its leading TEST64 opcode. [Report/CSV](../../experiments/p-asm-files/BATCH.md), raw `results/p-ntstores-20261010.tar.gz` (`pattern-failures.log`, `family-before.log`, `scoped-results.json`). The first source site is the ranking unit; its first MC opcode need not be the unsupported instruction. Inspect the full decoded sequence before assigning an opcode fix. The first host assertion also confused encoded BPF KOperation assembly with unlowered x86 assembly; final controls test the source opcode and operation metadata separately. Eight MC controls and 1,024 separate native/BPF KVM pairs pass, with stock null/bounds rejections; no original admission gain or concurrent-ordering proof.
 
+The follow-up compiler repair retains the failed lifting attempt's MC opcode,
+flags and reason on the residual source site, without running a second lifter
+to diagnose it. A configured 22-function check changes 35 of 53 explanations;
+six name a later opcode (CALL, CLWB or MOVNTI). Whole-function entry/SSA/frame
+proofs have no single refused instruction, so their diagnostic must not name
+the last emitted RET. After removing only this diagnostic metadata, the old
+and new IR are byte-identical; a successful arithmetic/flag BPF object is also
+identical. Thirty-three MC controls and fifty report tests pass. All 120 real
+assembly entries still give 34 definitions, 47 aliases and 39 unavailable,
+plus one call-context definition, with no lost definitions. [Report/CSV](../../experiments/p-asm-files/BATCH.md),
+raw `results/p-mc-refusals-20261010.tar.gz`. These are host diagnostics, not
+new stock admissions or executions; precise exception/CPU/storage requirements
+retain their existing classification.
+
 ## Root cause
 
 The parser's category preference overrode emitted diagnostic order.
