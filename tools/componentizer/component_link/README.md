@@ -21,14 +21,16 @@ check the actual borrowed-pointer spill. This grants no pointer lifetime or owne
 Surviving inlined source attribution and loaded containing-function BTF must
 be reported; no separate JIT function is claimed for an inlined constructor.
 
-The plugin also exposes `ebpfos-inline-register-results`. It removes private,
-direct aggregate-return call interfaces with ordinary LLVM inlining, before
+The plugin also exposes `ebpfos-inline-register-results`. It removes bound,
+direct aggregate-return calls with ordinary LLVM inlining, before
 WK extracts individual bodies or after component internalization. Callers and
 callees must use the same source-target LLVM ABI. Ordinary calls, including
 unresolved or indirect calls, remain unchanged and need their own compiled
-bindings and verification. Cycles among aggregate helpers, escaping/public
+bindings and verification. Local helpers and strong `dso_local` definitions
+qualify; a public definition and its exported prototype remain intact.
+Preemptable/weak definitions, cycles among aggregate helpers, escaping
 interfaces, variadic or `optnone` functions and musttail calls are excluded.
-A private helper's `noinline` size/stack hint does not supply a callable BPF
+A helper's `noinline` size/stack hint does not supply a callable BPF
 aggregate ABI; the resulting containing body still faces the stock stack and
 instruction limits. Complete bodies, debug scopes and existing field/range/global
 write declarations stay on cloned operations. No result buffer or permission is

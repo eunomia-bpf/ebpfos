@@ -6,6 +6,16 @@ A per-function extractor can silently change Linux semantics by internalizing mu
 
 The 2026-10-08 WK baseline limitation is recorded in the original index and the [WK archive](../history/2026-10-10-wk-whole-kernel-rounds.md). Its O2 regression checks that a shared read and write survive extraction; the repaired transport/state controls are `results/wk-transport-state-controls-20261008/`. The archive explicitly says the baseline delta includes this measurement repair as well as owner compiler changes.
 
+
+A smaller extraction trap recurred in the V public-result control on
+2026-10-10: selecting the containing functions with `llvm-extract` retained
+`register_effect` as an external declaration. Libbpf rejected that missing
+BTF extern before any eBPF case ran. Selecting the actual global definition
+as well preserves its initializer and volatile accesses; the corrected
+separate KVM runs match 4,096 pairs. Failed and corrected logs are retained in
+`results/v-pure-results-20261010.tar.gz`. A referenced declaration alone is
+not the source storage object.
+
 ## Root cause
 
 The extracted module no longer represented external observers of source state. Inference: ordinary dead-code elimination correctly optimized the wrong module semantics.

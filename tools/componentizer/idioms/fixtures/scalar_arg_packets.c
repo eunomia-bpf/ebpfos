@@ -32,6 +32,36 @@ int __v_scalar_driver(struct input *p) {
       ((u64)(unsigned short)value.precision << 16) | ((u64)value.base << 8) | value.flags;
   return 0;
 }
+#elif defined(BOUND_REGISTER_RESULT_CONTROL)
+// Bound public aggregate helpers keep their exports. Their real direct calls
+// can use the original source body in the caller's frame on BPF.
+struct register_pair { u64 first, second; };
+static volatile u64 register_effect;
+__attribute__((noinline))
+struct register_pair v_bound_pair(u64 x, u64 y) {
+  register_effect = x ^ y;
+  struct register_pair pair = {x * 17 + y, x & 1 ? x ^ y : x - y};
+  return pair;
+}
+__attribute__((noinline))
+struct register_pair v_bound_nested(u64 x, u64 y, u64 z) {
+  struct register_pair pair = v_bound_pair(x, y);
+  pair.first += z;
+  pair.second ^= z;
+  return pair;
+}
+__attribute__((noinline))
+u64 v_bound_observe(u64 x, u64 y, u64 z) {
+  struct register_pair pair = v_bound_nested(x, y, z);
+  return pair.first * 31 + pair.second * 67 + register_effect * 127;
+}
+__attribute__((section("syscall"), noinline))
+int __v_scalar_driver(struct input *p) {
+  p->result = v_bound_observe(p->argument[0], p->argument[1], p->argument[2]);
+  p->argument[3] = v_bound_observe(p->argument[2], p->argument[3], p->argument[4]);
+  p->argument[4] = register_effect;
+  return 0;
+}
 #elif defined(REGISTER_RESULT_CONTROL)
 // Native two-register return ABI, private helper with a normal scalar call.
 struct register_pair { u64 first, second; };

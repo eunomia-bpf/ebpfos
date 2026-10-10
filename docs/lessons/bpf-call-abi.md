@@ -8,6 +8,27 @@ An unmodified Linux source prototype need not fit the BPF backend’s callable A
 
 The [2026-10-01–02 whole-kernel record](../history/toolchain-before-end-state/whole-kernel/STATUS.md) audits all 399 ABI-labelled compiler failures: 352 first stack-argument errors, 38 first too-many-argument errors and nine earlier unrelated errors. A same-revision direct-only argument-frame trial emitted 209 of those 399 and admitted 136 in matching-image KVM; the other 50,186 functions were not rerun, so the global total was unchanged. Raw: `results/m2-global-call-abi-20261002/`, `results/m2-defined-abi-20261002/`. The [I Step 10 and Step 22 records](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md) further require preserving fastcc, extension attributes and the public versus private call boundary through O2; source-name or argument-count agreement alone did not prevent a miscompile. Their native entry transport is retired, while the compiler ABI obligations remain.
 
+
+### Bound public aggregate calls (2026-10-10)
+
+Restricting the ordinary inliner to private helpers left the same unsupported
+return ABI at calls to strong, bound public definitions. In the focused WK
+recipe, `bpf_mkobj_ops` and `make_bad_inode` failed with “only small returns
+supported” before the change and emit 174 BPF slots each afterward. The public
+aggregate definitions and their source prototypes remain unchanged; their
+standalone exports are still unsupported. Existing source-write attribution
+follows cloned operations. Weak/preemptable definitions cannot use this rule,
+because their call may name a different implementation.
+
+The nested public-helper control matches 4,096 separate native/eBPF KVM pairs,
+including volatile writes; its scalar containing global is independently
+admitted (38 processed instructions). This is caller admission, not aggregate
+export admission. Inlining `tnum_mul` in `adjust_scalar_min_max_vals` instead
+exposes a later `__multi3`/aggregate intrinsic failure; it does not make that
+body compile. Evidence: [the short type-rule table](../../experiments/v-verifier/WHOLE-IMAGE.md)
+and `results/v-pure-results-20261010.tar.gz` (frozen compilers, three selected
+Linux bodies, host checks and separate KVM logs). Whole-image deltas await WK.
+
 ## Root cause
 
 BPF calls pass at most five register arguments on the studied backend; Linux’s native calling convention can use more and return aggregates. Inference: representing the IR prototype as if native ABI support transferred directly to BPF created the mismatch.

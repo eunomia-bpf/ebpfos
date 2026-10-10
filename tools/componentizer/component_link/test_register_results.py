@@ -15,6 +15,10 @@ def main():
         for name,linkage,attributes,extra,body,selected in (
             ('local','internal ','','',None,True),
             ('public','','','',None,False),
+            ('bound_public','dso_local ','','',None,True),
+            ('bound_public_noinline','dso_local ',' noinline','',None,True),
+            ('weak_public','weak dso_local ','','',None,False),
+            ('bound_public_escaped','dso_local ','','@slot = global ptr @pair\n',None,False),
             ('noinline','internal ',' noinline','',None,True),
             ('optnone','internal ',' noinline optnone','',None,False),
             ('public_noinline','',' noinline','',None,False),
@@ -32,15 +36,17 @@ def main():
                 '%v=call i64 @leaf(i64 %x)\n%r=insertvalue {i64,i64} zeroinitializer,i64 %v,0\nret {i64,i64} %r',True),
             ('source_effect','internal ','','@count=global i64 0,align 8\n',
                 '%v=atomicrmw add ptr @count,i64 1 monotonic,align 8\n%r=insertvalue {i64,i64} zeroinitializer,i64 %v,0\nret {i64,i64} %r',True),
+            ('bound_public_effect','dso_local ','','@count=global i64 0,align 8\n',
+                '%v=atomicrmw add ptr @count,i64 1 monotonic,align 8\n%r=insertvalue {i64,i64} zeroinitializer,i64 %v,0\nret {i64,i64} %r',True),
             ('musttail','internal ','','',None,False),
         ):
             normal='%a=insertvalue {i64,i64} poison,i64 %x,0\n%b=xor i64 %x,-1\n%r=insertvalue {i64,i64} %a,i64 %b,1\nret {i64,i64} %r'
             ir='target datalayout="e-m:e-p:64:64-i64:64-n32:64-S128"\n'+extra
             ir+='define '+linkage+'{i64,i64} @pair(i64 %x)'+attributes+' {\n'+(body or normal)+'\n}\n'
-            if name=='source_effect':
+            if name in ('source_effect','bound_public_effect'):
                 ir=ir.replace('@pair(i64 %x) {','@pair(i64 %x) !ebpfos.source.write.fields !0 !ebpfos.source.write.ranges !1 !ebpfos.source.write.globals !2 {')
                 ir+='!0=!{}\n!1=!{!\"range-declaration\"}\n!2=!{!\"global-declaration\"}\n'
-            if name=='source_effect':
+            if name in ('source_effect','bound_public_effect'):
                 ir=ir.replace('!ebpfos.source.write.globals !2 {',
                     '!ebpfos.source.write.globals !2 !ebpfos.source.write.bitfields !3 {')
                 ir+='!3=!{!"bits-declaration"}\n'
@@ -53,10 +59,10 @@ def main():
                 '-passes=ebpfos-inline-register-results,verify',build/'input.ll','-S','-o',build/'output.ll'],check=True)
             after=(build/'output.ll').read_text().split('@entry(',1)[1]
             assert ('call { i64, i64 } @pair' not in after)==selected,(name,after)
-            if name=='source_effect':
+            if name in ('source_effect','bound_public_effect'):
                 assert 'atomicrmw add' in after and '!ebpfos.source.write.function' in after,after
                 assert '!\"range-declaration\"' in after and '!\"global-declaration\"' in after,after
-            if name=='source_effect':assert '!"bits-declaration"' in after,after
+            if name in ('source_effect','bound_public_effect'):assert '!"bits-declaration"' in after,after
             if name=='compiled_callee':assert 'call i64 @leaf' in after,after
             if name=='unresolved':assert 'call i64 @unknown' in after,after
             if name=='indirect':assert 'call i64 %' in after and '@callback' in after,after

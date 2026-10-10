@@ -8,14 +8,21 @@
 
 namespace component_link {
 // A source-target aggregate register ABI need not match the BPF frontend ABI.
-// For private direct-call helpers ordinary LLVM inlining removes those calls while
+// For bound direct-call helpers ordinary LLVM inlining removes those calls while
 // keeping the complete source body and its debug scopes. A noinline size/stack
 // hint cannot make this source ABI callable on BPF; admission still checks the
 // resulting body and stack against the unchanged verifier limits. No return buffer,
 // pointer permission, different callee implementation or BPF bytecode is made.
 inline bool inlineRegisterResults(llvm::Module &module) {
   using namespace llvm;
-  auto acyclicAggregateCalls=[](Function *root) {
+  // A public definition can be inlined at its real calls without changing its
+  // exported prototype or removing the definition. Require a bound, strong
+  // definition: a preemptable/weak symbol may name a different implementation.
+  auto bound=[](Function &function) {
+    return function.hasLocalLinkage() ||
+        (function.isDSOLocal() && !function.isInterposable());
+  };
+  auto acyclicAggregateCalls=[&](Function *root) {
     SmallPtrSet<Function *,16> active,complete;
     std::function<bool(Function *)> visit=[&](Function *function) {
       if (complete.contains(function))return true;
@@ -27,7 +34,7 @@ inline bool inlineRegisterResults(llvm::Module &module) {
         // Ordinary callees remain calls after inlining. Their availability,
         // effects and verification obligations are unchanged. Only a cycle
         // among inlineable aggregate helpers can repeat this transformation.
-        if (callee && !callee->isDeclaration() && callee->hasLocalLinkage() &&
+        if (callee && !callee->isDeclaration() && bound(*callee) &&
             callee->getReturnType()->isAggregateType() &&
             !callee->hasFnAttribute(Attribute::OptimizeNone) && !visit(callee))return false;
       }
@@ -39,7 +46,7 @@ inline bool inlineRegisterResults(llvm::Module &module) {
   for (;;) {
     SmallVector<CallInst *,8> selected;
     for (Function &function:module) {
-      if (function.isDeclaration() || !function.hasLocalLinkage() ||
+      if (function.isDeclaration() || !bound(function) ||
           !function.getReturnType()->isAggregateType() || function.isVarArg() ||
           function.hasFnAttribute(Attribute::OptimizeNone) ||
           !isInlineViable(function).isSuccess() || !acyclicAggregateCalls(&function))continue;
