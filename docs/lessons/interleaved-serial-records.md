@@ -47,6 +47,18 @@ retain both the original decoder error and the recovered measurements.
 No guest was rerun. This is another parsing-view repair, not permission to
 filter unknown notices or silently discard damaged output.
 
+The subsequent [per-CPU context control](../../experiments/proto/percpu-context-exclusion/README.md)
+hit the same stream problem in `results/px3-percpu-context-exclusion-20261010-01/`.
+Its guest exited zero after 320 cases, but permissive base64 decoding accepted
+parts of the `[    2.056070] reboot: Power down` insertion and saved an invalid
+gzip archive. The later tar read failed with `EOFError`. Thus successful
+base64 decoding alone did not establish an intact archive. The original
+decoded archive and console are retained; removing only the exact insertion
+produced a separate archive whose full gzip checksum passed. Its README and
+325-row CSV retain the extraction error, recovery and independent watchdog
+notice. Extraction now checks the actual gzip payload before reading members;
+this catches the observed corruption and makes no execution claim by itself.
+
 ## Related lessons
 
 [Guest output attribution](guest-output-attribution.md), [report field quoting](report-field-quoting.md), [late futex waker](px1-futex-address-reuse.md), [unmapped futex waiter](px1-futex-unmap-registration.md), [early clock resolution](early-boot-timing-resolution.md).
