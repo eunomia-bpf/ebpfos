@@ -1,5 +1,11 @@
 # Final VMA close did not finish a pinned-file retry callback
 
+Final VMA disappearance does not finish an entered callback when the source drops its fault lock and retains a separate file reference. That pin keeps the file usable through sleep, without keeping the removed VMA usable. [Measured ownership distinction](../../experiments/proto/mapping-retry-fault/analysis.md).
+
+## What happened
+
+On 2026-10-10, [0c3634bc](https://github.com/eunomia-bpf/ebpfos/commit/0c3634bc) published the native control and CSV. The guest was Linux 7.1.8 #63 with four vCPUs/512 MiB, GCC 13.3.0/GNU ld 2.42 and a static C++17 client; no BPF compiler, verifier or replacement ran. [Exact identity](../../experiments/proto/mapping-retry-fault/analysis.md).
+
 The [native KVM prototype](../../experiments/proto/mapping-retry-fault/README.md)
 compares an original fault retaining mmap's read lock with one taking
 get_file before unlocking and sleeping. All 32 cases pass. In all sixteen
@@ -9,6 +15,8 @@ VMAs. The resumed callback validates original file state without touching
 the removed VMA, puts its pin and returns VM_FAULT_RETRY. All sixteen native
 get_user loads safely return EFAULT for the hole. Locked controls finish
 their original faults before close and read original magic.
+
+## Root cause
 
 The trap is using final VMA close as universal callback quiescence. Dropping
 the fault lock allows teardown to finish while original code still sleeps.
@@ -37,3 +45,19 @@ message and the unattributed long wake-to-resume interval. These are
 controlled fixture times, not latency bounds or pure munmap syscall costs.
 Writer/control files independently pin native code; no eBPF switch,
 migration or old-code reclamation ran. LS owns the index.
+
+## Options and trade-offs
+
+Keeping the read lock protects this VMA and makes teardown wait, preserving the locked control's source behavior at a delay dominated by its sleep. Pinning the file and dropping the lock permits teardown while retaining the entered callback's original endpoint; it requires saved state and retry rather than later VMA dereference. Treating last close as a universal join is cheaper but contradicts all sixteen retry cases. A proposed compiled restart must preserve those separate owners, lock transitions and caller retry semantics, at runtime/compiler effort; this native experiment implements no such transformation. Stock admission does not prove callback retirement, and the 10/40 ms gates provide no general latency bound. [Paths and limits](../../experiments/proto/mapping-retry-fault/analysis.md), [design Safety](../design.md).
+
+## Decision and rule location
+
+[Design Safety](../design.md) owns whole-call versions, quiescence and defined waits/restarts. The fixture preserves the source file-pin/retry protocol and joins both client threads before final allocation cleanup. Native code remains independently pinned; no old-code retirement or product rule is selected. [Actual cleanup](../../experiments/proto/mapping-retry-fault/analysis.md).
+
+## Notice it early
+
+Track which owner supplies each file reference, not only its count: both branches have one reference while one has a VMA and the other only a pin. Inspect what is saved before unlock and forbid later use of the destroyed VMA. Record callback, close, unmap and thread-return observations separately; a pre-return callback counter is no frame join. [Complete ownership snapshots](../../experiments/proto/mapping-retry-fault/measurements.csv).
+
+## Related lessons
+
+[Locked sleeping fault](px1-mapping-sleeping-fault.md), [retry re-finds a replacement](px1-mapping-retry-rebind.md), [running callback joins](px1-mapping-running-work.md), [switching proof scope](switching-proof-scope.md).
