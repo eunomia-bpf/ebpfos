@@ -1,16 +1,17 @@
 # A frozen compiler build omitted headers and flattened their paths
 
-SC's 2026-10-10 host control also reported invalid UTF-8/null bytes in
-`tools/lib/bpf/libbpf.h`, then aborted Clang. Afterward the physical header
-matched the pinned kernel commit; retry passed without a header change.
-The cause remains unresolved: this diagnostic establishes neither source
-corruption nor a verifier rejection. Failed and retry logs plus the header
-digest are in `results/sc-registration-pairs-20261010.tar.gz`;
-[analysis/CSV](../../experiments/sc-static-calls/REGISTRATION-PAIRS-20261010.md).
-
 A compiler snapshot must preserve both its committed dependencies and their relative directory layout. Headers left by a previous build can hide an incomplete snapshot or override the intended revision.
 
 ## What happened
+
+SC's 2026-10-10 [34b00807 host control](https://github.com/eunomia-bpf/ebpfos/commit/34b00807de487d19cadf1e92c2e9ab71965c60bf)
+also reported invalid UTF-8/null bytes in `tools/lib/bpf/libbpf.h`, then aborted
+Clang. Afterward the physical header matched the pinned kernel commit; retry
+passed without a header change. The cause remains unresolved: this diagnostic
+establishes neither source corruption nor a verifier rejection. Failed and
+retry logs plus the header digest are in
+`results/sc-registration-pairs-20261010.tar.gz`;
+[analysis/CSV](../../experiments/sc-static-calls/REGISTRATION-PAIRS-20261010.md).
 
 The whole [2026-10-06 snapshot report at e4ce6417](https://github.com/eunomia-bpf/ebpfos/blob/e4ce6417/experiments/p-planner/SNAPSHOT-HEADERS.md) records cold preparation missing `asm_string_store.h`; the inventory snapshot also missed `koperation_result.h`. Full preparation then failed because flattened `subprograms.h` could not resolve `../debug_linkage.h`. The repair copied committed headers with their directory layout, compiled C++ sources separately and supplied native metadata overrides their own frozen revision's headers. Cold and reused-directory controls included deliberately invalid flattened headers and an older revision removing an optional header. Eighteen plugins and two metadata tools then prepared successfully. Raw: `results/p-frontier-20261006.tar.gz`. Its 90,009 native comparisons were host diagnostics; no new KVM or admission gain was claimed.
 
