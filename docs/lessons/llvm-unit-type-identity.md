@@ -1,0 +1,25 @@
+# Separate LLVM identities falsely rejected equivalent unit types
+
+Identical named aggregate types parsed from different units can have different LLVM identities. Pointer identity between compiler objects is not a structural ABI or initializer comparison, and using it can reject valid separately compiled Linux definitions.
+
+## What happened
+
+On 2026-10-05 [3e191bc8](https://github.com/eunomia-bpf/ebpfos/commit/3e191bc8) repaired `component unit ABI mismatch: shared` for identical Clang `byval(struct payload)` signatures. The C++ linker compared complete IR shapes and ABI storage attributes before ordinary LLVM remapping. Twenty host result cases passed; changed field widths, packing and size still refused. One initial packing negative used three longs with no removable padding, so it did not actually change the ABI and was corrected. Raw: `results/lk-cpp-unit-types-20261005/`.
+
+[b0875f30](https://github.com/eunomia-bpf/ebpfos/commit/b0875f30) repaired the corresponding immutable-data refusal, `component unit data type mismatch`: equivalent named-struct constants referred to different LLVM instances of the same symbol. Constant mapping into the destination type/name space allowed ordinary linking to coalesce them, while changed values, GEP flags/indices, symbols and writable duplicates still refused. Twenty host cases passed; intermediate missing-PIC and invalid-initializer fixture failures remained recorded. Raw: `results/lk-cpp-unit-constants-20261005/`. The full [LK status](../history/toolchain-before-end-state/lk-native-routes/STATUS.md) records no fresh KVM run, admission or timing for either repair.
+
+## Root cause
+
+The reports identify distinct identified-struct/symbol instances across separately parsed units. Inference: implementation identity was tested where source structure and ABI meaning were needed.
+
+## Options and trade-offs
+
+Rejecting every distinct instance prevents mismerging but blocks legitimate source units. Comparing names or sizes alone accepts incompatible layouts. Structural ABI checks plus LLVM's type/constant mapping cost compiler work while retaining widths, packing, dimensions, calling conventions, extension and alignment. They do not recover pointees hidden by opaque pointers or establish BTF layout versions. Identical mutable initializers also do not justify merging independent Linux objects. Immutable coalescing can save code/data; actual performance and stock admission require separate measurement. This fits today's LLVM C++ linker and source-object identity requirements.
+
+## Decision and rule location
+
+The linker used structural checks and ordinary LLVM remapping rather than textual or ELF repairs. [Design Types and layouts and Loading and linking](../design.md) own type compatibility and source data identity; [AGENTS.md](../../AGENTS.md) owns the C++ compiler architecture.
+
+## Notice it early
+
+Parse equivalent Clang units separately and compare their emitted ABI and constants after remapping. Include genuinely changed padding, field widths, GEP indices and writable storage, checking that the negative fixture actually changes the intended property.
