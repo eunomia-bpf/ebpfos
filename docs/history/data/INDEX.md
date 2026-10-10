@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-10T05:11:19.153723+00:00. 2484 entries.
+Inventory updated 2026-10-10T05:11:21.451693+00:00. 2484 entries.
 
-Recorded raw storage: 65,575,575,552 allocated bytes (61.072 GiB). Freed by this lane: 9,857,802,240 allocated bytes (9.181 GiB).
+Recorded raw storage: 65,570,611,200 allocated bytes (61.067 GiB). Freed by this lane: 9,862,766,592 allocated bytes (9.185 GiB).
 
 One row per top-level results/ entry, oldest named run first. Dates come from names; mtime is used only when a name has no date. Archive mtime can be the compression date. Sizes use allocated bytes without following links; live sizes can change. The CSV also retains file bytes, mtime and committed reference candidates. A reference candidate is not yet a reviewed analysis. Blank analysis/extract cells mean pending review. WK data and link targets are excluded from cleanup. Raw younger than 24 hours is retained. Deleted rows remain in the inventory. CSV pages: [inventory.csv](inventory.csv).
 
@@ -863,8 +863,8 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | lk-scope-branches-20261005.tar.gz | 32,768 | 2026-10-05 | LK: lk-scope-branches-20261005 | [lk-scope-branches-20261005.tar.gz.md](../../../docs/history/data/lk-scope-branches-20261005.tar.gz.md) | [lk-scope-branches-20261005.tar.gz.001.csv](../../../docs/history/data/lk-scope-branches-20261005.tar.gz.001.csv) | deleted after analysis/extract push cd449da6 |
 | lk-sections-20261005.tar.gz | 5,840,896 | 2026-10-05 | LK: lk-sections-20261005 | [lk-sections-20261005.tar.gz.md](../../../docs/history/data/lk-sections-20261005.tar.gz.md) | [lk-sections-20261005.tar.gz.001.csv](../../../docs/history/data/lk-sections-20261005.tar.gz.001.csv) | deleted after analysis/extract push cd449da6 |
 | lk-shared-retained-20261005.tar.gz | 73,728 | 2026-10-05 | LK: lk-shared-retained-20261005 | [lk-shared-retained-20261005.tar.gz.md](../../../docs/history/data/lk-shared-retained-20261005.tar.gz.md) | [lk-shared-retained-20261005.tar.gz.001.csv](../../../docs/history/data/lk-shared-retained-20261005.tar.gz.001.csv) | retained archive (further review retained) |
-| lk-typed-export-20261005.tar.gz | 4,665,344 | 2026-10-05 | LK: lk-typed-export-20261005 | [lk-typed-export-20261005.tar.gz.md](../../../docs/history/data/lk-typed-export-20261005.tar.gz.md) | [lk-typed-export-20261005.tar.gz.001.csv](../../../docs/history/data/lk-typed-export-20261005.tar.gz.001.csv) | retained archive |
-| lk-unified-subprograms-20261005.tar.gz | 299,008 | 2026-10-05 | LK: lk-unified-subprograms-20261005 | [lk-unified-subprograms-20261005.tar.gz.md](../../../docs/history/data/lk-unified-subprograms-20261005.tar.gz.md) | [lk-unified-subprograms-20261005.tar.gz.001.csv](../../../docs/history/data/lk-unified-subprograms-20261005.tar.gz.001.csv) | retained archive |
+| lk-typed-export-20261005.tar.gz | 4,665,344 | 2026-10-05 | LK: lk-typed-export-20261005 | [lk-typed-export-20261005.tar.gz.md](../../../docs/history/data/lk-typed-export-20261005.tar.gz.md) | [lk-typed-export-20261005.tar.gz.001.csv](../../../docs/history/data/lk-typed-export-20261005.tar.gz.001.csv) | deleted after analysis/extract push cd449da6 |
+| lk-unified-subprograms-20261005.tar.gz | 299,008 | 2026-10-05 | LK: lk-unified-subprograms-20261005 | [lk-unified-subprograms-20261005.tar.gz.md](../../../docs/history/data/lk-unified-subprograms-20261005.tar.gz.md) | [lk-unified-subprograms-20261005.tar.gz.001.csv](../../../docs/history/data/lk-unified-subprograms-20261005.tar.gz.001.csv) | deleted after analysis/extract push cd449da6 |
 | lk-unit-pointees-20261005.tar.gz | 28,672 | 2026-10-05 | LK: lk-unit-pointees-20261005 | [lk-unit-pointees-20261005.tar.gz.md](../../../docs/history/data/lk-unit-pointees-20261005.tar.gz.md) | [lk-unit-pointees-20261005.tar.gz.001.csv](../../../docs/history/data/lk-unit-pointees-20261005.tar.gz.001.csv) | retained archive (further review retained) |
 | m2-array-pin-round-20261005.tar.gz | 22,188,032 | 2026-10-05 | M2: m2-array-pin-round-20261005 |  |  | retained archive |
 | m2-composed-address-entry-20261005.tar.gz | 24,576 | 2026-10-05 | M2: m2-composed-address-entry-20261005 |  |  | retained archive |
