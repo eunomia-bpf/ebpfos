@@ -396,6 +396,10 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
     from reachability import Reachability
     reach = Reachability(graph)
     out = build/'loads'; out.mkdir(exist_ok=True)
+    outcomes = None
+    if CACHE is not None:
+        from preparation_results import PreparationResults
+        outcomes = PreparationResults(sys.modules[__name__], build)
     def assemble(index):
         row = rows[index]
         if not row['compiled']:
@@ -417,12 +421,28 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             unit_object = folder/'unit.o'
             unit_object.write_bytes(gzip.decompress((run/'objects'/f'{index}.o.gz').read_bytes()))
             standalone = not subprocess.check_output(['llvm-nm-18', '--undefined-only', unit_object], text=True).strip()
+        source_bytes = None
+        preparation_key = None
+        if outcomes is not None:
+            from cache import content
+            if standalone:
+                source_bytes = gzip.decompress((run/'units'/f'{index}.bc.gz').read_bytes())
+                input_hash = content(source_bytes)
+            else:
+                input_hash = CACHE.file(prepared)
+            preparation_key = outcomes.identity(input_hash, row['function'], members, standalone)
+            if outcomes.restore(preparation_key, index, run):
+                row.update(verification='ready', preparation_cached=True,
+                           preparation_cache_key=preparation_key)
+                shutil.rmtree(folder)
+                return
         if standalone:
             # Use the real compiled leaf, or retain ordinary unresolved symbols
             # for open graphs. Libbpf's actual link rejection is measured in
             # KVM, never relabeled as a stock-verifier rejection or replaced by
             # a generated callee.
-            (folder/'source.bc').write_bytes(gzip.decompress((run/'units'/f'{index}.bc.gz').read_bytes()))
+            (folder/'source.bc').write_bytes(source_bytes if source_bytes is not None else
+                gzip.decompress((run/'units'/f'{index}.bc.gz').read_bytes()))
             rc, text = 0, ''
         else:
             rc, text = cached_command('link/source',
@@ -448,8 +468,12 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
                 if rc: obj = None
             else: stage, text, obj = lower(build, folder/'driver.bc', folder, logs)
             if obj:
-                packed(run/'load-objects'/f'{index}.o.gz', obj.read_bytes())
+                object_bytes = obj.read_bytes()
+                packed(run/'load-objects'/f'{index}.o.gz', object_bytes)
                 row['verification'] = 'ready'
+                if outcomes is not None:
+                    outcomes.save(preparation_key, object_bytes,
+                                  {path.name:path.read_bytes() for path in logs.glob('*.gz')})
             else: row.update(verification='link_failure', verifier_class='linked_'+stage, verifier_message=message(text))
         shutil.rmtree(folder)
     with ThreadPoolExecutor(max_workers=jobs) as pool:

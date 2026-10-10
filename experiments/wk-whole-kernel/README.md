@@ -57,6 +57,14 @@ Load preparation shares immutable source closures among mutually recursive
 functions. It retains every source member, unavailable callee and indirect
 edge, while avoiding repeated walks through the same recursive group. It
 does not change the independently compiled bodies or stock-load keys.
+Finished load preparations can restore the complete ELF and original stage
+logs directly, skipping intermediate bitcode restoration. Direct-unit keys
+include the actual typed IR, driver, BTF and backend; image-link keys also
+include the selected members, source image, linker and reached lowering
+pipeline. Missing/damaged outputs fall back to stage caches. Source dependency
+reporting is recomputed before reuse; admission still requires the separate
+exact-object stock verdict. [Host comparison](../../docs/history/wk-runs/wk-20261010T073245Z-terminal-preparation.md)
+records the measured unchanged scope.
 The image linker also reads only selected bitcode bodies, with eager metadata
 for source prototypes. [Reader comparison](../../docs/history/wk-runs/wk-20261010T073245Z-lazy-link-input.md)
 records exact eager/lazy output equality and scoped host preparation timings;

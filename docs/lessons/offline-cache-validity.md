@@ -71,6 +71,23 @@ The 2026-10-10 [6e34a786](https://github.com/eunomia-bpf/ebpfos/commit/6e34a786)
 
 ## Notice it early
 
+The October 10 [terminal preparation comparison](../history/wk-runs/wk-20261010T073245Z-terminal-preparation.md)
+removes intermediate bitcode restoration after a complete load object is
+already cached. For the same 384 unchanged objects (128 image links, 128
+closed direct units and 128 open direct units), stage reuse takes 19.331686s
+and terminal reuse takes 2.589620s with six workers. Selection/import takes
+3.612958s separately. All complete BPF ELFs and dependency rows match;
+an independent saved-output audit also matches all 1,536 original stage logs.
+The adjacent CSV and compressed raw under
+`results/wk-20261010T073245Z/terminal-preparation-reuse/` retain each selected
+object, operation and clock. All 104 host tests pass, covering relevant source,
+callee, prototype, storage, binary, BTF, pass and route invalidation plus
+damaged/missing outputs. Graph reporting and closed-leaf symbol inspection
+remain live; this caches host preparation, never admission or runtime code.
+No compiler stage or KVM call runs in the control. The full watcher retains
+its earlier orchestration until its next reload, and post-fix changed-rule
+full latency remains unmeasured.
+
 The October 10 [lazy image-reader control](../history/wk-runs/wk-20261010T073245Z-lazy-link-input.md)
 found another preparation cost: every missed closed-source link eagerly
 deserialized the whole 135 MB prepared image. LLVM's lazy bitcode reader
