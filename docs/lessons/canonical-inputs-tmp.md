@@ -8,11 +8,15 @@ The 2026-10-03 [pre-cut round record](../history/m2-busybox-set-rounds-before-cl
 
 The October 4 e35a684a conditional fault-load report had completed all 999 compilation rows but only 200 of the 261 object loads: 68 admitted in those two four-vCPU KVM batches. Its exact matching image and linked IR were deleted from `/tmp/p-atomicxor8-20261003/` before the final 61 loads; available images had different hashes, so the full verifier total remained unknown. The later 0679b774 report records recovery of the exact image and completion of the remaining batch, leaving both sides at 261 compiled/94 admitted. One split console PASS was retried alone and admitted with `LOAD_RESULT 0`. Raw: `results/u-sections-20261003/canonical-conditional/`, including `guests/4/guest.log`. This review did not repeat those loads. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
 
+At 05:27 UTC on October 4, [the whole October 4 V checkpoint](https://github.com/eunomia-bpf/ebpfos/blob/b320bebdbed3a90b1c17bffca1c45127127d3ceb/experiments/v-verifier/STATUS.md) records another consumer interruption: V started its corrected full run with the committed machine pass, but shared /tmp/p-atomicxor8-20261003/ IR and image disappeared before the splitter could read the IR. results/v-native-initializer-999-20261003/inventory.log records failed setup, with no guest result. The six standard dead-entry retry admissions were not rerun for that rule. The last completed combined count stayed 260 BPF objects/101 stock admissions and four previously measured composed functions; those counts did not measure this interrupted attempt.
+
 ## Root cause
 
 Inference: disposable directories were treated as durable experiment inputs. Rebuilding could produce a different configured artifact and could not recover the exact old measurement.
 
 The incomplete report directly identifies deletion of the exact image and IR before the consumer finished; it does not establish who deleted them or why. A different available image could not supply the outstanding same-image result. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
+
+The report identifies disappearance before source splitting, rather than a compiler-rule or verifier rejection. It supplies no cleanup command, responsible process or successful matching rerun in that checkpoint. Inference: another lane consuming the same temporary pin made its lifetime a shared dependency. [the whole October 4 V checkpoint](https://github.com/eunomia-bpf/ebpfos/blob/b320bebdbed3a90b1c17bffca1c45127127d3ceb/experiments/v-verifier/STATUS.md).
 
 ## Options and trade-offs
 
@@ -20,17 +24,23 @@ Temporary files are cheap and appropriate for disposable derived IR. Copying all
 
 Keeping one durable canonical input in place prevents this dependency loss without per-run copies. Recovering the identical image allowed the historical remaining loads to finish; loading a different image would create a new baseline. Retaining only the partial table is honest when recovery is impossible, but it leaves the full metric unknown. Storage and orchestration effort protect source/configuration comparability under unchanged stock checks; no runtime speed or compiled Linux execution follows from completing synthetic load probes. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
 
+Continuing with another image or rebuilding different IR could provide a new diagnostic but would lose the old comparison. A durable canonical pin reused in place protects fidelity and unchanged-stock comparability at storage-management effort; per-run copies would waste the shared disk. Retaining the failed setup and the last completed metric costs little and prevents promotion of an unexecuted rule. Neither this interruption nor its reporting establishes Linux execution or runtime performance. [the whole October 4 V checkpoint](https://github.com/eunomia-bpf/ebpfos/blob/b320bebdbed3a90b1c17bffca1c45127127d3ceb/experiments/v-verifier/STATUS.md); [current input policy](../implementation.md).
+
 ## Decision and rule location
 
 [Implementation disk/input policy](../implementation.md) forbids canonical copies; [WK protocol](../history/2026-10-10-wk-whole-kernel-rounds.md) reads persistent pins and stores derived results compressed.
 
 The earlier report withheld its full count; the later report separately recorded recovery and completed loads. [AGENTS.md](../../AGENTS.md) owns shared inputs and honest execution evidence, and [Design Measurement](../design.md) owns matching-source comparisons. The observed interruption was resolved in this run, without retroactively describing the partial snapshot as complete. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
 
+The checkpoint retained its setup failure, stated that the six retry cases were not rerun and kept the prior completed baseline separate. [the whole October 4 V checkpoint](https://github.com/eunomia-bpf/ebpfos/blob/b320bebdbed3a90b1c17bffca1c45127127d3ceb/experiments/v-verifier/STATUS.md). [AGENTS.md](../../AGENTS.md) requires actual execution evidence; [Implementation](../implementation.md) owns persistent shared inputs without canonical copies. This checkpoint does not establish recovery of the missing old IR.
+
 ## Notice it early
 
 Check durability of original IR, BTF, image and trace before a long run. If an exact input is lost, preserve partial evidence and withhold comparable rerun claims.
 
 Track the last consumer of an image and IR before retiring temporary storage. When a batch loses an input, retain its exact completed rows and the pending denominator; complete the old comparison only with the recovered input. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
+
+Check that the exact shared pin survives through every dependent splitter, compiler and guest consumer. A setup log ending before IR read must remain a preparation failure, even if earlier runs already published admission counts. [the whole October 4 V checkpoint](https://github.com/eunomia-bpf/ebpfos/blob/b320bebdbed3a90b1c17bffca1c45127127d3ceb/experiments/v-verifier/STATUS.md).
 
 ## Related lessons
 

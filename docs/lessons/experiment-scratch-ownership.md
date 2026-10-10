@@ -1,6 +1,6 @@
-# Reused guest files lived inside another round's cleanup directory
+# Reused artifacts outlived their producer's cleanup directory
 
-Reusing a completed compiler batch saved disk and avoided rebuilding canonical inputs, but placed the new guest's files under the source round's directory. Retiring that source round also deleted the dependent run's initramfs and scratch.
+Reusing a completed compiler batch saved disk and avoided rebuilding canonical inputs, but the dependent run still needed its selected objects and newly generated guest files. Retiring the producer's directory could remove those inputs or nested scratch before their consumers finished.
 
 ## What happened
 
@@ -8,18 +8,28 @@ On 2026-10-06 [8808b4da](https://github.com/eunomia-bpf/ebpfos/commit/8808b4da) 
 
 The October 5 [V parameter-graph report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/BTF-PARAMETER-GRAPHS.md) records a second lifetime consequence: the baseline full objects were removed by their owner after the 73-object focused comparison. The full candidate’s executable byte identity could therefore not be claimed. Native cut inputs and the ABI dictionary had been captured before cleanup; the raw `results/v-btf-parameter-20261005.tar.xz` retains both focused sets, the full candidate and 857 actual load records. There is no assertion that a running guest failed from this deletion. Keeping a compressed small control object set until comparison is complete enables exact attribution without copying canonical inputs; reconstructing it later may introduce recipe variability. Coordinating the lifetime of inputs being reused is more precise than retaining every output forever. Check which comparison still needs each artifact before its owner retires it, and label any lost control honestly under [AGENTS.md](../../AGENTS.md).
 
+On October 4 at 11:57 UTC, [the whole interrupted selected-load record](https://github.com/eunomia-bpf/ebpfos/blob/2f0c27d4d13af7e0e76e8b78315ff4794efaf651/experiments/v-verifier/STATUS.md) recorded a full reload of V's earlier 175-admission selection after map normalization. Its first five 100-object guest batches completed, then frozen bindings referred to the removed canonical-provider/objects/12370.o. Raw: results/v-cut-forms-20261004/map-export-selected-load/. The earlier 175 was explicitly not a measured post-export full-cohort result. The separate 174-admission map-export load was subsequently invalidated for wrong map binding in [the later invalid-map correction](https://github.com/eunomia-bpf/ebpfos/blob/a4c6a24da6c1f595e26c91d494cac8c3f1d87a7e/experiments/v-verifier/STATUS.md); neither table fills the missing portion of this reload. This is deletion of a derived selected object needed by a consumer, distinct from disappearance of canonical IR or an image.
+
 ## Root cause
 
 Directory nesting implicitly assigned cleanup ownership to the source lane. Reusing immutable objects and images did not imply that another lane should own or delete newly produced guest files.
+
+The selected object's path no longer existed while its frozen bindings still referenced it. The record does not identify the removing command or actor. Inference: retaining a binding table without retaining its consumed object set left the dependent reload unable to finish. [the whole interrupted selected-load record](https://github.com/eunomia-bpf/ebpfos/blob/2f0c27d4d13af7e0e76e8b78315ff4794efaf651/experiments/v-verifier/STATUS.md).
 
 ## Options and trade-offs
 
 Copying the full source variant would isolate cleanup but wastes the shared disk and violates today's no-copy instruction. Keeping every completed variant forever retains dependencies but consumes capacity. Reusing canonical inputs in place while putting newly generated scratch under the consuming run's ownership avoids those copies and limits cleanup to owned outputs; retained large inputs still need coordinated lifetimes. This is orchestration work, with no Linux behavior or stock-verifier change. The paired replay had zero compiled/admitted/bound gain; different roots being exercised was workload variation, not evidence that moving files improved code performance.
 
+Keeping only frozen paths saves space but cannot support a later load once their objects are removed. Retaining the needed derived objects until their last comparison/load, with compressed completed raw outputs, costs bounded storage and coordination while avoiding copies of canonical IR, BTF or images. Rebuilding may produce a different object; using another selection combines experiments and cannot complete the pending result. The partial batches remain real stock observations but supply neither complete-cohort admission, faithful Linux composition nor a performance gain. [the whole interrupted selected-load record](https://github.com/eunomia-bpf/ebpfos/blob/2f0c27d4d13af7e0e76e8b78315ff4794efaf651/experiments/v-verifier/STATUS.md); [AGENTS.md evidence and shared-checkout rules](../../AGENTS.md).
+
 ## Decision and rule location
 
 The historical reuse driver separated scratch from source cleanup. [AGENTS.md](../../AGENTS.md) owns preservation of concurrent work and honest execution evidence. The current task's no-copy/compression constraint governs storage; [Design measurement](../design.md) keeps admission and execution distinct. The observed nesting defect is **fixed** in the historical recipe; that native-route driver is now retired.
 
+The historical record withheld the post-export full-cohort claim and retained the partial reload separately. [the whole interrupted selected-load record](https://github.com/eunomia-bpf/ebpfos/blob/2f0c27d4d13af7e0e76e8b78315ff4794efaf651/experiments/v-verifier/STATUS.md). [AGENTS.md](../../AGENTS.md) now requires analysis and small committed data before deleting raw evidence; derived input lifetimes also need to cover actual consumers. The later invalid-map correction was a separate semantic problem, documented in [the relocation lesson](map-section-relocations.md), rather than recovery of this absent object.
+
 ## Notice it early
 
 List each directory's producer, users and cleanup owner before a reuse run. Test source cleanup against a small synthetic guest artifact. Retain compressed raw logs independently of disposable compiler scratch, without copying canonical IR, BTF or images.
+
+Before retiring a producer directory, check active selected-object bindings as well as newly generated guest scratch. Record which batches completed and which object was missing; keep pending loads and invalid-object diagnostics separate from verifier rejections. [the whole interrupted selected-load record](https://github.com/eunomia-bpf/ebpfos/blob/2f0c27d4d13af7e0e76e8b78315ff4794efaf651/experiments/v-verifier/STATUS.md).
