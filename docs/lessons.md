@@ -900,7 +900,6 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 ## Measurement
 
 - [Differential request words were mislabeled as call arguments](lessons/differential-request-words-versus-call-arguments.md) — An extract shifted names across transport words and omitted caller masks, misdescribing the domain of a matching four-argument comparison.
-- [Argument-order cycles vary despite equal verifier work](lessons/px2-argument-order-cycles-vary-with-work.md) — Equal stock counters and frames accompanied cycle differences whose signs changed with work and step size.
 - [Reversing timing windows did not select an argument order](lessons/px2-window-reversal-does-not-select-argument-order.md) — Fixed-code window reversal retained some signs that opposed the preceding guest, without isolating a cause or selecting a universal layout.
 - [Repeated loads changed the argument-order cost](lessons/px2-repeated-loads-change-argument-cost.md) — Equal ELF bytes, stock counters and JIT sizes accompanied different placed code and argument rankings across resident loads.
 - [Shared data did not remove load-dependent argument costs](lessons/px2-shared-data-does-not-remove-load-variation.md) — A shared map kept repeated recurrence code identical while argument rankings still varied, without isolating one CPU cause.
@@ -1128,7 +1127,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Disabled timing probes still executed branch conditions](lessons/disabled-probe-branches.md) — Disabled static keys did not become NOPs in the configured image.
 - [Four CPU workers did not necessarily execute concurrently](lessons/concurrent-worker-overlap.md) — Launch coordination and replacement loops need actual overlap evidence; the July kernel fixture could pass after its updates.
 - [Dividing a wrapped checksum lost the function’s return bits](lessons/wrapped-checksum-return-oracle.md) — A modular sum could not recover an arbitrary full-width return by division.
-- [Resident copies of one BPF object reversed the timing comparison](lessons/px2-resident-jit-timing-spread.md) — Narrow timing spreads within each unchanged code copy missed a larger variation between loaded copies.
+- [Equal code and verifier work do not select a timing winner](lessons/px2-resident-jit-timing-spread.md) — Workload, loaded-copy and timing-order controls preserve contradictory rankings without establishing a universal argument layout or isolated CPU cause.
 - [Experiment caches had to retain the actual stock evidence](lessons/offline-cache-validity.md) — Unchanged source labels were insufficient for safe verdict reuse.
 - [A frozen compiler replay rebuilt a live generated input](lessons/frozen-replay-used-live-assembly-catalog.md) — An unchanged canonical identity and one changed plugin still produced eleven extra helpers through the live catalog; the replay now restores its baseline derived input.
 - [Unchanged cached outputs were repeatedly recompressed](lessons/cached-log-recompression.md) — Reuse of validated compressed records reduces host packaging work, with restore storage costs and downstream-reader costs measured separately from full runs.

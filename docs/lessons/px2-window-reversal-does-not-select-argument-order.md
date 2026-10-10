@@ -20,7 +20,7 @@ For the cheap hot-0 forward walk, last-minus-first BPF medians are
 +9.4/+766.3/−368.0 in forward windows and −104.1/+729.1/−348.0 in reversed
 windows. The size-4 and size-16 signs survive reversal, with both middle halves
 wholly positive and negative respectively. Yet those signs oppose the
-[preceding guest](px2-argument-order-cycles-vary-with-work.md), despite twelve
+[preceding guest](px2-resident-jit-timing-spread.md#px2-argument-order-cycles-vary-with-work), despite twelve
 matching admission/code/check tables. Some JIT addresses, the harness and
 measurement history changed between guests; the cause is not isolated.
 

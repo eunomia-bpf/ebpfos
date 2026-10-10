@@ -53,7 +53,7 @@ console insertion. The existing [build-warning lesson](../lessons/kbuild-mislead
 already owns that recurrence; it gets no duplicate file.
 
 Completed [argument-swap work](../lessons/px2-argument-swap-keeps-private-step-work.md)
-and [argument-order cycle](../lessons/px2-argument-order-cycles-vary-with-work.md)
+and [argument-order cycle](../lessons/px2-resident-jit-timing-spread.md#px2-argument-order-cycles-vary-with-work)
 files retain physical signatures, code, frames, matching stock counters and
 workload-dependent cycle signs. Equal counters predict neither equal paths
 nor execution cost. Forty-visit failed prefixes are not eventual-work

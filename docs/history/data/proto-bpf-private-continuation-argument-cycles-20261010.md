@@ -8,7 +8,7 @@ The [complete timing samples](proto-bpf-private-continuation-argument-cycles-202
 
 The [timing distributions](proto-bpf-private-continuation-argument-cycles-20261010.timings.csv), [paired argument-order differences](proto-bpf-private-continuation-argument-cycles-20261010.paired-cycles.csv) and [native gaps](proto-bpf-private-continuation-argument-cycles-20261010.native-gap.csv) show workload- and step-dependent signs. Cheap BPF/native gaps stay positive in their middle halves; heavy workloads include both signs and overlaps with zero. Same-kind controls cancel within paired differences; separate-kind controls and uncontrolled code placement/host activity prevent isolating a register, spill, predictor or call cost.
 
-Current assessment: the [producer report](../../../experiments/proto/bpf-private-continuation-argument-cycles/README.md) and [timing lesson](../../lessons/px2-argument-order-cycles-vary-with-work.md) support measuring execution as well as admission. There is no universal order or native/BPF ratio, Linux volatile-history proof, fault/concurrency/lock/IRQ/RCU guarantee, product rule or WK gain.
+Current assessment: the [producer report](../../../experiments/proto/bpf-private-continuation-argument-cycles/README.md) and [timing lesson](../../lessons/px2-resident-jit-timing-spread.md#px2-argument-order-cycles-vary-with-work) support measuring execution as well as admission. There is no universal order or native/BPF ratio, Linux volatile-history proof, fault/concurrency/lock/IRQ/RCU guarantee, product rule or WK gain.
 
 Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
