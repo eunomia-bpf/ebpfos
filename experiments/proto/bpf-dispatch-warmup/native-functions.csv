@@ -1,0 +1,10 @@
+name,address,bytes,direct_calls,conditional_branches,indirect_jumps,pushes,pops
+guard_inline_entry,4223312,221,8,9,0,3,3
+inline_rec0,4219856,425,0,7,0,0,0
+inline_rec1,4220288,425,0,7,0,0,0
+inline_rec2,4220720,425,0,7,0,0,0
+inline_rec3,4221152,425,0,7,0,0,0
+inline_rec4,4221584,425,0,7,0,0,0
+inline_rec5,4222016,425,0,7,0,0,0
+inline_rec6,4222448,425,0,7,0,0,0
+inline_rec7,4222880,425,0,7,0,0,0

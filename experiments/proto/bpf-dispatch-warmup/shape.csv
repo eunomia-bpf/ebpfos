@@ -1,0 +1,7 @@
+entry,elf_instructions,elf_slots,elf_conditional_branches,elf_direct_calls,elf_call_order,jit_conditional_branches,jit_near_conditional_branches,jit_direct_calls,jit_pushes,jit_pops,jit_leave
+tree_inline,42,44,9,8,inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2,9,2,8,3,2,1
+guard_inline,42,44,9,8,inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2,9,2,8,3,2,1
+hint_inline,42,44,9,8,inline_rec0;inline_rec3;inline_rec5;inline_rec7;inline_rec1;inline_rec2;inline_rec4;inline_rec6,9,1,8,3,2,1
+tree_shared,42,44,9,8,shared_rec6;shared_rec1;shared_rec5;shared_rec3;shared_rec7;shared_rec0;shared_rec4;shared_rec2,9,2,8,3,2,1
+guard_shared,42,44,9,8,shared_rec6;shared_rec1;shared_rec5;shared_rec3;shared_rec7;shared_rec0;shared_rec4;shared_rec2,9,2,8,3,2,1
+hint_shared,42,44,9,8,shared_rec0;shared_rec3;shared_rec5;shared_rec7;shared_rec1;shared_rec2;shared_rec4;shared_rec6,9,1,8,3,2,1

@@ -1,0 +1,7 @@
+entry,dispatch,style,switches,profile_weights
+tree_inline_entry,tree,inline,1,
+guard_inline_entry,guard,inline,1,
+hint_inline_entry,hint,inline,1,"i32 58720256, i32 -469762048, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256"
+tree_shared_entry,tree,shared,1,
+guard_shared_entry,guard,shared,1,
+hint_shared_entry,hint,shared,1,"i32 58720256, i32 -469762048, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256"
