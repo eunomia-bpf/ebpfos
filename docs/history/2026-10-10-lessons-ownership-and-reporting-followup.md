@@ -1,5 +1,7 @@
 # Ownership and reporting lessons, 2026-10-10
 
+The [small CSV extract](2026-10-10-lessons-ownership-and-reporting-followup.csv) records retained check counts from `results/lessons-ownership-review-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by AGENTS.md; it changes no earlier scope or execution claim. The compressed raw log and source inventory remain retained.
+
 This continues [the registration/storage review](2026-10-10-lessons-registration-and-storage-followup.md) from `92a1b225` through source [aed5879e4ae13df4af505af0f75903d07ce84582](https://github.com/eunomia-bpf/ebpfos/commit/aed5879e4ae13df4af505af0f75903d07ce84582). H1 owns [history through September](before-2026-10-problems.md), H2 owns [October 1–6](2026-10-01-to-06-problems.md), and LS owns this continuation of [October 6–10](2026-10-06-to-now-problems.md) and the shared index. Later source findings are outside this fixed review; their index entries remain preserved.
 
 ## Review performed

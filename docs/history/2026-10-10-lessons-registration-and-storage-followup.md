@@ -1,5 +1,7 @@
 # Registration, storage and proof lessons, 2026-10-10
 
+The [small CSV extract](2026-10-10-lessons-registration-and-storage-followup.csv) records retained check counts from `results/lessons-registration-review-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by AGENTS.md; it changes no earlier scope or execution claim. The compressed raw log and source inventory remain retained.
+
 This continues [the entry/proof review](2026-10-10-lessons-entry-and-proof-followup.md)
 from `051ba581` through
 [92a1b225a69df47f34a18c7cfe9fd1e436329d6f](https://github.com/eunomia-bpf/ebpfos/commit/92a1b225a69df47f34a18c7cfe9fd1e436329d6f).
