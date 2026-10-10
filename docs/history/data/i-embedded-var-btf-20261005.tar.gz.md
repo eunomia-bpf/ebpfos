@@ -1,54 +1,17 @@
-# i-embedded-var-btf-20261005.tar.gz
+# Embedded global-variable BTF and unchanged-object control
 
-Recorded 2026-10-10 from `results/i-embedded-var-btf-20261005.tar.gz`. Run date 2026-10-05 (name); lane I; stored allocation 6,721,536 bytes.
+Recorded from `results/i-embedded-var-btf-20261005.tar.gz`. Historical lane I uses the full-LTO native variable-debug pass and patched pahole v1.31 to build matching Linux `6dffecb30` metadata, then boots the image with M2's native trace/inventory tools. Clang/LLVM and LLD are 18.1.3; saved commands enable four-vCPU KVM. Canonical image, IR and BTF remain referenced in place under `20261005-6dff-i-globals`. The [measured scope](i-embedded-var-btf-20261005.tar.gz.measured-scope.csv) separates metadata replay, native tracing, unchanged-object loads and copied earlier R execution.
 
-The existing committed analysis describes the experiment and its inputs:
+The [metadata extract](i-embedded-var-btf-20261005.tar.gz.metadata.csv) preserves successful detached stock BTF loading and distinct native/resolved/embedded inventories. The bad private-image control has overlapping DATASEC placements, including duplicate `init_uts_ns`; its failure is consistent with the [skipped-patch lesson](../../lessons/patch-ignored-source-snapshot.md), rather than evidence against the linked scalar metadata pass. Native replay reports equal text and symbols. A valid BTF storage inventory does not establish admitted provider access.
 
-From [docs/history/toolchain-before-end-state/i-indirect-metadata/GLOBAL-VAR-BTF.md](../../../docs/history/toolchain-before-end-state/i-indirect-metadata/GLOBAL-VAR-BTF.md):
+The [paired stock tables](i-embedded-var-btf-20261005.tar.gz.stock-loads.csv) and [changed diagnostics](i-embedded-var-btf-20261005.tar.gz.control-delta.csv) show that unchanged old objects pass previously missing `jiffies`/`phys_base` lookup and then reject on read-only access, operation permission or a later store. The admitted set stays unchanged. No binding or source-matching execution occurs in this control; embedded operation IDs belong to the old image. The [guest observations](i-embedded-var-btf-20261005.tar.gz.guest-scope.csv) retain the failed #16, corrected #18 and separate earlier R #1 guest identities.
 
-> Raw controls, commands, guest evidence, matching-input manifest and candidate
-> inventories: **`results/i-embedded-var-btf-20261005.tar.gz`**. Large images/IR
-> remain only in the cited canonical directory; own completed builds/guests are
-> retired after archival. Six host regressions pass; product Python/regex added
-> or restored **0 / 0**. Candidate inventory for the new 997 roots is **216 sites /
-> 140 roots, min 0 / median 15 / max 807**, 15 static / 96 ops / 105 type.
+The copied c775 R results remain historical [per-function outcomes](i-embedded-var-btf-20261005.tar.gz.compiled-outcomes.csv), [composition outcomes](i-embedded-var-btf-20261005.tar.gz.composed-outcomes.csv) and [provider calls](i-embedded-var-btf-20261005.tar.gz.provider-calls.csv). Uncalled providers and the signal provider's native fallback are excluded from clean running. Its [variable-name coverage](i-embedded-var-btf-20261005.tar.gz.variable-coverage.csv) describes names available in the new BTF, not a newly executed R cohort. The new native [trace cohort](i-embedded-var-btf-20261005.tar.gz.trace-cohort.csv) is another input set, not compiled execution.
 
-Recorded command/input/tool observations:
+The [named symbol extract](i-embedded-var-btf-20261005.tar.gz.native-symbols-01.csv) begins the complete paginated symbol/address table; all pages are linked in the index. The headerless input is symbol then hexadecimal native address, as recorded by the pin manifest and copied from `--native-addresses` by [repin-cohort.py](../../../experiments/m2-busybox-set/repin-cohort.py). These image-local addresses describe the old native image and confer no current pointer authority. The [headerless-table lesson](../../lessons/headerless-result-tables.md) applies.
 
-- `i-embedded-var-btf-20261005/control/guest-wire.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #18 SMP PREEMPT Mon Oct  5 16:19:58 UTC 2026
-- `i-embedded-var-btf-20261005/control/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #18 SMP PREEMPT Mon Oct  5 16:19:58 UTC 2026
-- `i-embedded-var-btf-20261005/control-inputs/invalid-features-guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #16 SMP PREEMPT Mon Oct  5 15:49:51 UTC 2026
+Current assessment: the compiler/encoder repair clears lookup barriers without increasing paired admission or running coverage. The [producer report](../toolchain-before-end-state/i-indirect-metadata/GLOBAL-VAR-BTF.md#booted-image-and-m2r-input-handoff) remains accurate within that scope. Later fresh-image trials in the same report resolve additional storage cases but do not turn this unchanged-object diagnostic into composition. Native imports and coexistence are retired by today's architecture; this run establishes no current WK gain or eBPF kernel boot.
 
-Observed results (source statements, including failed attempts):
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
 
-- `i-embedded-var-btf-20261005/boot/build.log`: Ignoring variable '__TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
-- `i-embedded-var-btf-20261005/boot/build.log`: Ignoring variable 'TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
-- `i-embedded-var-btf-20261005/archive-files.sha256.json`: pin/btf-kind-counts.json=2df5f541a02337b78988ef3c4b7cdecd6dd87236093600bee47e80c60fe2b280
-- `i-embedded-var-btf-20261005/boot/build.log`: CC      kernel/panic.o
-- `i-embedded-var-btf-20261005/trace/console.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-- `i-embedded-var-btf-20261005.tar.gz:artifact-counts`: regular_files=107
-- `i-embedded-var-btf-20261005.tar.gz:artifact-counts`: member_bytes=42618811
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 107 regular files and read 95 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- i-embedded-var-btf-20261005/pin/native-symbols.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [i-embedded-var-btf-20261005.tar.gz.001.csv](i-embedded-var-btf-20261005.tar.gz.001.csv), [i-embedded-var-btf-20261005.tar.gz.002.csv](i-embedded-var-btf-20261005.tar.gz.002.csv), [i-embedded-var-btf-20261005.tar.gz.003.csv](i-embedded-var-btf-20261005.tar.gz.003.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

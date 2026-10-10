@@ -1,0 +1,1034 @@
+source,source_line,function,accepted,failure,diagnostic_kind,detail
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,2,__accumulate_pelt_segments,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,3,__anon_vma_interval_tree_augment_rotate,0,typed_container_offset,verifier,access beyond struct rb_node at off 24 size 8
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,4,__d_instantiate,0,other_verifier_or_interleaved,verifier,56: (6b) *(u16 *)(r1 +2) = r2
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,5,__d_lookup_unhash,0,koperation_permission,verifier,kfunc btf_id 33740 is not registered as a KOperation
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,6,__file_ref_put,0,other_verifier_or_interleaved,verifier,"12: (db) r0 = atomic64_cmpxchg((u64 *)(r1 +0), r0, r2)"
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,7,__hrtimer_get_next_event,0,typed_container_offset,verifier,"R4 is ptr_hrtimer_cpu_base invalid variable offset: off=120, var_off=(0x100; 0x40)"
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,8,__hrtimer_setup,0,other_verifier_or_interleaved,verifier,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,9,__lookup_mnt,0,pointer_integer_operation,verifier,R3 pointer arithmetic with >>= operator prohibited
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,10,__mod_zone_page_state,0,koperation_permission,verifier,kfunc btf_id 33733 is not registered as a KOperation
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,11,__ns_ref_active_get,0,other_verifier_or_interleaved,verifier,"14: (c3) r1 = atomic_fetch_add((u32 *)(r7 +104), r1)"
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,12,__ns_ref_active_put,0,other_verifier_or_interleaved,verifier,"16: (c3) r1 = atomic_fetch_add((u32 *)(r7 +104), r1)"
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,13,__put_unused_fd,0,native_readonly_access,verifier,R0 cannot write into rdonly_untrusted_mem
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,14,__remove_hrtimer,0,other_verifier_or_interleaved,verifier,15: (73) *(u8 *)(r7 +56) = r3
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,15,__task_pid_nr_ns,0,typed_container_offset,verifier,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,16,__x64_sys_rseq,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,17,__zone_watermark_ok,0,bounds_or_loop,verifier,math between ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,18,_raw_read_unlock,0,other_verifier_or_interleaved,verifier,7: (c3) lock *(u32 *)(r1 +0) += r2
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,19,_raw_spin_trylock,0,other_verifier_or_interleaved,verifier,"12: (c3) r0 = atomic_cmpxchg((u32 *)(r6 +0), r0, r1)"
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,20,_raw_spin_unlock,0,other_verifier_or_interleaved,verifier,7: (73) *(u8 *)(r1 +0) = r2
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,21,account_process_tick,0,other_verifier_or_interleaved,verifier,9: (7b) *(u64 *)(r6 +1320) = r1
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,22,account_system_time,0,other_verifier_or_interleaved,verifier,47: (7b) *(u64 *)(r1 +1320) = r2
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,23,arch_cpu_idle_exit,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,24,atime_needs_update,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,25,avg_vruntime,0,other_verifier_or_interleaved,verifier,57: (7b) *(u64 *)(r1 +32) = r2
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,26,bprm_stack_limits,0,other_verifier_or_interleaved,verifier,26: (7b) *(u64 *)(r1 +16) = r3
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,27,calc_global_load,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,28,calc_global_load_tick,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,29,calc_wheel_index,0,other_verifier_or_interleaved,verifier,R3 type=scalar expected=fp
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,30,can_vma_merge_left,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,31,can_vma_merge_right,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,32,chacha_block_generic,0,other_verifier_or_interleaved,verifier,R2 type=scalar expected=fp
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,33,chacha_permute,0,other_verifier_or_interleaved,verifier,413: (63) *(u32 *)(r1 +48) = r2
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,34,check_vma_flags,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,35,choose_idle_cpu,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,36,choose_new_asid,0,unsupported_call_abi,verifier,The function choose_new_asid return type STRUCT is unsupported.
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,37,copy_from_kernel_nofault,0,other_verifier_or_interleaved,verifier,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,38,copy_from_kernel_nofault_allowed,0,other_verifier_or_interleaved,verifier,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,39,count_mounts,0,other_verifier_or_interleaved,verifier,36: (63) *(u32 *)(r1 +348) = r5
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,40,d_flags_for_inode,0,other_verifier_or_interleaved,verifier,22: (6b) *(u16 *)(r1 +2) = r2
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,41,d_op_flags,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,42,down_read_trylock,0,typed_container_offset,verifier,access beyond struct (anon) at off 0 size 32
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,43,exact_lock,0,other_verifier_or_interleaved,verifier,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,44,exact_match,0,other_verifier_or_interleaved,verifier,"invalid kptr access, R0 type=scalar expected=ptr_kobject or untrusted_ptr_kobject"
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,45,fast_mix,0,other_verifier_or_interleaved,verifier,R1 type=scalar expected=fp
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,46,fault_in_kernel_space,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,47,file_close_fd_locked,0,native_readonly_access,verifier,R3 cannot write into rdonly_untrusted_mem
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,48,file_init_path,0,other_verifier_or_interleaved,verifier,7: (7b) *(u64 *)(r1 +72) = r4
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,49,find_mergeable_anon_vma,0,scalar_dereference,verifier,R4 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,50,find_submount,0,other_verifier_or_interleaved,verifier,14: (63) *(u32 *)(r2 +132) = r3
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,51,find_task_by_pid_ns,0,bounds_or_loop,verifier,infinite loop detected at insn 64
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,52,flush_tlb_one_user,0,koperation_permission,verifier,kfunc btf_id 33743 is not registered as a KOperation
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,53,folio_add_new_anon_rmap,0,koperation_permission,verifier,kfunc btf_id 33733 is not registered as a KOperation
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,54,fpstate_reset,0,other_verifier_or_interleaved,verifier,8: (7b) *(u64 *)(r1 +16) = r2
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,55,free_vmap_area_rb_augment_cb_rotate,0,typed_container_offset,verifier,access beyond struct rb_node at off 40 size 8
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,56,get_next_ino,0,other_verifier_or_interleaved,verifier,"16: (c3) r6 = atomic_fetch_add((u32 *)(r1 +0), r6)"
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,57,get_pid_task,0,typed_container_offset,verifier,"R7 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)"
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,58,get_task_pid,0,other_verifier_or_interleaved,verifier,"41: (c3) r1 = atomic_fetch_add((u32 *)(r6 +0), r1)"
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,59,hrtimer_active,0,koperation_permission,verifier,kfunc btf_id 33740 is not registered as a KOperation
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,60,hrtimer_update_next_event,0,typed_container_offset,verifier,"R4 is ptr_hrtimer_cpu_base invalid variable offset: off=120, var_off=(0x0; 0x40)"
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,61,in_group_p,0,other_verifier_or_interleaved,verifier,Arg#0 type STRUCT in ebpfos_function_entry() is not supported yet.
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,62,inode_init_always_gfp,0,other_verifier_or_interleaved,verifier,10: (7b) *(u64 *)(r6 +24) = r1
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,63,inode_init_owner,0,nullable_rcu_dereference,verifier,R1 invalid mem access 'rcu_ptr_or_null_'
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,64,inode_just_drop,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,65,insert_vmap_area,0,typed_container_offset,verifier,R1 is ptr_rb_node invalid negative access: off=-16
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,66,io_serial_in,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,67,io_serial_out,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,68,irq_enter_rcu,0,native_readonly_access,verifier,R0 cannot write into rdonly_mem
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,69,irq_fpu_usable,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,70,is_mergeable_anon_vma,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,71,is_valid_gup_args,0,other_verifier_or_interleaved,verifier,R1 type=scalar expected=fp
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,72,kernel_init_pages,0,bounds_or_loop,verifier,math between ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,73,kernfs_active,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,74,ktime_expiry_to_cycles,0,koperation_permission,verifier,kfunc btf_id 33740 is not registered as a KOperation
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,75,ktime_get,0,koperation_permission,verifier,kfunc btf_id 33740 is not registered as a KOperation
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,76,ktime_get_coarse_real_ts64_mg,0,unknown_effect_pointer,verifier,kernel function bpf_ebpfos_effect_time_real_ts64 args#0 pointer type UNKNOWN  is not supported
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,77,ktime_get_update_offsets_now,0,koperation_permission,verifier,kfunc btf_id 33740 is not registered as a KOperation
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,78,ktime_get_with_offset,0,koperation_permission,verifier,kfunc btf_id 33740 is not registered as a KOperation
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,79,lookup_constant,0,other_verifier_or_interleaved,verifier,R2 type=scalar expected=fp
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,80,make_visible,0,other_verifier_or_interleaved,verifier,12: (7b) *(u64 *)(r2 +304) = r1
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,81,memalloc_apply_gfp_scope,0,other_verifier_or_interleaved,verifier,14: (63) *(u32 *)(r1 +44) = r2
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,82,memfd_check_seals_mmap,0,typed_container_offset,verifier,R1 is ptr_inode invalid negative access: off=-108
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,83,mmap_action_prepare,0,other_verifier_or_interleaved,verifier,85: (7b) *(u64 *)(r1 +48) = r3
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,84,mnt_add_to_ns,0,other_verifier_or_interleaved,verifier,8: (7b) *(u64 *)(r2 +232) = r4
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,85,mnt_get_write_access,0,koperation_permission,verifier,kfunc btf_id 33740 is not registered as a KOperation
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,86,mnt_put_write_access,0,typed_container_offset,verifier,access beyond struct vfsmount at off 56 size 8
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,87,mod_node_page_state,0,koperation_permission,verifier,kfunc btf_id 33733 is not registered as a KOperation
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,88,mprotect_folio_pte_batch,0,bounds_or_loop,verifier,math between ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,89,mutex_trylock,0,typed_container_offset,verifier,access beyond struct (anon) at off 0 size 24
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,90,name_to_int,0,typed_container_offset,verifier,access beyond struct (anon) at off 0 size 16
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,91,pcpu_alloc_area,0,unsupported_call_abi,verifier,Caller passes invalid args into func#3 ('_find_next_zero_bit')
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,92,pcpu_block_update,0,other_verifier_or_interleaved,verifier,11: (63) *(u32 *)(r1 +24) = r4
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,93,pcpu_block_update_hint_alloc,0,bounds_or_loop,verifier,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,94,pcpu_chunk_refresh_hint,0,other_verifier_or_interleaved,verifier,17: (63) *(u32 *)(r6 +28) = r1
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,95,pcpu_chunk_relocate,0,other_verifier_or_interleaved,verifier,74: (7b) *(u64 *)(r5 +8) = r0
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,96,pcpu_find_block_fit,0,bounds_or_loop,verifier,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,97,pcpu_free_area,0,unsupported_call_abi,verifier,Caller passes invalid args into func#3 ('_find_next_bit')
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,98,pcpu_next_fit_region,0,other_verifier_or_interleaved,verifier,R4 type=scalar expected=fp
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,99,pcpu_next_md_free_region,0,other_verifier_or_interleaved,verifier,R2 type=scalar expected=fp
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,100,pid_child_should_wake,0,typed_container_offset,verifier,"R3 is ptr_signal_struct invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,101,pid_delete_dentry,0,typed_container_offset,verifier,R1 is ptr_inode invalid negative access: off=-72
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,102,pid_vnr,0,typed_container_offset,verifier,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,103,place_entity,0,other_verifier_or_interleaved,verifier,81: (7b) *(u64 *)(r6 +120) = r0
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,104,post_init_entity_util_avg,0,native_readonly_access,verifier,math between rdonly_mem pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,105,prep_compound_page,0,other_verifier_or_interleaved,verifier,8: (7b) *(u64 *)(r6 +0) = r1
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,106,prep_new_page,0,other_verifier_or_interleaved,verifier,16: (7b) *(u64 *)(r7 +40) = r1
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,107,rcu_gpnum_ovf,0,other_verifier_or_interleaved,verifier,16: (73) *(u8 *)(r2 +20) = r3
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,108,rcu_is_cpu_rrupt_from_idle,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,109,rcu_segcblist_accelerate,0,other_verifier_or_interleaved,verifier,59: (7b) *(u64 *)(r9 +0) = r4
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,110,rcu_segcblist_advance,0,other_verifier_or_interleaved,verifier,34: (7b) *(u64 *)(r6 +8) = r8
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,111,rcu_segcblist_extract_done_cbs,0,other_verifier_or_interleaved,verifier,14: (7b) *(u64 *)(r2 +16) = r1
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,112,recalc_sigpending,0,unknown_effect_pointer,verifier,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,113,recalc_sigpending_tsk,0,unknown_effect_pointer,verifier,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,114,reusable_anon_vma,0,bounds_or_loop,verifier,invalid unbounded variable-offset read from stack R2
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,115,rw_verify_area,0,scalar_dereference,verifier,R3 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,116,set_dumpable,0,other_verifier_or_interleaved,verifier,"29: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +1136), r0, r1)"
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,117,set_next_task_idle,0,other_verifier_or_interleaved,verifier,15: (7b) *(u64 *)(r7 +224) = r1
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,118,set_normalized_timespec64,0,other_verifier_or_interleaved,verifier,19: (7b) *(u64 *)(r1 +8) = r3
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,119,set_personality_64bit,0,unknown_effect_pointer,verifier,kernel function bpf_ebpfos_effect_atomic_and8 args#0 pointer type UNKNOWN  is not supported
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,120,set_task_max_allowed_capacity,0,typed_container_offset,verifier,access beyond struct list_head at off 40 size 8
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,121,set_tracefs_inode_owner,0,typed_container_offset,verifier,access beyond struct inode at off 528 size 8
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,122,shmem_file_open,0,other_verifier_or_interleaved,verifier,10: (63) *(u32 *)(r2 +4) = r3
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,123,shmem_init_inode,0,other_verifier_or_interleaved,verifier,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,124,sigaction_compat_abi,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,125,sighand_ctor,0,other_verifier_or_interleaved,verifier,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,126,special_mapping_close,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,127,special_mapping_fault,0,native_kfunc_permission,verifier,calling kernel function vdso_fault is not allowed
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,128,splice_folio_into_pipe,0,typed_container_offset,verifier,"R8 is ptr_pipe_buffer invalid variable offset: off=24, var_off=(0x0; 0x3ffffffff8)"
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,129,task_fork_fair,0,typed_container_offset,verifier,access beyond struct list_head at off 40 size 8
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,130,tracefs_d_revalidate,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,131,try_grab_folio,0,other_verifier_or_interleaved,verifier,kernel btf_id 33732 is not a function
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,132,try_release_thread_stack_to_cache,0,native_readonly_access,verifier,R1 cannot write into rdonly_mem
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,133,update_deadline,0,other_verifier_or_interleaved,verifier,25: (7b) *(u64 *)(r2 +40) = r4
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,134,update_rq_clock,0,other_verifier_or_interleaved,verifier,12: (63) *(u32 *)(r6 +2528) = r1
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,135,update_vsyscall,0,scalar_dereference,verifier,R2 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,136,uprobe_deny_signal,0,other_verifier_or_interleaved,verifier,16: (73) *(u8 *)(r8 +112) = r6
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,137,vdso_fault,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'phys_base': not found in kernel BTF
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,138,vm_stat_account,0,other_verifier_or_interleaved,verifier,8: (7b) *(u64 *)(r1 +296) = r4
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,139,vma_interval_tree_augment_rotate,0,typed_container_offset,verifier,access beyond struct rb_node at off 24 size 8
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,140,vma_set_page_prot,0,other_verifier_or_interleaved,verifier,63: (7b) *(u64 *)(r6 +24) = r1
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,141,vma_wants_writenotify,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,142,vruntime_eligible,1,,verifier,
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,143,workingset_activation,0,koperation_permission,verifier,kfunc btf_id 33733 is not registered as a KOperation
+i-embedded-var-btf-20261005/control-inputs/baseline-stock-loads.tsv,144,xattr_resolve_name,0,other_verifier_or_interleaved,verifier,"invalid kptr access, R0 type=scalar expected=ptr_xattr_handler or untrusted_ptr_xattr_handler"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,2,__accumulate_pelt_segments,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,3,__anon_vma_interval_tree_augment_rotate,0,typed_container_offset,verifier,access beyond struct rb_node at off 24 size 8
+i-embedded-var-btf-20261005/control/stock-loads.tsv,4,__d_instantiate,0,other_verifier_or_interleaved,verifier,56: (6b) *(u16 *)(r1 +2) = r2
+i-embedded-var-btf-20261005/control/stock-loads.tsv,5,__d_lookup_unhash,0,koperation_permission,verifier,kfunc btf_id 33740 is not registered as a KOperation
+i-embedded-var-btf-20261005/control/stock-loads.tsv,6,__file_ref_put,0,other_verifier_or_interleaved,verifier,"12: (db) r0 = atomic64_cmpxchg((u64 *)(r1 +0), r0, r2)"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,7,__hrtimer_get_next_event,0,typed_container_offset,verifier,"R4 is ptr_hrtimer_cpu_base invalid variable offset: off=120, var_off=(0x100; 0x40)"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,8,__hrtimer_setup,0,other_verifier_or_interleaved,verifier,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+i-embedded-var-btf-20261005/control/stock-loads.tsv,9,__lookup_mnt,0,pointer_integer_operation,verifier,R3 pointer arithmetic with >>= operator prohibited
+i-embedded-var-btf-20261005/control/stock-loads.tsv,10,__mod_zone_page_state,0,koperation_permission,verifier,kfunc btf_id 33733 is not registered as a KOperation
+i-embedded-var-btf-20261005/control/stock-loads.tsv,11,__ns_ref_active_get,0,other_verifier_or_interleaved,verifier,"14: (c3) r1 = atomic_fetch_add((u32 *)(r7 +104), r1)"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,12,__ns_ref_active_put,0,other_verifier_or_interleaved,verifier,"16: (c3) r1 = atomic_fetch_add((u32 *)(r7 +104), r1)"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,13,__put_unused_fd,0,native_readonly_access,verifier,R0 cannot write into rdonly_untrusted_mem
+i-embedded-var-btf-20261005/control/stock-loads.tsv,14,__remove_hrtimer,0,other_verifier_or_interleaved,verifier,15: (73) *(u8 *)(r7 +56) = r3
+i-embedded-var-btf-20261005/control/stock-loads.tsv,15,__task_pid_nr_ns,0,typed_container_offset,verifier,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,16,__x64_sys_rseq,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,17,__zone_watermark_ok,0,bounds_or_loop,verifier,math between ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/control/stock-loads.tsv,18,_raw_read_unlock,0,other_verifier_or_interleaved,verifier,7: (c3) lock *(u32 *)(r1 +0) += r2
+i-embedded-var-btf-20261005/control/stock-loads.tsv,19,_raw_spin_trylock,0,other_verifier_or_interleaved,verifier,"12: (c3) r0 = atomic_cmpxchg((u32 *)(r6 +0), r0, r1)"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,20,_raw_spin_unlock,0,other_verifier_or_interleaved,verifier,7: (73) *(u8 *)(r1 +0) = r2
+i-embedded-var-btf-20261005/control/stock-loads.tsv,21,account_process_tick,0,other_verifier_or_interleaved,verifier,9: (7b) *(u64 *)(r6 +1320) = r1
+i-embedded-var-btf-20261005/control/stock-loads.tsv,22,account_system_time,0,other_verifier_or_interleaved,verifier,47: (7b) *(u64 *)(r1 +1320) = r2
+i-embedded-var-btf-20261005/control/stock-loads.tsv,23,arch_cpu_idle_exit,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,24,atime_needs_update,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,25,avg_vruntime,0,other_verifier_or_interleaved,verifier,57: (7b) *(u64 *)(r1 +32) = r2
+i-embedded-var-btf-20261005/control/stock-loads.tsv,26,bprm_stack_limits,0,other_verifier_or_interleaved,verifier,26: (7b) *(u64 *)(r1 +16) = r3
+i-embedded-var-btf-20261005/control/stock-loads.tsv,27,calc_global_load,0,native_readonly_access,verifier,R4 cannot write into rdonly_mem
+i-embedded-var-btf-20261005/control/stock-loads.tsv,28,calc_global_load_tick,0,koperation_permission,verifier,kfunc btf_id 33733 is not registered as a KOperation
+i-embedded-var-btf-20261005/control/stock-loads.tsv,29,calc_wheel_index,0,other_verifier_or_interleaved,verifier,R3 type=scalar expected=fp
+i-embedded-var-btf-20261005/control/stock-loads.tsv,30,can_vma_merge_left,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,31,can_vma_merge_right,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,32,chacha_block_generic,0,other_verifier_or_interleaved,verifier,R2 type=scalar expected=fp
+i-embedded-var-btf-20261005/control/stock-loads.tsv,33,chacha_permute,0,other_verifier_or_interleaved,verifier,413: (63) *(u32 *)(r1 +48) = r2
+i-embedded-var-btf-20261005/control/stock-loads.tsv,34,check_vma_flags,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,35,choose_idle_cpu,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,36,choose_new_asid,0,unsupported_call_abi,verifier,The function choose_new_asid return type STRUCT is unsupported.
+i-embedded-var-btf-20261005/control/stock-loads.tsv,37,copy_from_kernel_nofault,0,other_verifier_or_interleaved,verifier,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+i-embedded-var-btf-20261005/control/stock-loads.tsv,38,copy_from_kernel_nofault_allowed,0,other_verifier_or_interleaved,verifier,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+i-embedded-var-btf-20261005/control/stock-loads.tsv,39,count_mounts,0,other_verifier_or_interleaved,verifier,36: (63) *(u32 *)(r1 +348) = r5
+i-embedded-var-btf-20261005/control/stock-loads.tsv,40,d_flags_for_inode,0,other_verifier_or_interleaved,verifier,22: (6b) *(u16 *)(r1 +2) = r2
+i-embedded-var-btf-20261005/control/stock-loads.tsv,41,d_op_flags,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,42,down_read_trylock,0,typed_container_offset,verifier,access beyond struct (anon) at off 0 size 32
+i-embedded-var-btf-20261005/control/stock-loads.tsv,43,exact_lock,0,other_verifier_or_interleaved,verifier,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+i-embedded-var-btf-20261005/control/stock-loads.tsv,44,exact_match,0,other_verifier_or_interleaved,verifier,"invalid kptr access, R0 type=scalar expected=ptr_kobject or untrusted_ptr_kobject"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,45,fast_mix,0,other_verifier_or_interleaved,verifier,R1 type=scalar expected=fp
+i-embedded-var-btf-20261005/control/stock-loads.tsv,46,fault_in_kernel_space,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,47,file_close_fd_locked,0,native_readonly_access,verifier,R3 cannot write into rdonly_untrusted_mem
+i-embedded-var-btf-20261005/control/stock-loads.tsv,48,file_init_path,0,other_verifier_or_interleaved,verifier,7: (7b) *(u64 *)(r1 +72) = r4
+i-embedded-var-btf-20261005/control/stock-loads.tsv,49,find_mergeable_anon_vma,0,scalar_dereference,verifier,R4 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/control/stock-loads.tsv,50,find_submount,0,other_verifier_or_interleaved,verifier,14: (63) *(u32 *)(r2 +132) = r3
+i-embedded-var-btf-20261005/control/stock-loads.tsv,51,find_task_by_pid_ns,0,bounds_or_loop,verifier,infinite loop detected at insn 64
+i-embedded-var-btf-20261005/control/stock-loads.tsv,52,flush_tlb_one_user,0,koperation_permission,verifier,kfunc btf_id 33743 is not registered as a KOperation
+i-embedded-var-btf-20261005/control/stock-loads.tsv,53,folio_add_new_anon_rmap,0,koperation_permission,verifier,kfunc btf_id 33733 is not registered as a KOperation
+i-embedded-var-btf-20261005/control/stock-loads.tsv,54,fpstate_reset,0,other_verifier_or_interleaved,verifier,8: (7b) *(u64 *)(r1 +16) = r2
+i-embedded-var-btf-20261005/control/stock-loads.tsv,55,free_vmap_area_rb_augment_cb_rotate,0,typed_container_offset,verifier,access beyond struct rb_node at off 40 size 8
+i-embedded-var-btf-20261005/control/stock-loads.tsv,56,get_next_ino,0,other_verifier_or_interleaved,verifier,"16: (c3) r6 = atomic_fetch_add((u32 *)(r1 +0), r6)"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,57,get_pid_task,0,typed_container_offset,verifier,"R7 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,58,get_task_pid,0,other_verifier_or_interleaved,verifier,"41: (c3) r1 = atomic_fetch_add((u32 *)(r6 +0), r1)"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,59,hrtimer_active,0,koperation_permission,verifier,kfunc btf_id 33740 is not registered as a KOperation
+i-embedded-var-btf-20261005/control/stock-loads.tsv,60,hrtimer_update_next_event,0,typed_container_offset,verifier,"R4 is ptr_hrtimer_cpu_base invalid variable offset: off=120, var_off=(0x0; 0x40)"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,61,in_group_p,0,other_verifier_or_interleaved,verifier,Arg#0 type STRUCT in ebpfos_function_entry() is not supported yet.
+i-embedded-var-btf-20261005/control/stock-loads.tsv,62,inode_init_always_gfp,0,other_verifier_or_interleaved,verifier,10: (7b) *(u64 *)(r6 +24) = r1
+i-embedded-var-btf-20261005/control/stock-loads.tsv,63,inode_init_owner,0,nullable_rcu_dereference,verifier,R1 invalid mem access 'rcu_ptr_or_null_'
+i-embedded-var-btf-20261005/control/stock-loads.tsv,64,inode_just_drop,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,65,insert_vmap_area,0,typed_container_offset,verifier,R1 is ptr_rb_node invalid negative access: off=-16
+i-embedded-var-btf-20261005/control/stock-loads.tsv,66,io_serial_in,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,67,io_serial_out,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,68,irq_enter_rcu,0,native_readonly_access,verifier,R0 cannot write into rdonly_mem
+i-embedded-var-btf-20261005/control/stock-loads.tsv,69,irq_fpu_usable,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,70,is_mergeable_anon_vma,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,71,is_valid_gup_args,0,other_verifier_or_interleaved,verifier,R1 type=scalar expected=fp
+i-embedded-var-btf-20261005/control/stock-loads.tsv,72,kernel_init_pages,0,bounds_or_loop,verifier,math between ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/control/stock-loads.tsv,73,kernfs_active,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,74,ktime_expiry_to_cycles,0,koperation_permission,verifier,kfunc btf_id 33740 is not registered as a KOperation
+i-embedded-var-btf-20261005/control/stock-loads.tsv,75,ktime_get,0,koperation_permission,verifier,kfunc btf_id 33740 is not registered as a KOperation
+i-embedded-var-btf-20261005/control/stock-loads.tsv,76,ktime_get_coarse_real_ts64_mg,0,unknown_effect_pointer,verifier,kernel function bpf_ebpfos_effect_time_real_ts64 args#0 pointer type UNKNOWN  is not supported
+i-embedded-var-btf-20261005/control/stock-loads.tsv,77,ktime_get_update_offsets_now,0,koperation_permission,verifier,kfunc btf_id 33740 is not registered as a KOperation
+i-embedded-var-btf-20261005/control/stock-loads.tsv,78,ktime_get_with_offset,0,koperation_permission,verifier,kfunc btf_id 33740 is not registered as a KOperation
+i-embedded-var-btf-20261005/control/stock-loads.tsv,79,lookup_constant,0,other_verifier_or_interleaved,verifier,R2 type=scalar expected=fp
+i-embedded-var-btf-20261005/control/stock-loads.tsv,80,make_visible,0,other_verifier_or_interleaved,verifier,12: (7b) *(u64 *)(r2 +304) = r1
+i-embedded-var-btf-20261005/control/stock-loads.tsv,81,memalloc_apply_gfp_scope,0,other_verifier_or_interleaved,verifier,14: (63) *(u32 *)(r1 +44) = r2
+i-embedded-var-btf-20261005/control/stock-loads.tsv,82,memfd_check_seals_mmap,0,typed_container_offset,verifier,R1 is ptr_inode invalid negative access: off=-108
+i-embedded-var-btf-20261005/control/stock-loads.tsv,83,mmap_action_prepare,0,other_verifier_or_interleaved,verifier,85: (7b) *(u64 *)(r1 +48) = r3
+i-embedded-var-btf-20261005/control/stock-loads.tsv,84,mnt_add_to_ns,0,other_verifier_or_interleaved,verifier,8: (7b) *(u64 *)(r2 +232) = r4
+i-embedded-var-btf-20261005/control/stock-loads.tsv,85,mnt_get_write_access,0,koperation_permission,verifier,kfunc btf_id 33740 is not registered as a KOperation
+i-embedded-var-btf-20261005/control/stock-loads.tsv,86,mnt_put_write_access,0,typed_container_offset,verifier,access beyond struct vfsmount at off 56 size 8
+i-embedded-var-btf-20261005/control/stock-loads.tsv,87,mod_node_page_state,0,koperation_permission,verifier,kfunc btf_id 33733 is not registered as a KOperation
+i-embedded-var-btf-20261005/control/stock-loads.tsv,88,mprotect_folio_pte_batch,0,bounds_or_loop,verifier,math between ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/control/stock-loads.tsv,89,mutex_trylock,0,typed_container_offset,verifier,access beyond struct (anon) at off 0 size 24
+i-embedded-var-btf-20261005/control/stock-loads.tsv,90,name_to_int,0,typed_container_offset,verifier,access beyond struct (anon) at off 0 size 16
+i-embedded-var-btf-20261005/control/stock-loads.tsv,91,pcpu_alloc_area,0,unsupported_call_abi,verifier,Caller passes invalid args into func#3 ('_find_next_zero_bit')
+i-embedded-var-btf-20261005/control/stock-loads.tsv,92,pcpu_block_update,0,other_verifier_or_interleaved,verifier,11: (63) *(u32 *)(r1 +24) = r4
+i-embedded-var-btf-20261005/control/stock-loads.tsv,93,pcpu_block_update_hint_alloc,0,bounds_or_loop,verifier,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/control/stock-loads.tsv,94,pcpu_chunk_refresh_hint,0,other_verifier_or_interleaved,verifier,17: (63) *(u32 *)(r6 +28) = r1
+i-embedded-var-btf-20261005/control/stock-loads.tsv,95,pcpu_chunk_relocate,0,other_verifier_or_interleaved,verifier,74: (7b) *(u64 *)(r5 +8) = r0
+i-embedded-var-btf-20261005/control/stock-loads.tsv,96,pcpu_find_block_fit,0,bounds_or_loop,verifier,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/control/stock-loads.tsv,97,pcpu_free_area,0,unsupported_call_abi,verifier,Caller passes invalid args into func#3 ('_find_next_bit')
+i-embedded-var-btf-20261005/control/stock-loads.tsv,98,pcpu_next_fit_region,0,other_verifier_or_interleaved,verifier,R4 type=scalar expected=fp
+i-embedded-var-btf-20261005/control/stock-loads.tsv,99,pcpu_next_md_free_region,0,other_verifier_or_interleaved,verifier,R2 type=scalar expected=fp
+i-embedded-var-btf-20261005/control/stock-loads.tsv,100,pid_child_should_wake,0,typed_container_offset,verifier,"R3 is ptr_signal_struct invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,101,pid_delete_dentry,0,typed_container_offset,verifier,R1 is ptr_inode invalid negative access: off=-72
+i-embedded-var-btf-20261005/control/stock-loads.tsv,102,pid_vnr,0,typed_container_offset,verifier,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,103,place_entity,0,other_verifier_or_interleaved,verifier,81: (7b) *(u64 *)(r6 +120) = r0
+i-embedded-var-btf-20261005/control/stock-loads.tsv,104,post_init_entity_util_avg,0,native_readonly_access,verifier,math between rdonly_mem pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/control/stock-loads.tsv,105,prep_compound_page,0,other_verifier_or_interleaved,verifier,8: (7b) *(u64 *)(r6 +0) = r1
+i-embedded-var-btf-20261005/control/stock-loads.tsv,106,prep_new_page,0,other_verifier_or_interleaved,verifier,16: (7b) *(u64 *)(r7 +40) = r1
+i-embedded-var-btf-20261005/control/stock-loads.tsv,107,rcu_gpnum_ovf,0,other_verifier_or_interleaved,verifier,16: (73) *(u8 *)(r2 +20) = r3
+i-embedded-var-btf-20261005/control/stock-loads.tsv,108,rcu_is_cpu_rrupt_from_idle,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,109,rcu_segcblist_accelerate,0,other_verifier_or_interleaved,verifier,59: (7b) *(u64 *)(r9 +0) = r4
+i-embedded-var-btf-20261005/control/stock-loads.tsv,110,rcu_segcblist_advance,0,other_verifier_or_interleaved,verifier,34: (7b) *(u64 *)(r6 +8) = r8
+i-embedded-var-btf-20261005/control/stock-loads.tsv,111,rcu_segcblist_extract_done_cbs,0,other_verifier_or_interleaved,verifier,14: (7b) *(u64 *)(r2 +16) = r1
+i-embedded-var-btf-20261005/control/stock-loads.tsv,112,recalc_sigpending,0,unknown_effect_pointer,verifier,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
+i-embedded-var-btf-20261005/control/stock-loads.tsv,113,recalc_sigpending_tsk,0,unknown_effect_pointer,verifier,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
+i-embedded-var-btf-20261005/control/stock-loads.tsv,114,reusable_anon_vma,0,bounds_or_loop,verifier,invalid unbounded variable-offset read from stack R2
+i-embedded-var-btf-20261005/control/stock-loads.tsv,115,rw_verify_area,0,scalar_dereference,verifier,R3 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/control/stock-loads.tsv,116,set_dumpable,0,other_verifier_or_interleaved,verifier,"29: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +1136), r0, r1)"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,117,set_next_task_idle,0,other_verifier_or_interleaved,verifier,15: (7b) *(u64 *)(r7 +224) = r1
+i-embedded-var-btf-20261005/control/stock-loads.tsv,118,set_normalized_timespec64,0,other_verifier_or_interleaved,verifier,19: (7b) *(u64 *)(r1 +8) = r3
+i-embedded-var-btf-20261005/control/stock-loads.tsv,119,set_personality_64bit,0,unknown_effect_pointer,verifier,kernel function bpf_ebpfos_effect_atomic_and8 args#0 pointer type UNKNOWN  is not supported
+i-embedded-var-btf-20261005/control/stock-loads.tsv,120,set_task_max_allowed_capacity,0,typed_container_offset,verifier,access beyond struct list_head at off 40 size 8
+i-embedded-var-btf-20261005/control/stock-loads.tsv,121,set_tracefs_inode_owner,0,typed_container_offset,verifier,access beyond struct inode at off 528 size 8
+i-embedded-var-btf-20261005/control/stock-loads.tsv,122,shmem_file_open,0,other_verifier_or_interleaved,verifier,10: (63) *(u32 *)(r2 +4) = r3
+i-embedded-var-btf-20261005/control/stock-loads.tsv,123,shmem_init_inode,0,other_verifier_or_interleaved,verifier,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+i-embedded-var-btf-20261005/control/stock-loads.tsv,124,sigaction_compat_abi,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,125,sighand_ctor,0,other_verifier_or_interleaved,verifier,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+i-embedded-var-btf-20261005/control/stock-loads.tsv,126,special_mapping_close,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,127,special_mapping_fault,0,native_kfunc_permission,verifier,calling kernel function vdso_fault is not allowed
+i-embedded-var-btf-20261005/control/stock-loads.tsv,128,splice_folio_into_pipe,0,typed_container_offset,verifier,"R8 is ptr_pipe_buffer invalid variable offset: off=24, var_off=(0x0; 0x3ffffffff8)"
+i-embedded-var-btf-20261005/control/stock-loads.tsv,129,task_fork_fair,0,typed_container_offset,verifier,access beyond struct list_head at off 40 size 8
+i-embedded-var-btf-20261005/control/stock-loads.tsv,130,tracefs_d_revalidate,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,131,try_grab_folio,0,other_verifier_or_interleaved,verifier,kernel btf_id 33732 is not a function
+i-embedded-var-btf-20261005/control/stock-loads.tsv,132,try_release_thread_stack_to_cache,0,native_readonly_access,verifier,R1 cannot write into rdonly_mem
+i-embedded-var-btf-20261005/control/stock-loads.tsv,133,update_deadline,0,other_verifier_or_interleaved,verifier,25: (7b) *(u64 *)(r2 +40) = r4
+i-embedded-var-btf-20261005/control/stock-loads.tsv,134,update_rq_clock,0,other_verifier_or_interleaved,verifier,12: (63) *(u32 *)(r6 +2528) = r1
+i-embedded-var-btf-20261005/control/stock-loads.tsv,135,update_vsyscall,0,scalar_dereference,verifier,R2 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/control/stock-loads.tsv,136,uprobe_deny_signal,0,other_verifier_or_interleaved,verifier,16: (73) *(u8 *)(r8 +112) = r6
+i-embedded-var-btf-20261005/control/stock-loads.tsv,137,vdso_fault,0,other_verifier_or_interleaved,verifier,42: (7b) *(u64 *)(r3 +80) = r2
+i-embedded-var-btf-20261005/control/stock-loads.tsv,138,vm_stat_account,0,other_verifier_or_interleaved,verifier,8: (7b) *(u64 *)(r1 +296) = r4
+i-embedded-var-btf-20261005/control/stock-loads.tsv,139,vma_interval_tree_augment_rotate,0,typed_container_offset,verifier,access beyond struct rb_node at off 24 size 8
+i-embedded-var-btf-20261005/control/stock-loads.tsv,140,vma_set_page_prot,0,other_verifier_or_interleaved,verifier,63: (7b) *(u64 *)(r6 +24) = r1
+i-embedded-var-btf-20261005/control/stock-loads.tsv,141,vma_wants_writenotify,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,142,vruntime_eligible,1,,verifier,
+i-embedded-var-btf-20261005/control/stock-loads.tsv,143,workingset_activation,0,koperation_permission,verifier,kfunc btf_id 33733 is not registered as a KOperation
+i-embedded-var-btf-20261005/control/stock-loads.tsv,144,xattr_resolve_name,0,other_verifier_or_interleaved,verifier,"invalid kptr access, R0 type=scalar expected=ptr_xattr_handler or untrusted_ptr_xattr_handler"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,2,____fput,0,native_kfunc_permission,verifier,calling kernel function __fput is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,3,___free_pages,0,other_verifier_or_interleaved,verifier,"18: (c3) r2 = atomic_fetch_add((u32 *)(r9 +52), r2)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,4,___task_rq_lock,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,5,__accumulate_pelt_segments,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,6,__alloc_frozen_pages_noprof,0,native_readonly_access,verifier,R1 cannot write into rdonly_mem
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,7,__anon_vma_interval_tree_augment_rotate,0,typed_container_offset,verifier,access beyond struct rb_node at off 24 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,8,__anon_vma_prepare,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'anon_vma_cachep': incompatible types, expected [178] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,9,__cleanup_sighand,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'sighand_cachep': incompatible types, expected [113] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,10,__d_free,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) '__dentry_cache': incompatible types, expected [76] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,11,__d_instantiate,0,native_kfunc_permission,verifier,calling kernel function d_flags_for_inode is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,12,__d_lookup_unhash,0,pointer_integer_operation,verifier,R2 pointer arithmetic with >>= operator prohibited
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,13,__default_send_IPI_dest_field,0,native_kfunc_permission,verifier,calling kernel function apic_mem_wait_icr_idle_timeout is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,14,__dentry_kill,0,other_verifier_or_interleaved,verifier,38: (63) *(u32 *)(r7 +132) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,15,__dequeue_entity,0,bounds_or_loop,verifier,infinite loop detected at insn 23
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,16,__do_fault,0,native_kfunc_permission,verifier,calling kernel function pte_alloc_one is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,17,__do_pipe_flags,0,native_kfunc_permission,verifier,calling kernel function create_pipe_files is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,18,__do_wait,0,other_verifier_or_interleaved,verifier,17: (63) *(u32 *)(r7 +80) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,19,__enqueue_entity,0,other_verifier_or_interleaved,verifier,164: (7b) *(u64 *)(r3 +0) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,20,__file_ref_put,0,other_verifier_or_interleaved,verifier,"23: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +0), r0, r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,21,__filename_parentat,0,other_verifier_or_interleaved,verifier,invalid size of register spill
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,22,__folio_put,0,native_kfunc_permission,verifier,calling kernel function __page_cache_release is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,23,__follow_mount_rcu,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,24,__fput,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) '__filp_cache': incompatible types, expected [489] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,25,__fput_deferred,0,native_kfunc_permission,verifier,calling kernel function file_free is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,26,__fs_parse,0,unsupported_call_abi,verifier,The function logfc with variable args is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,27,__get_file_rcu,0,scalar_dereference,verifier,R8 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,28,__get_user_pages,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'phys_base': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,29,__hrtimer_get_next_event,0,native_kfunc_permission,verifier,calling kernel function hrtimer_bases_first is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,30,__hrtimer_setup,0,other_verifier_or_interleaved,verifier,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,31,__kernel_read,0,native_kfunc_permission,verifier,calling kernel function warn_unsupported is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,32,__kmem_cache_free_bulk,0,native_kfunc_permission,verifier,calling kernel function build_detached_freelist is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,33,__legitimize_mnt,0,typed_container_offset,verifier,access beyond struct vfsmount at off 56 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,34,__legitimize_path,0,native_kfunc_permission,verifier,calling kernel function __legitimize_mnt is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,35,__lookup_mnt,0,pointer_integer_operation,verifier,R3 pointer arithmetic with >>= operator prohibited
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,36,__lookup_slow,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,37,__mmap_complete,0,native_kfunc_permission,verifier,calling kernel function perf_event_mmap is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,38,__mod_zone_page_state,0,other_verifier_or_interleaved,verifier,"R1 type=untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,39,__mutex_lock_slowpath,0,native_kfunc_permission,verifier,calling kernel function __mutex_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,40,__note_gp_changes,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,41,__ns_ref_active_get,0,other_verifier_or_interleaved,verifier,"14: (c3) r1 = atomic_fetch_add((u32 *)(r7 +104), r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,42,__ns_ref_active_put,0,other_verifier_or_interleaved,verifier,"16: (c3) r1 = atomic_fetch_add((u32 *)(r7 +104), r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,43,__page_cache_release,0,scalar_dereference,verifier,R9 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,44,__pmd_alloc,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'init_mm': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,45,__pte_alloc,0,native_kfunc_permission,verifier,calling kernel function pte_alloc_one is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,46,__pte_offset_map,0,other_verifier_or_interleaved,verifier,42: (7b) *(u64 *)(r9 +0) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,47,__ptrace_may_access,0,other_verifier_or_interleaved,verifier,"R8 pointer arithmetic on rcu_ptr_or_null_ prohibited, null-check it first"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,48,__pud_alloc,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'init_mm': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,49,__put_anon_vma,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'anon_vma_cachep': incompatible types, expected [125] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,50,__put_cred,0,native_kfunc_permission,verifier,calling kernel function put_cred_rcu is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,51,__put_unused_fd,0,native_readonly_access,verifier,R0 cannot write into rdonly_untrusted_mem
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,52,__remove_hrtimer,0,other_verifier_or_interleaved,verifier,22: (73) *(u8 *)(r8 +56) = r3
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,53,__remove_shared_vm_struct,0,other_verifier_or_interleaved,verifier,28: (c3) lock *(u32 *)(r7 +60) += r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,54,__resched_curr,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,55,__sched_balance_update_blocked_averages,0,native_kfunc_permission,verifier,calling kernel function update_other_load_avgs is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,56,__send_signal_locked,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'sigqueue_cachep': incompatible types, expected [1019] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,57,__set_current_blocked,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irq is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,58,__set_task_blocked,0,native_kfunc_permission,verifier,calling kernel function retarget_shared_pending is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,59,__sigqueue_free,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'sigqueue_cachep': incompatible types, expected [124] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,60,__smp_call_single_queue,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,61,__start_dirop,0,native_kfunc_permission,verifier,calling kernel function down_write_killable is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,62,__task_pid_nr_ns,0,typed_container_offset,verifier,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,63,__traverse_mounts,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,64,__try_to_del_timer_sync,0,native_kfunc_permission,verifier,calling kernel function lock_timer_base is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,65,__uart_start,0,pointer_integer_operation,verifier,math between ptr_ pointer and 1073741824 is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,66,__unlock_mount,0,native_kfunc_permission,verifier,calling kernel function up_write is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,67,__update_load_avg_blocked_se,0,other_verifier_or_interleaved,verifier,21: (7b) *(u64 *)(r7 +192) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,68,__update_load_avg_se,0,other_verifier_or_interleaved,verifier,21: (7b) *(u64 *)(r7 +192) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,69,__vm_enough_memory,0,unsupported_call_abi,verifier,The function _printk with variable args is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,70,__vma_link_file,0,other_verifier_or_interleaved,verifier,27: (c3) lock *(u32 *)(r7 +60) += r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,71,__vma_start_exclude_readers,0,other_verifier_or_interleaved,verifier,"27: (c3) r0 = atomic_cmpxchg((u32 *)(r4 +128), r0, r3)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,72,__vma_start_write,0,native_kfunc_permission,verifier,calling kernel function __vma_start_exclude_readers is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,73,__vmap_pages_range_noflush,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'init_mm': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,74,__vmf_anon_prepare,0,native_kfunc_permission,verifier,calling kernel function mmap_read_trylock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,75,__wake_up_bit,0,native_kfunc_permission,verifier,calling kernel function __wake_up_common_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,76,__wake_up_common,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,77,__wake_up_common_lock,0,other_verifier_or_interleaved,verifier,arg#4 reference type('UNKNOWN ') size cannot be determined: -22
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,78,__x64_sys_arch_prctl,0,native_kfunc_permission,verifier,calling kernel function do_arch_prctl_64 is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,79,__x64_sys_clone,0,native_kfunc_permission,verifier,calling kernel function kernel_clone is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,80,__x64_sys_close,0,native_kfunc_permission,verifier,calling kernel function file_close_fd is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,81,__x64_sys_dup2,0,native_kfunc_permission,verifier,calling kernel function __fget_files_rcu is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,82,__x64_sys_execve,0,native_kfunc_permission,verifier,calling kernel function do_getname is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,83,__x64_sys_exit_group,0,native_kfunc_permission,verifier,calling kernel function do_group_exit is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,84,__x64_sys_getrandom,0,native_kfunc_permission,verifier,calling kernel function wait_for_random_bytes is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,85,__x64_sys_mount,0,native_kfunc_permission,verifier,calling kernel function strndup_user is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,86,__x64_sys_newfstatat,0,native_kfunc_permission,verifier,calling kernel function vfs_fstatat is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,87,__x64_sys_openat,0,native_kfunc_permission,verifier,calling kernel function do_sys_open is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,88,__x64_sys_rseq,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,89,__x64_sys_sendfile64,0,native_kfunc_permission,verifier,calling kernel function _copy_from_user is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,90,__x64_sys_symlink,0,native_kfunc_permission,verifier,calling kernel function do_getname is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,91,__zap_vma_range,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'phys_base': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,92,__zone_watermark_ok,0,bounds_or_loop,verifier,math between ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,93,_install_special_mapping,0,native_kfunc_permission,verifier,calling kernel function vm_area_alloc is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,94,_raw_read_lock,0,other_verifier_or_interleaved,verifier,"15: (c3) r1 = atomic_fetch_add((u32 *)(r7 +0), r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,95,_raw_read_unlock,0,other_verifier_or_interleaved,verifier,7: (c3) lock *(u32 *)(r1 +0) += r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,96,_raw_spin_lock,0,other_verifier_or_interleaved,verifier,"16: (c3) r0 = atomic_cmpxchg((u32 *)(r7 +0), r0, r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,97,_raw_spin_trylock,0,other_verifier_or_interleaved,verifier,"12: (c3) r0 = atomic_cmpxchg((u32 *)(r6 +0), r0, r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,98,_raw_spin_unlock,0,other_verifier_or_interleaved,verifier,7: (73) *(u8 *)(r1 +0) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,99,account_process_tick,0,other_verifier_or_interleaved,verifier,15: (7b) *(u64 *)(r7 +1320) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,100,account_system_time,0,native_kfunc_permission,verifier,calling kernel function account_guest_time is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,101,acct_arg_size,0,other_verifier_or_interleaved,verifier,20: (7b) *(u64 *)(r9 +8) = r8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,102,activate_task,0,native_kfunc_permission,verifier,calling kernel function update_rq_clock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,103,add_device_randomness,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irqsave is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,104,add_interrupt_randomness,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,105,add_timer_on,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,106,add_wait_queue,0,other_verifier_or_interleaved,verifier,17: (63) *(u32 *)(r8 +0) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,107,alloc_bprm,0,unsupported_call_abi,verifier,The function kasprintf with variable args is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,108,alloc_empty_file,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) '__filp_cache': incompatible types, expected [453] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,109,alloc_fd,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,110,alloc_file,0,native_kfunc_permission,verifier,calling kernel function alloc_empty_file is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,111,alloc_file_clone,0,native_kfunc_permission,verifier,calling kernel function alloc_file is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,112,alloc_file_pseudo,0,native_kfunc_permission,verifier,calling kernel function strlen is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,113,alloc_fs_context,0,native_kfunc_permission,verifier,calling kernel function __kmalloc_cache_noprof is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,114,alloc_inode,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'inode_cachep': incompatible types, expected [549] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,115,alloc_new_pud,0,other_verifier_or_interleaved,verifier,"R9 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,116,alloc_pid,0,native_kfunc_permission,verifier,calling kernel function kmem_cache_alloc_noprof is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,117,alloc_pipe_info,0,nullable_rcu_dereference,verifier,R1 invalid mem access 'rcu_ptr_or_null_'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,118,alloc_vfsmnt,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) '__end_rodata': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,119,anon_pipe_buf_release,0,native_kfunc_permission,verifier,calling kernel function anon_pipe_put_page is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,120,anon_pipe_put_page,0,pointer_integer_operation,verifier,R4 bitwise operator &= on pointer prohibited
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,121,anon_vma_clone,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'anon_vma_chain_cachep': incompatible types, expected [134] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,122,anon_vma_fork,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'anon_vma_cachep': incompatible types, expected [160] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,123,anon_vma_interval_tree_insert,0,typed_container_offset,verifier,access beyond struct rb_node at off 24 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,124,anon_vma_interval_tree_remove,0,bounds_or_loop,verifier,infinite loop detected at insn 25
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,125,apic_ack_edge,0,native_kfunc_permission,verifier,calling kernel function __vector_schedule_cleanup is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,126,arch_align_stack,0,native_kfunc_permission,verifier,calling kernel function get_random_u16 is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,127,arch_cpu_idle_exit,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,128,arch_do_signal_or_restart,0,native_kfunc_permission,verifier,calling kernel function get_signal is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,129,arch_pick_mmap_layout,0,unknown_effect_pointer,verifier,kernel function bpf_ebpfos_effect_atomic_and8 args#0 pointer type UNKNOWN  is not supported
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,130,arch_scale_freq_tick,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,131,arch_setup_new_exec,0,native_kfunc_permission,verifier,calling kernel function enable_cpuid is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,132,arch_uprobe_clear_state,0,native_readonly_access,verifier,R1 cannot write into rdonly_untrusted_mem
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,133,attach_recursive_mnt,0,native_kfunc_permission,verifier,calling kernel function get_mountpoint is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,134,autoremove_wake_function,0,native_kfunc_permission,verifier,calling kernel function try_to_wake_up is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,135,avg_vruntime,0,other_verifier_or_interleaved,verifier,57: (7b) *(u64 *)(r1 +32) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,136,bad_area_nosemaphore,0,native_kfunc_permission,verifier,calling kernel function __bad_area_nosemaphore is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,137,begin_new_exec,0,typed_container_offset,verifier,access beyond struct vfsmount at off 200 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,138,bprm_stack_limits,0,other_verifier_or_interleaved,verifier,26: (7b) *(u64 *)(r1 +16) = r3
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,139,calc_global_load,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,140,calc_global_load_tick,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,141,calc_wheel_index,0,other_verifier_or_interleaved,verifier,R3 type=scalar expected=fp
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,142,calculate_sigpending,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irq is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,143,call_function_single_prep_ipi,0,other_verifier_or_interleaved,verifier,"33: (db) r0 = atomic64_cmpxchg((u64 *)(r1 +0), r0, r2)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,144,call_proc_get_link,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,145,can_vma_merge_left,0,native_kfunc_permission,verifier,calling kernel function is_mergeable_anon_vma is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,146,can_vma_merge_right,0,native_kfunc_permission,verifier,calling kernel function is_mergeable_anon_vma is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,147,cap_bprm_creds_from_file,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'warn_setuid_and_fcaps_mixed.warned': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,148,cap_capable,0,native_kfunc_permission,verifier,calling kernel function __do_trace_cap_capable is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,149,cap_mmap_addr,0,native_kfunc_permission,verifier,calling kernel function cap_capable is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,150,cap_task_prctl,0,other_verifier_or_interleaved,verifier,R1 invalid mem access 'mem_or_null'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,151,chacha_block_generic,0,native_kfunc_permission,verifier,calling kernel function chacha_permute is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,152,chacha_permute,0,other_verifier_or_interleaved,verifier,413: (63) *(u32 *)(r1 +48) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,153,change_protection,0,other_verifier_or_interleaved,verifier,58: (6b) *(u16 *)(r7 +32) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,154,check_vma_flags,0,native_kfunc_permission,verifier,calling kernel function vma_needs_dirty_tracking is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,155,child_wait_callback,0,native_kfunc_permission,verifier,calling kernel function pid_child_should_wake is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,156,choose_idle_cpu,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,157,choose_new_asid,0,unsupported_call_abi,verifier,The function choose_new_asid return type STRUCT is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,158,chrdev_open,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'cdev_map': incompatible types, expected [1287] ptr , but kernel has [9784] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,159,clear_inode,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irq is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,160,commit_creds,0,other_verifier_or_interleaved,verifier,27: (63) *(u32 *)(r8 +120) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,161,commit_merge,0,other_verifier_or_interleaved,verifier,36: (7b) *(u64 *)(r1 +8) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,162,complete_walk,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,163,copy_creds,0,other_verifier_or_interleaved,verifier,25: (63) *(u32 *)(r8 +120) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,164,copy_files,0,other_verifier_or_interleaved,verifier,28: (7b) *(u64 *)(r3 +1472) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,165,copy_from_kernel_nofault,0,native_kfunc_permission,verifier,calling kernel function copy_from_kernel_nofault_allowed is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,166,copy_from_kernel_nofault_allowed,0,other_verifier_or_interleaved,verifier,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,167,copy_fs,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,168,copy_fs_struct,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'fs_cachep': incompatible types, expected [206] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,169,copy_namespaces,0,other_verifier_or_interleaved,verifier,"35: (c3) r1 = atomic_fetch_add((u32 *)(r6 +0), r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,170,copy_oom_score_adj,0,other_verifier_or_interleaved,verifier,"21: (db) r0 = atomic64_cmpxchg((u64 *)(r1 +0), r0, r8)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,171,copy_signal,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'signal_cachep': incompatible types, expected [386] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,172,copy_strings,0,native_kfunc_permission,verifier,calling kernel function strnlen_user is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,173,count_mounts,0,other_verifier_or_interleaved,verifier,36: (63) *(u32 *)(r1 +348) = r5
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,174,cputime_adjust,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: prog 'ebpfos_program': failed to relocate calls: -4005
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,175,create_init_stack_vma,0,native_kfunc_permission,verifier,calling kernel function vm_area_alloc is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,176,d_add,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,177,d_alloc,0,native_kfunc_permission,verifier,calling kernel function __d_alloc is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,178,d_find_any_alias,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,179,d_flags_for_inode,0,other_verifier_or_interleaved,verifier,22: (6b) *(u16 *)(r1 +2) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,180,d_instantiate,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,181,d_invalidate,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,182,d_lookup,0,native_kfunc_permission,verifier,calling kernel function __d_lookup is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,183,d_lru_add,0,other_verifier_or_interleaved,verifier,13: (63) *(u32 *)(r7 +0) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,184,d_lru_del,0,other_verifier_or_interleaved,verifier,13: (63) *(u32 *)(r7 +0) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,185,d_make_persistent,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,186,d_op_flags,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,187,d_same_name,0,native_kfunc_permission,verifier,calling kernel function proc_sys_compare is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,188,d_set_mounted,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,189,d_splice_alias_ops,0,unsupported_call_abi,verifier,The function _printk with variable args is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,190,deactivate_super,0,other_verifier_or_interleaved,verifier,"36: (c3) r0 = atomic_cmpxchg((u32 *)(r2 +0), r0, r4)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,191,delayed_put_pid,0,native_kfunc_permission,verifier,calling kernel function put_pid is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,192,delayed_put_task_struct,0,native_kfunc_permission,verifier,calling kernel function __do_trace_sched_process_free is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,193,delayed_uprobe_remove,0,other_verifier_or_interleaved,verifier,R1 pointer |= pointer prohibited
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,194,dentry_free,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) '__dentry_cache': incompatible types, expected [139] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,195,dentry_needs_remove_privs,0,native_kfunc_permission,verifier,calling kernel function setattr_should_drop_suidgid is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,196,dentry_unlink_inode,0,other_verifier_or_interleaved,verifier,too many different kernel function calls
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,197,dequeue_entities,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,198,dequeue_signal,0,scalar_dereference,verifier,R8 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,199,dequeue_task_fair,0,other_verifier_or_interleaved,verifier,39: (63) *(u32 *)(r9 +312) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,200,destroy_inode,0,other_verifier_or_interleaved,verifier,23: (db) lock *(u64 *)(r1 +1024) += r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,201,detach_if_pending,0,typed_container_offset,verifier,"R3 is ptr_timer_base invalid variable offset: off=40, var_off=(0x0; 0x78)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,202,detach_task_ctx_data,0,other_verifier_or_interleaved,verifier,"15: (c3) r1 = atomic_fetch_add((u32 *)(r7 +16), r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,203,devtmpfs_get_tree,0,scalar_dereference,verifier,R1 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,204,devtmpfs_init_fs_context,0,native_kfunc_permission,verifier,calling kernel function shmem_init_fs_context is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,205,direct_splice_actor,0,scalar_dereference,verifier,R1 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,206,disassociate_ctty,0,native_kfunc_permission,verifier,calling kernel function get_current_tty is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,207,dl_server_start,0,other_verifier_or_interleaved,verifier,14: (6b) *(u16 *)(r7 +84) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,208,dl_server_update_idle,0,native_kfunc_permission,verifier,calling kernel function update_curr_dl_se is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,209,do_add_mount,0,other_verifier_or_interleaved,verifier,54: (63) *(u32 *)(r8 +48) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,210,do_brk_flags,0,native_kfunc_permission,verifier,calling kernel function may_expand_vm is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,211,do_close_on_exec,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,212,do_dec_rlimit_put_ucounts,0,typed_container_offset,verifier,"R1 is ptr_ucounts invalid variable offset: off=120, var_off=(0x0; 0x7fffffff8)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,213,do_dup2,0,other_verifier_or_interleaved,verifier,46: (db) lock *(u64 *)(r2 +152) += r8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,214,do_execveat_common,0,unsupported_call_abi,verifier,The function _printk with variable args is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,215,do_file_open,0,other_verifier_or_interleaved,verifier,96: (7b) *(u64 *)(r0 +1456) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,216,do_group_exit,0,native_kfunc_permission,verifier,calling kernel function do_exit is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,217,do_lock_mount,0,other_verifier_or_interleaved,verifier,22: (7b) *(u64 *)(r2 +24) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,218,do_mount,0,other_verifier_or_interleaved,verifier,arg#4 reference type('UNKNOWN ') size cannot be determined: -22
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,219,do_notify_parent,0,native_kfunc_permission,verifier,calling kernel function __wake_up_common_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,220,do_open_execat,0,native_kfunc_permission,verifier,calling kernel function do_file_open is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,221,do_output_char,0,native_readonly_access,verifier,R1 cannot write into rdonly_untrusted_mem
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,222,do_prlimit,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,223,do_readlinkat,0,native_kfunc_permission,verifier,calling kernel function do_getname is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,224,do_sigaction,0,other_verifier_or_interleaved,verifier,"R8 pointer arithmetic on rcu_ptr_or_null_ prohibited, null-check it first"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,225,do_splice_direct_actor,0,scalar_dereference,verifier,R0 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,226,do_splice_read,0,native_kfunc_permission,verifier,calling kernel function copy_splice_read is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,227,do_sys_open,0,native_kfunc_permission,verifier,calling kernel function do_sys_openat2 is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,228,do_sys_openat2,0,native_kfunc_permission,verifier,calling kernel function build_open_flags is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,229,do_task_dead,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,230,do_truncate,0,native_kfunc_permission,verifier,calling kernel function dentry_needs_remove_privs is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,231,do_vmi_align_munmap,0,native_kfunc_permission,verifier,calling kernel function vms_gather_munmap_vmas is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,232,do_wait,0,native_kfunc_permission,verifier,calling kernel function __do_trace_sched_process_wait is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,233,down_read,0,other_verifier_or_interleaved,verifier,"32: (db) r9 = atomic64_fetch_add((u64 *)(r7 +0), r9)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,234,down_read_killable,0,other_verifier_or_interleaved,verifier,"36: (db) r9 = atomic64_fetch_add((u64 *)(r7 +0), r9)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,235,down_read_trylock,0,typed_container_offset,verifier,access beyond struct (anon) at off 0 size 32
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,236,down_write,0,other_verifier_or_interleaved,verifier,"16: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +0), r0, r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,237,down_write_killable,0,other_verifier_or_interleaved,verifier,"19: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +0), r0, r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,238,downgrade_write,0,other_verifier_or_interleaved,verifier,"15: (db) r8 = atomic64_fetch_add((u64 *)(r7 +0), r8)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,239,dput,0,native_kfunc_permission,verifier,calling kernel function fast_dput is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,240,dup_mm_exe_file,0,unsupported_call_abi,verifier,The function _printk with variable args is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,241,dup_user_cpus_ptr,0,other_verifier_or_interleaved,verifier,20: (7b) *(u64 *)(r8 +800) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,242,end_creating_path,0,native_kfunc_permission,verifier,calling kernel function end_dirop is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,243,end_dirop,0,native_kfunc_permission,verifier,calling kernel function up_write is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,244,enqueue_task_fair,0,other_verifier_or_interleaved,verifier,35: (63) *(u32 *)(r0 +312) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,245,enqueue_timer,0,typed_container_offset,verifier,"R2 is ptr_timer_base invalid variable offset: off=112, var_off=(0x0; 0x7fffffff8)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,246,evict,0,native_kfunc_permission,verifier,calling kernel function inode_io_list_del is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,247,exact_lock,0,native_kfunc_permission,verifier,calling kernel function kobject_get_unless_zero is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,248,exact_match,0,other_verifier_or_interleaved,verifier,"invalid kptr access, R0 type=scalar expected=ptr_kobject or untrusted_ptr_kobject"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,249,exec_task_namespaces,0,native_kfunc_permission,verifier,calling kernel function create_new_namespaces is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,250,exit_files,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,251,exit_fs,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,252,exit_mmap,0,native_kfunc_permission,verifier,calling kernel function __do_trace_mmap_lock_start_locking is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,253,exit_robust_list,0,native_kfunc_permission,verifier,calling kernel function handle_futex_death is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,254,exit_signals,0,other_verifier_or_interleaved,verifier,25: (63) *(u32 *)(r7 +44) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,255,exit_tasks_rcu_finish,0,native_readonly_access,verifier,math between rdonly_mem pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,256,exit_tasks_rcu_start,0,other_verifier_or_interleaved,verifier,40: (63) *(u32 *)(r9 +864) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,257,expand_downwards,0,native_kfunc_permission,verifier,calling kernel function mas_prev is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,258,f_dupfd,0,native_kfunc_permission,verifier,calling kernel function alloc_fd is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,259,fast_mix,0,other_verifier_or_interleaved,verifier,R1 type=scalar expected=fp
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,260,fault_in_kernel_space,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,261,fc_mount,0,native_kfunc_permission,verifier,calling kernel function vfs_get_tree is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,262,fd_install,0,native_kfunc_permission,verifier,calling kernel function fd_install_slowpath is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,263,fdget,0,unsupported_call_abi,verifier,The function fdget return type STRUCT is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,264,fdget_pos,0,unsupported_call_abi,verifier,The function fdget return type STRUCT is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,265,fdget_raw,0,unsupported_call_abi,verifier,The function fdget_raw return type STRUCT is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,266,file_close_fd,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,267,file_close_fd_locked,0,native_readonly_access,verifier,R2 cannot write into rdonly_untrusted_mem
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,268,file_f_owner_release,0,native_kfunc_permission,verifier,calling kernel function put_pid is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,269,file_init_path,0,other_verifier_or_interleaved,verifier,7: (7b) *(u64 *)(r1 +72) = r4
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,270,filemap_map_pages,0,native_kfunc_permission,verifier,calling kernel function next_uptodate_folio is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,271,filename_lookup,0,other_verifier_or_interleaved,verifier,invalid size of register spill
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,272,filename_symlinkat,0,native_kfunc_permission,verifier,calling kernel function filename_create is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,273,filp_flush,0,native_kfunc_permission,verifier,calling kernel function mem_dump_obj is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,274,finalize_exec,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,275,find_extend_vma_locked,0,native_kfunc_permission,verifier,calling kernel function mt_find is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,276,find_mergeable_anon_vma,0,native_kfunc_permission,verifier,calling kernel function mas_walk is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,277,find_submount,0,other_verifier_or_interleaved,verifier,14: (63) *(u32 *)(r2 +132) = r3
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,278,find_task_by_pid_ns,0,native_kfunc_permission,verifier,calling kernel function __radix_tree_lookup is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,279,find_vmap_area,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'vmap_zone_size': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,280,finish_fault,0,pointer_integer_operation,verifier,R3 bitwise operator &= on pointer prohibited
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,281,finish_rcuwait,0,other_verifier_or_interleaved,verifier,11: (7b) *(u64 *)(r1 +0) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,282,finish_swait,0,native_kfunc_permission,verifier,calling kernel function __do_trace_sched_set_state_tp is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,283,finish_wait,0,native_kfunc_permission,verifier,calling kernel function __do_trace_sched_set_state_tp is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,284,flush_sigqueue,0,other_verifier_or_interleaved,verifier,14: (7b) *(u64 *)(r7 +16) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,285,flush_thread,0,native_kfunc_permission,verifier,calling kernel function perf_event_release_kernel is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,286,flush_tlb_batched_pending,0,native_kfunc_permission,verifier,calling kernel function flush_tlb_mm_range is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,287,flush_tlb_func,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'init_mm': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,288,flush_tlb_one_user,0,koperation_permission,verifier,kfunc btf_id 33761 is not registered as a KOperation
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,289,folio_activate,0,native_kfunc_permission,verifier,calling kernel function __folio_batch_add_and_move is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,290,folio_add_file_rmap_ptes,0,other_verifier_or_interleaved,verifier,"39: (c3) r3 = atomic_fetch_add((u32 *)(r6 +48), r3)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,291,folio_add_lru_vma,0,native_kfunc_permission,verifier,calling kernel function mlock_new_folio is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,292,folio_add_new_anon_rmap,0,other_verifier_or_interleaved,verifier,25: (7b) *(u64 *)(r7 +0) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,293,folio_batch_move_lru,0,other_verifier_or_interleaved,verifier,too many different kernel function calls
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,294,folio_mark_accessed,0,unknown_effect_pointer,verifier,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,295,folio_remove_rmap_ptes,0,other_verifier_or_interleaved,verifier,"29: (c3) r0 = atomic_fetch_add((u32 *)(r1 +0), r0)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,296,folios_put_refs,0,scalar_dereference,verifier,R2 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,297,fpstate_reset,0,other_verifier_or_interleaved,verifier,8: (7b) *(u64 *)(r1 +16) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,298,fpu_flush_thread,0,native_kfunc_permission,verifier,calling kernel function fpstate_reset is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,299,fput,0,other_verifier_or_interleaved,verifier,"14: (db) r8 = atomic64_fetch_add((u64 *)(r7 +152), r8)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,300,fput_close,0,other_verifier_or_interleaved,verifier,"18: (db) r0 = atomic64_cmpxchg((u64 *)(r8 +0), r0, r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,301,fput_close_sync,0,other_verifier_or_interleaved,verifier,"18: (db) r0 = atomic64_cmpxchg((u64 *)(r8 +0), r0, r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,302,free_bprm,0,native_kfunc_permission,verifier,calling kernel function acct_arg_size is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,303,free_frozen_page_commit,0,other_verifier_or_interleaved,verifier,46: (73) *(u8 *)(r7 +25) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,304,free_fs_struct,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'fs_cachep': incompatible types, expected [109] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,305,free_inode_nonrcu,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'inode_cachep': incompatible types, expected [163] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,306,free_pages,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'phys_base': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,307,free_percpu,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) '__per_cpu_start': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,308,free_pgd_range,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'phys_base': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,309,free_pgtables,0,native_kfunc_permission,verifier,calling kernel function flush_tlb_mm_range is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,310,free_pid,0,typed_container_offset,verifier,"R2 is ptr_pid invalid variable offset: off=8, var_off=(0x0; 0x1ffffffff0)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,311,free_pipe_info,0,other_verifier_or_interleaved,verifier,too many different kernel function calls
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,312,free_tail_page_prepare,0,typed_container_offset,verifier,access beyond struct page at off 80 size 4
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,313,free_uid,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'uid_cachep': incompatible types, expected [149] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,314,free_vmap_area_rb_augment_cb_rotate,0,typed_container_offset,verifier,access beyond struct rb_node at off 40 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,315,futex_cleanup,0,native_kfunc_permission,verifier,calling kernel function exit_robust_list is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,316,futex_cleanup_begin,0,other_verifier_or_interleaved,verifier,"14: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +1784), r0, r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,317,futex_exec_release,0,native_kfunc_permission,verifier,calling kernel function futex_cleanup_begin is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,318,futex_exit_release,0,native_kfunc_permission,verifier,calling kernel function futex_cleanup_begin is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,319,futex_hash_free,0,native_kfunc_permission,verifier,calling kernel function free_percpu is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,320,generic_fillattr,0,other_verifier_or_interleaved,verifier,34: (63) *(u32 *)(r7 +40) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,321,generic_permission,0,nullable_rcu_dereference,verifier,R1 invalid mem access 'rcu_ptr_or_null_'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,322,generic_update_time,0,native_kfunc_permission,verifier,calling kernel function inode_update_time is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,323,get_free_pages_noprof,0,native_kfunc_permission,verifier,calling kernel function __alloc_frozen_pages_noprof is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,324,get_fs_type,0,native_kfunc_permission,verifier,calling kernel function strchr is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,325,get_mm_exe_file,0,native_kfunc_permission,verifier,calling kernel function __get_file_rcu is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,326,get_mountpoint,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,327,get_next_ino,0,other_verifier_or_interleaved,verifier,"16: (c3) r6 = atomic_fetch_add((u32 *)(r1 +0), r6)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,328,get_old_pud,0,typed_container_offset,verifier,"R7 is ptr_mm_struct invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,329,get_pid_task,0,typed_container_offset,verifier,"R7 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,330,get_random_bytes_user,0,native_kfunc_permission,verifier,calling kernel function crng_make_state is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,331,get_signal,0,unsupported_call_abi,verifier,The function _printk with variable args is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,332,get_task_exe_file,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,333,get_task_pid,0,other_verifier_or_interleaved,verifier,"41: (c3) r1 = atomic_fetch_add((u32 *)(r6 +0), r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,334,get_vfs_caps_from_disk,0,other_verifier_or_interleaved,verifier,22: (7b) *(u64 *)(r7 +16) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,335,graft_tree,0,native_kfunc_permission,verifier,calling kernel function attach_recursive_mnt is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,336,handle_irq_event,0,other_verifier_or_interleaved,verifier,18: (63) *(u32 *)(r7 +124) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,337,handle_irq_event_percpu,0,native_kfunc_permission,verifier,calling kernel function __handle_irq_event_percpu is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,338,has_pid_permissions,0,native_kfunc_permission,verifier,calling kernel function in_group_p is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,339,hrtimer_active,0,bounds_or_loop,verifier,infinite loop detected at insn 7
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,340,hrtimer_run_queues,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irqsave is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,341,hrtimer_setup,0,native_kfunc_permission,verifier,calling kernel function __do_trace_hrtimer_setup is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,342,hrtimer_start_range_ns,0,native_kfunc_permission,verifier,calling kernel function lock_hrtimer_base is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,343,hrtimer_try_to_cancel,0,native_kfunc_permission,verifier,calling kernel function hrtimer_active is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,344,hrtimer_update_next_event,0,native_kfunc_permission,verifier,calling kernel function __hrtimer_get_next_event is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,345,igrab,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,346,in_group_p,0,other_verifier_or_interleaved,verifier,Arg#0 type STRUCT in ebpfos_function_entry() is not supported yet.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,347,inc_rlimit_get_ucounts,0,typed_container_offset,verifier,"R9 is ptr_ucounts invalid variable offset: off=120, var_off=(0x0; 0x7fffffff8)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,348,init_dl_entity,0,other_verifier_or_interleaved,verifier,11: (7b) *(u64 *)(r7 +0) = r7
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,349,inode_init_always_gfp,0,other_verifier_or_interleaved,verifier,10: (7b) *(u64 *)(r6 +24) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,350,inode_init_owner,0,nullable_rcu_dereference,verifier,R1 invalid mem access 'rcu_ptr_or_null_'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,351,inode_io_list_del,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,352,inode_just_drop,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,353,inode_newsize_ok,0,native_kfunc_permission,verifier,calling kernel function do_send_sig_info is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,354,inode_permission,0,native_kfunc_permission,verifier,calling kernel function bad_inode_permission is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,355,inode_wait_for_writeback,0,pointer_integer_operation,verifier,math between ptr_ pointer and 7046029254386353131 is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,356,insert_vm_struct,0,native_kfunc_permission,verifier,calling kernel function mt_find is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,357,insert_vmap_area,0,typed_container_offset,verifier,R2 is ptr_rb_node invalid negative access: off=-16
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,358,internal_add_timer,0,native_kfunc_permission,verifier,calling kernel function calc_wheel_index is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,359,io_serial_in,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,360,io_serial_out,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,361,iput,0,other_verifier_or_interleaved,verifier,"20: (c3) r0 = atomic_cmpxchg((u32 *)(r8 +288), r0, r2)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,362,irq_can_handle_pm,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_unlock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,363,irq_chip_ack_parent,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,364,irq_enter_rcu,0,native_readonly_access,verifier,R0 cannot write into rdonly_mem
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,365,irq_fpu_usable,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,366,is_mergeable_anon_vma,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,367,is_valid_gup_args,0,other_verifier_or_interleaved,verifier,R1 type=scalar expected=fp
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,368,kernel_clone,0,other_verifier_or_interleaved,verifier,22: (7b) *(u64 *)(r8 +0) = r6
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,369,kernel_fpu_end,0,koperation_permission,verifier,kfunc btf_id 33767 is not registered as a KOperation
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,370,kernel_init_pages,0,bounds_or_loop,verifier,math between ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,371,kernel_read,0,native_kfunc_permission,verifier,calling kernel function rw_verify_area is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,372,kernel_wait4,0,native_kfunc_permission,verifier,calling kernel function find_get_pid is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,373,kernfs_active,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,374,kernfs_dop_revalidate,0,native_kfunc_permission,verifier,calling kernel function down_read is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,375,kernfs_iop_permission,0,scalar_dereference,verifier,R1 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,376,kfree,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'phys_base': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,377,kfree_link,0,native_kfunc_permission,verifier,calling kernel function kfree is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,378,kill_fasync,0,unsupported_call_abi,verifier,The function _printk with variable args is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,379,kill_orphaned_pgrp,0,native_kfunc_permission,verifier,calling kernel function will_become_orphaned_pgrp is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,380,kmem_cache_free,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'phys_base': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,381,kmem_cache_prefill_sheaf,0,native_kfunc_permission,verifier,calling kernel function __kmalloc_noprof is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,382,kmem_cache_return_sheaf,0,typed_container_offset,verifier,cannot access ptr member next with moff 0 in struct callback_head with off 0 size 4
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,383,kobj_lookup,0,other_verifier_or_interleaved,verifier,"58: (db) r0 = atomic64_cmpxchg((u64 *)(r6 +0), r0, r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,384,ksys_dup3,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,385,ksys_read,0,unsupported_call_abi,verifier,The function fdget_pos return type STRUCT is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,386,ksys_write,0,unsupported_call_abi,verifier,The function fdget_pos return type STRUCT is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,387,ktime_expiry_to_cycles,0,other_verifier_or_interleaved,verifier,R3 type=scalar expected=fp
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,388,ktime_get,0,scalar_dereference,verifier,R2 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,389,ktime_get_coarse_real_ts64_mg,0,unknown_effect_pointer,verifier,kernel function bpf_ebpfos_effect_time_real_ts64 args#0 pointer type UNKNOWN  is not supported
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,390,ktime_get_update_offsets_now,0,scalar_dereference,verifier,R2 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,391,ktime_get_with_offset,0,bounds_or_loop,verifier,"R2 unbounded memory access, make sure to bounds check any such access"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,392,kvfree,0,native_kfunc_permission,verifier,calling kernel function vfree is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,393,kvfree_call_rcu,0,native_kfunc_permission,verifier,calling kernel function call_rcu is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,394,kvfree_rcu_cb,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'phys_base': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,395,ldsem_down_read,0,other_verifier_or_interleaved,verifier,"18: (db) r6 = atomic64_fetch_add((u64 *)(r1 +0), r6)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,396,legitimize_links,0,native_kfunc_permission,verifier,calling kernel function __legitimize_path is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,397,legitimize_root,0,other_verifier_or_interleaved,verifier,25: (63) *(u32 *)(r7 +60) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,398,list_lru_add,0,bounds_or_loop,verifier,math between ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,399,list_lru_del,0,bounds_or_loop,verifier,math between ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,400,load_elf_phdrs,0,native_kfunc_permission,verifier,calling kernel function __kmalloc_noprof is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,401,load_script,0,native_kfunc_permission,verifier,calling kernel function strnchr is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,402,lock_for_kill,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_trylock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,403,lock_hrtimer_base,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irqsave is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,404,lock_mm_and_find_vma,0,native_kfunc_permission,verifier,calling kernel function __do_trace_mmap_lock_start_locking is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,405,lock_timer_base,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irqsave is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,406,lock_vma_under_rcu,0,native_kfunc_permission,verifier,calling kernel function mas_walk is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,407,lookup_constant,0,native_kfunc_permission,verifier,calling kernel function strcmp is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,408,lookup_dcache,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,409,lookup_fast,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,410,lookup_mnt,0,native_kfunc_permission,verifier,calling kernel function __lookup_mnt is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,411,lookup_one_qstr_excl,0,native_kfunc_permission,verifier,calling kernel function lookup_dcache is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,412,lookup_slow,0,native_kfunc_permission,verifier,calling kernel function down_read is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,413,lru_activate,0,other_verifier_or_interleaved,verifier,28: (7b) *(u64 *)(r3 +8) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,414,lru_add,0,other_verifier_or_interleaved,verifier,14: (db) lock *(u64 *)(r7 +0) &= r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,415,make_visible,0,other_verifier_or_interleaved,verifier,12: (7b) *(u64 *)(r2 +304) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,416,map_anon_folio_pte_nopf,0,bounds_or_loop,verifier,math between ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,417,may_create_dentry,0,nullable_rcu_dereference,verifier,R1 invalid mem access 'rcu_ptr_or_null_'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,418,may_open,0,native_kfunc_permission,verifier,calling kernel function inode_permission is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,419,may_setattr,0,native_kfunc_permission,verifier,calling kernel function inode_owner_or_capable is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,420,maybe_free_mountpoint,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,421,memalloc_apply_gfp_scope,0,other_verifier_or_interleaved,verifier,14: (63) *(u32 *)(r1 +44) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,422,memfd_check_seals_mmap,0,typed_container_offset,verifier,R1 is ptr_inode invalid negative access: off=-108
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,423,memory_open,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,424,migrate_task_rq_fair,0,native_kfunc_permission,verifier,calling kernel function remove_entity_load_avg is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,425,mix_pool_bytes,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irqsave is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,426,mlock_drain_local,0,native_kfunc_permission,verifier,calling kernel function mlock_folio_batch is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,427,mlock_future_ok,0,native_kfunc_permission,verifier,calling kernel function cap_capable is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,428,mm_free_global_asid,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,429,mmap_action_prepare,0,native_kfunc_permission,verifier,calling kernel function remap_pfn_range_prepare is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,430,mmap_read_lock_maybe_expand,0,native_kfunc_permission,verifier,calling kernel function __do_trace_mmap_lock_start_locking is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,431,mnt_add_to_ns,0,other_verifier_or_interleaved,verifier,13: (7b) *(u64 *)(r2 +232) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,432,mnt_drop_write,0,native_kfunc_permission,verifier,calling kernel function mnt_put_write_access is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,433,mnt_get_write_access,0,typed_container_offset,verifier,access beyond struct vfsmount at off 56 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,434,mnt_put_write_access,0,typed_container_offset,verifier,access beyond struct vfsmount at off 56 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,435,mnt_want_write,0,native_readonly_access,verifier,"R1 type=rdonly_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,436,mntput_no_expire,0,other_verifier_or_interleaved,verifier,20: (c3) lock *(u32 *)(r0 +0) += r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,437,mod_node_page_state,0,other_verifier_or_interleaved,verifier,"R1 type=untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,438,mount_capable,0,native_kfunc_permission,verifier,calling kernel function cap_capable is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,439,mount_too_revealing,0,scalar_dereference,verifier,R1 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,440,move_page_tables,0,native_kfunc_permission,verifier,calling kernel function can_align_down is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,441,mprotect_folio_pte_batch,0,bounds_or_loop,verifier,math between ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,442,mutex_spin_on_owner,0,typed_container_offset,verifier,access beyond struct mutex at off 24 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,443,mutex_trylock,0,typed_container_offset,verifier,access beyond struct (anon) at off 0 size 24
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,444,n_tty_write,0,native_kfunc_permission,verifier,calling kernel function __tty_check_change is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,445,name_to_int,0,typed_container_offset,verifier,access beyond struct (anon) at off 0 size 16
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,446,namespace_unlock,0,other_verifier_or_interleaved,verifier,25: (7b) *(u64 *)(r1 +8) = r3
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,447,native_send_call_func_single_ipi,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,448,native_smp_send_reschedule,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,449,nd_jump_link,0,native_kfunc_permission,verifier,calling kernel function path_put is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,450,nd_jump_root,0,other_verifier_or_interleaved,verifier,153: (7b) *(u64 *)(r7 +8) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,451,new_inode,0,native_kfunc_permission,verifier,calling kernel function alloc_inode is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,452,next_uptodate_folio,0,pointer_integer_operation,verifier,R1 bitwise operator &= on pointer prohibited
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,453,note_interrupt,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,454,notifier_call_chain,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,455,osq_lock,0,other_verifier_or_interleaved,verifier,16: (63) *(u32 *)(r7 +16) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,456,osq_unlock,0,other_verifier_or_interleaved,verifier,"14: (c3) r0 = atomic_cmpxchg((u32 *)(r6 +0), r0, r2)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,457,page_cache_pipe_buf_confirm,0,pointer_integer_operation,verifier,R2 bitwise operator &= on pointer prohibited
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,458,page_cache_pipe_buf_release,0,pointer_integer_operation,verifier,R2 bitwise operator &= on pointer prohibited
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,459,path_get,0,typed_container_offset,verifier,access beyond struct vfsmount at off 56 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,460,path_lookupat,0,native_kfunc_permission,verifier,calling kernel function path_init is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,461,path_parentat,0,native_kfunc_permission,verifier,calling kernel function path_init is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,462,path_put,0,native_kfunc_permission,verifier,calling kernel function dput is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,463,pcpu_alloc_area,0,native_kfunc_permission,verifier,calling kernel function _find_next_zero_bit is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,464,pcpu_block_update,0,other_verifier_or_interleaved,verifier,11: (63) *(u32 *)(r1 +24) = r4
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,465,pcpu_block_update_hint_alloc,0,bounds_or_loop,verifier,math between ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,466,pcpu_chunk_refresh_hint,0,other_verifier_or_interleaved,verifier,23: (63) *(u32 *)(r7 +28) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,467,pcpu_chunk_relocate,0,other_verifier_or_interleaved,verifier,74: (7b) *(u64 *)(r5 +8) = r0
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,468,pcpu_find_block_fit,0,native_kfunc_permission,verifier,calling kernel function pcpu_next_fit_region is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,469,pcpu_free_area,0,native_kfunc_permission,verifier,calling kernel function _find_next_bit is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,470,pcpu_next_fit_region,0,other_verifier_or_interleaved,verifier,R4 type=scalar expected=fp
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,471,pcpu_next_md_free_region,0,other_verifier_or_interleaved,verifier,R2 type=scalar expected=fp
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,472,perf_adjust_freq_unthr_context,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,473,perf_event_comm,0,native_kfunc_permission,verifier,calling kernel function sized_strscpy is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,474,perf_event_exit_task,0,other_verifier_or_interleaved,verifier,"14: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +1824), r0, r9)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,475,perf_event_fork,0,native_kfunc_permission,verifier,calling kernel function perf_event_task is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,476,perf_event_mmap,0,typed_container_offset,verifier,access beyond struct list_head at off 656 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,477,perf_event_namespaces,0,native_kfunc_permission,verifier,calling kernel function mntns_get is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,478,perf_event_task,0,native_kfunc_permission,verifier,calling kernel function perf_iterate_sb is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,479,perf_event_task_tick,0,native_readonly_access,verifier,R0 cannot write into rdonly_mem
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,480,perf_pin_task_context,0,native_kfunc_permission,verifier,calling kernel function perf_lock_task_context is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,481,pgd_free,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'phys_base': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,482,pick_next_entity,0,typed_container_offset,verifier,access beyond struct rb_node at off 73 size 1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,483,pick_next_task_fair,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,484,pick_task_fair,0,native_kfunc_permission,verifier,calling kernel function update_curr is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,485,pid_child_should_wake,0,typed_container_offset,verifier,"R3 is ptr_signal_struct invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,486,pid_delete_dentry,0,typed_container_offset,verifier,R1 is ptr_inode invalid negative access: off=-72
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,487,pid_revalidate,0,typed_container_offset,verifier,R9 is ptr_inode invalid negative access: off=-72
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,488,pid_vnr,0,typed_container_offset,verifier,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,489,pidfs_exit,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irq is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,490,pidfs_free_pid,0,native_kfunc_permission,verifier,calling kernel function kfree is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,491,pipe_lock,0,other_verifier_or_interleaved,verifier,"18: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +0), r0, r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,492,pipe_release,0,native_readonly_access,verifier,R7 cannot write into rdonly_untrusted_mem
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,493,pipe_unlock,0,other_verifier_or_interleaved,verifier,"18: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +0), r0, r2)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,494,place_entity,0,native_kfunc_permission,verifier,calling kernel function avg_vruntime is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,495,pmd_install,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'phys_base': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,496,post_init_entity_util_avg,0,native_readonly_access,verifier,math between rdonly_mem pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,497,prep_compound_page,0,other_verifier_or_interleaved,verifier,8: (7b) *(u64 *)(r6 +0) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,498,prep_new_page,0,other_verifier_or_interleaved,verifier,22: (7b) *(u64 *)(r8 +40) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,499,prepare_creds,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'cred_jar': incompatible types, expected [177] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,500,prepare_to_swait_event,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irqsave is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,501,prepare_to_wait_event,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irqsave is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,502,prepend_name,0,native_kfunc_permission,verifier,calling kernel function prepend is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,503,prepend_path,0,typed_container_offset,verifier,access beyond the end of member len (mend:12) in struct prepend_buffer with off 8 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,504,proc_alloc_inode,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'proc_inode_cachep': incompatible types, expected [362] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,505,proc_evict_inode,0,native_kfunc_permission,verifier,calling kernel function truncate_inode_pages_final is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,506,proc_exe_link,0,native_kfunc_permission,verifier,calling kernel function get_task_exe_file is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,507,proc_free_inode,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'proc_inode_cachep': incompatible types, expected [275] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,508,proc_invalidate_siblings_dcache,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,509,proc_pid_evict_inode,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,510,proc_pid_instantiate,0,native_kfunc_permission,verifier,calling kernel function proc_pid_make_base_inode is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,511,proc_pid_lookup,0,other_verifier_or_interleaved,verifier,R1 must be referenced or trusted
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,512,proc_pid_permission,0,typed_container_offset,verifier,R8 is ptr_inode invalid negative access: off=-72
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,513,proc_pident_instantiate,0,scalar_dereference,verifier,R3 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,514,proc_pident_lookup,0,native_kfunc_permission,verifier,calling kernel function get_pid_task is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,515,proc_root_lookup,0,native_kfunc_permission,verifier,calling kernel function proc_pid_lookup is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,516,proc_tgid_base_lookup,0,typed_container_offset,verifier,R1 is ptr_inode invalid negative access: off=-72
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,517,process_echoes,0,native_readonly_access,verifier,R8 cannot write into rdonly_untrusted_mem
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,518,process_timeout,0,typed_container_offset,verifier,access beyond struct timer_list at off 40 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,519,pte_alloc_one,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'init_mm': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,520,pte_offset_map_lock,0,native_kfunc_permission,verifier,calling kernel function __pte_offset_map is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,521,pte_offset_map_rw_nolock,0,native_kfunc_permission,verifier,calling kernel function __pte_offset_map is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,522,ptep_clear_flush,0,unsupported_call_abi,verifier,The function ptep_clear_flush return type STRUCT is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,523,ptrace_may_access,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,524,put_arg_page,0,pointer_integer_operation,verifier,R2 bitwise operator &= on pointer prohibited
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,525,put_cred_rcu,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'cred_jar': incompatible types, expected [136] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,526,put_files_struct,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'files_cachep': incompatible types, expected [232] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,527,put_pid,0,typed_container_offset,verifier,"R2 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,528,put_pipe_info,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,529,put_prev_task_fair,0,native_kfunc_permission,verifier,calling kernel function update_curr is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,530,put_prev_task_idle,0,other_verifier_or_interleaved,verifier,19: (7b) *(u64 *)(r2 +224) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,531,put_task_stack,0,other_verifier_or_interleaved,verifier,"12: (c3) r1 = atomic_fetch_add((u32 *)(r7 +2088), r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,532,put_task_struct_rcu_user,0,other_verifier_or_interleaved,verifier,"12: (c3) r1 = atomic_fetch_add((u32 *)(r7 +2024), r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,533,put_ucounts,0,other_verifier_or_interleaved,verifier,"13: (c3) r1 = atomic_fetch_add((u32 *)(r7 +48), r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,534,putname,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) '__names_cache': incompatible types, expected [85] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,535,queued_spin_lock_slowpath,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,536,randomize_page,0,native_kfunc_permission,verifier,calling kernel function get_random_u64 is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,537,randomize_stack_top,0,native_kfunc_permission,verifier,calling kernel function get_random_u64 is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,538,raw_irqentry_exit_cond_resched,0,native_kfunc_permission,verifier,calling kernel function preempt_schedule_irq is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,539,rcu_accelerate_cbs,0,native_kfunc_permission,verifier,calling kernel function rcu_segcblist_accelerate is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,540,rcu_advance_cbs,0,native_kfunc_permission,verifier,calling kernel function rcu_segcblist_advance is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,541,rcu_core_si,0,native_kfunc_permission,verifier,calling kernel function rcu_core is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,542,rcu_free_slab,0,typed_container_offset,verifier,R7 is ptr_callback_head invalid negative access: off=-16
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,543,rcu_gp_cleanup,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,544,rcu_gp_kthread_wake,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,545,rcu_gp_slow,0,scalar_dereference,verifier,R2 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,546,rcu_gpnum_ovf,0,other_verifier_or_interleaved,verifier,16: (73) *(u8 *)(r2 +20) = r3
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,547,rcu_is_cpu_rrupt_from_idle,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,548,rcu_note_context_switch,0,native_kfunc_permission,verifier,calling kernel function __do_trace_rcu_utilization is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,549,rcu_qs,0,other_verifier_or_interleaved,verifier,23: (73) *(u8 *)(r0 +16) = r9
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,550,rcu_report_qs_rdp,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irqsave is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,551,rcu_report_qs_rnp,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_unlock_irqrestore is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,552,rcu_sched_clock_irq,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,553,rcu_segcblist_accelerate,0,other_verifier_or_interleaved,verifier,59: (7b) *(u64 *)(r9 +0) = r4
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,554,rcu_segcblist_advance,0,other_verifier_or_interleaved,verifier,34: (7b) *(u64 *)(r6 +8) = r8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,555,rcu_segcblist_extract_done_cbs,0,other_verifier_or_interleaved,verifier,14: (7b) *(u64 *)(r2 +16) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,556,rcu_stall_kick_kthreads,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,557,rcu_start_this_gp,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,558,rcu_watching_snap_save,0,other_verifier_or_interleaved,verifier,27: (63) *(u32 *)(r7 +280) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,559,recalc_sigpending,0,native_kfunc_permission,verifier,calling kernel function recalc_sigpending_tsk is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,560,recalc_sigpending_tsk,0,unknown_effect_pointer,verifier,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,561,redirected_tty_write,0,unsupported_call_abi,verifier,The function _printk with variable args is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,562,release_pages,0,scalar_dereference,verifier,R2 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,563,release_task,0,other_verifier_or_interleaved,verifier,23: (db) lock *(u64 *)(r6 +120) += r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,564,relocate_vma_down,0,native_kfunc_permission,verifier,calling kernel function mas_find is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,565,remove_entity_load_avg,0,typed_container_offset,verifier,R7 is ptr_sched_entity invalid negative access: off=-108
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,566,remove_vma,0,native_kfunc_permission,verifier,calling kernel function arena_vm_close is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,567,restore_altstack,0,native_kfunc_permission,verifier,calling kernel function _copy_from_user is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,568,restore_nameidata,0,other_verifier_or_interleaved,verifier,14: (7b) *(u64 *)(r0 +1456) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,569,reusable_anon_vma,0,bounds_or_loop,verifier,invalid unbounded variable-offset read from stack R2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,570,rw_verify_area,0,scalar_dereference,verifier,R3 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,571,sched_balance_trigger,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,572,sched_cgroup_fork,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irqsave is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,573,sched_exec,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irqsave is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,574,sched_fork,0,other_verifier_or_interleaved,verifier,128: (73) *(u8 *)(r7 +216) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,575,sched_tick,0,native_kfunc_permission,verifier,calling kernel function housekeeping_test_cpu is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,576,schedule,0,native_kfunc_permission,verifier,calling kernel function wq_worker_sleeping is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,577,schedule_tail,0,native_kfunc_permission,verifier,calling kernel function finish_task_switch is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,578,schedule_timeout,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,579,search_exception_tables,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) '__start___ex_table': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,580,select_collect,0,scalar_dereference,verifier,R7 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,581,select_task_rq_fair,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,582,serial8250_default_handle_irq,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,583,serial8250_handle_irq,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irqsave is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,584,serial8250_handle_irq_locked,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,585,serial8250_modem_status,0,other_verifier_or_interleaved,verifier,recursive call from () to ()
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,586,set_cred_ucounts,0,native_kfunc_permission,verifier,calling kernel function alloc_ucounts is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,587,set_dumpable,0,other_verifier_or_interleaved,verifier,"29: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +1136), r0, r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,588,set_mm_exe_file,0,other_verifier_or_interleaved,verifier,"25: (c3) r0 = atomic_cmpxchg((u32 *)(r4 +296), r0, r5)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,589,set_next_task_fair,0,other_verifier_or_interleaved,verifier,39: (7b) *(u64 *)(r0 +216) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,590,set_next_task_idle,0,native_kfunc_permission,verifier,calling kernel function __update_idle_core is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,591,set_normalized_timespec64,0,other_verifier_or_interleaved,verifier,19: (7b) *(u64 *)(r1 +8) = r3
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,592,set_personality_64bit,0,unknown_effect_pointer,verifier,kernel function bpf_ebpfos_effect_atomic_and8 args#0 pointer type UNKNOWN  is not supported
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,593,set_pte_range,0,bounds_or_loop,verifier,math between ptr_ pointer and register with unbounded min value is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,594,set_task_cpu,0,native_kfunc_permission,verifier,calling kernel function __do_trace_sched_migrate_task is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,595,set_task_max_allowed_capacity,0,typed_container_offset,verifier,access beyond struct list_head at off 40 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,596,set_tracefs_inode_owner,0,typed_container_offset,verifier,access beyond struct inode at off 528 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,597,setattr_prepare,0,native_kfunc_permission,verifier,calling kernel function inode_newsize_ok is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,598,setattr_should_drop_sgid,0,native_kfunc_permission,verifier,calling kernel function in_group_p is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,599,setattr_should_drop_suidgid,0,native_kfunc_permission,verifier,calling kernel function setattr_should_drop_sgid is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,600,setup_mnt,0,other_verifier_or_interleaved,verifier,15: (c3) lock *(u32 *)(r9 +148) += r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,601,setup_new_exec,0,native_kfunc_permission,verifier,calling kernel function arch_pick_mmap_layout is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,602,shmem_alloc_inode,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'shmem_inode_cachep': incompatible types, expected [355] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,603,shmem_fault,0,native_kfunc_permission,verifier,calling kernel function shmem_falloc_wait is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,604,shmem_file_open,0,other_verifier_or_interleaved,verifier,10: (63) *(u32 *)(r2 +4) = r3
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,605,shmem_file_read_iter,0,native_kfunc_permission,verifier,calling kernel function filemap_get_entry is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,606,shmem_file_splice_read,0,scalar_dereference,verifier,R5 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,607,shmem_free_fc,0,native_kfunc_permission,verifier,calling kernel function kfree is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,608,shmem_getattr,0,typed_container_offset,verifier,R6 is ptr_inode invalid negative access: off=-88
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,609,shmem_init_fs_context,0,native_kfunc_permission,verifier,calling kernel function __kmalloc_cache_noprof is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,610,shmem_init_inode,0,other_verifier_or_interleaved,verifier,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,611,shmem_mmap_prepare,0,native_kfunc_permission,verifier,calling kernel function touch_atime is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,612,shmem_parse_monolithic,0,native_kfunc_permission,verifier,calling kernel function vfs_parse_monolithic_sep is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,613,shmem_parse_one,0,unsupported_call_abi,verifier,The function logfc with variable args is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,614,shmem_reserve_inode,0,unsupported_call_abi,verifier,The function _printk with variable args is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,615,shrink_dcache_tree,0,native_kfunc_permission,verifier,calling kernel function d_walk is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,616,shrink_dentry_list,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,617,sigaction_compat_abi,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,618,sighand_ctor,0,other_verifier_or_interleaved,verifier,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,619,signal_setup_done,0,native_kfunc_permission,verifier,calling kernel function force_sigsegv is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,620,signal_wake_up_state,0,unknown_effect_pointer,verifier,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,621,simple_lookup,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,622,simple_setattr,0,native_kfunc_permission,verifier,calling kernel function setattr_prepare is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,623,special_mapping_close,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,624,special_mapping_fault,0,native_kfunc_permission,verifier,calling kernel function vdso_fault is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,625,splice_file_to_pipe,0,native_kfunc_permission,verifier,calling kernel function pipe_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,626,splice_folio_into_pipe,0,typed_container_offset,verifier,"R8 is ptr_pipe_buffer invalid variable offset: off=24, var_off=(0x0; 0x3ffffffff8)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,627,splice_from_pipe_next,0,other_verifier_or_interleaved,verifier,too many different kernel function calls
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,628,start_dl_timer,0,typed_container_offset,verifier,R7 is ptr_sched_dl_entity invalid negative access: off=-412
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,629,swake_up_locked,0,typed_container_offset,verifier,R9 is ptr_list_head invalid negative access: off=-8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,630,swake_up_one,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irqsave is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,631,switch_task_namespaces,0,native_kfunc_permission,verifier,calling kernel function nsproxy_ns_active_get is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,632,task_clear_jobctl_pending,0,other_verifier_or_interleaved,verifier,24: (7b) *(u64 *)(r7 +1016) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,633,task_dead_fair,0,native_kfunc_permission,verifier,calling kernel function _task_rq_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,634,task_dump_owner,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,635,task_fork_fair,0,native_kfunc_permission,verifier,calling kernel function set_task_max_allowed_capacity is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,636,task_tick_fair,0,native_kfunc_permission,verifier,calling kernel function update_curr is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,637,task_tick_idle,0,other_verifier_or_interleaved,verifier,19: (7b) *(u64 *)(r2 +224) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,638,task_work_add,0,other_verifier_or_interleaved,verifier,30: (7b) *(u64 *)(r9 +0) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,639,tear_down_vmas,0,other_verifier_or_interleaved,verifier,24: (63) *(u32 *)(r8 +72) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,640,terminate_walk,0,native_kfunc_permission,verifier,calling kernel function drop_links is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,641,thread_group_cputime,0,native_kfunc_permission,verifier,calling kernel function task_sched_runtime is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,642,tick_handle_periodic,0,other_verifier_or_interleaved,verifier,36: (63) *(u32 *)(r8 +76) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,643,tick_periodic,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,644,tlb_finish_mmu,0,other_verifier_or_interleaved,verifier,17: (7b) *(u64 *)(r7 +16) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,645,tlb_flush_mmu,0,native_kfunc_permission,verifier,calling kernel function flush_tlb_mm_range is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,646,tlb_remove_table,0,native_kfunc_permission,verifier,calling kernel function get_free_pages_noprof is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,647,tlb_remove_table_rcu,0,typed_container_offset,verifier,access beyond struct callback_head at off 16 size 4
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,648,tlb_table_flush,0,native_kfunc_permission,verifier,calling kernel function flush_tlb_mm_range is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,649,to_shrink_list,0,native_kfunc_permission,verifier,calling kernel function d_lru_del is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,650,touch_atime,0,native_kfunc_permission,verifier,calling kernel function atime_needs_update is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,651,tracefs_d_revalidate,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,652,tracefs_permission,0,native_kfunc_permission,verifier,calling kernel function set_tracefs_inode_owner is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,653,tracefs_setattr,0,typed_container_offset,verifier,access beyond struct inode at off 520 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,654,truncate_inode_pages_final,0,unknown_effect_pointer,verifier,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,655,truncate_pagecache,0,native_kfunc_permission,verifier,calling kernel function unmap_mapping_pages is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,656,truncate_setsize,0,other_verifier_or_interleaved,verifier,14: (7b) *(u64 *)(r8 +56) = r7
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,657,try_grab_folio,0,other_verifier_or_interleaved,verifier,"30: (c3) r0 = atomic_fetch_add((u32 *)(r1 +0), r0)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,658,try_release_thread_stack_to_cache,0,native_readonly_access,verifier,R1 cannot write into rdonly_mem
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,659,try_to_unlazy,0,native_kfunc_permission,verifier,calling kernel function drop_links is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,660,ttwu_do_activate,0,other_verifier_or_interleaved,verifier,too many different kernel function calls
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,661,ttwu_queue_wakelist,0,typed_container_offset,verifier,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,662,tty_kref_put,0,other_verifier_or_interleaved,verifier,"15: (c3) r1 = atomic_fetch_add((u32 *)(r7 +0), r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,663,tty_ldisc_ref_wait,0,native_kfunc_permission,verifier,calling kernel function ldsem_down_read is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,664,tty_port_default_wakeup,0,native_kfunc_permission,verifier,calling kernel function tty_port_tty_get is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,665,tty_port_tty_get,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irqsave is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,666,tty_update_time,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,667,tty_wakeup,0,native_kfunc_permission,verifier,calling kernel function tty_ldisc_ref is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,668,tty_write_lock,0,native_kfunc_permission,verifier,calling kernel function mutex_trylock is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,669,uart_flush_chars,0,native_kfunc_permission,verifier,calling kernel function uart_start is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,670,uart_start,0,native_readonly_access,verifier,R8 cannot write into rdonly_untrusted_mem
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,671,uart_write_room,0,native_readonly_access,verifier,R6 cannot write into rdonly_untrusted_mem
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,672,unlink_anon_vmas,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'anon_vma_chain_cachep': incompatible types, expected [144] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,673,unlink_file_vma_batch_add,0,native_kfunc_permission,verifier,calling kernel function unlink_file_vma_batch_process is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,674,unlink_file_vma_batch_process,0,native_kfunc_permission,verifier,calling kernel function down_write is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,675,unlock_page,0,pointer_integer_operation,verifier,R2 bitwise operator &= on pointer prohibited
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,676,unmap_mapping_pages,0,native_kfunc_permission,verifier,calling kernel function down_read is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,677,unmap_region,0,native_kfunc_permission,verifier,calling kernel function __tlb_gather_mmu is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,678,unmap_vmas,0,native_kfunc_permission,verifier,calling kernel function __zap_vma_range is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,679,unmapped_area_topdown,0,native_kfunc_permission,verifier,calling kernel function mas_empty_area_rev is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,680,unshare_fd,0,native_kfunc_permission,verifier,calling kernel function dup_fd is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,681,unshare_files,0,native_kfunc_permission,verifier,calling kernel function unshare_fd is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,682,unwind_deferred_task_exit,0,native_kfunc_permission,verifier,calling kernel function process_unwind_deferred is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,683,up_read,0,other_verifier_or_interleaved,verifier,"15: (db) r1 = atomic64_fetch_add((u64 *)(r7 +0), r1)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,684,up_write,0,other_verifier_or_interleaved,verifier,15: (7b) *(u64 *)(r7 +8) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,685,update_curr,0,native_kfunc_permission,verifier,calling kernel function update_se is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,686,update_curr_dl_se,0,native_kfunc_permission,verifier,calling kernel function __do_trace_sched_dl_throttle_tp is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,687,update_deadline,0,other_verifier_or_interleaved,verifier,36: (7b) *(u64 *)(r2 +40) = r3
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,688,update_dl_rq_load_avg,0,other_verifier_or_interleaved,verifier,22: (7b) *(u64 *)(r7 +2752) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,689,update_group_capacity,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,690,update_other_load_avgs,0,native_kfunc_permission,verifier,calling kernel function update_rt_rq_load_avg is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,691,update_process_times,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,692,update_rq_clock,0,other_verifier_or_interleaved,verifier,18: (63) *(u32 *)(r7 +2528) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,693,update_rt_rq_load_avg,0,other_verifier_or_interleaved,verifier,22: (7b) *(u64 *)(r7 +2688) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,694,update_se,0,other_verifier_or_interleaved,verifier,21: (7b) *(u64 *)(r2 +96) = r3
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,695,update_vsyscall,0,scalar_dereference,verifier,R2 invalid mem access 'scalar'
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,696,update_wall_time,0,unsupported_call_abi,verifier,The function _printk with variable args is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,697,uprobe_clear_state,0,other_verifier_or_interleaved,verifier,"17: (db) r0 = atomic64_cmpxchg((u64 *)(r1 +0), r0, r9)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,698,uprobe_deny_signal,0,other_verifier_or_interleaved,verifier,16: (73) *(u8 *)(r8 +112) = r6
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,699,uprobe_end_dup_mmap,0,native_readonly_access,verifier,"R1 type=rdonly_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,700,uprobe_free_utask,0,other_verifier_or_interleaved,verifier,13: (7b) *(u64 *)(r1 +2000) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,701,uprobe_munmap,0,native_kfunc_permission,verifier,calling kernel function vma_has_uprobes is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,702,uprobe_start_dup_mmap,0,native_readonly_access,verifier,"R1 type=rdonly_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,703,user_disable_single_step,0,native_kfunc_permission,verifier,calling kernel function set_task_blockstep is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,704,user_path_at,0,native_kfunc_permission,verifier,calling kernel function do_getname is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,705,vdso_fault,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'phys_base': not found in kernel BTF
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,706,vfs_create_mount,0,native_kfunc_permission,verifier,calling kernel function alloc_vfsmnt is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,707,vfs_fstatat,0,native_kfunc_permission,verifier,calling kernel function do_getname is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,708,vfs_getattr_nosec,0,other_verifier_or_interleaved,verifier,23: (7b) *(u64 *)(r9 +184) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,709,vfs_parse_fs_param_source,0,unsupported_call_abi,verifier,The function logfc with variable args is unsupported.
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,710,vfs_parse_monolithic_sep,0,native_kfunc_permission,verifier,calling kernel function acpi_fwnode_get_name is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,711,vfs_read,0,native_kfunc_permission,verifier,calling kernel function rw_verify_area is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,712,vfs_statx,0,native_kfunc_permission,verifier,calling kernel function filename_lookup is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,713,vfs_statx_path,0,native_kfunc_permission,verifier,calling kernel function vfs_getattr_nosec is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,714,vfs_write,0,native_kfunc_permission,verifier,calling kernel function rw_verify_area is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,715,vm_area_alloc,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'vm_area_cachep': incompatible types, expected [218] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,716,vm_area_dup,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'vm_area_cachep': incompatible types, expected [149] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,717,vm_area_free,0,libbpf_load_or_diagnostic,libbpf_load,"libbpf: extern (var ksym) 'vm_area_cachep': incompatible types, expected [111] ptr , but kernel has [334] ptr"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,718,vm_normal_page,0,native_kfunc_permission,verifier,calling kernel function print_bad_page_map is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,719,vm_stat_account,0,other_verifier_or_interleaved,verifier,8: (7b) *(u64 *)(r1 +296) = r4
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,720,vm_unmapped_area,0,native_kfunc_permission,verifier,calling kernel function unmapped_area_topdown is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,721,vma_complete,0,native_kfunc_permission,verifier,calling kernel function vma_interval_tree_insert is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,722,vma_expand,0,native_kfunc_permission,verifier,calling kernel function __vma_start_write is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,723,vma_interval_tree_augment_rotate,0,typed_container_offset,verifier,access beyond struct rb_node at off 24 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,724,vma_interval_tree_insert,0,typed_container_offset,verifier,access beyond struct rb_node at off 24 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,725,vma_interval_tree_insert_after,0,typed_container_offset,verifier,access beyond struct rb_node at off 24 size 8
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,726,vma_interval_tree_remove,0,bounds_or_loop,verifier,infinite loop detected at insn 23
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,727,vma_link,0,native_kfunc_permission,verifier,calling kernel function mas_preallocate is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,728,vma_link_file,0,native_kfunc_permission,verifier,calling kernel function down_write is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,729,vma_merge_new_range,0,other_verifier_or_interleaved,verifier,46: (63) *(u32 *)(r7 +112) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,730,vma_modify,0,other_verifier_or_interleaved,verifier,62: (63) *(u32 *)(r9 +112) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,731,vma_modify_flags,0,native_kfunc_permission,verifier,calling kernel function vma_modify is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,732,vma_prepare,0,native_kfunc_permission,verifier,calling kernel function uprobe_munmap is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,733,vma_set_page_prot,0,native_kfunc_permission,verifier,calling kernel function vma_wants_writenotify is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,734,vma_shrink,0,other_verifier_or_interleaved,verifier,40: (7b) *(u64 *)(r6 +8) = r3
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,735,vma_wants_writenotify,0,native_kfunc_permission,verifier,calling kernel function vma_fs_can_writeback is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,736,vms_complete_munmap_vmas,0,other_verifier_or_interleaved,verifier,20: (63) *(u32 *)(r8 +128) = r2
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,737,vms_gather_munmap_vmas,0,native_kfunc_permission,verifier,calling kernel function __split_vma is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,738,vruntime_eligible,1,,verifier,
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,739,wait_consider_task,0,other_verifier_or_interleaved,verifier,74: (63) *(u32 *)(r7 +80) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,740,wait_for_space,0,native_kfunc_permission,verifier,calling kernel function pipe_wait_writable is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,741,wake_up_new_task,0,native_kfunc_permission,verifier,calling kernel function _raw_spin_lock_irqsave is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,742,wakeup_preempt,0,native_kfunc_permission,verifier,calling kernel function wakeup_preempt_dl is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,743,wakeup_preempt_idle,0,native_kfunc_permission,verifier,calling kernel function __resched_curr is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,744,woken_wake_function,0,other_verifier_or_interleaved,verifier,24: (63) *(u32 *)(r9 +0) = r1
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,745,workingset_activation,0,other_verifier_or_interleaved,verifier,"18: (db) r0 = atomic64_fetch_add((u64 *)(r1 +0), r0)"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,746,would_dump,0,native_kfunc_permission,verifier,calling kernel function inode_permission is not allowed
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,747,xattr_resolve_name,0,other_verifier_or_interleaved,verifier,"invalid kptr access, R0 type=scalar expected=ptr_xattr_handler or untrusted_ptr_xattr_handler"
+i-embedded-var-btf-20261005/r-c775/stock-loads.tsv,748,zap_other_threads,0,other_verifier_or_interleaved,verifier,18: (63) *(u32 *)(r1 +112) = r9

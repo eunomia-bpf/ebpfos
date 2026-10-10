@@ -1,0 +1,16 @@
+source,source_line,record,types,variables,sections,overlaps,section,variable,offset,previous_end,previous,status
+i-embedded-var-btf-20261005/boot/inventory.log,1,BTF_INVENTORY,59206,9451,10,0,,,,,,
+i-embedded-var-btf-20261005/invalid-control-inventory.log,1,BTF_OVERLAP,,,,,.data,init_uts_ns,886208,886912,init_uts_ns,
+i-embedded-var-btf-20261005/invalid-control-inventory.log,2,BTF_OVERLAP,,,,,.data,debug_non_panic_cpus,954505,954508,keep_bootcon,
+i-embedded-var-btf-20261005/invalid-control-inventory.log,3,BTF_OVERLAP,,,,,.init.data,initramfs_async,297625,297628,do_retain_initrd,
+i-embedded-var-btf-20261005/invalid-control-inventory.log,4,BTF_OVERLAP,,,,,.init.data,mirrored_kernelcore,347997,348000,memblock_debug,
+i-embedded-var-btf-20261005/invalid-control-inventory.log,5,BTF_OVERLAP,,,,,.rodata,linux_banner,649040,649203,linux_banner,
+i-embedded-var-btf-20261005/invalid-control-inventory.log,6,BTF_OVERLAP,,,,,.rodata,vmap_allow_huge,699349,699352,ioremap_max_page_shift,
+i-embedded-var-btf-20261005/invalid-control-inventory.log,7,BTF_INVENTORY,59144,9392,10,6,,,,,,
+i-embedded-var-btf-20261005/native/inventory-layout.log,1,BTF_INVENTORY,59187,9451,10,0,,,,,,
+i-embedded-var-btf-20261005/native/inventory-resolved.log,1,BTF_INVENTORY,59206,9451,10,0,,,,,,
+i-embedded-var-btf-20261005/native/inventory.log,1,BTF_INVENTORY,59183,9451,10,0,,,,,,
+i-embedded-var-btf-20261005/resolved-kvm/console.log,193,BTF_INVENTORY,59206,9451,10,0,,,,,,
+i-embedded-var-btf-20261005/resolved-kvm/console.log,194,BTF_STOCK_LOAD,,,,,,,,,,0
+i-embedded-var-btf-20261005/resolved-kvm/stock-btf.log,1,BTF_INVENTORY,59206,9451,10,0,,,,,,
+i-embedded-var-btf-20261005/resolved-kvm/stock-btf.log,2,BTF_STOCK_LOAD,,,,,,,,,,0

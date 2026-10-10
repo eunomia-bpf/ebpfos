@@ -1,0 +1,4 @@
+function,before_accepted,before_failure,before_diagnostic_kind,before_detail,after_accepted,after_failure,after_diagnostic_kind,after_detail
+calc_global_load,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF,0,native_readonly_access,verifier,R4 cannot write into rdonly_mem
+calc_global_load_tick,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'jiffies': not found in kernel BTF,0,koperation_permission,verifier,kfunc btf_id 33733 is not registered as a KOperation
+vdso_fault,0,libbpf_load_or_diagnostic,libbpf_load,libbpf: extern (var ksym) 'phys_base': not found in kernel BTF,0,other_verifier_or_interleaved,verifier,42: (7b) *(u64 *)(r3 +80) = r2

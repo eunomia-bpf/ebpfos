@@ -1,0 +1,998 @@
+source,source_line,function,events,subsystem,first_failure,join
+kernel-src/fs/file_table.c,2,____fput,13,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,3,___d_drop,12,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/page_alloc.c,4,___free_pages,52,mm,,exact
+kernel-src/mm/slub.c,5,___slab_alloc,2376,mm,,exact
+kernel-src/kernel/sched/core.c,6,___task_rq_lock,7,sched/time,,exact
+kernel-src/kernel/sched/pelt.c,7,__accumulate_pelt_segments,32,sched/time,,exact
+kernel-src/mm/page_alloc.c,8,__alloc_frozen_pages_noprof,457,mm,,exact
+kernel-src/mm/interval_tree.c,9,__anon_vma_interval_tree_augment_rotate,16,mm,,exact
+kernel-src/mm/rmap.c,10,__anon_vma_prepare,31,mm,,exact
+kernel-src/arch/x86/mm/fault.c,11,__bad_area_nosemaphore,1,mm,,exact
+kernel-src/kernel/fork.c,12,__cleanup_sighand,7,process/exec,,exact
+kernel-src/arch/x86/kernel/irq.c,13,__common_interrupt,17,other,,exact
+kernel-src/fs/dcache.c,14,__d_alloc,285,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,15,__d_free,2,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,16,__d_instantiate,273,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,17,__d_lookup,291,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,18,__d_lookup_rcu,339,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,19,__d_lookup_unhash,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,20,__d_rehash,282,vfs + ramfs/tmpfs,,exact
+kernel-src/arch/x86/kernel/apic/ipi.c,21,__default_send_IPI_dest_field,19,irq,,exact
+kernel-src/fs/dcache.c,22,__dentry_kill,15,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/fair.c,23,__dequeue_entity,18,sched/time,,exact
+kernel-src/kernel/signal.c,24,__dequeue_signal,14,process/exec,,exact
+kernel-src/mm/memory.c,25,__do_fault,21,mm,,exact
+kernel-src/fs/pipe.c,26,__do_pipe_flags,3,pipe,,exact
+kernel-src/kernel/exit.c,27,__do_wait,18,process/exec,,exact
+kernel-src/kernel/sched/fair.c,28,__enqueue_entity,19,sched/time,,exact
+kernel-src/fs/file.c,29,__file_ref_put,7,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,30,__filename_parentat,272,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/smp.c,31,__flush_smp_call_function_queue,12,other,,exact
+kernel-src/mm/swap.c,32,__folio_batch_add_and_move,207,mm,,exact
+kernel-src/fs/namei.c,33,__follow_mount_rcu,15,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file_table.c,34,__fput,18,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file_table.c,35,__fput_deferred,13,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/page_alloc.c,36,__free_frozen_pages,73,mm,,exact
+kernel-src/mm/slub.c,37,__free_slab,18,mm,,exact
+kernel-src/fs/fs_parser.c,38,__fs_parse,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file.c,39,__get_file_rcu,19,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/page_alloc.c,40,__get_pfnblock_flags_mask,215,mm,,exact
+kernel-src/mm/mmap.c,41,__get_unmapped_area,59,mm,,exact
+kernel-src/mm/gup.c,42,__get_user_pages,21,mm,,exact
+kernel-src/mm/vmalloc.c,43,__get_vm_area_node,5,mm,,exact
+kernel-src/kernel/irq/handle.c,44,__handle_irq_event_percpu,17,irq,,exact
+kernel-src/kernel/time/hrtimer.c,45,__hrtimer_get_next_event,2,sched/time,,exact
+kernel-src/kernel/time/hrtimer.c,46,__hrtimer_run_queues,20,sched/time,,exact
+kernel-src/kernel/time/hrtimer.c,47,__hrtimer_setup,14,sched/time,,exact
+kernel-src/fs/read_write.c,48,__kernel_read,14,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/slub.c,49,__kmalloc_cache_node_noprof,5,mm,,exact
+kernel-src/mm/slub.c,50,__kmalloc_cache_noprof,35,mm,,exact
+kernel-src/mm/slub.c,51,__kmalloc_node_noprof,5,mm,,exact
+kernel-src/mm/slub.c,52,__kmalloc_node_track_caller_noprof,274,mm,,exact
+kernel-src/mm/slub.c,53,__kmalloc_noprof,67,mm,,exact
+kernel-src/mm/slub.c,54,__kmem_cache_free_bulk,50,mm,,exact
+kernel-src/mm/slub.c,55,__kvmalloc_node_noprof,1,mm,,exact
+kernel-src/fs/namespace.c,56,__legitimize_mnt,316,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,57,__legitimize_path,313,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/softirq.c,58,__local_bh_enable_ip,36,irq,,exact
+kernel-src/fs/namespace.c,59,__lookup_mnt,21,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,60,__lookup_slow,9,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/fs-writeback.c,61,__mark_inode_dirty,9,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/vma.c,62,__mmap_complete,31,mm,,exact
+kernel-src/kernel/fork.c,63,__mmdrop,12,process/exec,,exact
+kernel-src/mm/vmstat.c,64,__mod_zone_page_state,623,mm,,exact
+kernel-src/kernel/rcu/tree.c,65,__note_gp_changes,12,locking/rcu/workqueue,,exact
+kernel-src/kernel/nscommon.c,66,__ns_ref_active_get,14,other,,exact
+kernel-src/kernel/nscommon.c,67,__ns_ref_active_put,14,other,,exact
+kernel-src/mm/swap.c,68,__page_cache_release,142,mm,,exact
+kernel-src/mm/memory.c,69,__pmd_alloc,48,mm,,exact
+kernel-src/mm/memory.c,70,__pte_alloc,56,mm,,exact
+kernel-src/mm/pgtable-generic.c,71,__pte_offset_map,1258,mm,,exact
+kernel-src/kernel/ptrace.c,72,__ptrace_may_access,12,other,,exact
+kernel-src/mm/memory.c,73,__pud_alloc,32,mm,,exact
+kernel-src/mm/rmap.c,74,__put_anon_vma,66,mm,,exact
+kernel-src/kernel/cred.c,75,__put_cred,7,process/exec,,exact
+kernel-src/fs/file.c,76,__put_unused_fd,26,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/time/hrtimer.c,77,__remove_hrtimer,2,sched/time,,exact
+kernel-src/mm/vma.c,78,__remove_shared_vm_struct,70,mm,,exact
+kernel-src/kernel/sched/core.c,79,__resched_curr,38,sched/time,,exact
+kernel-src/kernel/sched/fair.c,80,__sched_balance_update_blocked_averages,10,sched/time,,exact
+kernel-src/kernel/sched/core.c,81,__sched_fork,7,sched/time,,exact
+kernel-src/kernel/signal.c,82,__send_signal_locked,7,process/exec,,exact
+kernel-src/kernel/signal.c,83,__set_current_blocked,14,process/exec,,exact
+kernel-src/kernel/signal.c,84,__set_task_blocked,14,process/exec,,exact
+kernel-src/fs/exec.c,85,__set_task_comm,11,process/exec,,exact
+kernel-src/kernel/signal.c,86,__sigqueue_free,7,process/exec,,exact
+kernel-src/kernel/smp.c,87,__smp_call_single_queue,12,other,,exact
+kernel-src/mm/vma.c,88,__split_vma,7,mm,,exact
+kernel-src/fs/namei.c,89,__start_dirop,272,vfs + ramfs/tmpfs,,exact
+kernel-src/arch/x86/kernel/apic/apic.c,90,__sysvec_apic_timer_interrupt,20,irq,,exact
+kernel-src/arch/x86/kernel/smp.c,91,__sysvec_call_function_single,12,other,,exact
+kernel-src/kernel/pid.c,92,__task_pid_nr_ns,49,process/exec,,exact
+kernel-src/kernel/time/timekeeping.c,93,__timekeeping_advance,5,sched/time,,exact
+kernel-src/mm/mmu_gather.c,94,__tlb_gather_mmu,24,mm,,exact
+kernel-src/mm/mmu_gather.c,95,__tlb_remove_folio_pages_size,4238,mm,,exact
+kernel-src/fs/namei.c,96,__traverse_mounts,3,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/time/timer.c,97,__try_to_del_timer_sync,1,sched/time,,exact
+kernel-src/drivers/tty/serial/serial_core.c,98,__uart_start,18,tty/serial,,exact
+kernel-src/fs/namespace.c,99,__unlock_mount,1,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/pelt.c,100,__update_load_avg_blocked_se,14,sched/time,,exact
+kernel-src/kernel/sched/pelt.c,101,__update_load_avg_cfs_rq,71,sched/time,,exact
+kernel-src/kernel/sched/pelt.c,102,__update_load_avg_se,54,sched/time,,exact
+kernel-src/fs/xattr.c,103,__vfs_getxattr,8,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/util.c,104,__vm_enough_memory,80,mm,,exact
+kernel-src/mm/vma.c,105,__vm_munmap,3,mm,,exact
+kernel-src/mm/vma.c,106,__vma_link_file,35,mm,,exact
+kernel-src/mm/mmap_lock.c,107,__vma_start_exclude_readers,412,mm,,exact
+kernel-src/mm/mmap_lock.c,108,__vma_start_write,412,mm,,exact
+kernel-src/mm/vmalloc.c,109,__vmalloc_node_noprof,5,mm,,exact
+kernel-src/mm/vmalloc.c,110,__vmalloc_node_range_noprof,5,mm,,exact
+kernel-src/mm/vmalloc.c,111,__vmap_pages_range_noflush,5,mm,,exact
+kernel-src/mm/memory.c,112,__vmf_anon_prepare,164,mm,,exact
+kernel-src/kernel/sched/wait_bit.c,113,__wake_up_bit,16,sched/time,,exact
+kernel-src/kernel/sched/wait.c,114,__wake_up_common,52,sched/time,,exact
+kernel-src/kernel/sched/wait.c,115,__wake_up_common_lock,52,sched/time,,exact
+kernel-src/arch/x86/kernel/process.c,116,__x64_sys_arch_prctl,7,other,,exact
+kernel-src/mm/mmap.c,117,__x64_sys_brk,35,mm,,exact
+kernel-src/kernel/fork.c,118,__x64_sys_clone,7,process/exec,,exact
+kernel-src/fs/open.c,119,__x64_sys_close,25,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file.c,120,__x64_sys_dup2,8,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/exec.c,121,__x64_sys_execve,7,process/exec,,exact
+kernel-src/kernel/exit.c,122,__x64_sys_exit_group,7,process/exec,,exact
+kernel-src/fs/fcntl.c,123,__x64_sys_fcntl,2,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sys.c,124,__x64_sys_getppid,1,other,,exact
+kernel-src/drivers/char/random.c,125,__x64_sys_getrandom,7,other,,exact
+kernel-src/arch/x86/kernel/sys_x86_64.c,126,__x64_sys_mmap,3,other,,exact
+kernel-src/fs/namespace.c,127,__x64_sys_mount,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/stat.c,128,__x64_sys_newfstatat,3,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sys.c,129,__x64_sys_newuname,1,other,,exact
+kernel-src/fs/open.c,130,__x64_sys_openat,5,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sys.c,131,__x64_sys_prctl,11,other,,exact
+kernel-src/kernel/sys.c,132,__x64_sys_prlimit64,7,other,,exact
+kernel-src/kernel/sys_ni.c,133,__x64_sys_rseq,7,other,,exact
+kernel-src/kernel/signal.c,134,__x64_sys_rt_sigaction,13,process/exec,,exact
+kernel-src/arch/x86/kernel/signal_64.c,135,__x64_sys_rt_sigreturn,7,other,,exact
+kernel-src/fs/read_write.c,136,__x64_sys_sendfile64,5,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,137,__x64_sys_symlink,272,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/exit.c,138,__x64_sys_wait4,13,process/exec,,exact
+kernel-src/mm/memory.c,139,__zap_vma_range,157,mm,,exact
+kernel-src/mm/page_alloc.c,140,__zone_watermark_ok,46,mm,,exact
+kernel-src/drivers/char/random.c,141,_get_random_bytes,15,other,,exact
+kernel-src/mm/mmap.c,142,_install_special_mapping,21,mm,,exact
+kernel-src/kernel/locking/spinlock.c,143,_raw_read_lock,40,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/spinlock.c,144,_raw_read_unlock,40,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/spinlock.c,145,_raw_spin_lock,3700,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/spinlock.c,146,_raw_spin_lock_irq,130,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/spinlock.c,147,_raw_spin_lock_irqsave,4123,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/spinlock.c,148,_raw_spin_trylock,569,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/spinlock.c,149,_raw_spin_unlock,4259,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/spinlock.c,150,_raw_spin_unlock_irq,132,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/spinlock.c,151,_raw_spin_unlock_irqrestore,4130,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/spinlock.c,152,_raw_write_lock_irq,21,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/spinlock.c,153,_raw_write_unlock_irq,21,locking/rcu/workqueue,,exact
+kernel-src/kernel/sched/cputime.c,154,account_process_tick,20,sched/time,,exact
+kernel-src/kernel/sched/cputime.c,155,account_system_time,5,sched/time,,exact
+kernel-src/fs/exec.c,156,acct_arg_size,28,process/exec,,exact
+kernel-src/kernel/sched/core.c,157,activate_task,19,sched/time,,exact
+kernel-src/drivers/char/random.c,158,add_device_randomness,14,other,,exact
+kernel-src/drivers/char/random.c,159,add_interrupt_randomness,16,other,,exact
+kernel-src/kernel/sched/wait.c,160,add_wait_queue,19,sched/time,,exact
+kernel-src/fs/exec.c,161,alloc_bprm,7,process/exec,,exact
+kernel-src/fs/file_table.c,162,alloc_empty_file,18,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file.c,163,alloc_fd,13,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file_table.c,164,alloc_file,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file_table.c,165,alloc_file_clone,3,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file_table.c,166,alloc_file_pseudo,3,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/slub.c,167,alloc_from_pcs,2061,mm,,exact
+kernel-src/fs/fs_context.c,168,alloc_fs_context,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/inode.c,169,alloc_inode,285,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/mremap.c,170,alloc_new_pud,14,mm,,exact
+kernel-src/kernel/pid.c,171,alloc_pid,7,process/exec,,exact
+kernel-src/fs/pipe.c,172,alloc_pipe_info,4,pipe,,exact
+kernel-src/fs/namespace.c,173,alloc_vfsmnt,1,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/vmalloc.c,174,alloc_vmap_area,5,mm,,exact
+kernel-src/fs/pipe.c,175,anon_pipe_buf_release,3,pipe,,exact
+kernel-src/fs/pipe.c,176,anon_pipe_put_page,3,pipe,,exact
+kernel-src/fs/pipe.c,177,anon_pipe_read,6,pipe,,exact
+kernel-src/fs/pipe.c,178,anon_pipe_write,3,pipe,,exact
+kernel-src/mm/rmap.c,179,anon_vma_clone,42,mm,,exact
+kernel-src/mm/rmap.c,180,anon_vma_fork,77,mm,,exact
+kernel-src/mm/interval_tree.c,181,anon_vma_interval_tree_insert,143,mm,,exact
+kernel-src/mm/interval_tree.c,182,anon_vma_interval_tree_remove,143,mm,,exact
+kernel-src/arch/x86/kernel/apic/vector.c,183,apic_ack_edge,17,irq,,exact
+kernel-src/arch/x86/kernel/apic/vector.c,184,apic_ack_irq,17,irq,,exact
+kernel-src/arch/x86/kernel/process.c,185,arch_align_stack,14,other,,exact
+kernel-src/kernel/sched/idle.c,186,arch_cpu_idle_exit,33,sched/time,,exact
+kernel-src/arch/x86/kernel/signal.c,187,arch_do_signal_or_restart,7,other,,exact
+kernel-src/arch/x86/kernel/sys_x86_64.c,188,arch_get_unmapped_area_topdown,59,other,,exact
+kernel-src/arch/x86/mm/mmap.c,189,arch_pick_mmap_layout,7,mm,,exact
+kernel-src/arch/x86/kernel/cpu/aperfmperf.c,190,arch_scale_freq_tick,20,other,,exact
+kernel-src/arch/x86/kernel/process.c,191,arch_setup_new_exec,7,other,,exact
+kernel-src/arch/x86/kernel/uprobes.c,192,arch_uprobe_clear_state,14,other,,exact
+kernel-src/fs/inode.c,193,atime_needs_update,73,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/fair.c,194,attach_entity_load_avg,7,sched/time,,exact
+kernel-src/fs/namespace.c,195,attach_recursive_mnt,1,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/wait.c,196,autoremove_wake_function,4,sched/time,,exact
+kernel-src/kernel/sched/fair.c,197,avg_vruntime,45,sched/time,,exact
+kernel-src/arch/x86/mm/fault.c,198,bad_area_nosemaphore,1,mm,,exact
+kernel-src/fs/exec.c,199,begin_new_exec,7,process/exec,,exact
+kernel-src/lib/crypto/x86/blake2s.h,200,blake2s_compress,3,other,,exact
+kernel-src/lib/crypto/blake2s.c,201,blake2s_update,28,other,,exact
+kernel-src/fs/exec.c,202,bprm_execve,7,process/exec,,exact
+kernel-src/fs/exec.c,203,bprm_stack_limits,7,process/exec,,exact
+kernel-src/kernel/sched/loadavg.c,204,calc_global_load,5,sched/time,,exact
+kernel-src/kernel/sched/loadavg.c,205,calc_global_load_tick,20,sched/time,,exact
+kernel-src/kernel/time/timer.c,206,calc_wheel_index,2,sched/time,,exact
+kernel-src/kernel/signal.c,207,calculate_sigpending,7,process/exec,,exact
+kernel-src/kernel/sched/core.c,208,call_function_single_prep_ipi,12,sched/time,,exact
+kernel-src/fs/proc/base.c,209,call_proc_get_link,12,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/rcu/tree.c,210,call_rcu,310,locking/rcu/workqueue,,exact
+kernel-src/kernel/time/timer.c,211,call_timer_fn,1,sched/time,,exact
+kernel-src/mm/vma.c,212,can_vma_merge_left,52,mm,,exact
+kernel-src/mm/vma.c,213,can_vma_merge_right,31,mm,,exact
+kernel-src/security/commoncap.c,214,cap_bprm_creds_from_file,7,other,,exact
+kernel-src/security/commoncap.c,215,cap_capable,82,other,,exact
+kernel-src/security/commoncap.c,216,cap_mmap_addr,59,other,,exact
+kernel-src/security/commoncap.c,217,cap_task_prctl,11,other,,exact
+kernel-src/lib/crypto/chacha-block-generic.c,218,chacha_block_generic,45,other,,exact
+kernel-src/lib/crypto/chacha-block-generic.c,219,chacha_permute,45,other,,exact
+kernel-src/mm/mprotect.c,220,change_protection,7,mm,,exact
+kernel-src/mm/mmap.c,221,check_brk_limits,21,mm,,exact
+kernel-src/mm/gup.c,222,check_vma_flags,21,mm,,exact
+kernel-src/kernel/exit.c,223,child_wait_callback,5,process/exec,,exact
+kernel-src/kernel/sched/fair.c,224,choose_idle_cpu,14,sched/time,,exact
+kernel-src/arch/x86/mm/tlb.c,225,choose_new_asid,21,mm,,exact
+kernel-src/fs/char_dev.c,226,chrdev_open,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/inode.c,227,clear_inode,15,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/time/clockevents.c,228,clockevents_program_event,20,sched/time,,exact
+kernel-src/kernel/cred.c,229,commit_creds,7,process/exec,,exact
+kernel-src/mm/vma.c,230,commit_merge,14,mm,,exact
+kernel-src/fs/namei.c,231,complete_walk,296,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/cred.c,232,copy_creds,7,process/exec,,exact
+kernel-src/kernel/fork.c,233,copy_files,7,process/exec,,exact
+kernel-src/arch/x86/kernel/fpu/signal.c,234,copy_fpstate_to_sigframe,7,other,,exact
+kernel-src/mm/maccess.c,235,copy_from_kernel_nofault,16,mm,,exact
+kernel-src/arch/x86/mm/maccess.c,236,copy_from_kernel_nofault_allowed,16,mm,,exact
+kernel-src/kernel/fork.c,237,copy_fs,7,process/exec,,exact
+kernel-src/fs/fs_struct.c,238,copy_fs_struct,7,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/fork.c,239,copy_mm,7,process/exec,,exact
+kernel-src/kernel/nsproxy.c,240,copy_namespaces,7,other,,exact
+kernel-src/kernel/fork.c,241,copy_oom_score_adj,7,process/exec,,exact
+kernel-src/mm/memory.c,242,copy_page_range,77,mm,,exact
+kernel-src/kernel/fork.c,243,copy_process,7,process/exec,,exact
+kernel-src/kernel/fork.c,244,copy_sighand,7,process/exec,,exact
+kernel-src/kernel/fork.c,245,copy_signal,7,process/exec,,exact
+kernel-src/fs/exec.c,246,copy_string_kernel,7,process/exec,,exact
+kernel-src/fs/exec.c,247,copy_strings,14,process/exec,,exact
+kernel-src/arch/x86/kernel/process.c,248,copy_thread,7,other,,exact
+kernel-src/fs/exec.c,249,count,14,process/exec,,exact
+kernel-src/fs/namespace.c,250,count_mounts,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/stat.c,251,cp_new_stat,3,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/fair.c,252,cpu_util,84,sched/time,,exact
+kernel-src/kernel/sched/cputime.c,253,cputime_adjust,7,sched/time,,exact
+kernel-src/fs/binfmt_elf.c,254,create_elf_tables,7,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/vma_exec.c,255,create_init_stack_vma,7,mm,,exact
+kernel-src/fs/pipe.c,256,create_pipe_files,3,pipe,,exact
+kernel-src/drivers/char/random.c,257,crng_fast_key_erasure,1,other,,exact
+kernel-src/drivers/char/random.c,258,crng_make_state,29,other,,exact
+kernel-src/arch/x86/kernel/process_64.c,259,current_save_fsgs,7,other,,exact
+kernel-src/fs/inode.c,260,current_time,82,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,261,d_add,270,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,262,d_alloc,270,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,263,d_alloc_parallel,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,264,d_find_any_alias,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,265,d_flags_for_inode,285,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,266,d_instantiate,3,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,267,d_invalidate,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,268,d_lookup,275,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,269,d_lru_add,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,270,d_lru_del,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,271,d_make_persistent,270,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,272,d_op_flags,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/d_path.c,273,d_path,8,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,274,d_same_name,11,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,275,d_set_mounted,2,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,276,d_splice_alias_ops,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,277,d_walk,18,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/super.c,278,deactivate_super,7,vfs + ramfs/tmpfs,,exact
+kernel-src/arch/x86/kernel/apic/ipi.c,279,default_send_IPI_single_phys,19,irq,,exact
+kernel-src/kernel/pid.c,280,delayed_put_pid,1,process/exec,,exact
+kernel-src/kernel/exit.c,281,delayed_put_task_struct,1,process/exec,,exact
+kernel-src/kernel/events/uprobes.c,282,delayed_uprobe_remove,14,other,,exact
+kernel-src/fs/dcache.c,283,dentry_free,15,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/inode.c,284,dentry_needs_remove_privs,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,285,dentry_unlink_inode,15,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/fair.c,286,dequeue_entities,18,sched/time,,exact
+kernel-src/kernel/signal.c,287,dequeue_signal,7,process/exec,,exact
+kernel-src/kernel/sched/fair.c,288,dequeue_task_fair,18,sched/time,,exact
+kernel-src/fs/inode.c,289,destroy_inode,15,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/time/timer.c,290,detach_if_pending,3,sched/time,,exact
+kernel-src/kernel/events/core.c,291,detach_task_ctx_data,7,other,,exact
+kernel-src/drivers/base/devtmpfs.c,292,devtmpfs_get_tree,1,other,,exact
+kernel-src/drivers/base/devtmpfs.c,293,devtmpfs_init_fs_context,1,other,,exact
+kernel-src/fs/splice.c,294,direct_file_splice_eof,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/splice.c,295,direct_splice_actor,1,vfs + ramfs/tmpfs,,exact
+kernel-src/drivers/tty/tty_jobctrl.c,296,disassociate_ctty,7,tty/serial,,exact
+kernel-src/kernel/sched/deadline.c,297,dl_server_start,19,sched/time,,exact
+kernel-src/kernel/sched/deadline.c,298,dl_server_update_idle,32,sched/time,,exact
+kernel-src/fs/namespace.c,299,do_add_mount,1,vfs + ramfs/tmpfs,,exact
+kernel-src/arch/x86/kernel/process_64.c,300,do_arch_prctl_64,7,other,,exact
+kernel-src/mm/vma.c,301,do_brk_flags,21,mm,,exact
+kernel-src/fs/file.c,302,do_close_on_exec,7,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/ucount.c,303,do_dec_rlimit_put_ucounts,7,other,,exact
+kernel-src/fs/open.c,304,do_dentry_open,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file.c,305,do_dup2,8,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/exec.c,306,do_execveat_common,7,process/exec,,exact
+kernel-src/kernel/exit.c,307,do_exit,7,process/exec,,exact
+kernel-src/fs/namei.c,308,do_file_open,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,309,do_getname,568,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/exit.c,310,do_group_exit,7,process/exec,,exact
+kernel-src/kernel/sched/idle.c,311,do_idle,18,sched/time,,exact
+kernel-src/fs/namespace.c,312,do_lock_mount,1,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/mmap.c,313,do_mmap,31,mm,,exact
+kernel-src/fs/namespace.c,314,do_mount,1,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/mprotect.c,315,do_mprotect_pkey,7,mm,,exact
+kernel-src/fs/namespace.c,316,do_new_mount,1,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/signal.c,317,do_notify_parent,7,process/exec,,exact
+kernel-src/fs/exec.c,318,do_open_execat,7,process/exec,,exact
+kernel-src/drivers/tty/n_tty.c,319,do_output_char,6,tty/serial,,exact
+kernel-src/fs/pipe.c,320,do_pipe2,3,pipe,,exact
+kernel-src/kernel/sys.c,321,do_prlimit,7,other,,exact
+kernel-src/fs/stat.c,322,do_readlinkat,8,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/read_write.c,323,do_sendfile,5,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/signal.c,324,do_sigaction,13,process/exec,,exact
+kernel-src/kernel/signal.c,325,do_sigaltstack,7,process/exec,,exact
+kernel-src/fs/splice.c,326,do_splice_direct_actor,3,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/splice.c,327,do_splice_read,5,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/open.c,328,do_sys_open,5,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/open.c,329,do_sys_openat2,5,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/core.c,330,do_task_dead,7,sched/time,,exact
+kernel-src/fs/open.c,331,do_truncate,1,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/vma.c,332,do_vmi_align_munmap,3,mm,,exact
+kernel-src/mm/vma.c,333,do_vmi_munmap,10,mm,,exact
+kernel-src/kernel/exit.c,334,do_wait,13,process/exec,,exact
+kernel-src/kernel/locking/rwsem.c,335,down_read,75,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/rwsem.c,336,down_read_killable,19,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/rwsem.c,337,down_read_trylock,51,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/rwsem.c,338,down_write,596,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/rwsem.c,339,down_write_killable,126,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/rwsem.c,340,downgrade_write,3,locking/rcu/workqueue,,exact
+kernel-src/fs/dcache.c,341,dput,944,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,342,dput_to_list,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file.c,343,dup_fd,7,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/fork.c,344,dup_mm_exe_file,7,process/exec,,exact
+kernel-src/mm/mmap.c,345,dup_mmap,7,mm,,exact
+kernel-src/kernel/fork.c,346,dup_task_struct,7,process/exec,,exact
+kernel-src/kernel/sched/core.c,347,dup_user_cpus_ptr,7,sched/time,,exact
+kernel-src/fs/binfmt_elf.c,348,elf_load,28,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,349,end_creating_path,270,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,350,end_dirop,270,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/fair.c,351,enqueue_task_fair,19,sched/time,,exact
+kernel-src/kernel/time/timer.c,352,enqueue_timer,2,sched/time,,exact
+kernel-src/kernel/sched/fair.c,353,entity_lag,18,sched/time,,exact
+kernel-src/fs/inode.c,354,evict,15,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/char_dev.c,355,exact_lock,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/char_dev.c,356,exact_match,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/exec.c,357,exec_mmap,7,process/exec,,exact
+kernel-src/kernel/nsproxy.c,358,exec_task_namespaces,7,other,,exact
+kernel-src/fs/file.c,359,exit_files,7,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/fs_struct.c,360,exit_fs,7,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/mmap.c,361,exit_mmap,14,mm,,exact
+kernel-src/kernel/futex/core.c,362,exit_robust_list,14,other,,exact
+kernel-src/kernel/signal.c,363,exit_signals,7,process/exec,,exact
+kernel-src/kernel/rcu/tasks.h,364,exit_tasks_rcu_finish,7,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tasks.h,365,exit_tasks_rcu_start,7,locking/rcu/workqueue,,exact
+kernel-src/mm/vma.c,366,expand_downwards,7,mm,,exact
+kernel-src/fs/file.c,367,expand_files,8,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file.c,368,f_dupfd,2,vfs + ramfs/tmpfs,,exact
+kernel-src/drivers/char/random.c,369,fast_mix,16,other,,exact
+kernel-src/arch/x86/mm/fault.c,370,fault_in_kernel_space,500,mm,,exact
+kernel-src/fs/namespace.c,371,fc_mount,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file.c,372,fd_install,13,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file.c,373,fdget,29,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file.c,374,fdget_pos,19,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file.c,375,fdget_raw,2,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file.c,376,file_close_fd,25,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file.c,377,file_close_fd_locked,25,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/fcntl.c,378,file_f_owner_release,18,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file_table.c,379,file_init_path,6,vfs + ramfs/tmpfs,,exact
+kernel-src/drivers/tty/tty_io.c,380,file_tty_write,6,tty/serial,,exact
+kernel-src/mm/filemap.c,381,filemap_get_entry,29,mm,,exact
+kernel-src/mm/filemap.c,382,filemap_map_pages,277,mm,,exact
+kernel-src/fs/namei.c,383,filename_create,272,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,384,filename_lookup,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,385,filename_symlinkat,272,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/open.c,386,filp_flush,55,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/exec.c,387,finalize_exec,7,process/exec,,exact
+kernel-src/mm/mmap.c,388,find_extend_vma_locked,7,mm,,exact
+kernel-src/fs/filesystems.c,389,find_filesystem,1,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/vma.c,390,find_mergeable_anon_vma,31,mm,,exact
+kernel-src/fs/dcache.c,391,find_submount,6,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/pid.c,392,find_task_by_pid_ns,6,process/exec,,exact
+kernel-src/mm/vmalloc.c,393,find_vmap_area,5,mm,,exact
+kernel-src/fs/dcache.c,394,finish_dput,9,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/memory.c,395,finish_fault,21,mm,,exact
+kernel-src/kernel/rcu/update.c,396,finish_rcuwait,255,locking/rcu/workqueue,,exact
+kernel-src/kernel/sched/swait.c,397,finish_swait,2,sched/time,,exact
+kernel-src/kernel/sched/core.c,398,finish_task_switch,36,sched/time,,exact
+kernel-src/kernel/sched/wait.c,399,finish_wait,4,sched/time,,exact
+kernel-src/arch/x86/mm/extable.c,400,fixup_exception,1,mm,,exact
+kernel-src/kernel/signal.c,401,flush_sigqueue,14,process/exec,,exact
+kernel-src/kernel/signal.c,402,flush_sigqueue_mask,2,process/exec,,exact
+kernel-src/kernel/smp.c,403,flush_smp_call_function_queue,18,other,,exact
+kernel-src/arch/x86/kernel/process.c,404,flush_thread,7,other,,exact
+kernel-src/mm/rmap.c,405,flush_tlb_batched_pending,192,mm,,exact
+kernel-src/arch/x86/mm/tlb.c,406,flush_tlb_func,124,mm,,exact
+kernel-src/arch/x86/mm/tlb.c,407,flush_tlb_mm_range,131,mm,,exact
+kernel-src/arch/x86/mm/tlb.c,408,flush_tlb_one_user,111,mm,,exact
+kernel-src/mm/swap.c,409,folio_activate,43,mm,,exact
+kernel-src/mm/rmap.c,410,folio_add_file_rmap_ptes,4008,mm,,exact
+kernel-src/mm/swap.c,411,folio_add_lru_vma,164,mm,,exact
+kernel-src/mm/rmap.c,412,folio_add_new_anon_rmap,164,mm,,exact
+kernel-src/mm/swap.c,413,folio_batch_move_lru,11,mm,,exact
+kernel-src/mm/swap.c,414,folio_mark_accessed,4025,mm,,exact
+kernel-src/mm/rmap.c,415,folio_remove_rmap_ptes,4317,mm,,exact
+kernel-src/mm/swap.c,416,folios_put_refs,167,mm,,exact
+kernel-src/arch/x86/kernel/fpu/core.c,417,fpregs_mark_activate,14,other,,exact
+kernel-src/arch/x86/kernel/fpu/core.c,418,fpstate_reset,14,other,,exact
+kernel-src/arch/x86/kernel/fpu/core.c,419,fpu__clear_user_states,7,other,,exact
+kernel-src/arch/x86/kernel/fpu/core.c,420,fpu__drop,7,other,,exact
+kernel-src/arch/x86/kernel/fpu/signal.c,421,fpu__restore_sig,7,other,,exact
+kernel-src/arch/x86/kernel/fpu/core.c,422,fpu_clone,7,other,,exact
+kernel-src/arch/x86/kernel/fpu/core.c,423,fpu_flush_thread,7,other,,exact
+kernel-src/fs/file_table.c,424,fput,103,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file_table.c,425,fput_close,30,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file_table.c,426,fput_close_sync,25,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/exec.c,427,free_bprm,7,process/exec,,exact
+kernel-src/mm/page_alloc.c,428,free_frozen_page_commit,215,mm,,exact
+kernel-src/fs/fs_struct.c,429,free_fs_struct,7,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/inode.c,430,free_inode_nonrcu,3,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/page_alloc.c,431,free_pages,17,mm,,exact
+kernel-src/mm/percpu.c,432,free_percpu,26,mm,,exact
+kernel-src/mm/memory.c,433,free_pgd_range,66,mm,,exact
+kernel-src/mm/memory.c,434,free_pgtables,17,mm,,exact
+kernel-src/kernel/pid.c,435,free_pid,7,process/exec,,exact
+kernel-src/fs/pipe.c,436,free_pipe_info,4,pipe,,exact
+kernel-src/mm/slub.c,437,free_slab,28,mm,,exact
+kernel-src/mm/page_alloc.c,438,free_tail_page_prepare,9,mm,,exact
+kernel-src/mm/slub.c,439,free_to_partial_list,1178,mm,,exact
+kernel-src/mm/slub.c,440,free_to_pcs,1101,mm,,exact
+kernel-src/kernel/user.c,441,free_uid,5,other,,exact
+kernel-src/mm/page_alloc.c,442,free_unref_folios,15,mm,,exact
+kernel-src/mm/vmalloc.c,443,free_vmap_area_rb_augment_cb_rotate,4,mm,,exact
+kernel-src/kernel/futex/core.c,444,futex_cleanup,14,other,,exact
+kernel-src/kernel/futex/core.c,445,futex_cleanup_begin,14,other,,exact
+kernel-src/kernel/futex/core.c,446,futex_exec_release,7,other,,exact
+kernel-src/kernel/futex/core.c,447,futex_exit_release,7,other,,exact
+kernel-src/kernel/futex/core.c,448,futex_hash_free,14,other,,exact
+kernel-src/fs/stat.c,449,generic_fillattr,3,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,450,generic_permission,310,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/inode.c,451,generic_update_time,8,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/exec.c,452,get_arg_page,21,process/exec,,exact
+kernel-src/mm/page_alloc.c,453,get_free_pages_noprof,35,mm,,exact
+kernel-src/fs/filesystems.c,454,get_fs_type,1,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/fork.c,455,get_mm_exe_file,19,process/exec,,exact
+kernel-src/fs/namespace.c,456,get_mountpoint,2,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/inode.c,457,get_next_ino,15,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/mremap.c,458,get_old_pud,14,mm,,exact
+kernel-src/mm/page_alloc.c,459,get_page_from_freelist,457,mm,,exact
+kernel-src/kernel/pid.c,460,get_pid_task,30,process/exec,,exact
+kernel-src/drivers/char/random.c,461,get_random_bytes_user,7,other,,exact
+kernel-src/drivers/char/random.c,462,get_random_u16,14,other,,exact
+kernel-src/drivers/char/random.c,463,get_random_u32,270,other,,exact
+kernel-src/drivers/char/random.c,464,get_random_u64,21,other,,exact
+kernel-src/arch/x86/kernel/signal.c,465,get_sigframe,7,other,,exact
+kernel-src/kernel/signal.c,466,get_signal,7,process/exec,,exact
+kernel-src/kernel/fork.c,467,get_task_exe_file,12,process/exec,,exact
+kernel-src/kernel/pid.c,468,get_task_pid,19,process/exec,,exact
+kernel-src/mm/gup.c,469,get_user_pages_remote,21,mm,,exact
+kernel-src/security/commoncap.c,470,get_vfs_caps_from_disk,7,other,,exact
+kernel-src/fs/namespace.c,471,graft_tree,1,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/gup.c,472,gup_vma_lookup,21,mm,,exact
+kernel-src/fs/namei.c,473,handle_dots,2,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/irq/chip.c,474,handle_edge_irq,17,irq,,exact
+kernel-src/kernel/irq/handle.c,475,handle_irq_event,17,irq,,exact
+kernel-src/kernel/irq/handle.c,476,handle_irq_event_percpu,17,irq,,exact
+kernel-src/mm/memory.c,477,handle_mm_fault,513,mm,,exact
+kernel-src/kernel/softirq.c,478,handle_softirqs,19,irq,,exact
+kernel-src/fs/proc/base.c,479,has_pid_permissions,12,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/time/hrtimer.c,480,hrtimer_active,2,sched/time,,exact
+kernel-src/kernel/time/hrtimer.c,481,hrtimer_reprogram,2,sched/time,,exact
+kernel-src/kernel/time/hrtimer.c,482,hrtimer_run_queues,20,sched/time,,exact
+kernel-src/kernel/time/hrtimer.c,483,hrtimer_setup,14,sched/time,,exact
+kernel-src/kernel/time/hrtimer.c,484,hrtimer_start_range_ns,2,sched/time,,exact
+kernel-src/kernel/time/hrtimer.c,485,hrtimer_try_to_cancel,2,sched/time,,exact
+kernel-src/kernel/time/hrtimer.c,486,hrtimer_update_next_event,1,sched/time,,exact
+kernel-src/fs/inode.c,487,i_callback,2,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/inode.c,488,igrab,6,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/groups.c,489,in_group_p,7,other,,exact
+kernel-src/kernel/ucount.c,490,inc_rlimit_get_ucounts,7,other,,exact
+kernel-src/kernel/sched/deadline.c,491,init_dl_entity,7,sched/time,,exact
+kernel-src/fs/file_table.c,492,init_file,18,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/inode.c,493,init_once.15495,14,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/inode.c,494,inode_init_always_gfp,285,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/inode.c,495,inode_init_owner,270,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/fs-writeback.c,496,inode_io_list_del,15,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/inode.c,497,inode_just_drop,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/attr.c,498,inode_newsize_ok,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,499,inode_permission,313,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/inode.c,500,inode_set_ctime_current,555,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/inode.c,501,inode_set_ctime_to_ts,556,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/inode.c,502,inode_update_time,8,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/fs-writeback.c,503,inode_wait_for_writeback,15,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/vma.c,504,insert_vm_struct,28,mm,,exact
+kernel-src/mm/vmalloc.c,505,insert_vmap_area,5,mm,,exact
+kernel-src/mm/vmalloc.c,506,insert_vmap_area_augment,4,mm,,exact
+kernel-src/kernel/time/timer.c,507,internal_add_timer,2,sched/time,,exact
+kernel-src/kernel/rcu/tree.c,508,invoke_rcu_core,15,locking/rcu/workqueue,,exact
+kernel-src/drivers/tty/serial/8250/8250_port.c,509,io_serial_in,62,tty/serial,,exact
+kernel-src/drivers/tty/serial/8250/8250_port.c,510,io_serial_out,129,tty/serial,,exact
+kernel-src/fs/inode.c,511,iput,21,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/irq/chip.c,512,irq_can_handle_pm,17,irq,,exact
+kernel-src/kernel/irq/chip.c,513,irq_chip_ack_parent,17,irq,,exact
+kernel-src/kernel/softirq.c,514,irq_enter_rcu,49,irq,,exact
+kernel-src/kernel/softirq.c,515,irq_exit_rcu,48,irq,,exact
+kernel-src/arch/x86/kernel/fpu/core.c,516,irq_fpu_usable,3,other,,exact
+kernel-src/mm/vma.c,517,is_mergeable_anon_vma,7,mm,,exact
+kernel-src/mm/gup.c,518,is_valid_gup_args,21,mm,,exact
+kernel-src/fs/splice.c,519,iter_file_splice_write,1,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/fork.c,520,kernel_clone,7,process/exec,,exact
+kernel-src/arch/x86/kernel/fpu/core.c,521,kernel_fpu_begin_mask,3,other,,exact
+kernel-src/arch/x86/kernel/fpu/core.c,522,kernel_fpu_end,3,other,,exact
+kernel-src/mm/page_alloc.c,523,kernel_init_pages,247,mm,,exact
+kernel-src/fs/read_write.c,524,kernel_read,14,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/exit.c,525,kernel_wait4,13,process/exec,,exact
+kernel-src/arch/x86/mm/fault.c,526,kernelmode_fixup_or_oops,1,mm,,exact
+kernel-src/fs/kernfs/dir.c,527,kernfs_active,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/kernfs/dir.c,528,kernfs_dop_revalidate,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/kernfs/inode.c,529,kernfs_iop_permission,9,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/kernfs/inode.c,530,kernfs_refresh_inode,6,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/slub.c,531,kfree,142,mm,,exact
+kernel-src/fs/libfs.c,532,kfree_link,12,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/core.c,533,kick_process,12,sched/time,,exact
+kernel-src/fs/fcntl.c,534,kill_fasync,15,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/exit.c,535,kill_orphaned_pgrp,7,process/exec,,exact
+kernel-src/mm/slub.c,536,kmem_cache_alloc_from_sheaf_noprof,169,mm,,exact
+kernel-src/mm/slub.c,537,kmem_cache_alloc_lru_noprof,570,mm,,exact
+kernel-src/mm/slub.c,538,kmem_cache_alloc_node_noprof,15,mm,,exact
+kernel-src/mm/slub.c,539,kmem_cache_alloc_noprof,1089,mm,,exact
+kernel-src/mm/slub.c,540,kmem_cache_free,969,mm,,exact
+kernel-src/mm/slub.c,541,kmem_cache_free_bulk,3,mm,,exact
+kernel-src/mm/slub.c,542,kmem_cache_prefill_sheaf,55,mm,,exact
+kernel-src/mm/slub.c,543,kmem_cache_return_sheaf,55,mm,,exact
+kernel-src/drivers/base/map.c,544,kobj_lookup,1,other,,exact
+kernel-src/mm/util.c,545,kstrdup,1,mm,,exact
+kernel-src/fs/file.c,546,ksys_dup3,8,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/mmap.c,547,ksys_mmap_pgoff,3,mm,,exact
+kernel-src/fs/read_write.c,548,ksys_read,10,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/read_write.c,549,ksys_write,9,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/time/timekeeping.c,550,ktime_expiry_to_cycles,20,sched/time,,exact
+kernel-src/kernel/time/timekeeping.c,551,ktime_get,29,sched/time,,exact
+kernel-src/kernel/time/timekeeping.c,552,ktime_get_coarse_real_ts64_mg,637,sched/time,,exact
+kernel-src/kernel/time/timekeeping.c,553,ktime_get_update_offsets_now,20,sched/time,,exact
+kernel-src/kernel/time/timekeeping.c,554,ktime_get_with_offset,7,sched/time,,exact
+kernel-src/mm/slub.c,555,kvfree,15,mm,,exact
+kernel-src/mm/slab_common.c,556,kvfree_call_rcu,229,mm,,exact
+kernel-src/mm/slub.c,557,kvfree_rcu_cb,14,mm,,exact
+kernel-src/arch/x86/kernel/apic/apic.c,558,lapic_next_deadline,20,irq,,exact
+kernel-src/drivers/tty/tty_ldsem.c,559,ldsem_down_read,6,tty/serial,,exact
+kernel-src/fs/namei.c,560,legitimize_links,7,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,561,legitimize_root,296,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,562,link_path_walk,296,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/list_lru.c,563,list_lru_add,6,mm,,exact
+kernel-src/mm/list_lru.c,564,list_lru_del,6,mm,,exact
+kernel-src/fs/binfmt_elf.c,565,load_elf_binary,7,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/binfmt_elf.c,566,load_elf_phdrs,7,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/binfmt_script.c,567,load_script,7,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,568,lock_for_kill,15,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/time/hrtimer.c,569,lock_hrtimer_base,4,sched/time,,exact
+kernel-src/mm/mmap_lock.c,570,lock_mm_and_find_vma,37,mm,,exact
+kernel-src/kernel/time/timer.c,571,lock_timer_base,3,sched/time,,exact
+kernel-src/mm/mmap_lock.c,572,lock_vma_under_rcu,469,mm,,exact
+kernel-src/fs/fs_parser.c,573,lookup_constant,2,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,574,lookup_dcache,272,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,575,lookup_fast,343,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namespace.c,576,lookup_mnt,3,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,577,lookup_one_qstr_excl,272,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,578,lookup_open,3,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,579,lookup_slow,9,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/swap.c,580,lru_activate,28,mm,,exact
+kernel-src/mm/swap.c,581,lru_add,142,mm,,exact
+kernel-src/mm/swap.c,582,lru_add_drain,6,mm,,exact
+kernel-src/mm/swap.c,583,lru_add_drain_cpu,6,mm,,exact
+kernel-src/fs/namespace.c,584,make_visible,1,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/memory.c,585,map_anon_folio_pte_nopf,64,mm,,exact
+kernel-src/mm/memory.c,586,map_anon_folio_pte_pf,64,mm,,exact
+kernel-src/arch/x86/entry/vdso/vma.c,587,map_vdso,7,syscall entry,,exact
+kernel-src/fs/namei.c,588,may_create_dentry,270,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/mmap.c,589,may_expand_vm,59,mm,,exact
+kernel-src/fs/namei.c,590,may_open,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/attr.c,591,may_setattr,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namespace.c,592,maybe_free_mountpoint,2,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/vmalloc.c,593,memalloc_apply_gfp_scope,5,mm,,exact
+kernel-src/mm/util.c,594,memdup_user,2,mm,,exact
+kernel-src/mm/memfd.c,595,memfd_check_seals_mmap,28,mm,,exact
+kernel-src/drivers/char/mem.c,596,memory_open,1,other,,exact
+kernel-src/mm/mlock.c,597,mlock_drain_local,6,mm,,exact
+kernel-src/mm/mmap.c,598,mlock_future_ok,7,mm,,exact
+kernel-src/kernel/fork.c,599,mm_alloc,7,process/exec,,exact
+kernel-src/arch/x86/mm/tlb.c,600,mm_free_global_asid,12,mm,,exact
+kernel-src/mm/mmap.c,601,mm_get_unmapped_area_vmflags,59,mm,,exact
+kernel-src/kernel/fork.c,602,mm_init,14,process/exec,,exact
+kernel-src/kernel/fork.c,603,mm_release,14,process/exec,,exact
+kernel-src/mm/util.c,604,mmap_action_complete,28,mm,,exact
+kernel-src/mm/util.c,605,mmap_action_prepare,28,mm,,exact
+kernel-src/mm/mmap.c,606,mmap_read_lock_maybe_expand,21,mm,,exact
+kernel-src/mm/vma.c,607,mmap_region,31,mm,,exact
+kernel-src/fs/namespace.c,608,mnt_add_to_ns,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namespace.c,609,mnt_drop_write,273,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namespace.c,610,mnt_get_write_access,282,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namespace.c,611,mnt_put_write_access,282,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namespace.c,612,mnt_want_write,273,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namespace.c,613,mnt_warn_timestamp_expiry,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namespace.c,614,mntput_no_expire,363,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/vmstat.c,615,mod_node_page_state,1124,mm,,exact
+kernel-src/fs/super.c,616,mount_capable,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namespace.c,617,mount_too_revealing,1,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/mremap.c,618,move_page_tables,7,mm,,exact
+kernel-src/mm/mprotect.c,619,mprotect_fixup,14,mm,,exact
+kernel-src/mm/mprotect.c,620,mprotect_folio_pte_batch,56,mm,,exact
+kernel-src/kernel/locking/mutex.c,621,mutex_trylock,6,locking/rcu/workqueue,,exact
+kernel-src/drivers/tty/n_tty.c,622,n_tty_write,6,tty/serial,,exact
+kernel-src/fs/proc/util.c,623,name_to_int,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namespace.c,624,namespace_unlock,1,vfs + ramfs/tmpfs,,exact
+kernel-src/arch/x86/kernel/apic/ipi.c,625,native_send_call_func_single_ipi,12,irq,,exact
+kernel-src/arch/x86/kernel/apic/ipi.c,626,native_smp_send_reschedule,7,irq,,exact
+kernel-src/fs/namei.c,627,nd_jump_link,4,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,628,nd_jump_root,294,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/inode.c,629,new_inode,282,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/slub.c,630,new_slab,79,mm,,exact
+kernel-src/mm/filemap.c,631,next_uptodate_folio,4324,mm,,exact
+kernel-src/kernel/rcu/tree.c,632,note_gp_changes,15,locking/rcu/workqueue,,exact
+kernel-src/kernel/irq/spurious.c,633,note_interrupt,16,irq,,exact
+kernel-src/kernel/notifier.c,634,notifier_call_chain,5,other,,exact
+kernel-src/fs/attr.c,635,notify_change,1,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sys.c,636,override_release,1,other,,exact
+kernel-src/fs/splice.c,637,page_cache_pipe_buf_confirm,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/splice.c,638,page_cache_pipe_buf_release,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,639,path_get,41,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,640,path_init,296,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,641,path_lookupat,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namespace.c,642,path_mount,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,643,path_openat,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,644,path_parentat,272,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,645,path_put,34,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/percpu.c,646,pcpu_alloc_area,15,mm,,exact
+kernel-src/mm/percpu.c,647,pcpu_alloc_noprof,15,mm,,exact
+kernel-src/mm/percpu.c,648,pcpu_block_refresh_hint,11,mm,,exact
+kernel-src/mm/percpu.c,649,pcpu_block_update,36,mm,,exact
+kernel-src/mm/percpu.c,650,pcpu_block_update_hint_alloc,15,mm,,exact
+kernel-src/mm/percpu.c,651,pcpu_chunk_refresh_hint,4,mm,,exact
+kernel-src/mm/percpu.c,652,pcpu_chunk_relocate,27,mm,,exact
+kernel-src/mm/percpu.c,653,pcpu_find_block_fit,15,mm,,exact
+kernel-src/mm/percpu.c,654,pcpu_free_area,12,mm,,exact
+kernel-src/mm/percpu.c,655,pcpu_next_fit_region,15,mm,,exact
+kernel-src/mm/percpu.c,656,pcpu_next_md_free_region,9,mm,,exact
+kernel-src/kernel/events/core.c,657,perf_adjust_freq_unthr_context,20,other,,exact
+kernel-src/kernel/events/core.c,658,perf_event_comm,11,other,,exact
+kernel-src/kernel/events/core.c,659,perf_event_exec,7,other,,exact
+kernel-src/kernel/events/core.c,660,perf_event_exit_task,7,other,,exact
+kernel-src/kernel/events/core.c,661,perf_event_exit_task_context,7,other,,exact
+kernel-src/kernel/events/core.c,662,perf_event_fork,7,other,,exact
+kernel-src/kernel/events/core.c,663,perf_event_init_task,7,other,,exact
+kernel-src/kernel/events/core.c,664,perf_event_mmap,87,other,,exact
+kernel-src/kernel/events/core.c,665,perf_event_namespaces,7,other,,exact
+kernel-src/kernel/events/core.c,666,perf_event_task,14,other,,exact
+kernel-src/kernel/events/core.c,667,perf_event_task_tick,20,other,,exact
+kernel-src/kernel/events/core.c,668,perf_lock_task_context,14,other,,exact
+kernel-src/kernel/events/core.c,669,perf_pin_task_context,14,other,,exact
+kernel-src/arch/x86/mm/pgtable.c,670,pgd_alloc,14,mm,,exact
+kernel-src/arch/x86/mm/pgtable.c,671,pgd_free,12,mm,,exact
+kernel-src/fs/namei.c,672,pick_link,16,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/fair.c,673,pick_next_entity,18,sched/time,,exact
+kernel-src/kernel/sched/fair.c,674,pick_next_task_fair,36,sched/time,,exact
+kernel-src/kernel/sched/fair.c,675,pick_task_fair,36,sched/time,,exact
+kernel-src/kernel/exit.c,676,pid_child_should_wake,5,process/exec,,exact
+kernel-src/fs/proc/base.c,677,pid_delete_dentry,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/base.c,678,pid_revalidate,12,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/pid.c,679,pid_vnr,7,process/exec,,exact
+kernel-src/fs/pidfs.c,680,pidfs_add_pid,7,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/pidfs.c,681,pidfs_exit,7,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/pidfs.c,682,pidfs_free_pid,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/pidfs.c,683,pidfs_remove_pid,7,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/pipe.c,684,pipe_lock,3,pipe,,exact
+kernel-src/fs/pipe.c,685,pipe_release,6,pipe,,exact
+kernel-src/fs/pipe.c,686,pipe_unlock,3,pipe,,exact
+kernel-src/kernel/sched/fair.c,687,place_entity,19,sched/time,,exact
+kernel-src/mm/memory.c,688,pmd_install,77,mm,,exact
+kernel-src/kernel/sched/fair.c,689,post_init_entity_util_avg,7,sched/time,,exact
+kernel-src/mm/page_alloc.c,690,prep_compound_page,41,mm,,exact
+kernel-src/mm/page_alloc.c,691,prep_new_page,457,mm,,exact
+kernel-src/kernel/cred.c,692,prepare_creds,14,process/exec,,exact
+kernel-src/kernel/sched/swait.c,693,prepare_to_swait_event,4,sched/time,,exact
+kernel-src/kernel/sched/wait.c,694,prepare_to_wait_event,4,sched/time,,exact
+kernel-src/fs/d_path.c,695,prepend,16,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/d_path.c,696,prepend_name,16,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/d_path.c,697,prepend_path,8,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/inode.c,698,proc_alloc_inode,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/inode.c,699,proc_evict_inode,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/base.c,700,proc_exe_link,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/inode.c,701,proc_free_inode,2,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/inode.c,702,proc_invalidate_siblings_dcache,7,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/base.c,703,proc_pid_evict_inode,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/base.c,704,proc_pid_get_link,4,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/base.c,705,proc_pid_instantiate,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/base.c,706,proc_pid_lookup,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/base.c,707,proc_pid_make_base_inode,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/base.c,708,proc_pid_make_inode,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/base.c,709,proc_pid_permission,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/base.c,710,proc_pid_readlink,8,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/base.c,711,proc_pident_instantiate,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/base.c,712,proc_pident_lookup,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/root.c,713,proc_root_lookup,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/self.c,714,proc_self_get_link,12,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/proc/base.c,715,proc_tgid_base_lookup,6,vfs + ramfs/tmpfs,,exact
+kernel-src/drivers/tty/n_tty.c,716,process_echoes,6,tty/serial,,exact
+kernel-src/kernel/time/sleep_timeout.c,717,process_timeout,1,sched/time,,exact
+kernel-src/arch/x86/mm/pgtable.c,718,pte_alloc_one,77,mm,,exact
+kernel-src/mm/pgtable-generic.c,719,pte_offset_map_lock,724,mm,,exact
+kernel-src/mm/pgtable-generic.c,720,pte_offset_map_rw_nolock,534,mm,,exact
+kernel-src/mm/pgtable-generic.c,721,ptep_clear_flush,86,mm,,exact
+kernel-src/kernel/ptrace.c,722,ptrace_may_access,12,other,,exact
+kernel-src/fs/exec.c,723,put_arg_page,21,process/exec,,exact
+kernel-src/kernel/cred.c,724,put_cred_rcu,1,process/exec,,exact
+kernel-src/fs/file.c,725,put_files_struct,7,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/fs_context.c,726,put_fs_context,1,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/pid.c,727,put_pid,23,process/exec,,exact
+kernel-src/fs/pipe.c,728,put_pipe_info,6,pipe,,exact
+kernel-src/kernel/sched/fair.c,729,put_prev_task_fair,18,sched/time,,exact
+kernel-src/kernel/sched/idle.c,730,put_prev_task_idle,18,sched/time,,exact
+kernel-src/kernel/fork.c,731,put_task_stack,7,process/exec,,exact
+kernel-src/kernel/exit.c,732,put_task_struct_rcu_user,14,process/exec,,exact
+kernel-src/kernel/ucount.c,733,put_ucounts,8,other,,exact
+kernel-src/fs/namei.c,734,putname,568,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/locking/qspinlock.c,735,queued_spin_lock_slowpath,22,locking/rcu/workqueue,,exact
+kernel-src/kernel/softirq.c,736,raise_softirq,26,irq,,exact
+kernel-src/mm/util.c,737,randomize_page,7,mm,,exact
+kernel-src/mm/util.c,738,randomize_stack_top,7,mm,,exact
+kernel-src/kernel/entry/common.c,739,raw_irqentry_exit_cond_resched,36,syscall entry,,exact
+kernel-src/kernel/rcu/tree.c,740,rcu_accelerate_cbs,20,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree.c,741,rcu_advance_cbs,7,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree.c,742,rcu_core,15,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree.c,743,rcu_core_si,15,locking/rcu/workqueue,,exact
+kernel-src/mm/slub.c,744,rcu_free_slab,2,mm,,exact
+kernel-src/kernel/rcu/tree.c,745,rcu_gp_cleanup,1,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree.c,746,rcu_gp_fqs_loop,2,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree.c,747,rcu_gp_init,2,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree.c,748,rcu_gp_kthread_wake,3,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree.c,749,rcu_gp_slow,5,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree.c,750,rcu_gpnum_ovf,12,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree.c,751,rcu_is_cpu_rrupt_from_idle,57,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree_plugin.h,752,rcu_note_context_switch,36,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree_plugin.h,753,rcu_qs,56,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree.c,754,rcu_report_qs_rdp,8,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree.c,755,rcu_report_qs_rnp,8,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree.c,756,rcu_sched_clock_irq,20,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/rcu_segcblist.c,757,rcu_segcblist_accelerate,16,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/rcu_segcblist.c,758,rcu_segcblist_advance,6,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/rcu_segcblist.c,759,rcu_segcblist_extract_done_cbs,2,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree_stall.h,760,rcu_stall_kick_kthreads,16,locking/rcu/workqueue,,exact
+kernel-src/kernel/rcu/tree.c,761,rcu_start_this_gp,14,locking/rcu/workqueue,,exact
+kernel-src/kernel/signal.c,762,recalc_sigpending,35,process/exec,,exact
+kernel-src/kernel/signal.c,763,recalc_sigpending_tsk,35,process/exec,,exact
+kernel-src/drivers/tty/tty_io.c,764,redirected_tty_write,6,tty/serial,,exact
+kernel-src/mm/swap.c,765,release_pages,31,mm,,exact
+kernel-src/kernel/exit.c,766,release_task,7,process/exec,,exact
+kernel-src/mm/vma_exec.c,767,relocate_vma_down,7,mm,,exact
+kernel-src/kernel/sched/fair.c,768,remove_entity_load_avg,7,sched/time,,exact
+kernel-src/mm/vma.c,769,remove_vma,157,mm,,exact
+kernel-src/kernel/signal.c,770,restore_altstack,7,process/exec,,exact
+kernel-src/arch/x86/kernel/fpu/core.c,771,restore_fpregs_from_fpstate,17,other,,exact
+kernel-src/fs/namei.c,772,restore_nameidata,296,vfs + ramfs/tmpfs,,exact
+kernel-src/arch/x86/kernel/process.c,773,ret_from_fork,7,other,,exact
+kernel-src/mm/vma.c,774,reusable_anon_vma,27,mm,,exact
+kernel-src/kernel/time/timer.c,775,run_timer_softirq,2,sched/time,,exact
+kernel-src/fs/read_write.c,776,rw_verify_area,41,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/file.c,777,sane_fdtable_size,7,vfs + ramfs/tmpfs,,exact
+kernel-src/arch/x86/kernel/fpu/core.c,778,save_fpregs_to_fpstate,25,other,,exact
+kernel-src/kernel/sched/fair.c,779,sched_balance_rq,7,sched/time,,exact
+kernel-src/kernel/sched/fair.c,780,sched_balance_softirq,10,sched/time,,exact
+kernel-src/kernel/sched/fair.c,781,sched_balance_trigger,20,sched/time,,exact
+kernel-src/kernel/sched/core.c,782,sched_cgroup_fork,7,sched/time,,exact
+kernel-src/kernel/sched/core.c,783,sched_exec,7,sched/time,,exact
+kernel-src/kernel/sched/core.c,784,sched_fork,7,sched/time,,exact
+kernel-src/kernel/sched/core.c,785,sched_tick,20,sched/time,,exact
+kernel-src/kernel/sched/core.c,786,sched_ttwu_pending,12,sched/time,,exact
+kernel-src/kernel/sched/fair.c,787,sched_use_asym_prio,8,sched/time,,exact
+kernel-src/kernel/sched/core.c,788,schedule,11,sched/time,,exact
+kernel-src/kernel/sched/core.c,789,schedule_tail,7,sched/time,,exact
+kernel-src/kernel/time/sleep_timeout.c,790,schedule_timeout,2,sched/time,,exact
+kernel-src/kernel/extable.c,791,search_exception_tables,1,other,,exact
+kernel-src/fs/dcache.c,792,select_collect,18,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/fair.c,793,select_task_rq_fair,26,sched/time,,exact
+kernel-src/drivers/tty/serial/8250/8250_port.c,794,serial8250_default_handle_irq,28,tty/serial,,exact
+kernel-src/drivers/tty/serial/8250/8250_port.c,795,serial8250_handle_irq,27,tty/serial,,exact
+kernel-src/drivers/tty/serial/8250/8250_port.c,796,serial8250_handle_irq_locked,11,tty/serial,,exact
+kernel-src/drivers/tty/serial/8250/8250_core.c,797,serial8250_interrupt,17,tty/serial,,exact
+kernel-src/drivers/tty/serial/8250/8250_port.c,798,serial8250_modem_status,11,tty/serial,,exact
+kernel-src/drivers/tty/serial/8250/8250_port.c,799,serial8250_start_tx,18,tty/serial,,exact
+kernel-src/drivers/tty/serial/8250/8250_port.c,800,serial8250_tx_chars,15,tty/serial,,exact
+kernel-src/kernel/cred.c,801,set_cred_ucounts,7,process/exec,,exact
+kernel-src/fs/exec.c,802,set_dumpable,7,process/exec,,exact
+kernel-src/kernel/fork.c,803,set_mm_exe_file,7,process/exec,,exact
+kernel-src/kernel/sched/fair.c,804,set_next_task_fair,18,sched/time,,exact
+kernel-src/kernel/sched/idle.c,805,set_next_task_idle,18,sched/time,,exact
+kernel-src/kernel/time/time.c,806,set_normalized_timespec64,556,sched/time,,exact
+kernel-src/arch/x86/kernel/process_64.c,807,set_personality_64bit,7,other,,exact
+kernel-src/mm/memory.c,808,set_pte_range,4022,mm,,exact
+kernel-src/fs/namei.c,809,set_root.14224,294,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/fair.c,810,set_task_max_allowed_capacity,7,sched/time,,exact
+kernel-src/fs/tracefs/inode.c,811,set_tracefs_inode_owner,3,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/attr.c,812,setattr_copy,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/attr.c,813,setattr_prepare,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/attr.c,814,setattr_should_drop_sgid,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/attr.c,815,setattr_should_drop_suidgid,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/exec.c,816,setup_arg_pages,7,process/exec,,exact
+kernel-src/fs/namespace.c,817,setup_mnt,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/exec.c,818,setup_new_exec,7,process/exec,,exact
+kernel-src/mm/shmem.c,819,shmem_alloc_inode,270,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,820,shmem_fault,14,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,821,shmem_file_open,8,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,822,shmem_file_read_iter,14,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,823,shmem_file_splice_read,3,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,824,shmem_free_fc,1,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,825,shmem_get_folio_gfp,29,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,826,shmem_get_inode,270,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,827,shmem_get_unmapped_area,28,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,828,shmem_getattr,3,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,829,shmem_init_fs_context,1,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,830,shmem_init_inode,273,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,831,shmem_mmap_prepare,28,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,832,shmem_parse_monolithic,1,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,833,shmem_parse_one,1,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,834,shmem_reserve_inode,270,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/shmem.c,835,shmem_symlink,270,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,836,shrink_dcache_tree,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/dcache.c,837,shrink_dentry_list,7,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/signal.c,838,sigaction_compat_abi,13,process/exec,,exact
+kernel-src/kernel/fork.c,839,sighand_ctor,15,process/exec,,exact
+kernel-src/kernel/signal.c,840,signal_setup_done,7,process/exec,,exact
+kernel-src/kernel/signal.c,841,signal_wake_up_state,7,process/exec,,exact
+kernel-src/fs/libfs.c,842,simple_lookup,270,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/libfs.c,843,simple_offset_add,270,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/libfs.c,844,simple_read_from_buffer,4,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/libfs.c,845,simple_setattr,1,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/slub.c,846,slab_alloc_node,2061,mm,,exact
+kernel-src/mm/slub.c,847,slab_free,1101,mm,,exact
+kernel-src/mm/mmap.c,848,special_mapping_close,42,mm,,exact
+kernel-src/mm/mmap.c,849,special_mapping_fault,7,mm,,exact
+kernel-src/fs/splice.c,850,splice_direct_to_actor,3,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/splice.c,851,splice_file_to_pipe,2,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/filemap.c,852,splice_folio_into_pipe,1,mm,,exact
+kernel-src/fs/splice.c,853,splice_from_pipe_next,1,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/deadline.c,854,start_dl_timer,2,sched/time,,exact
+kernel-src/arch/x86/kernel/process_64.c,855,start_thread,7,other,,exact
+kernel-src/fs/namei.c,856,step_into_slowpath,54,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/util.c,857,strndup_user,2,mm,,exact
+kernel-src/kernel/sched/swait.c,858,swake_up_locked,3,sched/time,,exact
+kernel-src/kernel/sched/swait.c,859,swake_up_one,3,sched/time,,exact
+kernel-src/arch/x86/kernel/fpu/core.c,860,switch_fpu_return,19,other,,exact
+kernel-src/arch/x86/mm/tlb.c,861,switch_mm_irqs_off,30,mm,,exact
+kernel-src/kernel/nsproxy.c,862,switch_task_namespaces,7,other,,exact
+kernel-src/fs/fs-writeback.c,863,sync_lazytime,15,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/signal.c,864,task_clear_jobctl_pending,7,process/exec,,exact
+kernel-src/kernel/sched/fair.c,865,task_dead_fair,7,sched/time,,exact
+kernel-src/fs/proc/base.c,866,task_dump_owner,36,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/fair.c,867,task_fork_fair,7,sched/time,,exact
+kernel-src/kernel/sched/fair.c,868,task_tick_fair,6,sched/time,,exact
+kernel-src/kernel/sched/idle.c,869,task_tick_idle,14,sched/time,,exact
+kernel-src/kernel/task_work.c,870,task_work_add,13,process/exec,,exact
+kernel-src/kernel/task_work.c,871,task_work_run,10,process/exec,,exact
+kernel-src/mm/mmap.c,872,tear_down_vmas,14,mm,,exact
+kernel-src/fs/namei.c,873,terminate_walk,296,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/cputime.c,874,thread_group_cputime,7,sched/time,,exact
+kernel-src/kernel/time/tick-common.c,875,tick_handle_periodic,20,sched/time,,exact
+kernel-src/kernel/time/tick-common.c,876,tick_periodic,20,sched/time,,exact
+kernel-src/kernel/time/timekeeping.c,877,timekeeping_update_from_shadow,5,sched/time,,exact
+kernel-src/fs/inode.c,878,timestamp_truncate,637,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/mmu_gather.c,879,tlb_finish_mmu,38,mm,,exact
+kernel-src/mm/mmu_gather.c,880,tlb_flush_mmu,38,mm,,exact
+kernel-src/mm/mmu_gather.c,881,tlb_remove_table,157,mm,,exact
+kernel-src/mm/mmu_gather.c,882,tlb_remove_table_rcu,3,mm,,exact
+kernel-src/mm/mmu_gather.c,883,tlb_table_flush,38,mm,,exact
+kernel-src/fs/dcache.c,884,to_shrink_list,6,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/inode.c,885,touch_atime,57,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/tracefs/inode.c,886,tracefs_d_revalidate,3,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/tracefs/inode.c,887,tracefs_permission,3,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/tracefs/inode.c,888,tracefs_setattr,1,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/truncate.c,889,truncate_inode_pages_final,15,mm,,exact
+kernel-src/mm/truncate.c,890,truncate_inode_pages_range,16,mm,,exact
+kernel-src/mm/truncate.c,891,truncate_pagecache,1,mm,,exact
+kernel-src/mm/truncate.c,892,truncate_setsize,1,mm,,exact
+kernel-src/mm/gup.c,893,try_grab_folio,21,mm,,exact
+kernel-src/kernel/fork.c,894,try_release_thread_stack_to_cache,7,process/exec,,exact
+kernel-src/fs/namei.c,895,try_to_unlazy,296,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/core.c,896,try_to_wake_up,35,sched/time,,exact
+kernel-src/arch/x86/kernel/tsc_sync.c,897,tsc_verify_tsc_adjust,33,sched/time,,exact
+kernel-src/kernel/sched/core.c,898,ttwu_do_activate,12,sched/time,,exact
+kernel-src/kernel/sched/core.c,899,ttwu_queue_wakelist,12,sched/time,,exact
+kernel-src/drivers/tty/tty_io.c,900,tty_kref_put,22,tty/serial,,exact
+kernel-src/drivers/tty/tty_ldisc.c,901,tty_ldisc_ref_wait,6,tty/serial,,exact
+kernel-src/drivers/tty/tty_port.c,902,tty_port_default_wakeup,15,tty/serial,,exact
+kernel-src/drivers/tty/tty_port.c,903,tty_port_tty_get,15,tty/serial,,exact
+kernel-src/drivers/tty/tty_io.c,904,tty_update_time,6,tty/serial,,exact
+kernel-src/drivers/tty/tty_io.c,905,tty_wakeup,15,tty/serial,,exact
+kernel-src/drivers/tty/tty_io.c,906,tty_write_lock,6,tty/serial,,exact
+kernel-src/drivers/tty/serial/serial_core.c,907,uart_flush_chars,6,tty/serial,,exact
+kernel-src/drivers/tty/serial/serial_core.c,908,uart_start,6,tty/serial,,exact
+kernel-src/drivers/tty/serial/serial_core.c,909,uart_write,12,tty/serial,,exact
+kernel-src/drivers/tty/serial/serial_core.c,910,uart_write_room,12,tty/serial,,exact
+kernel-src/mm/rmap.c,911,unlink_anon_vmas,157,mm,,exact
+kernel-src/mm/vma.c,912,unlink_file_vma_batch_add,157,mm,,exact
+kernel-src/mm/vma.c,913,unlink_file_vma_batch_process,14,mm,,exact
+kernel-src/mm/folio-compat.c,914,unlock_page,14,mm,,exact
+kernel-src/mm/memory.c,915,unmap_mapping_pages,2,mm,,exact
+kernel-src/mm/vma.c,916,unmap_region,3,mm,,exact
+kernel-src/mm/memory.c,917,unmap_vmas,17,mm,,exact
+kernel-src/mm/vma.c,918,unmapped_area_topdown,10,mm,,exact
+kernel-src/kernel/fork.c,919,unshare_fd,7,process/exec,,exact
+kernel-src/kernel/fork.c,920,unshare_files,7,process/exec,,exact
+kernel-src/fs/exec.c,921,unshare_sighand,7,process/exec,,exact
+kernel-src/kernel/unwind/deferred.c,922,unwind_deferred_task_exit,7,other,,exact
+kernel-src/kernel/locking/rwsem.c,923,up_read,148,locking/rcu/workqueue,,exact
+kernel-src/kernel/locking/rwsem.c,924,up_write,719,locking/rcu/workqueue,,exact
+kernel-src/kernel/sched/fair.c,925,update_curr,43,sched/time,,exact
+kernel-src/kernel/sched/deadline.c,926,update_curr_dl_se,56,sched/time,,exact
+kernel-src/kernel/sched/fair.c,927,update_deadline,24,sched/time,,exact
+kernel-src/kernel/sched/pelt.c,928,update_dl_rq_load_avg,10,sched/time,,exact
+kernel-src/kernel/sched/fair.c,929,update_group_capacity,7,sched/time,,exact
+kernel-src/kernel/sched/pelt.c,930,update_other_load_avgs,10,sched/time,,exact
+kernel-src/kernel/time/timer.c,931,update_process_times,20,sched/time,,exact
+kernel-src/kernel/sched/core.c,932,update_rq_clock,85,sched/time,,exact
+kernel-src/kernel/sched/pelt.c,933,update_rt_rq_load_avg,10,sched/time,,exact
+kernel-src/kernel/sched/fair.c,934,update_se,24,sched/time,,exact
+kernel-src/kernel/time/vsyscall.c,935,update_vsyscall,5,sched/time,,exact
+kernel-src/kernel/time/timekeeping.c,936,update_wall_time,5,sched/time,,exact
+kernel-src/kernel/events/uprobes.c,937,uprobe_clear_state,14,other,,exact
+kernel-src/kernel/events/uprobes.c,938,uprobe_copy_process,7,other,,exact
+kernel-src/kernel/events/uprobes.c,939,uprobe_deny_signal,7,other,,exact
+kernel-src/kernel/events/uprobes.c,940,uprobe_end_dup_mmap,7,other,,exact
+kernel-src/kernel/events/uprobes.c,941,uprobe_free_utask,14,other,,exact
+kernel-src/kernel/events/uprobes.c,942,uprobe_mmap,42,other,,exact
+kernel-src/kernel/events/uprobes.c,943,uprobe_munmap,77,other,,exact
+kernel-src/kernel/events/uprobes.c,944,uprobe_start_dup_mmap,7,other,,exact
+kernel-src/arch/x86/kernel/step.c,945,user_disable_single_step,7,other,,exact
+kernel-src/fs/namei.c,946,user_path_at,1,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/vmalloc.c,947,va_alloc,4,mm,,exact
+kernel-src/arch/x86/entry/vdso/vma.c,948,vdso_fault,7,syscall entry,,exact
+kernel-src/fs/namespace.c,949,vfs_create_mount,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/stat.c,950,vfs_fstatat,3,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/super.c,951,vfs_get_tree,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/stat.c,952,vfs_getattr_nosec,3,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/fs_context.c,953,vfs_parse_fs_param,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/fs_context.c,954,vfs_parse_fs_param_source,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/fs_context.c,955,vfs_parse_fs_qstr,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/fs_context.c,956,vfs_parse_monolithic_sep,1,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/read_write.c,957,vfs_read,10,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/namei.c,958,vfs_readlink,8,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/stat.c,959,vfs_statx,3,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/stat.c,960,vfs_statx_path,3,vfs + ramfs/tmpfs,,exact
+kernel-src/fs/read_write.c,961,vfs_write,9,vfs + ramfs/tmpfs,,exact
+kernel-src/mm/vma_init.c,962,vm_area_alloc,73,mm,,exact
+kernel-src/mm/vma_init.c,963,vm_area_dup,84,mm,,exact
+kernel-src/mm/vma_init.c,964,vm_area_free,157,mm,,exact
+kernel-src/mm/mmap.c,965,vm_brk_flags,7,mm,,exact
+kernel-src/mm/util.c,966,vm_mmap_pgoff,31,mm,,exact
+kernel-src/mm/memory.c,967,vm_normal_page,4597,mm,,exact
+kernel-src/mm/mmap.c,968,vm_stat_account,73,mm,,exact
+kernel-src/mm/mmap.c,969,vm_unmapped_area,10,mm,,exact
+kernel-src/mm/vma.c,970,vma_complete,28,mm,,exact
+kernel-src/mm/vma.c,971,vma_expand,14,mm,,exact
+kernel-src/mm/interval_tree.c,972,vma_interval_tree_augment_rotate,13,mm,,exact
+kernel-src/mm/interval_tree.c,973,vma_interval_tree_insert,42,mm,,exact
+kernel-src/mm/interval_tree.c,974,vma_interval_tree_insert_after,35,mm,,exact
+kernel-src/mm/interval_tree.c,975,vma_interval_tree_remove,77,mm,,exact
+kernel-src/mm/vma.c,976,vma_link,28,mm,,exact
+kernel-src/mm/vma.c,977,vma_link_file,59,mm,,exact
+kernel-src/mm/vma.c,978,vma_merge_new_range,45,mm,,exact
+kernel-src/mm/vma.c,979,vma_modify,7,mm,,exact
+kernel-src/mm/vma.c,980,vma_modify_flags,7,mm,,exact
+kernel-src/mm/vma.c,981,vma_prepare,28,mm,,exact
+kernel-src/mm/mmap.c,982,vma_set_page_prot,38,mm,,exact
+kernel-src/mm/vma.c,983,vma_shrink,7,mm,,exact
+kernel-src/mm/vma.c,984,vma_wants_writenotify,38,mm,,exact
+kernel-src/mm/vma.c,985,vms_complete_munmap_vmas,34,mm,,exact
+kernel-src/mm/vma.c,986,vms_gather_munmap_vmas,3,mm,,exact
+kernel-src/kernel/sched/fair.c,987,vruntime_eligible,11,sched/time,,exact
+kernel-src/kernel/exit.c,988,wait_consider_task,13,process/exec,,exact
+kernel-src/fs/splice.c,989,wait_for_space,2,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/sched/core.c,990,wake_up_new_task,7,sched/time,,exact
+kernel-src/kernel/sched/core.c,991,wakeup_preempt,19,sched/time,,exact
+kernel-src/kernel/sched/idle.c,992,wakeup_preempt_idle,19,sched/time,,exact
+kernel-src/kernel/sched/wait.c,993,woken_wake_function,15,sched/time,,exact
+kernel-src/mm/workingset.c,994,workingset_activation,54,mm,,exact
+kernel-src/fs/exec.c,995,would_dump,7,process/exec,,exact
+kernel-src/arch/x86/kernel/signal_64.c,996,x64_setup_rt_frame,7,other,,exact
+kernel-src/fs/xattr.c,997,xattr_resolve_name,8,vfs + ramfs/tmpfs,,exact
+kernel-src/kernel/signal.c,998,zap_other_threads,7,process/exec,,exact
