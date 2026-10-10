@@ -136,6 +136,9 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Verification model
 
+- [A zero branch weight did not make the continuation unreachable](lessons/zero-weight-not-unreachable.md) — Valid countdown inputs traversed a continuation with zero predicted weight, so frequency metadata cannot remove source paths.
+- [Paired recurrence steps reduced proof work but enlarged code](lessons/px2-loop-pairing.md) — Pairing a pure bounded recurrence reduced measured stock proof work while increasing BPF and JIT size.
+- [Moving the odd recurrence step changed proof work without changing code size](lessons/px2-paired-odd-placement.md) — Equal-size placements helped one static caller arrangement and hurt another.
 - [A raw-tracepoint wrapper adds its own RCU scope](lessons/raw-tracepoint-rcu-entry-depth.md) — Native caller nesting differed from compiled entry nesting because the actual stock wrapper added protection.
 - [Ending a local RCU scope revokes a saved pointer's qualifier](lessons/rcu-pointer-qualifier-after-unlock.md) — A saved parent remained readable but failed task-storage's stronger contract, while reloading could change source observations.
 - [Selected-target traversal skipped completed symlink cleanup](lessons/selected-target-skipped-symlink-stack-cleanup.md) — A new early-return path in pathname lookup must release the traversal state held by the normal path.
@@ -309,10 +312,10 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 - [A futex registration carries its own wake mask](lessons/px1-futex-wake-bitset-state.md) — Recreating waits with a default mask changed selective wakes even while words and absolute deadlines were retained.
 
-- [Retained likelihood weights did not change this BPF loop](lessons/px2-loop-branch-likelihood.md) — Likelihood metadata survived in IR while emitted loop bytes and measured verifier work stayed identical across hints.
 
 ## Measurement
 
+- [Retained likelihood weights did not change this BPF loop](lessons/px2-loop-branch-likelihood.md) — Likelihood metadata survived in IR while emitted loop bytes and measured verifier work stayed identical across hints.
 - [A probe setup error could satisfy the expected syscall errno](lessons/probe-setup-error-masqueraded-as-operation-errno.md) — A missing-path probe is invalid if it fails before performing the pathname operation.
 - [Live directory snapshots were counted as cumulative object creation](lessons/live-namespace-inventory-versus-cumulative-object-churn.md) — A namespace snapshot counts objects still visible at observation time.
 - [An untimed correctness audit perturbed later timed samples](lessons/correctness-audit-perturbed-later-timing.md) — Moving an exhaustive audit outside one sample timer is insufficient when that audit runs before later samples.
