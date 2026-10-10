@@ -1,0 +1,33 @@
+# Linking a few functions still read every image body
+
+Per-function source linking can retain whole-image preparation cost if it eagerly deserializes all function bodies before choosing the members. Cache hits do not help a missed link, and smaller output does not show that preparation work was small. The [measured reader comparison](../history/wk-runs/wk-20261010T073245Z-lazy-link-input.md) found this cost without changing the compiled program.
+
+## What happened
+
+On 2026-10-10, [6dbf45b2](https://github.com/eunomia-bpf/ebpfos/commit/6dbf45b2) changed the C++ image linker to LLVM 18.1.3's lazy bitcode reader. Previously each missed closed-source link deserialized all bodies in the 135 MB prepared image. The new reader materializes selected real bodies before alias/storage discovery and cloning, while retaining eager metadata for source prototypes. Text IR and per-unit routes remain supported. [Implementation patch](https://github.com/eunomia-bpf/ebpfos/commit/6dbf45b2), [linker interface](../../tools/componentizer/component_link/README.md).
+
+The host comparison linked actual one-, two- and five-body groups (`vdso_fault`, `initramfs_async_setup`, `vdso_setup`). Eager and lazy bitcode and call graphs matched byte for byte. Summed link times were 78.079460 and 50.545921 seconds; the final default binary also reproduced the five-body output. Six focused controls and seven existing data-alias controls passed, including imports, initialized function-pointer storage, debug prototypes, missing members and alias refusal. The initial detached build produced no usable binary, and a retry encountered its own preflight directory; both failures precede measured results and remain compressed. [Analysis and CSV](../history/wk-runs/wk-20261010T073245Z-lazy-link-input.md).
+
+Raw is `results/wk-20261010T073245Z/lazy-link-input/`. After analysis and CSV publication, [ef1b416f](https://github.com/eunomia-bpf/ebpfos/commit/ef1b416f) retired generated comparison bitcode and the private build, retaining compressed scripts, source snapshots, logs and independent hash audits. The sole active full batch kept its frozen eager linker. This was selected host preparation with no stock load, source execution or changed-rule whole-image timing. [Scope and cleanup](../history/wk-runs/wk-20261010T073245Z-lazy-link-input.md).
+
+## Root cause
+
+The eager IR reader performed work for unselected bodies before the member list took effect. LLVM's lazy reader permits body materialization to follow selection, but alias discovery and cloning still require every selected definition; declarations alone would lose actual calls or storage. Metadata must retain the source prototypes outside that selection. Those ordering requirements appear explicitly in the [C++ patch](https://github.com/eunomia-bpf/ebpfos/commit/6dbf45b2). The scoped timing establishes this reader comparison, not a general memory reduction or whole-image speedup.
+
+## Options and trade-offs
+
+Eager reading is simple and sees all definitions, but repeats large host work for small missed links. Lazy reading reduces the selected preparation time here at modest linker effort; forgetting to materialize selected bodies would threaten source fidelity. Keeping metadata eager costs remaining preparation work but preserves real imports and debug contracts. Per-function bitcode units are another supported route, with extraction/storage effort and the same requirement to retain actual referenced definitions. Omitting real bodies or using placeholders would invalidate Linux semantics and stock evidence. [Reader controls](../history/wk-runs/wk-20261010T073245Z-lazy-link-input.md), [design P2/P4/P9](../design.md).
+
+No option supplies runtime speed or new admission merely by preparing faster. The busy-host clocks exclude selection, build, compression and audit; the post-fix whole-image latency remained unmeasured. Actual output equality permits downstream evidence reuse only under the separate cache rules. [Measured limits](../history/wk-runs/wk-20261010T073245Z-lazy-link-input.md).
+
+## Decision and rule location
+
+The default lazy reader and explicit `--lazy-input=false` comparison live in [component_link/link.cpp](../../tools/componentizer/component_link/link.cpp). [Design Compilation and P9](../design.md) owns per-function units and faithful whole-image scale. This host optimization changes neither verifier rules/budgets nor the frozen active batch's identity.
+
+## Notice it early
+
+Measure missed links with small real member sets and inspect when bodies are materialized. Compare complete output bitcode and call graphs, including initialized callback storage, aliases and source prototypes. Check host preparation, stock admission and runtime clocks separately. The cited comparison executed these focused checks; larger scale/memory and post-change whole-image timings are still separate questions.
+
+## Related lessons
+
+[Recursive source walks](repeated-recursive-source-closure-walks.md), [evidence-cache validity](offline-cache-validity.md), [actual retained source closure](retained-local-closure.md), [host memory kills](workspace-group-oom.md).
