@@ -1,58 +1,15 @@
-# q-candidate-source-proof-20261004.tar.gz
+# Descriptor encodings and remaining source requirements
 
-Recorded 2026-10-10 from `results/q-candidate-source-proof-20261004.tar.gz`. Run date 2026-10-04 (name); lane Q; stored allocation 8,192 bytes.
+Recorded from `results/q-candidate-source-proof-20261004.tar.gz`. The saved generated-header comment names the historical `opcode_koperation.py` producer. Its opcode manifest and candidate table already have explicit headings; the generic vocabulary failed to recognize the candidate heading. The [descriptor extract](q-candidate-source-proof-20261004.tar.gz.descriptors.csv) preserves recipe ABI/encoding fields separately from candidate source requirements and descriptor status.
 
-The existing committed analysis describes the experiment and its inputs:
+The committed [Q experiment history](../2026-10-10-p-planner-kop-opcodes-rounds.md#status-source-proof-requirements) explains the reporting change: PUSHF, CLI, POPF, STI, scalar INVLPG and CR3 reload require additional source context rather than becoming ready from an MC encoding alone. IRQ operations require the corresponding saved-state protocol and initial-state fact; CR3 reload requires its recorded adjacent read-value relation. Other candidates retain semantic-proof requirements. A `ready` label here is a catalog classification, not a verifier verdict.
 
-From [docs/history/2026-10-10-p-planner-kop-opcodes-rounds.md](../../../docs/history/2026-10-10-p-planner-kop-opcodes-rounds.md):
+This artifact contains generated tables/header only, with no saved build invocation, native sequence execution, BPF object or KVM run. The existing history reports host generator checks and an unchanged live descriptor header; those checks were not rerun by this review. They supply no canonical compilation/admission or composed-function gain.
 
-> The generated MC candidate table now marks each descriptor with an additional
-> source requirement as `source_proof_required` instead of `ready`. This applies
-> to standalone PUSHF64, CLI, POPF64, STI, scalar-address INVLPG, and the
-> adjacent CR3 reload pair. It prevents a bound encoding alone from advertising
-> an unproved source lowering, especially the unconditional CLI/STI region in
-> `flush_tlb_mm_range` and arbitrary CR3 writes in `switch_mm_irqs_off`.
-> The 39 generated candidates contain 19 `semantic_proof_needed`, six
-> `source_proof_required`, and 14 `ready` rows. Nine generator and selected
-> inventory checks pass; the generated live descriptor header remains byte
-> identical to the pinned kernel header. Raw table:
-> `results/q-candidate-source-proof-20261004/candidate-opcodes.tsv`.
-> No native sequence, BPF object, or descriptor changed, so there was no new
-> four-vCPU opcode batch or canonical rerun. **Measured movement: zero
-> additional canonical roots unblocked, BPF compilations, stock-verifier
-> admissions, or composed functions.**
+Current assessment: the source-versus-encoding distinction remains useful, as recorded by the [scalar/IRQ contract lesson](../../lessons/koperation-scalar-and-irq-token.md). Historical Python catalog generation and multi-instruction ABI recipes do not define today's product path, which requires faithful C++ lowering and single-instruction KOperations under [design](../../design.md). No current safety or execution claim follows from these data labels.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Original extracts: [q-candidate-source-proof-20261004.tar.gz.001.csv](q-candidate-source-proof-20261004.tar.gz.001.csv).
 
-Observed results (source statements, including failed attempts):
+Storage, date and retirement status are in the [index](INDEX.md). Named supplements resolve the original reader hold; prior positional observations remain intact. No compiler or guest was run in this data review. Aged raw retires only after this analysis and all extracts are pushed.
 
-- `q-candidate-source-proof-20261004/opcode-manifest.tsv`: rows=20
-- `q-candidate-source-proof-20261004/opcode-manifest.tsv`: counts.mc_opcode.PAUSE=1
-- `q-candidate-source-proof-20261004/opcode-manifest.tsv`: counts.mc_opcode.PUSHF64=1
-- `q-candidate-source-proof-20261004/candidate-opcodes.tsv`: rows=40
-- `q-candidate-source-proof-20261004.tar.gz:artifact-counts`: regular_files=3
-- `q-candidate-source-proof-20261004.tar.gz:artifact-counts`: member_bytes=19236
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 3 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- q-candidate-source-proof-20261004/candidate-opcodes.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [q-candidate-source-proof-20261004.tar.gz.001.csv](q-candidate-source-proof-20261004.tar.gz.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

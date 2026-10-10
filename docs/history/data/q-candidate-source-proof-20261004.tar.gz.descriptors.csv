@@ -1,0 +1,60 @@
+member,recipe_id,mc_opcode,abi_asm,instruction_hex,native_hex,proof,semantic_sha256,kfunc_name,kfunc_abi,source_requirement,host_guard,family,source_kind,source_name,bound_register,bound_assembly,encoding_hex,descriptor_status
+q-candidate-source-proof-20261004/opcode-manifest.tsv,PAUSE,PAUSE,pause,f390,f39031c0,return_zero,32a287c7ed51c7937122ef585ae13c2e8ef734a0a80308fbbf55806df580ba37,bpf_ebpfos_kop_compiler_barrier,void(),bind_recipe_abi,true,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,PUSHF64,PUSHF64,pushfq,9c,9c58,typed_effect,2cab840c2f09a6e04a93daada1a9d485eba4768596502c5a6227098d2bc16980,bpf_ebpfos_kop_pushf64,u64(),modeled_stack_push,true,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,CLI,CLI,cli,fa,9c58488907fa,typed_effect,0101e2434f932a0db55c5c9fa4bf475b816574c379c052f004e4895755ad023e,bpf_ebpfos_kop_cli_save,void(unsigned long*),matched_irq_save_restore_region,true,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,POPF64,POPF64,popfq,9d,488b07509d,typed_effect,d128d44ee8edf5ce74fa4ac702b7b5b7962fb9e658e250ab7b9477303fc044f8,bpf_ebpfos_kop_popf64_restore,void(unsigned long*),same_verified_irq_token,true,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,STI,STI,sti,fb,fbb800000000,typed_effect,a611effba8b066617bc8b9ecd158e1e92b5fde8f05ff91157aa440ec8d202635,bpf_ebpfos_kop_sti_restore,void(unsigned long*),same_verified_irq_token_and_initial_IF_enabled,true,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,MOV64rc,MOV64rc,"mov %cr3, %rax",0f20d8,0f20d8,typed_effect,3bd85dc6c766312b03e3b3a51252311e88c44f78c9ef312efcdae5d02b9eccd2,bpf_ebpfos_kop_read_cr3,u64(),bind_recipe_abi,true,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,READ_CR0,MOV64rc,"mov %cr0, %rax",0f20c0,0f20c0,typed_effect,24d38824cac96139cf85a17251f6a766b6dc6c97c5487b3c52ba9a8abf3cfc46,bpf_ebpfos_kop_read_cr0,u64(),bind_recipe_abi,true,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,READ_CR2,MOV64rc,"mov %cr2, %rax",0f20d0,0f20d0,typed_effect,6722e35033eb959791c7df422c86ece760bdb7d79fba7a1008fe632da622ce87,bpf_ebpfos_kop_read_cr2,u64(),bind_recipe_abi,true,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,READ_CR4,MOV64rc,"mov %cr4, %rax",0f20e0,0f20e0,typed_effect,fcbf8f3641d9c567431db3306d2bfe3d0375fa68f87fb1a82409b6492423f234,bpf_ebpfos_kop_read_cr4,u64(),bind_recipe_abi,true,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,RELOAD_CR3,MOV64cr,"mov %rax, %cr3",0f22d8,0f20d80f22d831c0,typed_effect,0fc65bffaa3f8f37959b6fc7695043b6e9283632b887364bb711b9ccca202e16,bpf_ebpfos_kop_reload_cr3,u64(),adjacent_CR3_read_value_only,true,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,RDTSC,RDTSC,rdtsc,0f31,0f3148c1e2204809d0,typed_effect,54f7b3178ddf6fc81f248f261a2414df85bb418dc135527525e8231baaaa55aa,bpf_ebpfos_kop_rdtsc,u64(),bind_recipe_abi,true,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,RDTSCP,RDTSCP,rdtscp,0f01f9,0f01f9890f48c1e2204809d0,typed_effect,feccf08ea7ff3a6d32195367a248e9edfdb03def7e4e52a3da0d5222ae75c450,bpf_ebpfos_kop_rdtscp,u64(u32*),bind_recipe_abi,EBPFOS_KOP_HOST_RDTSCP,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,RDSEED64,RDSEED64r,rdseed %rax,480fc7f8,480fc7f80f9207,typed_effect,db3634697f6c8a293c6a063b157915087adb642c46bb4961e4746baf9d465d49,bpf_ebpfos_kop_rdseed64,u64(u8*),bind_recipe_abi,EBPFOS_KOP_HOST_RDSEED,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,CPUID,CPUID,cpuid,0fa2,5389f889f14989d00fa248c1e3204809d848c1e2204809d14989085b,typed_effect,c2d94051dda2011fb8a9fdbc16b124fc6ee336d74f58a6678501b76a07ae01cb,bpf_ebpfos_kop_cpuid,"u64(u32,u32,u64*)",bind_recipe_abi,true,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,CLFLUSH,CLFLUSH,clflush (%rdi),0fae3f,0fae3f31c0,typed_effect,4509269603b79330ec17915a5a403333b599b7cf53818dce7a42c72404c40a2e,bpf_ebpfos_kop_clflush,u64(u8*),bind_recipe_abi,EBPFOS_KOP_HOST_CLFLUSH,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,CLFLUSHOPT,CLFLUSHOPT,clflushopt (%rdi),660fae3f,660fae3f31c0,typed_effect,43fc7afeeda5cfa770141de794bdffe14d4469a0d96697422887f0ff290f9482,bpf_ebpfos_kop_clflushopt,u64(u8*),bind_recipe_abi,boot_cpu_has(X86_FEATURE_CLFLUSHOPT),,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,CLWB,CLWB,clwb (%rdi),660fae37,660fae3731c0,typed_effect,3245742ef1d4e24cde49e83d7b8cde415aef405879e161a7c708463caa5ddc48,bpf_ebpfos_kop_clwb,u64(u8*),bind_recipe_abi,boot_cpu_has(X86_FEATURE_CLWB),,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,INVLPG,INVLPG,invlpg (%rdi),0f013f,0f013f31c0,typed_effect,cddbf18028c122ee7458fd6ed5aad2f7b957a7e0164f0ea5012b39117a595337,bpf_ebpfos_kop_invlpg,u64(u64),address_scalar_preserved,true,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,PREFETCHT0,PREFETCHT0,prefetcht0 (%rdi),0f180f,0f180f31c0,typed_effect,5154470a91036df75966fd54c311f66940deda5ce4f588d301bc42eaf88d5eed,bpf_ebpfos_kop_prefetcht0,u64(u8*),bind_recipe_abi,true,,,,,,,
+q-candidate-source-proof-20261004/opcode-manifest.tsv,PREFETCHW,PREFETCHW,prefetchw (%rdi),0f0d0f,0f0d0f31c0,typed_effect,2187be46ceff1ef439a877b514328d5d63b9643ceb57d893f9daffbc74831274,bpf_ebpfos_kop_prefetchw,u64(u8*),bind_recipe_abi,boot_cpu_has(X86_FEATURE_3DNOWPREFETCH),,,,,,,
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,PUSHF64,,,,,,,,modeled_stack_push,,irq_flags,asm,pushfq,,pushfq,9c,source_proof_required
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,POPF64,,,,,,,,same_verified_irq_token,,irq_flags,asm,popfq,,popfq,9d,source_proof_required
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,CLI,,,,,,,,matched_irq_save_restore_region,,irq_flags,asm,cli,,cli,fa,source_proof_required
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,STI,,,,,,,,same_verified_irq_token_and_initial_IF_enabled,,irq_flags,asm,sti,,sti,fb,source_proof_required
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,RDTSC,,,,,,,,bind_recipe_abi,,tsc,asm,rdtsc,,rdtsc,0f31,ready
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,RDTSCP,,,,,,,,bind_recipe_abi,,tsc,asm,rdtscp,,rdtscp,0f01f9,ready
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,RDSEED64r,,,,,,,,bind_recipe_abi,,entropy,asm,rdseed %rax,,rdseed %rax,480fc7f8,ready
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,RDMSR,,,,,,,,semantic_proof_needed,,msr,asm,rdmsr,,rdmsr,0f32,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,WRMSR,,,,,,,,semantic_proof_needed,,msr,asm,wrmsr,,wrmsr,0f30,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,CPUID,,,,,,,,bind_recipe_abi,,cpuid,asm,cpuid,,cpuid,0fa2,ready
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,MOV64rc,,,,,,,,bind_recipe_abi,,control_register,asm,"mov %cr3, %rax",,"mov %cr3, %rax",0f20d8,ready
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,MOV64rc,,,,,,,,bind_recipe_abi,,control_register,asm,"mov %cr0, %rax",,"mov %cr0, %rax",0f20c0,ready
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,MOV64rc,,,,,,,,bind_recipe_abi,,control_register,asm,"mov %cr2, %rax",,"mov %cr2, %rax",0f20d0,ready
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,MOV64rc,,,,,,,,bind_recipe_abi,,control_register,asm,"mov %cr4, %rax",,"mov %cr4, %rax",0f20e0,ready
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,MOV64cr,,,,,,,,adjacent_CR3_read_value_only,,control_register,asm,"mov %rax, %cr3",,"mov %rax, %cr3",0f22d8,source_proof_required
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,MOV64cr,,,,,,,,semantic_proof_needed,,control_register,asm,"mov %rax, %cr4",,"mov %rax, %cr4",0f22e0,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,INVLPG,,,,,,,,address_scalar_preserved,,tlb,asm,invlpg (%rdi),,invlpg (%rdi),0f013f,source_proof_required
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,INVPCID64,,,,,,,,semantic_proof_needed,,tlb,asm,"invpcid (%rdi), %rax",,"invpcid (%rdi), %rax",660f388207,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,INVLPGB64,,,,,,,,semantic_proof_needed,,tlb,asm,".byte 0x0f, 0x01, 0xfe",,invlpgb,0f01fe,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,TLBSYNC,,,,,,,,semantic_proof_needed,,tlb,asm,".byte 0x0f, 0x01, 0xff",,tlbsync,0f01ff,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,CLFLUSH,,,,,,,,bind_recipe_abi,,cache,asm,clflush (%rdi),,clflush (%rdi),0fae3f,ready
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,CLFLUSHOPT,,,,,,,,bind_recipe_abi,,cache,asm,clflushopt (%rdi),,clflushopt (%rdi),660fae3f,ready
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,CLWB,,,,,,,,bind_recipe_abi,,cache,asm,clwb (%rdi),,clwb (%rdi),660fae37,ready
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,PREFETCHT0,,,,,,,,bind_recipe_abi,,cache_hint,asm,prefetcht0 (%rdi),,prefetcht0 (%rdi),0f180f,ready
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,PREFETCHW,,,,,,,,bind_recipe_abi,,cache_hint,asm,prefetchw (%rdi),,prefetchw (%rdi),0f0d0f,ready
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,XSAVE64,,,,,,,,semantic_proof_needed,,xstate,asm,xsave64 (%rdi),,xsave64 (%rdi),480fae27,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,XRSTOR64,,,,,,,,semantic_proof_needed,,xstate,asm,xrstor64 (%rdi),,xrstor64 (%rdi),480fae2f,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,PAUSE,,,,,,,,bind_recipe_abi,,wait,asm,pause,,pause,f390,ready
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,HLT,,,,,,,,semantic_proof_needed,,wait,asm,hlt,,hlt,f4,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,MONITOR64rrr,,,,,,,,semantic_proof_needed,,wait,asm,monitor,,monitor,0f01c8,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,MWAITrr,,,,,,,,semantic_proof_needed,,wait,asm,mwait,,mwait,0f01c9,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,IN8rr,,,,,,,,semantic_proof_needed,,port_io,asm,"inb %dx, %al",,"inb %dx, %al",ec,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,OUT8rr,,,,,,,,semantic_proof_needed,,port_io,asm,"outb %al, %dx",,"outb %al, %dx",ee,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,STAC,,,,,,,,semantic_proof_needed,,access_control,asm,stac,,stac,0f01cb,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,CLAC,,,,,,,,semantic_proof_needed,,access_control,asm,clac,,clac,0f01ca,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,RDPKRUr,,,,,,,,semantic_proof_needed,,pkru,asm,rdpkru,,rdpkru,0f01ee,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,WRPKRUr,,,,,,,,semantic_proof_needed,,pkru,asm,wrpkru,,wrpkru,0f01ef,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,MOV64rr,,,,,,,,stack_ownership_and_continuation_proof,,register_intrinsic,intrinsic,llvm.read_register.i64,rsp,"mov %rsp, %rax",4889e0,semantic_proof_needed
+q-candidate-source-proof-20261004/candidate-opcodes.tsv,,MOV64rr,,,,,,,,stack_ownership_and_continuation_proof,,register_intrinsic,intrinsic,llvm.write_register.i64,rsp,"mov %rdi, %rsp",4889fc,semantic_proof_needed
