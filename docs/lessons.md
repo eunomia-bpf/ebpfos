@@ -46,6 +46,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [A non-temporal store cannot become an ordinary store](lessons/non-temporal-store-lowering-preserves-ordering.md) — MOVNTI needs its actual write operation and source fence; passing family controls left the original Linux load unresolved.
+- [An eliminated formal left a hole beside split-record arguments](lessons/unused-formals-in-split-record-prototypes.md) — Exact unused-slot recovery and declaration preservation repaired physical prototypes while logical linking contracts stayed distinct.
 - [Native instrumentation flags needed treatment before BPF compilation](lessons/native-instrumentation-flags-versus-bpf-compilation.md) — Explicit Kbuild flag classification repaired a parser boundary; synthetic arguments did not prove preservation of Linux tracing.
 - [An opcode-only cluster hid the atomic operation it needed](lessons/opcode-only-clusters-lost-lock-prefix.md) — MC LOCK flags distinguished all selected XOR failures from the passing local candidate, leaving zero expected gain.
 - [Aligned copy bases did not align a backward word access](lessons/backward-copy-end-alignment.md) — The reverse cursor also depended on length; false align-8 promises were removed with the old word path.
