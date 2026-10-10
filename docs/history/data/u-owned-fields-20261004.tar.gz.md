@@ -1,55 +1,13 @@
-# u-owned-fields-20261004.tar.gz
+# Exact-layout scalar field declaration candidates
 
-Recorded 2026-10-10 from `results/u-owned-fields-20261004.tar.gz`. Run date 2026-10-04 (name); lane U; stored allocation 4,440,064 bytes.
+Recorded from `results/u-owned-fields-20261004.tar.gz`. Historical orchestration joins M3's committed ownership table/versioned manifest to matching-image BTF, then projects field candidates onto a frozen compiled cut. The raw archive contains tables, manifest and a join summary; no independent compiler invocation, tool banner, test output or KVM log is retained here. The producer [report](../../../experiments/u-imports/FIELD-DECLARATIONS.md) supplies the broader context, not a new execution in this archive.
 
-The existing committed analysis describes the experiment and its inputs:
+The [earlier struct candidates](u-owned-fields-20261004.tar.gz.struct-candidates.csv), [field candidates](u-owned-fields-20261004.tar.gz.field-candidates.csv) and [writer associations](u-owned-fields-20261004.tar.gz.field-writers.csv) already have explicit named headings. The supplemental columns label offsets and sizes as bytes. Historical [field writer `fc01fef4f`](https://github.com/eunomia-bpf/ebpfos/blob/fc01fef4f/tools/componentizer/imports/field_declaration.py) divides BTF bit offsets by eight after alignment and layout checks; [field-level writer `cde22fd88`](https://github.com/eunomia-bpf/ebpfos/blob/cde22fd88/tools/componentizer/imports/field_declaration.py) additionally matches the candidate field ownership row and retains writer functions. Missing/ambiguous owners, pointer/aggregate/bitfield members and mismatched layouts remain excluded.
 
-From [docs/history/2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md):
+The [program projection](u-owned-fields-20261004.tar.gz.program-fields.csv) matches writer function and source exactly, and excludes functions whose matched fields span multiple components. Its historical [producer](https://github.com/eunomia-bpf/ebpfos/blob/cde22fd88/tools/componentizer/imports/program_fields.py) consumes already compiled coverage; the `hrtimer_reprogram` row retains the `hrtimer_cpu_base.expires_next` candidate. The [join summary](u-owned-fields-20261004.tar.gz.join-summary.csv) explicitly reports no installed field grants. Its inherited compilation/admission numbers belong to the surrounding frozen cohort, not a guest run retained in this archive.
 
-> `field_declaration.py` joins M3's field-level `field-ownership.tsv`, its
-> versioned manifest and the matching image's raw BTF. It emits **3,325**
-> syscall-program scalar field candidates
-> with the component, exact BTF type ID and layout version, field name, byte
-> offset, byte size and writer source. It omits ambiguous field owners,
-> pointer or aggregate fields, bitfields, duplicate names, mismatched offsets,
-> and fields without one writer source. The exact-image table and generation
-> output are in `results/u-owned-fields-20261004/`. Its exclusion test passed.
+Current assessment: these are descriptive declaration inputs, not exclusive ownership, write authority, lifetime proof or new admission. The original reader hold came from header vocabulary recognition rather than an unnamed format. The [schema lesson](../../lessons/headerless-result-tables.md) and [source-census lesson](../../lessons/source-census-authority.md) retain these limits. Today's C++ compiler must preserve source-exact field authority; the historical Python generators and native coexistence route are retired.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `u-owned-fields-20261004/manifest-committed.json.gz`: callback_registrations[1].status=btf_type_mismatch
-- `u-owned-fields-20261004/manifest-committed.json.gz`: callback_registrations[2].status=btf_type_mismatch
-- `u-owned-fields-20261004/declarations-with-writers.tsv`: rows=3326
-- `u-owned-fields-20261004/program-fields.tsv`: rows=315
-- `u-owned-fields-20261004/declarations-m3.tsv`: rows=3326
-- `u-owned-fields-20261004/field-join-summary.json`: stock_admitted=224
-- `u-owned-fields-20261004.tar.gz:artifact-counts`: regular_files=7
-- `u-owned-fields-20261004.tar.gz:artifact-counts`: member_bytes=8467848
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 7 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- u-owned-fields-20261004/declarations-with-writers.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-owned-fields-20261004/declarations-m3.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-owned-fields-20261004/declarations.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [u-owned-fields-20261004.tar.gz.001.csv](u-owned-fields-20261004.tar.gz.001.csv), [u-owned-fields-20261004.tar.gz.002.csv](u-owned-fields-20261004.tar.gz.002.csv), [u-owned-fields-20261004.tar.gz.003.csv](u-owned-fields-20261004.tar.gz.003.csv), [u-owned-fields-20261004.tar.gz.004.csv](u-owned-fields-20261004.tar.gz.004.csv), [u-owned-fields-20261004.tar.gz.005.csv](u-owned-fields-20261004.tar.gz.005.csv), [u-owned-fields-20261004.tar.gz.006.csv](u-owned-fields-20261004.tar.gz.006.csv), [u-owned-fields-20261004.tar.gz.007.csv](u-owned-fields-20261004.tar.gz.007.csv), [u-owned-fields-20261004.tar.gz.008.csv](u-owned-fields-20261004.tar.gz.008.csv), [u-owned-fields-20261004.tar.gz.009.csv](u-owned-fields-20261004.tar.gz.009.csv), [u-owned-fields-20261004.tar.gz.010.csv](u-owned-fields-20261004.tar.gz.010.csv), [u-owned-fields-20261004.tar.gz.011.csv](u-owned-fields-20261004.tar.gz.011.csv), [u-owned-fields-20261004.tar.gz.012.csv](u-owned-fields-20261004.tar.gz.012.csv), [u-owned-fields-20261004.tar.gz.013.csv](u-owned-fields-20261004.tar.gz.013.csv), [u-owned-fields-20261004.tar.gz.014.csv](u-owned-fields-20261004.tar.gz.014.csv), [u-owned-fields-20261004.tar.gz.015.csv](u-owned-fields-20261004.tar.gz.015.csv), [u-owned-fields-20261004.tar.gz.016.csv](u-owned-fields-20261004.tar.gz.016.csv), [u-owned-fields-20261004.tar.gz.017.csv](u-owned-fields-20261004.tar.gz.017.csv), [u-owned-fields-20261004.tar.gz.018.csv](u-owned-fields-20261004.tar.gz.018.csv), [u-owned-fields-20261004.tar.gz.019.csv](u-owned-fields-20261004.tar.gz.019.csv), [u-owned-fields-20261004.tar.gz.020.csv](u-owned-fields-20261004.tar.gz.020.csv), [u-owned-fields-20261004.tar.gz.021.csv](u-owned-fields-20261004.tar.gz.021.csv), [u-owned-fields-20261004.tar.gz.022.csv](u-owned-fields-20261004.tar.gz.022.csv), [u-owned-fields-20261004.tar.gz.023.csv](u-owned-fields-20261004.tar.gz.023.csv), [u-owned-fields-20261004.tar.gz.024.csv](u-owned-fields-20261004.tar.gz.024.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
