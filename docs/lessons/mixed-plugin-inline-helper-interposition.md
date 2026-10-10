@@ -75,3 +75,7 @@ no verifier or new memory contract was introduced.
 ## Related lessons
 
 [Integer-field value transport](integer-field-address-bits-versus-pointer-authority.md), [prototype helper shadowing](px2-prototype-helper-import-shadowing.md), [frozen compiler inputs](frozen-compiler-header-layout.md#partial-source-snapshot-mixed-headers), [materializer lookup](materializer-method-hid-body-helper.md), [combined CR3 site](combined-cr3-source-site-contract.md).
+
+## Saved hub pipeline recurrence, 2026-10-09
+
+The [hub-effects recovery](../history/data/sc-hub-binding-effects-20261009.tar.gz.md) preserves both baseline and candidate aborts in `InlineBindings::bind`, before SC lowering. `dependency-failure.json` identifies newly compiled SC headers mixed with old assembly/KOperation plugins; rebuilding those dependencies from the same frozen compiler tree succeeds. Saved commands, plugin hashes, failed stack traces and successful process exits remain in the [inspection extract](../history/data/sc-hub-binding-effects-20261009.tar.gz.inspection.001.csv). This observed mixed-process failure does not trace a weak-symbol lookup, so symbol interposition remains an explanation rather than a proved cause. The host repair supplies no Linux admission or guest-equivalence gain; every field/static binding stays open.

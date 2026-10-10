@@ -21,3 +21,7 @@ The historical join uses a unique layout/offset/type result rather than shared f
 ## Notice it early
 
 Construct equivalent storage/source records with different field numbers but the same byte location, then add another typed target and a conflicting union member. Compare complete registration destinations before assigning one owner. Keep image-local field IDs and discovery assignments separate from verified write permissions. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/52ddb957/experiments/m3-components/STATUS.md), [source repair and shifted-index control](https://github.com/eunomia-bpf/ebpfos/commit/52ddb957), [whole README contract](https://github.com/eunomia-bpf/ebpfos/blob/52ddb957/experiments/m3-components/README.md).
+
+## Saved hub diagnostic recurrence, 2026-10-09
+
+The [hub-effects recovery](../history/data/sc-hub-binding-effects-20261009.tar.gz.md) retains `diagnostic-correction.json`: the first host inspection treated a source byte offset as a BTF member index. Its `field_name`/member labels are invalid. The corrected query records `byte_offset` and finds a native member whose bit offset equals that byte offset times eight. Product analysis was unchanged; the correction establishes no binding closure or admission. [Saved diagnostic and prior narrative](../history/data/sc-hub-binding-effects-20261009.tar.gz.inspection.001.csv) preserve the original failure and correction. This is another index/offset identity error, with no new field authority or verifier rule.
