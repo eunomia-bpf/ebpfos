@@ -23,6 +23,7 @@ parser.add_argument('--build',type=Path,required=True)
 parser.add_argument('--canonical',type=Path,default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
 parser.add_argument('--test-image',type=Path,required=True)
 parser.add_argument('--test-btf',type=Path,help='BTF of the execution guest when instruction descriptors differ')
+parser.add_argument('--libbpf',type=Path,help='loader archive with feature probes supported by the execution guest')
 parser.add_argument('--admission-kernel-build',type=Path,help='alternate L1 build: use its vmlinux BTF and bzImage together for stock admission')
 parser.add_argument('--xadd-descriptor',action='store_true',help='XADD family: omit source alignment facts for both widths and check rejection of an actually misaligned word')
 parser.add_argument('--bit-descriptor',action='store_true',help='LOCK BTS/BTR64 family: omit source alignment facts and check signed bit-string addressing with existing recipes')
@@ -310,7 +311,7 @@ try:
             command('native',['clang-18','-O2','-g','-static','-DNATIVE_ORACLE',*defines,source,*native_objects,'-o',build/'oracle'])
     runner_defines=['-DWRITE_VALUE_WORDS=64'] if args.family=='avx2' else ['-DWRITE_VALUE_WORDS=16'] if args.family=='indexed-frames' else []
     command('runner',['clang-18','-O2','-static',*runner_defines,'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',
-        ROOT/'experiments/u-imports/write_closure_runner.c',args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
+        ROOT/'experiments/u-imports/write_closure_runner.c',args.libbpf or args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
     native=guest('native',admission_image if args.family in ('port-io','combined-cr3') else args.canonical/'image.bzImage')
     bpf=guest('bpf',args.test_image)
     guest('admission',admission_image)

@@ -1,0 +1,26 @@
+kind,subject,baseline,configured,verdict,evidence
+MC count,selected,120,120,host LLVM verification only,canonical-report.json;standard-report.json
+MC count,lifted,29,35,host LLVM verification only,canonical-report.json;standard-report.json
+MC count,assembly_aliases,47,47,host LLVM verification only,canonical-report.json;standard-report.json
+MC count,unavailable,44,38,host LLVM verification only,canonical-report.json;standard-report.json
+MC count,caller_variants,1,5,host LLVM verification only,canonical-report.json;standard-report.json
+MC count,native_inline_register_sites,79,79,host LLVM verification only,canonical-report.json;standard-report.json
+MC definition,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2,0,1,not stock admission,standard-report.json
+MC definition,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_0_1001,0,1,not stock admission,standard-report.json
+MC definition,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1000_1001,0,1,not stock admission,standard-report.json
+MC definition,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1_1001,0,1,not stock admission,standard-report.json
+MC definition,copy_to_nontemporal,0,1,not stock admission,standard-report.json
+MC definition,csum_partial_copy_generic,0,1,not stock admission,standard-report.json
+MC definition,rdmsr_safe_regs,0,1,not stock admission,standard-report.json
+MC definition,rep_movs_alternative,0,1,not stock admission,standard-report.json
+MC definition,rep_stos_alternative,0,1,not stock admission,standard-report.json
+MC definition,wrmsr_safe_regs,0,1,not stock admission,standard-report.json
+original source,full_name_hash,not compiled,57 instructions,no terminating verifier diagnostic (last instruction: instruction),standard-compilation.json;kvm/2.tar.gz
+original source,__siphash_unaligned,not compiled,386 instructions,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,standard-compilation.json;kvm/2.tar.gz
+original source,__hsiphash_unaligned,not compiled,281 instructions,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,standard-compilation.json;kvm/2.tar.gz
+original source,sized_strscpy,not compiled,99 instructions,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first",standard-compilation.json;kvm/2.tar.gz
+family,shared-fixups,1024,1024,0 differences; ordinary paths and valid loads; actual faults untested,differential-standard/summary.json
+setup,NET-disabled original probe,canonical libbpf,checkout libbpf,both stop before source instructions on invalid generated BTF,kvm/0.tar.gz;kvm/1.tar.gz;probe-btf-kvm.log
+BTF producer,pahole v1.31 global_var,6 overlapping records,standard Kbuild: 1 DATASEC,trivial tracepoint and sleepable syscall programs admitted,btf-overlap.log;btf-standard.log;probe-standard-kvm.log
+configuration,canonical versus final configured image,0,0,no semantic option differences,matching-config-delta.json
+WK headline,completed canonical 132432,13932 compiled / 2904 admitted / 2696 closed,pending,no separate whole-image run,results/wk-20261010T132432Z/summary.json.gz

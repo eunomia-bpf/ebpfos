@@ -12,6 +12,21 @@ The [whole survey](https://github.com/eunomia-bpf/ebpfos/blob/b3f3e45085a4fb80c8
 
 ## Root cause
 
+The October 10 [MC handoff/CSV](../../experiments/p-asm-files/BATCH.md)
+records a different producer failure: upstream pahole 1.31 completed an LTO
+image with optional `global_var`, but six DATASEC records overlapped. Examples
+include duplicate `init_uts_ns` and an allocation described past the next
+variable. Linux reports `BPF: Invalid offset`; direct loads report malformed
+in-kernel BTF with zero instructions processed. Re-linking with standard
+Kbuild BTF features (without optional global VAR emission) preserves the
+canonical kernel configuration and admits the trivial controls and family.
+This scopes the repair to the tested image: global VAR producer correctness
+remains open. No verifier check was changed, and the removed native metadata
+producer was not restored. Evidence: `btf-overlap.log`, `probe-btf-kvm.log`,
+`btf-standard.log`, `probe-standard-kvm.log` and build commands under
+`results/p-configured-handoff-20261010.tar.gz`; adjacent handoff CSV retains
+the counts and final verdicts.
+
 The observed failure was in pahole consuming the default compiler debug format. The exact pahole defect was not diagnosed; a debug-format compatibility explanation is inferred from the successful DWARF4 rerun.
 
 ## Options and trade-offs

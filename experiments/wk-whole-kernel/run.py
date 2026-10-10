@@ -79,6 +79,11 @@ def image_binary():
     return KERNEL_BUILD/'arch/x86/boot/bzImage' if KERNEL_BUILD else CANONICAL/'image.bzImage'
 
 
+def libbpf_archive():
+    return Path(os.environ.get('EBPFOS_LIBBPF_ARCHIVE',
+        str(CANONICAL/'libbpf-current-cc0b.a'))).resolve()
+
+
 def configure_image(args, identity=None):
     global KERNEL_BUILD
     selected = args.kernel_build
@@ -110,8 +115,8 @@ def source_key():
         h.update(p.read_bytes())
     assembly_objects=ROOT/'results/p-string-ports-20261010.tar.gz'
     if assembly_objects.exists():h.update(digest(assembly_objects).encode())
-    for p in [image_btf(), image_binary(), *[CANONICAL/name for name in
-            ['linked-ir.bc','vmlinux.btf','p-source-table.tsv','feature-bits.tsv','libbpf-current-cc0b.a']]]:
+    for p in [image_btf(), image_binary(), libbpf_archive(), *[CANONICAL/name for name in
+            ['linked-ir.bc','vmlinux.btf','p-source-table.tsv','feature-bits.tsv']]]:
         h.update(digest(p).encode())
     return h.hexdigest()
 
@@ -171,7 +176,7 @@ def flags(libs):
 
 
 def build_all(build, run, jobs):
-    library = CANONICAL / 'libbpf-current-cc0b.a'
+    library = libbpf_archive()
     includes = ['-I', ROOT/'kernel/tools/lib', '-I', ROOT/'kernel/tools/include']
     def build_one(name, source, libs, plugin=False, static=False):
         argv = ['clang++-18', '-O2', *(flags(libs) if libs else []), '-std=c++17', *includes]
@@ -842,7 +847,7 @@ def run_once(args):
     CACHE.context = dict(image=digest(image_binary()),btf=digest(image_btf()),
         ir=digest(CANONICAL/'linked-ir.bc'),source_btf=digest(CANONICAL/'vmlinux.btf'),
         source_table=digest(CANONICAL/'p-source-table.tsv'),features=digest(CANONICAL/'feature-bits.tsv'),
-        libbpf=digest(CANONICAL/'libbpf-current-cc0b.a'),
+        libbpf=digest(libbpf_archive()),
         llvm=digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
     snapshot = getattr(args,'compiler_snapshot',None)
     print(f'run {run}; compiler '+('snapshot '+str(snapshot) if snapshot else 'source '+key[:12]),flush=True)

@@ -7,6 +7,7 @@ U owns routing.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Bind the existing MC rules to the current image's 77 KOperation descriptors; select the loader archive explicitly | **0 scoped admissions; four originals now compile**, including `sized_strscpy`. All 120: **35 definitions/47 aliases/38 unavailable**, plus five caller variants; six more ordinary definitions and four more caller variants than canonical, none lost. WK full-run delta pending | Protected MOV8/16/32/64/shared recovery paths: **1,024/1,024** separate native/BPF KVM matches on the final configured L1 image; actual faults untested |
 | Withheld SHA-NI trials: inline local MC computation helpers; scalarize indexed private-frame bytes into bounded i64 cells | **0 gains.** Same caller-qualified body still exceeds 512 bytes; baseline 59 spills, inlining 150, frame cells 428 | Host compiler diagnostics only; neither trial ships or reaches a stock load/differential execution |
 | Direct C argument ranges, exact SUB/CMP predicates and correlated phase PHIs in private-frame bounds | **0 new image admissions.** All 120: 29 definitions/47 aliases/44 unavailable, plus one new SHA-NI caller-qualified definition; no lost definitions. SHA-NI reaches the 512-byte stack limit; its C caller reaches unsupported stack arguments | 47 host methods pass, including overrun, unknown entry, changed-phase and stale-iteration refusals. Eight literal-length contexts: **1,024/1,024** separate native/BPF KVM matches; canonical stock admission. Variable-length representative retains stack-subtraction rejection |
 | Require assembled-source input for normal preparation; linked-only recovery is explicit | **0 new admissions.** Prevents the observed loss of ten definitions: all-120 restored input retains 29 definitions/47 aliases/44 unavailable and 66 source matches | Three host controls pass; normal old/new catalogs identical. Existing restored-object family: 1,024 native/BPF KVM matches; no new execution |
@@ -14,6 +15,41 @@ U owns routing.
 | Withheld VPSHUFB trials: shared IR helper; constant-mask byte selection/BSWAP | **0 gains.** SHA RORX still exceeds 512 bytes; spills 66 → 106/97/95. All-120 MC counts unchanged: 29 definitions/47 aliases/44 unavailable | No execution or retained rule; scoped scheduling checks also fail (65–67 spills) |
 | Withheld SIMD representation trials: packed XOR/OR; paired memory words | **0 compiled or admitted gains.** SHA RORX still exceeds the 512-byte stack limit; spill slots 66 → 78 and 66 → 72. Both all-120 MC runs retain 29 definitions/47 aliases/44 unavailable, no lost definitions | No execution: neither trial is published as a product rule |
 | Residual diagnostics retain the object decoder's refusal when assembler byte directives produce no recording-parser instructions | **0.** Two original failures now name `TPAUSE` and `XSHA256`; their instruction effects still need lowerings. The TPAUSE hub blocks 8,565 compiled closures in WK `110731` (overlapping count) | Diagnostic-only: seven host methods pass, including encoded opcodes, truncated bytes and unknown entry state. Both originals' intermediate IR is byte-identical; no new instruction semantics or KVM execution |
+
+[Configured-input CSV](configured-inputs-20261010.csv), raw
+`results/p-configured-handoff-20261010.tar.gz` (expanded run
+`results/p-configured-handoff-20261010/`): LLVM 18.1.3, frozen WK `162136`
+backend stages, current coherent MC plugins, canonical inputs read in place.
+Only four affected originals received backend/load checks. `sized_strscpy`
+now stops at nullable-pointer arithmetic; both unaligned siphash bodies stop
+at reference-type sizing; `full_name_hash` stops at its MOV64 KOperation call
+without a terminating diagnostic. No original body execution or full-run gain.
+Latest completed replay has no P-owned admission loss.
+
+WK handoff inputs are retained at `.build/p-canonical-kops-20261010/`:
+`vmlinux`, `arch/x86/boot/bzImage` and `host-libbpf/libbpf.a`. Kernel
+`070ca0e24`, canonical configuration (zero semantic option differences),
+unchanged verifier and limits. Standard upstream pahole 1.31 generation is
+used: the optional `global_var` attempt produced six overlapping DATASEC
+records and failed before source verification. Both stopped library attempts
+and the direct probe are retained. Standard generation omits those optional
+global VAR records; this does not repair their producer or establish every
+source layout. The final family passes stock load and execution; its native
+oracle runs separately on canonical Linux.
+
+For **WK's next run**, not run by P:
+
+```sh
+EBPFOS_LIBBPF_ARCHIVE="$PWD/.build/p-canonical-kops-20261010/host-libbpf/libbpf.a" \
+  python3 experiments/wk-whole-kernel/run.py \
+  --kernel-build "$PWD/.build/p-canonical-kops-20261010"
+```
+
+The archive selection also enters WK's build dependencies, source watcher
+and cache context. Canonical defaults remain available. The six additional
+file definitions include copy, checksum, REP and safe MSR register bodies;
+their stock verdicts belong to WK's next batch. U's GS storage remains the
+compile blocker for `copy_from_kernel_nofault` and `_prb_read_valid`.
 
 [SHA-NI pressure CSV](sha-inline-pressure-20261010.csv), raw
 `results/p-sha-inline-20261010.tar.gz` (expanded `results/p-sha-inline-20261010/`):

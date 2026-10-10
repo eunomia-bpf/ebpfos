@@ -19,6 +19,19 @@ The [whole v2 serial](https://github.com/eunomia-bpf/ebpfos/blob/a6af0532ae8d679
 
 ## Root cause
 
+On October 10 the [configured MC handoff](../../experiments/p-asm-files/BATCH.md)
+and [small CSV](../../experiments/p-asm-files/configured-inputs-20261010.csv)
+retained both loader failures on a NET-disabled image. Rebuilding libbpf with
+its tracepoint fallback still failed the trivial probe. Direct program loads
+with logs revealed **in-kernel BTF is malformed**, before any instructions;
+the socket-filter attempt separately lacks its configured program type.
+Standard BTF generation then admitted trivial tracepoint/sleepable syscall
+programs and the representative family. Four actual originals advanced to
+real pointer/type/KOperation stops, with zero admissions. Raw
+`results/p-configured-handoff-20261010.tar.gz` retains `kvm/0.tar.gz`,
+`kvm/1.tar.gz`, both direct probes and `kvm/2.tar.gz`. An empty source verifier
+log alone did not identify the cause; changing the library alone did not fix it.
+
 The probe inferred one capability through another configured interface. A socket-filter failure on this guest did not establish that ordinary global-data maps were unsupported. Object loading stopped before the real source-call rejection. In September, a different diagnostic depended on a separately configured execution driver; the initial load-failure cause is not established by that dependency. The [raw-syscall probe](https://github.com/eunomia-bpf/ebpfos/blob/a6af0532ae8d679fc8f35fdf107ce03988b5443c/tests/arena-pointer-storage/probe.c) and [configured stub](https://github.com/eunomia-bpf/ebpfos-linux/blob/b9f21ad136a09594ec22f255f2c35e7c81fd9ba2/include/linux/bpf.h) show why load and test-run must be attributed separately.
 
 ## Options and trade-offs
