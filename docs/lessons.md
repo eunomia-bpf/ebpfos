@@ -708,6 +708,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Rebinding a one-shot watch changed its delivered state](lessons/px1-epoll-oneshot-rearm.md) — Original registration arguments rearmed unread progress that an untouched delivered watch kept quiet.
 - [Copying a disabled epoll mask added active hangup interest](lessons/epoll-implicit-error-interest.md) — ADD and MOD inserted error/hangup bits absent from the inspected disabled registration.
 - [Placed code and fault lookup records outlived their retirement check](lessons/jit-placement-concurrent-lifetime.md) — Separate copy symbols and two reader-class waits repaired three oopses hidden by a passing sleepable probe; worker results were not checked.
+- [Refused JIT placement freed an unfinalized allocation incorrectly](lessons/jit-placement-unfinalized-cleanup.md) — Expected errno/PASS concealed two bad-free warnings; partial allocation cleanup did not follow the JIT header/ownership contract.
 
 
 - [A timer alias kept its old epoll watch alive after replacement](lessons/px1-epoll-alias-watch-lifetime.md) — Retained aliases kept an old registration active after its descriptor number named a replacement file.
