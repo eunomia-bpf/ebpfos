@@ -77,6 +77,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
+- [A read-only-after-init value still lacked a verifier range](lessons/ro-after-init-use-contract.md) — An object’s post-initialization immutability does not tell the verifier its value, and substituting a constant does not automatically make all of its address uses legal.
 - [L1/L2/L3 compatibility layers changed the proof goal](lessons/compatibility-layering.md) — Arena-isolated compatibility components preserved an intermediate architecture rather than typed static safety.
 - [Runtime fallback did not supply static admission](lessons/native-fallback.md) — Checked entry and native fallback transferred unresolved compiler obligations to execution.
 - [A rejected entry returned zero without recording its fault](lessons/entry-rejection-status.md) — An unwind placeholder escaped as success until invocation-local fault propagation was fixed.
@@ -114,6 +115,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Components and switching
 
+- [Enabling interrupts exposed inherited timer state](lessons/inherited-interrupt-handoff.md) — A new root can publish successfully while its interrupt handlers and inherited hardware state are not ready.
+- [Cold CPU entry was invoked on CPUs already online](lessons/cold-entry-on-online-cpu.md) — A cold boot routine’s calling arguments and lifecycle assumptions cannot be replaced with zero defaults or replayed onto an already initialized CPU.
 - [Moving JIT bytes missed the tail-call dependencies](lessons/jit-tailcall-dependency-closure.md) — Unrecorded program-array and counter addresses caused a placement panic.
 - [Donor publication did not establish a zero-C kernel](lessons/zero-c-donor-handoff.md) — Root publication and bounded continuation left hardware and compiler dependencies open.
 - [Native imports made compilation appear closure-complete](lessons/native-imports.md) — Registered native callees and D_L accounting measured a transitional route rather than an eBPF kernel.
