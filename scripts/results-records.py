@@ -506,7 +506,9 @@ def analyze(names, refresh=False):
         if row["analysis"] and not refresh:
             continue
         old_extracts = [p for p in row["extract"].split(";") if p] if refresh else []
-        supplements = [p for p in old_extracts if p.endswith((".header-audit.csv", ".exceptions.csv", ".diagnostics.csv"))]
+        supplements = [p for p in old_extracts
+                      if (ROOT / p).parent.resolve() != DATA.resolve()
+                      or p.endswith((".header-audit.csv", ".exceptions.csv", ".diagnostics.csv"))]
         if refresh:
             row["raw_status"] = row["raw_status"].replace(" (further review retained)", "")
         preview = Path("/tmp") / ("ebpfos-da-" + name + ".json")
@@ -820,7 +822,7 @@ def analyze(names, refresh=False):
                       "Any adjacent header-audit CSV records the correction to that earlier extract, "
                       "not a loss of the raw reread performed here.", ""]
         extract_paths.extend(supplements)
-        lines += ["CSV extracts: " + ", ".join(f"[{Path(p).name}]({Path(p).name})" for p in extract_paths) + ".", ""]
+        lines += ["CSV extracts: " + ", ".join(f"[{Path(p).name}]({os.path.relpath(ROOT / p, DATA)})" for p in extract_paths) + ".", ""]
         report = DATA / (name + ".md")
         report.write_text("\n".join(line.rstrip() for line in lines))
         created.append(report.relative_to(ROOT).as_posix())
