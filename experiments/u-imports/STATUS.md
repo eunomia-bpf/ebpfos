@@ -15,47 +15,10 @@ of 20,965. Compared with `212020Z`: -42 compiled, -16 admitted (37 gained,
 
 ## Open and next WK check
 
-Fourteen earlier U loop/store bodies restored. The completed round's
-[53 admission losses](wk-001808-losses.csv), extracted from
-`results/wk-20261010T001808Z/per-function.jsonl.gz` and its function delta:
-eight GS compilation failures; 13 offset body rejections; three scalar-pointer
-body rejections; the copy store loss above; one return-register body stop
-(`map_lsapic_id`, instruction 17, **`R0 !read_ok`** recovered from the cached
-verifier member); **27 bodies
-unmeasured** after entry/earlier checks exhausted loop or instruction limits.
-These are verdict scopes, not per-rule attribution. CPU losses need sound
-memory; arrays change Linux addresses. The frozen round predates the packet
-and copy repairs; their next full-run admission remains pending. Copy repair
-must precede preparation's memcpy expansion.
+Fourteen earlier bodies restored. Completed [53 losses](wk-001808-losses.csv), from WK per-function rows/delta: eight GS compile failures, 13 offset rejections, three scalar-pointer rejections, copy store loss above, one `map_lsapic_id` return-register stop (instruction 17, cached **R0 !read_ok**), 27 bodies unmeasured after entry/earlier limits. Not rule attribution; CPU memory remains unresolved, arrays alter addresses. Round predates copy/packet fixes; their next admission pending. Copy ABI repair must precede memcpy expansion.
 
-WK's diagnostic parser omitted `!read_ok`; its fix passes **49 host report
-tests**, including this observed named-body failure. Admission counts are
-unchanged. The CSV preserves both the frozen empty message and its recovery.
+Parser omitted !read_ok; fix: 49 host tests, no admission change. CSV retains empty/recovered messages. Of 106 opcode failures, 104 RETURNADDR (`opcode: 22`) lack descriptors; two also fail ABI. WK needs fresh compilation with `--kernel-build /workspaces/repository/.build/u-endstate-kernel`; frozen passes/BTF emit `stop_one_cpu`, `__kmalloc_cache_noprof`, `__kmalloc_cache_node_noprof`. No representation/native substitute/full run.
 
-106 opcode failures: 104 RETURNADDR (`opcode: 22`) lack canonical descriptors; two also fail ABI. WK needs fresh compilation with `--kernel-build /workspaces/repository/.build/u-endstate-kernel`. Frozen passes/matching BTF emit `stop_one_cpu`, `__kmalloc_cache_noprof`, `__kmalloc_cache_node_noprof`. No native replacement, new representation, full run, loop probe or narrow memory contract.
+[Control extract](control-results-20261010.csv), [priority extract](current-task-priority-20261010.csv), each <18 KB: canonical -524 test-run failure/later five valid-task outputs retained. Raw archives/control recipes, initial BTF/serial failures and incomplete init_rt_rq execution remain in [full history](../../docs/history/2026-10-10-u-imports-rounds.md#completed-loss-scope-report-before-condensation). No new controls/deletion; active L1 build retained.
 
-## Evidence extracts
-
-[Control counts/verdicts/timings](control-results-20261010.csv) and
-[priority outputs](current-task-priority-20261010.csv) extract the retained
-summaries and copy admission audit. Each CSV is under 18 KB. The priority
-extract includes the canonical guest's `-524` test-run failure and the later
-five matching L1 outputs; it establishes valid-task reads only.
-
-Raw archives under `results/`, retained: `u-copy-regression-20261010.tar.gz`
-(actual copy admission/execution); `u-packet-lifetimes-20261010.tar.gz`
-(generic ABI differential); `u-packet-core-replay-20261010.tar.gz` and
-`u-packet-state-replay-20261010.tar.gz` (compilation positives/negatives);
-`u-frame-image-20261010.tar.gz` (descriptor control);
-`u-percpu-retirement-20261010.tar.gz` (host checks);
-`u-typed-memory-20261010.tar.gz` (unsafe candidate and valid-object reads);
-`u-current-task-control-20261010.tar.gz` (GS/task differential).
-Diagnostics/admission/execution remain distinct; no new control was run for
-this extraction, and no raw data was deleted.
-[Packet replay](replay-packet-lifetimes.py) changes one frozen pass.
-[Frame image control](../../tests/koperation-frame-image.cpp) is a descriptor
-smoke test; [copy control](../../tests/record-copy-regression/README.md) runs the
-actual body. Initial BTF failures and recovered serial transport are retained.
-Canonical assets stay in place; active L1 build retained.
-
-[Full report/earlier rounds](../../docs/history/2026-10-10-u-imports-rounds.md#copy-abi-report-before-condensation). [Audit](../../results/docs-cleanup-u-copy-abi-report-20261010.tar.gz).
+[Cleanup audit](../../results/docs-cleanup-u-completed-loss-scope-report-20261010.tar.gz); [CSV](cleanup-u-completed-loss-scope-report.csv).
