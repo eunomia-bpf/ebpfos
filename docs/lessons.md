@@ -26,6 +26,8 @@ The [entry and transport review](history/2026-10-10-lessons-entry-and-transport-
 
 ## Compilation and lifting
 
+- [LLVM users did not include every native use of a function address](lessons/native-caller-address-escapes.md) — Assembly-installed addresses required conservative escape checks before propagating native caller register facts.
+
 - [A component call was modeled as an exact forwarding wrapper](lessons/caller-callee-contracts-are-distinct.md) — Preserve the caller's computations while checking the actual callee ABI.
 - [An i32 return type did not authorize a new errno path](lessons/return-width-is-not-error-contract.md) — A pointer pass invented -EFAULT without the source error and cleanup contract.
 - [An unused pointer still imposed a stock global prototype check](lessons/unused-pointer-prototype-checks.md) — Proved unobserved pointer inputs became zero scalar words while source linking types and argument-producing effects remained intact.
@@ -205,6 +207,8 @@ The [entry and transport review](history/2026-10-10-lessons-entry-and-transport-
 
 
 ## Verification model
+
+- [A pure repeated-subtraction loop needed its arithmetic summary](lessons/guarded-subtraction-loops.md) — A guarded effect-free recurrence became quotient/remainder arithmetic while unsupported effects and intermediate values stayed intact.
 
 - [A call-free component was required to advertise kfunc calls](lessons/optional-kfunc-relocations.md) — Optional call counts and relocations must describe the selected closure.
 - [Masked pointer words retained a pointer kind before narrow spills](lessons/masked-pointer-narrow-stack-spill.md) — Source numeric bits and stack width did not remove the verifier pointer kind.
