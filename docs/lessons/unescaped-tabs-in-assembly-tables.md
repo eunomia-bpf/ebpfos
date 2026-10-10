@@ -1,0 +1,7 @@
+# Assembly examples added tabs to an unquoted table
+
+The retained [October 3 assembly-lifter archive](../history/data/p-asm-lifter-20261003.tar.gz.md) contains opcode-residue tables whose declared final field is an assembly example. Its saved `residue.py` emits opcode, sites, affected roots and the example using a formatted string. It replaces newlines inside the example but leaves assembly indentation tabs unchanged. A fixed-width TSV reader consequently reports extra cells and holds the raw as malformed.
+
+The source-defined record is recovered by splitting only the first three tabs. The remaining text stays one example; the adjacent quoted CSV preserves its tabs and the numeric fields. Empty and unparsed opcode diagnostics remain distinct. The source writer and C++ form-probe output are retained as selected diagnostic facts, and original positional extracts remain intact. This targeted correction does not change the generic reader or rerun a compiler or guest.
+
+Use the writer's field contract when the trailing field is free text. Quoted CSV makes that contract explicit without discarding source characters; merely dropping extra cells would lose instruction context. These tables report overlapping source reachability, not mutually exclusive first failures, safety proof or admissions. Evidence/publication rules remain in [AGENTS.md](../../AGENTS.md); compiler meaning remains in [the design](../design.md). LS owns the lesson index.

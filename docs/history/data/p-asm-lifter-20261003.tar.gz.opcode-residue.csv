@@ -1,0 +1,302 @@
+member,source_line,opcode,reachable_sites,affected_selected_roots,assembly_example
+xadd-full/unlifted-opcodes.tsv,2,<empty>,26,651,
+xadd-full/unlifted-opcodes.tsv,3,ADD32mr,17,645,"addl $1, %gs:$0"
+xadd-full/unlifted-opcodes.tsv,4,<unparsed>,16,641,".byte 0xf, 0x1, 0xe8"
+xadd-full/unlifted-opcodes.tsv,5,CALL64pcrel32,12,641,call __get_user_nocheck_${4:c}
+xadd-full/unlifted-opcodes.tsv,6,MOV32rs,9,642,"movl %ds,${0:k}"
+xadd-full/unlifted-opcodes.tsv,7,LEA64r,8,66,"lea 0(%rip), $0"
+xadd-full/unlifted-opcodes.tsv,8,MOV64rd,6,641,"mov %db0, $0"
+xadd-full/unlifted-opcodes.tsv,9,MOV64rc,5,641,"mov %cr0,$0"
+xadd-full/unlifted-opcodes.tsv,10,WRPKRUr,5,16,wrpkru
+xadd-full/unlifted-opcodes.tsv,11,MOV64cr,5,641,"mov $0,%cr4"
+xadd-full/unlifted-opcodes.tsv,12,OR16mr,5,642,"orw $1, %gs:$0"
+xadd-full/unlifted-opcodes.tsv,13,MOV32mr,5,642,"movl $1, %gs:$0"
+xadd-full/unlifted-opcodes.tsv,14,SWAPGS,4,7,swapgs
+xadd-full/unlifted-opcodes.tsv,15,XADD32rm,3,641,"xaddl $0, %gs:$1"
+xadd-full/unlifted-opcodes.tsv,16,RDFSBASE64,2,7,rdfsbase $0
+xadd-full/unlifted-opcodes.tsv,17,JCC_1,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+xadd-full/unlifted-opcodes.tsv,18,XOR32rr,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+xadd-full/unlifted-opcodes.tsv,19,LAR32rm,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+xadd-full/unlifted-opcodes.tsv,20,INVPCID64,2,642,"invpcid $0, $1"
+xadd-full/unlifted-opcodes.tsv,21,OR64mr,2,4,"orq $1, %gs:$0"
+xadd-full/unlifted-opcodes.tsv,22,RDGSBASE64,1,7,rdgsbase $0
+xadd-full/unlifted-opcodes.tsv,23,WRGSBASE64,1,6,wrgsbase $0
+xadd-full/unlifted-opcodes.tsv,24,WRFSBASE64,1,6,wrfsbase $0
+xadd-full/unlifted-opcodes.tsv,25,PUSHF64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+xadd-full/unlifted-opcodes.tsv,26,ADD64mi8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+xadd-full/unlifted-opcodes.tsv,27,IRET64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+xadd-full/unlifted-opcodes.tsv,28,PUSH64i8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+xadd-full/unlifted-opcodes.tsv,29,PUSH64r,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+xadd-full/unlifted-opcodes.tsv,30,LDMXCSR,1,53,ldmxcsr $0
+xadd-full/unlifted-opcodes.tsv,31,FNINIT,1,53,fninit
+xadd-full/unlifted-opcodes.tsv,32,FXSAVE64,1,56,fxsaveq $0
+xadd-full/unlifted-opcodes.tsv,33,FNCLEX,1,12,fnclex 	emms 	fildl $0
+xadd-full/unlifted-opcodes.tsv,34,MMX_EMMS,1,12,fnclex 	emms 	fildl $0
+xadd-full/unlifted-opcodes.tsv,35,ILD_F32m,1,12,fnclex 	emms 	fildl $0
+xadd-full/unlifted-opcodes.tsv,36,XGETBV,1,5,xgetbv
+xadd-full/unlifted-opcodes.tsv,37,XADD16rm,1,642,"xaddw $0, %gs:$1"
+xadd-full/unlifted-opcodes.tsv,38,INVLPG,1,642,invlpg ($0)
+xadd-full/unlifted-opcodes.tsv,39,WBINVD,1,8,wbinvd
+xadd-full/unlifted-opcodes.tsv,40,MUL64m,1,6,mulq $2
+xadd-full/unlifted-opcodes.tsv,41,DIV64m,1,6,divq $2
+memory-mov-full/unlifted-opcodes.tsv,2,<empty>,26,651,
+memory-mov-full/unlifted-opcodes.tsv,3,ADD32mr,17,645,"addl $1, %gs:$0"
+memory-mov-full/unlifted-opcodes.tsv,4,<unparsed>,16,641,".byte 0xf, 0x1, 0xe8"
+memory-mov-full/unlifted-opcodes.tsv,5,CALL64pcrel32,12,641,call __get_user_nocheck_${4:c}
+memory-mov-full/unlifted-opcodes.tsv,6,MOV32rs,9,642,"movl %ds,${0:k}"
+memory-mov-full/unlifted-opcodes.tsv,7,LEA64r,8,66,"lea 0(%rip), $0"
+memory-mov-full/unlifted-opcodes.tsv,8,MOV64rd,6,641,"mov %db0, $0"
+memory-mov-full/unlifted-opcodes.tsv,9,MOV64rc,5,641,"mov %cr0,$0"
+memory-mov-full/unlifted-opcodes.tsv,10,WRPKRUr,5,16,wrpkru
+memory-mov-full/unlifted-opcodes.tsv,11,MOV64cr,5,641,"mov $0,%cr4"
+memory-mov-full/unlifted-opcodes.tsv,12,OR16mr,5,642,"orw $1, %gs:$0"
+memory-mov-full/unlifted-opcodes.tsv,13,MOV32mr,5,642,"movl $1, %gs:$0"
+memory-mov-full/unlifted-opcodes.tsv,14,SWAPGS,4,7,swapgs
+memory-mov-full/unlifted-opcodes.tsv,15,XADD32rm,3,641,"xaddl $0, %gs:$1"
+memory-mov-full/unlifted-opcodes.tsv,16,RDFSBASE64,2,7,rdfsbase $0
+memory-mov-full/unlifted-opcodes.tsv,17,XOR32rr,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+memory-mov-full/unlifted-opcodes.tsv,18,JCC_1,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+memory-mov-full/unlifted-opcodes.tsv,19,LAR32rm,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+memory-mov-full/unlifted-opcodes.tsv,20,INVPCID64,2,642,"invpcid $0, $1"
+memory-mov-full/unlifted-opcodes.tsv,21,OR64mr,2,4,"orq $1, %gs:$0"
+memory-mov-full/unlifted-opcodes.tsv,22,XADD64rm,2,641," xaddq $0, $1"
+memory-mov-full/unlifted-opcodes.tsv,23,RDGSBASE64,1,7,rdgsbase $0
+memory-mov-full/unlifted-opcodes.tsv,24,WRGSBASE64,1,6,wrgsbase $0
+memory-mov-full/unlifted-opcodes.tsv,25,WRFSBASE64,1,6,wrfsbase $0
+memory-mov-full/unlifted-opcodes.tsv,26,IRET64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+memory-mov-full/unlifted-opcodes.tsv,27,ADD64mi8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+memory-mov-full/unlifted-opcodes.tsv,28,PUSH64i8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+memory-mov-full/unlifted-opcodes.tsv,29,PUSHF64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+memory-mov-full/unlifted-opcodes.tsv,30,PUSH64r,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+memory-mov-full/unlifted-opcodes.tsv,31,LDMXCSR,1,53,ldmxcsr $0
+memory-mov-full/unlifted-opcodes.tsv,32,FNINIT,1,53,fninit
+memory-mov-full/unlifted-opcodes.tsv,33,FXSAVE64,1,56,fxsaveq $0
+memory-mov-full/unlifted-opcodes.tsv,34,MMX_EMMS,1,12,fnclex 	emms 	fildl $0
+memory-mov-full/unlifted-opcodes.tsv,35,FNCLEX,1,12,fnclex 	emms 	fildl $0
+memory-mov-full/unlifted-opcodes.tsv,36,ILD_F32m,1,12,fnclex 	emms 	fildl $0
+memory-mov-full/unlifted-opcodes.tsv,37,XGETBV,1,5,xgetbv
+memory-mov-full/unlifted-opcodes.tsv,38,XADD16rm,1,642,"xaddw $0, %gs:$1"
+memory-mov-full/unlifted-opcodes.tsv,39,INVLPG,1,642,invlpg ($0)
+memory-mov-full/unlifted-opcodes.tsv,40,WBINVD,1,8,wbinvd
+memory-mov-full/unlifted-opcodes.tsv,41,MUL64m,1,6,mulq $2
+memory-mov-full/unlifted-opcodes.tsv,42,DIV64m,1,6,divq $2
+memory-mov-full/unlifted-opcodes.tsv,43,ADD64mr,1,641," addq  $2, $0"
+memory-flag-full/unlifted-opcodes.tsv,2,<empty>,26,651,
+memory-flag-full/unlifted-opcodes.tsv,3,ADD32mr,17,645,"addl $1, %gs:$0"
+memory-flag-full/unlifted-opcodes.tsv,4,<unparsed>,16,641,".byte 0xf, 0x1, 0xe8"
+memory-flag-full/unlifted-opcodes.tsv,5,CALL64pcrel32,12,641,call __get_user_nocheck_${4:c}
+memory-flag-full/unlifted-opcodes.tsv,6,MOV32rs,9,642,"movl %ds,${0:k}"
+memory-flag-full/unlifted-opcodes.tsv,7,LEA64r,8,66,"lea 0(%rip), $0"
+memory-flag-full/unlifted-opcodes.tsv,8,MOV64rd,6,641,"mov %db0, $0"
+memory-flag-full/unlifted-opcodes.tsv,9,MOV64rc,5,641,"mov %cr0,$0"
+memory-flag-full/unlifted-opcodes.tsv,10,WRPKRUr,5,16,wrpkru
+memory-flag-full/unlifted-opcodes.tsv,11,MOV64cr,5,641,"mov $0,%cr4"
+memory-flag-full/unlifted-opcodes.tsv,12,OR16mr,5,642,"orw $1, %gs:$0"
+memory-flag-full/unlifted-opcodes.tsv,13,MOV32mr,5,642,"movl $1, %gs:$0"
+memory-flag-full/unlifted-opcodes.tsv,14,SWAPGS,4,7,swapgs
+memory-flag-full/unlifted-opcodes.tsv,15,XADD32rm,3,641,"xaddl $0, %gs:$1"
+memory-flag-full/unlifted-opcodes.tsv,16,RDFSBASE64,2,7,rdfsbase $0
+memory-flag-full/unlifted-opcodes.tsv,17,JCC_1,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+memory-flag-full/unlifted-opcodes.tsv,18,LAR32rm,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+memory-flag-full/unlifted-opcodes.tsv,19,XOR32rr,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+memory-flag-full/unlifted-opcodes.tsv,20,INVPCID64,2,642,"invpcid $0, $1"
+memory-flag-full/unlifted-opcodes.tsv,21,OR64mr,2,4,"orq $1, %gs:$0"
+memory-flag-full/unlifted-opcodes.tsv,22,XADD64rm,2,641," xaddq $0, $1"
+memory-flag-full/unlifted-opcodes.tsv,23,RDGSBASE64,1,7,rdgsbase $0
+memory-flag-full/unlifted-opcodes.tsv,24,WRGSBASE64,1,6,wrgsbase $0
+memory-flag-full/unlifted-opcodes.tsv,25,WRFSBASE64,1,6,wrfsbase $0
+memory-flag-full/unlifted-opcodes.tsv,26,IRET64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+memory-flag-full/unlifted-opcodes.tsv,27,PUSHF64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+memory-flag-full/unlifted-opcodes.tsv,28,PUSH64i8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+memory-flag-full/unlifted-opcodes.tsv,29,PUSH64r,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+memory-flag-full/unlifted-opcodes.tsv,30,ADD64mi8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+memory-flag-full/unlifted-opcodes.tsv,31,LDMXCSR,1,53,ldmxcsr $0
+memory-flag-full/unlifted-opcodes.tsv,32,FNINIT,1,53,fninit
+memory-flag-full/unlifted-opcodes.tsv,33,FXSAVE64,1,56,fxsaveq $0
+memory-flag-full/unlifted-opcodes.tsv,34,MMX_EMMS,1,12,fnclex 	emms 	fildl $0
+memory-flag-full/unlifted-opcodes.tsv,35,FNCLEX,1,12,fnclex 	emms 	fildl $0
+memory-flag-full/unlifted-opcodes.tsv,36,ILD_F32m,1,12,fnclex 	emms 	fildl $0
+memory-flag-full/unlifted-opcodes.tsv,37,XGETBV,1,5,xgetbv
+memory-flag-full/unlifted-opcodes.tsv,38,XADD16rm,1,642,"xaddw $0, %gs:$1"
+memory-flag-full/unlifted-opcodes.tsv,39,INVLPG,1,642,invlpg ($0)
+memory-flag-full/unlifted-opcodes.tsv,40,WBINVD,1,8,wbinvd
+memory-flag-full/unlifted-opcodes.tsv,41,MUL64m,1,6,mulq $2
+memory-flag-full/unlifted-opcodes.tsv,42,DIV64m,1,6,divq $2
+residue/residue.tsv,2,<empty>,2114,848,
+residue/residue.tsv,3,MOV64rm,886,802,"movq %gs:${1:a}, $0"
+residue/residue.tsv,4,DEC32m,567,781,decl %gs:$0
+residue/residue.tsv,5,CALL64pcrel32,552,776,call preempt_schedule_notrace_thunk
+residue/residue.tsv,6,MOV32rm,439,803,"movl %gs:$1, $0"
+residue/residue.tsv,7,INC32m,437,777,incl %gs:$0
+residue/residue.tsv,8,INC64m,390,796,incq %gs:$0
+residue/residue.tsv,9,BT64mr,292,799," btq  $2,$1"
+residue/residue.tsv,10,TZCNT64rr,142,658,"tzcnt $1,$0"
+residue/residue.tsv,11,ADD32mi8,138,659,"lock addl $$0,-4(%rsp)"
+residue/residue.tsv,12,STI,137,692,sti
+residue/residue.tsv,13,TRAP,134,649, ud2 
+residue/residue.tsv,14,CLI,114,692,cli
+residue/residue.tsv,15,PUSHF64,113,682,# __raw_save_flags 	pushf ; pop $0
+residue/residue.tsv,16,POP64r,112,682,# __raw_save_flags 	pushf ; pop $0
+residue/residue.tsv,17,PAUSE,105,762,pause
+residue/residue.tsv,18,BTS64mr,77,658," btsq  $1,$0"
+residue/residue.tsv,19,BTR64mr,40,655," btrq  $1,$0"
+residue/residue.tsv,20,XCHG32rm,37,643,"xchgl $0, $1"
+residue/residue.tsv,21,MOV64mr,36,649,"movq $1, %gs:$0"
+residue/residue.tsv,22,BSR64rr,25,647,"bsrq $1,${0:q}"
+residue/residue.tsv,23,XCHG64rm,23,641,"xchgq ${0:q}, $1"
+residue/residue.tsv,24,BSR32rr,23,644,"bsrl $1,$0"
+residue/residue.tsv,25,MOV8mr,19,648,"movb $1, %gs:$0"
+residue/residue.tsv,26,<unparsed>,18,643,".byte 0xf, 0x1, 0xe8"
+residue/residue.tsv,27,MOV8rm,18,651,"movb %gs:$1, $0"
+residue/residue.tsv,28,ADD32mr,17,645,"addl $1, %gs:$0"
+residue/residue.tsv,29,RDPKRUr,14,642,rdpkru
+residue/residue.tsv,30,MOV16rm,14,643,"movw %gs:$1, $0"
+residue/residue.tsv,31,DEC64m,13,648,decq %gs:$0
+residue/residue.tsv,32,SBB64rr,11,47,"cmp $1,$2; sbb $0,$0"
+residue/residue.tsv,33,CMPXCHG64rm,10,647,"cmpxchgq $3, %gs:$2"
+residue/residue.tsv,34,CMP32rr,10,46,"cmp $1,$2; sbb $0,$0"
+residue/residue.tsv,35,MOV32rs,9,642,"movl %ds,${0:k}"
+residue/residue.tsv,36,CMPXCHG32rm,9,645,"cmpxchgl $3, %gs:$2"
+residue/residue.tsv,37,RDTSC,8,648,rdtsc
+residue/residue.tsv,38,LEA64r,8,66,"lea 0(%rip), $0"
+residue/residue.tsv,39,CMP64rr,8,42,"cmp $1,$2; sbb $0,$0"
+residue/residue.tsv,40,ADD64mr,8,648,"addq $1, %gs:$0"
+residue/residue.tsv,41,CMOV64rr,7,41,"cmp $1,$0 	cmova $1,$0"
+residue/residue.tsv,42,MOV64rd,6,641,"mov %db0, $0"
+residue/residue.tsv,43,MOV64rc,5,641,"mov %cr0,$0"
+residue/residue.tsv,44,WRPKRUr,5,16,wrpkru
+residue/residue.tsv,45,MOV64cr,5,641,"mov $0,%cr4"
+residue/residue.tsv,46,BSF32rr,5,647,"bsfl $1,$0"
+residue/residue.tsv,47,OR16mr,5,642,"orw $1, %gs:$0"
+residue/residue.tsv,48,MOV32mr,5,642,"movl $1, %gs:$0"
+residue/residue.tsv,49,AND32mr,5,646,"andl $1, %gs:$0"
+residue/residue.tsv,50,SWAPGS,4,7,swapgs
+residue/residue.tsv,51,MOV16mr,3,642,"movw $1, %gs:$0"
+residue/residue.tsv,52,XADD32rm,3,641,"xaddl $0, %gs:$1"
+residue/residue.tsv,53,RDFSBASE64,2,7,rdfsbase $0
+residue/residue.tsv,54,JCC_1,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+residue/residue.tsv,55,XOR32rr,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+residue/residue.tsv,56,LAR32rm,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+residue/residue.tsv,57,INVPCID64,2,642,"invpcid $0, $1"
+residue/residue.tsv,58,MFENCE,2,8,mfence
+residue/residue.tsv,59,OR32mr,2,641,"orl $1, %gs:$0"
+residue/residue.tsv,60,XCHG16rm,2,744,"xchgw ${0:w}, $1"
+residue/residue.tsv,61,OR64mr,2,4,"orq $1, %gs:$0"
+residue/residue.tsv,62,XADD64rm,2,641," xaddq $0, $1"
+residue/residue.tsv,63,CMPXCHG8rm,2,647,"cmpxchgb $3, %gs:$2"
+residue/residue.tsv,64,RDGSBASE64,1,7,rdgsbase $0
+residue/residue.tsv,65,WRGSBASE64,1,6,wrgsbase $0
+residue/residue.tsv,66,WRFSBASE64,1,6,wrfsbase $0
+residue/residue.tsv,67,PUSH64r,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+residue/residue.tsv,68,ADD64mi8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+residue/residue.tsv,69,IRET64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+residue/residue.tsv,70,PUSH64i8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+residue/residue.tsv,71,LDMXCSR,1,53,ldmxcsr $0
+residue/residue.tsv,72,FNINIT,1,53,fninit
+residue/residue.tsv,73,FXSAVE64,1,56,fxsaveq $0
+residue/residue.tsv,74,MMX_EMMS,1,12,fnclex 	emms 	fildl $0
+residue/residue.tsv,75,ILD_F32m,1,12,fnclex 	emms 	fildl $0
+residue/residue.tsv,76,FNCLEX,1,12,fnclex 	emms 	fildl $0
+residue/residue.tsv,77,XGETBV,1,5,xgetbv
+residue/residue.tsv,78,NOT32r,1,641,"mov $$~0xfa1e0ff3, $0 	not $0 	"
+residue/residue.tsv,79,MOV32ri,1,641,"mov $$~0xfa1e0ff3, $0 	not $0 	"
+residue/residue.tsv,80,XADD16rm,1,642,"xaddw $0, %gs:$1"
+residue/residue.tsv,81,INVLPG,1,642,invlpg ($0)
+residue/residue.tsv,82,WBINVD,1,8,wbinvd
+residue/residue.tsv,83,MUL64m,1,6,mulq $2
+residue/residue.tsv,84,DIV64m,1,6,divq $2
+residue/residue.tsv,85,MUL32r,1,643,mull %edx
+residue/current-unlifted-opcodes.tsv,2,<empty>,26,651,
+residue/current-unlifted-opcodes.tsv,3,<unparsed>,16,641,".byte 0xf, 0x1, 0xe8"
+residue/current-unlifted-opcodes.tsv,4,CALL64pcrel32,12,641,call __get_user_nocheck_${4:c}
+residue/current-unlifted-opcodes.tsv,5,MOV32rs,9,642,"movl %ds,${0:k}"
+residue/current-unlifted-opcodes.tsv,6,LEA64r,8,66,"lea 0(%rip), $0"
+residue/current-unlifted-opcodes.tsv,7,MOV64rd,6,641,"mov %db0, $0"
+residue/current-unlifted-opcodes.tsv,8,INC64m,6,646, incq $0
+residue/current-unlifted-opcodes.tsv,9,CMPXCHG64rm,6,646,"cmpxchgq $3, $1"
+residue/current-unlifted-opcodes.tsv,10,MOV64rc,5,641,"mov %cr0,$0"
+residue/current-unlifted-opcodes.tsv,11,WRPKRUr,5,16,wrpkru
+residue/current-unlifted-opcodes.tsv,12,MOV64cr,5,641,"mov $0,%cr4"
+residue/current-unlifted-opcodes.tsv,13,OR16mr,5,642,"orw $1, %gs:$0"
+residue/current-unlifted-opcodes.tsv,14,MOV32mr,5,642,"movl $1, %gs:$0"
+residue/current-unlifted-opcodes.tsv,15,SWAPGS,4,7,swapgs
+residue/current-unlifted-opcodes.tsv,16,ADD64mr,4,646," addq $1,$0"
+residue/current-unlifted-opcodes.tsv,17,XADD32rm,3,641,"xaddl $0, %gs:$1"
+residue/current-unlifted-opcodes.tsv,18,DEC64m,3,641, decq $0
+residue/current-unlifted-opcodes.tsv,19,RDFSBASE64,2,7,rdfsbase $0
+residue/current-unlifted-opcodes.tsv,20,LAR32rm,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+residue/current-unlifted-opcodes.tsv,21,XOR32rr,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+residue/current-unlifted-opcodes.tsv,22,JCC_1,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+residue/current-unlifted-opcodes.tsv,23,INVPCID64,2,642,"invpcid $0, $1"
+residue/current-unlifted-opcodes.tsv,24,OR64mr,2,4,"orq $1, %gs:$0"
+residue/current-unlifted-opcodes.tsv,25,XADD64rm,2,641," xaddq $0, $1"
+residue/current-unlifted-opcodes.tsv,26,RDGSBASE64,1,7,rdgsbase $0
+residue/current-unlifted-opcodes.tsv,27,WRGSBASE64,1,6,wrgsbase $0
+residue/current-unlifted-opcodes.tsv,28,WRFSBASE64,1,6,wrfsbase $0
+residue/current-unlifted-opcodes.tsv,29,PUSH64i8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+residue/current-unlifted-opcodes.tsv,30,IRET64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+residue/current-unlifted-opcodes.tsv,31,PUSH64r,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+residue/current-unlifted-opcodes.tsv,32,ADD64mi8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+residue/current-unlifted-opcodes.tsv,33,PUSHF64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+residue/current-unlifted-opcodes.tsv,34,LDMXCSR,1,53,ldmxcsr $0
+residue/current-unlifted-opcodes.tsv,35,FNINIT,1,53,fninit
+residue/current-unlifted-opcodes.tsv,36,FXSAVE64,1,56,fxsaveq $0
+residue/current-unlifted-opcodes.tsv,37,FNCLEX,1,12,fnclex 	emms 	fildl $0
+residue/current-unlifted-opcodes.tsv,38,ILD_F32m,1,12,fnclex 	emms 	fildl $0
+residue/current-unlifted-opcodes.tsv,39,MMX_EMMS,1,12,fnclex 	emms 	fildl $0
+residue/current-unlifted-opcodes.tsv,40,XGETBV,1,5,xgetbv
+residue/current-unlifted-opcodes.tsv,41,MOV32ri,1,641,"mov $$~0xfa1e0ff3, $0 	not $0 	"
+residue/current-unlifted-opcodes.tsv,42,NOT32r,1,641,"mov $$~0xfa1e0ff3, $0 	not $0 	"
+residue/current-unlifted-opcodes.tsv,43,XADD16rm,1,642,"xaddw $0, %gs:$1"
+residue/current-unlifted-opcodes.tsv,44,INVLPG,1,642,invlpg ($0)
+residue/current-unlifted-opcodes.tsv,45,WBINVD,1,8,wbinvd
+residue/current-unlifted-opcodes.tsv,46,MUL64m,1,6,mulq $2
+residue/current-unlifted-opcodes.tsv,47,DIV64m,1,6,divq $2
+residue/current-unlifted-opcodes.tsv,48,ADD32mr,1,35,"addl $1, %gs:$0"
+residue/unlifted-opcodes.tsv,2,<empty>,26,651,
+residue/unlifted-opcodes.tsv,3,<unparsed>,16,641,".byte 0xf, 0x1, 0xe8"
+residue/unlifted-opcodes.tsv,4,CALL64pcrel32,12,641,call __get_user_nocheck_${4:c}
+residue/unlifted-opcodes.tsv,5,MOV32rs,9,642,"movl %ds,${0:k}"
+residue/unlifted-opcodes.tsv,6,LEA64r,8,66,"lea 0(%rip), $0"
+residue/unlifted-opcodes.tsv,7,MOV64rd,6,641,"mov %db0, $0"
+residue/unlifted-opcodes.tsv,8,INC64m,6,646, incq $0
+residue/unlifted-opcodes.tsv,9,CMPXCHG64rm,6,646,"cmpxchgq $3, $1"
+residue/unlifted-opcodes.tsv,10,MOV64rc,5,641,"mov %cr0,$0"
+residue/unlifted-opcodes.tsv,11,WRPKRUr,5,16,wrpkru
+residue/unlifted-opcodes.tsv,12,MOV64cr,5,641,"mov $0,%cr4"
+residue/unlifted-opcodes.tsv,13,OR16mr,5,642,"orw $1, %gs:$0"
+residue/unlifted-opcodes.tsv,14,MOV32mr,5,642,"movl $1, %gs:$0"
+residue/unlifted-opcodes.tsv,15,SWAPGS,4,7,swapgs
+residue/unlifted-opcodes.tsv,16,ADD64mr,4,646," addq $1,$0"
+residue/unlifted-opcodes.tsv,17,XADD32rm,3,641,"xaddl $0, %gs:$1"
+residue/unlifted-opcodes.tsv,18,DEC64m,3,641, decq $0
+residue/unlifted-opcodes.tsv,19,RDFSBASE64,2,7,rdfsbase $0
+residue/unlifted-opcodes.tsv,20,XOR32rr,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+residue/unlifted-opcodes.tsv,21,LAR32rm,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+residue/unlifted-opcodes.tsv,22,JCC_1,2,4,"lar $1, $0 	jz 1f 	xorl $0, $0 	1:"
+residue/unlifted-opcodes.tsv,23,INVPCID64,2,642,"invpcid $0, $1"
+residue/unlifted-opcodes.tsv,24,OR64mr,2,4,"orq $1, %gs:$0"
+residue/unlifted-opcodes.tsv,25,XADD64rm,2,641," xaddq $0, $1"
+residue/unlifted-opcodes.tsv,26,RDGSBASE64,1,7,rdgsbase $0
+residue/unlifted-opcodes.tsv,27,WRGSBASE64,1,6,wrgsbase $0
+residue/unlifted-opcodes.tsv,28,WRFSBASE64,1,6,wrfsbase $0
+residue/unlifted-opcodes.tsv,29,IRET64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+residue/unlifted-opcodes.tsv,30,ADD64mi8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+residue/unlifted-opcodes.tsv,31,PUSHF64,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+residue/unlifted-opcodes.tsv,32,PUSH64i8,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+residue/unlifted-opcodes.tsv,33,PUSH64r,1,1,"mov %ss, $0 	pushq ${0:q} 	pushq %rsp 	addq $$8, (%rsp) 	pushfq 	mov %cs, $0 	pu"
+residue/unlifted-opcodes.tsv,34,LDMXCSR,1,53,ldmxcsr $0
+residue/unlifted-opcodes.tsv,35,FNINIT,1,53,fninit
+residue/unlifted-opcodes.tsv,36,FXSAVE64,1,56,fxsaveq $0
+residue/unlifted-opcodes.tsv,37,ILD_F32m,1,12,fnclex 	emms 	fildl $0
+residue/unlifted-opcodes.tsv,38,MMX_EMMS,1,12,fnclex 	emms 	fildl $0
+residue/unlifted-opcodes.tsv,39,FNCLEX,1,12,fnclex 	emms 	fildl $0
+residue/unlifted-opcodes.tsv,40,XGETBV,1,5,xgetbv
+residue/unlifted-opcodes.tsv,41,MOV32ri,1,641,"mov $$~0xfa1e0ff3, $0 	not $0 	"
+residue/unlifted-opcodes.tsv,42,NOT32r,1,641,"mov $$~0xfa1e0ff3, $0 	not $0 	"
+residue/unlifted-opcodes.tsv,43,XADD16rm,1,642,"xaddw $0, %gs:$1"
+residue/unlifted-opcodes.tsv,44,INVLPG,1,642,invlpg ($0)
+residue/unlifted-opcodes.tsv,45,WBINVD,1,8,wbinvd
+residue/unlifted-opcodes.tsv,46,MUL64m,1,6,mulq $2
+residue/unlifted-opcodes.tsv,47,DIV64m,1,6,divq $2
+residue/unlifted-opcodes.tsv,48,ADD32mr,1,35,"addl $1, %gs:$0"
