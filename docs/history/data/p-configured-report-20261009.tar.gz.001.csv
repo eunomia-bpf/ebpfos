@@ -1,0 +1,36 @@
+member,line_in_preview,record,key,value
+p-configured-report-20261009/legacy-report-control.md,4,observation,text,"compiled / 2,491 own-body admitted /"
+p-configured-report-20261009/legacy-report-control.md,18,observation,text,| Rule | Functions newly admitted | Differential test |
+p-configured-report-20261009/legacy-report-control.md,24,observation,text,"| Reuse dominating-access alignment for LOCK BTS/BTR/BTC | WK pending; matched full-image replay lowers 113 sites. 23 callers leave nonempty assembly, five core (`__wakeup_flusher_threads_bdi`, `filemap_check_errors`, `folio_clear_dirty_for_io`, `isolate_lru_folios`, `print_trace_fmt`); no admission gain claimed | 35 host controls; previous compiler fails the new alignment control. 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Raw: `results/p-locked-bits-align-20261009.tar.gz`, `results/p-locked-bits-global-kvm-20261009.tar.gz`; rejected variable-stack fixture retained in `results/p-locked-bits-align-kvm-20261009.tar.gz` |"
+p-configured-report-20261009/legacy-report-control.md,28,observation,text,"| Remove template fallback after MC rejection | Corrected-compiler WK admission pending; 1,929 sites in 1,029 functions retained explicitly in full-image replay | No new opcode semantics; 31 host controls pass; old compiler fails alignment/shared-bit regression |"
+p-configured-report-20261009/legacy-report-control.md,36,observation,text,exceed the unchanged BPF stack limit. All-eBPF boot/BusyBox is untested.
+p-configured-report-20261009/legacy-report-control.md,39,observation,text,"14,464 compiled / 2,491 own-body admitted / 2,335 closure-complete. It contains"
+p-configured-report-20261009/publisher-controls.json,0,json,old_archive_rendered,true
+p-configured-report-20261009/publisher-controls.json,0,json,source_identity_retained,true
+p-configured-report-20261009/publisher-controls.json,0,json,legacy_limitation_retained,true
+p-configured-report-20261009/publisher-controls.json,0,json,git_and_report_writes_mocked,true
+p-configured-report-20261009/publisher-controls.json,0,json,commands.length,4
+p-configured-report-20261009/publisher-controls.json,0,json,commands[0].length,3
+p-configured-report-20261009/publisher-controls.json,0,json,commands[0][0],git
+p-configured-report-20261009/publisher-controls.json,0,json,commands[0][1],status
+p-configured-report-20261009/publisher-controls.json,0,json,commands[0][2],--short
+p-configured-report-20261009/publisher-controls.json,0,json,commands[1].length,5
+p-configured-report-20261009/publisher-controls.json,0,json,commands[1][0],git
+p-configured-report-20261009/publisher-controls.json,0,json,commands[1][1],add
+p-configured-report-20261009/publisher-controls.json,0,json,commands[1][2],--
+p-configured-report-20261009/publisher-controls.json,0,json,commands[1][3],experiments/p-asm-files/BATCH.md
+p-configured-report-20261009/publisher-controls.json,0,json,commands[1][4],experiments/p-asm-files/STATUS.md
+p-configured-report-20261009/publisher-controls.json,0,json,commands[2].length,8
+p-configured-report-20261009/publisher-controls.json,0,json,commands[2][0],git
+p-configured-report-20261009/publisher-controls.json,0,json,commands[2][1],commit
+p-configured-report-20261009/publisher-controls.json,0,json,commands[2][2],--only
+p-configured-report-20261009/publisher-controls.json,0,json,commands[2][3],-m
+p-configured-report-20261009/publisher-controls.json,0,json,commands[2][4],Report complete configured-image MC and stock KVM batch
+p-configured-report-20261009/publisher-controls.json,0,json,commands[2][5],--
+p-configured-report-20261009/publisher-controls.json,0,json,commands[2][6],experiments/p-asm-files/BATCH.md
+p-configured-report-20261009/publisher-controls.json,0,json,commands[2][7],experiments/p-asm-files/STATUS.md
+p-configured-report-20261009/publisher-controls.json,0,json,commands[3].length,4
+p-configured-report-20261009/publisher-controls.json,0,json,commands[3][0],git
+p-configured-report-20261009/publisher-controls.json,0,json,commands[3][1],push
+p-configured-report-20261009/publisher-controls.json,0,json,commands[3][2],origin
+p-configured-report-20261009/publisher-controls.json,0,json,commands[3][3],main

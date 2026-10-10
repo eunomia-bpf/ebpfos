@@ -1,0 +1,30 @@
+member,line_in_preview,record,key,value
+p-fault-observation-20261009/summary.json,0,json,function,copy_from_kernel_nofault
+p-fault-observation-20261009/summary.json,0,json,scope,read-only inspection of one WK extraction and its existing compile diagnostics; no new execution or admission
+p-fault-observation-20261009/summary.json,0,json,wk_run,wk-20261009T181325Z
+p-fault-observation-20261009/summary.json,0,json,wk_index,11053
+p-fault-observation-20261009/summary.json,0,json,prepared_ir_reference,.build/wk-whole-kernel/20261009T181325Z/prepared/linked.bc
+p-fault-observation-20261009/summary.json,0,json,compiler,dbb36d1455b80114b1547df78bec49a369f5dbdb
+p-fault-observation-20261009/summary.json,0,json,kernel,8ec9354cba0c4ec78bf081b4c80c0ee149445c34
+p-fault-observation-20261009/summary.json,0,json,fault_outputs.length,4
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[0].width,8
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[0].constraints,"=r,*m,!i,~{dirflag},~{fpsr},~{flags}"
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[0].incoming_register,null
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[0].recovery,Linux EX_TYPE_UACCESS=3 preserves destination register; original recovery block stores that result to the destination
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[1].width,16
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[1].constraints,"=r,*m,!i,~{dirflag},~{fpsr},~{flags}"
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[1].incoming_register,null
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[1].recovery,Linux EX_TYPE_UACCESS=3 preserves destination register; original recovery block stores that result to the destination
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[2].width,32
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[2].constraints,"=r,*m,!i,~{dirflag},~{fpsr},~{flags}"
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[2].incoming_register,null
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[2].recovery,Linux EX_TYPE_UACCESS=3 preserves destination register; original recovery block stores that result to the destination
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[3].width,64
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[3].constraints,"=r,*m,!i,~{dirflag},~{fpsr},~{flags}"
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[3].incoming_register,null
+p-fault-observation-20261009/summary.json,0,json,fault_outputs[3].recovery,Linux EX_TYPE_UACCESS=3 preserves destination register; original recovery block stores that result to the destination
+p-fault-observation-20261009/summary.json,0,json,remaining_requirements.length,2
+p-fault-observation-20261009/summary.json,0,json,remaining_requirements[0],GS current-task binding (U)
+p-fault-observation-20261009/summary.json,0,json,remaining_requirements[1],incoming machine-register state for output-only results observed on recovery (P7 context)
+p-fault-observation-20261009/summary.json,0,json,source_sha256,9151096fb57f58afc4fdda0c2205c1e11d3af48c44dde67722bbaab3ee1c8fc3
+p-fault-observation-20261009/summary.json,0,json,admission_delta,unmeasured

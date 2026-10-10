@@ -1,0 +1,180 @@
+member,line_in_preview,record,key,value
+p-core-hubs-20261009/_prb_read_valid-previous-codegen.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
+p-core-hubs-20261009/build-command.json,0,json,.length,25
+p-core-hubs-20261009/build-command.json,0,json,[0],clang++-18
+p-core-hubs-20261009/build-command.json,0,json,[1],-O2
+p-core-hubs-20261009/build-command.json,0,json,[2],-I/usr/lib/llvm-18/include
+p-core-hubs-20261009/build-command.json,0,json,[3],-std=c++17
+p-core-hubs-20261009/build-command.json,0,json,[4],-fno-exceptions
+p-core-hubs-20261009/build-command.json,0,json,[5],-funwind-tables
+p-core-hubs-20261009/build-command.json,0,json,[6],-D_GNU_SOURCE
+p-core-hubs-20261009/build-command.json,0,json,[7],-D__STDC_CONSTANT_MACROS
+p-core-hubs-20261009/build-command.json,0,json,[8],-D__STDC_FORMAT_MACROS
+p-core-hubs-20261009/build-command.json,0,json,[9],-D__STDC_LIMIT_MACROS
+p-core-hubs-20261009/build-command.json,0,json,[10],-L/usr/lib/llvm-18/lib
+p-core-hubs-20261009/build-command.json,0,json,[11],-lLLVM-18
+p-core-hubs-20261009/build-command.json,0,json,[12],-std=c++17
+p-core-hubs-20261009/build-command.json,0,json,[13],-Ikernel/tools/lib
+p-core-hubs-20261009/build-command.json,0,json,[14],-Ikernel/tools/include
+p-core-hubs-20261009/build-command.json,0,json,[15],-shared
+p-core-hubs-20261009/build-command.json,0,json,[16],-fPIC
+p-core-hubs-20261009/build-command.json,0,json,[17],"-Wl,-z,defs"
+p-core-hubs-20261009/build-command.json,0,json,[18],.build/p-core-hubs/compiler/tools/componentizer/plan/x86_ir_pass.cpp
+p-core-hubs-20261009/build-command.json,0,json,[19],-l:libbpf.so.1
+p-core-hubs-20261009/build-command.json,0,json,[20],-lelf
+p-core-hubs-20261009/build-command.json,0,json,[21],-lz
+p-core-hubs-20261009/build-command.json,0,json,[22],-lzstd
+p-core-hubs-20261009/build-command.json,0,json,[23],-o
+p-core-hubs-20261009/build-command.json,0,json,[24],.build/p-core-hubs/assembly.so
+p-core-hubs-20261009/copy_from_kernel_nofault-previous-codegen.log,2,observation,text,error: couldn't allocate output register for constraint 'q' at line 2156315724
+p-core-hubs-20261009/copy_from_kernel_nofault-previous-codegen.log,5,observation,text,0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/wk-whole-kernel/20261009T091650Z/source-units/11056/types.bc -o /workspaces/repository/.build/wk-whole-kernel/20261009T091650Z/source-units/11056/program.o
+p-core-hubs-20261009/copy_from_kernel_nofault-previous-codegen.log,5,field,mtriple,bpf
+p-core-hubs-20261009/copy_from_kernel_nofault-previous-codegen.log,5,field,mcpu,v3
+p-core-hubs-20261009/copy_from_kernel_nofault-previous-codegen.log,5,field,filetype,obj
+p-core-hubs-20261009/copy_from_kernel_nofault-previous-codegen.log,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/wk-whole-kernel/20261009T091650Z/source-units/11056/types.bc'.
+p-core-hubs-20261009/copy_from_kernel_nofault-previous-codegen.log,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@copy_from_kernel_nofault'
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/idioms/README.md,21,observation,text,Aggregate result-buffer checks retain their stricter structural agreement.
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/idioms/README.md,59,observation,text,on both sides. The fetching exchange remains even if its result dies;
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/idioms/README.md,66,observation,text,"`test_hardware_fences.py --plugin PASS.so --out RESULTS` checks 200,000 host"
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/idioms/README.md,76,observation,text,`btf_type_pass.cpp` uses stock `arg:untrusted` for source void/primitive
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/idioms/README.md,96,observation,text,A record writer may pass an exact source record or subobject to an ordinary
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/idioms/README.md,158,observation,text,result is nonwrapping and at most `a`. In the analysis copy combine LLVM known
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/idioms/README.md,170,observation,text,and unsupported/undefined folds supply no extra fact. Executable undef/poison
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/idioms/README.md,175,observation,text,now passes with 32 bytes of backing rather than 64; 16 bytes remain rejected.
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/idioms/README.md,187,observation,text,"unions, integer addresses and wider/function pointer payloads stay unsupported."
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/idioms/field-write-table.md,38,observation,text,KVM differential result.
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,3,observation,text,`inventory_pass.cpp` runs in Kbuild beside E2's `ir_pass.cpp`. It emits typed
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,23,observation,text,pass in the build. This is an inventory of statically discoverable table-backed
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,39,observation,text,bounded type result and provider. Per-call rows are in raw
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,44,observation,text,to constant-offset struct stores. Pass that report as `--table-flow-report`
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,53,observation,text,`caller_result_uses`; a store into caller memory stops the trace.
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,60,observation,text,result; the callee's stored value and path conditions remain unresolved.
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,69,observation,text,sh tools/ownership/build-ir-pass.sh results/p-planner-20261001/ownership-current.so
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,92,observation,text,pass the exact `vmlinux` used for the in-Kbuild records:
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,105,observation,text,were tried in KVM. None reached the verifier or a takeover: 23 fail external
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,110,observation,text,Round 4 reuses M2's `ebpfos-arena-abi` LLVM pass after retargeting and links
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,114,observation,text,`p-x86-aggregate-imports` pass also converts by-value aggregate arguments
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,120,observation,text,"one at missing program type, and one at no program. The full M2 pass alone"
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,136,observation,text,the Linux error code. The pass removes the paired x86 `rsp` read/write
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,146,observation,text,result slot to zero for the fault path and removes only the paired x86 `rsp`
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,161,observation,text,"pass was removed. Of the 30 current call-ABI stops, a diagnostic grouping"
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,167,observation,text,Round 9 applies U's committed `u-bound-imports` pass after M2's arena ABI
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/README.md,168,observation,text,"pass, using U's generated `pairs.tsv`. The pass renames only bound `fget`"
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,4,observation,text,`p-x86-koperation-data` module pass emits the existing L1 data headers and
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,8,observation,text,clang++ -fPIC -shared -O2 tools/componentizer/plan/x86_ir_pass.cpp \
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,12,observation,text,opt -load-pass-plugin=results/p.so -passes=p-x86-koperation-data \
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,12,field,load-pass-plugin,results/p.so
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,12,field,passes,p-x86-koperation-data
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,25,observation,text,rejected: the latter reach a separate MC callback whose default implementation
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,29,observation,text,"and symbolic data expressions, require source lifting and are rejected here."
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,50,observation,text,P can also pass an existing parsed `MCInst` directly to
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,54,observation,text,the reviewed ABI. The `Expected<const OpcodeRecipe *>` result is an error for
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,57,observation,text,the shared encoder behind this API and the data pass's streamer. Neither API
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,67,observation,text,"The result is an error for unresolved fixups, null for an unreviewed encoding,"
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,141,observation,text,discovered optional operations. The C++ pass continues to emit the same
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,146,observation,text,"pass, discover matching-image IDs from its manifest, then run the C++"
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,158,observation,text,"Unified builds with `lowering.lifter` also invoke the C++ data pass once,"
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,161,observation,text,that directory. A failed data pass stops preparation with its raw diagnostic.
+p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,178,observation,text,execution unmeasured in its host summary.
+p-core-hubs-20261009/hub-failures.json,0,json,.length,3
+p-core-hubs-20261009/hub-failures.json,0,json,[0].function,sized_strscpy
+p-core-hubs-20261009/hub-failures.json,0,json,[0].compiled,false
+p-core-hubs-20261009/hub-failures.json,0,json,[0].compiler_stage,assembly-requirements
+p-core-hubs-20261009/hub-failures.json,0,json,[0].message,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962
+p-core-hubs-20261009/hub-failures.json,0,json,[0].requirements.length,1
+p-core-hubs-20261009/hub-failures.json,0,json,[0].requirements[0],error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962
+p-core-hubs-20261009/hub-failures.json,0,json,[0].cause,"assembly: Linux exception recovery (MOV64rm, type 20)"
+p-core-hubs-20261009/hub-failures.json,0,json,[0].owner,P
+p-core-hubs-20261009/hub-failures.json,0,json,[1].function,copy_from_kernel_nofault
+p-core-hubs-20261009/hub-failures.json,0,json,[1].compiled,false
+p-core-hubs-20261009/hub-failures.json,0,json,[1].compiler_stage,assembly-requirements
+p-core-hubs-20261009/hub-failures.json,0,json,[1].message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault
+p-core-hubs-20261009/hub-failures.json,0,json,[1].requirements.length,5
+p-core-hubs-20261009/hub-failures.json,0,json,[1].requirements[0],error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault
+p-core-hubs-20261009/hub-failures.json,0,json,[1].requirements[1],unlowered x86 assembly: exception opcode=MOV64rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding in copy_from_kernel_nofault
+p-core-hubs-20261009/hub-failures.json,0,json,[1].requirements[2],unlowered x86 assembly: exception opcode=MOV32rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding in copy_from_kernel_nofault
+p-core-hubs-20261009/hub-failures.json,0,json,[1].requirements[3],unlowered x86 assembly: exception opcode=MOV16rm type=3 data=3 fixup=.text:5; recovery successor and register result require binding in copy_from_kernel_nofault
+p-core-hubs-20261009/hub-failures.json,0,json,[1].requirements[4],unlowered x86 assembly: exception opcode=MOV8rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding in copy_from_kernel_nofault at line 2149175997
+p-core-hubs-20261009/hub-failures.json,0,json,[1].cause,"assembly: Linux exception recovery (MOV64rm, type 3)"
+p-core-hubs-20261009/hub-failures.json,0,json,[1].owner,P
+p-core-hubs-20261009/hub-failures.json,0,json,[2].function,_prb_read_valid
+p-core-hubs-20261009/hub-failures.json,0,json,[2].compiled,false
+p-core-hubs-20261009/hub-failures.json,0,json,[2].compiler_stage,assembly-requirements
+p-core-hubs-20261009/hub-failures.json,0,json,[2].message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681
+p-core-hubs-20261009/hub-failures.json,0,json,[2].requirements.length,1
+p-core-hubs-20261009/hub-failures.json,0,json,[2].requirements[0],error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681
+p-core-hubs-20261009/hub-failures.json,0,json,[2].cause,assembly: typed CPU/context storage binding required
+p-core-hubs-20261009/hub-failures.json,0,json,[2].owner,U
+p-core-hubs-20261009/initial-probe/host-with-live-U.log,3,observation,text,ERROR: test_gs_stores_select_signed_immediates_or_full_width_registers (__main__.InlineConstraints.test_gs_stores_select_signed_immediates_or_full_width_registers)
+p-core-hubs-20261009/initial-probe/host-with-live-U.log,10,observation,text,"subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),'-passes='+passes,"
+p-core-hubs-20261009/initial-probe/host-with-live-U.log,10,field,load-pass-plugin,"'+str(PLUGIN),'-passes='+passes,"
+p-core-hubs-20261009/initial-probe/host-with-live-U.log,13,observation,text,"subprocess.CalledProcessError: Command '['opt-18', '-load-pass-plugin=/workspaces/repository/.build/p-core-hubs/assembly.so', '-passes=p-x86-lower,default<O2>,verify', '-S', PosixPath('/tmp/tmpo90uorze/input.ll'), '-o', PosixPath('/tmp/tmpo90uorze/output.ll')]' died with <Signals.SIGABRT: 6>."
+p-core-hubs-20261009/initial-probe/host-with-live-U.log,13,field,load-pass-plugin,"/workspaces/repository/.build/p-core-hubs/assembly.so',"
+p-core-hubs-20261009/initial-probe/host-with-live-U.log,13,field,passes,"p-x86-lower,default<O2>,verify',"
+p-core-hubs-20261009/initial-probe/host-with-live-U.log,18,observation,text,FAILED (errors=1)
+p-core-hubs-20261009/initial-probe/host-with-live-U.log,18,field,errors,1)
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/prepared/linked.bc.size,140607140
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/prepared/linked.bc.sha256,6e3bb2b03386ccf8693b908a4d62a931584193e82578e0a70218a5b3834c7b01
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/clamp.so.size,117736
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/clamp.so.sha256,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/roundtrips.so.size,40480
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/roundtrips.so.sha256,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/tables.so.size,101352
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/tables.so.sha256,6efdad9e39d0444ffc66c1f600108bcd5962b90258d057e2433ccdbdd3745b6a
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/types.so.size,615368
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/types.so.sha256,babf3da09b88bbacafbfa906a4fff790194a4ce621f010a41c92652858cca690
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/memory.so.size,34960
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/memory.so.sha256,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/returns.so.size,45768
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/returns.so.sha256,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/fences.so.size,213928
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/fences.so.sha256,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/kop-bindings.so.size,408368
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/kop-bindings.so.sha256,b30af816933caff712c571b0e89088def9652fd7e95588a3dbeb733e0e21664b
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/asm-files.so.size,875416
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/asm-files.so.sha256,0782f5323ca587db26a633821976f9299948c0088831992fd2101899085db9a1
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/wide-integers.so.size,63328
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/wide-integers.so.sha256,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/loop-counts.so.size,112392
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/loop-counts.so.sha256,e79f5ef1a95ba64c45f82095db1ef1e1d6559cdb837b98838714b6952880c056
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/cttz.so.size,45320
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/cttz.so.sha256,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/bindings.so.size,1165344
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/bindings.so.sha256,994e817228d62965a66aea4d8efc592c0bb7688424b0781f8521513a834cfbfd
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/arg-packets.so.size,338040
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/arg-packets.so.sha256,dd9348b54f14b4ddb4367d25b510dd5d5569d6153e04f9b009e92933c8ebf291
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/subprograms.so.size,216888
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/subprograms.so.sha256,bc542882ee7f6fb8e908b3ff97b2e7ac536267a97ad8c8eba5f62769eeef96a9
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/offsets.so.size,50632
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/offsets.so.sha256,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/abi.so.size,172376
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/abi.so.sha256,2776ef61518f0195294dc54b6bcbb3dce9e38e43ce08e5276229e5e9011dd351
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/induction.so.size,45880
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/induction.so.sha256,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/rounded.so.size,45616
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/rounded.so.sha256,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/bounds.so.size,50296
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/bounds.so.sha256,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/assembly.so.size,1211912
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/assembly.so.sha256,c413b72649ce31c1d9c65bc2d6dd00551f27c5d493c652683bfba9f55bcae182
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/identities.so.size,34488
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/identities.so.sha256,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/sections.so.size,74512
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/sections.so.sha256,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/scaled.so.size,35440
+p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/scaled.so.sha256,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+p-core-hubs-20261009/references.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf.size,2573062
+p-core-hubs-20261009/references.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf.sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+p-core-hubs-20261009/sized_strscpy-previous-codegen.log,2,observation,text,<inline asm>:1:5: error: invalid register/token name
+p-core-hubs-20261009/summary.json,0,json,host_mc_controls,62
+p-core-hubs-20261009/summary.json,0,json,wk_reporting_controls,37
+p-core-hubs-20261009/summary.json,0,json,compiled_hubs,0
+p-core-hubs-20261009/summary.json,0,json,newly_admitted_hubs,0
+p-core-hubs-20261009/summary.json,0,json,execution,not performed; fault instruction lowering is unavailable
+p-core-hubs-20261009/summary.json,0,json,normal_pipeline_hub_replay,all three checked; prior raw backend failures preserved
+p-core-hubs-20261009/summary.json,0,json,gs_lifter,Frozen committed asm_inline_lifter.h. A concurrent U source snapshot failed the existing pointer-template control; source and binary retained in initial-probe. Shared U files were preserved.
+p-core-hubs-20261009/summary.json,0,json,full_wk,20261009T121314Z still loading; next watcher run picks up the diagnostic stage
+p-core-hubs-20261009/versions.log,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-core-hubs-20261009/versions.log,2,observation,text,Target: x86_64-pc-linux-gnu
+p-core-hubs-20261009/versions.log,3,observation,text,Thread model: posix
+p-core-hubs-20261009/versions.log,4,observation,text,InstalledDir: /usr/bin
