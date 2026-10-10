@@ -13,6 +13,35 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_random64_binds_value_explicit_setcc_and_all_defined_flags(self):
+        for opcode in ('rdseed','rdrand'):
+            for volatile in (' sideeffect',''):
+                body=f'''define {{i64,i8,i8,i8,i8,i8,i8,i8}} @random() {{
+%r=call {{i64,i8,i8,i8,i8,i8,i8,i8}} asm{volatile} "{opcode} $0; setc $1", "=r,=q,={{@ccc}},={{@ccnc}},={{@ccz}},={{@ccs}},={{@cco}},={{@ccp}},~{{memory}},~{{flags}}"()
+ret {{i64,i8,i8,i8,i8,i8,i8,i8}} %r
+}}
+!ebpfos.koperation.bindings=!{{!0}}
+!0=!{{!"{opcode}64",i32 101}}
+'''
+                lifted,_=self.lower(body)
+                self.assertNotIn('"'+opcode+' $0',lifted)
+                self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
+                self.assertIn('!{i32 0, i32 1, i1 true}',lifted)
+                self.assertIn('i8 0',lifted)
+                memory=body.replace('@random()', '@random(ptr %out)').replace(
+                    '"=r,=q,','"=r,=*m,').replace('"()', '"(ptr elementtype(i8) %out)').replace(
+                    '{i64,i8,i8,i8,i8,i8,i8,i8}', '{i64,i8,i8,i8,i8,i8,i8}')
+                memory_lifted,_=self.lower(memory)
+                self.assertNotIn('"'+opcode+' $0',memory_lifted)
+                self.assertIn('store '+('volatile ' if volatile else '')+'i8',memory_lifted)
+                self.assertIn('ptr %out, align 1',memory_lifted)
+                for control in (body.replace('i32 101','i32 0'),
+                                body.replace(opcode+' $0',opcode+' %ax'),
+                                body.replace(opcode+'64','other_random64')):
+                    kept,_=self.lower(control)
+                    self.assertIn(opcode,kept)
+                    self.assertNotIn('!ebpfos.koperation.func !',kept)
+
     def test_memory_requirements_distinguish_missing_bindings_and_pointer_contracts(self):
         cases = [
             ('void', 'incq $0', '=*m,*m', 'ptr elementtype(i64) %p,ptr elementtype(i64) %p', 'local_add64'),

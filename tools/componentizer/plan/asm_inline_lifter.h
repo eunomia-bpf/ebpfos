@@ -108,10 +108,10 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
         return fail("string memory instruction requires side effects and a proved clear direction flag");
       continue; // Shared emitter validates the address/REP operands and state.
     }
-    if (opcode=="RDMSR" || opcode=="WRMSR" || opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID" || opcode=="LFENCE" || opcode=="SFENCE" ||
+    if (opcode=="RDMSR" || opcode=="WRMSR" || opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID" || opcode=="RDSEED64r" || opcode=="RDRAND64r" || opcode=="LFENCE" || opcode=="SFENCE" ||
         opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB" ||
         opcode=="PREFETCHT0" || opcode=="PREFETCHW") {
-      if (opcode!="CPUID" && !assembly->hasSideEffects())
+      if (opcode!="CPUID" && opcode!="RDSEED64r" && opcode!="RDRAND64r" && !assembly->hasSideEffects())
         return fail("machine instruction requires a side-effecting source");
       continue; // FunctionEmitter binds each opcode to its own descriptor.
     }
@@ -120,7 +120,7 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
         return fail("C call requires side effects and a proved clear direction flag");
       continue; // Shared emitter checks relocation, prototype and live state.
     }
-    bool scalarStore=streamingStoreWidth(opcode)!=0;
+    bool scalarStore=streamingStoreWidth(opcode)!=0 || opcode=="SETCCm";
     for (unsigned bits:{8U,16U,32U,64U}) {
       std::string width=std::to_string(bits);
       scalarStore|=opcode=="MOV"+width+"mr" || opcode=="MOV"+width+"mi" ||

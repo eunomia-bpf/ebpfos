@@ -152,6 +152,7 @@ inline ArrayRef<OpcodeRecipe> opcodeRecipes() {
     {"PREFETCHT0", "PREFETCHT0", "prefetcht0 (%rdi)", "prefetcht0 (%rdi)\nxor %eax, %eax", "kop-prefetcht0-v1:prefetcht0(*ptr);return=0", "prefetcht0", "u64(u8*)", "true", "bind_recipe_abi", true},
     {"PREFETCHW", "PREFETCHW", "prefetchw (%rdi)", "prefetchw (%rdi)\nxor %eax, %eax", "kop-prefetchw-v1:prefetchw(*ptr);return=0", "prefetchw", "u64(u8*)", "boot_cpu_has(X86_FEATURE_3DNOWPREFETCH)", "bind_recipe_abi", true},
     {"LFENCE", "LFENCE", "lfence", "lfence\nxor %eax, %eax", "kop-lfence-v1:source-load-and-execution-ordering;source-registers-and-RFLAGS-preserved;abi-return=0", "lfence", "u64()", "boot_cpu_has(X86_FEATURE_XMM2)", "bind_recipe_abi", true},
+    {"RDRAND64", "RDRAND64r", "rdrand %rax", "rdrand %rax\nsetc (%rdi)", "kop-rdrand64-v1:u64=rdrand();*success=CF;OF=SF=ZF=AF=PF=0;DF-preserved", "rdrand64", "u64(u8*)", "boot_cpu_has(X86_FEATURE_RDRAND)", "bind_recipe_abi", true},
   };
   return rows;
 }

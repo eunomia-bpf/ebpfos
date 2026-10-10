@@ -664,14 +664,17 @@ define { i8, i64 } @fixture(i64 %input) {
             self.assertEqual([row.split('\t',1)[0] for row in
                               (out/'ready.tsv').read_text().splitlines()], ['0'])
             lowered = run('p-x86-lower', 'lowered.ll')
-            self.assertEqual(lowered.count('.byte 0x85,0x40'), 1)
+            # The shared MC emitter also handles NOP sequences, ZF and an
+            # unused bound input. Each remaining form still needs its own ABI.
+            self.assertEqual(lowered.count('.byte 0x85,0x40'), 4)
             for instruction in ['alloca i8', 'store i8 0', 'load i8',
                                 'insertvalue { i8, i64 }']:
                 self.assertIn(instruction, lowered)
-            for form in ['rdseed $1; nop', 'rdrand $1', 'rdseed %r11', 'rdseed %ax']:
+            for form in ['rdrand $1', 'rdseed %r11', 'rdseed %ax']:
                 self.assertIn('"'+form+'"', lowered)
-            self.assertIn('"rdseed $1", "={@ccz},=r,~{flags}"()', lowered)
-            self.assertIn('"={@ccc},=r,r,~{flags}"(i64 %input)', lowered)
+            self.assertNotIn('"rdseed $1; nop"', lowered)
+            self.assertNotIn('"rdseed $1", "={@ccz},=r,~{flags}"()', lowered)
+            self.assertNotIn('"={@ccc},=r,r,~{flags}"(i64 %input)', lowered)
             self.assertIn('call { i8, i32 } asm sideeffect "rdseed $1"', lowered)
 
     def test_cpuid_catalog_preserves_implicit_register_inputs_and_outputs(self):

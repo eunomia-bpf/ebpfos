@@ -1118,6 +1118,17 @@ public:
           // that flag supplies the following asm-goto branch.
           continue;
         }
+        if (opcode=="SETCCm") {
+          if (inst.getNumOperands()!=6 || !inst.getOperand(5).isImm())
+            return fail("invalid condition-store operands");
+          Value *value=condition(inst.getOperand(5).getImm());
+          Value *address=memoryAddress(inst,0,1,true);
+          if (!value || !address) return fail(error);
+          builder.CreateAlignedStore(builder.CreateZExt(value,builder.getInt8Ty()),
+              builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryAccesses);
+          // SETcc stores exactly one byte and preserves the source flags.
+          continue;
+        }
         if (opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB" ||
             opcode=="PREFETCHT0" || opcode=="PREFETCHW") {
           if (inst.getNumOperands()!=5 || !inst.getOperand(4).isReg())
@@ -1150,6 +1161,26 @@ public:
           koperation_data::emitKoperation(builder,descriptor,descriptor,{},64,true);
           // Native return-register bookkeeping is internal to the KOperation
           // ABI. The source instruction changes no register or flag value.
+          continue;
+        }
+        if (opcode=="RDSEED64r" || opcode=="RDRAND64r") {
+          if (inst.getFlags() || inst.getNumOperands()!=1 || !inst.getOperand(0).isReg())
+            return fail("invalid random instruction operands");
+          auto destination=machineRegister(decoder.registers->getName(inst.getOperand(0).getReg()));
+          if (!destination || destination->bits!=64 || destination->shift)
+            return fail("invalid random instruction register");
+          StringRef operation=opcode=="RDSEED64r"?"rdseed64":"rdrand64";
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),operation);
+          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
+          IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
+          auto *success=entry.CreateAlloca(builder.getInt8Ty(),nullptr,"kop.random.carry");
+          builder.CreateStore(builder.getInt8(0),success);
+          Value *value=koperation_data::emitKoperation(builder,descriptor,descriptor,{success},64,true,1,true);
+          if (!write(inst.getOperand(0).getReg(),value)) return fail(error);
+          flag(0,builder.CreateICmpNE(builder.CreateLoad(builder.getInt8Ty(),success),builder.getInt8(0)));
+          // Both instructions define CF and clear OF/SF/ZF/AF/PF. AF has no
+          // exposed condition in this state; DF and all other GPRs survive.
+          for (unsigned n:{1U,2U,3U,4U}) flag(n,builder.getFalse());
           continue;
         }
         if (opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID") {
