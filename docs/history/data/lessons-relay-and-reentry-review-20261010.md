@@ -2,7 +2,7 @@
 
 Recorded 2026-10-10 from `results/lessons-relay-and-reentry-review-20261010`. Run date 2026-10-10 (name); lane LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is lessons relay and reentry review 20261010. The commands, tables and diagnostics below define the recoverable scope.
+This is a source-history inventory for the LS review, with fixed source `4f9da7aa70f4df8c06d217010c18c8a3d1fd2613` and base `73f21d6e42289102715401366ffebc4ebab371b0`. The adjacent CSV preserves inventory paths, source blobs and summary fields. It records review inputs, not a compiler experiment, stock admission or guest execution. Later review conclusions are outside this inventory snapshot.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

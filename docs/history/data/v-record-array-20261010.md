@@ -2,7 +2,7 @@
 
 Recorded 2026-10-10 from `results/v-record-array-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is v record array 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The captured results currently cover host controls for bounded private record-array indexing: positive/excluded function accounting, repeated-pass behavior, unchanged native IR and bounded native/host comparisons. These are host diagnostics only; no stock-verifier or KVM execution result was present at this inspection. This growing run remains retained for review of subsequent outputs before raw retirement.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

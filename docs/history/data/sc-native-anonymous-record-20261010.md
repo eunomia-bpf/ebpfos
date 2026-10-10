@@ -2,7 +2,7 @@
 
 Recorded 2026-10-10 from `results/sc-native-anonymous-record-20261010`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc native anonymous record 20261010. The commands, tables and diagnostics below define the recoverable scope.
+This snapshot contains host C++ source-analysis controls for an offset-zero projection through a unique complete native record. The rule recovers folio mapping/load types and the dirty_folio call field; its observed noop_dirty_folio value remains accompanied by open memory flow and NULL possibilities. Clock controls remain unchanged. The linked experiment CSV preserves the paired source outcomes and host controls, with WK admission and KVM differential execution still pending. LLVM 18.1.3 reads canonical inputs in place; host passes do not establish any admitted Linux function. Published [experiment analysis](../../../experiments/sc-static-calls/native-anonymous-record.md) and [experiment CSV](../../../experiments/sc-static-calls/native-anonymous-record-20261010.csv).
 
 Recorded command/input/tool observations:
 
@@ -33,7 +33,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations (current raw availability is recorded in the inventory):
+Earlier reader classification (resolved by the named experiment CSV):
 
 - sc-native-anonymous-record-20261010/key.csv: no unambiguous named header; cells retained by position, column meanings need review
 

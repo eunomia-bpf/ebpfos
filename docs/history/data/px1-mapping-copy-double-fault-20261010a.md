@@ -2,11 +2,12 @@
 
 Recorded 2026-10-10 from `results/px1-mapping-copy-double-fault-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 mapping copy double fault 20261010a. The commands, tables and diagnostics below define the recoverable scope.
+This native KVM control copies across a mapped page boundary, then deliberately sleeps first in the next-page fault and later in recovery of the discarded prefix page. Each entered callback holds its own reader-file pin while its mapping is removed. The published experiment CSV shows original reader/layout validation at both wakes, mapping and pin lifetimes, returned copy progress and destination snapshots. With all remaining mappings removed, the second pin still retains the file; it does not restore user access. Ordinary copying zeroes its uncopied suffix, while underscored copying can retain stored bytes beyond reported progress. Timings include deliberately scheduled waits. Native code and the writer retain their owners throughout: this is no code replacement, compiled admission or general reclamation proof. The generic serial extract contains interrupted fields; the linked experiment CSV joins only the exact recorded insertions and retains the complete cases. Published [experiment analysis](../../../experiments/proto/mapping-copy-double-fault/analysis.md) and [experiment CSV](../../../experiments/proto/mapping-copy-double-fault/measurements.csv).
 
 Recorded command/input/tool observations:
 
-- `px1-mapping-copy-double-fault-20261010a/console.log.gz`: Booting from ROM...[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+- `px1-mapping-copy-double-fault-20261010a/console.log.gz`: Booting from ROM...
+[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
 
 Observed results (source statements, including failed attempts):
 

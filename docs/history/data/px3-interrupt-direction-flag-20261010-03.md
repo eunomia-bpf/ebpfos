@@ -2,20 +2,22 @@
 
 Recorded 2026-10-10 from `results/px3-interrupt-direction-flag-20261010-03`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
+This native four-vCPU KVM control compares clear and set interrupted x86 direction flags during actual hard-timer entry. The saved frame and resumed task retain the interrupted direction flag, while the C callback sees it clear and REP MOVSB advances forward. The CSV preserves per-case flags, copy/guard outcomes, actual hard-interrupt context, timeouts and cleanup state. No expected-outcome failures are reported. Submission-to-callback times include the requested timer delay and callback work. The first two runs retain decoder errors and separately recovered archives; the third needs no archive recovery. Source and objtool diagnostics belong to their individual attempts. This supports the saved-frame/current-machine-state distinction for these native entries, with no BPF admission, NMI protocol or general flags-preservation proof. Published [experiment analysis](../../../experiments/proto/interrupt-direction-flag/README.md) and [experiment CSV](../../../experiments/proto/interrupt-direction-flag/measurements.csv).
+
 The existing committed document records experiment context and inputs:
 
 Experiment context and CSV data: [experiments/proto/interrupt-direction-flag/README.md](../../../experiments/proto/interrupt-direction-flag/README.md).
 
 Recorded command/input/tool observations:
 
-- `px3-interrupt-direction-flag-20261010-03/linux-console.log.gz`: Booting from ROM...[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+- `px3-interrupt-direction-flag-20261010-03/linux-console.log.gz`: Booting from ROM...
+[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
 - `px3-interrupt-direction-flag-20261010-03/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
 
 Observed results (source statements, including failed attempts):
 
 - `px3-interrupt-direction-flag-20261010-03/guest-logs.tar.gz:kernel.log`: [    1.039568] PX3_DF_RESULT trials=128 interrupts=128 forward_copies=128 restored_set=64 failures=0
 - `px3-interrupt-direction-flag-20261010-03/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-interrupt-direction-flag-20261010-03/guest-logs.tar.gz:cpu.log`: bugs		: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass retbleed smt_rsb ibpb_no_ret spectre_v2_user
 - `px3-interrupt-direction-flag-20261010-03/guest-logs.tar.gz:kernel.log`: [    0.907354] x86/mm: Checked W+X mappings: passed, no W+X pages found.
 - `px3-interrupt-direction-flag-20261010-03/guest-logs.tar.gz:kernel.log`: [    1.038845] PX3_DF_CASE mode=1 trial=62 task_cpu=1 task_pc=1 original_df=0 original_irq=1 armed_df=1 armed_irq=1 saved_regs=1 saved_df=1 saved_irq=1 callback_df=0 callback_irq=0 callback_cpu=1 callback_pc=65537 callback_hard=65536 copy_bytes=16 source_advance=16 destination_advance=16 remaining=0 copy_guards=0 returned_df=1 returned_irq=1 cleared_df=0 cleared_irq=0 ambient_df=0 context_errors=0 timeout=0 wait_ns=529390
 - `px3-interrupt-direction-flag-20261010-03/guest-logs.tar.gz:kernel.log`: [    1.039463] PX3_DF_CASE mode=1 trial=63 task_cpu=1 task_pc=1 original_df=0 original_irq=1 armed_df=1 armed_irq=1 saved_regs=1 saved_df=1 saved_irq=1 callback_df=0 callback_irq=0 callback_cpu=1 callback_pc=65537 callback_hard=65536 copy_bytes=16 source_advance=16 destination_advance=16 remaining=0 copy_guards=0 returned_df=1 returned_irq=1 cleared_df=0 cleared_irq=0 ambient_df=0 context_errors=0 timeout=0 wait_ns=527540

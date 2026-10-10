@@ -2,7 +2,7 @@
 
 Recorded 2026-10-10 from `results/px3-interrupt-direction-flag-20261010-02`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 interrupt direction flag 20261010 02. The commands, tables and diagnostics below define the recoverable scope.
+This native four-vCPU KVM control compares clear and set interrupted x86 direction flags during actual hard-timer entry. The saved frame and resumed task retain the interrupted direction flag, while the C callback sees it clear and REP MOVSB advances forward. The CSV preserves per-case flags, copy/guard outcomes, actual hard-interrupt context, timeouts and cleanup state. No expected-outcome failures are reported. Submission-to-callback times include the requested timer delay and callback work. The first two runs retain decoder errors and separately recovered archives; the third needs no archive recovery. Source and objtool diagnostics belong to their individual attempts. This supports the saved-frame/current-machine-state distinction for these native entries, with no BPF admission, NMI protocol or general flags-preservation proof. Published [experiment analysis](../../../experiments/proto/interrupt-direction-flag/README.md) and [experiment CSV](../../../experiments/proto/interrupt-direction-flag/measurements.csv).
 
 Recorded command/input/tool observations:
 
@@ -14,7 +14,6 @@ Observed results (source statements, including failed attempts):
 - `px3-interrupt-direction-flag-20261010-02/guest-logs-recovered.tar.gz:kernel.log`: [    1.320129] PX3_DF_RESULT trials=128 interrupts=128 forward_copies=128 restored_set=64 failures=0
 - `px3-interrupt-direction-flag-20261010-02/archive-recovery.json.gz`: original_error=Error:Incorrect padding
 - `px3-interrupt-direction-flag-20261010-02/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-interrupt-direction-flag-20261010-02/guest-logs-recovered.tar.gz:cpu.log`: bugs		: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass retbleed smt_rsb ibpb_no_ret spectre_v2_user
 - `px3-interrupt-direction-flag-20261010-02/guest-logs-recovered.tar.gz:kernel.log`: [    1.115145] x86/mm: Checked W+X mappings: passed, no W+X pages found.
 - `px3-interrupt-direction-flag-20261010-02/guest-logs-recovered.tar.gz:kernel.log`: [    1.320651] busybox (74) used greatest stack depth: 13352 bytes left
 

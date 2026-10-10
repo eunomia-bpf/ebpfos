@@ -2,7 +2,7 @@
 
 Recorded 2026-10-10 from `results/proto-bpf-loop-derived-command-index-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf loop derived command index 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The fixture compares a separately advanced command index with one derived from a wide descending count, using guarded bounds 31, 32 and 33 and inline dispatch. Both forms admit at 31/32 and reject at 33 when the unchanged processed-instruction limit is exhausted. Their saved verifier statistics and generated instruction/JIT sizes agree pairwise; the source-form change therefore gives no measured admission gain here. The CSV preserves the fixture parameters, admitted native/BPF oracle batches and rejected load tails. Rejected processed counters describe where analysis stopped, not a completed verification cost. This is bounded fixture evidence, with no Linux whole-image gain or boot claim.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 
