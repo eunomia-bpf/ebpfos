@@ -1,0 +1,4 @@
+function,helper,block,instructions,inputs,input_bytes,output_bits
+__zone_watermark_ok,proto_cut_0,7,7,1,8,64
+__zone_watermark_ok,proto_cut_1,9,7,1,8,64
+xas_find_marked,proto_cut_0,17,38,1,8,32

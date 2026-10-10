@@ -1,0 +1,11 @@
+root,variant,function,subprogram,verdict,instruction,message
+hrtimer_active,original,hrtimer_active,1,rejected,77,infinite loop detected at insn 14
+hrtimer_active,cuts,hrtimer_active,1,rejected,77,infinite loop detected at insn 14
+xas_find_marked,original,xas_find_marked,1,rejected,68,infinite loop detected at insn 69
+xas_find_marked,cuts,xas_find_marked,1,rejected,68,infinite loop detected at insn 69
+proto_cut_0,__zone_watermark_ok-block7,proto_cut_0,1,admitted,,
+proto_cut_1,__zone_watermark_ok-block9,proto_cut_1,1,admitted,,
+proto_cut_0,xas_find_marked-block17,proto_cut_0,1,admitted,,
+__zone_watermark_ok,original-large-log,__zone_watermark_ok,1,rejected,106,The sequence of 8193 jumps is too complex.
+pgdat_balanced,original-real-callee-large-log,pgdat_balanced,1,rejected,157,The sequence of 8193 jumps is too complex.
+__zone_watermark_ok,upperbound-unroll-large-log,__zone_watermark_ok,1,rejected,119,The sequence of 8193 jumps is too complex.

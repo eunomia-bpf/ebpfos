@@ -1,0 +1,7 @@
+kind,own_body_verdict,core,count
+infinite_loop,rejected,False,161
+jumps,not_checked,False,168
+jumps,rejected,False,39
+infinite_loop,not_checked,False,3
+infinite_loop,rejected,True,26
+jumps,not_checked,True,12

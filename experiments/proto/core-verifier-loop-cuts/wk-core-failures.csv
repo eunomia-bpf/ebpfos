@@ -1,0 +1,39 @@
+id,function,instructions,own_body_verdict,failed_subprogram,verifier_message,raw_run,raw_archive,raw_load_id
+2790,panic_smp_self_stop,1,rejected,panic_smp_self_stop,infinite loop detected at insn 3,/workspaces/repository/results/wk-20261009T212020Z,recovered-16.tar.gz,2786
+5300,data_push_tail,90,rejected,data_push_tail,infinite loop detected at insn 19,/workspaces/repository/results/wk-20261010T073245Z,8.tar.gz,5300
+5309,prb_next_reserve_seq,97,rejected,prb_next_reserve_seq,infinite loop detected at insn 66,/workspaces/repository/results/wk-20261010T073245Z,8.tar.gz,5309
+6347,hrtimer_active,74,rejected,hrtimer_active,infinite loop detected at insn 14,/workspaces/repository/results/wk-20261010T001808Z,0.tar.gz,6347
+6353,hrtimer_bases_first,139,rejected,hrtimer_bases_first,infinite loop detected at insn 121,/workspaces/repository/results/wk-20261010T001808Z,0.tar.gz,6353
+6458,ktime_get_coarse_real_ts64_mg,51,rejected,ktime_get_coarse_real_ts64_mg,infinite loop detected at insn 10,/workspaces/repository/results/wk-20261009T212020Z,recovered-35.tar.gz,6452
+7057,ring_buffer_record_off,21,rejected,ring_buffer_record_off,infinite loop detected at insn 23,/workspaces/repository/results/wk-20261009T212020Z,recovered-36.tar.gz,7051
+7324,trace_array_find,32,rejected,trace_array_find,infinite loop detected at insn 32,/workspaces/repository/results/wk-20261010T073245Z,10.tar.gz,7324
+7539,trace_pid_list_is_set,84,rejected,trace_pid_list_is_set,infinite loop detected at insn 33,/workspaces/repository/results/wk-20261010T001808Z,2.tar.gz,7539
+8260,irq_work_claim,26,not_checked,,The sequence of 8193 jumps is too complex.,/workspaces/repository/results/wk-20261010T065157Z,,8260
+8353,bpf_ksym_find,57,rejected,bpf_ksym_find,infinite loop detected at insn 8,/workspaces/repository/results/wk-20261010T001808Z,3.tar.gz,8353
+10410,perf_event_groups_first,56,rejected,perf_event_groups_first,infinite loop detected at insn 58,/workspaces/repository/results/wk-20261010T001808Z,8.tar.gz,10410
+10412,perf_event_groups_next,93,rejected,perf_event_groups_next,infinite loop detected at insn 28,/workspaces/repository/results/wk-20261010T001808Z,9.tar.gz,10412
+11341,pgdat_balanced,267,not_checked,,The sequence of 8193 jumps is too complex.,/workspaces/repository/results/wk-20261010T103220Z,1.tar.gz,11341
+11524,folio_pte_batch,96,not_checked,,The sequence of 8193 jumps is too complex.,/workspaces/repository/results/wk-20261010T065157Z,,11524
+11705,pcpu_chunk_refresh_hint,54,rejected,pcpu_chunk_refresh_hint,infinite loop detected at insn 42,/workspaces/repository/results/wk-20261010T073245Z,16.tar.gz,11705
+11706,pcpu_next_md_free_region,117,not_checked,,The sequence of 8193 jumps is too complex.,/workspaces/repository/results/wk-20261010T110731Z,3.tar.gz,11701
+11850,vma_interval_tree_iter_first,102,not_checked,,The sequence of 8193 jumps is too complex.,/workspaces/repository/results/wk-20261010T065157Z,,11850
+11851,vma_interval_tree_iter_next,142,rejected,vma_interval_tree_iter_next,infinite loop detected at insn 66,/workspaces/repository/results/wk-20261010T001808Z,10.tar.gz,11851
+11856,anon_vma_interval_tree_iter_first,119,rejected,anon_vma_interval_tree_iter_first,infinite loop detected at insn 111,/workspaces/repository/results/wk-20261010T001808Z,10.tar.gz,11856
+11857,anon_vma_interval_tree_iter_next,156,rejected,anon_vma_interval_tree_iter_next,infinite loop detected at insn 78,/workspaces/repository/results/wk-20261010T001808Z,10.tar.gz,11857
+12454,__zone_watermark_ok,156,not_checked,,The sequence of 8193 jumps is too complex.,/workspaces/repository/results/wk-20261010T065157Z,,12454
+13950,inode_maybe_inc_iversion,38,rejected,inode_maybe_inc_iversion,infinite loop detected at insn 32,/workspaces/repository/results/wk-20261010T035509Z,12.tar.gz,13950
+15267,_find_next_bit,110,rejected,_find_next_bit,infinite loop detected at insn 82,/workspaces/repository/results/wk-20261010T001808Z,retry-1-44.tar.gz,15267
+15268,_find_next_zero_bit,113,rejected,_find_next_zero_bit,infinite loop detected at insn 42,/workspaces/repository/results/wk-20261010T001808Z,retry-1-90.tar.gz,15268
+15276,_find_first_and_bit,111,not_checked,,The sequence of 8193 jumps is too complex.,/workspaces/repository/results/wk-20261010T065157Z,,15276
+20698,__radix_tree_lookup,51,rejected,__radix_tree_lookup,infinite loop detected at insn 50,/workspaces/repository/results/wk-20261010T001808Z,25.tar.gz,20698
+20756,memcmp,51,not_checked,,The sequence of 8193 jumps is too complex.,/workspaces/repository/results/wk-20261010T065157Z,,20756
+20770,strcspn,63,rejected,strcspn,infinite loop detected at insn 29,/workspaces/repository/results/wk-20261010T001808Z,28.tar.gz,20770
+20772,strcmp,31,rejected,strcmp,infinite loop detected at insn 78,/workspaces/repository/results/wk-20261010T001808Z,27.tar.gz,20772
+20774,strchr,35,not_checked,,The sequence of 8193 jumps is too complex.,/workspaces/repository/results/wk-20261010T065157Z,,20774
+20781,memchr,23,not_checked,,The sequence of 8193 jumps is too complex.,/workspaces/repository/results/wk-20261010T065157Z,,20781
+20830,rtc_str,84,not_checked,,The sequence of 8193 jumps is too complex.,/workspaces/repository/results/wk-20261010T110731Z,6.tar.gz,20819
+20832,time64_str,42,not_checked,,The sequence of 8193 jumps is too complex.,/workspaces/repository/results/wk-20261010T110731Z,6.tar.gz,20821
+20868,xas_load,47,rejected,xas_load,infinite loop detected at insn 38,/workspaces/repository/results/wk-20261010T073245Z,31.tar.gz,20868
+20878,xas_find_marked,328,rejected,xas_find_marked,infinite loop detected at insn 69,/workspaces/repository/results/wk-20261010T001808Z,28.tar.gz,20878
+20879,xas_find_conflict,166,rejected,xas_find_conflict,infinite loop detected at insn 69,/workspaces/repository/results/wk-20261010T073245Z,30.tar.gz,20879
+20880,xas_find,178,rejected,xas_find,infinite loop detected at insn 133,/workspaces/repository/results/wk-20261010T073245Z,31.tar.gz,20880

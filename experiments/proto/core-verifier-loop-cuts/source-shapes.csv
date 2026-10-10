@@ -1,0 +1,39 @@
+function,source_family,source_file,source_line,natural_ir_loops,constant_max_trip_loops,largest_constant_max_trip,next_question
+panic_smp_self_stop,park,kernel-src/kernel/panic.c,264,1,0,0,Source intentionally does not return; a finite work step must retain parked state.
+data_push_tail,external_retry,kernel-src/kernel/printk/printk_ringbuffer.c,650,2,0,0,Source has no numeric retry bound; retain exact retry state and OS context at re-entry.
+prb_next_reserve_seq,external_retry,kernel-src/kernel/printk/printk_ringbuffer.c,2065,1,0,0,Source has no numeric retry bound; retain exact retry state and OS context at re-entry.
+hrtimer_active,external_retry,kernel-src/kernel/time/hrtimer.c,1853,2,0,0,Source has no numeric retry bound; retain exact retry state and OS context at re-entry.
+hrtimer_bases_first,bitmask_reduction,kernel-src/kernel/time/hrtimer.c,587,1,0,0,Expose the finite number of source bits; prior U population-count/bit-scan variants still rejected.
+ktime_get_coarse_real_ts64_mg,external_retry,kernel-src/kernel/time/timekeeping.c,2598,2,0,0,Source has no numeric retry bound; retain exact retry state and OS context at re-entry.
+ring_buffer_record_off,external_retry,kernel-src/kernel/trace/ring_buffer.c,5049,1,0,0,Source has no numeric retry bound; retain exact retry state and OS context at re-entry.
+trace_array_find,pointer_walk,kernel-src/kernel/trace/trace.c,8514,1,0,0,Recover structural progress and source capacity or retain the walk state across complete steps.
+trace_pid_list_is_set,external_retry,kernel-src/kernel/trace/pid_list.c,126,2,0,0,Source has no numeric retry bound; retain exact retry state and OS context at re-entry.
+irq_work_claim,external_retry,kernel-src/kernel/irq_work.c,57,1,0,0,Source has no numeric retry bound; retain exact retry state and OS context at re-entry.
+bpf_ksym_find,pointer_walk,kernel-src/kernel/bpf/core.c,716,2,0,0,Recover structural progress and source capacity or retain the walk state across complete steps.
+perf_event_groups_first,pointer_walk,kernel-src/kernel/events/core.c,1916,1,0,0,Recover structural progress and source capacity or retain the walk state across complete steps.
+perf_event_groups_next,pointer_walk,kernel-src/kernel/events/core.c,1934,2,0,0,Recover structural progress and source capacity or retain the walk state across complete steps.
+pgdat_balanced,array_or_bitmap_range,kernel-src/mm/vmscan.c,6911,2,0,0,Recover source index/capacity bounds and signed-width relations; a machine-width bound alone may be huge.
+folio_pte_batch,array_or_bitmap_range,kernel-src/mm/util.c,1555,1,1,4294967295,Recover source index/capacity bounds and signed-width relations; a machine-width bound alone may be huge.
+pcpu_chunk_refresh_hint,array_or_bitmap_range,kernel-src/mm/percpu.c,745,1,0,0,Recover source index/capacity bounds and signed-width relations; a machine-width bound alone may be huge.
+pcpu_next_md_free_region,array_or_bitmap_range,kernel-src/mm/percpu.c,365,1,1,2149580799,Recover source index/capacity bounds and signed-width relations; a machine-width bound alone may be huge.
+vma_interval_tree_iter_first,pointer_walk,kernel-src/mm/interval_tree.c,18,1,0,0,Recover structural progress and source capacity or retain the walk state across complete steps.
+vma_interval_tree_iter_next,pointer_walk,kernel-src/mm/interval_tree.c,18,3,0,0,Recover structural progress and source capacity or retain the walk state across complete steps.
+anon_vma_interval_tree_iter_first,pointer_walk,kernel-src/mm/interval_tree.c,87,1,0,0,Recover structural progress and source capacity or retain the walk state across complete steps.
+anon_vma_interval_tree_iter_next,pointer_walk,kernel-src/mm/interval_tree.c,94,3,0,0,Recover structural progress and source capacity or retain the walk state across complete steps.
+__zone_watermark_ok,array_or_bitmap_range,kernel-src/mm/page_alloc.c,3581,2,2,2147483659,Recover source index/capacity bounds and signed-width relations; a machine-width bound alone may be huge.
+inode_maybe_inc_iversion,external_retry,kernel-src/fs/libfs.c,2002,1,0,0,Source has no numeric retry bound; retain exact retry state and OS context at re-entry.
+_find_next_bit,array_or_bitmap_range,kernel-src/lib/find_bit.c,155,1,0,0,Recover source index/capacity bounds and signed-width relations; a machine-width bound alone may be huge.
+_find_next_zero_bit,array_or_bitmap_range,kernel-src/lib/find_bit.c,212,1,0,0,Recover source index/capacity bounds and signed-width relations; a machine-width bound alone may be huge.
+_find_first_and_bit,array_or_bitmap_range,kernel-src/lib/find_bit.c,111,1,0,0,Recover source index/capacity bounds and signed-width relations; a machine-width bound alone may be huge.
+__radix_tree_lookup,pointer_walk,kernel-src/lib/radix-tree.c,747,2,0,0,Recover structural progress and source capacity or retain the walk state across complete steps.
+memcmp,caller_length,kernel-src/lib/string.c,673,2,0,0,Capture the source length relation; do not invent a length cap.
+strcspn,string_sentinel,kernel-src/lib/string.c,464,2,0,0,Termination uses contents; retain complete scan semantics and source storage bounds.
+strcmp,string_sentinel,kernel-src/lib/string.c,278,1,0,0,Termination uses contents; retain complete scan semantics and source storage bounds.
+strchr,string_sentinel,kernel-src/lib/string.c,329,1,0,0,Termination uses contents; retain complete scan semantics and source storage bounds.
+memchr,caller_length,kernel-src/lib/string.c,805,1,0,0,Capture the source length relation; do not invent a length cap.
+rtc_str,string_sentinel,kernel-src/lib/vsprintf.c,1918,2,0,0,Termination uses contents; retain complete scan semantics and source storage bounds.
+time64_str,callee_work,kernel-src/lib/vsprintf.c,1965,0,0,0,The root has no natural IR loop; retain real callees and attribute their checks separately.
+xas_load,pointer_walk,kernel-src/lib/xarray.c,237,1,0,0,Recover structural progress and source capacity or retain the walk state across complete steps.
+xas_find_marked,pointer_walk,kernel-src/lib/xarray.c,1462,1,0,0,Recover structural progress and source capacity or retain the walk state across complete steps.
+xas_find_conflict,pointer_walk,kernel-src/lib/xarray.c,1552,3,0,0,Recover structural progress and source capacity or retain the walk state across complete steps.
+xas_find,pointer_walk,kernel-src/lib/xarray.c,1393,2,0,0,Recover structural progress and source capacity or retain the walk state across complete steps.

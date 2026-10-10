@@ -49,3 +49,35 @@ Compare each function's frame with the complete call tree's code and stack, insp
 ## Related lessons
 
 [Call-live spills](px2-call-live-value-spills.md), [zero-stack machine frames](px2-jit-zero-stack-frames.md), [performance attribution](performance-attribution.md), [per-function compilation](per-function-compilation.md).
+
+## Recurrence: actual CORE basic-block cuts
+
+The [core loop-cut prototype and CSVs](../../experiments/proto/core-verifier-loop-cuts/README.md)
+extend this distinction to real source bodies in stock KVM. Three scalar
+basic-block globals admit independently, but no kernel body gains admission.
+`xas_find_marked` shrinks 328→273 instruction slots while its complete load
+grows 348→353 and its loop still rejects after 132 processed instructions.
+Its 64-byte frame remains. `__zone_watermark_ok` shrinks 156→135 slots with
+unchanged states and the same 8,193-jump stop; its frame remains 24 bytes.
+The cuts preserve every loop edge and effect. Smaller arithmetic functions
+do not supply a ranking relation for a pointer walk or bound another CPU's
+sequence-counter updates.
+
+LLVM upper-bound unrolling actually removes the allocation inner loop and
+reduces processed work 323,447→81,955 and states 3,854→907, but leaves the
+same jump stop. The remaining IR-level maximum exceeds two billion because
+an unsigned input becomes a signed loop index; it is not a valid Linux
+request-size claim. Source-valid caller/object bounds and independently
+verified global contracts remain distinct obligations. Full block splitting
+also needs pointer facts: the largest XArray edge has fourteen live values,
+six pointers and 87 packed bytes, with no measured dynamic transfer cost.
+
+Raw: `results/proto-core-verifier-loop-cuts-20261010/`, analyzed by its README
+and [analysis](../../experiments/proto/core-verifier-loop-cuts/analysis.md).
+Nineteen load attempts, no executed entries and unchanged verifier limits.
+Two initial missing-real-callee failures remain beside the repaired actual
+callee links. Larger diagnostic buffers recover the named allocation
+rejections lost from saturated small logs; missing historical prefixes are
+not silently reclassified. No compiler rule, WK gain or general splitting
+result follows. See [global caller bounds](px2-global-loop-caller-bounds.md)
+and [log capacity](px2-verifier-log-capacity.md).

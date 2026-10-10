@@ -1,0 +1,20 @@
+function,variant,body_slots,load_slots,rc,errno,own_body_verdict,failed_subprogram,diagnostic,log_capacity,log_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+hrtimer_active,original,74,86,-22,22,rejected,hrtimer_active,infinite loop detected at insn 14,8388608,14249,78,1000000,0,7,7,0
+hrtimer_active,cuts,74,86,-22,22,rejected,hrtimer_active,infinite loop detected at insn 14,8388608,14249,78,1000000,0,7,7,0
+pgdat_balanced,original,267,0,-2,2,not_checked,,libbpf: failed to find BTF for extern '__zone_watermark_ok' [16] section: -2,8388608,0,,,,,,
+pgdat_balanced,cuts,267,0,-2,2,not_checked,,libbpf: failed to find BTF for extern '__zone_watermark_ok' [16] section: -2,8388608,0,,,,,,
+__zone_watermark_ok,original,156,178,-28,28,not_checked,,The sequence of 8193 jumps is too complex.,8388608,8388607,323447,1000000,4,3854,3854,0
+__zone_watermark_ok,cuts,135,179,-28,28,not_checked,,The sequence of 8193 jumps is too complex.,8388608,8388607,323443,1000000,4,3854,3854,0
+xas_find_marked,original,328,348,-22,22,rejected,xas_find_marked,infinite loop detected at insn 69,8388608,46056,130,1000000,1,10,10,0
+xas_find_marked,cuts,273,353,-22,22,rejected,xas_find_marked,infinite loop detected at insn 69,8388608,47069,132,1000000,1,10,10,0
+pgdat_balanced,original-real-callee,267,445,-28,28,not_checked,,The sequence of 8193 jumps is too complex.,8388608,8388607,143376,1000000,4,1560,1560,0
+pgdat_balanced,cuts-real-callee,267,446,-28,28,not_checked,,The sequence of 8193 jumps is too complex.,8388608,8388607,143376,1000000,4,1560,1560,0
+proto_cut_0,__zone_watermark_ok-block7,11,16,0,22,admitted,,,8388608,3163,15,1000000,0,0,0,0
+proto_cut_1,__zone_watermark_ok-block9,11,16,0,22,admitted,,,8388608,3158,15,1000000,0,0,0,0
+proto_cut_0,xas_find_marked-block17,60,65,0,22,admitted,,,8388608,31372,110,1000000,0,10,10,0
+__zone_watermark_ok,original-unroll,156,178,-28,28,not_checked,,The sequence of 8193 jumps is too complex.,8388608,8388607,323447,1000000,4,3854,3854,0
+__zone_watermark_ok,cuts-unroll,135,179,-28,28,not_checked,,The sequence of 8193 jumps is too complex.,8388608,8388607,323443,1000000,4,3854,3854,0
+__zone_watermark_ok,upperbound-unroll,170,192,-28,28,not_checked,,The sequence of 8193 jumps is too complex.,8388608,8388607,81955,1000000,4,907,907,0
+__zone_watermark_ok,original-large-log,156,178,-7,7,rejected,__zone_watermark_ok,The sequence of 8193 jumps is too complex.,268435456,85299707,323447,1000000,4,3854,3854,0
+pgdat_balanced,original-real-callee-large-log,267,445,-7,7,rejected,pgdat_balanced,The sequence of 8193 jumps is too complex.,268435456,58935568,143376,1000000,4,1560,1560,0
+__zone_watermark_ok,upperbound-unroll-large-log,170,192,-7,7,rejected,__zone_watermark_ok,The sequence of 8193 jumps is too complex.,268435456,16939258,81955,1000000,4,907,907,0
