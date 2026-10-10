@@ -669,6 +669,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [The init oracle ran a script instead of the declared init program](lessons/init-oracle-ran-a-different-command.md) — Direct script execution repaired the host fixture; PID-1 boot and console dependencies remain separate.
 - [UART output did not establish the workload's exit result](lessons/uart-output-versus-process-exit.md) — Task-state decode controls were host diagnostics; signal termination could still look like status zero (source inference).
 - [A derived command ordinal became advancing pointer progress](lessons/px2-derived-ordinal-restores-pointer-progress.md) — Different source arithmetic converged to the same generated address progress and measured stock work.
 - [The model's write-return state differed from the guest](lessons/model-write-return-versus-guest-acknowledgement.md) — Replica synchronization and syscall acknowledgement differed; the abstract append/read history omitted return events.
