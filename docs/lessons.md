@@ -180,6 +180,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [One periodic timer notification contained several expiries](lessons/px1-periodic-expiry-count.md) — Restoring phase still lost progress when the reader counted readiness instead of Linux’s expiry count.
 - [Restoring a timerfd schedule did not restore its unread count](lessons/px1-timer-disarm-unread-count.md) — Disarming cleared accumulated expiries that the saved deadline and interval did not contain.
 - [Reusing a descriptor number did not preserve its epoll watch](lessons/px1-epoll-file-identity.md) — Replacing the watched file removed its registration even while the new timer retained unread readiness.
+- [Rebinding a one-shot watch changed its delivered state](lessons/px1-epoll-oneshot-rearm.md) — Original registration arguments rearmed unread progress that an untouched delivered watch kept quiet.
+- [Copying a disabled epoll mask added active hangup interest](lessons/epoll-implicit-error-interest.md) — ADD and MOD inserted error/hangup bits absent from the inspected disabled registration.
 - [Placed code and fault lookup records outlived their retirement check](lessons/jit-placement-concurrent-lifetime.md) — Three kernel oopses coexisted with a passing concurrent-placement probe.
 
 

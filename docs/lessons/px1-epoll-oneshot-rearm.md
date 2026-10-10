@@ -1,6 +1,10 @@
 # Rebinding a one-shot watch changed its delivered state
 
-The native KVM [epoll-oneshot-state prototype](../../experiments/proto/epoll-oneshot-state/README.md)
+A one-shot registration's current delivered state is part of the effect being replaced. Reusing its original registration arguments rearms already delivered, unread progress even when the underlying source object stays unchanged.
+
+## What happened
+
+On 2026-10-10 [653d73b8](https://github.com/eunomia-bpf/ebpfos/commit/653d73b8), the native KVM [epoll-oneshot-state prototype](../../experiments/proto/epoll-oneshot-state/README.md)
 delivered one `EPOLLIN | EPOLLONESHOT` event while leaving its source unread.
 Both a timerfd and a pipe remained readable, but their untouched native
 reference watches stayed disabled. The 80 cases compared retention, DEL/ADD
@@ -13,18 +17,18 @@ had been produced. The repeated notification followed an unintended rearm,
 not progress duplication inside the source. Explicit application rearm later
 reported that retained progress correctly in every reference/candidate pair.
 
-Copying the observed mask, which contained only `EPOLLONESHOT`, avoided the
-immediate `EPOLLIN` replay. It nevertheless failed to preserve disabled state:
-ADD and MOD inserted `EPOLLERR | EPOLLHUP`. All 16 pipe cases using that mask
-delivered a hangup after the writer closed while their references stayed quiet.
-Timer-only controls would have missed this distinction.
+The observed-mask variant exposed a separate [implicit error/hangup interest](epoll-implicit-error-interest.md) trap; avoiding immediate readable-event replay still did not reconstruct a truly disabled watch.
+
+## Root cause
 
 In [Linux fs/eventpoll.c](../../kernel/fs/eventpoll.c), successful one-shot
 delivery retains only `EP_PRIVATE_BITS`; `ep_poll_callback` treats absence of
 ordinary poll bits as disabled. `do_epoll_ctl` adds error/hangup interest for
-both ADD and MOD, so passing the post-delivery mask through either sequence
-does not reconstruct that state. The same mask copied through an API need not
-have the same meaning as the internal state observed before the call.
+both ADD and MOD. The registration API therefore interprets the original full mask as a new armed interest, rather than preserving the prior delivery checkpoint.
+
+## Options and trade-offs
+
+Retaining the disabled registration preserves the tested delivery state and avoids mutation work, but keeps its old cookie until explicit rearm. DEL/ADD or MOD with original arguments is straightforward and changes source-visible event delivery by replaying unread progress. Reconstructing internal disabled state while changing an effect needs more source-specific runtime analysis; merely copying the observed mask has the separate API defect linked above. None of the tested native policies replaces code or establishes stock admission. Reported mutation times include syscall/scheduling cost and establish no latency bound. These choices fit [Design P4/P5 and Safety](../design.md).
 
 Retaining the actual disabled registration matched both references in 16
 cases. That policy retains its old cookie until explicit rearm; it does not
@@ -39,7 +43,17 @@ sleeping consumer, code replacement or retired-code pointer audit. These
 observations concern the tested registration sequences, not every possible
 migration strategy.
 
+## Decision and rule location
+
 Effect rebinding must preserve delivery state as well as source progress and
 registration identity. [Design Safety](../design.md) owns abstract-state
 preservation and effect rebinding; this records a Linux API trap without a
-product runtime or admission rule. LS owns the lesson index.
+product runtime or admission rule. General disabled-watch migration remains open.
+
+## Notice it early
+
+Deliver an event, leave the source unread, then replace its registration. Compare with an untouched reference before any explicit rearm, and distinguish duplicate notification from duplicate source progress.
+
+## Related lessons
+
+[Implicit error interest](epoll-implicit-error-interest.md), [epoll file identity](px1-epoll-file-identity.md), [alias watch lifetime](px1-epoll-alias-watch-lifetime.md), [unread timer state](px1-timer-disarm-unread-count.md).
