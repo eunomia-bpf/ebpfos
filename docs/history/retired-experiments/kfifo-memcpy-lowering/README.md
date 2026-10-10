@@ -20,6 +20,6 @@ The optional source compiler and native-only oracle diagnostics remain
 historical feasibility probes, not current closure admission evidence.
 
 Five old BPF guest recipes that rewrote ELF sections or replayed a frozen
-loader are removed. Their [full report](../../docs/history/toolchain-before-end-state/kfifo-postcodegen/COPY-LOWERING.md)
+loader are removed. Their [full report](../../toolchain-before-end-state/kfifo-postcodegen/COPY-LOWERING.md)
 is archived unchanged; its guest commands are retired. No native adapter or
 post-codegen repair replaces those recipes.

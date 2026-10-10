@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+root=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 result=$(realpath -m "${1:?result directory required}")
 build=$(realpath -m "${2:-$root/.build/u-kfifo-copy-host}")
 mkdir -p "$result" "$build"

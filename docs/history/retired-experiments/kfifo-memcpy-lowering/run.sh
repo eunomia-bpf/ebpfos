@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+root=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 clang_build=${1:?Clang Kbuild output required}
 result=$(realpath -m "${2:?result directory required}")
 copy_pass=${3:-expand-dynamic-memcpy}
