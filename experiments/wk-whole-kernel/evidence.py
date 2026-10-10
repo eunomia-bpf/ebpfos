@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def metadata(results, source):
     names = ['summary.json.gz', 'identity.json.gz', 'single-pass-timing.json.gz',
              'progress.json.gz', 'batch-failure.json.gz', 'single-pass-interrupted.json.gz',
-             'evidence-control.json.gz']
+             'evidence-control.json.gz', 'compiler-checkpoint.json.gz']
     if source.is_dir():
         return {name:json.loads(gzip.decompress((source/name).read_bytes()))
                 for name in names if (source/name).exists()}
@@ -35,12 +35,28 @@ def render(name, data):
         control=data.get('evidence-control.json.gz')
         if control:writer.writerow(['host regression diagnostics','tests_passed',control['tests_passed'],'tests','evidence-control.json.gz'])
         writer.writerow(['incomplete run','stock_admission_complete',False,'boolean','no summary.json.gz'])
+        checkpoint=data.get('compiler-checkpoint.json.gz')
+        if checkpoint:
+            for metric in ['compiled_originals','compiled_auxiliary','original_denominator','compiled_total']:
+                writer.writerow(['completed compilation only',metric,checkpoint[metric],'functions','compiler-checkpoint.json.gz'])
+            for state in ['gained','lost']:
+                for function in checkpoint['delta'][state]:writer.writerow(['compiler delta '+state,function,1,'function','compiler-checkpoint.json.gz'])
+            for metric,value in checkpoint['operations'].items():writer.writerow(['compile cache operation',metric,value,'operations','compiler-checkpoint.json.gz'])
+            writer.writerow(['compile phase before preparation','cache_elapsed',checkpoint['cache_elapsed_seconds'],'seconds','compiler-checkpoint.json.gz'])
         text=(f'# {name}: incomplete batch\n\nRaw: `results/{name}/`. '
               f'[CSV extract]({name}.csv).\n\n'
               'The whole-image compiler run has no completed summary. '
               'Partial compilation does not establish stock admission, closure-complete '
               'or a completed incremental rerun time. No entry execution is claimed.\n\n')
         if progress:text+=f'The retained progress snapshot records {progress.get("attempted")} attempts and {progress.get("compiled")} emitted bodies out of {progress.get("inventory")} original/auxiliary inventory entries.\n\n'
+        if checkpoint:
+            delta=checkpoint['delta']
+            text+=(f'Compilation subsequently completed: {checkpoint["compiled_originals"]}/{checkpoint["original_denominator"]} originals and '
+                   f'{checkpoint["compiled_auxiliary"]} auxiliary bodies. Versus `{checkpoint["baseline"]}`, compiled originals '
+                   f'changed {delta["net"]:+d}: {len(delta["gained"])} gained, {len(delta["lost"])} lost. '
+                   'The named gains/losses and actual cache operations are extracted beside this analysis; '
+                   'stock loads and closure results remain pending. '
+                   'The compiler-checkpoint script and compressed compilation-only table retain the calculation.\n\n')
         if failure:
             text+='The compressed failure record retains the actual interruption: '+json.dumps(failure.get('failure',failure),sort_keys=True)+'.\n\n'
         if control:text+=f'The retained host regression log reports {control["tests_passed"]} tests passed. These include mocked orchestration controls and establish no KVM execution or admission.\n\n'

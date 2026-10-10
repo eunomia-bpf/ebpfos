@@ -50,11 +50,22 @@ class Evidence(unittest.TestCase):
         self.assertIn('190.000 seconds',text)
 
     def test_pending_compilation_does_not_claim_admission(self):
-        text,table=render('wk-pending',{'progress.json.gz':dict(attempted=12000,compiled=8000,inventory=21322)})
+        checkpoint=dict(compiled_originals=13875,compiled_auxiliary=226,
+            original_denominator=20965,compiled_total=14101,baseline='results/wk-prior',
+            delta=dict(net=24,gained=['real_gain'],lost=['sha256_blocks_generic']),
+            operations=dict(codegen_reused=9268),cache_elapsed_seconds=2043.3)
+        text,table=render('wk-pending',{
+            'progress.json.gz':dict(attempted=12000,compiled=8000,inventory=21322),
+            'compiler-checkpoint.json.gz':checkpoint})
         self.assertIn('incomplete batch',text)
         rows=list(csv.DictReader(io.StringIO(table)))
         self.assertEqual(next(r for r in rows if r['metric']=='stock_admission_complete')['value'],'False')
         self.assertFalse(any(r['metric']=='own_body_admitted' for r in rows))
+        self.assertEqual(next(r for r in rows if r['metric']=='compiled_originals')['value'],'13875')
+        self.assertEqual(next(r for r in rows if r['scope']=='compiler delta lost')['metric'],'sha256_blocks_generic')
+        self.assertEqual(next(r for r in rows if r['metric']=='cache_elapsed')['scope'],'compile phase before preparation')
+        self.assertNotIn('completed single-plugin comparison',[r['scope'] for r in rows])
+        self.assertIn('stock loads and closure results remain pending',text)
 
 
 if __name__=='__main__':unittest.main()

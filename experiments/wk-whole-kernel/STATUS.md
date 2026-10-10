@@ -6,7 +6,7 @@ Delta, same IR/BTF/guest: compiled -42 (17 gained/59 lost); own-body admitted -1
 
 LLVM 18.1.3/canonical IR/BTF; stock `2d3e88d9f` KVM, unchanged limits. Named-global verdicts count despite later callee rejection. Real callees stay global; static compiler helpers use caller context. Body/binding gaps and pre-body stops: unmeasured. No placeholders/entry execution.
 
-Cache population: 11315.8s excluding report/audit; 10208 reused stock loads, 3796 new KVM loads; identical cached named-body/closure audit. Trial `033216`: stopped at 728.4s, 21,321/21,322 compile rows, zero-byte cache output. Repaired `putname` compiles; admission timing unmeasured. Cache output/executable modes repaired. Batch `035509` active; fresh, separately timed one-plugin comparison follows.
+Batch `035509` completed compilation: **13,875/20,965 originals** (+24; 25 gained/one lost), 226/357 auxiliaries. Lost `sha256_blocks_generic`: codegen BPF stack limit (U). Load preparation active; admission/closure deltas pending. Compile phase: 2043.3s across multiple changed artifacts, 9268 reused codegen results. Fresh one-plugin end-to-end timing follows. Trial `033216` stopped at 728.4s on a zero-byte cache output; admission timing unmeasured. Cache output/executable modes repaired. Analysis/CSV now publish before cleanup; 84 host tests passed (diagnostics).
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -35,4 +35,4 @@ Blocked compiled functions (overlap): uncompiled `sized_strscpy` 8910 (P), `copy
 
 Closure-complete conjoins recorded source/auxiliary verdicts; open edges block it. `results/wk-20261010T001808Z/summary.json.gz` retains ranks; adjacent per-function/verdict tables and compressed KVM logs. Completed logs/rows/link records: gzip-member ZIPs; objects/units discarded. Two completed raw runs/history retained. Cache repair evidence: `results/wk-cache-faults-20261010/`. Abandoned trial `033216` retains its compilation-only table/log bundles; generated object/unit payloads removed (2.67 GB).
 
-[Full report/rounds](../../docs/history/2026-10-10-wk-whole-kernel-rounds.md#cache-recovery-report-before-condensation). [Cleanup audit](../../results/docs-cleanup-wk-cache-recovery-report-20261010.tar.gz); [CSV](cleanup-wk-cache-recovery-report.csv). [Cache controls/data](../../docs/history/2026-10-10-wk-cache-controls.md).
+[Full report/rounds](../../docs/history/2026-10-10-wk-whole-kernel-rounds.md#cache-recovery-report-before-condensation). [Cleanup audit](../../results/docs-cleanup-wk-cache-recovery-report-20261010.tar.gz); [CSV](cleanup-wk-cache-recovery-report.csv). [Cache controls/data](../../docs/history/2026-10-10-wk-cache-controls.md). [Batch analysis/CSV](../../docs/history/wk-runs/wk-20261010T001808Z.md); [active partial record](../../docs/history/wk-runs/wk-20261010T035509Z.md).
