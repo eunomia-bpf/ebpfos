@@ -33,10 +33,7 @@ No SC-owned admission regressions in completed WK 001808.
 | `dummy_clock_read` | Unresolved `local_clock` dependency |
 | `jiffies_read` | External `.data..cacheline_aligned` section |
 
-Unknown update destinations, unknown writes and NULL initialization keep APIC
-open despite its two observed targets being admitted. Closing clock's target
-set still leaves four target dependencies unfinished. APIC NULL definitions
-require initialization before use; they supply no return-zero target.
+Unknown updates/writes and NULL initialization keep APIC open despite two admitted targets. Clock closure retains four unfinished dependencies. APIC NULL requires initialization, not a return-zero target.
 
 Focused source-effect checks preserve **217 store / 587 pointer-value rows**,
 including **126 nonzero native identities**. Unresolved stores: scheduler 19,
@@ -72,4 +69,5 @@ Source checks: `results/sc-integer-address-erasure-20261010.tar.gz`
 Earlier immutable-array specialization and compiler controls: [STATUS.md](STATUS.md),
 `results/sc-private-callback-dependencies-20261009.tar.gz`.
 
-[Full report](../../docs/history/2026-10-10-sc-static-calls-rounds.md#key-escape-priority-before-condensation). [Audit](../../results/docs-cleanup-sc-key-escape-priority-20261010.tar.gz).
+[Full report](../../docs/history/2026-10-10-sc-static-calls-rounds.md#callback-producer-priority-before-condensation). [Audit](../../results/docs-cleanup-sc-callback-producer-priority-20261010.tar.gz).
+[Cleanup CSV](cleanup-sc-callback-producer-priority.csv).
