@@ -16,6 +16,10 @@ address used R7 times the 56-byte cell size and rejected as `R1 unbounded
 memory access` at its first access. Raw verifier and object evidence:
 `results/px3-hard-interrupt-faults-20261010-01/`.
 
+The same register-flow trap recurred in real Linux `inat_get_avx_attribute`. WK `035509` rejected offset 8,160 into its 1,024-byte table while another byte-masked copy carried the source comparison. On 2026-10-10 [3aa53b3a](https://github.com/eunomia-bpf/ebpfos/commit/3aa53b3addc46efd804efef3668fc21c1b3279de), branch splitting, wider comparisons and an argument-buffer word load followed by truncation all retained rejection. Direct source-width loading through that existing buffer admitted the original function independently: 65 emitted / 66 processed instructions versus the rejected 66-instruction baseline. Both direct and freshly prepared source-width trials pass; failed trials stay in the [report and CSV](../../experiments/v-verifier/SCALAR-REGRESSION-20261010.md), raw `results/v-guard-regression-20261010.tar.gz`.
+
+A separate generic source-width control validates three named global bodies and matches 4,096 native/BPF KVM pairs across six output words and valid/error OR/AND branches. It does not execute the original Linux closure. LLVM 18.1.3/BPF v3 uses unchanged verifier rules/limits; focused original admission uses the canonical image, while differential execution uses canonical native Linux separately from the recorded BPF test image #108. Host-only controls cover 4,044 value/effect comparisons at 8/16/32-bit widths, extracted callers, endian field selection and idempotence. Full-image recovery remains WK's measurement. [Actual identities and trial extract](../../experiments/v-verifier/SCALAR-REGRESSION-20261010.csv).
+
 ## Root cause
 
 The source check was present, but the emitted register flow did not carry
@@ -37,9 +41,11 @@ still requires faithful source bounds and values for product compilation.
 
 Keeping the original checked-index program preserves its complete API but retains the observed rejection. A generic compiler repair would need to preserve the original out-of-range behavior while carrying its range through the real address value, at analysis and control effort. A mask is a cheap lossless selector only for this producer's closed fixture domain; applying it to arbitrary Linux inputs would change behavior. Changing stock register analysis or budgets is outside the design. No code-size, runtime-speed or whole-image gain follows from this diagnostic correction.
 
+The fixture's two-bit mask is cheap and lossless only for its four-case producer. The later product repair instead keeps the original source comparisons and all error paths, selecting the existing scalar buffer and loading its 8/16/32-bit field once so comparison and index use the same value. It adds caller packing/ABI and compiler work; the annotation promises only a slot choice, never a bound or pointer authority. Big-endian field selection and extracted caller/declaration consistency require controls. Keeping separate masked copies avoids that ABI change but retains the measured rejection; a general input mask would change Linux behavior. Runtime cost and whole-image recovery are unmeasured. [C++ repair and controls](https://github.com/eunomia-bpf/ebpfos/commit/3aa53b3addc46efd804efef3668fc21c1b3279de), [idiom](../idioms/scalar-entry-extension.md).
+
 ## Decision and rule location
 
-The [fixture](../../experiments/proto/hard-interrupt-faults/README.md) owns its four-case selector. [Design P2/P3/P4](../design.md) owns faithful generic lowering; no product checked-index rule was implemented here.
+The [fixture](../../experiments/proto/hard-interrupt-faults/README.md) owns its four-case selector. The later [scalar-entry idiom](../idioms/scalar-entry-extension.md) owns the generic source-width buffer repair; [scalar_index_arguments.h](../../tools/componentizer/idioms/scalar_index_arguments.h) selects eligible source argument uses and the existing packet pass emits the narrow load. [Design P2/P3/P4](../design.md) owns faithful generic lowering; WK alone measures full-image recovery. This scope does not authorize changing unrelated verifier analyses.
 
 ## Notice it early
 

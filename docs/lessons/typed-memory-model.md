@@ -28,7 +28,11 @@ On 2026-10-10 [5e82142b](https://github.com/eunomia-bpf/ebpfos/commit/5e82142b) 
 
 Published [PX3 fault reads](../../experiments/proto/untrusted-btf-faults/README.md) on a different image measure zero recovery versus native sentinel/flag; [dependent-store controls](../../experiments/proto/fault-conditional-store/README.md) measure 384 missed and 768 extra stores when fault status is guessed. Their constructed private-memory protocols establish neither global argument contracts nor general lifetime safety. The [fault-status lesson](fault-status-store-effects.md) owns the detailed finding; this update integrates published evidence without a new execution.
 
-The 4,216 first-failure candidates are a screening pool from completed WK 001808, not expected admissions, and overlapping blocked closure ranks cannot be added. No option was implemented or authorized by this document.
+The 4,216 first-failure candidates are a screening pool from completed WK 001808, not expected admissions, and overlapping blocked closure ranks cannot be added. The options publication itself implemented and authorized none of them; the later operator decision below is distinct.
+
+On 2026-10-10 [84d7786f](https://github.com/eunomia-bpf/ebpfos/commit/84d7786fcd7a4180c8c558034b4069d5f6130988) records the operator's approval of option (b), one generic, upstreamable typed-pointer-store rule. It checks the destination and stored value, active function's field authority, pointee compatibility, nullability, address space and lifetime wherever references, RCU or transfer are modeled. It changes no budget. Lifetime outside those modeled cases follows preserved Linux discipline and is explicitly not proven in general. [Design decision](../design.md), [memory-model decision and decisive matrix](../idioms/memory-model.md), [AGENTS.md](../../AGENTS.md).
+
+[6f6937df](https://github.com/eunomia-bpf/ebpfos/commit/6f6937df5c69c455406fe35261b306aee3635145) removes the stale hold and starts preparing that control. At this review's source `83dbaf1f`, the matrix is still explicitly unexecuted: approval is no safe-store admission, whole-image gain or implemented-rule proof. The removed destination-only candidate remains unsafe evidence rather than the approved implementation. [Frozen decision](https://github.com/eunomia-bpf/ebpfos/blob/83dbaf1f/docs/idioms/memory-model.md).
 
 ## Root cause
 
@@ -38,17 +42,19 @@ Inference: local pattern coverage was growing around the same provenance and wri
 
 More narrow rules are practical for closed fixtures but increase effort and exclusions without necessarily preserving general Linux sharing. Broadly trusted memory is convenient and unsound without type, extent, lifetime and exact source writes. A coherent typed-object model with a small stock KVM control clarifies feasibility before compiler rollout; it fits P3/P4 and avoids copies, but acceptance and performance remain open.
 
-The later options make the design conflict explicit. Generic contracts using existing stock pointer/reference rules are compatible with P3, but their whole-kernel reach is unknown. A value-aware, lifetime-aware pointer-store verifier extension could preserve Linux addresses/layouts and plain accesses, but changes P3's unchanged-verifier requirement and needs a design decision before implementation. Arena-style confinement alone does not protect field values/lifetime and changes storage/addressing assumptions. BPF-allocated objects/kptr slots enforce particular reference transfers but change allocation/layout operations and do not type every ordinary pointer field. Each costs substantial compiler/safety work; all runtime and verification costs and admission fractions remain unmeasured. The proposed decisive negative/positive KVM matrix is explicitly unexecuted.
+The options make the design conflict explicit. Generic contracts using existing stock pointer/reference rules preserve the earlier unchanged-verifier requirement, but their whole-kernel reach is unknown. The approved value-aware, lifetime-aware extension aims to preserve Linux addresses/layouts and plain accesses without extra instructions for ordinary accesses; verification and resource-operation costs remain unmeasured. Arena confinement alone protects neither field values nor lifetime and changes storage/addressing assumptions. BPF-allocated objects/kptr slots enforce particular reference transfers but change allocation/layout operations and do not type every ordinary pointer field. Each costs substantial compiler/safety work; all admission fractions remain unmeasured. The positive/negative KVM matrix is still required, and any wrong-value or expired-reference admission defeats the chosen option. [Options and control](../idioms/memory-model.md).
 
 ## Decision and rule location
 
 [Implementation lane rules and U memory-model task](../implementation.md) require the half-page rule and stock control; [design function/type authority](../design.md) remains the required property.
 
-The [idiom options](../idioms/memory-model.md) are a recommendation for a future design decision, not a change to [Design P3](../design.md) or permission to extend the verifier. The unsafe destination-only candidate remains removed. Current work must retain the stock safety invariant in [AGENTS.md](../../AGENTS.md).
+The operator's [decision and required control](../idioms/memory-model.md) now select option (b); [Design P3 and Verification](../design.md) and [AGENTS.md](../../AGENTS.md) contain the single approved exception. The unsafe destination-only candidate remains removed. Other verifier analyses, budgets and private engines remain outside authorization. The decisive matrix must independently validate real global contracts and reject wrong values, incompatible pointees, unrelated authority and expired references before landing or rollout; successful valid execution and WK coverage remain separate evidence.
 
 ## Notice it early
 
 When another contract repeats the same bounds/provenance shape, compare the actual stock pointer kind against the intended kernel object model. Do not count a prepared fixture as execution.
+
+Check both sides of each pointer store, including the current writer and the modeled lifetime after transfer or RCU exit. A destination-only success cannot discharge value safety; a compatible pointee cannot discharge an unmodeled lifetime. The [decisive matrix](../idioms/memory-model.md) keeps those obligations separate from approval and from valid-case execution.
 
 ## Related lessons
 
