@@ -1,59 +1,38 @@
-# v-pointer-joins-20261009.tar.gz
+# Typed local pointer joins and incoming copies: historical evidence
 
-Recorded 2026-10-10 from `results/v-pointer-joins-20261009.tar.gz`. Run date 2026-10-09 (name); lane V; stored allocation 12,808,192 bytes.
+Raw: `results/v-pointer-joins-20261009.tar.gz`. Original key data: [v-pointer-joins-20261009.tar.gz.001.csv](v-pointer-joins-20261009.tar.gz.001.csv), [v-pointer-joins-20261009.tar.gz.002.csv](v-pointer-joins-20261009.tar.gz.002.csv), [v-pointer-joins-20261009.tar.gz.003.csv](v-pointer-joins-20261009.tar.gz.003.csv), [v-pointer-joins-20261009.tar.gz.004.csv](v-pointer-joins-20261009.tar.gz.004.csv), [v-pointer-joins-20261009.tar.gz.005.csv](v-pointer-joins-20261009.tar.gz.005.csv).
+[Source/schema extract](v-pointer-joins-20261009.tar.gz.schema.csv) preserves both copies of all four original tables,
+actual saved writers/consumers, small saved JSON and the previous analysis's
+technical observations. This review ran no compiler, verifier or guest.
 
-The existing committed analysis describes the experiment and its inputs:
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Typed local pointer joins and incoming copies | No per-rule Linux gain measured; final v_local_read_slots control admitted | Final separate KVM native/BPF comparison matches; failed initial and old-type-pass baseline retained |
 
-From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
+## Current result and open problems
 
-> Local-slot raw: `results/v-pointer-joins-20261009.tar.gz` (whole-image comparison,
-> core input/lowering, slot and incoming-copy tests, exact compiler sources/binaries,
-> separate KVM logs/comparison and baseline rejection). Types built from clean
-> `da5d495e` plus this rule; other stages frozen from WK `181325`. Image #108 is
-> referenced in place. The initial control lacked assignment-marker support and
-> rejected; only the final comparison executed 4,096 pairs. WK's active compiler
-> includes regression repairs `a03e02b1`/`480d7d97`; their admission recovery is pending.
+The saved whole-source comparison adds checked read graphs and one writer extent for vms_complete_munmap_vmas; both selected core versions compile, with no fresh core stock load. Prior WK named rows retain nullable-pointer refusals, unchecked linked-type failures and assembly/call barriers, not new admissions. Initial assignment-marker recognition was missing and the BPF control rejected; the final control admits and completes its comparison. An old type plugin on the final control still rejects nullable memory. Local-slot and incoming-copy exclusion tests are host diagnostics, including partial/outside/dynamic/untyped, owned/RCU/const and atomic constraints. Actual compiler base da5d495e, frozen other stages WK 181325, LLVM 18.1.3 and separate historical Image #108 (SHA 7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b) remain distinct from current canonical WK. [V history](../2026-10-10-v-verifier-rounds.md) retains the original repair narrative; this review makes no kernel/verifier change or execution claim.
 
-Recorded command/input/tool observations:
+Saved final case values: [v-pointer-joins-20261009.tar.gz.cases-native.csv](v-pointer-joins-20261009.tar.gz.cases-native.csv), [v-pointer-joins-20261009.tar.gz.cases-bpf.csv](v-pointer-joins-20261009.tar.gz.cases-bpf.csv). Source/compiler identities, commands and failed attempts remain in CSV.
+Host replay, source inventories and artifact/ELF classifications are build
+diagnostics, with no boot/BusyBox or concurrency proof. Original large lists
+retain their selected counts/distributions; repeated log lines retain
+occurrence/first-last information rather than full repetition order.
 
-- `v-pointer-joins-20261009/differential-baseline-command.log`: Traceback (most recent call last):
-- `v-pointer-joins-20261009/differential-baseline-command.log`: File "/workspaces/repository/experiments/v-verifier/run-scalar-differential.py", line 331, in <module>
-- `v-pointer-joins-20261009/differential-baseline-command.log`: main()
+## Table meaning
 
-Observed results (source statements, including failed attempts):
+The ownership declarations and decimal expected IDs match historical
+`e3a8a9736` and `1f8543dc9`: owned pointer/count declarations and `zero owner
+field` are distinct directives; IDs belong to the historical fixture image.
+The other two tables already have explicit distinct named headers. Their
+saved C++ writer and image-ID consumer confirm recipe/opcode/encoding,
+operation, descriptor, service and ABI fields. Recipe proof/hash labels
+record historical catalog data; they establish no new proof, admission or
+current-image identity. Exact fixture-table comparison also matches
+`1f8543dc9`. The removed migration route is not restored.
 
-- `v-pointer-joins-20261009/differential-baseline-command.log`: RuntimeError: bpf KVM did not complete; see raw serial
-- `v-pointer-joins-20261009/wk-relevant-rows.json`: [2].failed_subprogram=refcount_inc.3570
-- `v-pointer-joins-20261009/incoming-copy-regressions/check.log`: unbounded 0 0
-- `v-pointer-joins-20261009/differential-final/bpf-argument-types.log`: {"call_parameters":21,"container_relations":0,"field_accesses":4,"fixed_memory_equalities":0,"forward_enums":0,"global_storage_roots":0,"import_prototypes":0,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_exchanges":0,"pointer_values":6,"prototypes":0,"read_chain_loads":10,"same_object_pointer_differences":0,"unused_pointer_operands":0,"user_address_copies":0}
-- `v-pointer-joins-20261009/differential-final/bpf-kvm.log`: ADMITTED btf=13 functions=5 globals=24 instructions=93
-- `v-pointer-joins-20261009.tar.gz:artifact-counts`: member_bytes=37898143
-- `v-pointer-joins-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=5
-- `v-pointer-joins-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=25
+## Retention
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 1,366 regular files and read 123 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- v-pointer-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-pointer-joins-20261009/baseline-source/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-pointer-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [v-pointer-joins-20261009.tar.gz.001.csv](v-pointer-joins-20261009.tar.gz.001.csv), [v-pointer-joins-20261009.tar.gz.002.csv](v-pointer-joins-20261009.tar.gz.002.csv), [v-pointer-joins-20261009.tar.gz.003.csv](v-pointer-joins-20261009.tar.gz.003.csv), [v-pointer-joins-20261009.tar.gz.004.csv](v-pointer-joins-20261009.tar.gz.004.csv), [v-pointer-joins-20261009.tar.gz.005.csv](v-pointer-joins-20261009.tar.gz.005.csv).
+All four unnamed table-schema holds are resolved; the two explicit-header tables also retain source evidence. Raw remains until this analysis
+and every companion CSV are pushed. Earlier positional observations remain
+alongside the named recovery.
