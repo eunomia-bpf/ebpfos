@@ -1,0 +1,23 @@
+scope,path,metric,value,unit
+removed after push,results/wk-20261010T152947Z/units,files,2069,files
+removed after push,results/wk-20261010T152947Z/units,bytes,185787067,bytes
+removed after push,results/wk-20261010T152947Z/objects,files,2070,files
+removed after push,results/wk-20261010T152947Z/objects,bytes,80939171,bytes
+removed after push,.build/wk-whole-kernel/20261010T152947Z,files,222,files
+removed after push,.build/wk-whole-kernel/20261010T152947Z,bytes,260674688,bytes
+removed after push,.build/wk-whole-kernel/freeze-prepared-132432,files,10,files
+removed after push,.build/wk-whole-kernel/freeze-prepared-132432,bytes,299514396,bytes
+retained byte-identical bundle,results/wk-20261010T152947Z/compile.zip,files,18603,files
+retained byte-identical bundle,results/wk-20261010T152947Z/compile.zip,payload_bytes,7325415,payload_bytes
+retained byte-identical bundle,results/wk-20261010T152947Z/compile.zip,bytes,9365293,bytes
+retained byte-identical bundle,results/wk-20261010T152947Z/rows.zip,files,3342,files
+retained byte-identical bundle,results/wk-20261010T152947Z/rows.zip,payload_bytes,844527,payload_bytes
+retained byte-identical bundle,results/wk-20261010T152947Z/rows.zip,bytes,1176529,bytes
+retained byte-identical bundle,results/wk-20261010T152947Z/extraction.zip,files,98,files
+retained byte-identical bundle,results/wk-20261010T152947Z/extraction.zip,payload_bytes,5363,payload_bytes
+retained byte-identical bundle,results/wk-20261010T152947Z/extraction.zip,bytes,14543,bytes
+cleanup observation,prepared-freeze-control/cleanup.json.gz,partial_rows,3342,record
+cleanup observation,prepared-freeze-control/cleanup.json.gz,partial_emitting,2068,record
+cleanup observation,prepared-freeze-control/cleanup.json.gz,completed_raw,"[""wk-20261010T110731Z"", ""wk-20261010T132432Z""]",record
+cleanup observation,prepared-freeze-control/cleanup.json.gz,active_pid,1002526,record
+cleanup observation,prepared-freeze-control/cleanup.json.gz,active_payload_retained,true,record
