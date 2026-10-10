@@ -16,7 +16,7 @@ The exposed clock property alone did not improve the measured path. The control 
 
 ## Options and trade-offs
 
-WK leaves its stock transport unchanged. A higher clock is cheap to configure but cannot support a speedup claim from this result. Alternative transports require actual image support and byte-complete measurement; changing the canonical image would also change the comparison cohort. This control ran no BPF entry or verifier load and does not measure a single-rule whole-image rerun. That timing still comes from the queued replay and its compilation, preparation, stock-load and audit phases.
+This clock control left the stock transport unchanged. A later [completed-record compression control](result-transport-compression.md) reduced serial payload bytes without changing the UART clock; its scoped result does not replace whole-rerun timing. A higher clock is cheap to configure but cannot support a speedup claim from this result. Alternative transports require actual image support and byte-complete measurement; changing the canonical image would also change the comparison cohort. This control ran no BPF entry or verifier load and does not measure a single-rule whole-image rerun. That timing still comes from the queued replay and its compilation, preparation, stock-load and audit phases.
 
 Keeping the measured transport avoids an unsupported optimization; changing
 routes or image features adds setup effort and needs another actual comparison.
