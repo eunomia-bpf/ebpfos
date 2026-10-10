@@ -34,6 +34,8 @@ The 2026-10-10 [6e34a786](https://github.com/eunomia-bpf/ebpfos/commit/6e34a786)
 
 ## Notice it early
 
+The 2026-10-10 [f1de5a65](https://github.com/eunomia-bpf/ebpfos/commit/f1de5a65) prepared-load control, [analysis/CSV](../history/wk-runs/wk-20261010T035509Z-ready-preparation-reuse.md), restores 8,604 selected complete load objects in 257.022220 seconds with six workers and zero compiler/stock loads. Its 22.150967-second byte audit is separate. Selection hashing excludes incompletely written gzip before timing; actual loaded callees/prototypes/data match. Source graph labels (2,783 closed leaves, 447 closed roots, 5,374 open graphs) differ from actual linking routes (702 reused source links, 8,604 drivers, 7,902 direct driver codegen results). ELF externs can require a link even for a source leaf. This is unchanged preparation of a selected subset, not full-inventory admission, closure completion or changed-rule latency. Raw: `results/wk-20261010T035509Z/ready-preparation-reuse/`; the existing analysis retains timing exclusions and publication-before-cleanup.
+
 Change a pass, callee, image or log protocol independently and confirm only valid unchanged evidence is reused. Missing/killed outputs stay missing until measured.
 
 ## Related lessons

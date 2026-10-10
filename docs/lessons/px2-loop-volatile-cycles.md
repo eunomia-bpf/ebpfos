@@ -85,6 +85,8 @@ the same instruction.
 
 ## Related lessons
 
+The later [shared remainder control](px2-loop-volatile-remainder-cycles.md) changes helper placement with its own timing cohort. Source call counts, actual hardware cycles and proof costs remain separately measured; its no-remainder slowdown prevents assigning all timing to fewer helper calls.
+
 [Group proof/text costs](px2-loop-volatile-group-outlining.md),
 [performance attribution](performance-attribution.md),
 [native tail calls](px2-native-tailcall-comparison.md),

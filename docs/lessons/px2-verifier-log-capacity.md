@@ -94,4 +94,6 @@ Record load errno and log capacity; distinguish buffer exhaustion from verifier 
 
 ## Related lessons
 
+The 2026-10-10 [guarded subtraction summary](guarded-subtraction-loops.md) keeps its independent body admission separate from the saturated execution-wrapper log. [Wrong saved-attempt selection](postprocessing-wrong-saved-attempt.md) owns the later host parser error; a saved-log selection fix changes no verifier outcome.
+
 [global verification attribution](global-verification-attribution.md), [guest output attribution](guest-output-attribution.md).
