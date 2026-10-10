@@ -1,5 +1,11 @@
 # A zero XSAVE mask still needs aligned header memory
 
+An empty requested-state mask does not make a machine instruction effect-free. Removing a save because its successful destination bytes do not change can lose alignment checks, header accesses and faults. The [native XSAVE analysis](../../experiments/proto/xsave-fault-memory/analysis.md) separates those effects from selected payload writes.
+
+## What happened
+
+On 2026-10-10, GCC 13.3 first failed to build because `vmalloc_to_page` lacked its declaring header; that attempt ran no guest. The repaired probe used QEMU 8.2.2 and native Linux 7.1.8-b809cfaaf37b-dirty #63 in four-vCPU AMD/KVM. Both attempts and their actual commands remain in the [analysis and CSV](../../experiments/proto/xsave-fault-memory/analysis.md).
+
 The [native XSAVE64 prototype](../../experiments/proto/xsave-fault-memory/README.md)
 ran 640 calls in one four-vCPU KVM guest, including 320 hard timers. Its
 README analyzes `results/px3-xsave-fault-memory-20261010-02/`; adjacent
@@ -35,3 +41,23 @@ control/context snapshots survived; other FPU contents were not measured.
 The A5-filled diagnostic images were never restored. Preserve instruction
 memory effects and the source FPU protocol under [design.md](../design.md).
 No compiler pass, verifier rule, BPF admission or boot handoff was tested.
+
+## Root cause
+
+The mistaken abstraction equates no selected payload with no memory or exception effect. The [zero-mask controls](../../experiments/proto/xsave-fault-memory/analysis.md) show unchanged bytes on success alongside faults for unmapped or misaligned destinations. Faulting canary preservation remains a bounded observation, not an all-or-nothing save contract.
+
+## Options and trade-offs
+
+Dropping zero-mask operations is cheap but loses measured Linux machine effects. Replacing faults with success or assuming all faults roll back would invent behavior. Preserving the actual instruction, header/alignment inputs, recovery outputs and FPU ownership fits [Design P2/P4](../design.md#required-properties), with machine-lifting and negative-control effort. A native helper would depart from the compiled architecture. No stock admission, JIT cost or whole-kernel performance follows from this native fixture, whose windows include snapshots and clocks.
+
+## Decision and rule location
+
+No lowering was introduced. [Design Architecture](../design.md#architecture) owns instruction fidelity; the [producer](../../experiments/proto/xsave-fault-memory/analysis.md) retains the controlled timer's limited FPU scope rather than defining a generic interrupt API.
+
+## Notice it early
+
+Test zero masks with mapped, misaligned and unmapped headers, compare full destination canaries, and retain exception registers separately from write counts. A saved image must satisfy restore obligations before it is ever used for XRSTOR. The [647-row CSV](../../experiments/proto/xsave-fault-memory/measurements.csv) also retains the initial host failure.
+
+## Related lessons
+
+[Restore header and MXCSR](xrstor-selection-keeps-header-and-mxcsr-obligations.md), [restore mapping](xrstor-absent-state-does-not-shorten-mapped-footprint.md), [direct page-lookup header](vmalloc-page-lookup-needs-mm-header.md), [machine effects](machine-flags-and-atomicity.md).
