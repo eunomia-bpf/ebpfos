@@ -1,11 +1,11 @@
-# Registration and unregistration share an unresolved host callback flow
+# Registration preparation is superseded by completed source controls
 
-Recorded from `results/sc-registration-pairs-20261010/`. A retained C++ LLVM probe lazily reads IR/BTF input paths from its two arguments, materializes selected trace/perf registration bodies and queries tracepoint calls. Its saved invocation and compiler/input identities are absent; an empty build log supplies no invented successful command or source identity. Frozen initial pass/header/test sources and paired fixture remain preparation inputs.
+Recorded from `results/sc-registration-pairs-20261010/`, a retained preparation snapshot of a C++ LLVM selected-body probe. The [call/field observations](sc-registration-pairs-20261010.call-flows.csv) preserve registration and unregistration calls, source field/argument roots, initializer objects and broad probe candidates with explicit `memory_flow` uncertainty. This snapshot did not retain complete invocation/compiler identities; an empty build log remains no invented successful command.
 
-The [call and field observations](sc-registration-pairs-20261010.call-flows.csv) preserve register-priority and unregister calls, their source field, argument root, initializer-object inventory and possible probe targets. The archived writer establishes BTF type ID and byte-offset units. Register and unregister see the same broad candidate flow and explicit `memory_flow` uncertainty. Candidate counts describe host analysis, not executed registrations or a closed callback set.
+The [completed archive analysis](sc-registration-pairs-20261010.tar.gz.md) and [source-pair extract](sc-registration-pairs-20261010.tar.gz.source-pairs.csv) resolve the earlier pending-controls hold. Final descriptor/probe projection preserves paired initializer values, caller uncertainty and unknown stores; the [control summary](sc-registration-pairs-20261010.tar.gz.control-summary.csv) separates completed host controls from no KVM or new image round.
 
-Current assessment: this active SC snapshot shows the unresolved pairing question; no terminal pairing assessment is yet published. Raw remains held pending completed controls and producer analysis. There is no stock load, KVM callback behavior, runtime update/reclamation protocol, closure-complete result or WK gain.
+Current assessment: the snapshot remains an earlier host query, not another completed experiment. Known initializer pairs are not closed callback sets, executed registrations, stock admission, safe runtime replacement or WK gains. Completed later source controls supply its assessment without rewriting its missing original invocation.
 
-Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
 
-Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
