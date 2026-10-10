@@ -167,6 +167,7 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Verification model
 
+- [A generic safety comparison lacked a stated property](lessons/safety-label-without-property-scope.md) — Calling one OS mechanism safer does not say whether the claim concerns memory access, policy-output validation, permissions, lifetime or complete filesystem correctness.
 - [A loaded value could not replace the source fault status](lessons/fault-status-store-effects.md) — Valid zero and sentinel values defeated guessed success predicates while explicit status preserved the bounded store protocol.
 - [A 32-bit check bounded a different index copy](lessons/truncated-index-check-copy.md) — The checked copy retained its bound while the actual address register rejected, and a fixture selector was no generic compiler fix.
 - [Recoverable kernel loads returned through hard-interrupt entry state](lessons/hard-interrupt-load-fixup.md) — Real hard-timer faults restored measured entry boundaries while retaining different native, typed-read and helper fault contracts.
@@ -376,6 +377,7 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Measurement
 
+- [The mechanism defined its own successful workload class](lessons/mechanism-defined-success-domain.md) — A design cannot demonstrate useful coverage by defining eligible workloads as exactly those its mechanism can express.
 - [BPF-lowered IR was not a native differential oracle](lessons/bpf-specific-ir-native-retarget.md) — A failed x86 retargeting attempt left the independent oracle to the original control bitcode in a separate native guest.
 
 - [An unavailable comparison was treated as an overhead result](lessons/missing-comparison-as-performance-evidence.md) — Failure to construct a feature-equivalent comparison leaves a measurement incomplete.
@@ -582,6 +584,7 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Infrastructure
 
+- [A completed workload emitted the final semantic row twice](lessons/duplicate-semantic-row-emission.md) — A runner can execute the intended workload and still produce invalid evidence by emitting one semantic observation twice.
 - [Whole-image cleanup lacked publication of its analysis and CSV](lessons/raw-retention-before-data-publication.md) — Required explicit-path data publication now precedes raw deletion; publication failure retains the payloads.
 - [Success markers hid a failed QEMU process](lessons/qemu-exit-ignored-after-success-markers.md) — A guest can print passing stage markers before the VM process fails.
 - [Some compiler result tables have no header row](lessons/headerless-result-tables.md) — Positional retention repaired dropped first records while marking information that duplicate inferred keys could not recover.

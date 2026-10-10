@@ -102,12 +102,14 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-02:** [Tests inside a container required another container service](../lessons/nested-test-service-dependencies.md) — Docker-socket test dependency remains unclosed in the historical row.
 - **07-02:** [Fixing the Dockerfile path would have broken its build context](../lessons/dockerfile-path-versus-build-context.md) — Dockerfile selection repaired while retaining repository build inputs.
 - **07-02:** [Passing application tests left a container behind](../lessons/successful-tests-with-incomplete-cleanup.md) — Recorded container removed; upstream cleanup cause remains undiagnosed.
+- **07-09:** [The mechanism defined its own successful workload class](../lessons/mechanism-defined-success-domain.md) — Historical framing repaired; general source closure and behavior remain open.
 - **07-10:** [Writing refinement silently narrowed the research goal](../lessons/silent-goal-narrowing.md) — Historical framing corrected; full compiler and runtime obligations remain open.
 - **07-10:** [Citations remained undefined without a bibliography command](../lessons/missing-bibliography-command.md) — Bibliography integration repaired; rendering remained separate from citation verification.
 - **07-10:** [Undefined design shorthand obscured the actual behavior](../lessons/undefined-design-shorthand-obscured-behavior.md) — Historical terminology corrected; clarity remains an ongoing documentation obligation.
 - **07-10:** [Run workflow displaced the implementation description](../lessons/implementation-description-replaced-by-run-workflow.md) — Historical descriptions repaired; compiled implementation completeness remains open.
 - **07-10:** [Bibliography metadata disagreed with the primary sources](../lessons/bibliography-metadata-versus-primary-source.md) — Historical active citations corrected; no new external verification claimed.
 - **07-12:** [The described action set exceeded the implemented ABI](../lessons/design-action-set-outran-implemented-abi.md) — Historical claims corrected; hook retired. Full source behavior remains open.
+- **07-12:** [A generic safety comparison lacked a stated property](../lessons/safety-label-without-property-scope.md) — Historical wording narrowed; complete compiled-kernel safety and behavior remain open.
 - **07-13:** [A Make dry-run executed recursive recipes](../lessons/recursive-make-dry-run.md) — Dry-run execution behavior recorded; the diagnostic supplied no guest result.
 - **07-13:** [Selected children worked while their directory root failed](../lessons/selected-directory-final-operation-gap.md) — Final-directory operations repaired in the retired selection prototype.
 - **07-14:** [Aggregate operation latency included sample output](../lessons/sample-output-inside-operation-timer.md) — Both historical runners repaired aggregate latency; broad performance remained unproven.
@@ -161,6 +163,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-28:** [The worker I/O probe ran before nginx started](../lessons/worker-probe-before-worker-start.md) — Worker probe moved after actual process/readiness prerequisites.
 - **07-28:** [The negative load oracle expected the wrong verifier errno](../lessons/negative-verifier-test-wrong-errno.md) — Historical load errno oracle corrected; no universal stock errno claim.
 - **07-28:** [Public suite lists disagreed with executable evidence levels](../lessons/suite-registry-versus-executed-workloads.md) — Suite and public status consolidated; aggregate names supply no formal-result credit.
+- **07-28:** [A completed workload emitted the final semantic row twice](../lessons/duplicate-semantic-row-emission.md) — Fixed in the recorded evidence producer; exact duplicate branch was not documented.
 - **07-29:** [Root reads did not test ConfigMap’s permission behavior](../lessons/configmap-consumer-credentials.md) — Fixed in the recorded scope.
 - **07-29:** [The oracle parser required a JUnit attribute pytest did not emit](../lessons/optional-junit-file-attribute.md) — Fixed in the recorded scope.
 - **07-29:** [Readdir policy invocations exceeded the names returned](../lessons/readdir-candidate-retries.md) — Fixed in the recorded scope.
