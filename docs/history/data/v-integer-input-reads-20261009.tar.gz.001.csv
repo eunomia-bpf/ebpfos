@@ -6604,3 +6604,5 @@ v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_k
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1079].lowering_status,not_lowered
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1080].function,ww_mutex_trylock
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1080].lowering_status,not_lowered
+v-integer-input-reads-20261009.tar.gz,0,retention,freed_allocated_bytes,14835712
+v-integer-input-reads-20261009.tar.gz,0,retention,deleted_after_pushed_commit,4ed635675add2aff02d6ab6708458df602c02af3

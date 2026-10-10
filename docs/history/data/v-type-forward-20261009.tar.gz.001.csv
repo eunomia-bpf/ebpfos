@@ -5982,3 +5982,5 @@ v-type-forward-20261009/compiler-source/componentizer/whole_kernel/koperation-in
 v-type-forward-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2220].function,trie_update_elem
 v-type-forward-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2220].lowering_status,not_lowered
 v-type-forward-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2221].function,trie_update_elem
+v-type-forward-20261009.tar.gz,0,retention,freed_allocated_bytes,20643840
+v-type-forward-20261009.tar.gz,0,retention,deleted_after_pushed_commit,4ed635675add2aff02d6ab6708458df602c02af3
