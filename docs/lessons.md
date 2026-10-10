@@ -792,7 +792,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Native history effects depended on the complete batch call structure](lessons/px2-direct-history-batch-context.md) — Making the measured call direct left surrounding control flow and addresses as timing variables.
 - [A corrupted entry-kind spill hid which invocation failed](lessons/entry-kind-spill-accounting.md) — Nested private-frame aliasing moved outer calls into the timer bucket and made a zero task-error counter misleading.
 - [One emitted static callee still incurred proof work at each call site](lessons/px2-repeated-loop-proof-work.md) — Equal static and global code sizes concealed sharply different repeated loop-analysis work.
-- [A passing matrix could omit planned cases](lessons/passing-matrix-with-missing-cases.md) — A runner can report that all emitted cases passed while never emitting important cases from the intended workload.
+- [A passing matrix could omit planned cases](lessons/passing-matrix-with-missing-cases.md) — Passing emitted rows omitted required operations, including the exact September BusyBox echo milestone; host fixture repair supplies no guest success.
 - [Module-wide packet counts did not describe one function's stack](lessons/module-packet-count-versus-frame.md) — Fifteen sites across nine functions did not predict reusable storage or compilation of the selected root.
 - [Value-preserving barrier scratch can still cause cache-line contention](lessons/locked-barrier-scratch-false-sharing.md) — Shared and adjacent locked scratch words had much larger concurrent costs than separated words despite unchanged values.
 - [Short native batches retained effects of prior target history](lessons/px2-native-call-history.md) — Fixed code and storage still had short-batch timing differences after other call targets.
@@ -854,7 +854,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Interrupted or interleaved serial output changed verdict accounting](lessons/guest-output-attribution.md) — Missing records and printk fragments were not compiler rejections.
 - [A booted diagnostic guest had no serial console](lessons/guest-serial-console-configuration.md) — Check the actual diagnostic image’s serial console before classifying missing output.
 - [Quoted guest initialization suppressed the requested setup](lessons/guest-setup-heredoc.md) — Host setup commands remained unexpanded in the guest script.
-- [Startup invoked cat before BusyBox installed its applet links](lessons/guest-applet-installation-order.md) — Minimal guest tools must exist at the startup stage that uses them.
+- [Startup invoked cat before BusyBox installed its applet links](lessons/guest-applet-installation-order.md) — September direct-dispatch versus PATH requirements precede the later startup-order failure; actual invocation and command availability determine the fixture inputs.
 - [One BusyBox load command ran failed module initialization twice](lessons/busybox-insmod-retries-failed-module-init.md) — One load command produced two real initializations and their effects after the initializer returned an error.
 - [A runtime query used the admission descriptor](lessons/diagnostic-file-descriptor-role.md) — A valid fd did not support the control device’s counter operation.
 - [Verifier log endpoints](lessons/verifier-log-endpoints.md) — A final printed store is not a proved missing exit or an identified denial branch.
