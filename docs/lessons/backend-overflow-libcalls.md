@@ -5,7 +5,7 @@ An operation that fits in a source integer can require wider arithmetic during b
 ## What happened
 
 On 2026-10-10 [779078b2](https://github.com/eunomia-bpf/ebpfos/commit/779078b2),
-Inlining the bound `tnum_mul` call removed the first aggregate-return failure
+inlining the bound `tnum_mul` call removed the first aggregate-return failure
 in `adjust_scalar_min_max_vals`, but LLVM 18 BPF still synthesized four
 unsupported `__multi3` calls from `llvm.smul.with.overflow.i64` during code
 generation. An earlier pass scanning explicit wide IR operations could not
@@ -64,4 +64,4 @@ Inspect both pre-codegen IR and emitted backend diagnostics. Include sign minima
 
 ## Related lessons
 
-[Public aggregate calls](public-aggregate-call-binding.md), [native BPF call ABI](bpf-call-abi.md), [selected table addresses](selected-constant-table-addresses.md), [constant-storage address chains](constant-storage-address-chains.md), [source identity versus BTF encoding](btf-source-name-attribution.md).
+[Public aggregate calls](public-aggregate-call-binding.md), [native BPF call ABI](bpf-call-abi.md), [selected table addresses](selected-constant-table-addresses.md), [constant-storage address chains](constant-storage-address-chains.md), [global verification attribution](global-verification-attribution.md).

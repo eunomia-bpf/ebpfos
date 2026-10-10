@@ -23,3 +23,7 @@ Leaving the cycle unknown is safe but misses valid source descriptions. Assuming
 ## Notice it early
 
 Inspect a PHI's known entry anchor and unresolved backedge together. Test unknown/conflicting edges, NULL values versus NULL load addresses, narrowed casts and atomics. Count recovered reads separately from actual stock admissions.
+
+## Related lessons
+
+[Debug type recovery](debug-type-recovery.md), [value flow versus control dependence](value-flow-versus-control-dependence.md), [loaded pointer provenance](loaded-pointer-is-scalar.md), [typed-memory model](typed-memory-model.md).
