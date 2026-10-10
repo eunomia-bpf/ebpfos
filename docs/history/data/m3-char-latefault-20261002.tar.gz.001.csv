@@ -1,0 +1,532 @@
+member,line_in_preview,record,key,value
+m3-char-latefault-20261002/native-only/qemu-exit-code.txt,1,observation,text,1
+m3-char-latefault-20261002/native-only/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00216-g4f7c21d9b5fb (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #69 SMP PREEMPT_DYNAMIC Fri Oct  2 04:20:15 UTC 2026"
+m3-char-latefault-20261002/native-only/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-char-latefault-20261002/native-only/guest.log,16,field,console,ttyS0
+m3-char-latefault-20261002/native-only/guest.log,16,field,init,/init
+m3-char-latefault-20261002/native-only/guest.log,16,field,panic,-1
+m3-char-latefault-20261002/native-only/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-char-latefault-20261002/native-only/guest.log,74,observation,text,[    0.002413] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-char-latefault-20261002/native-only/guest.log,210,observation,text,[    0.028300] Kernel command line: console=ttyS0 init=/init panic=-1
+m3-char-latefault-20261002/native-only/guest.log,210,field,console,ttyS0
+m3-char-latefault-20261002/native-only/guest.log,210,field,init,/init
+m3-char-latefault-20261002/native-only/guest.log,210,field,panic,-1
+m3-char-latefault-20261002/native-only/guest.log,214,observation,text,[    0.028341] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+m3-char-latefault-20261002/native-only/guest.log,228,observation,text,"[    0.033892] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+m3-char-latefault-20261002/native-only/guest.log,228,field,HWalign,"64,"
+m3-char-latefault-20261002/native-only/guest.log,228,field,Order,"0-3,"
+m3-char-latefault-20261002/native-only/guest.log,228,field,MinObjects,"0,"
+m3-char-latefault-20261002/native-only/guest.log,228,field,CPUs,"4,"
+m3-char-latefault-20261002/native-only/guest.log,228,field,Nodes,1
+m3-char-latefault-20261002/native-only/guest.log,236,observation,text,[    0.035011] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+m3-char-latefault-20261002/native-only/guest.log,236,field,NR_CPUS,64
+m3-char-latefault-20261002/native-only/guest.log,236,field,nr_cpu_ids,4.
+m3-char-latefault-20261002/native-only/guest.log,244,observation,text,"[    0.035015] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m3-char-latefault-20261002/native-only/guest.log,244,field,rcu_fanout_leaf,"16,"
+m3-char-latefault-20261002/native-only/guest.log,244,field,nr_cpu_ids,4
+m3-char-latefault-20261002/native-only/guest.log,246,observation,text,[    0.035032] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m3-char-latefault-20261002/native-only/guest.log,246,field,rcu_task_cb_adjust,1
+m3-char-latefault-20261002/native-only/guest.log,246,field,rcu_task_cpu_ids,4.
+m3-char-latefault-20261002/native-only/guest.log,274,observation,text,[    0.446294] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m3-char-latefault-20261002/native-only/guest.log,274,field,vector,0x30
+m3-char-latefault-20261002/native-only/guest.log,274,field,apic1,0
+m3-char-latefault-20261002/native-only/guest.log,274,field,pin1,2
+m3-char-latefault-20261002/native-only/guest.log,274,field,apic2,-1
+m3-char-latefault-20261002/native-only/guest.log,274,field,pin2,-1
+m3-char-latefault-20261002/native-only/guest.log,278,observation,text,[    0.454316] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+m3-char-latefault-20261002/native-only/guest.log,278,field,lpj,2200000)
+m3-char-latefault-20261002/native-only/guest.log,378,observation,text,[    0.553351] audit: type=2000 audit(1790918174.780:1): state=initialized audit_enabled=0 res=1
+m3-char-latefault-20261002/native-only/guest.log,378,field,type,2000
+m3-char-latefault-20261002/native-only/guest.log,378,field,state,initialized
+m3-char-latefault-20261002/native-only/guest.log,378,field,audit_enabled,0
+m3-char-latefault-20261002/native-only/guest.log,378,field,res,1
+m3-char-latefault-20261002/native-only/guest.log,416,observation,text,"[    0.593422] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+m3-char-latefault-20261002/native-only/guest.log,416,field,pci,"nocrs"""
+m3-char-latefault-20261002/native-only/guest.log,530,observation,text,[    0.674346] NetLabel:  domain hash size = 128
+m3-char-latefault-20261002/native-only/guest.log,532,observation,text,[    0.675325] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+m3-char-latefault-20261002/native-only/guest.log,546,observation,text,"[    0.899311] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+m3-char-latefault-20261002/native-only/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+m3-char-latefault-20261002/native-only/guest.log,616,observation,text,[    1.036358] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+m3-char-latefault-20261002/native-only/guest.log,616,field,timestamp_bits,56
+m3-char-latefault-20261002/native-only/guest.log,616,field,max_order,19
+m3-char-latefault-20261002/native-only/guest.log,616,field,bucket_order,0
+m3-char-latefault-20261002/native-only/guest.log,648,observation,text,"[    1.081514] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-char-latefault-20261002/native-only/guest.log,734,observation,text,"[    1.226664]   ""trace_clock=local"""
+m3-char-latefault-20261002/native-only/guest.log,734,field,trace_clock,"local"""
+m3-char-latefault-20261002/native-only/guest.log,782,observation,text,M3_LIVE_FD name=null fd=4 inode_route=attached
+m3-char-latefault-20261002/native-only/guest.log,782,field,name,null
+m3-char-latefault-20261002/native-only/guest.log,782,field,fd,4
+m3-char-latefault-20261002/native-only/guest.log,782,field,inode_route,attached
+m3-char-latefault-20261002/native-only/guest.log,784,observation,text,M3_READ name=null count=0 errno=0
+m3-char-latefault-20261002/native-only/guest.log,784,field,name,null
+m3-char-latefault-20261002/native-only/guest.log,784,field,count,0
+m3-char-latefault-20261002/native-only/guest.log,784,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,786,observation,text,M3_WRITE name=null count=64 errno=0
+m3-char-latefault-20261002/native-only/guest.log,786,field,name,null
+m3-char-latefault-20261002/native-only/guest.log,786,field,count,64
+m3-char-latefault-20261002/native-only/guest.log,786,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,788,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-char-latefault-20261002/native-only/guest.log,788,field,name,null
+m3-char-latefault-20261002/native-only/guest.log,788,field,pos,0
+m3-char-latefault-20261002/native-only/guest.log,788,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,790,observation,text,M3_NATIVE_ROUTE name=null linux_entries=3
+m3-char-latefault-20261002/native-only/guest.log,790,field,name,null
+m3-char-latefault-20261002/native-only/guest.log,790,field,linux_entries,3
+m3-char-latefault-20261002/native-only/guest.log,792,observation,text,M3_READ name=null count=0 errno=0
+m3-char-latefault-20261002/native-only/guest.log,792,field,name,null
+m3-char-latefault-20261002/native-only/guest.log,792,field,count,0
+m3-char-latefault-20261002/native-only/guest.log,792,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,794,observation,text,M3_WRITE name=null count=64 errno=0
+m3-char-latefault-20261002/native-only/guest.log,794,field,name,null
+m3-char-latefault-20261002/native-only/guest.log,794,field,count,64
+m3-char-latefault-20261002/native-only/guest.log,794,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,796,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-char-latefault-20261002/native-only/guest.log,796,field,name,null
+m3-char-latefault-20261002/native-only/guest.log,796,field,pos,0
+m3-char-latefault-20261002/native-only/guest.log,796,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,798,observation,text,M3_LIVE_FD name=zero fd=4 inode_route=attached
+m3-char-latefault-20261002/native-only/guest.log,798,field,name,zero
+m3-char-latefault-20261002/native-only/guest.log,798,field,fd,4
+m3-char-latefault-20261002/native-only/guest.log,798,field,inode_route,attached
+m3-char-latefault-20261002/native-only/guest.log,800,observation,text,M3_READ name=zero count=64 errno=0
+m3-char-latefault-20261002/native-only/guest.log,800,field,name,zero
+m3-char-latefault-20261002/native-only/guest.log,800,field,count,64
+m3-char-latefault-20261002/native-only/guest.log,800,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,802,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-char-latefault-20261002/native-only/guest.log,802,field,name,zero
+m3-char-latefault-20261002/native-only/guest.log,802,field,count,64
+m3-char-latefault-20261002/native-only/guest.log,802,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,804,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-char-latefault-20261002/native-only/guest.log,804,field,name,zero
+m3-char-latefault-20261002/native-only/guest.log,804,field,pos,0
+m3-char-latefault-20261002/native-only/guest.log,804,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,806,observation,text,M3_LARGE_ZERO_READ phase=native count=65536
+m3-char-latefault-20261002/native-only/guest.log,806,field,phase,native
+m3-char-latefault-20261002/native-only/guest.log,806,field,count,65536
+m3-char-latefault-20261002/native-only/guest.log,808,observation,text,M3_ZERO_USER_FAULT kind=scalar phase=native good_pages=1 partial=4096 first=-1 errno=14 zeroed=1
+m3-char-latefault-20261002/native-only/guest.log,808,field,kind,scalar
+m3-char-latefault-20261002/native-only/guest.log,808,field,phase,native
+m3-char-latefault-20261002/native-only/guest.log,808,field,good_pages,1
+m3-char-latefault-20261002/native-only/guest.log,808,field,partial,4096
+m3-char-latefault-20261002/native-only/guest.log,808,field,first,-1
+m3-char-latefault-20261002/native-only/guest.log,808,field,errno,14
+m3-char-latefault-20261002/native-only/guest.log,808,field,zeroed,1
+m3-char-latefault-20261002/native-only/guest.log,810,observation,text,M3_ZERO_USER_FAULT kind=vector phase=native good_pages=1 partial=4096 first=-1 errno=14 zeroed=1
+m3-char-latefault-20261002/native-only/guest.log,810,field,kind,vector
+m3-char-latefault-20261002/native-only/guest.log,810,field,phase,native
+m3-char-latefault-20261002/native-only/guest.log,810,field,good_pages,1
+m3-char-latefault-20261002/native-only/guest.log,810,field,partial,4096
+m3-char-latefault-20261002/native-only/guest.log,810,field,first,-1
+m3-char-latefault-20261002/native-only/guest.log,810,field,errno,14
+m3-char-latefault-20261002/native-only/guest.log,810,field,zeroed,1
+m3-char-latefault-20261002/native-only/guest.log,812,observation,text,M3_ZERO_USER_FAULT kind=scalar phase=native good_pages=15 partial=61440 first=-1 errno=14 zeroed=1
+m3-char-latefault-20261002/native-only/guest.log,812,field,kind,scalar
+m3-char-latefault-20261002/native-only/guest.log,812,field,phase,native
+m3-char-latefault-20261002/native-only/guest.log,812,field,good_pages,15
+m3-char-latefault-20261002/native-only/guest.log,812,field,partial,61440
+m3-char-latefault-20261002/native-only/guest.log,812,field,first,-1
+m3-char-latefault-20261002/native-only/guest.log,812,field,errno,14
+m3-char-latefault-20261002/native-only/guest.log,812,field,zeroed,1
+m3-char-latefault-20261002/native-only/guest.log,814,observation,text,M3_ZERO_USER_FAULT kind=vector phase=native good_pages=15 partial=61440 first=-1 errno=14 zeroed=1
+m3-char-latefault-20261002/native-only/guest.log,814,field,kind,vector
+m3-char-latefault-20261002/native-only/guest.log,814,field,phase,native
+m3-char-latefault-20261002/native-only/guest.log,814,field,good_pages,15
+m3-char-latefault-20261002/native-only/guest.log,814,field,partial,61440
+m3-char-latefault-20261002/native-only/guest.log,814,field,first,-1
+m3-char-latefault-20261002/native-only/guest.log,814,field,errno,14
+m3-char-latefault-20261002/native-only/guest.log,814,field,zeroed,1
+m3-char-latefault-20261002/native-only/guest.log,816,observation,text,M3_NATIVE_ROUTE name=zero linux_entries=12
+m3-char-latefault-20261002/native-only/guest.log,816,field,name,zero
+m3-char-latefault-20261002/native-only/guest.log,816,field,linux_entries,12
+m3-char-latefault-20261002/native-only/guest.log,818,observation,text,M3_READ name=zero count=64 errno=0
+m3-char-latefault-20261002/native-only/guest.log,818,field,name,zero
+m3-char-latefault-20261002/native-only/guest.log,818,field,count,64
+m3-char-latefault-20261002/native-only/guest.log,818,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,820,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-char-latefault-20261002/native-only/guest.log,820,field,name,zero
+m3-char-latefault-20261002/native-only/guest.log,820,field,count,64
+m3-char-latefault-20261002/native-only/guest.log,820,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,822,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-char-latefault-20261002/native-only/guest.log,822,field,name,zero
+m3-char-latefault-20261002/native-only/guest.log,822,field,pos,0
+m3-char-latefault-20261002/native-only/guest.log,822,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,824,observation,text,M3_LIVE_FD name=full fd=4 inode_route=attached
+m3-char-latefault-20261002/native-only/guest.log,824,field,name,full
+m3-char-latefault-20261002/native-only/guest.log,824,field,fd,4
+m3-char-latefault-20261002/native-only/guest.log,824,field,inode_route,attached
+m3-char-latefault-20261002/native-only/guest.log,826,observation,text,M3_READ name=full count=64 errno=0
+m3-char-latefault-20261002/native-only/guest.log,826,field,name,full
+m3-char-latefault-20261002/native-only/guest.log,826,field,count,64
+m3-char-latefault-20261002/native-only/guest.log,826,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,828,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-char-latefault-20261002/native-only/guest.log,828,field,name,full
+m3-char-latefault-20261002/native-only/guest.log,828,field,count,-1
+m3-char-latefault-20261002/native-only/guest.log,828,field,errno,28
+m3-char-latefault-20261002/native-only/guest.log,830,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-char-latefault-20261002/native-only/guest.log,830,field,name,full
+m3-char-latefault-20261002/native-only/guest.log,830,field,pos,0
+m3-char-latefault-20261002/native-only/guest.log,830,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,832,observation,text,M3_NATIVE_ROUTE name=full linux_entries=3
+m3-char-latefault-20261002/native-only/guest.log,832,field,name,full
+m3-char-latefault-20261002/native-only/guest.log,832,field,linux_entries,3
+m3-char-latefault-20261002/native-only/guest.log,834,observation,text,M3_READ name=full count=64 errno=0
+m3-char-latefault-20261002/native-only/guest.log,834,field,name,full
+m3-char-latefault-20261002/native-only/guest.log,834,field,count,64
+m3-char-latefault-20261002/native-only/guest.log,834,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,836,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-char-latefault-20261002/native-only/guest.log,836,field,name,full
+m3-char-latefault-20261002/native-only/guest.log,836,field,count,-1
+m3-char-latefault-20261002/native-only/guest.log,836,field,errno,28
+m3-char-latefault-20261002/native-only/guest.log,838,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-char-latefault-20261002/native-only/guest.log,838,field,name,full
+m3-char-latefault-20261002/native-only/guest.log,838,field,pos,0
+m3-char-latefault-20261002/native-only/guest.log,838,field,errno,0
+m3-char-latefault-20261002/native-only/guest.log,840,observation,text,M3_CHAR_NATIVE_PASS
+m3-char-latefault-20261002/native-only/guest.log,842,observation,text,M3_CHAR_ORACLE_RC=0
+m3-char-latefault-20261002/native-only/guest.log,842,field,M3_CHAR_ORACLE_RC,0
+m3-char-latefault-20261002/native-only/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-latefault-20261002/native-only/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-latefault-20261002/native-only/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-char-latefault-20261002/native-only/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-char-latefault-20261002/generated/qemu-exit-code.txt,1,observation,text,1
+m3-char-latefault-20261002/generated/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00216-g4f7c21d9b5fb (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #69 SMP PREEMPT_DYNAMIC Fri Oct  2 04:20:15 UTC 2026"
+m3-char-latefault-20261002/generated/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-char-latefault-20261002/generated/guest.log,16,field,console,ttyS0
+m3-char-latefault-20261002/generated/guest.log,16,field,init,/init
+m3-char-latefault-20261002/generated/guest.log,16,field,panic,-1
+m3-char-latefault-20261002/generated/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-char-latefault-20261002/generated/guest.log,74,observation,text,[    0.002863] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-char-latefault-20261002/generated/guest.log,210,observation,text,[    0.692412] Kernel command line: console=ttyS0 init=/init panic=-1
+m3-char-latefault-20261002/generated/guest.log,210,field,console,ttyS0
+m3-char-latefault-20261002/generated/guest.log,210,field,init,/init
+m3-char-latefault-20261002/generated/guest.log,210,field,panic,-1
+m3-char-latefault-20261002/generated/guest.log,214,observation,text,[    0.692461] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+m3-char-latefault-20261002/generated/guest.log,228,observation,text,"[    0.820363] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+m3-char-latefault-20261002/generated/guest.log,228,field,HWalign,"64,"
+m3-char-latefault-20261002/generated/guest.log,228,field,Order,"0-3,"
+m3-char-latefault-20261002/generated/guest.log,228,field,MinObjects,"0,"
+m3-char-latefault-20261002/generated/guest.log,228,field,CPUs,"4,"
+m3-char-latefault-20261002/generated/guest.log,228,field,Nodes,1
+m3-char-latefault-20261002/generated/guest.log,236,observation,text,[    0.833618] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+m3-char-latefault-20261002/generated/guest.log,236,field,NR_CPUS,64
+m3-char-latefault-20261002/generated/guest.log,236,field,nr_cpu_ids,4.
+m3-char-latefault-20261002/generated/guest.log,244,observation,text,"[    0.833623] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m3-char-latefault-20261002/generated/guest.log,244,field,rcu_fanout_leaf,"16,"
+m3-char-latefault-20261002/generated/guest.log,244,field,nr_cpu_ids,4
+m3-char-latefault-20261002/generated/guest.log,246,observation,text,[    0.833839] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m3-char-latefault-20261002/generated/guest.log,246,field,rcu_task_cb_adjust,1
+m3-char-latefault-20261002/generated/guest.log,246,field,rcu_task_cpu_ids,4.
+m3-char-latefault-20261002/generated/guest.log,274,observation,text,[    1.332894] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m3-char-latefault-20261002/generated/guest.log,274,field,vector,0x30
+m3-char-latefault-20261002/generated/guest.log,274,field,apic1,0
+m3-char-latefault-20261002/generated/guest.log,274,field,pin1,2
+m3-char-latefault-20261002/generated/guest.log,274,field,apic2,-1
+m3-char-latefault-20261002/generated/guest.log,274,field,pin2,-1
+m3-char-latefault-20261002/generated/guest.log,278,observation,text,[    1.342199] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+m3-char-latefault-20261002/generated/guest.log,278,field,lpj,2200000)
+m3-char-latefault-20261002/generated/guest.log,378,observation,text,[    1.514644] audit: type=2000 audit(1790918183.475:1): state=initialized audit_enabled=0 res=1
+m3-char-latefault-20261002/generated/guest.log,378,field,type,2000
+m3-char-latefault-20261002/generated/guest.log,378,field,state,initialized
+m3-char-latefault-20261002/generated/guest.log,378,field,audit_enabled,0
+m3-char-latefault-20261002/generated/guest.log,378,field,res,1
+m3-char-latefault-20261002/generated/guest.log,416,observation,text,"[    1.577500] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+m3-char-latefault-20261002/generated/guest.log,416,field,pci,"nocrs"""
+m3-char-latefault-20261002/generated/guest.log,530,observation,text,[    1.845209] NetLabel:  domain hash size = 128
+m3-char-latefault-20261002/generated/guest.log,532,observation,text,[    1.847208] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+m3-char-latefault-20261002/generated/guest.log,546,observation,text,"[    2.135193] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+m3-char-latefault-20261002/generated/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+m3-char-latefault-20261002/generated/guest.log,616,observation,text,[    2.326191] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+m3-char-latefault-20261002/generated/guest.log,616,field,timestamp_bits,56
+m3-char-latefault-20261002/generated/guest.log,616,field,max_order,19
+m3-char-latefault-20261002/generated/guest.log,616,field,bucket_order,0
+m3-char-latefault-20261002/generated/guest.log,648,observation,text,"[    2.387254] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-char-latefault-20261002/generated/guest.log,734,observation,text,"[    2.563502]   ""trace_clock=local"""
+m3-char-latefault-20261002/generated/guest.log,734,field,trace_clock,"local"""
+m3-char-latefault-20261002/generated/guest.log,792,observation,text,M3_LIVE_FD name=null fd=5 inode_route=attached
+m3-char-latefault-20261002/generated/guest.log,792,field,name,null
+m3-char-latefault-20261002/generated/guest.log,792,field,fd,5
+m3-char-latefault-20261002/generated/guest.log,792,field,inode_route,attached
+m3-char-latefault-20261002/generated/guest.log,794,observation,text,M3_READ name=null count=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,794,field,name,null
+m3-char-latefault-20261002/generated/guest.log,794,field,count,0
+m3-char-latefault-20261002/generated/guest.log,794,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,796,observation,text,M3_WRITE name=null count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,796,field,name,null
+m3-char-latefault-20261002/generated/guest.log,796,field,count,64
+m3-char-latefault-20261002/generated/guest.log,796,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,798,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,798,field,name,null
+m3-char-latefault-20261002/generated/guest.log,798,field,pos,0
+m3-char-latefault-20261002/generated/guest.log,798,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,800,observation,text,M3_NATIVE_ROUTE name=null linux_entries=3
+m3-char-latefault-20261002/generated/guest.log,800,field,name,null
+m3-char-latefault-20261002/generated/guest.log,800,field,linux_entries,3
+m3-char-latefault-20261002/generated/guest.log,802,observation,text,M3_READ name=null count=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,802,field,name,null
+m3-char-latefault-20261002/generated/guest.log,802,field,count,0
+m3-char-latefault-20261002/generated/guest.log,802,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,804,observation,text,M3_WRITE name=null count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,804,field,name,null
+m3-char-latefault-20261002/generated/guest.log,804,field,count,64
+m3-char-latefault-20261002/generated/guest.log,804,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,806,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,806,field,name,null
+m3-char-latefault-20261002/generated/guest.log,806,field,pos,0
+m3-char-latefault-20261002/generated/guest.log,806,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,808,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=6
+m3-char-latefault-20261002/generated/guest.log,808,field,name,null
+m3-char-latefault-20261002/generated/guest.log,808,field,linux_entries,6
+m3-char-latefault-20261002/generated/guest.log,810,observation,text,M3_FIRST_PUBLISH_ROLLBACK_PASS native_calls=2005
+m3-char-latefault-20261002/generated/guest.log,810,field,native_calls,2005
+m3-char-latefault-20261002/generated/guest.log,812,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+m3-char-latefault-20261002/generated/guest.log,812,field,provider_fd,6
+m3-char-latefault-20261002/generated/guest.log,814,observation,text,M3_PUBLISHED handle=3825205249 role=3825205505
+m3-char-latefault-20261002/generated/guest.log,814,field,handle,3825205249
+m3-char-latefault-20261002/generated/guest.log,814,field,role,3825205505
+m3-char-latefault-20261002/generated/guest.log,816,observation,text,M3_TWO_GATE_HANDOFF_PASS name=null
+m3-char-latefault-20261002/generated/guest.log,816,field,name,null
+m3-char-latefault-20261002/generated/guest.log,818,observation,text,M3_READ name=null count=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,818,field,name,null
+m3-char-latefault-20261002/generated/guest.log,818,field,count,0
+m3-char-latefault-20261002/generated/guest.log,818,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,820,observation,text,M3_WRITE name=null count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,820,field,name,null
+m3-char-latefault-20261002/generated/guest.log,820,field,count,64
+m3-char-latefault-20261002/generated/guest.log,820,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,822,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,822,field,name,null
+m3-char-latefault-20261002/generated/guest.log,822,field,pos,0
+m3-char-latefault-20261002/generated/guest.log,822,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,824,observation,text,M3_VECTOR name=null read=0 write=64
+m3-char-latefault-20261002/generated/guest.log,824,field,name,null
+m3-char-latefault-20261002/generated/guest.log,824,field,read,0
+m3-char-latefault-20261002/generated/guest.log,824,field,write,64
+m3-char-latefault-20261002/generated/guest.log,826,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
+m3-char-latefault-20261002/generated/guest.log,826,field,name,null
+m3-char-latefault-20261002/generated/guest.log,828,observation,text,M3_READ name=null count=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,828,field,name,null
+m3-char-latefault-20261002/generated/guest.log,828,field,count,0
+m3-char-latefault-20261002/generated/guest.log,828,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,830,observation,text,M3_WRITE name=null count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,830,field,name,null
+m3-char-latefault-20261002/generated/guest.log,830,field,count,64
+m3-char-latefault-20261002/generated/guest.log,830,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,832,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,832,field,name,null
+m3-char-latefault-20261002/generated/guest.log,832,field,pos,0
+m3-char-latefault-20261002/generated/guest.log,832,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,834,observation,text,M3_LIVE_FD name=zero fd=5 inode_route=attached
+m3-char-latefault-20261002/generated/guest.log,834,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,834,field,fd,5
+m3-char-latefault-20261002/generated/guest.log,834,field,inode_route,attached
+m3-char-latefault-20261002/generated/guest.log,836,observation,text,M3_READ name=zero count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,836,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,836,field,count,64
+m3-char-latefault-20261002/generated/guest.log,836,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,838,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,838,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,838,field,count,64
+m3-char-latefault-20261002/generated/guest.log,838,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,840,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,840,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,840,field,pos,0
+m3-char-latefault-20261002/generated/guest.log,840,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,842,observation,text,M3_LARGE_ZERO_READ phase=native count=65536
+m3-char-latefault-20261002/generated/guest.log,842,field,phase,native
+m3-char-latefault-20261002/generated/guest.log,842,field,count,65536
+m3-char-latefault-20261002/generated/guest.log,844,observation,text,M3_ZERO_USER_FAULT kind=scalar phase=native good_pages=1 partial=4096 first=-1 errno=14 zeroed=1
+m3-char-latefault-20261002/generated/guest.log,844,field,kind,scalar
+m3-char-latefault-20261002/generated/guest.log,844,field,phase,native
+m3-char-latefault-20261002/generated/guest.log,844,field,good_pages,1
+m3-char-latefault-20261002/generated/guest.log,844,field,partial,4096
+m3-char-latefault-20261002/generated/guest.log,844,field,first,-1
+m3-char-latefault-20261002/generated/guest.log,844,field,errno,14
+m3-char-latefault-20261002/generated/guest.log,844,field,zeroed,1
+m3-char-latefault-20261002/generated/guest.log,846,observation,text,M3_ZERO_USER_FAULT kind=vector phase=native good_pages=1 partial=4096 first=-1 errno=14 zeroed=1
+m3-char-latefault-20261002/generated/guest.log,846,field,kind,vector
+m3-char-latefault-20261002/generated/guest.log,846,field,phase,native
+m3-char-latefault-20261002/generated/guest.log,846,field,good_pages,1
+m3-char-latefault-20261002/generated/guest.log,846,field,partial,4096
+m3-char-latefault-20261002/generated/guest.log,846,field,first,-1
+m3-char-latefault-20261002/generated/guest.log,846,field,errno,14
+m3-char-latefault-20261002/generated/guest.log,846,field,zeroed,1
+m3-char-latefault-20261002/generated/guest.log,848,observation,text,M3_ZERO_USER_FAULT kind=scalar phase=native good_pages=15 partial=61440 first=-1 errno=14 zeroed=1
+m3-char-latefault-20261002/generated/guest.log,848,field,kind,scalar
+m3-char-latefault-20261002/generated/guest.log,848,field,phase,native
+m3-char-latefault-20261002/generated/guest.log,848,field,good_pages,15
+m3-char-latefault-20261002/generated/guest.log,848,field,partial,61440
+m3-char-latefault-20261002/generated/guest.log,848,field,first,-1
+m3-char-latefault-20261002/generated/guest.log,848,field,errno,14
+m3-char-latefault-20261002/generated/guest.log,848,field,zeroed,1
+m3-char-latefault-20261002/generated/guest.log,850,observation,text,M3_ZERO_USER_FAULT kind=vector phase=native good_pages=15 partial=61440 first=-1 errno=14 zeroed=1
+m3-char-latefault-20261002/generated/guest.log,850,field,kind,vector
+m3-char-latefault-20261002/generated/guest.log,850,field,phase,native
+m3-char-latefault-20261002/generated/guest.log,850,field,good_pages,15
+m3-char-latefault-20261002/generated/guest.log,850,field,partial,61440
+m3-char-latefault-20261002/generated/guest.log,850,field,first,-1
+m3-char-latefault-20261002/generated/guest.log,850,field,errno,14
+m3-char-latefault-20261002/generated/guest.log,850,field,zeroed,1
+m3-char-latefault-20261002/generated/guest.log,852,observation,text,M3_NATIVE_ROUTE name=zero linux_entries=12
+m3-char-latefault-20261002/generated/guest.log,852,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,852,field,linux_entries,12
+m3-char-latefault-20261002/generated/guest.log,854,observation,text,M3_READ name=zero count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,854,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,854,field,count,64
+m3-char-latefault-20261002/generated/guest.log,854,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,856,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,856,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,856,field,count,64
+m3-char-latefault-20261002/generated/guest.log,856,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,858,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,858,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,858,field,pos,0
+m3-char-latefault-20261002/generated/guest.log,858,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,860,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=15
+m3-char-latefault-20261002/generated/guest.log,860,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,860,field,linux_entries,15
+m3-char-latefault-20261002/generated/guest.log,862,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
+m3-char-latefault-20261002/generated/guest.log,862,field,provider_fd,8
+m3-char-latefault-20261002/generated/guest.log,864,observation,text,M3_PUBLISHED handle=3825205250 role=3825205506
+m3-char-latefault-20261002/generated/guest.log,864,field,handle,3825205250
+m3-char-latefault-20261002/generated/guest.log,864,field,role,3825205506
+m3-char-latefault-20261002/generated/guest.log,866,observation,text,M3_TWO_GATE_HANDOFF_PASS name=zero
+m3-char-latefault-20261002/generated/guest.log,866,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,868,observation,text,M3_READ name=zero count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,868,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,868,field,count,64
+m3-char-latefault-20261002/generated/guest.log,868,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,870,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,870,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,870,field,count,64
+m3-char-latefault-20261002/generated/guest.log,870,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,872,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,872,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,872,field,pos,0
+m3-char-latefault-20261002/generated/guest.log,872,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,874,observation,text,M3_VECTOR name=zero read=64 write=64
+m3-char-latefault-20261002/generated/guest.log,874,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,874,field,read,64
+m3-char-latefault-20261002/generated/guest.log,874,field,write,64
+m3-char-latefault-20261002/generated/guest.log,876,observation,text,M3_LARGE_ZERO_READ phase=component count=65536
+m3-char-latefault-20261002/generated/guest.log,876,field,phase,component
+m3-char-latefault-20261002/generated/guest.log,876,field,count,65536
+m3-char-latefault-20261002/generated/guest.log,878,observation,text,M3_ZERO_USER_FAULT kind=scalar phase=component good_pages=1 partial=4096 first=-1 errno=14 zeroed=1
+m3-char-latefault-20261002/generated/guest.log,878,field,kind,scalar
+m3-char-latefault-20261002/generated/guest.log,878,field,phase,component
+m3-char-latefault-20261002/generated/guest.log,878,field,good_pages,1
+m3-char-latefault-20261002/generated/guest.log,878,field,partial,4096
+m3-char-latefault-20261002/generated/guest.log,878,field,first,-1
+m3-char-latefault-20261002/generated/guest.log,878,field,errno,14
+m3-char-latefault-20261002/generated/guest.log,878,field,zeroed,1
+m3-char-latefault-20261002/generated/guest.log,880,observation,text,M3_ZERO_USER_FAULT kind=vector phase=component good_pages=1 partial=4096 first=-1 errno=14 zeroed=1
+m3-char-latefault-20261002/generated/guest.log,880,field,kind,vector
+m3-char-latefault-20261002/generated/guest.log,880,field,phase,component
+m3-char-latefault-20261002/generated/guest.log,880,field,good_pages,1
+m3-char-latefault-20261002/generated/guest.log,880,field,partial,4096
+m3-char-latefault-20261002/generated/guest.log,880,field,first,-1
+m3-char-latefault-20261002/generated/guest.log,880,field,errno,14
+m3-char-latefault-20261002/generated/guest.log,880,field,zeroed,1
+m3-char-latefault-20261002/generated/guest.log,882,observation,text,M3_ZERO_USER_FAULT kind=scalar phase=component good_pages=15 partial=61440 first=-1 errno=14 zeroed=1
+m3-char-latefault-20261002/generated/guest.log,882,field,kind,scalar
+m3-char-latefault-20261002/generated/guest.log,882,field,phase,component
+m3-char-latefault-20261002/generated/guest.log,882,field,good_pages,15
+m3-char-latefault-20261002/generated/guest.log,882,field,partial,61440
+m3-char-latefault-20261002/generated/guest.log,882,field,first,-1
+m3-char-latefault-20261002/generated/guest.log,882,field,errno,14
+m3-char-latefault-20261002/generated/guest.log,882,field,zeroed,1
+m3-char-latefault-20261002/generated/guest.log,884,observation,text,M3_ZERO_USER_FAULT kind=vector phase=component good_pages=15 partial=61440 first=-1 errno=14 zeroed=1
+m3-char-latefault-20261002/generated/guest.log,884,field,kind,vector
+m3-char-latefault-20261002/generated/guest.log,884,field,phase,component
+m3-char-latefault-20261002/generated/guest.log,884,field,good_pages,15
+m3-char-latefault-20261002/generated/guest.log,884,field,partial,61440
+m3-char-latefault-20261002/generated/guest.log,884,field,first,-1
+m3-char-latefault-20261002/generated/guest.log,884,field,errno,14
+m3-char-latefault-20261002/generated/guest.log,884,field,zeroed,1
+m3-char-latefault-20261002/generated/guest.log,886,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
+m3-char-latefault-20261002/generated/guest.log,886,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,888,observation,text,M3_READ name=zero count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,888,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,888,field,count,64
+m3-char-latefault-20261002/generated/guest.log,888,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,890,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,890,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,890,field,count,64
+m3-char-latefault-20261002/generated/guest.log,890,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,892,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,892,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,892,field,pos,0
+m3-char-latefault-20261002/generated/guest.log,892,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,894,observation,text,M3_LIVE_FD name=full fd=5 inode_route=attached
+m3-char-latefault-20261002/generated/guest.log,894,field,name,full
+m3-char-latefault-20261002/generated/guest.log,894,field,fd,5
+m3-char-latefault-20261002/generated/guest.log,894,field,inode_route,attached
+m3-char-latefault-20261002/generated/guest.log,896,observation,text,M3_READ name=full count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,896,field,name,full
+m3-char-latefault-20261002/generated/guest.log,896,field,count,64
+m3-char-latefault-20261002/generated/guest.log,896,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,898,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-char-latefault-20261002/generated/guest.log,898,field,name,full
+m3-char-latefault-20261002/generated/guest.log,898,field,count,-1
+m3-char-latefault-20261002/generated/guest.log,898,field,errno,28
+m3-char-latefault-20261002/generated/guest.log,900,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,900,field,name,full
+m3-char-latefault-20261002/generated/guest.log,900,field,pos,0
+m3-char-latefault-20261002/generated/guest.log,900,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,902,observation,text,M3_NATIVE_ROUTE name=full linux_entries=3
+m3-char-latefault-20261002/generated/guest.log,902,field,name,full
+m3-char-latefault-20261002/generated/guest.log,902,field,linux_entries,3
+m3-char-latefault-20261002/generated/guest.log,904,observation,text,M3_READ name=full count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,904,field,name,full
+m3-char-latefault-20261002/generated/guest.log,904,field,count,64
+m3-char-latefault-20261002/generated/guest.log,904,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,906,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-char-latefault-20261002/generated/guest.log,906,field,name,full
+m3-char-latefault-20261002/generated/guest.log,906,field,count,-1
+m3-char-latefault-20261002/generated/guest.log,906,field,errno,28
+m3-char-latefault-20261002/generated/guest.log,908,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,908,field,name,full
+m3-char-latefault-20261002/generated/guest.log,908,field,pos,0
+m3-char-latefault-20261002/generated/guest.log,908,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,910,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
+m3-char-latefault-20261002/generated/guest.log,910,field,name,full
+m3-char-latefault-20261002/generated/guest.log,910,field,linux_entries,6
+m3-char-latefault-20261002/generated/guest.log,912,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
+m3-char-latefault-20261002/generated/guest.log,912,field,provider_fd,10
+m3-char-latefault-20261002/generated/guest.log,914,observation,text,M3_PUBLISHED handle=3825205251 role=3825205507
+m3-char-latefault-20261002/generated/guest.log,914,field,handle,3825205251
+m3-char-latefault-20261002/generated/guest.log,914,field,role,3825205507
+m3-char-latefault-20261002/generated/guest.log,916,observation,text,M3_TWO_GATE_HANDOFF_PASS name=full
+m3-char-latefault-20261002/generated/guest.log,916,field,name,full
+m3-char-latefault-20261002/generated/guest.log,918,observation,text,M3_READ name=full count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,918,field,name,full
+m3-char-latefault-20261002/generated/guest.log,918,field,count,64
+m3-char-latefault-20261002/generated/guest.log,918,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,920,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-char-latefault-20261002/generated/guest.log,920,field,name,full
+m3-char-latefault-20261002/generated/guest.log,920,field,count,-1
+m3-char-latefault-20261002/generated/guest.log,920,field,errno,28
+m3-char-latefault-20261002/generated/guest.log,922,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,922,field,name,full
+m3-char-latefault-20261002/generated/guest.log,922,field,pos,0
+m3-char-latefault-20261002/generated/guest.log,922,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,924,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
+m3-char-latefault-20261002/generated/guest.log,924,field,name,full
+m3-char-latefault-20261002/generated/guest.log,926,observation,text,M3_READ name=full count=64 errno=0
+m3-char-latefault-20261002/generated/guest.log,926,field,name,full
+m3-char-latefault-20261002/generated/guest.log,926,field,count,64
+m3-char-latefault-20261002/generated/guest.log,926,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,928,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-char-latefault-20261002/generated/guest.log,928,field,name,full
+m3-char-latefault-20261002/generated/guest.log,928,field,count,-1
+m3-char-latefault-20261002/generated/guest.log,928,field,errno,28
+m3-char-latefault-20261002/generated/guest.log,930,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-char-latefault-20261002/generated/guest.log,930,field,name,full
+m3-char-latefault-20261002/generated/guest.log,930,field,pos,0
+m3-char-latefault-20261002/generated/guest.log,930,field,errno,0
+m3-char-latefault-20261002/generated/guest.log,932,observation,text,M3_CHAR_NATIVE_PASS
+m3-char-latefault-20261002/generated/guest.log,934,observation,text,M3_CHAR_ORACLE_RC=0
+m3-char-latefault-20261002/generated/guest.log,934,field,M3_CHAR_ORACLE_RC,0
+m3-char-latefault-20261002/generated/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-latefault-20261002/generated/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-latefault-20261002/generated/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-char-latefault-20261002/generated/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64

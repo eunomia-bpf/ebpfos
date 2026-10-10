@@ -1,0 +1,6 @@
+member,line_in_preview,record,key,value
+m3-recursive-closure-20261002/null_blk/codegen.log,1,observation,text,"error: kernel/drivers/block/null_blk/main.c:1300:9: in function null_handle_data_transfer i8 (ptr, i64): 0x63f90fae05e0: i64 = GlobalAddress<ptr @null_transfer> 0, kernel/drivers/block/null_blk/main.c:1300:9 too many arguments"
+m3-recursive-closure-20261002/null_blk/codegen.log,3,observation,text,"error: <unknown>:0:0: in function null_transfer i8 (ptr, ptr, i32, i32, i1, i64, i1): stack arguments are not supported"
+m3-recursive-closure-20261002/null_blk/codegen.log,5,observation,text,error: kernel/include/linux/overflow.h:334:6: in function null_alloc_page ptr (): A call to built-in function '__multi3' is not supported.
+m3-recursive-closure-20261002/null_blk/codegen.log,7,observation,text,error: kernel/include/linux/overflow.h:334:6: in function null_alloc_page ptr (): only small returns supported
+m3-recursive-closure-20261002/null_blk/codegen.log,9,observation,text,"error: <unknown>:0:0: in function _printk i32 (ptr, ...): variadic functions are not supported"

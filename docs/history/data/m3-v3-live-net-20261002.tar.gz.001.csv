@@ -1,0 +1,68 @@
+member,line_in_preview,record,key,value
+m3-v3-live-net-20261002/dummy/qemu-exit-code.txt,1,observation,text,1
+m3-v3-live-net-20261002/dummy/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00213-gf22125085ecf (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #68 SMP PREEMPT_DYNAMIC Fri Oct  2 03:42:44 UTC 2026"
+m3-v3-live-net-20261002/dummy/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-v3-live-net-20261002/dummy/guest.log,16,field,console,ttyS0
+m3-v3-live-net-20261002/dummy/guest.log,16,field,init,/init
+m3-v3-live-net-20261002/dummy/guest.log,16,field,panic,-1
+m3-v3-live-net-20261002/dummy/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-v3-live-net-20261002/dummy/guest.log,74,observation,text,[    0.002363] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-v3-live-net-20261002/dummy/guest.log,210,observation,text,[    0.028648] Kernel command line: console=ttyS0 init=/init panic=-1
+m3-v3-live-net-20261002/dummy/guest.log,210,field,console,ttyS0
+m3-v3-live-net-20261002/dummy/guest.log,210,field,init,/init
+m3-v3-live-net-20261002/dummy/guest.log,210,field,panic,-1
+m3-v3-live-net-20261002/dummy/guest.log,214,observation,text,[    0.028686] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+m3-v3-live-net-20261002/dummy/guest.log,228,observation,text,"[    0.033931] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+m3-v3-live-net-20261002/dummy/guest.log,228,field,HWalign,"64,"
+m3-v3-live-net-20261002/dummy/guest.log,228,field,Order,"0-3,"
+m3-v3-live-net-20261002/dummy/guest.log,228,field,MinObjects,"0,"
+m3-v3-live-net-20261002/dummy/guest.log,228,field,CPUs,"4,"
+m3-v3-live-net-20261002/dummy/guest.log,228,field,Nodes,1
+m3-v3-live-net-20261002/dummy/guest.log,236,observation,text,[    0.035001] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+m3-v3-live-net-20261002/dummy/guest.log,236,field,NR_CPUS,64
+m3-v3-live-net-20261002/dummy/guest.log,236,field,nr_cpu_ids,4.
+m3-v3-live-net-20261002/dummy/guest.log,244,observation,text,"[    0.035005] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m3-v3-live-net-20261002/dummy/guest.log,244,field,rcu_fanout_leaf,"16,"
+m3-v3-live-net-20261002/dummy/guest.log,244,field,nr_cpu_ids,4
+m3-v3-live-net-20261002/dummy/guest.log,246,observation,text,[    0.035022] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m3-v3-live-net-20261002/dummy/guest.log,246,field,rcu_task_cb_adjust,1
+m3-v3-live-net-20261002/dummy/guest.log,246,field,rcu_task_cpu_ids,4.
+m3-v3-live-net-20261002/dummy/guest.log,274,observation,text,[    0.441051] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m3-v3-live-net-20261002/dummy/guest.log,274,field,vector,0x30
+m3-v3-live-net-20261002/dummy/guest.log,274,field,apic1,0
+m3-v3-live-net-20261002/dummy/guest.log,274,field,pin1,2
+m3-v3-live-net-20261002/dummy/guest.log,274,field,apic2,-1
+m3-v3-live-net-20261002/dummy/guest.log,274,field,pin2,-1
+m3-v3-live-net-20261002/dummy/guest.log,278,observation,text,[    0.448776] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+m3-v3-live-net-20261002/dummy/guest.log,278,field,lpj,2200000)
+m3-v3-live-net-20261002/dummy/guest.log,378,observation,text,[    0.533178] audit: type=2000 audit(1790914384.193:1): state=initialized audit_enabled=0 res=1
+m3-v3-live-net-20261002/dummy/guest.log,378,field,type,2000
+m3-v3-live-net-20261002/dummy/guest.log,378,field,state,initialized
+m3-v3-live-net-20261002/dummy/guest.log,378,field,audit_enabled,0
+m3-v3-live-net-20261002/dummy/guest.log,378,field,res,1
+m3-v3-live-net-20261002/dummy/guest.log,416,observation,text,"[    0.577846] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+m3-v3-live-net-20261002/dummy/guest.log,416,field,pci,"nocrs"""
+m3-v3-live-net-20261002/dummy/guest.log,530,observation,text,[    0.776805] NetLabel:  domain hash size = 128
+m3-v3-live-net-20261002/dummy/guest.log,532,observation,text,[    0.778785] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+m3-v3-live-net-20261002/dummy/guest.log,546,observation,text,"[    1.051770] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+m3-v3-live-net-20261002/dummy/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+m3-v3-live-net-20261002/dummy/guest.log,616,observation,text,[    1.195306] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+m3-v3-live-net-20261002/dummy/guest.log,616,field,timestamp_bits,56
+m3-v3-live-net-20261002/dummy/guest.log,616,field,max_order,19
+m3-v3-live-net-20261002/dummy/guest.log,616,field,bucket_order,0
+m3-v3-live-net-20261002/dummy/guest.log,646,observation,text,"[    1.242456] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-v3-live-net-20261002/dummy/guest.log,732,observation,text,"[    1.379647]   ""trace_clock=local"""
+m3-v3-live-net-20261002/dummy/guest.log,732,field,trace_clock,"local"""
+m3-v3-live-net-20261002/dummy/guest.log,788,observation,text,DUMMY_INSMOD_RC=8
+m3-v3-live-net-20261002/dummy/guest.log,788,field,DUMMY_INSMOD_RC,8
+m3-v3-live-net-20261002/dummy/guest.log,802,observation,text,M2_ORACLE_FAIL step=ifindex errno=19 No such device
+m3-v3-live-net-20261002/dummy/guest.log,802,field,step,ifindex
+m3-v3-live-net-20261002/dummy/guest.log,802,field,errno,19
+m3-v3-live-net-20261002/dummy/guest.log,804,observation,text,M2_ORACLE_RC=1
+m3-v3-live-net-20261002/dummy/guest.log,804,field,M2_ORACLE_RC,1
+m3-v3-live-net-20261002/dummy/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-v3-live-net-20261002/dummy/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-v3-live-net-20261002/dummy/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-v3-live-net-20261002/dummy/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-v3-live-net-20261002/dummy/command.txt,3,observation,text,run=/workspaces/repository/results/m3-v3-live-net-20261002/dummy
+m3-v3-live-net-20261002/dummy/command.txt,3,field,run,/workspaces/repository/results/m3-v3-live-net-20261002/dummy

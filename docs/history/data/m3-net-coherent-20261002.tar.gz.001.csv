@@ -1,0 +1,426 @@
+member,line_in_preview,record,key,value
+m3-net-coherent-20261002/dummy-live/qemu-exit-code.txt,1,observation,text,1
+m3-net-coherent-20261002/dummy-live/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00216-g4f7c21d9b5fb (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #69 SMP PREEMPT_DYNAMIC Fri Oct  2 04:20:15 UTC 2026"
+m3-net-coherent-20261002/dummy-live/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-net-coherent-20261002/dummy-live/guest.log,16,field,console,ttyS0
+m3-net-coherent-20261002/dummy-live/guest.log,16,field,init,/init
+m3-net-coherent-20261002/dummy-live/guest.log,16,field,panic,-1
+m3-net-coherent-20261002/dummy-live/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-net-coherent-20261002/dummy-live/guest.log,74,observation,text,[    0.002389] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-net-coherent-20261002/dummy-live/guest.log,210,observation,text,[    0.028183] Kernel command line: console=ttyS0 init=/init panic=-1
+m3-net-coherent-20261002/dummy-live/guest.log,210,field,console,ttyS0
+m3-net-coherent-20261002/dummy-live/guest.log,210,field,init,/init
+m3-net-coherent-20261002/dummy-live/guest.log,210,field,panic,-1
+m3-net-coherent-20261002/dummy-live/guest.log,214,observation,text,[    0.028223] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+m3-net-coherent-20261002/dummy-live/guest.log,228,observation,text,"[    0.034629] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+m3-net-coherent-20261002/dummy-live/guest.log,228,field,HWalign,"64,"
+m3-net-coherent-20261002/dummy-live/guest.log,228,field,Order,"0-3,"
+m3-net-coherent-20261002/dummy-live/guest.log,228,field,MinObjects,"0,"
+m3-net-coherent-20261002/dummy-live/guest.log,228,field,CPUs,"4,"
+m3-net-coherent-20261002/dummy-live/guest.log,228,field,Nodes,1
+m3-net-coherent-20261002/dummy-live/guest.log,236,observation,text,[    0.035915] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+m3-net-coherent-20261002/dummy-live/guest.log,236,field,NR_CPUS,64
+m3-net-coherent-20261002/dummy-live/guest.log,236,field,nr_cpu_ids,4.
+m3-net-coherent-20261002/dummy-live/guest.log,244,observation,text,"[    0.035920] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m3-net-coherent-20261002/dummy-live/guest.log,244,field,rcu_fanout_leaf,"16,"
+m3-net-coherent-20261002/dummy-live/guest.log,244,field,nr_cpu_ids,4
+m3-net-coherent-20261002/dummy-live/guest.log,246,observation,text,[    0.035941] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m3-net-coherent-20261002/dummy-live/guest.log,246,field,rcu_task_cb_adjust,1
+m3-net-coherent-20261002/dummy-live/guest.log,246,field,rcu_task_cpu_ids,4.
+m3-net-coherent-20261002/dummy-live/guest.log,274,observation,text,[    0.451199] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m3-net-coherent-20261002/dummy-live/guest.log,274,field,vector,0x30
+m3-net-coherent-20261002/dummy-live/guest.log,274,field,apic1,0
+m3-net-coherent-20261002/dummy-live/guest.log,274,field,pin1,2
+m3-net-coherent-20261002/dummy-live/guest.log,274,field,apic2,-1
+m3-net-coherent-20261002/dummy-live/guest.log,274,field,pin2,-1
+m3-net-coherent-20261002/dummy-live/guest.log,278,observation,text,[    0.459125] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+m3-net-coherent-20261002/dummy-live/guest.log,278,field,lpj,2200000)
+m3-net-coherent-20261002/dummy-live/guest.log,378,observation,text,[    0.549625] audit: type=2000 audit(1790914942.694:1): state=initialized audit_enabled=0 res=1
+m3-net-coherent-20261002/dummy-live/guest.log,378,field,type,2000
+m3-net-coherent-20261002/dummy-live/guest.log,378,field,state,initialized
+m3-net-coherent-20261002/dummy-live/guest.log,378,field,audit_enabled,0
+m3-net-coherent-20261002/dummy-live/guest.log,378,field,res,1
+m3-net-coherent-20261002/dummy-live/guest.log,416,observation,text,"[    0.583202] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+m3-net-coherent-20261002/dummy-live/guest.log,416,field,pci,"nocrs"""
+m3-net-coherent-20261002/dummy-live/guest.log,530,observation,text,[    0.808135] NetLabel:  domain hash size = 128
+m3-net-coherent-20261002/dummy-live/guest.log,532,observation,text,[    0.810134] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+m3-net-coherent-20261002/dummy-live/guest.log,546,observation,text,"[    1.091120] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+m3-net-coherent-20261002/dummy-live/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+m3-net-coherent-20261002/dummy-live/guest.log,616,observation,text,[    1.256811] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+m3-net-coherent-20261002/dummy-live/guest.log,616,field,timestamp_bits,56
+m3-net-coherent-20261002/dummy-live/guest.log,616,field,max_order,19
+m3-net-coherent-20261002/dummy-live/guest.log,616,field,bucket_order,0
+m3-net-coherent-20261002/dummy-live/guest.log,646,observation,text,"[    1.311342] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-net-coherent-20261002/dummy-live/guest.log,734,observation,text,"[    1.485476]   ""trace_clock=local"""
+m3-net-coherent-20261002/dummy-live/guest.log,734,field,trace_clock,"local"""
+m3-net-coherent-20261002/dummy-live/guest.log,784,observation,text,DUMMY_INSMOD_RC=0
+m3-net-coherent-20261002/dummy-live/guest.log,784,field,DUMMY_INSMOD_RC,0
+m3-net-coherent-20261002/dummy-live/guest.log,796,observation,text,M2_TRAFFIC phase=native before=0 after=5 ping_status=256
+m3-net-coherent-20261002/dummy-live/guest.log,796,field,phase,native
+m3-net-coherent-20261002/dummy-live/guest.log,796,field,before,0
+m3-net-coherent-20261002/dummy-live/guest.log,796,field,after,5
+m3-net-coherent-20261002/dummy-live/guest.log,796,field,ping_status,256
+m3-net-coherent-20261002/dummy-live/guest.log,798,observation,text,M2_TRAFFIC phase=fault-rollback before=5 after=10 ping_status=256
+m3-net-coherent-20261002/dummy-live/guest.log,798,field,phase,fault-rollback
+m3-net-coherent-20261002/dummy-live/guest.log,798,field,before,5
+m3-net-coherent-20261002/dummy-live/guest.log,798,field,after,10
+m3-net-coherent-20261002/dummy-live/guest.log,798,field,ping_status,256
+m3-net-coherent-20261002/dummy-live/guest.log,800,observation,text,M2_FAULT linux=15 component=0 faults=1
+m3-net-coherent-20261002/dummy-live/guest.log,800,field,linux,15
+m3-net-coherent-20261002/dummy-live/guest.log,800,field,component,0
+m3-net-coherent-20261002/dummy-live/guest.log,800,field,faults,1
+m3-net-coherent-20261002/dummy-live/guest.log,802,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m3-net-coherent-20261002/dummy-live/guest.log,802,field,provider_fd,5
+m3-net-coherent-20261002/dummy-live/guest.log,804,observation,text,M2_PUBLISHED handle=3808428033 role=3808428034
+m3-net-coherent-20261002/dummy-live/guest.log,804,field,handle,3808428033
+m3-net-coherent-20261002/dummy-live/guest.log,804,field,role,3808428034
+m3-net-coherent-20261002/dummy-live/guest.log,806,observation,text,M2_TRAFFIC phase=component before=10 after=15 ping_status=256
+m3-net-coherent-20261002/dummy-live/guest.log,806,field,phase,component
+m3-net-coherent-20261002/dummy-live/guest.log,806,field,before,10
+m3-net-coherent-20261002/dummy-live/guest.log,806,field,after,15
+m3-net-coherent-20261002/dummy-live/guest.log,806,field,ping_status,256
+m3-net-coherent-20261002/dummy-live/guest.log,808,observation,text,M2_COMPONENT linux=16 component=7 faults=1
+m3-net-coherent-20261002/dummy-live/guest.log,808,field,linux,16
+m3-net-coherent-20261002/dummy-live/guest.log,808,field,component,7
+m3-net-coherent-20261002/dummy-live/guest.log,808,field,faults,1
+m3-net-coherent-20261002/dummy-live/guest.log,814,observation,text,M2_ALL_OPS xmit=5 validate=1 rx_mode=2 mac=1 stats=11 carrier=2 faults=1
+m3-net-coherent-20261002/dummy-live/guest.log,814,field,xmit,5
+m3-net-coherent-20261002/dummy-live/guest.log,814,field,validate,1
+m3-net-coherent-20261002/dummy-live/guest.log,814,field,rx_mode,2
+m3-net-coherent-20261002/dummy-live/guest.log,814,field,mac,1
+m3-net-coherent-20261002/dummy-live/guest.log,814,field,stats,11
+m3-net-coherent-20261002/dummy-live/guest.log,814,field,carrier,2
+m3-net-coherent-20261002/dummy-live/guest.log,814,field,faults,1
+m3-net-coherent-20261002/dummy-live/guest.log,816,observation,text,M2_TRAFFIC phase=return-native before=15 after=20 ping_status=256
+m3-net-coherent-20261002/dummy-live/guest.log,816,field,phase,return-native
+m3-net-coherent-20261002/dummy-live/guest.log,816,field,before,15
+m3-net-coherent-20261002/dummy-live/guest.log,816,field,after,20
+m3-net-coherent-20261002/dummy-live/guest.log,816,field,ping_status,256
+m3-net-coherent-20261002/dummy-live/guest.log,818,observation,text,M2_ORACLE_PASS packets=20 fault_rollback=1 component_entries=22
+m3-net-coherent-20261002/dummy-live/guest.log,818,field,packets,20
+m3-net-coherent-20261002/dummy-live/guest.log,818,field,fault_rollback,1
+m3-net-coherent-20261002/dummy-live/guest.log,818,field,component_entries,22
+m3-net-coherent-20261002/dummy-live/guest.log,820,observation,text,M2_ORACLE_RC=0
+m3-net-coherent-20261002/dummy-live/guest.log,820,field,M2_ORACLE_RC,0
+m3-net-coherent-20261002/dummy-live/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-net-coherent-20261002/dummy-live/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-net-coherent-20261002/dummy-live/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-net-coherent-20261002/dummy-live/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-net-coherent-20261002/dummy-live/command.txt,3,observation,text,run=/workspaces/repository/results/m3-net-coherent-20261002/dummy-live
+m3-net-coherent-20261002/dummy-live/command.txt,3,field,run,/workspaces/repository/results/m3-net-coherent-20261002/dummy-live
+m3-net-coherent-20261002/veth-package.log,1,observation,text,PACKAGE_SEAL table=veth_netdev_ops effects=14 mask=0x92
+m3-net-coherent-20261002/veth-package.log,1,field,table,veth_netdev_ops
+m3-net-coherent-20261002/veth-package.log,1,field,effects,14
+m3-net-coherent-20261002/veth-package.log,1,field,mask,0x92
+m3-net-coherent-20261002/veth-package.log,2,observation,text,PACKAGE_BUILD tables=veth_netdev_ops methods=3 mask=0x92 package=/workspaces/repository/results/m3-net-coherent-20261002/packages/veth/package
+m3-net-coherent-20261002/veth-package.log,2,field,tables,veth_netdev_ops
+m3-net-coherent-20261002/veth-package.log,2,field,methods,3
+m3-net-coherent-20261002/veth-package.log,2,field,mask,0x92
+m3-net-coherent-20261002/veth-package.log,2,field,package,/workspaces/repository/results/m3-net-coherent-20261002/packages/veth/package
+m3-net-coherent-20261002/veth-live-run.log,1,observation,text,M2_RUN=/workspaces/repository/results/m3-net-coherent-20261002/veth-live QEMU_RC=1
+m3-net-coherent-20261002/veth-live-run.log,1,field,M2_RUN,/workspaces/repository/results/m3-net-coherent-20261002/veth-live
+m3-net-coherent-20261002/veth-live-run.log,1,field,QEMU_RC,1
+m3-net-coherent-20261002/veth-live/qemu-exit-code.txt,1,observation,text,1
+m3-net-coherent-20261002/veth-live/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00216-g4f7c21d9b5fb (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #69 SMP PREEMPT_DYNAMIC Fri Oct  2 04:20:15 UTC 2026"
+m3-net-coherent-20261002/veth-live/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-net-coherent-20261002/veth-live/guest.log,16,field,console,ttyS0
+m3-net-coherent-20261002/veth-live/guest.log,16,field,init,/init
+m3-net-coherent-20261002/veth-live/guest.log,16,field,panic,-1
+m3-net-coherent-20261002/veth-live/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-net-coherent-20261002/veth-live/guest.log,74,observation,text,[    0.002378] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-net-coherent-20261002/veth-live/guest.log,210,observation,text,[    0.026937] Kernel command line: console=ttyS0 init=/init panic=-1
+m3-net-coherent-20261002/veth-live/guest.log,210,field,console,ttyS0
+m3-net-coherent-20261002/veth-live/guest.log,210,field,init,/init
+m3-net-coherent-20261002/veth-live/guest.log,210,field,panic,-1
+m3-net-coherent-20261002/veth-live/guest.log,214,observation,text,[    0.026976] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+m3-net-coherent-20261002/veth-live/guest.log,228,observation,text,"[    0.032019] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+m3-net-coherent-20261002/veth-live/guest.log,228,field,HWalign,"64,"
+m3-net-coherent-20261002/veth-live/guest.log,228,field,Order,"0-3,"
+m3-net-coherent-20261002/veth-live/guest.log,228,field,MinObjects,"0,"
+m3-net-coherent-20261002/veth-live/guest.log,228,field,CPUs,"4,"
+m3-net-coherent-20261002/veth-live/guest.log,228,field,Nodes,1
+m3-net-coherent-20261002/veth-live/guest.log,236,observation,text,[    0.033113] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+m3-net-coherent-20261002/veth-live/guest.log,236,field,NR_CPUS,64
+m3-net-coherent-20261002/veth-live/guest.log,236,field,nr_cpu_ids,4.
+m3-net-coherent-20261002/veth-live/guest.log,244,observation,text,"[    0.033117] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m3-net-coherent-20261002/veth-live/guest.log,244,field,rcu_fanout_leaf,"16,"
+m3-net-coherent-20261002/veth-live/guest.log,244,field,nr_cpu_ids,4
+m3-net-coherent-20261002/veth-live/guest.log,246,observation,text,[    0.033132] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m3-net-coherent-20261002/veth-live/guest.log,246,field,rcu_task_cb_adjust,1
+m3-net-coherent-20261002/veth-live/guest.log,246,field,rcu_task_cpu_ids,4.
+m3-net-coherent-20261002/veth-live/guest.log,274,observation,text,[    0.493558] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m3-net-coherent-20261002/veth-live/guest.log,274,field,vector,0x30
+m3-net-coherent-20261002/veth-live/guest.log,274,field,apic1,0
+m3-net-coherent-20261002/veth-live/guest.log,274,field,pin1,2
+m3-net-coherent-20261002/veth-live/guest.log,274,field,apic2,-1
+m3-net-coherent-20261002/veth-live/guest.log,274,field,pin2,-1
+m3-net-coherent-20261002/veth-live/guest.log,278,observation,text,[    0.502565] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+m3-net-coherent-20261002/veth-live/guest.log,278,field,lpj,2200000)
+m3-net-coherent-20261002/veth-live/guest.log,378,observation,text,[    0.598641] audit: type=2000 audit(1790914985.601:1): state=initialized audit_enabled=0 res=1
+m3-net-coherent-20261002/veth-live/guest.log,378,field,type,2000
+m3-net-coherent-20261002/veth-live/guest.log,378,field,state,initialized
+m3-net-coherent-20261002/veth-live/guest.log,378,field,audit_enabled,0
+m3-net-coherent-20261002/veth-live/guest.log,378,field,res,1
+m3-net-coherent-20261002/veth-live/guest.log,416,observation,text,"[    0.652710] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+m3-net-coherent-20261002/veth-live/guest.log,416,field,pci,"nocrs"""
+m3-net-coherent-20261002/veth-live/guest.log,530,observation,text,[    0.904574] NetLabel:  domain hash size = 128
+m3-net-coherent-20261002/veth-live/guest.log,532,observation,text,[    0.907574] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+m3-net-coherent-20261002/veth-live/guest.log,546,observation,text,"[    1.189559] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+m3-net-coherent-20261002/veth-live/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+m3-net-coherent-20261002/veth-live/guest.log,616,observation,text,[    1.414531] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+m3-net-coherent-20261002/veth-live/guest.log,616,field,timestamp_bits,56
+m3-net-coherent-20261002/veth-live/guest.log,616,field,max_order,19
+m3-net-coherent-20261002/veth-live/guest.log,616,field,bucket_order,0
+m3-net-coherent-20261002/veth-live/guest.log,646,observation,text,"[    1.476480] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-net-coherent-20261002/veth-live/guest.log,734,observation,text,"[    1.723362]   ""trace_clock=local"""
+m3-net-coherent-20261002/veth-live/guest.log,734,field,trace_clock,"local"""
+m3-net-coherent-20261002/veth-live/guest.log,786,observation,text,VETH_INSMOD_RC=0
+m3-net-coherent-20261002/veth-live/guest.log,786,field,VETH_INSMOD_RC,0
+m3-net-coherent-20261002/veth-live/guest.log,794,observation,text,VETH_GRO_OFF_RC=0
+m3-net-coherent-20261002/veth-live/guest.log,794,field,VETH_GRO_OFF_RC,0
+m3-net-coherent-20261002/veth-live/guest.log,796,observation,text,M2_TRAFFIC phase=native before=2 after=7 ping_status=0
+m3-net-coherent-20261002/veth-live/guest.log,796,field,phase,native
+m3-net-coherent-20261002/veth-live/guest.log,796,field,before,2
+m3-net-coherent-20261002/veth-live/guest.log,796,field,after,7
+m3-net-coherent-20261002/veth-live/guest.log,796,field,ping_status,0
+m3-net-coherent-20261002/veth-live/guest.log,798,observation,text,M2_TRAFFIC phase=fault-rollback before=7 after=13 ping_status=0
+m3-net-coherent-20261002/veth-live/guest.log,798,field,phase,fault-rollback
+m3-net-coherent-20261002/veth-live/guest.log,798,field,before,7
+m3-net-coherent-20261002/veth-live/guest.log,798,field,after,13
+m3-net-coherent-20261002/veth-live/guest.log,798,field,ping_status,0
+m3-net-coherent-20261002/veth-live/guest.log,800,observation,text,M2_FAULT linux=11 component=0 faults=1
+m3-net-coherent-20261002/veth-live/guest.log,800,field,linux,11
+m3-net-coherent-20261002/veth-live/guest.log,800,field,component,0
+m3-net-coherent-20261002/veth-live/guest.log,800,field,faults,1
+m3-net-coherent-20261002/veth-live/guest.log,802,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m3-net-coherent-20261002/veth-live/guest.log,802,field,provider_fd,5
+m3-net-coherent-20261002/veth-live/guest.log,804,observation,text,M2_PUBLISHED handle=3808428033 role=3808428034
+m3-net-coherent-20261002/veth-live/guest.log,804,field,handle,3808428033
+m3-net-coherent-20261002/veth-live/guest.log,804,field,role,3808428034
+m3-net-coherent-20261002/veth-live/guest.log,814,observation,text,M2_TRAFFIC phase=component before=13 after=18 ping_status=0
+m3-net-coherent-20261002/veth-live/guest.log,814,field,phase,component
+m3-net-coherent-20261002/veth-live/guest.log,814,field,before,13
+m3-net-coherent-20261002/veth-live/guest.log,814,field,after,18
+m3-net-coherent-20261002/veth-live/guest.log,814,field,ping_status,0
+m3-net-coherent-20261002/veth-live/guest.log,816,observation,text,M2_COMPONENT linux=11 component=5 faults=1
+m3-net-coherent-20261002/veth-live/guest.log,816,field,linux,11
+m3-net-coherent-20261002/veth-live/guest.log,816,field,component,5
+m3-net-coherent-20261002/veth-live/guest.log,816,field,faults,1
+m3-net-coherent-20261002/veth-live/guest.log,818,observation,text,M2_VETH_SOURCE_IFLINK entries=1 peer_ifindex=2
+m3-net-coherent-20261002/veth-live/guest.log,818,field,entries,1
+m3-net-coherent-20261002/veth-live/guest.log,818,field,peer_ifindex,2
+m3-net-coherent-20261002/veth-live/guest.log,820,observation,text,M2_DELEGATED entries=0
+m3-net-coherent-20261002/veth-live/guest.log,820,field,entries,0
+m3-net-coherent-20261002/veth-live/guest.log,822,observation,text,M2_TRAFFIC phase=return-native before=18 after=23 ping_status=0
+m3-net-coherent-20261002/veth-live/guest.log,822,field,phase,return-native
+m3-net-coherent-20261002/veth-live/guest.log,822,field,before,18
+m3-net-coherent-20261002/veth-live/guest.log,822,field,after,23
+m3-net-coherent-20261002/veth-live/guest.log,822,field,ping_status,0
+m3-net-coherent-20261002/veth-live/guest.log,824,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=6
+m3-net-coherent-20261002/veth-live/guest.log,824,field,packets,23
+m3-net-coherent-20261002/veth-live/guest.log,824,field,fault_rollback,1
+m3-net-coherent-20261002/veth-live/guest.log,824,field,component_entries,6
+m3-net-coherent-20261002/veth-live/guest.log,826,observation,text,M2_ORACLE_RC=0
+m3-net-coherent-20261002/veth-live/guest.log,826,field,M2_ORACLE_RC,0
+m3-net-coherent-20261002/veth-live/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-net-coherent-20261002/veth-live/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-net-coherent-20261002/veth-live/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-net-coherent-20261002/veth-live/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-net-coherent-20261002/veth-live/command.txt,3,observation,text,run=/workspaces/repository/results/m3-net-coherent-20261002/veth-live
+m3-net-coherent-20261002/veth-live/command.txt,3,field,run,/workspaces/repository/results/m3-net-coherent-20261002/veth-live
+m3-net-coherent-20261002/build.log,74,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#69)
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/net/veth.c
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,table,veth_netdev_ops
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,ops_type,net_device_ops
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,origin,source_initializer
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods.length,3
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[0].name,ndo_start_xmit
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[0].slot,4
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[0].result,netdev_tx_t
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[0].args.length,2
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[0].args[0],sk_buff*
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[0].args[1],net_device*
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[0].target,veth_xmit
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[0].method_id,1
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[1].name,ndo_set_mac_address
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[1].slot,10
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[1].result,int
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[1].args.length,2
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[1].args[0],net_device*
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[1].args[1],void*
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[1].target,eth_mac_addr
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[1].method_id,4
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[2].name,ndo_get_iflink
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[2].slot,73
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[2].result,int
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[2].args.length,1
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[2].args[0],net_device*
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[2].target,veth_get_iflink
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,methods[2].method_id,7
+m3-net-coherent-20261002/packages/veth/package-plan.json,0,json,method_mask,146
+m3-net-coherent-20261002/packages/veth/source-compile.log,1,observation,text,compile_exit=0 source=drivers/net/veth.c out=/workspaces/repository/results/m3-net-coherent-20261002/packages/veth/source
+m3-net-coherent-20261002/packages/veth/source-compile.log,1,field,compile_exit,0
+m3-net-coherent-20261002/packages/veth/source-compile.log,1,field,source,drivers/net/veth.c
+m3-net-coherent-20261002/packages/veth/source-compile.log,1,field,out,/workspaces/repository/results/m3-net-coherent-20261002/packages/veth/source
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/net/veth.c
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,table,veth_netdev_ops
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,ops_type,net_device_ops
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,origin,source_initializer
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods.length,3
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[0].name,ndo_start_xmit
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[0].slot,4
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[0].result,netdev_tx_t
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[0].args.length,2
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[0].args[0],sk_buff*
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[0].args[1],net_device*
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[0].target,veth_xmit
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[0].method_id,1
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[1].name,ndo_set_mac_address
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[1].slot,10
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[1].result,int
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[1].args.length,2
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[1].args[0],net_device*
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[1].args[1],void*
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[1].target,eth_mac_addr
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[1].method_id,4
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[2].name,ndo_get_iflink
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[2].slot,73
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[2].result,int
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[2].args.length,1
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[2].args[0],net_device*
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[2].target,veth_get_iflink
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[2].method_id,7
+m3-net-coherent-20261002/packages/veth/package/package-plan.json,0,json,method_mask,146
+m3-net-coherent-20261002/packages/veth/methods/veth_get_stats64/unsupported.txt,1,observation,text,"Command '['opt', '-load-pass-plugin=/workspaces/repository/results/m3-net-coherent-20261002/packages/veth/effect-pass.so', '-passes=ebpfos-net-effects,verify', '-S', '/workspaces/repository/results/m3-net-coherent-20261002/packages/veth/methods/veth_get_stats64/isolated.ll', '-o', '/workspaces/repository/results/m3-net-coherent-20261002/packages/veth/methods/veth_get_stats64/effects.ll']' died with <Signals.SIGABRT: 6>."
+m3-net-coherent-20261002/packages/veth/methods/veth_get_stats64/unsupported.txt,1,field,load-pass-plugin,"/workspaces/repository/results/m3-net-coherent-20261002/packages/veth/effect-pass.so',"
+m3-net-coherent-20261002/packages/veth/methods/veth_get_stats64/unsupported.txt,1,field,passes,"ebpfos-net-effects,verify',"
+m3-net-coherent-20261002/packages/veth/methods/veth_get_stats64/effects.log,1,observation,text,LLVM ERROR: unlowered kernel call in selected net method: kasan_check_read
+m3-net-coherent-20261002/packages/veth/methods/veth_get_stats64/effects.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/m3-net-coherent-20261002/packages/veth/effect-pass.so -passes=ebpfos-net-effects,verify -S /workspaces/repository/results/m3-net-coherent-20261002/packages/veth/methods/veth_get_stats64/isolated.ll -o /workspaces/repository/results/m3-net-coherent-20261002/packages/veth/methods/veth_get_stats64/effects.ll"
+m3-net-coherent-20261002/packages/veth/methods/veth_get_stats64/effects.log,4,field,load-pass-plugin,/workspaces/repository/results/m3-net-coherent-20261002/packages/veth/effect-pass.so
+m3-net-coherent-20261002/packages/veth/methods/veth_get_stats64/effects.log,4,field,passes,"ebpfos-net-effects,verify"
+m3-net-coherent-20261002/packages/veth/methods/veth_get_stats64/effects.log,13,observation,text,"#8 0x0000795c1af6db02 (anonymous namespace)::NetEffects::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) net_effect_pass.cpp:0:0"
+m3-net-coherent-20261002/packages/veth/methods/veth_get_stats64/effects.log,14,observation,text,"#9 0x0000795c1af6b634 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NetEffects, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) net_effect_pass.cpp:0:0"
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,source,drivers/net/dummy.c
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,table,dummy_netdev_ops
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,ops_type,net_device_ops
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,origin,planner
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods.length,6
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[0].name,ndo_start_xmit
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[0].slot,4
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[0].result,netdev_tx_t
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[0].args.length,2
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[0].args[0],sk_buff*
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[0].args[1],net_device*
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[0].target,dummy_xmit
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[0].method_id,1
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[1].name,ndo_set_rx_mode_async
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[1].slot,9
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[1].result,void
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[1].args.length,3
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[1].args[0],net_device*
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[1].args[1],netdev_hw_addr_list*
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[1].args[2],netdev_hw_addr_list*
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[1].target,set_multicast_list
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[1].method_id,3
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[2].name,ndo_set_mac_address
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[2].slot,10
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[2].result,int
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[2].args.length,2
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[2].args[0],net_device*
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[2].args[1],void*
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[2].target,eth_mac_addr
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[2].method_id,4
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[3].name,ndo_validate_addr
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[3].slot,11
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[3].result,int
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[3].args.length,1
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[3].args[0],net_device*
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[3].target,eth_validate_addr
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[3].method_id,2
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[4].name,ndo_get_stats64
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[4].slot,21
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[4].result,void
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[4].args.length,2
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[4].args[0],net_device*
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[4].args[1],rtnl_link_stats64*
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[4].target,dummy_get_stats64
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[4].method_id,5
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[5].name,ndo_change_carrier
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[5].slot,66
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[5].result,int
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[5].args.length,2
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[5].args[0],net_device*
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[5].args[1],bool
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[5].target,dummy_change_carrier
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[5].method_id,6
+m3-net-coherent-20261002/packages/dummy/package-plan.json,0,json,method_mask,126
+m3-net-coherent-20261002/packages/dummy/source-compile.log,1,observation,text,compile_exit=0 source=drivers/net/dummy.c out=/workspaces/repository/results/m3-net-coherent-20261002/packages/dummy/source
+m3-net-coherent-20261002/packages/dummy/source-compile.log,1,field,compile_exit,0
+m3-net-coherent-20261002/packages/dummy/source-compile.log,1,field,source,drivers/net/dummy.c
+m3-net-coherent-20261002/packages/dummy/source-compile.log,1,field,out,/workspaces/repository/results/m3-net-coherent-20261002/packages/dummy/source
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,source,drivers/net/dummy.c
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,table,dummy_netdev_ops
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,ops_type,net_device_ops
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,origin,planner
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods.length,6
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[0].name,ndo_start_xmit
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[0].slot,4
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[0].result,netdev_tx_t
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[0].args.length,2
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[0].args[0],sk_buff*
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[0].args[1],net_device*
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[0].target,dummy_xmit
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[0].method_id,1
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[1].name,ndo_set_rx_mode_async
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[1].slot,9
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[1].result,void
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[1].args.length,3
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[1].args[0],net_device*
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[1].args[1],netdev_hw_addr_list*
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[1].args[2],netdev_hw_addr_list*
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[1].target,set_multicast_list
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[1].method_id,3
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[2].name,ndo_set_mac_address
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[2].slot,10
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[2].result,int
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[2].args.length,2
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[2].args[0],net_device*
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[2].args[1],void*
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[2].target,eth_mac_addr
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[2].method_id,4
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[3].name,ndo_validate_addr
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[3].slot,11
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[3].result,int
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[3].args.length,1
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[3].args[0],net_device*
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[3].target,eth_validate_addr
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[3].method_id,2
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[4].name,ndo_get_stats64
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[4].slot,21
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[4].result,void
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[4].args.length,2
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[4].args[0],net_device*
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[4].args[1],rtnl_link_stats64*
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[4].target,dummy_get_stats64
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[4].method_id,5
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[5].name,ndo_change_carrier
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[5].slot,66
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[5].result,int
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[5].args.length,2
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[5].args[0],net_device*
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[5].args[1],bool
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[5].target,dummy_change_carrier
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[5].method_id,6
+m3-net-coherent-20261002/packages/dummy/package/package-plan.json,0,json,method_mask,126
+m3-net-coherent-20261002/dummy-live-run.log,1,observation,text,M2_RUN=/workspaces/repository/results/m3-net-coherent-20261002/dummy-live QEMU_RC=1
+m3-net-coherent-20261002/dummy-live-run.log,1,field,M2_RUN,/workspaces/repository/results/m3-net-coherent-20261002/dummy-live
+m3-net-coherent-20261002/dummy-live-run.log,1,field,QEMU_RC,1
+m3-net-coherent-20261002/dummy-package.log,1,observation,text,PACKAGE_SEAL table=dummy_netdev_ops effects=8 mask=0x7e
+m3-net-coherent-20261002/dummy-package.log,1,field,table,dummy_netdev_ops
+m3-net-coherent-20261002/dummy-package.log,1,field,effects,8
+m3-net-coherent-20261002/dummy-package.log,1,field,mask,0x7e
+m3-net-coherent-20261002/dummy-package.log,2,observation,text,PACKAGE_BUILD tables=dummy_netdev_ops methods=6 mask=0x7e package=/workspaces/repository/results/m3-net-coherent-20261002/packages/dummy/package
+m3-net-coherent-20261002/dummy-package.log,2,field,tables,dummy_netdev_ops
+m3-net-coherent-20261002/dummy-package.log,2,field,methods,6
+m3-net-coherent-20261002/dummy-package.log,2,field,mask,0x7e
+m3-net-coherent-20261002/dummy-package.log,2,field,package,/workspaces/repository/results/m3-net-coherent-20261002/packages/dummy/package

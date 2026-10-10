@@ -1,0 +1,280 @@
+member,line_in_preview,record,key,value
+m3-nullblk-live-switch-20261002/generated/qemu-exit-code.txt,1,observation,text,1
+m3-nullblk-live-switch-20261002/generated/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00226-gda9178954994 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #73 SMP PREEMPT_DYNAMIC Fri Oct  2 05:30:30 UTC 2026"
+m3-nullblk-live-switch-20261002/generated/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-nullblk-live-switch-20261002/generated/guest.log,16,field,console,ttyS0
+m3-nullblk-live-switch-20261002/generated/guest.log,16,field,init,/init
+m3-nullblk-live-switch-20261002/generated/guest.log,16,field,panic,-1
+m3-nullblk-live-switch-20261002/generated/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-nullblk-live-switch-20261002/generated/guest.log,74,observation,text,[    0.002357] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-nullblk-live-switch-20261002/generated/guest.log,210,observation,text,[    0.556291] Kernel command line: console=ttyS0 init=/init panic=-1
+m3-nullblk-live-switch-20261002/generated/guest.log,210,field,console,ttyS0
+m3-nullblk-live-switch-20261002/generated/guest.log,210,field,init,/init
+m3-nullblk-live-switch-20261002/generated/guest.log,210,field,panic,-1
+m3-nullblk-live-switch-20261002/generated/guest.log,214,observation,text,[    0.556336] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+m3-nullblk-live-switch-20261002/generated/guest.log,228,observation,text,"[    0.599502] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+m3-nullblk-live-switch-20261002/generated/guest.log,228,field,HWalign,"64,"
+m3-nullblk-live-switch-20261002/generated/guest.log,228,field,Order,"0-3,"
+m3-nullblk-live-switch-20261002/generated/guest.log,228,field,MinObjects,"0,"
+m3-nullblk-live-switch-20261002/generated/guest.log,228,field,CPUs,"4,"
+m3-nullblk-live-switch-20261002/generated/guest.log,228,field,Nodes,1
+m3-nullblk-live-switch-20261002/generated/guest.log,236,observation,text,[    0.606196] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+m3-nullblk-live-switch-20261002/generated/guest.log,236,field,NR_CPUS,64
+m3-nullblk-live-switch-20261002/generated/guest.log,236,field,nr_cpu_ids,4.
+m3-nullblk-live-switch-20261002/generated/guest.log,244,observation,text,"[    0.606201] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m3-nullblk-live-switch-20261002/generated/guest.log,244,field,rcu_fanout_leaf,"16,"
+m3-nullblk-live-switch-20261002/generated/guest.log,244,field,nr_cpu_ids,4
+m3-nullblk-live-switch-20261002/generated/guest.log,246,observation,text,[    0.606407] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m3-nullblk-live-switch-20261002/generated/guest.log,246,field,rcu_task_cb_adjust,1
+m3-nullblk-live-switch-20261002/generated/guest.log,246,field,rcu_task_cpu_ids,4.
+m3-nullblk-live-switch-20261002/generated/guest.log,274,observation,text,[    1.009955] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m3-nullblk-live-switch-20261002/generated/guest.log,274,field,vector,0x30
+m3-nullblk-live-switch-20261002/generated/guest.log,274,field,apic1,0
+m3-nullblk-live-switch-20261002/generated/guest.log,274,field,pin1,2
+m3-nullblk-live-switch-20261002/generated/guest.log,274,field,apic2,-1
+m3-nullblk-live-switch-20261002/generated/guest.log,274,field,pin2,-1
+m3-nullblk-live-switch-20261002/generated/guest.log,278,observation,text,[    1.017621] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+m3-nullblk-live-switch-20261002/generated/guest.log,278,field,lpj,2200000)
+m3-nullblk-live-switch-20261002/generated/guest.log,378,observation,text,[    1.164964] audit: type=2000 audit(1790919601.535:1): state=initialized audit_enabled=0 res=1
+m3-nullblk-live-switch-20261002/generated/guest.log,378,field,type,2000
+m3-nullblk-live-switch-20261002/generated/guest.log,378,field,state,initialized
+m3-nullblk-live-switch-20261002/generated/guest.log,378,field,audit_enabled,0
+m3-nullblk-live-switch-20261002/generated/guest.log,378,field,res,1
+m3-nullblk-live-switch-20261002/generated/guest.log,416,observation,text,"[    1.260742] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+m3-nullblk-live-switch-20261002/generated/guest.log,416,field,pci,"nocrs"""
+m3-nullblk-live-switch-20261002/generated/guest.log,530,observation,text,[    1.506634] NetLabel:  domain hash size = 128
+m3-nullblk-live-switch-20261002/generated/guest.log,532,observation,text,[    1.508632] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+m3-nullblk-live-switch-20261002/generated/guest.log,546,observation,text,"[    1.784618] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+m3-nullblk-live-switch-20261002/generated/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+m3-nullblk-live-switch-20261002/generated/guest.log,618,observation,text,[    2.145378] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+m3-nullblk-live-switch-20261002/generated/guest.log,618,field,timestamp_bits,56
+m3-nullblk-live-switch-20261002/generated/guest.log,618,field,max_order,19
+m3-nullblk-live-switch-20261002/generated/guest.log,618,field,bucket_order,0
+m3-nullblk-live-switch-20261002/generated/guest.log,648,observation,text,"[    2.245073] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-nullblk-live-switch-20261002/generated/guest.log,734,observation,text,"[    2.479833]   ""trace_clock=local"""
+m3-nullblk-live-switch-20261002/generated/guest.log,734,field,trace_clock,"local"""
+m3-nullblk-live-switch-20261002/generated/guest.log,794,observation,text,M3_NULL_LIVE_FD phase=native write=4096 read=4096
+m3-nullblk-live-switch-20261002/generated/guest.log,794,field,phase,native
+m3-nullblk-live-switch-20261002/generated/guest.log,794,field,write,4096
+m3-nullblk-live-switch-20261002/generated/guest.log,794,field,read,4096
+m3-nullblk-live-switch-20261002/generated/guest.log,796,observation,text,M3_NULL_CONCURRENT phase=native threads=2 operations=64 pass=1
+m3-nullblk-live-switch-20261002/generated/guest.log,796,field,phase,native
+m3-nullblk-live-switch-20261002/generated/guest.log,796,field,threads,2
+m3-nullblk-live-switch-20261002/generated/guest.log,796,field,operations,64
+m3-nullblk-live-switch-20261002/generated/guest.log,796,field,pass,1
+m3-nullblk-live-switch-20261002/generated/guest.log,806,observation,text,M3_NULL_DD_PASS phase=native bytes=1048576_each_direction
+m3-nullblk-live-switch-20261002/generated/guest.log,806,field,phase,native
+m3-nullblk-live-switch-20261002/generated/guest.log,806,field,bytes,1048576_each_direction
+m3-nullblk-live-switch-20261002/generated/guest.log,808,observation,text,M3_MQ_NATIVE_ROUTE linux_entries=75
+m3-nullblk-live-switch-20261002/generated/guest.log,808,field,linux_entries,75
+m3-nullblk-live-switch-20261002/generated/guest.log,810,observation,text,M3_NULL_LIVE_FD phase=fault_fallback write=4096 read=4096
+m3-nullblk-live-switch-20261002/generated/guest.log,810,field,phase,fault_fallback
+m3-nullblk-live-switch-20261002/generated/guest.log,810,field,write,4096
+m3-nullblk-live-switch-20261002/generated/guest.log,810,field,read,4096
+m3-nullblk-live-switch-20261002/generated/guest.log,812,observation,text,M3_NULL_CONCURRENT phase=fault_fallback threads=2 operations=64 pass=1
+m3-nullblk-live-switch-20261002/generated/guest.log,812,field,phase,fault_fallback
+m3-nullblk-live-switch-20261002/generated/guest.log,812,field,threads,2
+m3-nullblk-live-switch-20261002/generated/guest.log,812,field,operations,64
+m3-nullblk-live-switch-20261002/generated/guest.log,812,field,pass,1
+m3-nullblk-live-switch-20261002/generated/guest.log,822,observation,text,M3_NULL_DD_PASS phase=fault_fallback bytes=1048576_each_direction
+m3-nullblk-live-switch-20261002/generated/guest.log,822,field,phase,fault_fallback
+m3-nullblk-live-switch-20261002/generated/guest.log,822,field,bytes,1048576_each_direction
+m3-nullblk-live-switch-20261002/generated/guest.log,824,observation,text,M3_MQ_FAULT_FALLBACK_PASS faults=1 linux_entries=150
+m3-nullblk-live-switch-20261002/generated/guest.log,824,field,faults,1
+m3-nullblk-live-switch-20261002/generated/guest.log,824,field,linux_entries,150
+m3-nullblk-live-switch-20261002/generated/guest.log,826,observation,text,M3_NULL_STOCK_VERIFIER_PASS provider_fd=6
+m3-nullblk-live-switch-20261002/generated/guest.log,826,field,provider_fd,6
+m3-nullblk-live-switch-20261002/generated/guest.log,828,observation,text,M3_NULL_PUBLISHED handle=3825205761 role=3825205762
+m3-nullblk-live-switch-20261002/generated/guest.log,828,field,handle,3825205761
+m3-nullblk-live-switch-20261002/generated/guest.log,828,field,role,3825205762
+m3-nullblk-live-switch-20261002/generated/guest.log,830,observation,text,M3_NULL_LIVE_FD phase=source_component write=4096 read=4096
+m3-nullblk-live-switch-20261002/generated/guest.log,830,field,phase,source_component
+m3-nullblk-live-switch-20261002/generated/guest.log,830,field,write,4096
+m3-nullblk-live-switch-20261002/generated/guest.log,830,field,read,4096
+m3-nullblk-live-switch-20261002/generated/guest.log,832,observation,text,M3_NULL_CONCURRENT phase=source_component threads=2 operations=64 pass=1
+m3-nullblk-live-switch-20261002/generated/guest.log,832,field,phase,source_component
+m3-nullblk-live-switch-20261002/generated/guest.log,832,field,threads,2
+m3-nullblk-live-switch-20261002/generated/guest.log,832,field,operations,64
+m3-nullblk-live-switch-20261002/generated/guest.log,832,field,pass,1
+m3-nullblk-live-switch-20261002/generated/guest.log,842,observation,text,M3_NULL_DD_PASS phase=source_component bytes=1048576_each_direction
+m3-nullblk-live-switch-20261002/generated/guest.log,842,field,phase,source_component
+m3-nullblk-live-switch-20261002/generated/guest.log,842,field,bytes,1048576_each_direction
+m3-nullblk-live-switch-20261002/generated/guest.log,844,observation,text,M3_NULL_SOURCE_TAKEOVER_PASS component_entries=75 linux_entries=150
+m3-nullblk-live-switch-20261002/generated/guest.log,844,field,component_entries,75
+m3-nullblk-live-switch-20261002/generated/guest.log,844,field,linux_entries,150
+m3-nullblk-live-switch-20261002/generated/guest.log,846,observation,text,M3_NULL_LIVE_FD phase=return_native write=4096 read=4096
+m3-nullblk-live-switch-20261002/generated/guest.log,846,field,phase,return_native
+m3-nullblk-live-switch-20261002/generated/guest.log,846,field,write,4096
+m3-nullblk-live-switch-20261002/generated/guest.log,846,field,read,4096
+m3-nullblk-live-switch-20261002/generated/guest.log,848,observation,text,M3_NULL_CONCURRENT phase=return_native threads=2 operations=64 pass=1
+m3-nullblk-live-switch-20261002/generated/guest.log,848,field,phase,return_native
+m3-nullblk-live-switch-20261002/generated/guest.log,848,field,threads,2
+m3-nullblk-live-switch-20261002/generated/guest.log,848,field,operations,64
+m3-nullblk-live-switch-20261002/generated/guest.log,848,field,pass,1
+m3-nullblk-live-switch-20261002/generated/guest.log,858,observation,text,M3_NULL_DD_PASS phase=return_native bytes=1048576_each_direction
+m3-nullblk-live-switch-20261002/generated/guest.log,858,field,phase,return_native
+m3-nullblk-live-switch-20261002/generated/guest.log,858,field,bytes,1048576_each_direction
+m3-nullblk-live-switch-20261002/generated/guest.log,860,observation,text,M3_NULL_LIVE_SWITCH pairs=96 pass=1
+m3-nullblk-live-switch-20261002/generated/guest.log,860,field,pairs,96
+m3-nullblk-live-switch-20261002/generated/guest.log,860,field,pass,1
+m3-nullblk-live-switch-20261002/generated/guest.log,862,observation,text,M3_NULL_LIVE_FD phase=detached write=4096 read=4096
+m3-nullblk-live-switch-20261002/generated/guest.log,862,field,phase,detached
+m3-nullblk-live-switch-20261002/generated/guest.log,862,field,write,4096
+m3-nullblk-live-switch-20261002/generated/guest.log,862,field,read,4096
+m3-nullblk-live-switch-20261002/generated/guest.log,864,observation,text,M3_NULL_CONCURRENT phase=detached threads=2 operations=64 pass=1
+m3-nullblk-live-switch-20261002/generated/guest.log,864,field,phase,detached
+m3-nullblk-live-switch-20261002/generated/guest.log,864,field,threads,2
+m3-nullblk-live-switch-20261002/generated/guest.log,864,field,operations,64
+m3-nullblk-live-switch-20261002/generated/guest.log,864,field,pass,1
+m3-nullblk-live-switch-20261002/generated/guest.log,874,observation,text,M3_NULL_DD_PASS phase=detached bytes=1048576_each_direction
+m3-nullblk-live-switch-20261002/generated/guest.log,874,field,phase,detached
+m3-nullblk-live-switch-20261002/generated/guest.log,874,field,bytes,1048576_each_direction
+m3-nullblk-live-switch-20261002/generated/guest.log,876,observation,text,M3_NULL_ROUTE_NATIVE_PASS
+m3-nullblk-live-switch-20261002/generated/guest.log,878,observation,text,M3_NULL_NATIVE_PASS
+m3-nullblk-live-switch-20261002/generated/guest.log,880,observation,text,M3_NULL_ORACLE_RC=0
+m3-nullblk-live-switch-20261002/generated/guest.log,880,field,M3_NULL_ORACLE_RC,0
+m3-nullblk-live-switch-20261002/generated/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-nullblk-live-switch-20261002/generated/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-nullblk-live-switch-20261002/generated/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-nullblk-live-switch-20261002/generated/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-nullblk-live-switch-20261002/generated-final/qemu-exit-code.txt,1,observation,text,1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00226-gda9178954994 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #73 SMP PREEMPT_DYNAMIC Fri Oct  2 05:30:30 UTC 2026"
+m3-nullblk-live-switch-20261002/generated-final/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,16,field,console,ttyS0
+m3-nullblk-live-switch-20261002/generated-final/guest.log,16,field,init,/init
+m3-nullblk-live-switch-20261002/generated-final/guest.log,16,field,panic,-1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-nullblk-live-switch-20261002/generated-final/guest.log,74,observation,text,[    0.003169] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-nullblk-live-switch-20261002/generated-final/guest.log,210,observation,text,[    0.884595] Kernel command line: console=ttyS0 init=/init panic=-1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,210,field,console,ttyS0
+m3-nullblk-live-switch-20261002/generated-final/guest.log,210,field,init,/init
+m3-nullblk-live-switch-20261002/generated-final/guest.log,210,field,panic,-1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,214,observation,text,[    0.884897] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+m3-nullblk-live-switch-20261002/generated-final/guest.log,228,observation,text,"[    0.953044] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+m3-nullblk-live-switch-20261002/generated-final/guest.log,228,field,HWalign,"64,"
+m3-nullblk-live-switch-20261002/generated-final/guest.log,228,field,Order,"0-3,"
+m3-nullblk-live-switch-20261002/generated-final/guest.log,228,field,MinObjects,"0,"
+m3-nullblk-live-switch-20261002/generated-final/guest.log,228,field,CPUs,"4,"
+m3-nullblk-live-switch-20261002/generated-final/guest.log,228,field,Nodes,1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,236,observation,text,[    0.964614] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+m3-nullblk-live-switch-20261002/generated-final/guest.log,236,field,NR_CPUS,64
+m3-nullblk-live-switch-20261002/generated-final/guest.log,236,field,nr_cpu_ids,4.
+m3-nullblk-live-switch-20261002/generated-final/guest.log,244,observation,text,"[    0.964618] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m3-nullblk-live-switch-20261002/generated-final/guest.log,244,field,rcu_fanout_leaf,"16,"
+m3-nullblk-live-switch-20261002/generated-final/guest.log,244,field,nr_cpu_ids,4
+m3-nullblk-live-switch-20261002/generated-final/guest.log,246,observation,text,[    0.964986] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m3-nullblk-live-switch-20261002/generated-final/guest.log,246,field,rcu_task_cb_adjust,1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,246,field,rcu_task_cpu_ids,4.
+m3-nullblk-live-switch-20261002/generated-final/guest.log,274,observation,text,[    1.521705] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,274,field,vector,0x30
+m3-nullblk-live-switch-20261002/generated-final/guest.log,274,field,apic1,0
+m3-nullblk-live-switch-20261002/generated-final/guest.log,274,field,pin1,2
+m3-nullblk-live-switch-20261002/generated-final/guest.log,274,field,apic2,-1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,274,field,pin2,-1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,278,observation,text,[    1.541309] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+m3-nullblk-live-switch-20261002/generated-final/guest.log,278,field,lpj,2200000)
+m3-nullblk-live-switch-20261002/generated-final/guest.log,378,observation,text,[    1.796936] audit: type=2000 audit(1790919637.996:1): state=initialized audit_enabled=0 res=1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,378,field,type,2000
+m3-nullblk-live-switch-20261002/generated-final/guest.log,378,field,state,initialized
+m3-nullblk-live-switch-20261002/generated-final/guest.log,378,field,audit_enabled,0
+m3-nullblk-live-switch-20261002/generated-final/guest.log,378,field,res,1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,416,observation,text,"[    1.835630] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+m3-nullblk-live-switch-20261002/generated-final/guest.log,416,field,pci,"nocrs"""
+m3-nullblk-live-switch-20261002/generated-final/guest.log,530,observation,text,[    1.973304] NetLabel:  domain hash size = 128
+m3-nullblk-live-switch-20261002/generated-final/guest.log,532,observation,text,[    1.974306] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+m3-nullblk-live-switch-20261002/generated-final/guest.log,546,observation,text,"[    2.253289] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+m3-nullblk-live-switch-20261002/generated-final/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+m3-nullblk-live-switch-20261002/generated-final/guest.log,618,observation,text,[    2.776660] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+m3-nullblk-live-switch-20261002/generated-final/guest.log,618,field,timestamp_bits,56
+m3-nullblk-live-switch-20261002/generated-final/guest.log,618,field,max_order,19
+m3-nullblk-live-switch-20261002/generated-final/guest.log,618,field,bucket_order,0
+m3-nullblk-live-switch-20261002/generated-final/guest.log,648,observation,text,"[    2.874811] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-nullblk-live-switch-20261002/generated-final/guest.log,734,observation,text,"[    3.132465]   ""trace_clock=local"""
+m3-nullblk-live-switch-20261002/generated-final/guest.log,734,field,trace_clock,"local"""
+m3-nullblk-live-switch-20261002/generated-final/guest.log,794,observation,text,M3_NULL_LIVE_FD phase=native write=4096 read=4096
+m3-nullblk-live-switch-20261002/generated-final/guest.log,794,field,phase,native
+m3-nullblk-live-switch-20261002/generated-final/guest.log,794,field,write,4096
+m3-nullblk-live-switch-20261002/generated-final/guest.log,794,field,read,4096
+m3-nullblk-live-switch-20261002/generated-final/guest.log,796,observation,text,M3_NULL_CONCURRENT phase=native threads=2 operations=64 pass=1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,796,field,phase,native
+m3-nullblk-live-switch-20261002/generated-final/guest.log,796,field,threads,2
+m3-nullblk-live-switch-20261002/generated-final/guest.log,796,field,operations,64
+m3-nullblk-live-switch-20261002/generated-final/guest.log,796,field,pass,1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,806,observation,text,M3_NULL_DD_PASS phase=native bytes=1048576_each_direction
+m3-nullblk-live-switch-20261002/generated-final/guest.log,806,field,phase,native
+m3-nullblk-live-switch-20261002/generated-final/guest.log,806,field,bytes,1048576_each_direction
+m3-nullblk-live-switch-20261002/generated-final/guest.log,808,observation,text,M3_MQ_NATIVE_ROUTE linux_entries=75
+m3-nullblk-live-switch-20261002/generated-final/guest.log,808,field,linux_entries,75
+m3-nullblk-live-switch-20261002/generated-final/guest.log,810,observation,text,M3_NULL_LIVE_FD phase=fault_fallback write=4096 read=4096
+m3-nullblk-live-switch-20261002/generated-final/guest.log,810,field,phase,fault_fallback
+m3-nullblk-live-switch-20261002/generated-final/guest.log,810,field,write,4096
+m3-nullblk-live-switch-20261002/generated-final/guest.log,810,field,read,4096
+m3-nullblk-live-switch-20261002/generated-final/guest.log,812,observation,text,M3_NULL_CONCURRENT phase=fault_fallback threads=2 operations=64 pass=1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,812,field,phase,fault_fallback
+m3-nullblk-live-switch-20261002/generated-final/guest.log,812,field,threads,2
+m3-nullblk-live-switch-20261002/generated-final/guest.log,812,field,operations,64
+m3-nullblk-live-switch-20261002/generated-final/guest.log,812,field,pass,1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,822,observation,text,M3_NULL_DD_PASS phase=fault_fallback bytes=1048576_each_direction
+m3-nullblk-live-switch-20261002/generated-final/guest.log,822,field,phase,fault_fallback
+m3-nullblk-live-switch-20261002/generated-final/guest.log,822,field,bytes,1048576_each_direction
+m3-nullblk-live-switch-20261002/generated-final/guest.log,824,observation,text,M3_MQ_FAULT_FALLBACK_PASS faults=1 linux_entries=150
+m3-nullblk-live-switch-20261002/generated-final/guest.log,824,field,faults,1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,824,field,linux_entries,150
+m3-nullblk-live-switch-20261002/generated-final/guest.log,826,observation,text,M3_NULL_STOCK_VERIFIER_PASS provider_fd=6
+m3-nullblk-live-switch-20261002/generated-final/guest.log,826,field,provider_fd,6
+m3-nullblk-live-switch-20261002/generated-final/guest.log,828,observation,text,M3_NULL_PUBLISHED handle=3825205761 role=3825205762
+m3-nullblk-live-switch-20261002/generated-final/guest.log,828,field,handle,3825205761
+m3-nullblk-live-switch-20261002/generated-final/guest.log,828,field,role,3825205762
+m3-nullblk-live-switch-20261002/generated-final/guest.log,830,observation,text,M3_NULL_LIVE_FD phase=source_component write=4096 read=4096
+m3-nullblk-live-switch-20261002/generated-final/guest.log,830,field,phase,source_component
+m3-nullblk-live-switch-20261002/generated-final/guest.log,830,field,write,4096
+m3-nullblk-live-switch-20261002/generated-final/guest.log,830,field,read,4096
+m3-nullblk-live-switch-20261002/generated-final/guest.log,832,observation,text,M3_NULL_CONCURRENT phase=source_component threads=2 operations=64 pass=1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,832,field,phase,source_component
+m3-nullblk-live-switch-20261002/generated-final/guest.log,832,field,threads,2
+m3-nullblk-live-switch-20261002/generated-final/guest.log,832,field,operations,64
+m3-nullblk-live-switch-20261002/generated-final/guest.log,832,field,pass,1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,842,observation,text,M3_NULL_DD_PASS phase=source_component bytes=1048576_each_direction
+m3-nullblk-live-switch-20261002/generated-final/guest.log,842,field,phase,source_component
+m3-nullblk-live-switch-20261002/generated-final/guest.log,842,field,bytes,1048576_each_direction
+m3-nullblk-live-switch-20261002/generated-final/guest.log,844,observation,text,M3_NULL_SOURCE_TAKEOVER_PASS component_entries=75 linux_entries=150
+m3-nullblk-live-switch-20261002/generated-final/guest.log,844,field,component_entries,75
+m3-nullblk-live-switch-20261002/generated-final/guest.log,844,field,linux_entries,150
+m3-nullblk-live-switch-20261002/generated-final/guest.log,846,observation,text,M3_NULL_LIVE_FD phase=return_native write=4096 read=4096
+m3-nullblk-live-switch-20261002/generated-final/guest.log,846,field,phase,return_native
+m3-nullblk-live-switch-20261002/generated-final/guest.log,846,field,write,4096
+m3-nullblk-live-switch-20261002/generated-final/guest.log,846,field,read,4096
+m3-nullblk-live-switch-20261002/generated-final/guest.log,848,observation,text,M3_NULL_CONCURRENT phase=return_native threads=2 operations=64 pass=1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,848,field,phase,return_native
+m3-nullblk-live-switch-20261002/generated-final/guest.log,848,field,threads,2
+m3-nullblk-live-switch-20261002/generated-final/guest.log,848,field,operations,64
+m3-nullblk-live-switch-20261002/generated-final/guest.log,848,field,pass,1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,858,observation,text,M3_NULL_DD_PASS phase=return_native bytes=1048576_each_direction
+m3-nullblk-live-switch-20261002/generated-final/guest.log,858,field,phase,return_native
+m3-nullblk-live-switch-20261002/generated-final/guest.log,858,field,bytes,1048576_each_direction
+m3-nullblk-live-switch-20261002/generated-final/guest.log,860,observation,text,M3_NULL_LIVE_SWITCH pairs=96 component_added=64 native_added=64 pass=1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,860,field,pairs,96
+m3-nullblk-live-switch-20261002/generated-final/guest.log,860,field,component_added,64
+m3-nullblk-live-switch-20261002/generated-final/guest.log,860,field,native_added,64
+m3-nullblk-live-switch-20261002/generated-final/guest.log,860,field,pass,1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,862,observation,text,M3_NULL_LIVE_FD phase=detached write=4096 read=4096
+m3-nullblk-live-switch-20261002/generated-final/guest.log,862,field,phase,detached
+m3-nullblk-live-switch-20261002/generated-final/guest.log,862,field,write,4096
+m3-nullblk-live-switch-20261002/generated-final/guest.log,862,field,read,4096
+m3-nullblk-live-switch-20261002/generated-final/guest.log,864,observation,text,M3_NULL_CONCURRENT phase=detached threads=2 operations=64 pass=1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,864,field,phase,detached
+m3-nullblk-live-switch-20261002/generated-final/guest.log,864,field,threads,2
+m3-nullblk-live-switch-20261002/generated-final/guest.log,864,field,operations,64
+m3-nullblk-live-switch-20261002/generated-final/guest.log,864,field,pass,1
+m3-nullblk-live-switch-20261002/generated-final/guest.log,874,observation,text,M3_NULL_DD_PASS phase=detac[    3.885653] m3-null-oracle (91) used greatest stack depth: 13128 bytes left
+m3-nullblk-live-switch-20261002/generated-final/guest.log,874,field,phase,detac[
+m3-nullblk-live-switch-20261002/generated-final/guest.log,876,observation,text,hed bytes=1048576_each_direction
+m3-nullblk-live-switch-20261002/generated-final/guest.log,876,field,bytes,1048576_each_direction
+m3-nullblk-live-switch-20261002/generated-final/guest.log,878,observation,text,M3_NULL_ROUTE_NATIVE_PASS
+m3-nullblk-live-switch-20261002/generated-final/guest.log,880,observation,text,M3_NULL_NATIVE_PASS
+m3-nullblk-live-switch-20261002/generated-final/guest.log,882,observation,text,M3_NULL_ORACLE_RC=0
+m3-nullblk-live-switch-20261002/generated-final/guest.log,882,field,M3_NULL_ORACLE_RC,0
+m3-nullblk-live-switch-20261002/generated-final/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-nullblk-live-switch-20261002/generated-final/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-nullblk-live-switch-20261002/generated-final/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-nullblk-live-switch-20261002/generated-final/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64

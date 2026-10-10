@@ -1,0 +1,49 @@
+member,line_in_preview,record,key,value
+m3-block-closure-final-20261002/null_blk/command.json,0,json,.length,16
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[0],/usr/bin/python3
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[2],--btf
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[3],/workspaces/repository/results/m3-batch-integrated-admission-20261002/btf.raw
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[4],--contract
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[5],/workspaces/repository/experiments/p-planner/contract.yaml
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[6],--source
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[7],drivers/block/null_blk/main.c
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[8],--route-header
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[9],/workspaces/repository/kernel/kernel/ebpfos/mqops-route-generated.h
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[10],--build
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[11],/workspaces/repository/.build/kernel-x86_64
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[12],--out
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[13],/workspaces/repository/results/m3-block-closure-final-20261002/null_blk
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[14],--table
+m3-block-closure-final-20261002/null_blk/command.json,0,json,[15],null_mq_ops
+m3-block-closure-final-20261002/null_blk/source-compile.log,1,observation,text,compile_exit=0 source=drivers/block/null_blk/main.c out=/workspaces/repository/results/m3-block-closure-final-20261002/null_blk/source
+m3-block-closure-final-20261002/null_blk/source-compile.log,1,field,compile_exit,0
+m3-block-closure-final-20261002/null_blk/source-compile.log,1,field,source,drivers/block/null_blk/main.c
+m3-block-closure-final-20261002/null_blk/source-compile.log,1,field,out,/workspaces/repository/results/m3-block-closure-final-20261002/null_blk/source
+m3-block-closure-final-20261002/null_blk/probes/queue_rq/callback-llc.log,1,observation,text,"error: kernel/drivers/block/null_blk/main.c:1300:9: in function null_handle_data_transfer i8 (ptr, i64): 0x571dbb537380: i64 = GlobalAddress<ptr @null_transfer> 0, kernel/drivers/block/null_blk/main.c:1300:9 too many arguments"
+m3-block-closure-final-20261002/null_blk/probes/queue_rq/callback-llc.log,3,observation,text,"error: <unknown>:0:0: in function null_transfer i8 (ptr, ptr, i32, i32, i1, i64, i1): stack arguments are not supported"
+m3-block-closure-final-20261002/null_blk/probes/queue_rq/callback-llc.log,5,observation,text,error: kernel/include/linux/overflow.h:334:6: in function null_alloc_page ptr (): A call to built-in function '__multi3' is not supported.
+m3-block-closure-final-20261002/null_blk/probes/queue_rq/callback-llc.log,7,observation,text,error: kernel/include/linux/overflow.h:334:6: in function null_alloc_page ptr (): only small returns supported
+m3-block-closure-final-20261002/null_blk/probes/queue_rq/callback-llc.log,9,observation,text,"error: <unknown>:0:0: in function _printk i32 (ptr, ...): variadic functions are not supported"
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,.length,16
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[0],/usr/bin/python3
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[2],--btf
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[3],/workspaces/repository/results/m3-batch-integrated-admission-20261002/btf.raw
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[4],--contract
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[5],/workspaces/repository/experiments/p-planner/contract.yaml
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[6],--source
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[7],drivers/block/brd.c
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[8],--route-header
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[9],/workspaces/repository/kernel/kernel/ebpfos/bops-route-generated.h
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[10],--build
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[11],/workspaces/repository/.build/kernel-x86_64
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[12],--out
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[13],/workspaces/repository/results/m3-block-closure-final-20261002/drivers_block_brd
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[14],--table
+m3-block-closure-final-20261002/drivers_block_brd/command.json,0,json,[15],brd_fops
+m3-block-closure-final-20261002/drivers_block_brd/source-compile.log,1,observation,text,compile_exit=0 source=drivers/block/brd.c out=/workspaces/repository/results/m3-block-closure-final-20261002/drivers_block_brd/source
+m3-block-closure-final-20261002/drivers_block_brd/source-compile.log,1,field,compile_exit,0
+m3-block-closure-final-20261002/drivers_block_brd/source-compile.log,1,field,source,drivers/block/brd.c
+m3-block-closure-final-20261002/drivers_block_brd/source-compile.log,1,field,out,/workspaces/repository/results/m3-block-closure-final-20261002/drivers_block_brd/source
+m3-block-closure-final-20261002/drivers_block_brd/probes/submit_bio/callback-llc.log,1,observation,text,"error: <unknown>:0:0: in function _printk i32 (ptr, ...): variadic functions are not supported"

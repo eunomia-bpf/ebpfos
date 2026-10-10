@@ -1,0 +1,223 @@
+member,line_in_preview,record,key,value
+m3-live-rebind-20261002/veth/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00230-gf368cbacc312 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #77 SMP PREEMPT_DYNAMIC Fri Oct  2 06:09:19 UTC 2026"
+m3-live-rebind-20261002/veth/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-live-rebind-20261002/veth/guest.log,16,field,console,ttyS0
+m3-live-rebind-20261002/veth/guest.log,16,field,init,/init
+m3-live-rebind-20261002/veth/guest.log,16,field,panic,-1
+m3-live-rebind-20261002/veth/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-live-rebind-20261002/veth/guest.log,74,observation,text,[    0.002401] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-live-rebind-20261002/veth/guest.log,210,observation,text,[    0.028586] Kernel command line: console=ttyS0 init=/init panic=-1
+m3-live-rebind-20261002/veth/guest.log,210,field,console,ttyS0
+m3-live-rebind-20261002/veth/guest.log,210,field,init,/init
+m3-live-rebind-20261002/veth/guest.log,210,field,panic,-1
+m3-live-rebind-20261002/veth/guest.log,214,observation,text,[    0.028625] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+m3-live-rebind-20261002/veth/guest.log,228,observation,text,"[    0.034013] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+m3-live-rebind-20261002/veth/guest.log,228,field,HWalign,"64,"
+m3-live-rebind-20261002/veth/guest.log,228,field,Order,"0-3,"
+m3-live-rebind-20261002/veth/guest.log,228,field,MinObjects,"0,"
+m3-live-rebind-20261002/veth/guest.log,228,field,CPUs,"4,"
+m3-live-rebind-20261002/veth/guest.log,228,field,Nodes,1
+m3-live-rebind-20261002/veth/guest.log,236,observation,text,[    0.035118] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+m3-live-rebind-20261002/veth/guest.log,236,field,NR_CPUS,64
+m3-live-rebind-20261002/veth/guest.log,236,field,nr_cpu_ids,4.
+m3-live-rebind-20261002/veth/guest.log,244,observation,text,"[    0.035122] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m3-live-rebind-20261002/veth/guest.log,244,field,rcu_fanout_leaf,"16,"
+m3-live-rebind-20261002/veth/guest.log,244,field,nr_cpu_ids,4
+m3-live-rebind-20261002/veth/guest.log,246,observation,text,[    0.035139] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m3-live-rebind-20261002/veth/guest.log,246,field,rcu_task_cb_adjust,1
+m3-live-rebind-20261002/veth/guest.log,246,field,rcu_task_cpu_ids,4.
+m3-live-rebind-20261002/veth/guest.log,274,observation,text,[    0.493755] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m3-live-rebind-20261002/veth/guest.log,274,field,vector,0x30
+m3-live-rebind-20261002/veth/guest.log,274,field,apic1,0
+m3-live-rebind-20261002/veth/guest.log,274,field,pin1,2
+m3-live-rebind-20261002/veth/guest.log,274,field,apic2,-1
+m3-live-rebind-20261002/veth/guest.log,274,field,pin2,-1
+m3-live-rebind-20261002/veth/guest.log,278,observation,text,[    0.503008] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+m3-live-rebind-20261002/veth/guest.log,278,field,lpj,2200000)
+m3-live-rebind-20261002/veth/guest.log,378,observation,text,[    0.591444] audit: type=2000 audit(1790922210.004:1): state=initialized audit_enabled=0 res=1
+m3-live-rebind-20261002/veth/guest.log,378,field,type,2000
+m3-live-rebind-20261002/veth/guest.log,378,field,state,initialized
+m3-live-rebind-20261002/veth/guest.log,378,field,audit_enabled,0
+m3-live-rebind-20261002/veth/guest.log,378,field,res,1
+m3-live-rebind-20261002/veth/guest.log,416,observation,text,"[    0.618060] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+m3-live-rebind-20261002/veth/guest.log,416,field,pci,"nocrs"""
+m3-live-rebind-20261002/veth/guest.log,530,observation,text,[    0.700038] NetLabel:  domain hash size = 128
+m3-live-rebind-20261002/veth/guest.log,532,observation,text,[    0.701019] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+m3-live-rebind-20261002/veth/guest.log,546,observation,text,"[    0.983003] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+m3-live-rebind-20261002/veth/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+m3-live-rebind-20261002/veth/guest.log,616,observation,text,[    1.131212] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+m3-live-rebind-20261002/veth/guest.log,616,field,timestamp_bits,56
+m3-live-rebind-20261002/veth/guest.log,616,field,max_order,19
+m3-live-rebind-20261002/veth/guest.log,616,field,bucket_order,0
+m3-live-rebind-20261002/veth/guest.log,646,observation,text,"[    1.182039] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-live-rebind-20261002/veth/guest.log,732,observation,text,"[    1.333391]   ""trace_clock=local"""
+m3-live-rebind-20261002/veth/guest.log,732,field,trace_clock,"local"""
+m3-live-rebind-20261002/veth/guest.log,782,observation,text,VETH_INSMOD_RC=0
+m3-live-rebind-20261002/veth/guest.log,782,field,VETH_INSMOD_RC,0
+m3-live-rebind-20261002/veth/guest.log,790,observation,text,VETH_GRO_OFF_RC=0
+m3-live-rebind-20261002/veth/guest.log,790,field,VETH_GRO_OFF_RC,0
+m3-live-rebind-20261002/veth/guest.log,798,observation,text,M2_TRAFFIC phase=native before=2 after=7 ping_status=0
+m3-live-rebind-20261002/veth/guest.log,798,field,phase,native
+m3-live-rebind-20261002/veth/guest.log,798,field,before,2
+m3-live-rebind-20261002/veth/guest.log,798,field,after,7
+m3-live-rebind-20261002/veth/guest.log,798,field,ping_status,0
+m3-live-rebind-20261002/veth/guest.log,800,observation,text,M2_TRAFFIC phase=fault-rollback before=7 after=13 ping_status=0
+m3-live-rebind-20261002/veth/guest.log,800,field,phase,fault-rollback
+m3-live-rebind-20261002/veth/guest.log,800,field,before,7
+m3-live-rebind-20261002/veth/guest.log,800,field,after,13
+m3-live-rebind-20261002/veth/guest.log,800,field,ping_status,0
+m3-live-rebind-20261002/veth/guest.log,802,observation,text,M2_FAULT linux=11 component=0 faults=1
+m3-live-rebind-20261002/veth/guest.log,802,field,linux,11
+m3-live-rebind-20261002/veth/guest.log,802,field,component,0
+m3-live-rebind-20261002/veth/guest.log,802,field,faults,1
+m3-live-rebind-20261002/veth/guest.log,804,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m3-live-rebind-20261002/veth/guest.log,804,field,provider_fd,5
+m3-live-rebind-20261002/veth/guest.log,806,observation,text,M2_PUBLISHED handle=3808428033 role=3808428034
+m3-live-rebind-20261002/veth/guest.log,806,field,handle,3808428033
+m3-live-rebind-20261002/veth/guest.log,806,field,role,3808428034
+m3-live-rebind-20261002/veth/guest.log,808,observation,text,M2_TRAFFIC phase=component before=13 after=18 ping_status=0
+m3-live-rebind-20261002/veth/guest.log,808,field,phase,component
+m3-live-rebind-20261002/veth/guest.log,808,field,before,13
+m3-live-rebind-20261002/veth/guest.log,808,field,after,18
+m3-live-rebind-20261002/veth/guest.log,808,field,ping_status,0
+m3-live-rebind-20261002/veth/guest.log,810,observation,text,M2_COMPONENT linux=11 component=5 faults=1
+m3-live-rebind-20261002/veth/guest.log,810,field,linux,11
+m3-live-rebind-20261002/veth/guest.log,810,field,component,5
+m3-live-rebind-20261002/veth/guest.log,810,field,faults,1
+m3-live-rebind-20261002/veth/guest.log,812,observation,text,M2_VETH_SOURCE_IFLINK entries=1 peer_ifindex=2
+m3-live-rebind-20261002/veth/guest.log,812,field,entries,1
+m3-live-rebind-20261002/veth/guest.log,812,field,peer_ifindex,2
+m3-live-rebind-20261002/veth/guest.log,814,observation,text,M2_DELEGATED entries=0
+m3-live-rebind-20261002/veth/guest.log,814,field,entries,0
+m3-live-rebind-20261002/veth/guest.log,816,observation,text,M2_TRAFFIC phase=return-native before=18 after=23 ping_status=0
+m3-live-rebind-20261002/veth/guest.log,816,field,phase,return-native
+m3-live-rebind-20261002/veth/guest.log,816,field,before,18
+m3-live-rebind-20261002/veth/guest.log,816,field,after,23
+m3-live-rebind-20261002/veth/guest.log,816,field,ping_status,0
+m3-live-rebind-20261002/veth/guest.log,818,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=6
+m3-live-rebind-20261002/veth/guest.log,818,field,packets,23
+m3-live-rebind-20261002/veth/guest.log,818,field,fault_rollback,1
+m3-live-rebind-20261002/veth/guest.log,818,field,component_entries,6
+m3-live-rebind-20261002/veth/guest.log,820,observation,text,M2_ORACLE_RC=0
+m3-live-rebind-20261002/veth/guest.log,820,field,M2_ORACLE_RC,0
+m3-live-rebind-20261002/veth/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-live-rebind-20261002/veth/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-live-rebind-20261002/veth/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-live-rebind-20261002/veth/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-live-rebind-20261002/veth/command.txt,3,observation,text,run=/workspaces/repository/results/m3-live-rebind-20261002/veth
+m3-live-rebind-20261002/veth/command.txt,3,field,run,/workspaces/repository/results/m3-live-rebind-20261002/veth
+m3-live-rebind-20261002/veth/rebind.log,1,observation,text,PACKAGE_REBIND effects=14 object=/workspaces/repository/results/m3-live-rebind-20261002/veth/objects/veth-provider.bpf.o
+m3-live-rebind-20261002/veth/rebind.log,1,field,effects,14
+m3-live-rebind-20261002/veth/rebind.log,1,field,object,/workspaces/repository/results/m3-live-rebind-20261002/veth/objects/veth-provider.bpf.o
+m3-live-rebind-20261002/dummy/qemu-exit-code.txt,1,observation,text,1
+m3-live-rebind-20261002/dummy/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00230-gf368cbacc312 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #77 SMP PREEMPT_DYNAMIC Fri Oct  2 06:09:19 UTC 2026"
+m3-live-rebind-20261002/dummy/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-live-rebind-20261002/dummy/guest.log,16,field,console,ttyS0
+m3-live-rebind-20261002/dummy/guest.log,16,field,init,/init
+m3-live-rebind-20261002/dummy/guest.log,16,field,panic,-1
+m3-live-rebind-20261002/dummy/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-live-rebind-20261002/dummy/guest.log,74,observation,text,[    0.003073] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-live-rebind-20261002/dummy/guest.log,210,observation,text,[    0.029237] Kernel command line: console=ttyS0 init=/init panic=-1
+m3-live-rebind-20261002/dummy/guest.log,210,field,console,ttyS0
+m3-live-rebind-20261002/dummy/guest.log,210,field,init,/init
+m3-live-rebind-20261002/dummy/guest.log,210,field,panic,-1
+m3-live-rebind-20261002/dummy/guest.log,214,observation,text,[    0.029279] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+m3-live-rebind-20261002/dummy/guest.log,228,observation,text,"[    0.034447] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+m3-live-rebind-20261002/dummy/guest.log,228,field,HWalign,"64,"
+m3-live-rebind-20261002/dummy/guest.log,228,field,Order,"0-3,"
+m3-live-rebind-20261002/dummy/guest.log,228,field,MinObjects,"0,"
+m3-live-rebind-20261002/dummy/guest.log,228,field,CPUs,"4,"
+m3-live-rebind-20261002/dummy/guest.log,228,field,Nodes,1
+m3-live-rebind-20261002/dummy/guest.log,236,observation,text,[    0.035418] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+m3-live-rebind-20261002/dummy/guest.log,236,field,NR_CPUS,64
+m3-live-rebind-20261002/dummy/guest.log,236,field,nr_cpu_ids,4.
+m3-live-rebind-20261002/dummy/guest.log,244,observation,text,"[    0.035422] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m3-live-rebind-20261002/dummy/guest.log,244,field,rcu_fanout_leaf,"16,"
+m3-live-rebind-20261002/dummy/guest.log,244,field,nr_cpu_ids,4
+m3-live-rebind-20261002/dummy/guest.log,246,observation,text,[    0.035428] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m3-live-rebind-20261002/dummy/guest.log,246,field,rcu_task_cb_adjust,1
+m3-live-rebind-20261002/dummy/guest.log,246,field,rcu_task_cpu_ids,4.
+m3-live-rebind-20261002/dummy/guest.log,274,observation,text,[    0.439708] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m3-live-rebind-20261002/dummy/guest.log,274,field,vector,0x30
+m3-live-rebind-20261002/dummy/guest.log,274,field,apic1,0
+m3-live-rebind-20261002/dummy/guest.log,274,field,pin1,2
+m3-live-rebind-20261002/dummy/guest.log,274,field,apic2,-1
+m3-live-rebind-20261002/dummy/guest.log,274,field,pin2,-1
+m3-live-rebind-20261002/dummy/guest.log,278,observation,text,[    0.447810] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+m3-live-rebind-20261002/dummy/guest.log,278,field,lpj,2200000)
+m3-live-rebind-20261002/dummy/guest.log,378,observation,text,[    0.538292] audit: type=2000 audit(1790922176.557:1): state=initialized audit_enabled=0 res=1
+m3-live-rebind-20261002/dummy/guest.log,378,field,type,2000
+m3-live-rebind-20261002/dummy/guest.log,378,field,state,initialized
+m3-live-rebind-20261002/dummy/guest.log,378,field,audit_enabled,0
+m3-live-rebind-20261002/dummy/guest.log,378,field,res,1
+m3-live-rebind-20261002/dummy/guest.log,416,observation,text,"[    0.584858] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+m3-live-rebind-20261002/dummy/guest.log,416,field,pci,"nocrs"""
+m3-live-rebind-20261002/dummy/guest.log,530,observation,text,[    0.784838] NetLabel:  domain hash size = 128
+m3-live-rebind-20261002/dummy/guest.log,532,observation,text,[    0.786820] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+m3-live-rebind-20261002/dummy/guest.log,546,observation,text,"[    1.075804] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+m3-live-rebind-20261002/dummy/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+m3-live-rebind-20261002/dummy/guest.log,616,observation,text,[    1.221529] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+m3-live-rebind-20261002/dummy/guest.log,616,field,timestamp_bits,56
+m3-live-rebind-20261002/dummy/guest.log,616,field,max_order,19
+m3-live-rebind-20261002/dummy/guest.log,616,field,bucket_order,0
+m3-live-rebind-20261002/dummy/guest.log,646,observation,text,"[    1.266806] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-live-rebind-20261002/dummy/guest.log,732,observation,text,"[    1.403826]   ""trace_clock=local"""
+m3-live-rebind-20261002/dummy/guest.log,732,field,trace_clock,"local"""
+m3-live-rebind-20261002/dummy/guest.log,780,observation,text,DUMMY_INSMOD_RC=0
+m3-live-rebind-20261002/dummy/guest.log,780,field,DUMMY_INSMOD_RC,0
+m3-live-rebind-20261002/dummy/guest.log,788,observation,text,M2_TRAFFIC phase=native before=0 after=5 ping_status=256
+m3-live-rebind-20261002/dummy/guest.log,788,field,phase,native
+m3-live-rebind-20261002/dummy/guest.log,788,field,before,0
+m3-live-rebind-20261002/dummy/guest.log,788,field,after,5
+m3-live-rebind-20261002/dummy/guest.log,788,field,ping_status,256
+m3-live-rebind-20261002/dummy/guest.log,790,observation,text,M2_TRAFFIC phase=fault-rollback before=5 after=10 ping_status=256
+m3-live-rebind-20261002/dummy/guest.log,790,field,phase,fault-rollback
+m3-live-rebind-20261002/dummy/guest.log,790,field,before,5
+m3-live-rebind-20261002/dummy/guest.log,790,field,after,10
+m3-live-rebind-20261002/dummy/guest.log,790,field,ping_status,256
+m3-live-rebind-20261002/dummy/guest.log,792,observation,text,M2_FAULT linux=15 component=0 faults=1
+m3-live-rebind-20261002/dummy/guest.log,792,field,linux,15
+m3-live-rebind-20261002/dummy/guest.log,792,field,component,0
+m3-live-rebind-20261002/dummy/guest.log,792,field,faults,1
+m3-live-rebind-20261002/dummy/guest.log,794,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m3-live-rebind-20261002/dummy/guest.log,794,field,provider_fd,5
+m3-live-rebind-20261002/dummy/guest.log,796,observation,text,M2_PUBLISHED handle=3808428033 role=3808428034
+m3-live-rebind-20261002/dummy/guest.log,796,field,handle,3808428033
+m3-live-rebind-20261002/dummy/guest.log,796,field,role,3808428034
+m3-live-rebind-20261002/dummy/guest.log,804,observation,text,M2_TRAFFIC phase=component before=10 after=15 ping_status=256
+m3-live-rebind-20261002/dummy/guest.log,804,field,phase,component
+m3-live-rebind-20261002/dummy/guest.log,804,field,before,10
+m3-live-rebind-20261002/dummy/guest.log,804,field,after,15
+m3-live-rebind-20261002/dummy/guest.log,804,field,ping_status,256
+m3-live-rebind-20261002/dummy/guest.log,806,observation,text,M2_COMPONENT linux=16 component=7 faults=1
+m3-live-rebind-20261002/dummy/guest.log,806,field,linux,16
+m3-live-rebind-20261002/dummy/guest.log,806,field,component,7
+m3-live-rebind-20261002/dummy/guest.log,806,field,faults,1
+m3-live-rebind-20261002/dummy/guest.log,814,observation,text,M2_ALL_OPS xmit=5 validate=1 rx_mode=2 mac=1 stats=11 carrier=2 faults=1
+m3-live-rebind-20261002/dummy/guest.log,814,field,xmit,5
+m3-live-rebind-20261002/dummy/guest.log,814,field,validate,1
+m3-live-rebind-20261002/dummy/guest.log,814,field,rx_mode,2
+m3-live-rebind-20261002/dummy/guest.log,814,field,mac,1
+m3-live-rebind-20261002/dummy/guest.log,814,field,stats,11
+m3-live-rebind-20261002/dummy/guest.log,814,field,carrier,2
+m3-live-rebind-20261002/dummy/guest.log,814,field,faults,1
+m3-live-rebind-20261002/dummy/guest.log,816,observation,text,M2_TRAFFIC phase=return-native before=15 after=20 ping_status=256
+m3-live-rebind-20261002/dummy/guest.log,816,field,phase,return-native
+m3-live-rebind-20261002/dummy/guest.log,816,field,before,15
+m3-live-rebind-20261002/dummy/guest.log,816,field,after,20
+m3-live-rebind-20261002/dummy/guest.log,816,field,ping_status,256
+m3-live-rebind-20261002/dummy/guest.log,818,observation,text,M2_ORACLE_PASS packets=20 fault_rollback=1 component_entries=22
+m3-live-rebind-20261002/dummy/guest.log,818,field,packets,20
+m3-live-rebind-20261002/dummy/guest.log,818,field,fault_rollback,1
+m3-live-rebind-20261002/dummy/guest.log,818,field,component_entries,22
+m3-live-rebind-20261002/dummy/guest.log,820,observation,text,M2_ORACLE_RC=0
+m3-live-rebind-20261002/dummy/guest.log,820,field,M2_ORACLE_RC,0
+m3-live-rebind-20261002/dummy/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-live-rebind-20261002/dummy/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-live-rebind-20261002/dummy/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-live-rebind-20261002/dummy/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-live-rebind-20261002/dummy/command.txt,3,observation,text,run=/workspaces/repository/results/m3-live-rebind-20261002/dummy
+m3-live-rebind-20261002/dummy/command.txt,3,field,run,/workspaces/repository/results/m3-live-rebind-20261002/dummy
+m3-live-rebind-20261002/dummy/rebind.log,1,observation,text,PACKAGE_REBIND effects=8 object=/workspaces/repository/results/m3-live-rebind-20261002/dummy/objects/dummy-provider.bpf.o
+m3-live-rebind-20261002/dummy/rebind.log,1,field,effects,8
+m3-live-rebind-20261002/dummy/rebind.log,1,field,object,/workspaces/repository/results/m3-live-rebind-20261002/dummy/objects/dummy-provider.bpf.o

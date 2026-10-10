@@ -1,0 +1,1222 @@
+member,line_in_preview,record,key,value
+m3-file-import-20261002/misc-final/missing-file-methods.tsv,0,json,rows,0
+m3-file-import-20261002/misc-final/missing-file-methods.tsv,0,json,columns.length,3
+m3-file-import-20261002/misc-final/missing-file-methods.tsv,0,json,columns[0],table
+m3-file-import-20261002/misc-final/missing-file-methods.tsv,0,json,columns[1],method
+m3-file-import-20261002/misc-final/missing-file-methods.tsv,0,json,columns[2],target
+m3-file-import-20261002/misc-final/missing-file-methods.tsv,0,json,malformed_rows,0
+m3-file-import-20261002/misc-final/missing-file-methods.tsv,0,json,outcomes.length,0
+m3-file-import-20261002/misc-final/missing-file-methods.tsv,0,json,small_rows.length,0
+m3-file-import-20261002/misc-final/unsupported-methods.tsv,0,json,rows,0
+m3-file-import-20261002/misc-final/unsupported-methods.tsv,0,json,columns.length,4
+m3-file-import-20261002/misc-final/unsupported-methods.tsv,0,json,columns[0],table
+m3-file-import-20261002/misc-final/unsupported-methods.tsv,0,json,columns[1],method
+m3-file-import-20261002/misc-final/unsupported-methods.tsv,0,json,columns[2],target
+m3-file-import-20261002/misc-final/unsupported-methods.tsv,0,json,columns[3],reason
+m3-file-import-20261002/misc-final/unsupported-methods.tsv,0,json,malformed_rows,0
+m3-file-import-20261002/misc-final/unsupported-methods.tsv,0,json,outcomes.length,0
+m3-file-import-20261002/misc-final/unsupported-methods.tsv,0,json,small_rows.length,0
+m3-file-import-20261002/misc-final/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/misc.c
+m3-file-import-20261002/misc-final/package-plan.json,0,json,table,misc_fops
+m3-file-import-20261002/misc-final/package-plan.json,0,json,ops_type,file_operations
+m3-file-import-20261002/misc-final/package-plan.json,0,json,origin,source_initializer
+m3-file-import-20261002/misc-final/package-plan.json,0,json,methods.length,1
+m3-file-import-20261002/misc-final/package-plan.json,0,json,methods[0].name,llseek
+m3-file-import-20261002/misc-final/package-plan.json,0,json,methods[0].slot,2
+m3-file-import-20261002/misc-final/package-plan.json,0,json,methods[0].result,loff_t
+m3-file-import-20261002/misc-final/package-plan.json,0,json,methods[0].args.length,3
+m3-file-import-20261002/misc-final/package-plan.json,0,json,methods[0].args[0],file*
+m3-file-import-20261002/misc-final/package-plan.json,0,json,methods[0].args[1],loff_t
+m3-file-import-20261002/misc-final/package-plan.json,0,json,methods[0].args[2],int
+m3-file-import-20261002/misc-final/package-plan.json,0,json,methods[0].target,noop_llseek
+m3-file-import-20261002/misc-final/package-plan.json,0,json,methods[0].method_id,7
+m3-file-import-20261002/misc-final/package-plan.json,0,json,method_mask,128
+m3-file-import-20261002/misc-final/package-plan.json,0,json,handle_base,3825205249
+m3-file-import-20261002/misc-final/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/misc.c out=/workspaces/repository/results/m3-file-import-20261002/misc-final/source
+m3-file-import-20261002/misc-final/source-compile.log,1,field,compile_exit,0
+m3-file-import-20261002/misc-final/source-compile.log,1,field,source,drivers/char/misc.c
+m3-file-import-20261002/misc-final/source-compile.log,1,field,out,/workspaces/repository/results/m3-file-import-20261002/misc-final/source
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/misc.c
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,table,misc_fops
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,ops_type,file_operations
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,origin,source_initializer
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,methods.length,1
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,methods[0].name,llseek
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,methods[0].slot,2
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,methods[0].result,loff_t
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,methods[0].args.length,3
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,methods[0].args[0],file*
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,methods[0].args[1],loff_t
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,methods[0].args[2],int
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,methods[0].target,noop_llseek
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,methods[0].method_id,7
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,method_mask,128
+m3-file-import-20261002/misc-final/package/package-plan.json,0,json,handle_base,3825205249
+m3-file-import-20261002/misc-final/imports/noop_llseek/compile.log,1,observation,text,compile_exit=0 source=fs/read_write.c out=/workspaces/repository/results/m3-file-import-20261002/misc-final/imports/noop_llseek/source
+m3-file-import-20261002/misc-final/imports/noop_llseek/compile.log,1,field,compile_exit,0
+m3-file-import-20261002/misc-final/imports/noop_llseek/compile.log,1,field,source,fs/read_write.c
+m3-file-import-20261002/misc-final/imports/noop_llseek/compile.log,1,field,out,/workspaces/repository/results/m3-file-import-20261002/misc-final/imports/noop_llseek/source
+m3-file-import-20261002/misc-final/file-imports.tsv,0,json,rows,1
+m3-file-import-20261002/misc-final/file-imports.tsv,0,json,columns.length,3
+m3-file-import-20261002/misc-final/file-imports.tsv,0,json,columns[0],target
+m3-file-import-20261002/misc-final/file-imports.tsv,0,json,columns[1],status
+m3-file-import-20261002/misc-final/file-imports.tsv,0,json,columns[2],source
+m3-file-import-20261002/misc-final/file-imports.tsv,0,json,malformed_rows,0
+m3-file-import-20261002/misc-final/file-imports.tsv,0,json,counts.status.compiled,1
+m3-file-import-20261002/misc-final/file-imports.tsv,0,json,outcomes.length,0
+m3-file-import-20261002/misc-final/file-imports.tsv,0,json,small_rows.length,1
+m3-file-import-20261002/misc-final/file-imports.tsv,0,json,small_rows[0].target,noop_llseek
+m3-file-import-20261002/misc-final/file-imports.tsv,0,json,small_rows[0].status,compiled
+m3-file-import-20261002/misc-final/file-imports.tsv,0,json,small_rows[0].source,fs/read_write.c
+m3-file-import-20261002/open-boundaries.tsv,0,json,rows,3
+m3-file-import-20261002/open-boundaries.tsv,0,json,columns.length,2
+m3-file-import-20261002/open-boundaries.tsv,0,json,columns[0],candidate
+m3-file-import-20261002/open-boundaries.tsv,0,json,columns[1],open_boundary
+m3-file-import-20261002/open-boundaries.tsv,0,json,malformed_rows,0
+m3-file-import-20261002/open-boundaries.tsv,0,json,outcomes.length,0
+m3-file-import-20261002/open-boundaries.tsv,0,json,small_rows.length,3
+m3-file-import-20261002/open-boundaries.tsv,0,json,small_rows[0].candidate,drivers/block/loop.c:loop_ctl_fops
+m3-file-import-20261002/open-boundaries.tsv,0,json,small_rows[0].open_boundary,open_disables_seek
+m3-file-import-20261002/open-boundaries.tsv,0,json,small_rows[1].candidate,drivers/char/mem.c:memory_fops
+m3-file-import-20261002/open-boundaries.tsv,0,json,small_rows[1].open_boundary,open_rebinds_fops
+m3-file-import-20261002/open-boundaries.tsv,0,json,small_rows[2].candidate,drivers/char/misc.c:misc_fops
+m3-file-import-20261002/open-boundaries.tsv,0,json,small_rows[2].open_boundary,open_rebinds_fops
+m3-file-import-20261002/char-kvm2/qemu-exit-code.txt,1,observation,text,1
+m3-file-import-20261002/char-kvm2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00207-g08c45997813a-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #67 SMP PREEMPT_DYNAMIC Fri Oct  2 01:29:45 UTC 2026"
+m3-file-import-20261002/char-kvm2/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-file-import-20261002/char-kvm2/guest.log,16,field,console,ttyS0
+m3-file-import-20261002/char-kvm2/guest.log,16,field,init,/init
+m3-file-import-20261002/char-kvm2/guest.log,16,field,panic,-1
+m3-file-import-20261002/char-kvm2/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-file-import-20261002/char-kvm2/guest.log,74,observation,text,[    0.002406] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-file-import-20261002/char-kvm2/guest.log,210,observation,text,[    0.157767] Kernel command line: console=ttyS0 init=/init panic=-1
+m3-file-import-20261002/char-kvm2/guest.log,210,field,console,ttyS0
+m3-file-import-20261002/char-kvm2/guest.log,210,field,init,/init
+m3-file-import-20261002/char-kvm2/guest.log,210,field,panic,-1
+m3-file-import-20261002/char-kvm2/guest.log,214,observation,text,[    0.157839] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+m3-file-import-20261002/char-kvm2/guest.log,228,observation,text,"[    0.385868] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+m3-file-import-20261002/char-kvm2/guest.log,228,field,HWalign,"64,"
+m3-file-import-20261002/char-kvm2/guest.log,228,field,Order,"0-3,"
+m3-file-import-20261002/char-kvm2/guest.log,228,field,MinObjects,"0,"
+m3-file-import-20261002/char-kvm2/guest.log,228,field,CPUs,"4,"
+m3-file-import-20261002/char-kvm2/guest.log,228,field,Nodes,1
+m3-file-import-20261002/char-kvm2/guest.log,236,observation,text,[    0.392258] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+m3-file-import-20261002/char-kvm2/guest.log,236,field,NR_CPUS,64
+m3-file-import-20261002/char-kvm2/guest.log,236,field,nr_cpu_ids,4.
+m3-file-import-20261002/char-kvm2/guest.log,244,observation,text,"[    0.392262] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m3-file-import-20261002/char-kvm2/guest.log,244,field,rcu_fanout_leaf,"16,"
+m3-file-import-20261002/char-kvm2/guest.log,244,field,nr_cpu_ids,4
+m3-file-import-20261002/char-kvm2/guest.log,246,observation,text,[    0.392466] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m3-file-import-20261002/char-kvm2/guest.log,246,field,rcu_task_cb_adjust,1
+m3-file-import-20261002/char-kvm2/guest.log,246,field,rcu_task_cpu_ids,4.
+m3-file-import-20261002/char-kvm2/guest.log,274,observation,text,[    0.855703] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m3-file-import-20261002/char-kvm2/guest.log,274,field,vector,0x30
+m3-file-import-20261002/char-kvm2/guest.log,274,field,apic1,0
+m3-file-import-20261002/char-kvm2/guest.log,274,field,pin1,2
+m3-file-import-20261002/char-kvm2/guest.log,274,field,apic2,-1
+m3-file-import-20261002/char-kvm2/guest.log,274,field,pin2,-1
+m3-file-import-20261002/char-kvm2/guest.log,278,observation,text,[    0.864795] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+m3-file-import-20261002/char-kvm2/guest.log,278,field,lpj,2200000)
+m3-file-import-20261002/char-kvm2/guest.log,378,observation,text,[    1.018169] audit: type=2000 audit(1790908518.003:1): state=initialized audit_enabled=0 res=1
+m3-file-import-20261002/char-kvm2/guest.log,378,field,type,2000
+m3-file-import-20261002/char-kvm2/guest.log,378,field,state,initialized
+m3-file-import-20261002/char-kvm2/guest.log,378,field,audit_enabled,0
+m3-file-import-20261002/char-kvm2/guest.log,378,field,res,1
+m3-file-import-20261002/char-kvm2/guest.log,416,observation,text,"[    1.073910] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+m3-file-import-20261002/char-kvm2/guest.log,416,field,pci,"nocrs"""
+m3-file-import-20261002/char-kvm2/guest.log,530,observation,text,[    1.319806] NetLabel:  domain hash size = 128
+m3-file-import-20261002/char-kvm2/guest.log,532,observation,text,[    1.321806] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+m3-file-import-20261002/char-kvm2/guest.log,546,observation,text,"[    1.600790] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+m3-file-import-20261002/char-kvm2/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+m3-file-import-20261002/char-kvm2/guest.log,616,observation,text,[    1.972864] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+m3-file-import-20261002/char-kvm2/guest.log,616,field,timestamp_bits,56
+m3-file-import-20261002/char-kvm2/guest.log,616,field,max_order,19
+m3-file-import-20261002/char-kvm2/guest.log,616,field,bucket_order,0
+m3-file-import-20261002/char-kvm2/guest.log,648,observation,text,"[    2.172310] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-file-import-20261002/char-kvm2/guest.log,734,observation,text,"[    2.387346]   ""trace_clock=local"""
+m3-file-import-20261002/char-kvm2/guest.log,734,field,trace_clock,"local"""
+m3-file-import-20261002/char-kvm2/guest.log,782,observation,text,M3_LIVE_FD name=null fd=5 inode_route=attached
+m3-file-import-20261002/char-kvm2/guest.log,782,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,782,field,fd,5
+m3-file-import-20261002/char-kvm2/guest.log,782,field,inode_route,attached
+m3-file-import-20261002/char-kvm2/guest.log,784,observation,text,M3_READ name=null count=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,784,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,784,field,count,0
+m3-file-import-20261002/char-kvm2/guest.log,784,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,786,observation,text,M3_WRITE name=null count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,786,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,786,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,786,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,788,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,788,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,788,field,pos,0
+m3-file-import-20261002/char-kvm2/guest.log,788,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,790,observation,text,M3_NATIVE_ROUTE name=null linux_entries=3
+m3-file-import-20261002/char-kvm2/guest.log,790,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,790,field,linux_entries,3
+m3-file-import-20261002/char-kvm2/guest.log,792,observation,text,M3_READ name=null count=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,792,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,792,field,count,0
+m3-file-import-20261002/char-kvm2/guest.log,792,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,794,observation,text,M3_WRITE name=null count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,794,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,794,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,794,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,796,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,796,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,796,field,pos,0
+m3-file-import-20261002/char-kvm2/guest.log,796,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,798,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=6
+m3-file-import-20261002/char-kvm2/guest.log,798,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,798,field,linux_entries,6
+m3-file-import-20261002/char-kvm2/guest.log,802,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+m3-file-import-20261002/char-kvm2/guest.log,802,field,provider_fd,6
+m3-file-import-20261002/char-kvm2/guest.log,804,observation,text,M3_PUBLISHED handle=3825205249 role=3825205505
+m3-file-import-20261002/char-kvm2/guest.log,804,field,handle,3825205249
+m3-file-import-20261002/char-kvm2/guest.log,804,field,role,3825205505
+m3-file-import-20261002/char-kvm2/guest.log,806,observation,text,M3_READ name=null count=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,806,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,806,field,count,0
+m3-file-import-20261002/char-kvm2/guest.log,806,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,808,observation,text,M3_WRITE name=null count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,808,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,808,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,808,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,810,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,810,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,810,field,pos,0
+m3-file-import-20261002/char-kvm2/guest.log,810,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,812,observation,text,M3_VECTOR name=null read=0 write=64
+m3-file-import-20261002/char-kvm2/guest.log,812,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,812,field,read,0
+m3-file-import-20261002/char-kvm2/guest.log,812,field,write,64
+m3-file-import-20261002/char-kvm2/guest.log,814,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
+m3-file-import-20261002/char-kvm2/guest.log,814,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,816,observation,text,M3_READ name=null count=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,816,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,816,field,count,0
+m3-file-import-20261002/char-kvm2/guest.log,816,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,818,observation,text,M3_WRITE name=null count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,818,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,818,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,818,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,820,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,820,field,name,null
+m3-file-import-20261002/char-kvm2/guest.log,820,field,pos,0
+m3-file-import-20261002/char-kvm2/guest.log,820,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,822,observation,text,M3_LIVE_FD name=zero fd=5 inode_route=attached
+m3-file-import-20261002/char-kvm2/guest.log,822,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,822,field,fd,5
+m3-file-import-20261002/char-kvm2/guest.log,822,field,inode_route,attached
+m3-file-import-20261002/char-kvm2/guest.log,824,observation,text,M3_READ name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,824,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,824,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,824,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,826,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,826,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,826,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,826,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,828,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,828,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,828,field,pos,0
+m3-file-import-20261002/char-kvm2/guest.log,828,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,830,observation,text,M3_NATIVE_ROUTE name=zero linux_entries=3
+m3-file-import-20261002/char-kvm2/guest.log,830,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,830,field,linux_entries,3
+m3-file-import-20261002/char-kvm2/guest.log,832,observation,text,M3_READ name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,832,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,832,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,832,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,834,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,834,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,834,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,834,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,836,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,836,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,836,field,pos,0
+m3-file-import-20261002/char-kvm2/guest.log,836,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,838,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=6
+m3-file-import-20261002/char-kvm2/guest.log,838,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,838,field,linux_entries,6
+m3-file-import-20261002/char-kvm2/guest.log,840,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
+m3-file-import-20261002/char-kvm2/guest.log,840,field,provider_fd,8
+m3-file-import-20261002/char-kvm2/guest.log,842,observation,text,M3_PUBLISHED handle=3825205250 role=3825205506
+m3-file-import-20261002/char-kvm2/guest.log,842,field,handle,3825205250
+m3-file-import-20261002/char-kvm2/guest.log,842,field,role,3825205506
+m3-file-import-20261002/char-kvm2/guest.log,844,observation,text,M3_READ name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,844,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,844,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,844,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,846,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,846,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,846,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,846,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,848,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,848,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,848,field,pos,0
+m3-file-import-20261002/char-kvm2/guest.log,848,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,850,observation,text,M3_VECTOR name=zero read=64 write=64
+m3-file-import-20261002/char-kvm2/guest.log,850,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,850,field,read,64
+m3-file-import-20261002/char-kvm2/guest.log,850,field,write,64
+m3-file-import-20261002/char-kvm2/guest.log,852,observation,text,M3_LARGE_ZERO_READ count=16384
+m3-file-import-20261002/char-kvm2/guest.log,852,field,count,16384
+m3-file-import-20261002/char-kvm2/guest.log,854,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
+m3-file-import-20261002/char-kvm2/guest.log,854,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,856,observation,text,M3_READ name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,856,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,856,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,856,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,858,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,858,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,858,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,858,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,860,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,860,field,name,zero
+m3-file-import-20261002/char-kvm2/guest.log,860,field,pos,0
+m3-file-import-20261002/char-kvm2/guest.log,860,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,862,observation,text,M3_LIVE_FD name=full fd=5 inode_route=attached
+m3-file-import-20261002/char-kvm2/guest.log,862,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,862,field,fd,5
+m3-file-import-20261002/char-kvm2/guest.log,862,field,inode_route,attached
+m3-file-import-20261002/char-kvm2/guest.log,864,observation,text,M3_READ name=full count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,864,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,864,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,864,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,866,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-file-import-20261002/char-kvm2/guest.log,866,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,866,field,count,-1
+m3-file-import-20261002/char-kvm2/guest.log,866,field,errno,28
+m3-file-import-20261002/char-kvm2/guest.log,868,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,868,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,868,field,pos,0
+m3-file-import-20261002/char-kvm2/guest.log,868,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,870,observation,text,M3_NATIVE_ROUTE name=full linux_entries=3
+m3-file-import-20261002/char-kvm2/guest.log,870,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,870,field,linux_entries,3
+m3-file-import-20261002/char-kvm2/guest.log,872,observation,text,M3_READ name=full count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,872,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,872,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,872,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,874,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-file-import-20261002/char-kvm2/guest.log,874,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,874,field,count,-1
+m3-file-import-20261002/char-kvm2/guest.log,874,field,errno,28
+m3-file-import-20261002/char-kvm2/guest.log,876,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,876,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,876,field,pos,0
+m3-file-import-20261002/char-kvm2/guest.log,876,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,878,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
+m3-file-import-20261002/char-kvm2/guest.log,878,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,878,field,linux_entries,6
+m3-file-import-20261002/char-kvm2/guest.log,880,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
+m3-file-import-20261002/char-kvm2/guest.log,880,field,provider_fd,10
+m3-file-import-20261002/char-kvm2/guest.log,882,observation,text,M3_PUBLISHED handle=3825205251 role=3825205507
+m3-file-import-20261002/char-kvm2/guest.log,882,field,handle,3825205251
+m3-file-import-20261002/char-kvm2/guest.log,882,field,role,3825205507
+m3-file-import-20261002/char-kvm2/guest.log,884,observation,text,M3_READ name=full count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,884,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,884,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,884,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,886,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-file-import-20261002/char-kvm2/guest.log,886,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,886,field,count,-1
+m3-file-import-20261002/char-kvm2/guest.log,886,field,errno,28
+m3-file-import-20261002/char-kvm2/guest.log,888,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,888,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,888,field,pos,0
+m3-file-import-20261002/char-kvm2/guest.log,888,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,890,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
+m3-file-import-20261002/char-kvm2/guest.log,890,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,892,observation,text,M3_READ name=full count=64 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,892,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,892,field,count,64
+m3-file-import-20261002/char-kvm2/guest.log,892,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,894,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-file-import-20261002/char-kvm2/guest.log,894,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,894,field,count,-1
+m3-file-import-20261002/char-kvm2/guest.log,894,field,errno,28
+m3-file-import-20261002/char-kvm2/guest.log,898,observation,text,name=full pos=0 errno=0
+m3-file-import-20261002/char-kvm2/guest.log,898,field,name,full
+m3-file-import-20261002/char-kvm2/guest.log,898,field,pos,0
+m3-file-import-20261002/char-kvm2/guest.log,898,field,errno,0
+m3-file-import-20261002/char-kvm2/guest.log,900,observation,text,M3_CHAR_NATIVE_PASS
+m3-file-import-20261002/char-kvm2/guest.log,902,observation,text,M3_CHAR_ORACLE_RC=0
+m3-file-import-20261002/char-kvm2/guest.log,902,field,M3_CHAR_ORACLE_RC,0
+m3-file-import-20261002/char-kvm2/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-file-import-20261002/char-kvm2/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-file-import-20261002/char-kvm2/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-file-import-20261002/char-kvm2/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-file-import-20261002/char/missing-file-methods.tsv,0,json,rows,0
+m3-file-import-20261002/char/missing-file-methods.tsv,0,json,columns.length,3
+m3-file-import-20261002/char/missing-file-methods.tsv,0,json,columns[0],table
+m3-file-import-20261002/char/missing-file-methods.tsv,0,json,columns[1],method
+m3-file-import-20261002/char/missing-file-methods.tsv,0,json,columns[2],target
+m3-file-import-20261002/char/missing-file-methods.tsv,0,json,malformed_rows,0
+m3-file-import-20261002/char/missing-file-methods.tsv,0,json,outcomes.length,0
+m3-file-import-20261002/char/missing-file-methods.tsv,0,json,small_rows.length,0
+m3-file-import-20261002/char/unsupported-methods.tsv,0,json,rows,0
+m3-file-import-20261002/char/unsupported-methods.tsv,0,json,columns.length,4
+m3-file-import-20261002/char/unsupported-methods.tsv,0,json,columns[0],table
+m3-file-import-20261002/char/unsupported-methods.tsv,0,json,columns[1],method
+m3-file-import-20261002/char/unsupported-methods.tsv,0,json,columns[2],target
+m3-file-import-20261002/char/unsupported-methods.tsv,0,json,columns[3],reason
+m3-file-import-20261002/char/unsupported-methods.tsv,0,json,malformed_rows,0
+m3-file-import-20261002/char/unsupported-methods.tsv,0,json,outcomes.length,0
+m3-file-import-20261002/char/unsupported-methods.tsv,0,json,small_rows.length,0
+m3-file-import-20261002/char/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/mem.c
+m3-file-import-20261002/char/package-plan.json,0,json,table,null_fops+zero_fops+full_fops
+m3-file-import-20261002/char/package-plan.json,0,json,ops_type,file_operations
+m3-file-import-20261002/char/package-plan.json,0,json,origin,source_initializer
+m3-file-import-20261002/char/package-plan.json,0,json,methods.length,13
+m3-file-import-20261002/char/package-plan.json,0,json,methods[0].name,llseek
+m3-file-import-20261002/char/package-plan.json,0,json,methods[0].slot,2
+m3-file-import-20261002/char/package-plan.json,0,json,methods[0].result,loff_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[0].args.length,3
+m3-file-import-20261002/char/package-plan.json,0,json,methods[0].args[0],file*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[0].args[1],loff_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[0].args[2],int
+m3-file-import-20261002/char/package-plan.json,0,json,methods[0].target,null_lseek
+m3-file-import-20261002/char/package-plan.json,0,json,methods[0].method_id,7
+m3-file-import-20261002/char/package-plan.json,0,json,methods[1].name,read
+m3-file-import-20261002/char/package-plan.json,0,json,methods[1].slot,3
+m3-file-import-20261002/char/package-plan.json,0,json,methods[1].result,ssize_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[1].args.length,4
+m3-file-import-20261002/char/package-plan.json,0,json,methods[1].args[0],file*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[1].args[1],char*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[1].args[2],size_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[1].args[3],loff_t*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[1].target,read_null
+m3-file-import-20261002/char/package-plan.json,0,json,methods[1].method_id,6
+m3-file-import-20261002/char/package-plan.json,0,json,methods[2].name,write
+m3-file-import-20261002/char/package-plan.json,0,json,methods[2].slot,4
+m3-file-import-20261002/char/package-plan.json,0,json,methods[2].result,ssize_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[2].args.length,4
+m3-file-import-20261002/char/package-plan.json,0,json,methods[2].args[0],file*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[2].args[1],char*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[2].args[2],size_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[2].args[3],loff_t*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[2].target,write_null
+m3-file-import-20261002/char/package-plan.json,0,json,methods[2].method_id,3
+m3-file-import-20261002/char/package-plan.json,0,json,methods[3].name,read_iter
+m3-file-import-20261002/char/package-plan.json,0,json,methods[3].slot,5
+m3-file-import-20261002/char/package-plan.json,0,json,methods[3].result,ssize_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[3].args.length,2
+m3-file-import-20261002/char/package-plan.json,0,json,methods[3].args[0],kiocb*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[3].args[1],iov_iter*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[3].target,read_iter_null
+m3-file-import-20261002/char/package-plan.json,0,json,methods[3].method_id,1
+m3-file-import-20261002/char/package-plan.json,0,json,methods[4].name,write_iter
+m3-file-import-20261002/char/package-plan.json,0,json,methods[4].slot,6
+m3-file-import-20261002/char/package-plan.json,0,json,methods[4].result,ssize_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[4].args.length,2
+m3-file-import-20261002/char/package-plan.json,0,json,methods[4].args[0],kiocb*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[4].args[1],iov_iter*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[4].target,write_iter_null
+m3-file-import-20261002/char/package-plan.json,0,json,methods[4].method_id,2
+m3-file-import-20261002/char/package-plan.json,0,json,methods[5].name,llseek
+m3-file-import-20261002/char/package-plan.json,0,json,methods[5].slot,2
+m3-file-import-20261002/char/package-plan.json,0,json,methods[5].result,loff_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[5].args.length,3
+m3-file-import-20261002/char/package-plan.json,0,json,methods[5].args[0],file*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[5].args[1],loff_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[5].args[2],int
+m3-file-import-20261002/char/package-plan.json,0,json,methods[5].target,null_lseek
+m3-file-import-20261002/char/package-plan.json,0,json,methods[5].method_id,7
+m3-file-import-20261002/char/package-plan.json,0,json,methods[6].name,read
+m3-file-import-20261002/char/package-plan.json,0,json,methods[6].slot,3
+m3-file-import-20261002/char/package-plan.json,0,json,methods[6].result,ssize_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[6].args.length,4
+m3-file-import-20261002/char/package-plan.json,0,json,methods[6].args[0],file*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[6].args[1],char*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[6].args[2],size_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[6].args[3],loff_t*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[6].target,read_zero
+m3-file-import-20261002/char/package-plan.json,0,json,methods[6].method_id,6
+m3-file-import-20261002/char/package-plan.json,0,json,methods[7].name,write
+m3-file-import-20261002/char/package-plan.json,0,json,methods[7].slot,4
+m3-file-import-20261002/char/package-plan.json,0,json,methods[7].result,ssize_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[7].args.length,4
+m3-file-import-20261002/char/package-plan.json,0,json,methods[7].args[0],file*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[7].args[1],char*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[7].args[2],size_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[7].args[3],loff_t*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[7].target,write_null
+m3-file-import-20261002/char/package-plan.json,0,json,methods[7].method_id,3
+m3-file-import-20261002/char/package-plan.json,0,json,methods[8].name,read_iter
+m3-file-import-20261002/char/package-plan.json,0,json,methods[8].slot,5
+m3-file-import-20261002/char/package-plan.json,0,json,methods[8].result,ssize_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[8].args.length,2
+m3-file-import-20261002/char/package-plan.json,0,json,methods[8].args[0],kiocb*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[8].args[1],iov_iter*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[8].target,read_iter_zero
+m3-file-import-20261002/char/package-plan.json,0,json,methods[8].method_id,1
+m3-file-import-20261002/char/package-plan.json,0,json,methods[9].name,write_iter
+m3-file-import-20261002/char/package-plan.json,0,json,methods[9].slot,6
+m3-file-import-20261002/char/package-plan.json,0,json,methods[9].result,ssize_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[9].args.length,2
+m3-file-import-20261002/char/package-plan.json,0,json,methods[9].args[0],kiocb*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[9].args[1],iov_iter*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[9].target,write_iter_null
+m3-file-import-20261002/char/package-plan.json,0,json,methods[9].method_id,2
+m3-file-import-20261002/char/package-plan.json,0,json,methods[10].name,llseek
+m3-file-import-20261002/char/package-plan.json,0,json,methods[10].slot,2
+m3-file-import-20261002/char/package-plan.json,0,json,methods[10].result,loff_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[10].args.length,3
+m3-file-import-20261002/char/package-plan.json,0,json,methods[10].args[0],file*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[10].args[1],loff_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[10].args[2],int
+m3-file-import-20261002/char/package-plan.json,0,json,methods[10].target,null_lseek
+m3-file-import-20261002/char/package-plan.json,0,json,methods[10].method_id,7
+m3-file-import-20261002/char/package-plan.json,0,json,methods[11].name,write
+m3-file-import-20261002/char/package-plan.json,0,json,methods[11].slot,4
+m3-file-import-20261002/char/package-plan.json,0,json,methods[11].result,ssize_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[11].args.length,4
+m3-file-import-20261002/char/package-plan.json,0,json,methods[11].args[0],file*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[11].args[1],char*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[11].args[2],size_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[11].args[3],loff_t*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[11].target,write_full
+m3-file-import-20261002/char/package-plan.json,0,json,methods[11].method_id,3
+m3-file-import-20261002/char/package-plan.json,0,json,methods[12].name,read_iter
+m3-file-import-20261002/char/package-plan.json,0,json,methods[12].slot,5
+m3-file-import-20261002/char/package-plan.json,0,json,methods[12].result,ssize_t
+m3-file-import-20261002/char/package-plan.json,0,json,methods[12].args.length,2
+m3-file-import-20261002/char/package-plan.json,0,json,methods[12].args[0],kiocb*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[12].args[1],iov_iter*
+m3-file-import-20261002/char/package-plan.json,0,json,methods[12].target,read_iter_zero
+m3-file-import-20261002/char/package-plan.json,0,json,methods[12].method_id,1
+m3-file-import-20261002/char/package-plan.json,0,json,method_mask,206
+m3-file-import-20261002/char/package-plan.json,0,json,tables.length,3
+m3-file-import-20261002/char/package-plan.json,0,json,tables[0],null_fops
+m3-file-import-20261002/char/package-plan.json,0,json,tables[1],zero_fops
+m3-file-import-20261002/char/package-plan.json,0,json,tables[2],full_fops
+m3-file-import-20261002/char/package-plan.json,0,json,handle_base,3825205249
+m3-file-import-20261002/char/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-file-import-20261002/char/source
+m3-file-import-20261002/char/source-compile.log,1,field,compile_exit,0
+m3-file-import-20261002/char/source-compile.log,1,field,source,drivers/char/mem.c
+m3-file-import-20261002/char/source-compile.log,1,field,out,/workspaces/repository/results/m3-file-import-20261002/char/source
+m3-file-import-20261002/char/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/mem.c
+m3-file-import-20261002/char/package/package-plan.json,0,json,table,null_fops+zero_fops+full_fops
+m3-file-import-20261002/char/package/package-plan.json,0,json,ops_type,file_operations
+m3-file-import-20261002/char/package/package-plan.json,0,json,origin,source_initializer
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods.length,13
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[0].name,llseek
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[0].slot,2
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[0].result,loff_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[0].args.length,3
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[0].args[0],file*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[0].args[1],loff_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[0].args[2],int
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[0].target,null_lseek
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[0].method_id,7
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[1].name,read
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[1].slot,3
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[1].result,ssize_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[1].args.length,4
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[1].args[0],file*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[1].args[1],char*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[1].args[2],size_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[1].args[3],loff_t*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[1].target,read_null
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[1].method_id,6
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[2].name,write
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[2].slot,4
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[2].result,ssize_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[2].args.length,4
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[2].args[0],file*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[2].args[1],char*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[2].args[2],size_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[2].args[3],loff_t*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[2].target,write_null
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[2].method_id,3
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[3].name,read_iter
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[3].slot,5
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[3].result,ssize_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[3].args.length,2
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[3].args[0],kiocb*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[3].args[1],iov_iter*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[3].target,read_iter_null
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[3].method_id,1
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[4].name,write_iter
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[4].slot,6
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[4].result,ssize_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[4].args.length,2
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[4].args[0],kiocb*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[4].args[1],iov_iter*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[4].target,write_iter_null
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[4].method_id,2
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[5].name,llseek
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[5].slot,2
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[5].result,loff_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[5].args.length,3
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[5].args[0],file*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[5].args[1],loff_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[5].args[2],int
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[5].target,null_lseek
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[5].method_id,7
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[6].name,read
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[6].slot,3
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[6].result,ssize_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[6].args.length,4
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[6].args[0],file*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[6].args[1],char*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[6].args[2],size_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[6].args[3],loff_t*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[6].target,read_zero
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[6].method_id,6
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[7].name,write
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[7].slot,4
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[7].result,ssize_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[7].args.length,4
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[7].args[0],file*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[7].args[1],char*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[7].args[2],size_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[7].args[3],loff_t*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[7].target,write_null
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[7].method_id,3
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[8].name,read_iter
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[8].slot,5
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[8].result,ssize_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[8].args.length,2
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[8].args[0],kiocb*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[8].args[1],iov_iter*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[8].target,read_iter_zero
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[8].method_id,1
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[9].name,write_iter
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[9].slot,6
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[9].result,ssize_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[9].args.length,2
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[9].args[0],kiocb*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[9].args[1],iov_iter*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[9].target,write_iter_null
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[9].method_id,2
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[10].name,llseek
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[10].slot,2
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[10].result,loff_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[10].args.length,3
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[10].args[0],file*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[10].args[1],loff_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[10].args[2],int
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[10].target,null_lseek
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[10].method_id,7
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[11].name,write
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[11].slot,4
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[11].result,ssize_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[11].args.length,4
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[11].args[0],file*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[11].args[1],char*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[11].args[2],size_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[11].args[3],loff_t*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[11].target,write_full
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[11].method_id,3
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[12].name,read_iter
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[12].slot,5
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[12].result,ssize_t
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[12].args.length,2
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[12].args[0],kiocb*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[12].args[1],iov_iter*
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[12].target,read_iter_zero
+m3-file-import-20261002/char/package/package-plan.json,0,json,methods[12].method_id,1
+m3-file-import-20261002/char/package/package-plan.json,0,json,method_mask,206
+m3-file-import-20261002/char/package/package-plan.json,0,json,tables.length,3
+m3-file-import-20261002/char/package/package-plan.json,0,json,tables[0],null_fops
+m3-file-import-20261002/char/package/package-plan.json,0,json,tables[1],zero_fops
+m3-file-import-20261002/char/package/package-plan.json,0,json,tables[2],full_fops
+m3-file-import-20261002/char/package/package-plan.json,0,json,handle_base,3825205249
+m3-file-import-20261002/loop/missing-file-methods.tsv,0,json,rows,0
+m3-file-import-20261002/loop/missing-file-methods.tsv,0,json,columns.length,3
+m3-file-import-20261002/loop/missing-file-methods.tsv,0,json,columns[0],table
+m3-file-import-20261002/loop/missing-file-methods.tsv,0,json,columns[1],method
+m3-file-import-20261002/loop/missing-file-methods.tsv,0,json,columns[2],target
+m3-file-import-20261002/loop/missing-file-methods.tsv,0,json,malformed_rows,0
+m3-file-import-20261002/loop/missing-file-methods.tsv,0,json,outcomes.length,0
+m3-file-import-20261002/loop/missing-file-methods.tsv,0,json,small_rows.length,0
+m3-file-import-20261002/loop/unsupported-methods.tsv,0,json,rows,0
+m3-file-import-20261002/loop/unsupported-methods.tsv,0,json,columns.length,4
+m3-file-import-20261002/loop/unsupported-methods.tsv,0,json,columns[0],table
+m3-file-import-20261002/loop/unsupported-methods.tsv,0,json,columns[1],method
+m3-file-import-20261002/loop/unsupported-methods.tsv,0,json,columns[2],target
+m3-file-import-20261002/loop/unsupported-methods.tsv,0,json,columns[3],reason
+m3-file-import-20261002/loop/unsupported-methods.tsv,0,json,malformed_rows,0
+m3-file-import-20261002/loop/unsupported-methods.tsv,0,json,outcomes.length,0
+m3-file-import-20261002/loop/unsupported-methods.tsv,0,json,small_rows.length,0
+m3-file-import-20261002/loop/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/block/loop.c
+m3-file-import-20261002/loop/package-plan.json,0,json,table,loop_ctl_fops
+m3-file-import-20261002/loop/package-plan.json,0,json,ops_type,file_operations
+m3-file-import-20261002/loop/package-plan.json,0,json,origin,source_initializer
+m3-file-import-20261002/loop/package-plan.json,0,json,methods.length,1
+m3-file-import-20261002/loop/package-plan.json,0,json,methods[0].name,llseek
+m3-file-import-20261002/loop/package-plan.json,0,json,methods[0].slot,2
+m3-file-import-20261002/loop/package-plan.json,0,json,methods[0].result,loff_t
+m3-file-import-20261002/loop/package-plan.json,0,json,methods[0].args.length,3
+m3-file-import-20261002/loop/package-plan.json,0,json,methods[0].args[0],file*
+m3-file-import-20261002/loop/package-plan.json,0,json,methods[0].args[1],loff_t
+m3-file-import-20261002/loop/package-plan.json,0,json,methods[0].args[2],int
+m3-file-import-20261002/loop/package-plan.json,0,json,methods[0].target,noop_llseek
+m3-file-import-20261002/loop/package-plan.json,0,json,methods[0].method_id,7
+m3-file-import-20261002/loop/package-plan.json,0,json,method_mask,128
+m3-file-import-20261002/loop/package-plan.json,0,json,handle_base,3825205249
+m3-file-import-20261002/loop/source-compile.log,1,observation,text,compile_exit=0 source=drivers/block/loop.c out=/workspaces/repository/results/m3-file-import-20261002/loop/source
+m3-file-import-20261002/loop/source-compile.log,1,field,compile_exit,0
+m3-file-import-20261002/loop/source-compile.log,1,field,source,drivers/block/loop.c
+m3-file-import-20261002/loop/source-compile.log,1,field,out,/workspaces/repository/results/m3-file-import-20261002/loop/source
+m3-file-import-20261002/loop/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/block/loop.c
+m3-file-import-20261002/loop/package/package-plan.json,0,json,table,loop_ctl_fops
+m3-file-import-20261002/loop/package/package-plan.json,0,json,ops_type,file_operations
+m3-file-import-20261002/loop/package/package-plan.json,0,json,origin,source_initializer
+m3-file-import-20261002/loop/package/package-plan.json,0,json,methods.length,1
+m3-file-import-20261002/loop/package/package-plan.json,0,json,methods[0].name,llseek
+m3-file-import-20261002/loop/package/package-plan.json,0,json,methods[0].slot,2
+m3-file-import-20261002/loop/package/package-plan.json,0,json,methods[0].result,loff_t
+m3-file-import-20261002/loop/package/package-plan.json,0,json,methods[0].args.length,3
+m3-file-import-20261002/loop/package/package-plan.json,0,json,methods[0].args[0],file*
+m3-file-import-20261002/loop/package/package-plan.json,0,json,methods[0].args[1],loff_t
+m3-file-import-20261002/loop/package/package-plan.json,0,json,methods[0].args[2],int
+m3-file-import-20261002/loop/package/package-plan.json,0,json,methods[0].target,noop_llseek
+m3-file-import-20261002/loop/package/package-plan.json,0,json,methods[0].method_id,7
+m3-file-import-20261002/loop/package/package-plan.json,0,json,method_mask,128
+m3-file-import-20261002/loop/package/package-plan.json,0,json,handle_base,3825205249
+m3-file-import-20261002/loop/imports/noop_llseek/compile.log,1,observation,text,compile_exit=0 source=fs/read_write.c out=/workspaces/repository/results/m3-file-import-20261002/loop/imports/noop_llseek/source
+m3-file-import-20261002/loop/imports/noop_llseek/compile.log,1,field,compile_exit,0
+m3-file-import-20261002/loop/imports/noop_llseek/compile.log,1,field,source,fs/read_write.c
+m3-file-import-20261002/loop/imports/noop_llseek/compile.log,1,field,out,/workspaces/repository/results/m3-file-import-20261002/loop/imports/noop_llseek/source
+m3-file-import-20261002/loop/file-imports.tsv,0,json,rows,1
+m3-file-import-20261002/loop/file-imports.tsv,0,json,columns.length,3
+m3-file-import-20261002/loop/file-imports.tsv,0,json,columns[0],target
+m3-file-import-20261002/loop/file-imports.tsv,0,json,columns[1],status
+m3-file-import-20261002/loop/file-imports.tsv,0,json,columns[2],source
+m3-file-import-20261002/loop/file-imports.tsv,0,json,malformed_rows,0
+m3-file-import-20261002/loop/file-imports.tsv,0,json,counts.status.compiled,1
+m3-file-import-20261002/loop/file-imports.tsv,0,json,outcomes.length,0
+m3-file-import-20261002/loop/file-imports.tsv,0,json,small_rows.length,1
+m3-file-import-20261002/loop/file-imports.tsv,0,json,small_rows[0].target,noop_llseek
+m3-file-import-20261002/loop/file-imports.tsv,0,json,small_rows[0].status,compiled
+m3-file-import-20261002/loop/file-imports.tsv,0,json,small_rows[0].source,fs/read_write.c
+m3-file-import-20261002/loop-kvm2/qemu-exit-code.txt,1,observation,text,1
+m3-file-import-20261002/loop-kvm2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00207-g08c45997813a-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #67 SMP PREEMPT_DYNAMIC Fri Oct  2 01:29:45 UTC 2026"
+m3-file-import-20261002/loop-kvm2/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-file-import-20261002/loop-kvm2/guest.log,16,field,console,ttyS0
+m3-file-import-20261002/loop-kvm2/guest.log,16,field,init,/init
+m3-file-import-20261002/loop-kvm2/guest.log,16,field,panic,-1
+m3-file-import-20261002/loop-kvm2/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-file-import-20261002/loop-kvm2/guest.log,74,observation,text,[    0.002389] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-file-import-20261002/loop-kvm2/guest.log,210,observation,text,[    0.068140] Kernel command line: console=ttyS0 init=/init panic=-1
+m3-file-import-20261002/loop-kvm2/guest.log,210,field,console,ttyS0
+m3-file-import-20261002/loop-kvm2/guest.log,210,field,init,/init
+m3-file-import-20261002/loop-kvm2/guest.log,210,field,panic,-1
+m3-file-import-20261002/loop-kvm2/guest.log,214,observation,text,[    0.068180] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+m3-file-import-20261002/loop-kvm2/guest.log,228,observation,text,"[    0.110624] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+m3-file-import-20261002/loop-kvm2/guest.log,228,field,HWalign,"64,"
+m3-file-import-20261002/loop-kvm2/guest.log,228,field,Order,"0-3,"
+m3-file-import-20261002/loop-kvm2/guest.log,228,field,MinObjects,"0,"
+m3-file-import-20261002/loop-kvm2/guest.log,228,field,CPUs,"4,"
+m3-file-import-20261002/loop-kvm2/guest.log,228,field,Nodes,1
+m3-file-import-20261002/loop-kvm2/guest.log,236,observation,text,[    0.117461] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+m3-file-import-20261002/loop-kvm2/guest.log,236,field,NR_CPUS,64
+m3-file-import-20261002/loop-kvm2/guest.log,236,field,nr_cpu_ids,4.
+m3-file-import-20261002/loop-kvm2/guest.log,244,observation,text,"[    0.117465] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m3-file-import-20261002/loop-kvm2/guest.log,244,field,rcu_fanout_leaf,"16,"
+m3-file-import-20261002/loop-kvm2/guest.log,244,field,nr_cpu_ids,4
+m3-file-import-20261002/loop-kvm2/guest.log,246,observation,text,[    0.117683] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m3-file-import-20261002/loop-kvm2/guest.log,246,field,rcu_task_cb_adjust,1
+m3-file-import-20261002/loop-kvm2/guest.log,246,field,rcu_task_cpu_ids,4.
+m3-file-import-20261002/loop-kvm2/guest.log,274,observation,text,[    0.583720] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m3-file-import-20261002/loop-kvm2/guest.log,274,field,vector,0x30
+m3-file-import-20261002/loop-kvm2/guest.log,274,field,apic1,0
+m3-file-import-20261002/loop-kvm2/guest.log,274,field,pin1,2
+m3-file-import-20261002/loop-kvm2/guest.log,274,field,apic2,-1
+m3-file-import-20261002/loop-kvm2/guest.log,274,field,pin2,-1
+m3-file-import-20261002/loop-kvm2/guest.log,278,observation,text,[    0.593027] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+m3-file-import-20261002/loop-kvm2/guest.log,278,field,lpj,2200000)
+m3-file-import-20261002/loop-kvm2/guest.log,378,observation,text,[    0.743363] audit: type=2000 audit(1790908389.578:1): state=initialized audit_enabled=0 res=1
+m3-file-import-20261002/loop-kvm2/guest.log,378,field,type,2000
+m3-file-import-20261002/loop-kvm2/guest.log,378,field,state,initialized
+m3-file-import-20261002/loop-kvm2/guest.log,378,field,audit_enabled,0
+m3-file-import-20261002/loop-kvm2/guest.log,378,field,res,1
+m3-file-import-20261002/loop-kvm2/guest.log,416,observation,text,"[    0.803096] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+m3-file-import-20261002/loop-kvm2/guest.log,416,field,pci,"nocrs"""
+m3-file-import-20261002/loop-kvm2/guest.log,530,observation,text,[    1.057037] NetLabel:  domain hash size = 128
+m3-file-import-20261002/loop-kvm2/guest.log,532,observation,text,[    1.059034] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+m3-file-import-20261002/loop-kvm2/guest.log,546,observation,text,"[    1.341019] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+m3-file-import-20261002/loop-kvm2/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+m3-file-import-20261002/loop-kvm2/guest.log,616,observation,text,[    1.615274] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+m3-file-import-20261002/loop-kvm2/guest.log,616,field,timestamp_bits,56
+m3-file-import-20261002/loop-kvm2/guest.log,616,field,max_order,19
+m3-file-import-20261002/loop-kvm2/guest.log,616,field,bucket_order,0
+m3-file-import-20261002/loop-kvm2/guest.log,648,observation,text,"[    1.795096] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-file-import-20261002/loop-kvm2/guest.log,732,observation,text,"[    2.012912]   ""trace_clock=local"""
+m3-file-import-20261002/loop-kvm2/guest.log,732,field,trace_clock,"local"""
+m3-file-import-20261002/loop-kvm2/guest.log,782,observation,text,M3_SLOT_NATIVE_BASELINE result=-1 errno=29
+m3-file-import-20261002/loop-kvm2/guest.log,782,field,result,-1
+m3-file-import-20261002/loop-kvm2/guest.log,782,field,errno,29
+m3-file-import-20261002/loop-kvm2/guest.log,784,observation,text,M3_SLOT_ORACLE_RC=1
+m3-file-import-20261002/loop-kvm2/guest.log,784,field,M3_SLOT_ORACLE_RC,1
+m3-file-import-20261002/loop-kvm2/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-file-import-20261002/loop-kvm2/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-file-import-20261002/loop-kvm2/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-file-import-20261002/loop-kvm2/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-file-import-20261002/loop-final/missing-file-methods.tsv,0,json,rows,0
+m3-file-import-20261002/loop-final/missing-file-methods.tsv,0,json,columns.length,3
+m3-file-import-20261002/loop-final/missing-file-methods.tsv,0,json,columns[0],table
+m3-file-import-20261002/loop-final/missing-file-methods.tsv,0,json,columns[1],method
+m3-file-import-20261002/loop-final/missing-file-methods.tsv,0,json,columns[2],target
+m3-file-import-20261002/loop-final/missing-file-methods.tsv,0,json,malformed_rows,0
+m3-file-import-20261002/loop-final/missing-file-methods.tsv,0,json,outcomes.length,0
+m3-file-import-20261002/loop-final/missing-file-methods.tsv,0,json,small_rows.length,0
+m3-file-import-20261002/loop-final/unsupported-methods.tsv,0,json,rows,0
+m3-file-import-20261002/loop-final/unsupported-methods.tsv,0,json,columns.length,4
+m3-file-import-20261002/loop-final/unsupported-methods.tsv,0,json,columns[0],table
+m3-file-import-20261002/loop-final/unsupported-methods.tsv,0,json,columns[1],method
+m3-file-import-20261002/loop-final/unsupported-methods.tsv,0,json,columns[2],target
+m3-file-import-20261002/loop-final/unsupported-methods.tsv,0,json,columns[3],reason
+m3-file-import-20261002/loop-final/unsupported-methods.tsv,0,json,malformed_rows,0
+m3-file-import-20261002/loop-final/unsupported-methods.tsv,0,json,outcomes.length,0
+m3-file-import-20261002/loop-final/unsupported-methods.tsv,0,json,small_rows.length,0
+m3-file-import-20261002/loop-final/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/block/loop.c
+m3-file-import-20261002/loop-final/package-plan.json,0,json,table,loop_ctl_fops
+m3-file-import-20261002/loop-final/package-plan.json,0,json,ops_type,file_operations
+m3-file-import-20261002/loop-final/package-plan.json,0,json,origin,source_initializer
+m3-file-import-20261002/loop-final/package-plan.json,0,json,methods.length,1
+m3-file-import-20261002/loop-final/package-plan.json,0,json,methods[0].name,llseek
+m3-file-import-20261002/loop-final/package-plan.json,0,json,methods[0].slot,2
+m3-file-import-20261002/loop-final/package-plan.json,0,json,methods[0].result,loff_t
+m3-file-import-20261002/loop-final/package-plan.json,0,json,methods[0].args.length,3
+m3-file-import-20261002/loop-final/package-plan.json,0,json,methods[0].args[0],file*
+m3-file-import-20261002/loop-final/package-plan.json,0,json,methods[0].args[1],loff_t
+m3-file-import-20261002/loop-final/package-plan.json,0,json,methods[0].args[2],int
+m3-file-import-20261002/loop-final/package-plan.json,0,json,methods[0].target,noop_llseek
+m3-file-import-20261002/loop-final/package-plan.json,0,json,methods[0].method_id,7
+m3-file-import-20261002/loop-final/package-plan.json,0,json,method_mask,128
+m3-file-import-20261002/loop-final/package-plan.json,0,json,handle_base,3825205249
+m3-file-import-20261002/loop-final/source-compile.log,1,observation,text,compile_exit=0 source=drivers/block/loop.c out=/workspaces/repository/results/m3-file-import-20261002/loop-final/source
+m3-file-import-20261002/loop-final/source-compile.log,1,field,compile_exit,0
+m3-file-import-20261002/loop-final/source-compile.log,1,field,source,drivers/block/loop.c
+m3-file-import-20261002/loop-final/source-compile.log,1,field,out,/workspaces/repository/results/m3-file-import-20261002/loop-final/source
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/block/loop.c
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,table,loop_ctl_fops
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,ops_type,file_operations
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,origin,source_initializer
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,methods.length,1
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,methods[0].name,llseek
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,methods[0].slot,2
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,methods[0].result,loff_t
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,methods[0].args.length,3
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,methods[0].args[0],file*
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,methods[0].args[1],loff_t
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,methods[0].args[2],int
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,methods[0].target,noop_llseek
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,methods[0].method_id,7
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,method_mask,128
+m3-file-import-20261002/loop-final/package/package-plan.json,0,json,handle_base,3825205249
+m3-file-import-20261002/loop-final/imports/noop_llseek/compile.log,1,observation,text,compile_exit=0 source=fs/read_write.c out=/workspaces/repository/results/m3-file-import-20261002/loop-final/imports/noop_llseek/source
+m3-file-import-20261002/loop-final/imports/noop_llseek/compile.log,1,field,compile_exit,0
+m3-file-import-20261002/loop-final/imports/noop_llseek/compile.log,1,field,source,fs/read_write.c
+m3-file-import-20261002/loop-final/imports/noop_llseek/compile.log,1,field,out,/workspaces/repository/results/m3-file-import-20261002/loop-final/imports/noop_llseek/source
+m3-file-import-20261002/loop-final/file-imports.tsv,0,json,rows,1
+m3-file-import-20261002/loop-final/file-imports.tsv,0,json,columns.length,3
+m3-file-import-20261002/loop-final/file-imports.tsv,0,json,columns[0],target
+m3-file-import-20261002/loop-final/file-imports.tsv,0,json,columns[1],status
+m3-file-import-20261002/loop-final/file-imports.tsv,0,json,columns[2],source
+m3-file-import-20261002/loop-final/file-imports.tsv,0,json,malformed_rows,0
+m3-file-import-20261002/loop-final/file-imports.tsv,0,json,counts.status.compiled,1
+m3-file-import-20261002/loop-final/file-imports.tsv,0,json,outcomes.length,0
+m3-file-import-20261002/loop-final/file-imports.tsv,0,json,small_rows.length,1
+m3-file-import-20261002/loop-final/file-imports.tsv,0,json,small_rows[0].target,noop_llseek
+m3-file-import-20261002/loop-final/file-imports.tsv,0,json,small_rows[0].status,compiled
+m3-file-import-20261002/loop-final/file-imports.tsv,0,json,small_rows[0].source,fs/read_write.c
+m3-file-import-20261002/loop-kvm/qemu-exit-code.txt,1,observation,text,1
+m3-file-import-20261002/loop-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00207-g08c45997813a-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #67 SMP PREEMPT_DYNAMIC Fri Oct  2 01:29:45 UTC 2026"
+m3-file-import-20261002/loop-kvm/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-file-import-20261002/loop-kvm/guest.log,16,field,console,ttyS0
+m3-file-import-20261002/loop-kvm/guest.log,16,field,init,/init
+m3-file-import-20261002/loop-kvm/guest.log,16,field,panic,-1
+m3-file-import-20261002/loop-kvm/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-file-import-20261002/loop-kvm/guest.log,74,observation,text,[    0.002353] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-file-import-20261002/loop-kvm/guest.log,210,observation,text,[    0.036402] Kernel command line: console=ttyS0 init=/init panic=-1
+m3-file-import-20261002/loop-kvm/guest.log,210,field,console,ttyS0
+m3-file-import-20261002/loop-kvm/guest.log,210,field,init,/init
+m3-file-import-20261002/loop-kvm/guest.log,210,field,panic,-1
+m3-file-import-20261002/loop-kvm/guest.log,214,observation,text,[    0.036441] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+m3-file-import-20261002/loop-kvm/guest.log,228,observation,text,"[    0.076065] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+m3-file-import-20261002/loop-kvm/guest.log,228,field,HWalign,"64,"
+m3-file-import-20261002/loop-kvm/guest.log,228,field,Order,"0-3,"
+m3-file-import-20261002/loop-kvm/guest.log,228,field,MinObjects,"0,"
+m3-file-import-20261002/loop-kvm/guest.log,228,field,CPUs,"4,"
+m3-file-import-20261002/loop-kvm/guest.log,228,field,Nodes,1
+m3-file-import-20261002/loop-kvm/guest.log,236,observation,text,[    0.083042] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+m3-file-import-20261002/loop-kvm/guest.log,236,field,NR_CPUS,64
+m3-file-import-20261002/loop-kvm/guest.log,236,field,nr_cpu_ids,4.
+m3-file-import-20261002/loop-kvm/guest.log,244,observation,text,"[    0.083046] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m3-file-import-20261002/loop-kvm/guest.log,244,field,rcu_fanout_leaf,"16,"
+m3-file-import-20261002/loop-kvm/guest.log,244,field,nr_cpu_ids,4
+m3-file-import-20261002/loop-kvm/guest.log,246,observation,text,[    0.083256] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m3-file-import-20261002/loop-kvm/guest.log,246,field,rcu_task_cb_adjust,1
+m3-file-import-20261002/loop-kvm/guest.log,246,field,rcu_task_cpu_ids,4.
+m3-file-import-20261002/loop-kvm/guest.log,274,observation,text,[    0.546940] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m3-file-import-20261002/loop-kvm/guest.log,274,field,vector,0x30
+m3-file-import-20261002/loop-kvm/guest.log,274,field,apic1,0
+m3-file-import-20261002/loop-kvm/guest.log,274,field,pin1,2
+m3-file-import-20261002/loop-kvm/guest.log,274,field,apic2,-1
+m3-file-import-20261002/loop-kvm/guest.log,274,field,pin2,-1
+m3-file-import-20261002/loop-kvm/guest.log,278,observation,text,[    0.555945] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+m3-file-import-20261002/loop-kvm/guest.log,278,field,lpj,2200000)
+m3-file-import-20261002/loop-kvm/guest.log,378,observation,text,[    0.722067] audit: type=2000 audit(1790908365.755:1): state=initialized audit_enabled=0 res=1
+m3-file-import-20261002/loop-kvm/guest.log,378,field,type,2000
+m3-file-import-20261002/loop-kvm/guest.log,378,field,state,initialized
+m3-file-import-20261002/loop-kvm/guest.log,378,field,audit_enabled,0
+m3-file-import-20261002/loop-kvm/guest.log,378,field,res,1
+m3-file-import-20261002/loop-kvm/guest.log,416,observation,text,"[    0.793021] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+m3-file-import-20261002/loop-kvm/guest.log,416,field,pci,"nocrs"""
+m3-file-import-20261002/loop-kvm/guest.log,530,observation,text,[    0.895955] NetLabel:  domain hash size = 128
+m3-file-import-20261002/loop-kvm/guest.log,532,observation,text,[    0.896955] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+m3-file-import-20261002/loop-kvm/guest.log,546,observation,text,"[    1.176940] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+m3-file-import-20261002/loop-kvm/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+m3-file-import-20261002/loop-kvm/guest.log,616,observation,text,[    1.448617] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+m3-file-import-20261002/loop-kvm/guest.log,616,field,timestamp_bits,56
+m3-file-import-20261002/loop-kvm/guest.log,616,field,max_order,19
+m3-file-import-20261002/loop-kvm/guest.log,616,field,bucket_order,0
+m3-file-import-20261002/loop-kvm/guest.log,648,observation,text,"[    1.515688] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-file-import-20261002/loop-kvm/guest.log,732,observation,text,"[    1.743507]   ""trace_clock=local"""
+m3-file-import-20261002/loop-kvm/guest.log,732,field,trace_clock,"local"""
+m3-file-import-20261002/loop-kvm/guest.log,780,observation,text,M3_SLOT_ORACLE_RC=1
+m3-file-import-20261002/loop-kvm/guest.log,780,field,M3_SLOT_ORACLE_RC,1
+m3-file-import-20261002/loop-kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-file-import-20261002/loop-kvm/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-file-import-20261002/loop-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-file-import-20261002/loop-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-file-import-20261002/char-kvm/qemu-exit-code.txt,1,observation,text,1
+m3-file-import-20261002/char-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00207-g08c45997813a-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #67 SMP PREEMPT_DYNAMIC Fri Oct  2 01:29:45 UTC 2026"
+m3-file-import-20261002/char-kvm/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-file-import-20261002/char-kvm/guest.log,16,field,console,ttyS0
+m3-file-import-20261002/char-kvm/guest.log,16,field,init,/init
+m3-file-import-20261002/char-kvm/guest.log,16,field,panic,-1
+m3-file-import-20261002/char-kvm/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-file-import-20261002/char-kvm/guest.log,74,observation,text,[    0.002363] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-file-import-20261002/char-kvm/guest.log,210,observation,text,[    0.194323] Kernel command line: console=ttyS0 init=/init panic=-1
+m3-file-import-20261002/char-kvm/guest.log,210,field,console,ttyS0
+m3-file-import-20261002/char-kvm/guest.log,210,field,init,/init
+m3-file-import-20261002/char-kvm/guest.log,210,field,panic,-1
+m3-file-import-20261002/char-kvm/guest.log,214,observation,text,[    0.194368] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+m3-file-import-20261002/char-kvm/guest.log,228,observation,text,"[    0.237536] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+m3-file-import-20261002/char-kvm/guest.log,228,field,HWalign,"64,"
+m3-file-import-20261002/char-kvm/guest.log,228,field,Order,"0-3,"
+m3-file-import-20261002/char-kvm/guest.log,228,field,MinObjects,"0,"
+m3-file-import-20261002/char-kvm/guest.log,228,field,CPUs,"4,"
+m3-file-import-20261002/char-kvm/guest.log,228,field,Nodes,1
+m3-file-import-20261002/char-kvm/guest.log,236,observation,text,[    0.244002] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+m3-file-import-20261002/char-kvm/guest.log,236,field,NR_CPUS,64
+m3-file-import-20261002/char-kvm/guest.log,236,field,nr_cpu_ids,4.
+m3-file-import-20261002/char-kvm/guest.log,244,observation,text,"[    0.244007] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m3-file-import-20261002/char-kvm/guest.log,244,field,rcu_fanout_leaf,"16,"
+m3-file-import-20261002/char-kvm/guest.log,244,field,nr_cpu_ids,4
+m3-file-import-20261002/char-kvm/guest.log,246,observation,text,[    0.244214] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m3-file-import-20261002/char-kvm/guest.log,246,field,rcu_task_cb_adjust,1
+m3-file-import-20261002/char-kvm/guest.log,246,field,rcu_task_cpu_ids,4.
+m3-file-import-20261002/char-kvm/guest.log,274,observation,text,[    0.721702] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m3-file-import-20261002/char-kvm/guest.log,274,field,vector,0x30
+m3-file-import-20261002/char-kvm/guest.log,274,field,apic1,0
+m3-file-import-20261002/char-kvm/guest.log,274,field,pin1,2
+m3-file-import-20261002/char-kvm/guest.log,274,field,apic2,-1
+m3-file-import-20261002/char-kvm/guest.log,274,field,pin2,-1
+m3-file-import-20261002/char-kvm/guest.log,278,observation,text,[    0.730895] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+m3-file-import-20261002/char-kvm/guest.log,278,field,lpj,2200000)
+m3-file-import-20261002/char-kvm/guest.log,378,observation,text,[    0.877218] audit: type=2000 audit(1790908497.110:1): state=initialized audit_enabled=0 res=1
+m3-file-import-20261002/char-kvm/guest.log,378,field,type,2000
+m3-file-import-20261002/char-kvm/guest.log,378,field,state,initialized
+m3-file-import-20261002/char-kvm/guest.log,378,field,audit_enabled,0
+m3-file-import-20261002/char-kvm/guest.log,378,field,res,1
+m3-file-import-20261002/char-kvm/guest.log,416,observation,text,"[    0.910225] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+m3-file-import-20261002/char-kvm/guest.log,416,field,pci,"nocrs"""
+m3-file-import-20261002/char-kvm/guest.log,530,observation,text,[    1.006904] NetLabel:  domain hash size = 128
+m3-file-import-20261002/char-kvm/guest.log,532,observation,text,[    1.007904] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+m3-file-import-20261002/char-kvm/guest.log,546,observation,text,"[    1.277890] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+m3-file-import-20261002/char-kvm/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+m3-file-import-20261002/char-kvm/guest.log,616,observation,text,[    1.510534] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+m3-file-import-20261002/char-kvm/guest.log,616,field,timestamp_bits,56
+m3-file-import-20261002/char-kvm/guest.log,616,field,max_order,19
+m3-file-import-20261002/char-kvm/guest.log,616,field,bucket_order,0
+m3-file-import-20261002/char-kvm/guest.log,648,observation,text,"[    1.579416] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-file-import-20261002/char-kvm/guest.log,732,observation,text,"[    1.784548]   ""trace_clock=local"""
+m3-file-import-20261002/char-kvm/guest.log,732,field,trace_clock,"local"""
+m3-file-import-20261002/char-kvm/guest.log,780,observation,text,M3_LIVE_FD name=null fd=5 inode_route=attached
+m3-file-import-20261002/char-kvm/guest.log,780,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,780,field,fd,5
+m3-file-import-20261002/char-kvm/guest.log,780,field,inode_route,attached
+m3-file-import-20261002/char-kvm/guest.log,782,observation,text,M3_READ name=null count=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,782,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,782,field,count,0
+m3-file-import-20261002/char-kvm/guest.log,782,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,784,observation,text,M3_WRITE name=null count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,784,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,784,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,784,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,786,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,786,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,786,field,pos,0
+m3-file-import-20261002/char-kvm/guest.log,786,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,788,observation,text,M3_NATIVE_ROUTE name=null linux_entries=3
+m3-file-import-20261002/char-kvm/guest.log,788,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,788,field,linux_entries,3
+m3-file-import-20261002/char-kvm/guest.log,790,observation,text,M3_READ name=null count=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,790,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,790,field,count,0
+m3-file-import-20261002/char-kvm/guest.log,790,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,792,observation,text,M3_WRITE name=null count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,792,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,792,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,792,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,794,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,794,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,794,field,pos,0
+m3-file-import-20261002/char-kvm/guest.log,794,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,796,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=6
+m3-file-import-20261002/char-kvm/guest.log,796,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,796,field,linux_entries,6
+m3-file-import-20261002/char-kvm/guest.log,800,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+m3-file-import-20261002/char-kvm/guest.log,800,field,provider_fd,6
+m3-file-import-20261002/char-kvm/guest.log,802,observation,text,M3_PUBLISHED handle=3825205249 role=3825205505
+m3-file-import-20261002/char-kvm/guest.log,802,field,handle,3825205249
+m3-file-import-20261002/char-kvm/guest.log,802,field,role,3825205505
+m3-file-import-20261002/char-kvm/guest.log,804,observation,text,M3_READ name=null count=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,804,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,804,field,count,0
+m3-file-import-20261002/char-kvm/guest.log,804,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,806,observation,text,M3_WRITE name=null count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,806,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,806,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,806,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,808,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,808,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,808,field,pos,0
+m3-file-import-20261002/char-kvm/guest.log,808,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,810,observation,text,M3_VECTOR name=null read=0 write=64
+m3-file-import-20261002/char-kvm/guest.log,810,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,810,field,read,0
+m3-file-import-20261002/char-kvm/guest.log,810,field,write,64
+m3-file-import-20261002/char-kvm/guest.log,812,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
+m3-file-import-20261002/char-kvm/guest.log,812,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,814,observation,text,M3_READ name=null count=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,814,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,814,field,count,0
+m3-file-import-20261002/char-kvm/guest.log,814,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,816,observation,text,M3_WRITE name=null count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,816,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,816,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,816,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,818,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,818,field,name,null
+m3-file-import-20261002/char-kvm/guest.log,818,field,pos,0
+m3-file-import-20261002/char-kvm/guest.log,818,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,820,observation,text,M3_LIVE_FD name=zero fd=5 inode_route=attached
+m3-file-import-20261002/char-kvm/guest.log,820,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,820,field,fd,5
+m3-file-import-20261002/char-kvm/guest.log,820,field,inode_route,attached
+m3-file-import-20261002/char-kvm/guest.log,822,observation,text,M3_READ name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,822,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,822,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,822,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,824,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,824,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,824,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,824,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,826,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,826,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,826,field,pos,0
+m3-file-import-20261002/char-kvm/guest.log,826,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,828,observation,text,M3_NATIVE_ROUTE name=zero linux_entries=3
+m3-file-import-20261002/char-kvm/guest.log,828,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,828,field,linux_entries,3
+m3-file-import-20261002/char-kvm/guest.log,830,observation,text,M3_READ name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,830,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,830,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,830,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,832,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,832,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,832,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,832,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,834,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,834,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,834,field,pos,0
+m3-file-import-20261002/char-kvm/guest.log,834,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,836,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=6
+m3-file-import-20261002/char-kvm/guest.log,836,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,836,field,linux_entries,6
+m3-file-import-20261002/char-kvm/guest.log,838,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
+m3-file-import-20261002/char-kvm/guest.log,838,field,provider_fd,8
+m3-file-import-20261002/char-kvm/guest.log,840,observation,text,M3_PUBLISHED handle=3825205250 role=3825205506
+m3-file-import-20261002/char-kvm/guest.log,840,field,handle,3825205250
+m3-file-import-20261002/char-kvm/guest.log,840,field,role,3825205506
+m3-file-import-20261002/char-kvm/guest.log,842,observation,text,M3_READ name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,842,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,842,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,842,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,844,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,844,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,844,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,844,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,846,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,846,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,846,field,pos,0
+m3-file-import-20261002/char-kvm/guest.log,846,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,848,observation,text,M3_VECTOR name=zero read=64 write=64
+m3-file-import-20261002/char-kvm/guest.log,848,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,848,field,read,64
+m3-file-import-20261002/char-kvm/guest.log,848,field,write,64
+m3-file-import-20261002/char-kvm/guest.log,850,observation,text,M3_LARGE_ZERO_READ count=16384
+m3-file-import-20261002/char-kvm/guest.log,850,field,count,16384
+m3-file-import-20261002/char-kvm/guest.log,852,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
+m3-file-import-20261002/char-kvm/guest.log,852,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,854,observation,text,M3_READ name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,854,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,854,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,854,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,856,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,856,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,856,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,856,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,858,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,858,field,name,zero
+m3-file-import-20261002/char-kvm/guest.log,858,field,pos,0
+m3-file-import-20261002/char-kvm/guest.log,858,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,860,observation,text,M3_LIVE_FD name=full fd=5 inode_route=attached
+m3-file-import-20261002/char-kvm/guest.log,860,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,860,field,fd,5
+m3-file-import-20261002/char-kvm/guest.log,860,field,inode_route,attached
+m3-file-import-20261002/char-kvm/guest.log,862,observation,text,M3_READ name=full count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,862,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,862,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,862,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,864,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-file-import-20261002/char-kvm/guest.log,864,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,864,field,count,-1
+m3-file-import-20261002/char-kvm/guest.log,864,field,errno,28
+m3-file-import-20261002/char-kvm/guest.log,866,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,866,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,866,field,pos,0
+m3-file-import-20261002/char-kvm/guest.log,866,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,868,observation,text,M3_NATIVE_ROUTE name=full linux_entries=3
+m3-file-import-20261002/char-kvm/guest.log,868,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,868,field,linux_entries,3
+m3-file-import-20261002/char-kvm/guest.log,870,observation,text,M3_READ name=full count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,870,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,870,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,870,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,872,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-file-import-20261002/char-kvm/guest.log,872,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,872,field,count,-1
+m3-file-import-20261002/char-kvm/guest.log,872,field,errno,28
+m3-file-import-20261002/char-kvm/guest.log,874,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,874,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,874,field,pos,0
+m3-file-import-20261002/char-kvm/guest.log,874,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,876,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
+m3-file-import-20261002/char-kvm/guest.log,876,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,876,field,linux_entries,6
+m3-file-import-20261002/char-kvm/guest.log,878,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
+m3-file-import-20261002/char-kvm/guest.log,878,field,provider_fd,10
+m3-file-import-20261002/char-kvm/guest.log,880,observation,text,M3_PUBLISHED handle=3825205251 role=3825205507
+m3-file-import-20261002/char-kvm/guest.log,880,field,handle,3825205251
+m3-file-import-20261002/char-kvm/guest.log,880,field,role,3825205507
+m3-file-import-20261002/char-kvm/guest.log,882,observation,text,M3_READ name=full count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,882,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,882,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,882,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,884,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-file-import-20261002/char-kvm/guest.log,884,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,884,field,count,-1
+m3-file-import-20261002/char-kvm/guest.log,884,field,errno,28
+m3-file-import-20261002/char-kvm/guest.log,886,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,886,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,886,field,pos,0
+m3-file-import-20261002/char-kvm/guest.log,886,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,888,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
+m3-file-import-20261002/char-kvm/guest.log,888,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,890,observation,text,M3_READ name=full count=64 errno=0
+m3-file-import-20261002/char-kvm/guest.log,890,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,890,field,count,64
+m3-file-import-20261002/char-kvm/guest.log,890,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,892,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-file-import-20261002/char-kvm/guest.log,892,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,892,field,count,-1
+m3-file-import-20261002/char-kvm/guest.log,892,field,errno,28
+m3-file-import-20261002/char-kvm/guest.log,894,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-file-import-20261002/char-kvm/guest.log,894,field,name,full
+m3-file-import-20261002/char-kvm/guest.log,894,field,pos,0
+m3-file-import-20261002/char-kvm/guest.log,894,field,errno,0
+m3-file-import-20261002/char-kvm/guest.log,898,observation,text,E_PASS
+m3-file-import-20261002/char-kvm/guest.log,900,observation,text,M3_CHAR_ORACLE_RC=0
+m3-file-import-20261002/char-kvm/guest.log,900,field,M3_CHAR_ORACLE_RC,0
+m3-file-import-20261002/char-kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-file-import-20261002/char-kvm/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-file-import-20261002/char-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-file-import-20261002/char-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-file-import-20261002/misc/missing-file-methods.tsv,0,json,rows,0
+m3-file-import-20261002/misc/missing-file-methods.tsv,0,json,columns.length,3
+m3-file-import-20261002/misc/missing-file-methods.tsv,0,json,columns[0],table
+m3-file-import-20261002/misc/missing-file-methods.tsv,0,json,columns[1],method
+m3-file-import-20261002/misc/missing-file-methods.tsv,0,json,columns[2],target
+m3-file-import-20261002/misc/missing-file-methods.tsv,0,json,malformed_rows,0
+m3-file-import-20261002/misc/missing-file-methods.tsv,0,json,outcomes.length,0
+m3-file-import-20261002/misc/missing-file-methods.tsv,0,json,small_rows.length,0
+m3-file-import-20261002/misc/unsupported-methods.tsv,0,json,rows,0
+m3-file-import-20261002/misc/unsupported-methods.tsv,0,json,columns.length,4
+m3-file-import-20261002/misc/unsupported-methods.tsv,0,json,columns[0],table
+m3-file-import-20261002/misc/unsupported-methods.tsv,0,json,columns[1],method
+m3-file-import-20261002/misc/unsupported-methods.tsv,0,json,columns[2],target
+m3-file-import-20261002/misc/unsupported-methods.tsv,0,json,columns[3],reason
+m3-file-import-20261002/misc/unsupported-methods.tsv,0,json,malformed_rows,0
+m3-file-import-20261002/misc/unsupported-methods.tsv,0,json,outcomes.length,0
+m3-file-import-20261002/misc/unsupported-methods.tsv,0,json,small_rows.length,0
+m3-file-import-20261002/misc/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/misc.c
+m3-file-import-20261002/misc/package-plan.json,0,json,table,misc_fops
+m3-file-import-20261002/misc/package-plan.json,0,json,ops_type,file_operations
+m3-file-import-20261002/misc/package-plan.json,0,json,origin,source_initializer
+m3-file-import-20261002/misc/package-plan.json,0,json,methods.length,1
+m3-file-import-20261002/misc/package-plan.json,0,json,methods[0].name,llseek
+m3-file-import-20261002/misc/package-plan.json,0,json,methods[0].slot,2
+m3-file-import-20261002/misc/package-plan.json,0,json,methods[0].result,loff_t
+m3-file-import-20261002/misc/package-plan.json,0,json,methods[0].args.length,3
+m3-file-import-20261002/misc/package-plan.json,0,json,methods[0].args[0],file*
+m3-file-import-20261002/misc/package-plan.json,0,json,methods[0].args[1],loff_t
+m3-file-import-20261002/misc/package-plan.json,0,json,methods[0].args[2],int
+m3-file-import-20261002/misc/package-plan.json,0,json,methods[0].target,noop_llseek
+m3-file-import-20261002/misc/package-plan.json,0,json,methods[0].method_id,7
+m3-file-import-20261002/misc/package-plan.json,0,json,method_mask,128
+m3-file-import-20261002/misc/package-plan.json,0,json,handle_base,3825205249
+m3-file-import-20261002/misc/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/misc.c out=/workspaces/repository/results/m3-file-import-20261002/misc/source
+m3-file-import-20261002/misc/source-compile.log,1,field,compile_exit,0
+m3-file-import-20261002/misc/source-compile.log,1,field,source,drivers/char/misc.c
+m3-file-import-20261002/misc/source-compile.log,1,field,out,/workspaces/repository/results/m3-file-import-20261002/misc/source
+m3-file-import-20261002/misc/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/misc.c
+m3-file-import-20261002/misc/package/package-plan.json,0,json,table,misc_fops
+m3-file-import-20261002/misc/package/package-plan.json,0,json,ops_type,file_operations
+m3-file-import-20261002/misc/package/package-plan.json,0,json,origin,source_initializer
+m3-file-import-20261002/misc/package/package-plan.json,0,json,methods.length,1
+m3-file-import-20261002/misc/package/package-plan.json,0,json,methods[0].name,llseek
+m3-file-import-20261002/misc/package/package-plan.json,0,json,methods[0].slot,2
+m3-file-import-20261002/misc/package/package-plan.json,0,json,methods[0].result,loff_t
+m3-file-import-20261002/misc/package/package-plan.json,0,json,methods[0].args.length,3
+m3-file-import-20261002/misc/package/package-plan.json,0,json,methods[0].args[0],file*
+m3-file-import-20261002/misc/package/package-plan.json,0,json,methods[0].args[1],loff_t
+m3-file-import-20261002/misc/package/package-plan.json,0,json,methods[0].args[2],int
+m3-file-import-20261002/misc/package/package-plan.json,0,json,methods[0].target,noop_llseek
+m3-file-import-20261002/misc/package/package-plan.json,0,json,methods[0].method_id,7
+m3-file-import-20261002/misc/package/package-plan.json,0,json,method_mask,128
+m3-file-import-20261002/misc/package/package-plan.json,0,json,handle_base,3825205249
+m3-file-import-20261002/misc/imports/noop_llseek/compile.log,1,observation,text,compile_exit=0 source=fs/read_write.c out=/workspaces/repository/results/m3-file-import-20261002/misc/imports/noop_llseek/source
+m3-file-import-20261002/misc/imports/noop_llseek/compile.log,1,field,compile_exit,0
+m3-file-import-20261002/misc/imports/noop_llseek/compile.log,1,field,source,fs/read_write.c
+m3-file-import-20261002/misc/imports/noop_llseek/compile.log,1,field,out,/workspaces/repository/results/m3-file-import-20261002/misc/imports/noop_llseek/source
+m3-file-import-20261002/misc/file-imports.tsv,0,json,rows,1
+m3-file-import-20261002/misc/file-imports.tsv,0,json,columns.length,3
+m3-file-import-20261002/misc/file-imports.tsv,0,json,columns[0],target
+m3-file-import-20261002/misc/file-imports.tsv,0,json,columns[1],status
+m3-file-import-20261002/misc/file-imports.tsv,0,json,columns[2],source
+m3-file-import-20261002/misc/file-imports.tsv,0,json,malformed_rows,0
+m3-file-import-20261002/misc/file-imports.tsv,0,json,counts.status.compiled,1
+m3-file-import-20261002/misc/file-imports.tsv,0,json,outcomes.length,0
+m3-file-import-20261002/misc/file-imports.tsv,0,json,small_rows.length,1
+m3-file-import-20261002/misc/file-imports.tsv,0,json,small_rows[0].target,noop_llseek
+m3-file-import-20261002/misc/file-imports.tsv,0,json,small_rows[0].status,compiled
+m3-file-import-20261002/misc/file-imports.tsv,0,json,small_rows[0].source,fs/read_write.c

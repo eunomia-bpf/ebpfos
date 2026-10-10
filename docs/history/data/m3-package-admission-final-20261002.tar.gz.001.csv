@@ -1,0 +1,79 @@
+member,line_in_preview,record,key,value
+m3-package-admission-final-20261002/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00213-gf22125085ecf (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #68 SMP PREEMPT_DYNAMIC Fri Oct  2 03:42:44 UTC 2026"
+m3-package-admission-final-20261002/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-package-admission-final-20261002/guest.log,16,field,console,ttyS0
+m3-package-admission-final-20261002/guest.log,16,field,init,/init
+m3-package-admission-final-20261002/guest.log,16,field,panic,-1
+m3-package-admission-final-20261002/guest.log,64,observation,text,[    0.000000] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
+m3-package-admission-final-20261002/guest.log,74,observation,text,[    0.002398] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
+m3-package-admission-final-20261002/guest.log,210,observation,text,[    0.021356] Kernel command line: console=ttyS0 init=/init panic=-1
+m3-package-admission-final-20261002/guest.log,210,field,console,ttyS0
+m3-package-admission-final-20261002/guest.log,210,field,init,/init
+m3-package-admission-final-20261002/guest.log,210,field,panic,-1
+m3-package-admission-final-20261002/guest.log,214,observation,text,[    0.021398] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+m3-package-admission-final-20261002/guest.log,228,observation,text,"[    0.023983] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1"
+m3-package-admission-final-20261002/guest.log,228,field,HWalign,"64,"
+m3-package-admission-final-20261002/guest.log,228,field,Order,"0-3,"
+m3-package-admission-final-20261002/guest.log,228,field,MinObjects,"0,"
+m3-package-admission-final-20261002/guest.log,228,field,CPUs,"2,"
+m3-package-admission-final-20261002/guest.log,228,field,Nodes,1
+m3-package-admission-final-20261002/guest.log,236,observation,text,[    0.025020] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=2.
+m3-package-admission-final-20261002/guest.log,236,field,NR_CPUS,64
+m3-package-admission-final-20261002/guest.log,236,field,nr_cpu_ids,2.
+m3-package-admission-final-20261002/guest.log,244,observation,text,"[    0.025024] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2"
+m3-package-admission-final-20261002/guest.log,244,field,rcu_fanout_leaf,"16,"
+m3-package-admission-final-20261002/guest.log,244,field,nr_cpu_ids,2
+m3-package-admission-final-20261002/guest.log,246,observation,text,[    0.025029] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+m3-package-admission-final-20261002/guest.log,246,field,rcu_task_cb_adjust,1
+m3-package-admission-final-20261002/guest.log,246,field,rcu_task_cpu_ids,2.
+m3-package-admission-final-20261002/guest.log,274,observation,text,[    0.503541] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m3-package-admission-final-20261002/guest.log,274,field,vector,0x30
+m3-package-admission-final-20261002/guest.log,274,field,apic1,0
+m3-package-admission-final-20261002/guest.log,274,field,pin1,2
+m3-package-admission-final-20261002/guest.log,274,field,apic2,-1
+m3-package-admission-final-20261002/guest.log,274,field,pin2,-1
+m3-package-admission-final-20261002/guest.log,278,observation,text,[    0.512911] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+m3-package-admission-final-20261002/guest.log,278,field,lpj,2200000)
+m3-package-admission-final-20261002/guest.log,378,observation,text,[    0.594124] audit: type=2000 audit(1790914299.563:1): state=initialized audit_enabled=0 res=1
+m3-package-admission-final-20261002/guest.log,378,field,type,2000
+m3-package-admission-final-20261002/guest.log,378,field,state,initialized
+m3-package-admission-final-20261002/guest.log,378,field,audit_enabled,0
+m3-package-admission-final-20261002/guest.log,378,field,res,1
+m3-package-admission-final-20261002/guest.log,416,observation,text,"[    0.656949] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+m3-package-admission-final-20261002/guest.log,416,field,pci,"nocrs"""
+m3-package-admission-final-20261002/guest.log,530,observation,text,[    0.883921] NetLabel:  domain hash size = 128
+m3-package-admission-final-20261002/guest.log,532,observation,text,[    0.885920] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+m3-package-admission-final-20261002/guest.log,546,observation,text,"[    1.165905] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+m3-package-admission-final-20261002/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+m3-package-admission-final-20261002/guest.log,616,observation,text,[    1.324122] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
+m3-package-admission-final-20261002/guest.log,616,field,timestamp_bits,56
+m3-package-admission-final-20261002/guest.log,616,field,max_order,18
+m3-package-admission-final-20261002/guest.log,616,field,bucket_order,0
+m3-package-admission-final-20261002/guest.log,648,observation,text,"[    1.373785] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-package-admission-final-20261002/guest.log,734,observation,text,"[    1.527402]   ""trace_clock=local"""
+m3-package-admission-final-20261002/guest.log,734,field,trace_clock,"local"""
+m3-package-admission-final-20261002/guest.log,776,observation,text,M3_BATCH_LOAD_PASS name=0-char fd=3
+m3-package-admission-final-20261002/guest.log,776,field,name,0-char
+m3-package-admission-final-20261002/guest.log,776,field,fd,3
+m3-package-admission-final-20261002/guest.log,778,observation,text,M3_BATCH_LOAD_PASS name=1-dummy fd=3
+m3-package-admission-final-20261002/guest.log,778,field,name,1-dummy
+m3-package-admission-final-20261002/guest.log,778,field,fd,3
+m3-package-admission-final-20261002/guest.log,780,observation,text,M3_BATCH_LOAD_PASS name=2-veth fd=3
+m3-package-admission-final-20261002/guest.log,780,field,name,2-veth
+m3-package-admission-final-20261002/guest.log,780,field,fd,3
+m3-package-admission-final-20261002/guest.log,782,observation,text,M3_BATCH_LOAD_PASS name=3-drivers_block_loop.c_loop_ctl_fops fd=3
+m3-package-admission-final-20261002/guest.log,782,field,name,3-drivers_block_loop.c_loop_ctl_fops
+m3-package-admission-final-20261002/guest.log,782,field,fd,3
+m3-package-admission-final-20261002/guest.log,784,observation,text,M3_BATCH_LOAD_PASS name=4-drivers_char_mem.c_memory_fops fd=3
+m3-package-admission-final-20261002/guest.log,784,field,name,4-drivers_char_mem.c_memory_fops
+m3-package-admission-final-20261002/guest.log,784,field,fd,3
+m3-package-admission-final-20261002/guest.log,786,observation,text,M3_BATCH_LOAD_PASS name=5-drivers_char_misc.c_misc_fops fd=3
+m3-package-admission-final-20261002/guest.log,786,field,name,5-drivers_char_misc.c_misc_fops
+m3-package-admission-final-20261002/guest.log,786,field,fd,3
+m3-package-admission-final-20261002/guest.log,788,observation,text,M3_BATCH_LOAD_SUMMARY passed=6 total=6
+m3-package-admission-final-20261002/guest.log,788,field,passed,6
+m3-package-admission-final-20261002/guest.log,788,field,total,6
+m3-package-admission-final-20261002/guest.log,790,observation,text,M3_BATCH_GUEST_RC=0
+m3-package-admission-final-20261002/guest.log,790,field,M3_BATCH_GUEST_RC,0
+m3-package-admission-final-20261002/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-package-admission-final-20261002/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
