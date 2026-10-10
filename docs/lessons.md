@@ -278,6 +278,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Unacknowledged signals did not establish the measurement phase](lessons/unacknowledged-measurement-phase.md) — Sending a phase-change signal is not evidence that the receiver has changed its counters before timing begins.
 - [FxMark counted end-of-directory calls as completed entries](lessons/readdir-eof-counted-as-work.md) — A successful directory-read call can return no entry at EOF.
 - [Timed pre-work produced different directory sizes](lessons/duration-dependent-benchmark-fixture.md) — Creating files for a fixed duration lets a faster setup path produce a larger tree.
 - [A generic child EIO hid the stopping stage](lessons/aggregate-child-error-hid-failure-stage.md) — Collapsing early child exit, readiness timeout and failed postconditions into EIO removes the evidence needed to distinguish a launch failure from a workload failure.
@@ -412,6 +413,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [A path was written into JSON without escaping](lessons/unescaped-path-in-json-observation.md) — A valid filesystem pathname can contain characters that require JSON escaping.
+- [A Boolean worker count aliased worker one in Python](lessons/boolean-aliased-integer-matrix-key.md) — Python Boolean values compare equal to integers zero and one.
 - [The FUSE directory callback ignored continuation offsets](lessons/fuse-readdir-offset-continuation.md) — A directory larger than one FUSE reply needs the callback to resume at the supplied offset.
 - [Quiet upstream harness mode discarded the restart assertion](lessons/upstream-harness-suppressed-assertion.md) — A failure code and timeout preserve that a test failed, but suppressing its stderr can discard the cause.
 - [A successful action wrote markers the exact oracle rejected](lessons/marker-newline-versus-exact-oracle.md) — An extra newline in a synchronization marker can make a successful application fail an exact string oracle.

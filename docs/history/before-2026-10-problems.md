@@ -131,6 +131,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-28:** [Timed pre-work produced different directory sizes](../lessons/duration-dependent-benchmark-fixture.md) — Corrected fixed-cardinality setup passed scoped KVM preflight.
 - **07-28:** [FxMark counted end-of-directory calls as completed entries](../lessons/readdir-eof-counted-as-work.md) — Corrected work counting passed scoped KVM preflight; source deviation explicit.
 - **07-28:** [The FUSE directory callback ignored continuation offsets](../lessons/fuse-readdir-offset-continuation.md) — Offset forwarding and complete-name validation repaired the historical baseline.
+- **07-28:** [Unacknowledged signals did not establish the measurement phase](../lessons/unacknowledged-measurement-phase.md) — Acknowledged phase ordering repaired in the historical FUSE collector.
+- **07-28:** [A Boolean worker count aliased worker one in Python](../lessons/boolean-aliased-integer-matrix-key.md) — Strict numeric typing repaired the analyzer review defect.
+- **07-28:** [A path was written into JSON without escaping](../lessons/unescaped-path-in-json-observation.md) — Path serialization repaired; no malformed-path guest run established.
 - **07-29:** [Root reads did not test ConfigMap’s permission behavior](../lessons/configmap-consumer-credentials.md) — Fixed in the recorded scope.
 - **07-29:** [The oracle parser required a JUnit attribute pytest did not emit](../lessons/optional-junit-file-attribute.md) — Fixed in the recorded scope.
 - **07-29:** [Readdir policy invocations exceeded the names returned](../lessons/readdir-candidate-retries.md) — Fixed in the recorded scope.
