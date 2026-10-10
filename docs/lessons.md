@@ -54,6 +54,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Weak alignment split a full-width per-CPU read](lessons/source-load-width-and-alignment.md) — Alignment one changed a source eight-byte GS read into byte loads.
 - [LLVM inbounds did not bound a native array member](lessons/array-member-bounds-versus-allocation.md) — A variable address could reach an adjacent callback while remaining inside its allocation.
 - [The generated global’s unnamed parameter invalidated program BTF](lessons/unnamed-btf-function-parameters.md) — A wrapper’s missing parameter metadata caused libbpf to discard the typed-contract experiment.
+- [Loop state consumed preserved registers before all inputs fit](lessons/px2-call-live-value-spills.md) — Call-boundary spills depended on loop state and retained addresses as well as explicit inputs.
 
 
 ## Verification model
@@ -126,8 +127,6 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Inherited execution did not make the child the policy owner](lessons/cgroup-registration-owner-order.md) — Exact-parent registration needed the attached program and registry to share an owner.
 
 
-- [One periodic timer notification contained several expiries](lessons/px1-periodic-expiry-count.md).
-
 ## Measurement
 
 - [A successful callee was mistaken for the named root](lessons/global-verification-attribution.md) — Own-body admission needs the stock verifier’s success for that function.
@@ -163,6 +162,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [The FUSE baseline cached more than the focal policy objects](lessons/fuse-cache-scope-confound.md) — Alternating boots could not remove a systematic lower-filesystem and page-fault asymmetry.
 - [Recording teardown did not establish when it happened](lessons/continuation-teardown-event-order.md) — The descriptor-continuation oracle needed teardown between directory open and the first relative operation.
 - [A typed helper result did not prove single-instruction emission](lessons/typed-helper-versus-instruction-emission.md) — The per-CPU control’s JIT still called a native selector despite accepted pointer typing.
+- [Zero BPF stack storage still produced a machine frame](lessons/px2-jit-zero-stack-frames.md) — The stock x86 JIT’s prologue and epilogue remained even for tiny stackless BPF callees.
 
 
 ## Infrastructure
@@ -209,6 +209,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [The guest root did not provide a writable mountpoint parent](lessons/guest-mountpoint-parent.md) — The portal preflight failed before either controller when it tried to create a directory under /mnt.
 - [A raw BTF fixture did not tell libbpf its pointer width](lessons/raw-btf-pointer-width-inference.md) — A custom integer name left architecture inference unknown despite a 64-bit host.
 - [An L1 image from another configuration had different source layouts](lessons/configured-btf-layout-cohort.md) — Reusing a NET-enabled build for NET-disabled canonical IR produced missing field descriptions.
+- [Separate globals did not form the assumed userspace structure](lessons/px2-global-map-layout.md) — Equal map size concealed different ELF offsets for the harness’s fields.
 
 
 ## Process

@@ -1,22 +1,27 @@
-# Loop state consumed the preserved registers before all inputs fit
+# Loop state consumed preserved registers before all inputs fit
 
-The [live-value call prototype](../../experiments/proto/call-live-values/README.md)
-executed ten small programs in unchanged stock Linux KVM on 2026-10-10.
-Callers with 0/2/4/8/16 input values needed after a call used 0/0/16/48/120
-BPF stack bytes. Four inputs already spilled two values: the loop's index and
-sum consumed two of the four preserved registers. At sixteen inputs, LLVM
-kept the input address in another preserved register and spilled the sum,
-giving fifteen slots rather than fourteen. No source local arrays existed.
+Counting source inputs does not predict register pressure across a call. Loop-carried values and retained addresses occupy BPF’s preserved registers too, even without source local arrays.
 
-Paired called-minus-inline costs were 4.073/4.992/6.999/6.195/9.989 hardware
-cycles per iteration. All 1,010 timed batch sums matched the native arithmetic
-oracle. Raw: `results/proto-call-live-values-shared-20261010/`, including stack
-metadata, exact stock JIT bytes, samples and disassembly.
+## What happened
 
-Estimating basic-block or component splitting from explicit input values alone
-misses loop-carried state and retained addresses. Count actual live values and
-inspect allocation. Inlining can change instruction scheduling as well as
-remove calls; these complete-boundary timings do not isolate a cost per spill.
-The largest case also used the stock private-stack mode described in the
-[call-chain lesson](px2-private-stack-call-chains.md). No compiler or verifier
-change is proposed; P2/P3/P6 remain in [design.md](../design.md).
+On 2026-10-10 [ed0c0215](https://github.com/eunomia-bpf/ebpfos/commit/ed0c0215) ran ten small called/inline arithmetic controls on canonical stock `2d3e88d9f` in one-vCPU KVM, Clang/LLVM 18.1.3, BPF v3 O2. At 0/2/4/8/16 live inputs, called bodies used 0/0/16/48/120 BPF stack bytes. Four inputs already spilled two values; sixteen inputs used fifteen slots, including the running sum. All 1,010 timed sums matched the native arithmetic oracle. Raw: `results/proto-call-live-values-shared-20261010/`; [the report](../../experiments/proto/call-live-values/README.md) retains exact JIT bytes, stack metadata and paired hardware cycles. The opaque caller knew no callee effects before optimization; this was not a kernel-source component measurement.
+
+## Root cause
+
+The loop index and sum occupied two of four preserved registers. At sixteen inputs, a retained input address occupied another and LLVM spilled the sum. Emitted private-stack mode also differed from the smaller cases.
+
+## Options and trade-offs
+
+Keeping direct boundaries avoids code expansion but can add spills. Inlining removes the boundary and exposes effects at code-size/compiler-effort cost; recovering real callee effects without inlining needs its own control. Blindly splitting blocks by input count misses these costs. P2/P3/P6 require actual allocation and stock stack eligibility. Semantics and verifier budgets remain unchanged; nonmonotonic complete-boundary timings do not isolate a per-spill price or whole-kernel speed.
+
+## Decision and rule location
+
+[Design Compilation and Performance](../design.md) own LLVM optimization and measured call costs. The [private-stack lesson](px2-private-stack-call-chains.md) owns the separate stock eligibility observation.
+
+## Notice it early
+
+Count every value live across the boundary and inspect generated spills/JIT stack mode. Compare same-source called and inline controls, retaining actual field effects.
+
+## Related lessons
+
+[px2 jit zero stack frames](px2-jit-zero-stack-frames.md), [assembly stack and vectors](assembly-stack-and-vectors.md), [performance attribution](performance-attribution.md).
