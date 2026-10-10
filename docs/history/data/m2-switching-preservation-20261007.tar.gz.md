@@ -1,0 +1,35 @@
+# m2-switching-preservation-20261007.tar.gz
+
+Reviewed 2026-10-10 from `results/m2-switching-preservation-20261007.tar.gz`; named run date 2026-10-07. No new execution.
+
+## Scope
+
+Retained m2 switching preservation 20261007 experiment output.
+Original experiment context: [m2-closure-measurement-rounds.md](../../../docs/history/m2-closure-measurement-rounds.md), [switching-proof-scope.md](../../../docs/lessons/switching-proof-scope.md), [switching-rollback-state.md](../../../docs/lessons/switching-rollback-state.md).
+
+No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
+
+Z3 5.1.0 records 16 conditional unsatisfiable transition-preservation lemmas and 10 satisfiable counterexample controls. Manual trace induction is not implementation correspondence, hardware-memory/liveness proof or KVM switching. New KVM runs and source admission gain are zero; switching remains frozen.
+
+## Observations
+
+| Raw member | Recorded field | Value |
+|---|---|---|
+| `m2-switching-preservation-20261007/summary.json` | `confirmed_closure_complete` | 59 |
+| `m2-switching-preservation-20261007/summary.json` | `load_rejected` | 805 |
+| `m2-switching-preservation-20261007/summary.json` | `configured_first_structural_barrier.closed_direct_graph_admitted` | 59 |
+| `m2-switching-preservation-20261007/summary.json` | `rejected_fixture_contexts` | 9 |
+| `m2-switching-preservation-20261007/lemmas/summary.json` | `sat_counterexample_controls` | 10 |
+| `m2-switching-preservation-20261007/canonical.json` | `count` | 1012 |
+
+
+[Key extract](m2-switching-preservation-20261007.tar.gz.key.csv): 5,117 rows, 719,600 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+
+Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
+
+Inspection streamed 79 regular members; 49 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+
+## Retention
+
+Raw retained: 2 extraction limitations. m2-switching-preservation-20261007/closures.json: 69150397 m2-switching-preservation-20261007/milestone.json: 112552203 Full limitation fields are in the CSV.
+
