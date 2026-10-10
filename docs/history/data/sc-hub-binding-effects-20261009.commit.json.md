@@ -1,28 +1,17 @@
-# sc-hub-binding-effects-20261009.commit.json
+# Hub effects: saved commit metadata
 
-Recorded 2026-10-10 from `results/sc-hub-binding-effects-20261009.commit.json`. Run date 2026-10-09 (name); lane SC; stored allocation 4,096 bytes.
+Raw: `results/sc-hub-binding-effects-20261009.commit.json`. [Original key data](sc-hub-binding-effects-20261009.commit.json.001.csv); [complete saved metadata and previous technical narrative](sc-hub-binding-effects-20261009.commit.json.inspection.csv).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc hub binding effects 20261009.commit.json. The commands, tables and diagnostics below define the recoverable scope.
+| Record | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Publication/source identity metadata | None established by metadata | No KVM execution in this record |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+## Current result and open problems
 
-Observed results (source statements, including failed attempts):
+Saved metadata names SC commit `a4eb5ecb5538558854ddd7310fc3fa879631d083`, its changed source/report paths and archive digest. Its `verified`, source-match and push fields are historical producer statements. This review independently confirms the named Git commit is in `origin/main`; it does not recreate the historical compiler process or establish guest execution.
 
-- `sc-hub-binding-effects-20261009.commit.json:artifact-counts`: regular_files=1
-- `sc-hub-binding-effects-20261009.commit.json:artifact-counts`: member_bytes=649
+No invocation/output beyond the saved fields is inferred. The preserved earlier inspection statements remain historical observations, not additional experiments. This review created no run and copied no canonical IR/BTF/image.
 
-The extract contains 16 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+## Retention
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 1 regular files and read 2 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-hub-binding-effects-20261009.commit.json.001.csv](sc-hub-binding-effects-20261009.commit.json.001.csv).
+Raw remains until this analysis and every linked CSV are pushed/indexed and its actual age cutoff passes. Historical paths identify the original run.
