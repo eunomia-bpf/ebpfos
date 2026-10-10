@@ -12595,3 +12595,26 @@ verifier, KVM, full image round or canonical copy. Boot/BusyBox untested.
 At the age check, no uncovered eligible or unrecorded run remains. Documented
 holds and active WK inputs stay retained. Next actual cutoff is P MOV CFG at
 19:20:08 UTC; improving older held extracts follows aged-raw retirement.
+
+## MOV CFG and MC diagnostic retirement — 2026-10-10 19:25 UTC
+
+| Rule / record | Functions newly admitted | Differential test / evidence |
+| --- | --- | --- |
+| Historical MOV recovery CFG | No scoped Linux admission; original driver control admitted | [Analysis/CSVs](data/p-mov-cfg-20261009.tar.gz.md): saved native/BPF payloads match; repeated cohorts, NULL/short refusals and wrong-function attempt preserved. Fault recovery/ordering remain untested. |
+| Historical MC failure-site diagnostics | None established | [Analysis/CSVs](data/p-mc-core-diagnostics-20261008.tar.gz.md): exact saved failure sites, unique log lines and source-defined catalog schemas; no guest pair. |
+
+MOV recovery/index `d0302d2a9` / `d18b2d090`, retirement/index
+`fbc30e5ba` / `70fc8bc57`. MC recovery/index `880773faa` / `82ae562f1`,
+retirement/index `44a8b6709` / `0226c8bf4`. M2 removed both raw only after
+every companion was pushed/indexed, actual age passed and no current
+executable consumer/open reader was found. Independent saved-payload/site/log
+readback and original technical narrative remain in the linked records.
+Existing function-ID and extract-cutoff lessons updated at `a830caf8b` and
+`caaeccd85`; no new lesson file or census document.
+
+WK completed `162136` remains the joined cohort; active `181917` has selected
+feedback but no new completed full result. STATUS/CORE remain one page and
+switching/membership stay frozen. No M2 compiler, verifier, KVM, full image
+round, fixture or canonical copy; boot/BusyBox untested. No uncovered aged or
+unrecorded run remains at check. Documented holds and active WK inputs stay
+retained; next cutoff is V constant/union aliases at 19:35:56 UTC.
