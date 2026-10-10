@@ -36,4 +36,4 @@ These are the original snapshot's observations, including legacy and scoped-admi
 
 ## Retention
 
-The structured-member skip is resolved. Raw can be retired after this analysis, key extract and structured key-data CSV are pushed. Historical raw paths identify the original run.
+Raw removed after this analysis and its CSV were pushed (commit `b13cfa9f`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
