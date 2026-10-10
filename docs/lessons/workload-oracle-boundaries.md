@@ -8,6 +8,8 @@ In the 2026-07-29 log, [233688d1](https://github.com/eunomia-bpf/ebpfos/commit/2
 
 The native-route era supplies specific negative controls: [78f18d0b](https://github.com/eunomia-bpf/ebpfos/commit/78f18d0b), 2026-10-02, caught a dummy-net adapter losing the `set_mac` commit; [0dd1d230](https://github.com/eunomia-bpf/ebpfos/commit/0dd1d230), 2026-10-04, rejected a truncated expected BusyBox-output prefix in real KVM. The [differential STATUS](../history/toolchain-before-end-state/difftest/STATUS.md) also says a block test falling back from absent `/dev/ram0` to a plain host file is diagnostic only. Each observation establishes the named control's scope; agreeing partial output or substituting a different device cannot establish the intended full source behavior. These checks catch observed oracle mistakes and add no component admission requirement.
 
+The [2026-07-28 paired-semantics repair](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-agent-workspace-rq3-oracle-accounting-repair.md) found related tests that did not prove equivalent operations/outcomes. The repaired runners shared 37 specific semantic contracts, matched O_CREAT|O_EXCL behavior and compared all nineteen lower/visible fields. Direct lower-path checks moved after policy detach so hidden deleted.txt was not mistaken for lower mutation. Development attempts also exposed a bad slurped-jq expression and a duplicated final row; the report’s preflight14 is a scoped modified-kernel observation.
+
 ## Root cause
 
 Inference: setup success, parseable output or mutual equality was sometimes insufficient to establish the intended oracle’s behavior. The cited repairs are distinct failures, not one assumed root cause.
