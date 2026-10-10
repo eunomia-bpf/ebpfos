@@ -250,6 +250,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [An old failure row predicted a gain the current baseline already had](lessons/current-baseline-before-candidate.md) — A table-view candidate targeted a function already admitted by the existing scalar-extension repair.
 - [The upstream reference solution failed its own workload tests](lessons/reference-solution-versus-tested-outcome.md) — A supplied reference solution is an input to a correctness experiment, not evidence that the experiment passed.
 - [A live network dependency changed or prevented the oracle](lessons/live-network-workload-oracle.md) — A workload whose setup or correctness assertion depends on live external services can fail independently of the candidate implementation, making the result unstable across hosts and dates.
 - [A published evaluation script contained a test-patch placeholder](lessons/trajectory-placeholder-test-patch.md) — Generated evaluation text can look complete while omitting the concrete test patch its correctness oracle needs.
