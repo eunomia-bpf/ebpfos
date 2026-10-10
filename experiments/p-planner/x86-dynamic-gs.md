@@ -36,6 +36,6 @@ The new test is wired into the aggregate differential runner.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/r-unified-6dff-20261005`, `results/p-instruction-20261005.tar.gz`.
+Recorded raw evidence: `results/r-unified-6dff-20261005`, [results/p-instruction-20261005.tar.gz](../../results/p-instruction-20261005.tar.gz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-p-planner-rounds.md#x86-dynamic-gs).

@@ -33,12 +33,12 @@ separately from the six opcode fixes. No previously compiled root regresses.
 `sched_balance_softirq` now passes its CALL and stops at caller-held CLI/STI.
 `switch_mm_irqs_off` retains its SP constraint failure and belongs to Q.
 
-Raw: `results/p-stack-calls-20261006.tar.gz` (completed run archive).
+Raw: [results/p-stack-calls-20261006.tar.gz](../../results/p-stack-calls-20261006.tar.gz) (completed run archive).
 
 ## Open problems and evidence
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/p-stack-calls-20261006.tar.gz`.
+Recorded raw evidence: [results/p-stack-calls-20261006.tar.gz](../../results/p-stack-calls-20261006.tar.gz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-p-planner-rounds.md#stack-calls).

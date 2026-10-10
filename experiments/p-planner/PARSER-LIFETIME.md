@@ -28,7 +28,7 @@ Latest completed R unified round remains **824 compiled /25 stock admitted /
 `625204a4`, native image `unified-db39f5fc`, Linux7.1.8/LLVM18.1.3.
 Both completed R KVM guests exit0;25 bound together,7,090 compiled calls,
 zero fallbacks, identical BusyBox output. Source:
-`results/r-landed-6531-20261006.tar.gz`, `runtime/NATIVE-COHORT.md`.
+[results/r-landed-6531-20261006.tar.gz](../../results/r-landed-6531-20261006.tar.gz), `runtime/NATIVE-COHORT.md`.
 **No matching cohort rerun or compiled/admitted/running gain is claimed for
 this repair.** The new1,020/e8e cohort is being measured by R/M2 separately.
 
@@ -45,6 +45,6 @@ under the shared memory lock. The corrected rule recognizes5 sites:
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/r-landed-6531-20261006.tar.gz`, `results/p-loop-frontier-20261006.tar.gz`.
+Recorded raw evidence: [results/r-landed-6531-20261006.tar.gz](../../results/r-landed-6531-20261006.tar.gz), [results/p-loop-frontier-20261006.tar.gz](../../results/p-loop-frontier-20261006.tar.gz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-p-planner-rounds.md#parser-lifetime).

@@ -24,16 +24,16 @@ native variant `/workspaces/canonical/20261006-6531fb1b5/unified-db39f5fc/`;
 LLVM/Clang 18.1.3. Each guest holds the shared KVM lock, with four vCPUs and
 2 GiB. No kernel change, verifier change or budget increase.
 
-Raw: `results/p-string-stores-20261006.tar.gz`, including stock and composed
+Raw: [results/p-string-stores-20261006.tar.gz](../../results/p-string-stores-20261006.tar.gz), including stock and composed
 transcripts, per-root build/load tables, final objects, compiler configuration,
 native differential logs, and failed intermediate candidates. Control:
-`results/r-unified-6531-20261006.tar.gz`. Large source IR and kernel images
+[results/r-unified-6531-20261006.tar.gz](../../results/r-unified-6531-20261006.tar.gz). Large source IR and kernel images
 remain in the canonical input location, not results.
 
 ## Open problems and evidence
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/p-string-stores-20261006.tar.gz`, `results/r-unified-6531-20261006.tar.gz`.
+Recorded raw evidence: [results/p-string-stores-20261006.tar.gz](../../results/p-string-stores-20261006.tar.gz), [results/r-unified-6531-20261006.tar.gz](../../results/r-unified-6531-20261006.tar.gz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-p-planner-rounds.md#string-stores).
