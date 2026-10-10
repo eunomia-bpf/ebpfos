@@ -15,3 +15,5 @@ Reader inspection version: 9.
 Table format revision: 2.
 
 CSV extracts: [p-assembly-inputs-20261010.001.csv](p-assembly-inputs-20261010.001.csv).
+
+The producer subsequently archived this directory. The [final archive analysis](p-assembly-inputs-20261010.tar.gz.md) adds the completed retained-source differential fixture; this earlier snapshot remains intact. Raw removal was observed outside DA, with no space freed credited here.
