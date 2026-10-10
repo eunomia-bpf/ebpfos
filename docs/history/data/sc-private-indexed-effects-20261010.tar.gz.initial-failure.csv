@@ -1,0 +1,5 @@
+source,diagnostic
+initial-control-failure.log,"Initial compiler-control execution returned 134 (tool console):
+read-residences: tools/componentizer/indirect_calls/test_read_residences.cpp:49: void checkIndexedLocals(const char *): Assertion `effects.localDataStorage(local,extent)==expected && extent==32' failed.
+The initial control did not identify its failing mode. Subsequent controls add a named diagnostic and use actual out-of-bounds seeds for inverted/zero-end branches, and an odd seed with step two against an even equality endpoint. No kernel code or KVM run is involved.
+"
