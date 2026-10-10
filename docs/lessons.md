@@ -1351,7 +1351,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Unmount success was rejected by the wrong mountpoint exit code](lessons/mountpoint-exit-status-contract.md) — The harness expected 1 where util-linux reports 32 for an existing non-mountpoint.
 - [A clean Git status produced an empty report file](lessons/clean-status-empty-file.md) — The report required content where file existence was the valid condition.
 - [Parsing the guest Makefile eagerly queried source Git](lessons/eager-make-guest-identity.md) — A deferred variable removed an unused guest parse-time Git query; later kernel consumers still query Git, and no guest outcome is retained by the patch.
-- [A PTY put the VM launcher into a stopped process group](lessons/pty-background-guest-launch.md) — The timeout expired without guest execution because QEMU inherited a controlling terminal.
+- [A PTY put the VM launcher into a stopped process group](lessons/pty-background-guest-launch.md) — July retained only timeout artifacts; August documented the terminal diagnosis; later guest progress did not settle timing or attachment.
 - [A nested timeout left two completed QEMU guests alive](lessons/nested-timeout-process-group-cleanup.md) — Nested timeout groups require cleanup of the actual owned guest.
 - [A queued experiment worker vanished without an exit record](lessons/unrecorded-orchestrator-termination.md) — Durable phase outcomes enabled bounded resume without inventing a stopping cause.
 - [A control attempt failed before constructing its guest image](lessons/undiagnosed-initramfs-preparation-failure.md) — A pre-guest initramfs failure remains undiagnosed and cannot become a verifier verdict.
