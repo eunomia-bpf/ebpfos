@@ -1,0 +1,27 @@
+# Testing rules with no expected admission gain
+
+A probe may be semantically useful yet have no chance of increasing admission in the current image. Treating it as cluster repair obscures the dependencies that actually block progress.
+
+## What happened
+
+The 2026-10-09 original lessons list U [252a3441](https://github.com/eunomia-bpf/ebpfos/commit/252a3441), [e780e908](https://github.com/eunomia-bpf/ebpfos/commit/e780e908), [9f3f8ed2](https://github.com/eunomia-bpf/ebpfos/commit/9f3f8ed2) and [840e833a](https://github.com/eunomia-bpf/ebpfos/commit/840e833a), each with zero gain. [U history](../history/2026-10-10-u-imports-rounds.md) retains failed bitmap, effect-loop and GS candidates and separates targeted admissions from pending WK deltas.
+
+## Root cause
+
+Inference: candidate prevalence was mistaken for an immediately removable first failure; the affected functions still had other compiler, prototype, descriptor or memory barriers.
+
+## Options and trade-offs
+
+A broad prototype can teach an important semantic fact but takes effort and may add no admitted source. Ranking first failures and checking remaining dependencies costs report analysis and targets useful work. A representative differential remains necessary for fidelity even when gain is predicted. Neither expected gain nor a host probe proves stock acceptance or runtime performance.
+
+## Decision and rule location
+
+[Implementation lane rules](../implementation.md) requires expected gain from WK rows before attempting a rule; [design Measurement](../design.md) accepts rules through measured image movement and representative differential evidence.
+
+## Notice it early
+
+List functions that would become admissible if this rule alone succeeded. If the list is empty, classify the work as a deciding semantic control or choose the actual first barrier.
+
+## Related lessons
+
+[failure cause clustering](failure-cause-clustering.md), [barrier dependency closure](barrier-dependency-closure.md), [whole image course correction](whole-image-course-correction.md).
