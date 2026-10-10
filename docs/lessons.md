@@ -16,6 +16,8 @@ The [loop and retirement review](history/2026-10-10-lessons-loop-and-retirement-
 
 The [producer and store review](history/2026-10-10-lessons-producer-and-store-followup.md) extends the source review through `6885107d`: unresolved write-site reporting, grouped-loop costs, store prefixes, outstanding work and data publication, with its adjacent CSV and retained compressed checks.
 
+The [delay and permission review](history/2026-10-10-lessons-delay-and-permission-followup.md) extends the source review through `926ae33a`: optional loops, mapped-store faults, mutable aliases, delayed-work state and retained report inputs, with its adjacent CSV and retained compressed checks.
+
 ## Compilation and lifting
 
 - [A reduced-content view changed the file contract](lessons/content-abstraction-versus-file-byte-contract.md) — Serving a shortened or transformed file to reduce application input is a new file-content contract.
