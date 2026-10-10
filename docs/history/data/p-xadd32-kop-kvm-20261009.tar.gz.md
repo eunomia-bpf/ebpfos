@@ -1,32 +1,12 @@
-# p-xadd32-kop-kvm-20261009.tar.gz
+# XADD32 descriptor guest control — 2026-10-09
 
-Recorded 2026-10-10 from `results/p-xadd32-kop-kvm-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 180,224 bytes.
+Saved run: `results/p-xadd32-kop-kvm-20261009.tar.gz`. This review ran no compiler or guest. The recorded differential runs native Linux and eBPF separately; saved admission uses the canonical stock image/BTF.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p xadd32 kop kvm 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule / control | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Descriptor-mode LOCK XADD32/64 without IR alignment facts; preserve requested clobbers | Whole-image attribution belongs to WK; saved control stock-loads | 1,024 paired cases, zero differences; old words, wrapping sums and neighboring fields match. |
+| Deliberately misaligned 32/64-bit words | Both rejected | `write_closure_driver` fails admission with `-EACCES`; these are rejection controls, not successful execution. |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [CSV extract](p-xadd32-kop-kvm-20261009.tar.gz.001.csv) shows guest observations, stock-load verdicts, summaries and misalignment failures. LOCK accesses include forms with and without compiler memory clobbers; descriptor mode omits IR alignment facts for both widths. The saved `late_memory` and `following_alignment` options are false. This sequential comparison does not prove interruption or concurrency behavior, whole-kernel boot or universal equivalence.
 
-Observed results (source statements, including failed attempts):
-
-- `p-xadd32-kop-kvm-20261009/admission-misaligned32-execution.log`: libbpf: prog 'write_closure_driver': BPF program load failed: -EACCES
-- `p-xadd32-kop-kvm-20261009/admission-misaligned32-execution.log`: libbpf: prog 'write_closure_driver': failed to load: -EACCES
-- `p-xadd32-kop-kvm-20261009/admission-misaligned32-execution.log`: libbpf: failed to load object '/closure.o'
-- `p-xadd32-kop-kvm-20261009.tar.gz:artifact-counts`: regular_files=40
-- `p-xadd32-kop-kvm-20261009.tar.gz:artifact-counts`: member_bytes=354415
-- `p-xadd32-kop-kvm-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=4
-
-The extract contains 267 observation/field/table rows from 3 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 40 regular files and read 30 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-xadd32-kop-kvm-20261009.tar.gz.001.csv](p-xadd32-kop-kvm-20261009.tar.gz.001.csv).
+Explicit invocations and tool identities are only those preserved in the extract; missing evidence remains missing. Success tokens and artifact/ELF classifications retain their original scope. Streamed log repetitions retain occurrence counts and first/last source coordinates, without repetition ordering. CSV observations are unchanged by condensation; prior reader revisions remain in Git history. No canonical images, IR/BTF or objects were copied.
