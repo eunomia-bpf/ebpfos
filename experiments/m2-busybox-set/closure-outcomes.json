@@ -303,7 +303,7 @@
       "differences": 0,
       "source_evidence": "docs/history/data/u-hchacha-closures-20261007.tar.gz.md",
       "canonical_admission_evidence": "results/u-hchacha-closures-20261007.tar.gz#canonical-admission",
-      "analysis_evidence": "results/m2-hchacha-event-join-20261007.tar.gz",
+      "analysis_evidence": "docs/history/data/m2-hchacha-event-join-20261007.tar.gz.md",
       "execution_verifier": {
         "producer_kernel": "e5604910b9cd2999d749654d202118fa727c1c83",
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
