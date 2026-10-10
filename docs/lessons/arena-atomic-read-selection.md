@@ -21,3 +21,7 @@ Keeping the operand dynamic diagnoses instruction selection but is not a product
 ## Notice it early
 
 Inspect emitted opcodes for constant and runtime operands. Separate compilation from loading, and ordering-sensitive controls from a successful numeric counter.
+
+## Related lessons
+
+[Machine effects and atomics](machine-flags-and-atomicity.md), [arena confinement](arena-confinement.md), [LLVM fence](llvm-fence.md).

@@ -21,3 +21,7 @@ A dispatcher avoids the lease conflict with little work, but combines verificati
 ## Notice it early
 
 Compare ordinary and component-flag loads on the same image, and distinguish FD closure, map retention and actual retirement. A successful one-program test cannot establish multi-program publication.
+
+## Related lessons
+
+[Arena confinement](arena-confinement.md), [function and type safety units](function-type-safety-units.md), [RCU publication and retirement](px1-rcu-publication-retirement.md).

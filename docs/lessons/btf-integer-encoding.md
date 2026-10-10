@@ -21,3 +21,7 @@ The native compiler port corrected the 28 spellings. Its native-entry consumer w
 ## Notice it early
 
 Compare signed and unsigned enums with the same width and values above the signed range. Inspect binary BTF and the frontend's actual ABI rather than accepting agreement with a historical text report.
+
+## Related lessons
+
+[Debug type recovery](debug-type-recovery.md), [product generators](product-generators.md), [scalar entry extension](scalar-entry-extension.md).
