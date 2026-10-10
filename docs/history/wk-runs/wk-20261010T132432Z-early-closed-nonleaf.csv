@@ -1,0 +1,328 @@
+scope,function,metric,value,detail
+selected control,,baseline,results/wk-20261010T110731Z,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,canonical_inputs_copied,False,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,closure_complete,3,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,compiled,5,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,control_seconds,32.12080336548388,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,own_body_admitted,4,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,own_body_statuses,"{""admitted"": 4, ""rejected"": 1}",two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,parent,results/wk-20261010T132432Z,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,parent_rows_modified,False,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,preparation_seconds,24.00186947453767,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,ready,5,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,scope,"two newly compiled nonleaf roots with complete compiled source graphs plus three independently loaded callees; early stock feedback, not whole-image delta",two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,selected,5,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,selection_seconds,0.7645145682618022,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,stock_seconds,7.352033078670502,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,target_closure_complete,1,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,target_compiled,2,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,target_own_body_admitted,2,two new roots plus three independently loaded source callees; excludes full-image phases
+selected control,,targets,"[""inode_set_ctime_deleg"", ""timespec64_add_safe""]",two new roots plus three independently loaded source callees; excludes full-image phases
+cache,,link/driver_executed,1,
+cache,,link/source_executed,1,
+cache,,lower/assembly-requirements_executed,1,
+cache,,lower/assembly_executed,1,
+cache,,lower/codegen_executed,1,
+cache,,lower/idioms_executed,1,
+cache,,lower/optimize_executed,1,
+cache,,lower/types_executed,1,
+cache,,preparation_result_executed,1,
+cache,,preparation_result_reused,4,
+cache,,stock_load_executed,2,
+cache,,stock_load_reused,3,
+normalized cause rank,,loop_bound: infinite loop detected at insn #,1,
+source closure,inode_set_ctime_deleg,members,"[""inode_set_ctime_deleg"", ""ktime_get_coarse_real_ts64_mg"", ""timestamp_truncate""]",
+source closure,timespec64_add_safe,members,"[""set_normalized_timespec64"", ""timespec64_add_safe""]",
+source graph,timespec64_add_safe,assembly,0,
+source graph,timespec64_add_safe,callees,set_normalized_timespec64,
+source graph,timespec64_add_safe,function,timespec64_add_safe,
+source graph,timespec64_add_safe,id,6203,
+source graph,timespec64_add_safe,indirect,0,
+source graph,set_normalized_timespec64,assembly,2,
+source graph,set_normalized_timespec64,callees,,
+source graph,set_normalized_timespec64,function,set_normalized_timespec64,
+source graph,set_normalized_timespec64,id,6204,
+source graph,set_normalized_timespec64,indirect,0,
+source graph,ktime_get_coarse_real_ts64_mg,assembly,4,
+source graph,ktime_get_coarse_real_ts64_mg,callees,,
+source graph,ktime_get_coarse_real_ts64_mg,function,ktime_get_coarse_real_ts64_mg,
+source graph,ktime_get_coarse_real_ts64_mg,id,6458,
+source graph,ktime_get_coarse_real_ts64_mg,indirect,0,
+source graph,timestamp_truncate,assembly,0,
+source graph,timestamp_truncate,callees,,
+source graph,timestamp_truncate,function,timestamp_truncate,
+source graph,timestamp_truncate,id,13460,
+source graph,timestamp_truncate,indirect,0,
+source graph,inode_set_ctime_deleg,assembly,2,
+source graph,inode_set_ctime_deleg,callees,"ktime_get_coarse_real_ts64_mg,timestamp_truncate",
+source graph,inode_set_ctime_deleg,function,inode_set_ctime_deleg,
+source graph,inode_set_ctime_deleg,id,13492,
+source graph,inode_set_ctime_deleg,indirect,0,
+baseline compilation,inode_set_ctime_deleg,id,13487,completed 110731; newly compiled root only
+baseline compilation,inode_set_ctime_deleg,compiled,False,completed 110731; newly compiled root only
+baseline compilation,inode_set_ctime_deleg,compiler_stage,codegen,completed 110731; newly compiled root only
+baseline compilation,inode_set_ctime_deleg,compiler_message,"error: kernel-src/fs/inode.c:2933:11: in function inode_set_ctime_deleg { i64, i64 } (ptr, i64, i64): only small returns supported",completed 110731; newly compiled root only
+baseline compilation,timespec64_add_safe,id,6201,completed 110731; newly compiled root only
+baseline compilation,timespec64_add_safe,compiled,False,completed 110731; newly compiled root only
+baseline compilation,timespec64_add_safe,compiler_stage,codegen,completed 110731; newly compiled root only
+baseline compilation,timespec64_add_safe,compiler_message,"error: kernel-src/kernel/time/time.c:854:2: in function timespec64_add_safe { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported",completed 110731; newly compiled root only
+per function,timespec64_add_safe,id,6203,selected root
+per function,timespec64_add_safe,compiled,True,selected root
+per function,timespec64_add_safe,instructions,30,selected root
+per function,timespec64_add_safe,own_body_admitted,True,selected root
+per function,timespec64_add_safe,own_body_verdict,admitted,selected root
+per function,timespec64_add_safe,closure_complete,True,selected root
+per function,timespec64_add_safe,rc,0,selected root
+per function,timespec64_add_safe,verification,admitted,selected root
+per function,timespec64_add_safe,verifier_message,,selected root
+per function,timespec64_add_safe,load_verification,admitted,selected root
+per function,timespec64_add_safe,load_verifier_message,,selected root
+per function,timespec64_add_safe,load_verifier_instruction,,selected root
+per function,timespec64_add_safe,failed_subprogram,,selected root
+per function,timespec64_add_safe,normalized_cause,,selected root
+per function,timespec64_add_safe,preparation_cached,True,selected root
+per function,timespec64_add_safe,preparation_cache_key,8ca0e10f0e89772a2a3bd0523b14ef1c4359c953b73ad118ed70e0dd33a1b00e,selected root
+per function,timespec64_add_safe,verdict_cached,,selected root
+per function,timespec64_add_safe,verdict_cache_key,3173605375fe7804b90ee3c2e6e2ae67ff857c3d0f4a68b345bfe174f2f816c7,selected root
+per function,timespec64_add_safe,verdict_cache_origin,,selected root
+per function,timespec64_add_safe,input_ir_hash,3e8ac64218f8496835905bad2275e9e8f1b66b3aec89c03d3eaa01780b601f26,selected root
+per function,timespec64_add_safe,own_body_evidence,"{""function"": ""timespec64_add_safe"", ""load_id"": 6203, ""raw_function"": ""__wk_btf_74696d657370656336345f6164645f73616665"", ""subprogram"": 1, ""verdict"": ""admitted""}",selected root
+raw subprogram,timespec64_add_safe,function,timespec64_add_safe,load root=timespec64_add_safe
+raw subprogram,timespec64_add_safe,raw_function,__wk_btf_74696d657370656336345f6164645f73616665,load root=timespec64_add_safe
+raw subprogram,timespec64_add_safe,subprogram,1,load root=timespec64_add_safe
+raw subprogram,timespec64_add_safe,verdict,admitted,load root=timespec64_add_safe
+raw subprogram,set_normalized_timespec64,function,set_normalized_timespec64,load root=timespec64_add_safe
+raw subprogram,set_normalized_timespec64,raw_function,__wk_btf_7365745f6e6f726d616c697a65645f74696d65737065633634,load root=timespec64_add_safe
+raw subprogram,set_normalized_timespec64,subprogram,2,load root=timespec64_add_safe
+raw subprogram,set_normalized_timespec64,verdict,admitted,load root=timespec64_add_safe
+per function,set_normalized_timespec64,id,6204,independently loaded real source callee
+per function,set_normalized_timespec64,compiled,True,independently loaded real source callee
+per function,set_normalized_timespec64,instructions,35,independently loaded real source callee
+per function,set_normalized_timespec64,own_body_admitted,True,independently loaded real source callee
+per function,set_normalized_timespec64,own_body_verdict,admitted,independently loaded real source callee
+per function,set_normalized_timespec64,closure_complete,True,independently loaded real source callee
+per function,set_normalized_timespec64,rc,0,independently loaded real source callee
+per function,set_normalized_timespec64,verification,admitted,independently loaded real source callee
+per function,set_normalized_timespec64,verifier_message,,independently loaded real source callee
+per function,set_normalized_timespec64,load_verification,admitted,independently loaded real source callee
+per function,set_normalized_timespec64,load_verifier_message,,independently loaded real source callee
+per function,set_normalized_timespec64,load_verifier_instruction,,independently loaded real source callee
+per function,set_normalized_timespec64,failed_subprogram,,independently loaded real source callee
+per function,set_normalized_timespec64,normalized_cause,,independently loaded real source callee
+per function,set_normalized_timespec64,preparation_cached,True,independently loaded real source callee
+per function,set_normalized_timespec64,preparation_cache_key,4d6229e49af7932cdd14c5bf7d4103cf7cdd84e16ac190e1d70f59efce07a7b5,independently loaded real source callee
+per function,set_normalized_timespec64,verdict_cached,True,independently loaded real source callee
+per function,set_normalized_timespec64,verdict_cache_key,2c2b51ad0fdb051dcf8ea6733102bc5c9e745c366d73870e1fd8ea5432454d18,independently loaded real source callee
+per function,set_normalized_timespec64,verdict_cache_origin,"{""archive"": ""recovered-34.tar.gz"", ""load_id"": 6198, ""run"": ""/workspaces/repository/results/wk-20261009T212020Z""}",independently loaded real source callee
+per function,set_normalized_timespec64,input_ir_hash,c9df60e30c9657e4fe6d32de9015e31b26aa57ebf556e909e27e9ea167472499,independently loaded real source callee
+per function,set_normalized_timespec64,own_body_evidence,"{""function"": ""set_normalized_timespec64"", ""load_id"": 6203, ""raw_function"": ""__wk_btf_7365745f6e6f726d616c697a65645f74696d65737065633634"", ""subprogram"": 2, ""verdict"": ""admitted""}",independently loaded real source callee
+raw subprogram,set_normalized_timespec64,function,set_normalized_timespec64,load root=set_normalized_timespec64
+raw subprogram,set_normalized_timespec64,raw_function,__wk_btf_7365745f6e6f726d616c697a65645f74696d65737065633634,load root=set_normalized_timespec64
+raw subprogram,set_normalized_timespec64,subprogram,1,load root=set_normalized_timespec64
+raw subprogram,set_normalized_timespec64,verdict,admitted,load root=set_normalized_timespec64
+per function,ktime_get_coarse_real_ts64_mg,id,6458,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,compiled,True,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,instructions,51,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,own_body_admitted,False,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,own_body_verdict,rejected,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,closure_complete,False,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,rc,-22,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,verification,verifier_failure,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,verifier_message,infinite loop detected at insn 10,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,load_verification,verifier_failure,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,load_verifier_message,infinite loop detected at insn 10,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,load_verifier_instruction,43,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,failed_subprogram,ktime_get_coarse_real_ts64_mg,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,normalized_cause,loop_bound: infinite loop detected at insn #,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,preparation_cached,True,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,preparation_cache_key,e36426c2cbe9fb7fe7c4636f31402b1e574278a0de9f6e308b9ee9353b80a659,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,verdict_cached,True,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,verdict_cache_key,4a7b91eef00d8fe20c1129fa7969042c3bf5c497081f2281a4a8489cf03e112b,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,verdict_cache_origin,"{""archive"": ""recovered-35.tar.gz"", ""load_id"": 6452, ""run"": ""/workspaces/repository/results/wk-20261009T212020Z""}",independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,input_ir_hash,14051223b2dc2de7075fc299e68c6d08952da95b8a6414ed88df3b176949fa1c,independently loaded real source callee
+per function,ktime_get_coarse_real_ts64_mg,own_body_evidence,"{""function"": ""ktime_get_coarse_real_ts64_mg"", ""instruction"": 43, ""load_id"": 6458, ""message"": ""infinite loop detected at insn 10"", ""raw_function"": ""__wk_btf_6b74696d655f6765745f636f617273655f7265616c5f747336345f6d67"", ""subprogram"": 1, ""verdict"": ""rejected""}",independently loaded real source callee
+raw subprogram,ktime_get_coarse_real_ts64_mg,function,ktime_get_coarse_real_ts64_mg,load root=ktime_get_coarse_real_ts64_mg
+raw subprogram,ktime_get_coarse_real_ts64_mg,instruction,43,load root=ktime_get_coarse_real_ts64_mg
+raw subprogram,ktime_get_coarse_real_ts64_mg,message,infinite loop detected at insn 10,load root=ktime_get_coarse_real_ts64_mg
+raw subprogram,ktime_get_coarse_real_ts64_mg,raw_function,__wk_btf_6b74696d655f6765745f636f617273655f7265616c5f747336345f6d67,load root=ktime_get_coarse_real_ts64_mg
+raw subprogram,ktime_get_coarse_real_ts64_mg,subprogram,1,load root=ktime_get_coarse_real_ts64_mg
+raw subprogram,ktime_get_coarse_real_ts64_mg,verdict,rejected,load root=ktime_get_coarse_real_ts64_mg
+per function,timestamp_truncate,id,13460,independently loaded real source callee
+per function,timestamp_truncate,compiled,True,independently loaded real source callee
+per function,timestamp_truncate,instructions,65,independently loaded real source callee
+per function,timestamp_truncate,own_body_admitted,True,independently loaded real source callee
+per function,timestamp_truncate,own_body_verdict,admitted,independently loaded real source callee
+per function,timestamp_truncate,closure_complete,True,independently loaded real source callee
+per function,timestamp_truncate,rc,0,independently loaded real source callee
+per function,timestamp_truncate,verification,admitted,independently loaded real source callee
+per function,timestamp_truncate,verifier_message,,independently loaded real source callee
+per function,timestamp_truncate,load_verification,admitted,independently loaded real source callee
+per function,timestamp_truncate,load_verifier_message,,independently loaded real source callee
+per function,timestamp_truncate,load_verifier_instruction,,independently loaded real source callee
+per function,timestamp_truncate,failed_subprogram,,independently loaded real source callee
+per function,timestamp_truncate,normalized_cause,,independently loaded real source callee
+per function,timestamp_truncate,preparation_cached,True,independently loaded real source callee
+per function,timestamp_truncate,preparation_cache_key,f64d1e7debf557e6d58ebfef920ff8d5cb14421917ff3eedb62687772047a5f8,independently loaded real source callee
+per function,timestamp_truncate,verdict_cached,True,independently loaded real source callee
+per function,timestamp_truncate,verdict_cache_key,7adeed821ffc9390edb5a105928bb34df93a1de179796dc3ef9d39a818c9bac3,independently loaded real source callee
+per function,timestamp_truncate,verdict_cache_origin,"{""archive"": ""0.tar.gz"", ""load_id"": 13460, ""run"": ""/workspaces/repository/results/wk-20261010T132432Z/early-leaf-gains""}",independently loaded real source callee
+per function,timestamp_truncate,input_ir_hash,67793d05d8f5817e8255dcd5883965d9ccd8a4cd32d17222259880ae11de32d2,independently loaded real source callee
+per function,timestamp_truncate,own_body_evidence,"{""function"": ""timestamp_truncate"", ""load_id"": 13460, ""raw_function"": ""__wk_btf_74696d657374616d705f7472756e63617465"", ""subprogram"": 1, ""verdict"": ""admitted""}",independently loaded real source callee
+raw subprogram,timestamp_truncate,function,timestamp_truncate,load root=timestamp_truncate
+raw subprogram,timestamp_truncate,raw_function,__wk_btf_74696d657374616d705f7472756e63617465,load root=timestamp_truncate
+raw subprogram,timestamp_truncate,subprogram,1,load root=timestamp_truncate
+raw subprogram,timestamp_truncate,verdict,admitted,load root=timestamp_truncate
+raw subprogram,__ebpfos_read_64_a8,function,__ebpfos_read_64_a8,load root=timestamp_truncate
+raw subprogram,__ebpfos_read_64_a8,raw_function,__wk_btf_5f5f656270666f735f726561645f36345f6138,load root=timestamp_truncate
+raw subprogram,__ebpfos_read_64_a8,subprogram,2,load root=timestamp_truncate
+raw subprogram,__ebpfos_read_64_a8,verdict,admitted,load root=timestamp_truncate
+raw subprogram,__ebpfos_read_32_a8,function,__ebpfos_read_32_a8,load root=timestamp_truncate
+raw subprogram,__ebpfos_read_32_a8,raw_function,__wk_btf_5f5f656270666f735f726561645f33325f6138,load root=timestamp_truncate
+raw subprogram,__ebpfos_read_32_a8,subprogram,3,load root=timestamp_truncate
+raw subprogram,__ebpfos_read_32_a8,verdict,admitted,load root=timestamp_truncate
+raw subprogram,__ebpfos_read_64_a32,function,__ebpfos_read_64_a32,load root=timestamp_truncate
+raw subprogram,__ebpfos_read_64_a32,raw_function,__wk_btf_5f5f656270666f735f726561645f36345f613332,load root=timestamp_truncate
+raw subprogram,__ebpfos_read_64_a32,subprogram,4,load root=timestamp_truncate
+raw subprogram,__ebpfos_read_64_a32,verdict,admitted,load root=timestamp_truncate
+per function,inode_set_ctime_deleg,id,13492,selected root
+per function,inode_set_ctime_deleg,compiled,True,selected root
+per function,inode_set_ctime_deleg,instructions,71,selected root
+per function,inode_set_ctime_deleg,own_body_admitted,True,selected root
+per function,inode_set_ctime_deleg,own_body_verdict,admitted,selected root
+per function,inode_set_ctime_deleg,closure_complete,False,selected root
+per function,inode_set_ctime_deleg,rc,-22,selected root
+per function,inode_set_ctime_deleg,verification,admitted,selected root
+per function,inode_set_ctime_deleg,verifier_message,,selected root
+per function,inode_set_ctime_deleg,load_verification,verifier_failure,selected root
+per function,inode_set_ctime_deleg,load_verifier_message,infinite loop detected at insn 100,selected root
+per function,inode_set_ctime_deleg,load_verifier_instruction,99,selected root
+per function,inode_set_ctime_deleg,failed_subprogram,ktime_get_coarse_real_ts64_mg,selected root
+per function,inode_set_ctime_deleg,normalized_cause,,selected root
+per function,inode_set_ctime_deleg,preparation_cached,,selected root
+per function,inode_set_ctime_deleg,preparation_cache_key,,selected root
+per function,inode_set_ctime_deleg,verdict_cached,,selected root
+per function,inode_set_ctime_deleg,verdict_cache_key,fa8577a09a39504d32d3371bd11c2310057b7d639bcd90c24938783542e24e7c,selected root
+per function,inode_set_ctime_deleg,verdict_cache_origin,,selected root
+per function,inode_set_ctime_deleg,input_ir_hash,7fc49f438090177667e00627d56875f29c65af6a20c92edfb166189baf305bc2,selected root
+per function,inode_set_ctime_deleg,own_body_evidence,"{""function"": ""inode_set_ctime_deleg"", ""load_id"": 13492, ""raw_function"": ""__wk_btf_696e6f64655f7365745f6374696d655f64656c6567"", ""subprogram"": 1, ""verdict"": ""admitted""}",selected root
+raw subprogram,inode_set_ctime_deleg,function,inode_set_ctime_deleg,load root=inode_set_ctime_deleg
+raw subprogram,inode_set_ctime_deleg,raw_function,__wk_btf_696e6f64655f7365745f6374696d655f64656c6567,load root=inode_set_ctime_deleg
+raw subprogram,inode_set_ctime_deleg,subprogram,1,load root=inode_set_ctime_deleg
+raw subprogram,inode_set_ctime_deleg,verdict,admitted,load root=inode_set_ctime_deleg
+raw subprogram,ktime_get_coarse_real_ts64_mg,function,ktime_get_coarse_real_ts64_mg,load root=inode_set_ctime_deleg
+raw subprogram,ktime_get_coarse_real_ts64_mg,instruction,99,load root=inode_set_ctime_deleg
+raw subprogram,ktime_get_coarse_real_ts64_mg,message,infinite loop detected at insn 100,load root=inode_set_ctime_deleg
+raw subprogram,ktime_get_coarse_real_ts64_mg,raw_function,__wk_btf_6b74696d655f6765745f636f617273655f7265616c5f747336345f6d67,load root=inode_set_ctime_deleg
+raw subprogram,ktime_get_coarse_real_ts64_mg,subprogram,2,load root=inode_set_ctime_deleg
+raw subprogram,ktime_get_coarse_real_ts64_mg,verdict,rejected,load root=inode_set_ctime_deleg
+actual loaded ELF cache input,,objects,"{""13460"": ""04670bb0cc2d839da1ad893a77ae2d411f03a89cfd5f1bba34a50d9b7c2f78a1"", ""13492"": ""3256710b5db41546ce2b705d82f02cb184d841199aeeec798f75bc37fb8dc3ec"", ""6203"": ""cb320cb03dbb0b825d7f2f9b3a107144fa3c0374229ff8ca6080c563b14c2c32"", ""6204"": ""467f2f08c57a5542fbbe2ee01a3e194d9676e2a0262061b222e9d8de612ec937"", ""6458"": ""1991ca6af9a443aa3dd5b423a755ba7030d273400cd47cd8f4a0ad8172290c1f""}",
+actual loaded ELF cache input,,image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,
+actual loaded ELF cache input,,btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,
+actual loaded ELF cache input,,loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805,
+actual loaded ELF cache input,,protocol,"{""section_layout"": ""ordinary BPF sections"", ""verifier_log_level"": 2}",
+independent audit,,archives,"[{""archive"": ""0.tar.gz"", ""members"": 6}, {""archive"": ""cached.tar.gz"", ""members"": 9}]",
+independent audit,,closure_complete,3,
+independent audit,,elapsed_seconds,0.0768212815746665,
+independent audit,,members,15,
+independent audit,,named_admitted,4,
+independent audit,,new,2,
+independent audit,,parent_rows_modified,False,
+independent audit,,reused,3,
+independent audit,,scope,"independent raw-triplet, loaded ELF body/global-symbol and source-graph readback; zero compiler/KVM calls",
+independent audit,,selected,5,
+independent audit,,target_admitted,2,
+independent audit,,target_closure_complete,1,
+independent audit,,triplets,5,
+independent function readback,timespec64_add_safe,function,timespec64_add_safe,
+independent function readback,timespec64_add_safe,id,6203,
+independent function readback,timespec64_add_safe,input_ir_hash,3e8ac64218f8496835905bad2275e9e8f1b66b3aec89c03d3eaa01780b601f26,
+independent function readback,timespec64_add_safe,object_bytes,9032,
+independent function readback,timespec64_add_safe,object_hash,cb320cb03dbb0b825d7f2f9b3a107144fa3c0374229ff8ca6080c563b14c2c32,
+independent function readback,timespec64_add_safe,own_body_verdict,admitted,
+independent function readback,timespec64_add_safe,subprograms,2,
+independent function readback,timespec64_add_safe,verdict_cache_key,3173605375fe7804b90ee3c2e6e2ae67ff857c3d0f4a68b345bfe174f2f816c7,
+independent function readback,timespec64_add_safe,verdict_cached,False,
+loaded real body readback,set_normalized_timespec64,bytes,280,load root=timespec64_add_safe
+loaded real body readback,set_normalized_timespec64,function,set_normalized_timespec64,load root=timespec64_add_safe
+loaded real body readback,set_normalized_timespec64,global_binding,True,load root=timespec64_add_safe
+loaded real body readback,set_normalized_timespec64,instruction_bytes_equal,True,load root=timespec64_add_safe
+loaded real body readback,set_normalized_timespec64,loaded_body_hash,7a9149a2dbb5bf1774f3dbb9d64f0716a01e2b7365f1cc732370b303c1070555,load root=timespec64_add_safe
+loaded real body readback,set_normalized_timespec64,original_body_hash,7a9149a2dbb5bf1774f3dbb9d64f0716a01e2b7365f1cc732370b303c1070555,load root=timespec64_add_safe
+loaded real body readback,timespec64_add_safe,bytes,240,load root=timespec64_add_safe
+loaded real body readback,timespec64_add_safe,function,timespec64_add_safe,load root=timespec64_add_safe
+loaded real body readback,timespec64_add_safe,global_binding,True,load root=timespec64_add_safe
+loaded real body readback,timespec64_add_safe,instruction_bytes_equal,True,load root=timespec64_add_safe
+loaded real body readback,timespec64_add_safe,loaded_body_hash,b4045d14b5cf1f1fabac11c88256ce91c267dc7ba28543881a0aad8477ffac66,load root=timespec64_add_safe
+loaded real body readback,timespec64_add_safe,original_body_hash,b4045d14b5cf1f1fabac11c88256ce91c267dc7ba28543881a0aad8477ffac66,load root=timespec64_add_safe
+independent function readback,set_normalized_timespec64,function,set_normalized_timespec64,
+independent function readback,set_normalized_timespec64,id,6204,
+independent function readback,set_normalized_timespec64,input_ir_hash,c9df60e30c9657e4fe6d32de9015e31b26aa57ebf556e909e27e9ea167472499,
+independent function readback,set_normalized_timespec64,object_bytes,6680,
+independent function readback,set_normalized_timespec64,object_hash,467f2f08c57a5542fbbe2ee01a3e194d9676e2a0262061b222e9d8de612ec937,
+independent function readback,set_normalized_timespec64,own_body_verdict,admitted,
+independent function readback,set_normalized_timespec64,subprograms,1,
+independent function readback,set_normalized_timespec64,verdict_cache_key,2c2b51ad0fdb051dcf8ea6733102bc5c9e745c366d73870e1fd8ea5432454d18,
+independent function readback,set_normalized_timespec64,verdict_cached,True,
+loaded real body readback,set_normalized_timespec64,bytes,280,load root=set_normalized_timespec64
+loaded real body readback,set_normalized_timespec64,function,set_normalized_timespec64,load root=set_normalized_timespec64
+loaded real body readback,set_normalized_timespec64,global_binding,True,load root=set_normalized_timespec64
+loaded real body readback,set_normalized_timespec64,instruction_bytes_equal,True,load root=set_normalized_timespec64
+loaded real body readback,set_normalized_timespec64,loaded_body_hash,7a9149a2dbb5bf1774f3dbb9d64f0716a01e2b7365f1cc732370b303c1070555,load root=set_normalized_timespec64
+loaded real body readback,set_normalized_timespec64,original_body_hash,7a9149a2dbb5bf1774f3dbb9d64f0716a01e2b7365f1cc732370b303c1070555,load root=set_normalized_timespec64
+independent function readback,ktime_get_coarse_real_ts64_mg,function,ktime_get_coarse_real_ts64_mg,
+independent function readback,ktime_get_coarse_real_ts64_mg,id,6458,
+independent function readback,ktime_get_coarse_real_ts64_mg,input_ir_hash,14051223b2dc2de7075fc299e68c6d08952da95b8a6414ed88df3b176949fa1c,
+independent function readback,ktime_get_coarse_real_ts64_mg,object_bytes,120928,
+independent function readback,ktime_get_coarse_real_ts64_mg,object_hash,1991ca6af9a443aa3dd5b423a755ba7030d273400cd47cd8f4a0ad8172290c1f,
+independent function readback,ktime_get_coarse_real_ts64_mg,own_body_verdict,rejected,
+independent function readback,ktime_get_coarse_real_ts64_mg,subprograms,1,
+independent function readback,ktime_get_coarse_real_ts64_mg,verdict_cache_key,4a7b91eef00d8fe20c1129fa7969042c3bf5c497081f2281a4a8489cf03e112b,
+independent function readback,ktime_get_coarse_real_ts64_mg,verdict_cached,True,
+loaded real body readback,ktime_get_coarse_real_ts64_mg,bytes,408,load root=ktime_get_coarse_real_ts64_mg
+loaded real body readback,ktime_get_coarse_real_ts64_mg,function,ktime_get_coarse_real_ts64_mg,load root=ktime_get_coarse_real_ts64_mg
+loaded real body readback,ktime_get_coarse_real_ts64_mg,global_binding,True,load root=ktime_get_coarse_real_ts64_mg
+loaded real body readback,ktime_get_coarse_real_ts64_mg,instruction_bytes_equal,True,load root=ktime_get_coarse_real_ts64_mg
+loaded real body readback,ktime_get_coarse_real_ts64_mg,loaded_body_hash,1bbe7933cc18db7becfab30be6af1d4363ac9a4ce53226c102c58eab8ab81f9f,load root=ktime_get_coarse_real_ts64_mg
+loaded real body readback,ktime_get_coarse_real_ts64_mg,original_body_hash,1bbe7933cc18db7becfab30be6af1d4363ac9a4ce53226c102c58eab8ab81f9f,load root=ktime_get_coarse_real_ts64_mg
+independent function readback,timestamp_truncate,function,timestamp_truncate,
+independent function readback,timestamp_truncate,id,13460,
+independent function readback,timestamp_truncate,input_ir_hash,67793d05d8f5817e8255dcd5883965d9ccd8a4cd32d17222259880ae11de32d2,
+independent function readback,timestamp_truncate,object_bytes,221056,
+independent function readback,timestamp_truncate,object_hash,04670bb0cc2d839da1ad893a77ae2d411f03a89cfd5f1bba34a50d9b7c2f78a1,
+independent function readback,timestamp_truncate,own_body_verdict,admitted,
+independent function readback,timestamp_truncate,subprograms,4,
+independent function readback,timestamp_truncate,verdict_cache_key,7adeed821ffc9390edb5a105928bb34df93a1de179796dc3ef9d39a818c9bac3,
+independent function readback,timestamp_truncate,verdict_cached,True,
+loaded real body readback,timestamp_truncate,bytes,520,load root=timestamp_truncate
+loaded real body readback,timestamp_truncate,function,timestamp_truncate,load root=timestamp_truncate
+loaded real body readback,timestamp_truncate,global_binding,True,load root=timestamp_truncate
+loaded real body readback,timestamp_truncate,instruction_bytes_equal,True,load root=timestamp_truncate
+loaded real body readback,timestamp_truncate,loaded_body_hash,62446e253c345decee663d5ec7026d280e1bc1fa2c17bd7a34742dbda9472499,load root=timestamp_truncate
+loaded real body readback,timestamp_truncate,original_body_hash,62446e253c345decee663d5ec7026d280e1bc1fa2c17bd7a34742dbda9472499,load root=timestamp_truncate
+independent function readback,inode_set_ctime_deleg,function,inode_set_ctime_deleg,
+independent function readback,inode_set_ctime_deleg,id,13492,
+independent function readback,inode_set_ctime_deleg,input_ir_hash,7fc49f438090177667e00627d56875f29c65af6a20c92edfb166189baf305bc2,
+independent function readback,inode_set_ctime_deleg,object_bytes,306736,
+independent function readback,inode_set_ctime_deleg,object_hash,3256710b5db41546ce2b705d82f02cb184d841199aeeec798f75bc37fb8dc3ec,
+independent function readback,inode_set_ctime_deleg,own_body_verdict,admitted,
+independent function readback,inode_set_ctime_deleg,subprograms,2,
+independent function readback,inode_set_ctime_deleg,verdict_cache_key,fa8577a09a39504d32d3371bd11c2310057b7d639bcd90c24938783542e24e7c,
+independent function readback,inode_set_ctime_deleg,verdict_cached,False,
+loaded real body readback,inode_set_ctime_deleg,bytes,568,load root=inode_set_ctime_deleg
+loaded real body readback,inode_set_ctime_deleg,function,inode_set_ctime_deleg,load root=inode_set_ctime_deleg
+loaded real body readback,inode_set_ctime_deleg,global_binding,True,load root=inode_set_ctime_deleg
+loaded real body readback,inode_set_ctime_deleg,instruction_bytes_equal,True,load root=inode_set_ctime_deleg
+loaded real body readback,inode_set_ctime_deleg,loaded_body_hash,d63a7bf732a2ee82f5d1f3aec1535dcab7a25a3838034fd66ff6224322c140da,load root=inode_set_ctime_deleg
+loaded real body readback,inode_set_ctime_deleg,original_body_hash,d63a7bf732a2ee82f5d1f3aec1535dcab7a25a3838034fd66ff6224322c140da,load root=inode_set_ctime_deleg
+loaded real body readback,ktime_get_coarse_real_ts64_mg,bytes,408,load root=inode_set_ctime_deleg
+loaded real body readback,ktime_get_coarse_real_ts64_mg,function,ktime_get_coarse_real_ts64_mg,load root=inode_set_ctime_deleg
+loaded real body readback,ktime_get_coarse_real_ts64_mg,global_binding,True,load root=inode_set_ctime_deleg
+loaded real body readback,ktime_get_coarse_real_ts64_mg,instruction_bytes_equal,True,load root=inode_set_ctime_deleg
+loaded real body readback,ktime_get_coarse_real_ts64_mg,loaded_body_hash,1bbe7933cc18db7becfab30be6af1d4363ac9a4ce53226c102c58eab8ab81f9f,load root=inode_set_ctime_deleg
+loaded real body readback,ktime_get_coarse_real_ts64_mg,original_body_hash,1bbe7933cc18db7becfab30be6af1d4363ac9a4ce53226c102c58eab8ab81f9f,load root=inode_set_ctime_deleg
+loaded real body readback,timestamp_truncate,bytes,520,load root=inode_set_ctime_deleg
+loaded real body readback,timestamp_truncate,function,timestamp_truncate,load root=inode_set_ctime_deleg
+loaded real body readback,timestamp_truncate,global_binding,True,load root=inode_set_ctime_deleg
+loaded real body readback,timestamp_truncate,instruction_bytes_equal,True,load root=inode_set_ctime_deleg
+loaded real body readback,timestamp_truncate,loaded_body_hash,62446e253c345decee663d5ec7026d280e1bc1fa2c17bd7a34742dbda9472499,load root=inode_set_ctime_deleg
+loaded real body readback,timestamp_truncate,original_body_hash,62446e253c345decee663d5ec7026d280e1bc1fa2c17bd7a34742dbda9472499,load root=inode_set_ctime_deleg

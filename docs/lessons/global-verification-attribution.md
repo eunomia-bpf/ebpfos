@@ -10,6 +10,18 @@ The 2026-10-10 [a028b3bf varargs control](https://github.com/eunomia-bpf/ebpfos/
 
 ## Root cause
 
+The [132432 closed-nonleaf checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-early-closed-nonleaf.md)
+repeat this distinction with two newly compiled original roots and three real
+callees. Both roots admit independently, but `inode_set_ctime_deleg`'s load
+later rejects its global `ktime_get_coarse_real_ts64_mg` callee for an infinite
+loop, so that closure stays incomplete. `timespec64_add_safe` and its real
+callee both admit. Five selected bodies give four own-body admissions and
+three complete closures, not five successful loads. The saved-output audit
+reparses all five raw triplets and finds every source-body instruction stream
+equal to its independently compiled parent body, with global linkage. The
+32.120803-second selected control excludes the full-image phases and supplies
+no new whole-image or isolated-rule timing; entries are never executed.
+
 The completed 2026-10-10 [9cb9fd7d](https://github.com/eunomia-bpf/ebpfos/commit/9cb9fd7d)
 [full-run delta](../history/wk-runs/wk-20261010T035509Z-delta.md) supersedes
 earlier pending/selected counts only for its own complete cohort: 14,028
