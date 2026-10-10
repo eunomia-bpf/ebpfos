@@ -518,9 +518,13 @@ def analyze(names):
                 document_cache[document] = subprocess.check_output(["git", "show", "HEAD:" + document], cwd=ROOT).decode(errors="replace")
             content = document_cache[document]
             paragraphs = content.split("\n\n")
-            matches = [p for p in paragraphs if bare in p or name in p]
+            matches = [i for i, p in enumerate(paragraphs) if bare in p or name in p]
             if matches:
-                contexts.append((document, matches[0]))
+                i = matches[0]
+                paragraph = paragraphs[i]
+                if len(paragraph.strip()) < 240:
+                    paragraph = "\n\n".join(paragraphs[max(0, i-1):i+2])
+                contexts.append((document, paragraph))
             if len(contexts) >= 1:
                 break
         lines = [f"# {name}", "", f"Recorded 2026-10-10 from `results/{name}`. "
