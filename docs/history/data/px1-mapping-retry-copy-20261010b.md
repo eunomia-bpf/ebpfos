@@ -21,6 +21,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The [CSV](px1-mapping-retry-copy-20261010b.001.csv) records native mapping-retry copy controls that unmap an old view during a gated fault and install a new mapping before retry. The observed identities, copied bytes, mapping owners, fault callbacks and resource releases are retained per case. The client reports success and the final resource accounting reports no live objects. This is a native KVM lifetime control for the saved image, with no compiled eBPF or arbitrary-interleaving claim.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 7 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.

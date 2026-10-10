@@ -463,6 +463,14 @@ def key_log_line(member, line, base=None):
         return False
     if "Command line:" in line or "Kernel command line:" in line:
         return False
+    if line.startswith("{"):
+        try:
+            summary = json.loads(line)
+        except json.JSONDecodeError:
+            summary = None
+        if isinstance(summary, dict) and any(key in summary for key in (
+                "host_pairs", "paired_cases", "differences", "stock_admission_claim", "rc", "status")):
+            return True
     if base is None:
         base = Path(member).name.lower().removesuffix(".gz")
     is_input = bool(re.search(r"command|identity|version|kernel-head", base))
@@ -634,6 +642,16 @@ def analyze(names, refresh=False):
                     limitations.append(f"{member}: oversized observation omitted")
                     continue
                 values.append([member, no, "observation", "text", line])
+                if line.startswith("{"):
+                    try:
+                        summary = json.loads(line)
+                    except json.JSONDecodeError:
+                        summary = None
+                    if isinstance(summary, dict):
+                        for key, value in summary.items():
+                            if isinstance(value, (str, int, float, bool)) or value is None:
+                                values.append([member, no, "json_log_field", key,
+                                               value if isinstance(value, str) else json.dumps(value)])
                 for key, value in re.findall(r'([A-Za-z_][\w.-]*)=("[^"]*"|[^\s]+)', line):
                     values.append([member, no, "field", key, value])
                 if is_input and ("command" in base or re.search(r"Program arguments:|Linux version|clang version|kernel-head", line)):
