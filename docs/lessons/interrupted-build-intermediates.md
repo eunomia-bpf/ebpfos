@@ -12,9 +12,11 @@ The July 28 [service V2 attempt 3](https://github.com/eunomia-bpf/ebpfos/blob/d8
 
 On 2026-10-05 the [M2 6dff refresh](../history/m2-busybox-unified-rounds.md) fixed an unpatched encoder but initially deleted only stripped `vmlinux`; Kbuild recopied cached BTF from `vmlinux.unstripped`. Removing the owned unstripped intermediate regenerated native BTF. The corrected guest loaded all 143 retained objects; the failed image/BTF remained quarantined and was not published. Raw: `results/m2-repin-6dff-20261005.tar.gz`. The later dc7d refresh also invalidated the cached full-LTO object when selecting a changed native metadata plugin: deleting final BTF could not regenerate metadata absent from that object. Raw: `results/m2-repin-dc7d-20261005.tar.gz`. These are observed dependency/invalidation failures, distinct from [the skipped source patch](patch-ignored-source-snapshot.md); an incremental build needs the earliest affected producer rebuilt, rather than only its final output deleted.
 
+On 2026-10-06 [e7a2882a](https://github.com/eunomia-bpf/ebpfos/commit/e7a2882a) recorded a second stale producer: the native-entry LLVM passes read cohort/ABI inputs from the environment, while Kbuild's unchanged command tracked neither their contents nor the changed pass inputs. `git archive` retained old source timestamps. The [whole pilot report](https://github.com/eunomia-bpf/ebpfos/blob/e7a2882a/experiments/v-verifier/LIST-PREDICATE-PILOTS.md) records **3 stock-admitted / 0 bound / 0 running**, with `ENOENT` and the previous two per-CPU binding records still in the image. The builder included the cohort, source BTF, ABI, pass binaries and supplied authority/context inputs in a content key in `KCFLAGS`, so Kbuild's existing command-change rule rebuilt the objects. Python computed configuration; C++ emitted code. The rebuilt image contained exactly three records; fresh loads and focused composition ran all three with 4,227 compiled calls, zero fallbacks and native-equal output. Raw: `results/v-list-predicates-2d3e88d-20261006.tar.gz`. This repaired the measured native-route build, not whole-kernel compilation; native coexistence is retired today. The key was a build dependency repair, not a runtime admission condition.
+
 ## Root cause
 
-The June report identifies an incomplete intermediate and missing source dependencies. The October record identifies restored timestamps that hid a variant change from Kbuild. Inference: an existing output was treated as evidence of a completed build of the intended inputs.
+The June report identifies an incomplete intermediate and missing source dependencies. The October records identify restored timestamps and environment-only pass inputs that hid variant changes from Kbuild. Inference: an existing output was treated as evidence of a completed build of the intended inputs.
 
 ## Options and trade-offs
 
@@ -26,4 +28,4 @@ Incremental reuse saves considerable time and disk when outputs are complete. Re
 
 ## Notice it early
 
-When switching variants, inspect the actual compiled layout and instructions rather than trusting source labels or restored timestamps. After interruption, inspect the failed stage and its owned intermediates. Touch a relevant source/header and confirm the actual image consumer rebuilds.
+When switching variants, inspect the actual compiled layout and instructions rather than trusting source labels or restored timestamps. After interruption, inspect the failed stage and its owned intermediates. Touch a relevant source/header and confirm the actual image consumer rebuilds. Also change a pass configuration input without changing source timestamps: confirm the affected producer recompiles and inspect its actual emitted records, as the October 6 pilot did.

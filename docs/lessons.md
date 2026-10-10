@@ -394,6 +394,8 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Measurement
 
+- [Register assignments were mistaken for result fields](lessons/verifier-register-traces-versus-key-data.md) — Guest key-data parsing excluded verifier register-state tokens that had been mistaken for published measurements.
+
 - [An unroll request left an admitted bounded inspection loop](lessons/unroll-request-retained-loop.md) — Final bytecode and stock logs established the retained loop despite source unroll hints and compiler warnings.
 
 - [A fixed update quota ignored grace-period and sanitizer cost](lessons/operation-quota-ignored-grace-period-cost.md) — A large operation quota can make a correctness experiment impractical when each update waits for an RCU grace period and the sanitizer slows execution.
@@ -577,6 +579,7 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 - [A direct-call baseline can include different tail-call optimization](lessons/px2-native-tailcall-comparison.md) — The compared compilers used different call/return structures despite similar C dispatch.
 - [Function numbers belong to one prepared module](lessons/px2-prepared-inventory.md) — The numeric inventory described an older prepared module, so extraction selected another body.
 - [Verbose verifier logs can fail a valid timing load](lessons/px2-verifier-log-capacity.md) — The output buffer filled during verbose verification, independently of the instruction/state budgets.
+- [Verifier state memory exhausted the compiler guest](lessons/verifier-memory-capacity.md) — More physical guest memory cleared an OOM; the separately raised verifier budget still ended in a pointer rejection.
 - [Worker overlap and weak controls matter in an ordering experiment](lessons/litmus-negative-controls-and-start.md) — A clean relaxed control reflected insufficient overlap rather than proof of a barrier.
 - [A clean x86 message-passing control did not distinguish ordering variants](lessons/x86-message-publication-controls.md) — Identical native instructions made zero stale reads unable to demonstrate an added barrier’s effect.
 - [Optional program-BTF fallback changed the verification experiment](lessons/px2-optional-program-btf.md) — Loading after BTF failure tested caller-context checks instead of the intended global contracts.
