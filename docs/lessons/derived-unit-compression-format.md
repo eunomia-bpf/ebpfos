@@ -42,7 +42,7 @@ from execution. No runtime-performance claim follows from this format fix.
 
 ## Decision and rule location
 
-[The scalar differential runner](../../tools/componentizer/whole_kernel/run-scalar-differential.py)
+[The scalar differential runner](../../experiments/v-verifier/run-scalar-differential.py)
 owns this compressed input interface; the invocation supplies a gzip-derived
 unit. The shared-disk rule remains in [implementation.md](../implementation.md),
 without another product admission gate. Failed pre-guest commands stay in raw.
