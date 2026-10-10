@@ -28,6 +28,8 @@ The [effects/context follow-up](2026-10-10-lessons-effects-and-context-followup.
 continues through source `83659f1e`, completing scalar choices, loop effects, work successors, mappings and SMP contexts; poison, missing producer input, diagnostic recipe and manual index traps have separate files with an adjacent check-data CSV.
 The [bindings/joins follow-up](2026-10-10-lessons-bindings-and-joins-followup.md)
 continues through source `09e303f2`, adding five distinct compiler/reporting traps, completing four current runtime records and updating eleven related records; all have individual files and the review has an adjacent check-data CSV. Earlier report scopes and other lanes' consolidation remain unchanged.
+The [entry/transport follow-up](2026-10-10-lessons-entry-and-transport-followup.md)
+continues through source `fad15c6a`, adding four distinct prototype/effect/transport traps, completing five current runtime records and updating nine related records, with an adjacent CSV and compressed source/check data. Later concurrent source work remains outside this boundary.
 H1 owns [the pre-October collection](before-2026-10-problems.md); H2 owns
 [October 1–6](2026-10-01-to-06-problems.md). October 6 overlaps deliberately:
 H2 records the abandoned routes, while this review follows the end-state

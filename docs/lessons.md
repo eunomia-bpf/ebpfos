@@ -22,6 +22,8 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 
 The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-followup.md) extends the source review through `09e303f2`: immutable record predicates, port-storage effects, warmed translations, work identity and join scope, outlining costs and extraction traps, with its adjacent CSV and retained compressed checks.
 
+The [entry and transport review](history/2026-10-10-lessons-entry-and-transport-followup.md) extends the source review through `fad15c6a`: unobserved input prototypes, MSR recovery effects, machine entry state, interrupted object operations and host evidence transport, with its adjacent CSV and retained compressed checks.
+
 ## Compilation and lifting
 
 - [An i32 return type did not authorize a new errno path](lessons/return-width-is-not-error-contract.md) — A pointer pass invented -EFAULT without the source error and cleanup contract.
@@ -333,6 +335,8 @@ The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-fo
 
 - [The CPU handoff replaced its real failure status with -1](lessons/cpu-failure-status-collapsed.md) — The assembly bridge must retain the executor's signed returned status.
 - [Rollback did not retain which package admission stage failed](lessons/rollback-lost-admission-stage.md) — Candidate cleanup and errno preservation did not identify the failed check.
+- [Replacing a descriptor does not redirect the operation already using its file](lessons/px1-pipe-inflight-fd-rebind.md) — An entered sleeping read retains its old file while descriptor replacement affects later lookups.
+
 - [A launch that lacked executable code was already marked started](lessons/failed-launch-marked-started.md) — A rejecting availability check followed launch-state and diagnostic mutations.
 - [The pathname worker was mistaken for the submitting task](lessons/async-worker-versus-submitting-task.md) — A pathname operation executed by an asynchronous worker need not run in the task that submitted the application work.
 - [A task lifetime was treated as an application request boundary](lessons/task-epoch-versus-request-boundary.md) — Pinning a pathname generation to a Linux task does not identify where an application request starts and ends.
@@ -474,6 +478,8 @@ The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-fo
 
 
 ## Measurement
+
+- [Sharing remainders saved measured cycles while adding text](lessons/px2-loop-volatile-remainder-cycles.md) — Smaller shared remainder bodies reduced measured call costs while growing text and slowing the no-remainder control.
 
 - [Compressed tables inside archives missed the complete table reader](lessons/nested-compressed-table-extraction.md) — Streaming nested gzip tables through the full parser retained row and outcome accounting without on-disk expansion.
 - [Public BPF call dumps used a different operand layout](lessons/px2-public-call-dump.md) — Reading a dump's subprogram ID as a relative call offset invented targets after successful KVM execution.
