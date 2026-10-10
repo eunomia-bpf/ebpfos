@@ -88,6 +88,21 @@ inline void integerResultLayout(llvm::Type *type, llvm::raw_ostream &out) {
     out << '}';
   }
 }
+inline uint64_t integerResultPayloadBits(llvm::Type *type,
+                                         const llvm::DataLayout &layout) {
+  using namespace llvm;
+  if (auto *integer = dyn_cast<IntegerType>(type)) return integer->getBitWidth();
+  if (auto *array = dyn_cast<ArrayType>(type))
+    return (array->getNumElements() - 1) * layout.getTypeAllocSizeInBits(array->getElementType()).getFixedValue() +
+        integerResultPayloadBits(array->getElementType(), layout);
+  auto *record = cast<StructType>(type);
+  const auto *storage = layout.getStructLayout(record);
+  uint64_t end = 0;
+  for (unsigned i = 0; i < record->getNumElements(); ++i)
+    end = std::max(end, storage->getElementOffsetInBits(i) +
+        integerResultPayloadBits(record->getElementType(i), layout));
+  return end;
+}
 inline std::optional<uint64_t> integerResultBytes(llvm::Function &function) {
   using namespace llvm;
   Type *result = function.getReturnType();
@@ -100,7 +115,14 @@ inline std::optional<uint64_t> integerResultBytes(llvm::Function &function) {
   SmallPtrSet<DIType *, 16> active;
   if (!integerResultSource(source, active)) return std::nullopt;
   while (auto *alias = dyn_cast<DIDerivedType>(source)) source = alias->getBaseType();
-  return source->getSizeInBits() == size.getFixedValue() * 8 ?
+  // Native register coercions can have more trailing allocation padding than
+  // the source object: {i64,i16} carries all ten bytes in a sixteen-byte slot.
+  // Require the exact payload end, not just an arbitrary smaller source size.
+  uint64_t sourceBits = source->getSizeInBits();
+  bool complete = sourceBits == size.getFixedValue() * 8 ||
+      (sourceBits < size.getFixedValue() * 8 && sourceBits % 8 == 0 &&
+       sourceBits == integerResultPayloadBits(result, function.getParent()->getDataLayout()));
+  return complete ?
       std::optional<uint64_t>(size.getFixedValue()) : std::nullopt;
 }
 inline unsigned lowerIntegerResultABI(llvm::Module &module) {

@@ -31,6 +31,13 @@ remain outside it. Whole-image recovery awaits WK. [Analysis/CSV](../../experime
 raw `results/v-code-forwarding-20261010.tar.gz`, `cpuid-stock/` and
 `stack-generic/`.
 
+The [integer-record fragment control](../../experiments/v-verifier/INTEGER-RECORD-FRAGMENTS-20261010.md)
+also rejects at pointer OR when indexing an array nested in its private
+numeric-union record. The existing flat-array rule does not cover that
+storage shape. Scalar word selection isolates the ABI test and passes the
+separate native/eBPF comparison; it supplies no nested-array compiler fix.
+Both attempts remain in `results/v-record-fragments-20261010.tar.gz`.
+
 ## Root cause
 
 Inference: the backend's address optimization used the aligned stack base's

@@ -43,7 +43,7 @@ def main():
     before = run('before', ['llvm-dis-18', a.out / 'source.bc', '-o', '-'])
     run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'fixed.bc'])
     after = run('after', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
-    for name in ('integer_seed', 'integer_combine'):
+    for name in ('integer_seed', 'integer_combine', 'integer_compact', 'integer_mix_compact'):
         assert f'INTEGER_RESULT_ABI {name} bytes=16' in (a.out / 'lower.log').read_text()
     # A split source record and the extra result pointer coexist with the
     # original six physical integer inputs.
@@ -104,12 +104,38 @@ __attribute__((noinline)) struct pair tail_caller(u64 x) { return tail_target(x)
         assert text != before
         path = a.out / (name + '.ll'); path.write_text(text)
         run(name, [*lower, path, '-o', a.out / (name + '.bc')])
-        assert 'INTEGER_RESULT_ABI' not in (a.out / (name + '.log')).read_text()
+        assert 'INTEGER_RESULT_ABI integer_seed' not in (a.out / (name + '.log')).read_text()
+        assert 'INTEGER_RESULT_ABI integer_combine' not in (a.out / (name + '.log')).read_text()
         exclusions.append(name)
+    # A trailing register allocation pad is allowed only at the exact payload
+    # end. A source record extending beyond it still needs its own ABI.
+    wrong = re.sub(r'(!DICompositeType\(tag: DW_TAG_structure_type, name: "compact"[^\n]*)size: 80', r'\1size: 88', before)
+    assert wrong != before
+    (a.out / 'wrong_compact_extent.ll').write_text(wrong)
+    run('wrong_compact_extent', [*lower, a.out / 'wrong_compact_extent.ll', '-o', a.out / 'wrong_compact_extent.bc'])
+    assert 'INTEGER_RESULT_ABI integer_compact' not in (a.out / 'wrong_compact_extent.log').read_text()
+    assert 'INTEGER_RESULT_ABI integer_mix_compact' not in (a.out / 'wrong_compact_extent.log').read_text()
+    exclusions.append('wrong_compact_extent')
     run('strip-debug', ['opt-18', '-strip-debug', a.out / 'source.bc', '-o', a.out / 'no-debug.bc'])
     run('no-debug', [*lower, a.out / 'no-debug.bc', '-o', a.out / 'no-debug-fixed.bc'])
     assert 'INTEGER_RESULT_ABI' not in (a.out / 'no-debug.log').read_text()
     exclusions.append('no_debug')
+
+    # Optimized debug expressions must cover every physical bit. Use
+    # real Clang expression slices; changing their evidence
+    # must not recover a logical argument by its name alone.
+    expression = r'DW_OP_LLVM_convert, 16, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value, DW_OP_LLVM_fragment, 64, 8'
+    assert expression in before
+    for name, text, symbol in (
+        ('expression_gap', before.replace(expression, expression.replace('fragment, 64, 8', 'fragment, 65, 8')), 'integer_mix_compact'),
+        ('expression_width', before.replace(expression, expression.replace('convert, 8,', 'convert, 7,')), 'integer_mix_compact'),
+        ('expression_signed', before.replace(expression, expression.replace('DW_ATE_unsigned', 'DW_ATE_signed', 1)), 'integer_mix_compact'),
+    ):
+        assert text != before
+        path = a.out / (name + '.ll'); path.write_text(text)
+        run(name, [*lower, path, '-o', a.out / (name + '.bc')])
+        assert ('fragment_value_abi ' + symbol) not in (a.out / (name + '.log')).read_text()
+        exclusions.append(name)
 
     # The real component linker sees void/opaque-pointer interfaces after
     # lowering. It must still reject a different logical result record and
@@ -156,8 +182,26 @@ __attribute__((noinline)) struct pair tail_caller(u64 x) { return tail_target(x)
         run(name + '-link', [a.linker.resolve(), '--members', (a.out / 'members').resolve(),
             '--units', (a.out / 'units.tsv').resolve(), '--out', (a.out / (name + '-linked.bc')).resolve(),
             '--graph', (a.out / (name + '-graph.tsv')).resolve()], failure=name != 'matching')
+    compact = 'struct compact { union { unsigned short words[4], mask; }; signed char frame; unsigned char mode:3, meta:5; }; '
+    for name, definition in (
+        ('compact-joined', compact + '__attribute__((noinline)) struct compact shared(struct compact p) { return p; } unsigned long long caller(unsigned long long x) { struct compact p={.words={x,x>>16,x>>32,x>>48},.frame=x>>8,.mode=x,.meta=x>>3}; p=shared(p); return p.words[0] ^ (unsigned char)p.frame ^ p.meta; }'),
+        ('compact-matching', compact + 'struct compact shared(struct compact p) { return p; }'),
+        ('compact-logical-mismatch', compact.replace('meta:5', 'other:5') + 'struct compact shared(struct compact p) { return p; }'),
+    ):
+        path = a.out / (name + '.c'); path.write_text(definition + '\n')
+        run(name + '-source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c', path, '-o', a.out / (name + '-source.bc')])
+        if name != 'compact-joined':
+            run(name + '-lower', [*lower, a.out / (name + '-source.bc'), '-o', a.out / (name + '.bc')])
+    run('compact-caller-extract', [a.units.resolve(), '--input', a.out / 'compact-joined-source.bc',
+        '--out', a.out / 'compact-extracted', '--select=1'])
+    run('compact-caller-lower', [*lower, a.out / 'compact-extracted/1.bc', '-o', a.out / 'compact-caller.bc'])
+    for name in ('compact-matching', 'compact-logical-mismatch'):
+        (a.out / 'compact-units.tsv').write_text('function\tunit\ncaller\tcompact-caller.bc\nshared\t' + name + '.bc\n')
+        run(name + '-link', [a.linker.resolve(), '--members', (a.out / 'members').resolve(),
+            '--units', (a.out / 'compact-units.tsv').resolve(), '--out', (a.out / (name + '-linked.bc')).resolve(),
+            '--graph', (a.out / (name + '-graph.tsv')).resolve()], failure=name != 'compact-matching')
     summary = dict(host_pairs=len(cases), differences=0, exclusions=exclusions,
-                   matching_link=1, incompatible_links_rejected=2, idempotent=True,
+                   matching_link=2, incompatible_links_rejected=3, idempotent=True,
                    native_return_abi_unchanged=True)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

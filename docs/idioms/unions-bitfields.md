@@ -37,10 +37,23 @@ through an extra output parameter and reloads them at the call. Its BTF
 prototype describes the exact byte extent with stock `arg:nonnull`; linking
 retains both the source record and physical storage layout. Complete integer
 records, arrays, unions and bitfields must match the actual allocation size
-(at most 256 bytes). Pointer/float payloads, escaping or exceptional calls,
+(at most 256 bytes), or end exactly at the final physical integer payload
+before trailing allocation padding. A ten-byte `{i64,i16}` payload therefore
+keeps its full sixteen-byte private result slot. Pointer/float payloads, escaping or exceptional calls,
 musttail calls and incomplete descriptions keep their original ABI. This
 storage supplies no authority over a kernel object. See the
 [integer-result rule/CSV](../../experiments/v-verifier/INTEGER-RESULT-ABI-20261010.md).
+
+Native integer register fragments can span numeric union alternatives or
+several adjacent fields. Recover their source offsets from actual entry
+copies, or complete, consistent shift/truncate slices in SSA or debug
+expressions. The physical register widths stay unchanged, and linking keeps
+the complete logical record. Partial coverage, contradictory slices,
+annotations, pointer and floating members remain excluded. This describes
+existing integer values; it supplies no memory authority. The
+[fragment rule/CSV](../../experiments/v-verifier/INTEGER-RECORD-FRAGMENTS-20261010.md)
+records scoped compilation and the representative differential control;
+whole-image admission remains WK's measurement.
 
 Bitfields retain source storage-unit loads, endian offsets, masks, shifts,
 signedness and extensions. BTF and LLVM bitfield layouts must agree.

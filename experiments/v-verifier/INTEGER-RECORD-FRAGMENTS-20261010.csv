@@ -1,0 +1,90 @@
+scope,subject,metric,value,evidence
+kernel_compile,arg_merge_offsets,before,aggregate_return_unsupported,results/v-record-fragments-20261010/9110-before-llc.log
+kernel_compile,arg_merge_offsets,current-final,emitted,results/v-record-fragments-20261010/9110-current-final-llc.log
+kernel_compile,arg_merge_offsets,matches_stock_loaded_object,True,results/v-record-fragments-20261010/derived/9110-current-final/load.o
+kernel_stock,arg_merge_offsets,rc,-22,results/v-record-fragments-20261010/stock/9110-current.json
+kernel_stock,arg_merge_offsets,errno,22,results/v-record-fragments-20261010/stock/9110-current.json
+kernel_stock,arg_merge_offsets,stage,load,results/v-record-fragments-20261010/stock/9110-current.json
+kernel_stock,arg_merge_offsets,load_instructions,168,results/v-record-fragments-20261010/stock/9110-current.json
+kernel_stock,arg_merge_offsets,global_functions,0,results/v-record-fragments-20261010/stock/9110-current.json
+kernel_stock,arg_merge_offsets,failure,infinite loop at instruction 39,results/v-record-fragments-20261010/stock/9110-current.verifier
+kernel_compile,__arg_track_join,before,aggregate_return_unsupported,results/v-record-fragments-20261010/9101-before-llc.log
+kernel_compile,__arg_track_join,current-final,emitted,results/v-record-fragments-20261010/9101-current-final-llc.log
+kernel_compile,__arg_track_join,matches_stock_loaded_object,True,results/v-record-fragments-20261010/derived/9101-current-final/load.o
+kernel_stock,__arg_track_join,rc,-2,results/v-record-fragments-20261010/stock/9101-current.json
+kernel_stock,__arg_track_join,errno,2,results/v-record-fragments-20261010/stock/9101-current.json
+kernel_stock,__arg_track_join,stage,open,results/v-record-fragments-20261010/stock/9101-current.json
+kernel_stock,__arg_track_join,load_instructions,0,results/v-record-fragments-20261010/stock/9101-current.json
+kernel_stock,__arg_track_join,global_functions,0,results/v-record-fragments-20261010/stock/9101-current.json
+kernel_stock,__arg_track_join,failure,missing real extern arg_join_imprecise BTF,results/v-record-fragments-20261010/stock/9101-current.libbpf
+host,host-integer-linked/summary.json,host_pairs,1031,results/v-record-fragments-20261010/host-integer-linked/summary.json
+host,host-integer-linked/summary.json,differences,0,results/v-record-fragments-20261010/host-integer-linked/summary.json
+host,host-integer-linked/summary.json,exclusions,"[""escape"", ""pointer"", ""floating"", ""tail_target"", ""tail_caller"", ""wrong_member_width"", ""wrong_result_extent"", ""wrong_compact_extent"", ""no_debug"", ""expression_gap"", ""expression_width"", ""expression_signed""]",results/v-record-fragments-20261010/host-integer-linked/summary.json
+host,host-integer-linked/summary.json,matching_link,2,results/v-record-fragments-20261010/host-integer-linked/summary.json
+host,host-integer-linked/summary.json,incompatible_links_rejected,3,results/v-record-fragments-20261010/host-integer-linked/summary.json
+host,host-integer-linked/summary.json,idempotent,True,results/v-record-fragments-20261010/host-integer-linked/summary.json
+host,host-integer-linked/summary.json,native_return_abi_unchanged,True,results/v-record-fragments-20261010/host-integer-linked/summary.json
+host,host-value/summary.json,fragment_source_fields,True,results/v-record-fragments-20261010/host-value/summary.json
+host,host-value/summary.json,fragment_exclusions,7,results/v-record-fragments-20261010/host-value/summary.json
+host,host-value/summary.json,fragment_body_unchanged,True,results/v-record-fragments-20261010/host-value/summary.json
+host,host-value/summary.json,fragment_linker_layout_check,True,results/v-record-fragments-20261010/host-value/summary.json
+host,host-value/summary.json,integer_wrapper_register_types,True,results/v-record-fragments-20261010/host-value/summary.json
+host,host-value/summary.json,nested_wrapper,True,results/v-record-fragments-20261010/host-value/summary.json
+host,host-value/summary.json,complete_integer_record_register_types,True,results/v-record-fragments-20261010/host-value/summary.json
+host,host-value/summary.json,record_exclusions,5,results/v-record-fragments-20261010/host-value/summary.json
+host,host-value/summary.json,return_and_argument_descriptions,True,results/v-record-fragments-20261010/host-value/summary.json
+host,host-value/summary.json,body_unchanged,True,results/v-record-fragments-20261010/host-value/summary.json
+host,host-value/summary.json,pointer_float_exclusions_and_integer_padding_bitfields,True,results/v-record-fragments-20261010/host-value/summary.json
+host,host-value/summary.json,idempotent,True,results/v-record-fragments-20261010/host-value/summary.json
+host,host-value/summary.json,source_layout_preserved_through_argument_packing,True,results/v-record-fragments-20261010/host-value/summary.json
+host,host-value/summary.json,typed_linker_refuses_erased_record_mismatch,True,results/v-record-fragments-20261010/host-value/summary.json
+host,host-value/summary.json,stock_admission_claim,False,results/v-record-fragments-20261010/host-value/summary.json
+host_kernel_metadata,arg_merge_offsets,valid,True,results/v-record-fragments-20261010/parameter-controls/summary.json
+host_kernel_metadata,arg_merge_offsets,missing_entry,True,results/v-record-fragments-20261010/parameter-controls/summary.json
+host_kernel_metadata,arg_merge_offsets,volatile_entry,True,results/v-record-fragments-20261010/parameter-controls/summary.json
+host_kernel_metadata,__arg_track_join,valid,True,results/v-record-fragments-20261010/parameter-controls/summary.json
+host_kernel_metadata,__arg_track_join,shift_mismatch,True,results/v-record-fragments-20261010/parameter-controls/summary.json
+host_kernel_metadata,__arg_track_join,source_overlap,True,results/v-record-fragments-20261010/parameter-controls/summary.json
+differential,integer_record,paired_cases,4096,results/v-record-fragments-20261010/generic-expressions/comparison.json
+differential,integer_record,differences,0,results/v-record-fragments-20261010/generic-expressions/comparison.json
+differential,integer_record,vcpus,4,results/v-record-fragments-20261010/generic-expressions/comparison.json
+differential,integer_record,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage,results/v-record-fragments-20261010/generic-expressions/comparison.json
+differential,integer_record,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,results/v-record-fragments-20261010/generic-expressions/comparison.json
+differential,integer_record,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,results/v-record-fragments-20261010/generic-expressions/comparison.json
+differential,integer_record,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,results/v-record-fragments-20261010/generic-expressions/comparison.json
+differential,integer_record,distinct_results,4009,results/v-record-fragments-20261010/generic-expressions/comparison.json
+generic_stock,integer_record,rc,0,results/v-record-fragments-20261010/generic-stock/9999-current.json
+generic_stock,integer_record,errno,22,results/v-record-fragments-20261010/generic-stock/9999-current.json
+generic_stock,integer_record,stage,load,results/v-record-fragments-20261010/generic-stock/9999-current.json
+generic_stock,integer_record,load_instructions,197,results/v-record-fragments-20261010/generic-stock/9999-current.json
+generic_stock,integer_record,global_functions,7,results/v-record-fragments-20261010/generic-stock/9999-current.json
+generic_stock,__wk_btf_696e74656765725f636f6e666967757265,independent_prototype_safe,True,results/v-record-fragments-20261010/generic-stock/9999-current.verifier
+generic_stock,__wk_btf_696e74656765725f73656564,independent_prototype_safe,True,results/v-record-fragments-20261010/generic-stock/9999-current.verifier
+generic_stock,__wk_btf_696e74656765725f636f6d62696e65,independent_prototype_safe,True,results/v-record-fragments-20261010/generic-stock/9999-current.verifier
+generic_stock,__wk_btf_696e74656765725f636f6d70616374,independent_prototype_safe,True,results/v-record-fragments-20261010/generic-stock/9999-current.verifier
+generic_stock,__wk_btf_696e74656765725f6d69785f636f6d70616374,independent_prototype_safe,True,results/v-record-fragments-20261010/generic-stock/9999-current.verifier
+generic_stock,__wk_btf_696e74656765725f6f627365727665,independent_prototype_safe,True,results/v-record-fragments-20261010/generic-stock/9999-current.verifier
+generic_stock,integer_record,processed,191,results/v-record-fragments-20261010/generic-stock/9999-current.verifier
+generic_stock,integer_record,instruction_limit,1000000,results/v-record-fragments-20261010/generic-stock/9999-current.verifier
+generic_stock,integer_record,max_states_per_insn,0,results/v-record-fragments-20261010/generic-stock/9999-current.verifier
+generic_stock,integer_record,total_states,8,results/v-record-fragments-20261010/generic-stock/9999-current.verifier
+generic_stock,integer_record,peak_states,8,results/v-record-fragments-20261010/generic-stock/9999-current.verifier
+attempt,generic,outcome,"KVM verifier rejected pointer OR on nested stack array; native completed, no BPF cases",results/v-record-fragments-20261010/attempts.json
+attempt,generic-scalar,outcome,emission rejected aggregate result because converted debug slices were not recognized; no guests,results/v-record-fragments-20261010/attempts.json
+attempt,host-integer,outcome,host pairs succeeded; early entry-store negative generator asserted because Clang optimized away the expected store,results/v-record-fragments-20261010/attempts.json
+attempt,host-integer-final,outcome,host pairs and previous separate-unit controls passed,results/v-record-fragments-20261010/attempts.json
+attempt,host-integer-linked,outcome,"final host pairs, exclusion and expanded separate-unit controls passed",results/v-record-fragments-20261010/attempts.json
+attempt,generic-expressions,outcome,final separate native/BPF KVM 4096 matched pairs,results/v-record-fragments-20261010/attempts.json
+attempt,stock,outcome,two real Linux quick loads rejected (loop analysis / missing real callee BTF),results/v-record-fragments-20261010/attempts.json
+attempt,generic-stock,outcome,canonical stock accepted all six exports,results/v-record-fragments-20261010/attempts.json
+attempt,flag_probes,outcome,two unsupported assignment-tracking flags were diagnostic guesses; no source/compiler change based on them,results/v-record-fragments-20261010/attempts.json
+rule,integer_record_fragments,touched_functions,2,results/v-record-fragments-20261010/scope-final-commands.json
+rule,integer_record_fragments,before_compiled,0,results/v-record-fragments-20261010/scope-final-commands.json
+rule,integer_record_fragments,after_compiled,2,results/v-record-fragments-20261010/scope-final-commands.json
+rule,integer_record_fragments,scoped_real_admitted,0,results/v-record-fragments-20261010/scope-final-commands.json
+rule,integer_record_fragments,whole_image_admitted_delta,pending next containing WK run,results/v-record-fragments-20261010/scope-final-commands.json
+archive,integer_record_fragments,archive,results/v-record-fragments-20261010.tar.gz,results/v-record-fragments-20261010.tar.gz
+archive,integer_record_fragments,entries,688,results/v-record-fragments-20261010.tar.gz
+archive,integer_record_fragments,bytes,42113738,results/v-record-fragments-20261010.tar.gz
+archive,integer_record_fragments,sha256,705a793f7a50157a53bf873d186f5362e70446a13760442fe4d14747a6819309,results/v-record-fragments-20261010.tar.gz
+archive,integer_record_fragments,full_manifest_match,True,results/v-record-fragments-20261010.tar.gz

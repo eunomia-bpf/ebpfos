@@ -4,6 +4,7 @@
 #include "../debug_linkage.h"
 #include "../idioms/scalar_source_bits.h"
 #include "../idioms/integer_result_abi.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/TargetParser/Triple.h"
 
 namespace component_link {
@@ -177,6 +178,27 @@ inline bool fragmentParameterBindings(llvm::Function &function,
   bindings.resize(function.arg_size());
   SmallVector<DILocalVariable *, 8> eliminated(signature.size(), nullptr);
   bool conflict = false, fragmented = false;
+  auto integerFragment = [&](DILocalVariable *variable, uint64_t offset,
+                             uint64_t size, Type *value) -> DIType * {
+    if (!value->isIntegerTy() || !size || size > 64 || value->getIntegerBitWidth() != size)
+      return nullptr;
+    DIType *source = variable->getType();
+    SmallPtrSet<DIType *, 16> active;
+    if (!ebpfos::integerResultSource(source, active)) return nullptr;
+    while (auto *alias = dyn_cast<DIDerivedType>(source)) source = alias->getBaseType();
+    if (offset > source->getSizeInBits() || size > source->getSizeInBits() - offset) return nullptr;
+    return DIBasicType::get(function.getContext(), dwarf::DW_TAG_base_type,
+        "__ebpfos_integer_fragment", size, 0, dwarf::DW_ATE_unsigned, DINode::FlagArtificial);
+  };
+  struct Piece { DILocalVariable *variable; uint64_t source, value, size; };
+  DenseMap<Argument *, SmallVector<Piece, 4>> pieces;
+  auto bind = [&](Argument *argument, const Binding &next) {
+    Binding &previous = bindings[argument->getArgNo()];
+    if (previous.variable && (previous.variable != next.variable || previous.type != next.type ||
+        previous.offset != next.offset || previous.size != next.size || previous.fragment != next.fragment))
+      conflict = true;
+    previous = next;
+  };
   auto field = [&](auto &&self, DIType *type, uint64_t offset, uint64_t size,
                    SmallPtrSetImpl<DIType *> &seen) -> DIType * {
     if (!type || !seen.insert(type).second) return nullptr;
@@ -216,6 +238,64 @@ inline bool fragmentParameterBindings(llvm::Function &function,
   };
   auto observe = [&](DILocalVariable *variable, DIExpression *expression, Value *value) {
     auto *argument = dyn_cast_or_null<Argument>(value);
+    if (argument && argument->getParent() == &function &&
+        argument->getType()->isIntegerTy() && expression->getNumElements() > 3 &&
+        variable->getScope() == scope && variable->getArg() &&
+        variable->getArg() < signature.size() && variable->getType() == signature[variable->getArg()] &&
+        variable->getAnnotations().empty()) {
+      // InstCombine also folds register slices into debug expressions. Accept
+      // only the exact unsigned shift/truncate form, never arbitrary DWARF
+      // arithmetic or a claimed value without a physical argument producer.
+      auto elements = expression->getElements();
+      unsigned at = 0;
+      uint64_t shift = 0, width = argument->getType()->getIntegerBitWidth();
+      if (elements.size() == 13 && elements[0] == dwarf::DW_OP_constu &&
+          elements[2] == dwarf::DW_OP_shr) { shift = elements[1]; at = 3; }
+      if (width <= 64 && elements.size() == at + 10 &&
+          elements[at] == dwarf::DW_OP_LLVM_convert && elements[at + 1] == width &&
+          elements[at + 2] == dwarf::DW_ATE_unsigned &&
+          elements[at + 3] == dwarf::DW_OP_LLVM_convert &&
+          elements[at + 5] == dwarf::DW_ATE_unsigned &&
+          elements[at + 6] == dwarf::DW_OP_stack_value &&
+          elements[at + 7] == dwarf::DW_OP_LLVM_fragment) {
+        uint64_t source = elements[at + 8], size = elements[at + 9];
+        if (size && size == elements[at + 4] && shift <= width && size <= width - shift &&
+            source >= shift && integerFragment(variable, source, size,
+                IntegerType::get(function.getContext(), unsigned(size)))) {
+          pieces[argument].push_back({variable, source, shift, size});
+          return;
+        }
+      }
+    }
+    if (!argument && value && value->getType()->isIntegerTy() &&
+        variable->getScope() == scope && variable->getArg() &&
+        variable->getArg() < signature.size() && variable->getType() == signature[variable->getArg()] &&
+        variable->getAnnotations().empty() && expression->getNumElements() == 3) {
+      auto elements = expression->getElements();
+      if (elements[0] == dwarf::DW_OP_LLVM_fragment &&
+          elements[2] == value->getType()->getIntegerBitWidth()) {
+        uint64_t offset = 0, size = elements[2];
+        Value *producer = value;
+        while (producer->getType()->isIntegerTy() &&
+               offset <= producer->getType()->getIntegerBitWidth() &&
+               size <= producer->getType()->getIntegerBitWidth() - offset) {
+          if (auto *truncate = dyn_cast<TruncInst>(producer)) producer = truncate->getOperand(0);
+          else if (auto *shift = dyn_cast<BinaryOperator>(producer);
+                   shift && shift->getOpcode() == Instruction::LShr) {
+            auto *amount = dyn_cast<ConstantInt>(shift->getOperand(1));
+            if (!amount || amount->getValue().uge(shift->getType()->getIntegerBitWidth())) break;
+            offset += amount->getZExtValue(); producer = shift->getOperand(0);
+          } else {
+            auto *input = dyn_cast<Argument>(producer);
+            if (input && input->getParent() == &function &&
+                input->getType()->getIntegerBitWidth() <= 64 && elements[1] >= offset &&
+                integerFragment(variable, elements[1], size, value->getType()))
+              pieces[input].push_back({variable, elements[1], offset, size});
+            break;
+          }
+        }
+      }
+    }
     if (!argument && isa_and_nonnull<UndefValue>(value) &&
         !expression->getNumElements() && variable->getScope() == scope &&
         variable->getArg() && variable->getArg() < signature.size() &&
@@ -239,24 +319,83 @@ inline bool fragmentParameterBindings(llvm::Function &function,
       next.fragment = true; next.offset = elements[1]; next.size = elements[2];
       SmallPtrSet<DIType *, 8> seen;
       next.type = field(field, next.type, next.offset, next.size, seen);
+      if (!next.type) {
+        // A register can span several integer members or a numeric union.
+        // Preserve those existing bits; the complete logical record remains
+        // the linking contract. Never synthesize a pointer or float slice.
+        next.type = integerFragment(variable, next.offset, next.size, argument->getType());
+      }
       fragmented = true;
     } else next.size = layout.getTypeSizeInBits(argument->getType());
     if (!next.type || !next.size || !parameterTypeMatches(next.type, argument->getType(), layout)) {
       conflict = true; return;
     }
-    Binding &previous = bindings[argument->getArgNo()];
-    if (previous.variable && (previous.variable != next.variable || previous.type != next.type ||
-        previous.offset != next.offset || previous.size != next.size || previous.fragment != next.fragment))
-      conflict = true;
-    previous = next;
+    bind(argument, next);
+  };
+  auto observeDeclaration = [&](DILocalVariable *variable, DIExpression *expression,
+                                Value *address, Instruction *declaration) {
+    auto *object = dyn_cast_or_null<AllocaInst>(address);
+    if (!object || declaration->getParent() != &function.getEntryBlock() ||
+        object->getParent() != declaration->getParent() || expression->getNumElements() ||
+        variable->getScope() != scope || !variable->getArg() ||
+        variable->getArg() >= signature.size() || variable->getType() != signature[variable->getArg()] ||
+        !variable->getAnnotations().empty()) return;
+    SmallPtrSet<DIType *, 16> active;
+    if (!ebpfos::integerResultSource(variable->getType(), active)) return;
+    DIType *source = variable->getType();
+    while (auto *alias = dyn_cast<DIDerivedType>(source)) source = alias->getBaseType();
+    auto *record = dyn_cast<DICompositeType>(source);
+    if (!record || (record->getTag() != dwarf::DW_TAG_structure_type &&
+        record->getTag() != dwarf::DW_TAG_union_type && record->getTag() != dwarf::DW_TAG_class_type) ||
+        !object->getAllocatedType()->isSized() ||
+        layout.getTypeAllocSizeInBits(object->getAllocatedType()) != source->getSizeInBits()) return;
+    // Only the actual entry copy from integer registers into this declared
+    // object describes its original argument. Subsequent stores and inferred
+    // values cannot establish a parameter's type or identity.
+    for (Instruction &instruction : function.getEntryBlock()) {
+      if (&instruction == declaration) break;
+      auto *store = dyn_cast<StoreInst>(&instruction);
+      if (!store) continue;
+      int64_t offset = 0;
+      if (GetPointerBaseWithConstantOffset(store->getPointerOperand(), offset, layout) != object) continue;
+      auto *argument = dyn_cast<Argument>(store->getValueOperand());
+      if (!argument || store->isVolatile() || store->isAtomic() || offset < 0) {
+        conflict = true; return;
+      }
+      Binding next; next.variable = variable; next.offset = uint64_t(offset) * 8;
+      next.size = layout.getTypeSizeInBits(argument->getType()); next.fragment = true;
+      next.type = integerFragment(variable, next.offset, next.size, argument->getType());
+      if (!next.type) { conflict = true; return; }
+      bind(argument, next); fragmented = true;
+    }
   };
   for (Instruction &instruction : instructions(function)) {
     if (auto *value = dyn_cast<DbgValueInst>(&instruction))
       if (value->getNumVariableLocationOps() == 1)
         observe(value->getVariable(), value->getExpression(), value->getValue());
+    if (auto *value = dyn_cast<DbgDeclareInst>(&instruction))
+      observeDeclaration(value->getVariable(), value->getExpression(), value->getAddress(), value);
     for (DPValue &value : instruction.getDbgValueRange())
       if (value.isDbgValue() && value.getNumVariableLocationOps() == 1)
         observe(value.getVariable(), value.getExpression(), value.getVariableLocationOp(0));
+  }
+  for (auto &[argument, parts] : pieces) {
+    llvm::sort(parts, [](const Piece &a, const Piece &b) { return a.value < b.value; });
+    auto *variable = parts.front().variable;
+    uint64_t origin = parts.front().source - parts.front().value, end = 0;
+    const Piece *previous = nullptr;
+    bool complete = true;
+    for (const Piece &part : parts) {
+      if (previous && part.variable == previous->variable && part.source == previous->source &&
+          part.value == previous->value && part.size == previous->size) continue;
+      if (part.variable != variable || part.source < part.value ||
+          part.source - part.value != origin || part.value != end) { complete = false; break; }
+      end += part.size; previous = &part;
+    }
+    if (!complete || end != argument->getType()->getIntegerBitWidth()) continue;
+    Binding next; next.variable = variable; next.offset = origin; next.size = end; next.fragment = true;
+    next.type = integerFragment(variable, origin, end, argument->getType());
+    if (next.type) { bind(argument, next); fragmented = true; }
   }
   if (conflict || !fragmented) return false;
   if (llvm::any_of(bindings, [](const Binding &b) { return !b.variable; })) {
@@ -302,8 +441,13 @@ inline bool fragmentParameterBindings(llvm::Function &function,
       source = derived->getBaseType();
     }
     auto *record = dyn_cast_or_null<DICompositeType>(source);
-    if (!record || (record->getTag() != dwarf::DW_TAG_structure_type &&
-        record->getTag() != dwarf::DW_TAG_class_type)) return false;
+    if (!record) return false;
+    if (record->getTag() != dwarf::DW_TAG_structure_type &&
+        record->getTag() != dwarf::DW_TAG_class_type) {
+      SmallPtrSet<DIType *, 16> active;
+      if (record->getTag() != dwarf::DW_TAG_union_type ||
+          !ebpfos::integerResultSource(record, active)) return false;
+    }
     llvm::sort(parts, [](const Binding *a, const Binding *b) { return a->offset < b->offset; });
     uint64_t end = 0;
     for (const Binding *part : parts) {
