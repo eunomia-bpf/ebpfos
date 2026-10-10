@@ -12440,3 +12440,28 @@ No uncovered eligible or unrecorded run remains. Next actual cutoff is
 P REP at 18:25:06 UTC, followed by SC pointer-storage records. Documented
 extraction/tool holds and active WK/canonical inputs remain. No M2 compiler,
 verifier, whole-image round or guest ran; boot/BusyBox remains untested.
+
+## REP and source-pointer records reconciled — 2026-10-10 18:33 UTC
+
+| Rule / record | Functions newly admitted | Differential test / evidence |
+| --- | --- | --- |
+| Historical REP full-register control | Canonical C-ABI body and whole-image gain remain unestablished | [Analysis/CSVs](data/p-rep-20261009.tar.gz.md): final family comparison matches; earlier widened-count control is discarded for the canonical ABI. Existing narrow-register lesson updated. |
+| Historical SC source-pointer storage | None credited; candidate deferred, product unchanged | [Analysis/CSVs](data/sc-source-pointer-storage-20261009.tar.gz.md): host controls pass but scoped-effect and writer-retention comparisons fail; no differential execution. Existing source-domain lesson updated. |
+
+REP analysis and recovered execution extracts were pushed in `c7a232a0b`;
+index/ABI lesson in `5c49e609`. Another lane retired its raw in the published
+`6586c2fd2` record; M2 reconciled availability in `8bad139f9`.
+SC's archive/audit/publication pages are each one page, with prior technical
+content and complete saved decision documents retained in adjacent CSVs:
+`2dc4c43eb`. Another lane retired those three raw files after that publication,
+recorded in `69cc5e02d`; M2 added every recovered extract link and reconciled
+availability in `d5664bfc6`. M2 observed these files already absent and claims
+no deletion or freed allocation for them.
+
+The completed WK `162136` STATUS/CORE join remains current; switching stays
+frozen. No uncovered eligible or unrecorded run remains at this checkpoint.
+Next actual cutoff: V saved-read-calls at 18:36:56 UTC. Documented extraction
+holds, active WK and canonical inputs remain. This turn ran no compiler,
+verifier, whole-image batch or guest and copied no canonical IR/BTF/images.
+The shared TODO has another lane's uncommitted change; its row was not included
+in this handoff publication.
