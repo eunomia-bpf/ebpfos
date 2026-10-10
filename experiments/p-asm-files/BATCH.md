@@ -5,8 +5,22 @@ Completed WK `073245`: **13,885/20,965 compiled; 2,856 own-body admitted;
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
+[BUG-record probe/CSV](bug-records-20261010.csv) cites
+[`results/p-bug-records-20261010.tar.gz`](../../results/p-bug-records-20261010.tar.gz)
+(expanded run `results/p-bug-records-20261010/`): LLVM 18.1.3, one frozen
+compiler snapshot, only WK's 252 TRAP-failure originals lowered. The candidate
+read configured source layouts and relative ELF records, preserving warning,
+once, argument and taint flags. Canonical configuration/ELF and 382 residual
+sites establish zero applicability; candidate product edits were removed.
+All-120 remains **34 definitions/47 aliases/39 unavailable plus one variant**,
+79 inline bindings, overlay byte-identical with matching L1/BTF `7d066656c`.
+No full-image compile/load, new KVM execution or admission claim. The core
+hubs retain their recorded descriptor/U/V obligations; completed WK `073245`
+has no P-owned admission loss. Raw includes failed setup, controls and patch.
+
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Configured Linux BUG-table interpretation: candidate withheld | **0.** Canonical `CONFIG_BUG` disabled; ELF has no `__bug_table`. All 382 residual TRAP sites in the selected 252 originals lack records | 15 section/constraint controls, 33 refusal controls, 50 report tests. Scoped IR unchanged after removing diagnostic metadata; all-120 overlay byte-identical. No differential execution: no semantic rule retained |
 | Keep the failed MC opcode and prefix flags in residual-site diagnostics, including multi-instruction sites | **0 new admissions.** Host check: 22 originals, 53 residual sites, 35 clearer requirements; six name a later opcode. Core hubs retain their descriptor/U/V blockers; WK pending | Diagnostic change: 33 MC controls and 50 report tests; LLVM IR byte-identical after removing only refusal metadata, successful BPF object byte-identical. No new instruction semantics or KVM execution |
 | Ordinary MOVNTI32/64: exact typed destination, source registers/flags retained; source SFENCE stays separate | **0 original admissions; one newly compiled:** `__memcpy_flushcache` (172 instructions). Load stops before stock checking at missing `boot_cpu_data` BTF (SC). WK delta pending | **1,024 matching KVM pairs**, two widths, unaligned addresses, buffer guards, full inputs and CF/ZF/SF/OF/PF; stock admits family (828 processed instructions), rejects null and eight-byte store beyond a 32-byte map. Eight MC controls, five protected-store/REP methods |
 | Retain MC LOCK prefixes in logical-memory failure diagnostics; classify atomic storage/result obligations with U | **0 new admissions.** All 109 originals have matching locked sites: OR8mi 61, AND8mi 29, XOR8mi 18, XOR8mr one. No P-owned regression in completed WK | 36 MC prefix controls and 50 report tests; source IR unchanged. The unrelated unlocked-XOR candidate was withheld after 1,024 matching KVM pairs and two stock bounds/null rejections |

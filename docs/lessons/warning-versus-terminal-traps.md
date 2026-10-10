@@ -12,6 +12,20 @@ On 2026-10-02 [f28a2289](https://github.com/eunomia-bpf/ebpfos/commit/f28a2289) 
 
 ## Root cause
 
+The configured image must have the records before a BUG-table rule can
+apply. The 2026-10-10 P probe found canonical `kernel.config` has
+`CONFIG_BUG` disabled and its linked ELF has no `__bug_table`. All 382
+residual TRAP sites in WK's 252 first-failure originals therefore had no
+record to interpret. A candidate reader passed 15 host controls for both
+configured layouts, relocated/linked records and malformed inputs, but had
+zero applicability and was removed. [Short analysis/CSV](../../experiments/p-asm-files/BATCH.md),
+raw `results/p-bug-records-20261010.tar.gz` (`canonical-config.log`,
+`canonical-sections.log`, `candidate-sites.csv`, `candidate.patch`).
+Paired source IR after removing only diagnostic metadata and the all-120
+assembly overlay were unchanged; no new admission or KVM execution followed.
+Absence of a record does not establish a recoverable warning or authorize a
+replacement exit: the actual invalid-opcode fault context remains unresolved.
+
 Shared instruction form was treated as complete semantics while kernel exception metadata distinguished recovery, terminal behavior and record construction.
 
 The [August CFG predicate](https://github.com/eunomia-bpf/ebpfos/commit/48a017edf82c83af39e3d943032acc2fc4fe9293) checked instruction reachability under an assumed termination; it did not establish that Linux considered the operation terminal. Inference: a structurally acceptable projected exit could therefore still disagree with the source's warning continuation. The fallback's returning verifier call and nonreturning native emission also described different control flow; a binding record did not prove their equivalence. [Verification/execution distinction](verified-executed-program-divergence.md).

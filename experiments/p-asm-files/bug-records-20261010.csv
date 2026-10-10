@@ -1,0 +1,394 @@
+kind,function,metric,value,evidence
+summary,,selected_originals,252,summary.json; candidate-sites.csv
+summary,,residual_sites,503,summary.json; candidate-sites.csv
+summary,,residual_trap_sites,382,summary.json; candidate-sites.csv
+summary,,trap_sites_with_bug_records,0,summary.json; candidate-sites.csv
+summary,,expected_candidate_applicability,0,summary.json; candidate-sites.csv
+summary,,new_admissions,0,summary.json; candidate-sites.csv
+configuration,,CONFIG_BUG,disabled,canonical-config.log
+configuration,,__bug_table sections,0,canonical-sections.log
+host,,reader controls,15,frozen-host-tests.log; test_asm_bug_table.py
+host,,refusal controls,33,refusal-tests.log
+host,,WK report tests,50,report-tests.log
+paired_ir,0,IR unchanged without refusal metadata,159609342,paired-ir.csv
+paired_ir,0,SHA256,27b2dd0fddb0ebf6f324a442d2beaf951586cb8b84bbd3075a08ad305963ebaa,paired-ir.csv
+paired_ir,1,IR unchanged without refusal metadata,159609342,paired-ir.csv
+paired_ir,1,SHA256,27b2dd0fddb0ebf6f324a442d2beaf951586cb8b84bbd3075a08ad305963ebaa,paired-ir.csv
+original,repair_env_string,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,init_vdso_image,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,topa_insert_table,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,x86_64_start_kernel,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,idt_setup_apic_and_irq_gates,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,idt_install_sysvec,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,extend_brk,residual TRAP sites without records,3,selected.json; candidate-sites.csv
+original,__e820__range_update,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,e820__update_table,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,e820__reallocate_tables,residual TRAP sites without records,3,selected.json; candidate-sites.csv
+original,force_hpet_resume,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,BUG_func,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__apply_relocation,residual TRAP sites without records,6,selected.json; candidate-sites.csv
+original,analyze_patch_site,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,prep_patch_site,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,__text_poke,residual TRAP sites without records,3,selected.json; candidate-sites.csv
+original,alternatives_enable_smp,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,int3_selftest,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,smp_text_poke_batch_add,residual TRAP sites without records,6,selected.json; candidate-sites.csv
+original,__static_call_validate,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,__static_call_update_early,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,mpparse_get_smp_config,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,arch_early_irq_init,residual TRAP sites without records,3,selected.json; candidate-sites.csv
+original,x86_vector_alloc_irqs,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,chip_data_update,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,mp_unregister_ioapic,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,mp_irqdomain_free,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,branch_post_xol_op,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,do_kernel_cp_fault,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,alloc_low_pages,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,early_alloc_pgt_buf,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,poking_init,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,update_cache_mode_entry,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,sync_global_pgds,residual TRAP sites without records,3,selected.json; candidate-sites.csv
+original,__init_extra_mapping,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,iounmap,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__early_set_fixmap,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,pgd_free,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__native_set_fixmap,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,native_set_fixmap,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,pud_free_pmd_page,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,slow_virt_to_phys,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,change_page_attr_set_clr,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__change_page_attr_set_clr,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,cpa_flush_all,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,try_to_free_pmd_page,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,init_cache_modes,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,bpf_arch_poke_desc_update,residual TRAP sites without records,4,selected.json; candidate-sites.csv
+original,__mmdrop,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__cpuhp_state_remove_instance,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,cpuhp_issue_call,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__cpuhp_remove_state_cpuslocked,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,cpuhp_threads_init,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,abort,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,spawn_ksoftirqd,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,allocate_resource,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,ns_capable_common,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__ptrace_link,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__ptrace_unlink,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,task_clear_jobctl_pending,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,task_set_jobctl_pending,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,ptrace_notify,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,wq_calc_pod_cpumask,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,init_pwq,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,mayday_cursor_func,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,workqueue_init_early,residual TRAP sites without records,5,selected.json; candidate-sites.csv
+original,init_cpu_worker_pool,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,wq_cpu_intensive_thresh_init,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,init_pod_type,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,__initstub__kmod_pid__670_877_pid_namespace_sysctl_init4,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,kernel_add_sysfs_param,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,add_sysfs_param,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,srcu_init_notifier_head,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__put_cred,residual TRAP sites without records,3,selected.json; candidate-sites.csv
+original,abort_creds,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,async_init,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,user_namespace_sysctl_init,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,select_fallback_rq,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,sched_init,residual TRAP sites without records,4,selected.json; candidate-sites.csv
+original,__enqueue_entity,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,pick_next_pushable_task,residual TRAP sites without records,5,selected.json; candidate-sites.csv
+original,pick_task_rt,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,dequeue_rt_stack,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,switching_to_idle,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,prio_changed_idle,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,yield_task_stop,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,switching_to_stop,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,prio_changed_stop,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,try_to_take_rt_mutex,residual TRAP sites without records,3,selected.json; candidate-sites.csv
+original,task_blocks_on_rt_mutex,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,remove_waiter,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,rt_mutex_adjust_prio_chain,residual TRAP sites without records,6,selected.json; candidate-sites.csv
+original,irq_move_masked_irq,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,cblist_init_generic,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,dma_unmap_sg_attrs,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,dma_unmap_phys,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,__dma_map_sg_attrs,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,dma_map_phys,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,dma_alloc_noncontiguous,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__dma_sync_single_for_device,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__dma_sync_single_for_cpu,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,__dma_sync_sg_for_device,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__dma_sync_sg_for_cpu,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,dma_direct_sync_sg_for_device,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,dma_direct_sync_sg_for_cpu,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,dma_direct_unmap_sg,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,dma_direct_get_sgtable,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__swiotlb_tbl_unmap_single,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__swiotlb_sync_single_for_device,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__swiotlb_sync_single_for_cpu,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,nanosleep_copyout,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,tick_offline_cpu,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,tick_setup_device,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,tick_install_broadcast_device,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,tick_device_uses_broadcast,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,futex_init,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,futex_unqueue_pi,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,cpu_stop_init,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,trace_seq_acquire,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,uprobe_buffer_disable,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,irq_work_run_list,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,bpf_patch_insn_single,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__bpf_map_area_alloc,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,fd_array_map_free,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,env_type_is_resolve_sink,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,bpf_ebpfos_effect_fatal_bug,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,uprobes_init,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__filemap_remove_folio,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,filemap_remove_folio,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,mempool_free_bulk,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,mempool_alloc_from_pool,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,writeback_iter,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,pagecache_isize_extended,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,kswapd_run,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,shmem_write_end,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,shmem_tmpfile,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,pcpu_depopulate_chunk,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,pcpu_setup_first_chunk,residual TRAP sites without records,14,selected.json; candidate-sites.csv
+original,pcpu_dump_alloc_info,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,pcpu_embed_first_chunk,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,pcpu_page_first_chunk,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,vmf_insert_pfn_prot,residual TRAP sites without records,4,selected.json; candidate-sites.csv
+original,__pud_alloc,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__pmd_alloc,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,do_remap_pfn_range,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,vm_insert_page,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,mincore_hugetlb,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,change_protection,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,folio_mkclean,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,folio_add_new_anon_rmap,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__vmap_pages_range_noflush,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,free_vm_area,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,free_vmap_block,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__vunmap_range_noflush,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,vmap_range_noflush,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,vm_unmap_ram,residual TRAP sites without records,5,selected.json; candidate-sites.csv
+original,vm_area_add_early,residual TRAP sites without records,3,selected.json; candidate-sites.csv
+original,vm_area_register_early,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,vread_iter,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,pcpu_get_vm_areas,residual TRAP sites without records,4,selected.json; candidate-sites.csv
+original,mm_drop_all_locks,residual TRAP sites without records,3,selected.json; candidate-sites.csv
+original,relocate_vma_down,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,memblock_insert_region,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,memblock_double_array,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,memblock_merge_regions,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__kmem_cache_shutdown,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__kmem_cache_shrink,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,do_kmem_cache_create,residual TRAP sites without records,3,selected.json; candidate-sites.csv
+original,sparse_init_early_section,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,early_iounmap,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,finish_open,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,dentry_open,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,pipe_double_lock,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,may_delete_dentry,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,__page_get_link,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,d_mark_tmpfile,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,d_instantiate,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,d_splice_alias_ops,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__d_move,residual TRAP sites without records,3,selected.json; candidate-sites.csv
+original,d_instantiate_new,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,clear_inode,residual TRAP sites without records,4,selected.json; candidate-sites.csv
+original,register_filesystem,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,copy_mnt_ns,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,seq_path,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,seq_hex_dump,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,seq_escape_mem,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,seq_dentry,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,seq_path_root,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,simple_write_begin,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,simple_transaction_set,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,simple_read_folio,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,simple_write_end,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,inode_wait_for_writeback,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,inode_cgwb_move_to_attached,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,redirty_tail_locked,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,inode_io_list_move_locked,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,inode_sync_complete,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,queue_io,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,inode_sleep_on_writeback,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,propagate_mount_unlock,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,proc_get_inode,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,proc_pid_cmdline_read,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,sysctl_head_grab,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,kernfs_node_dentry,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,kernfs_get_inode,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,ramfs_tmpfile,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,tracefs_create_file,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,lockref_mark_dead,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,sg_last,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,sg_init_one,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,sg_alloc_append_table_from_pages,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,extract_iter_to_sg,residual TRAP sites without records,6,selected.json; candidate-sites.csv
+original,iov_iter_xarray,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,iov_iter_revert,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,first_iovec_segment,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,iov_iter_get_pages2,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,iov_iter_folio_queue,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,iov_iter_discard,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,memweight,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__kfifo_dma_out_prepare_r,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,setup_sgl_buf,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__kfifo_dma_in_prepare_r,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,once_deferred,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__devm_ioremap_resource,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,acpi_os_delete_semaphore,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,acpi_os_initialize1,residual TRAP sites without records,3,selected.json; candidate-sites.csv
+original,acpi_processor_set_per_cpu,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,acpi_ec_unmask_events,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,acpi_ec_mask_events,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,__initstub__kmod_n_null__317_44_n_null_init6,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,con_shutdown,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,uart_register_driver,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,serial_do_unlink,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,remove_nodes,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,add_dr,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,attribute_container_add_attrs,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,anon_transport_class_unregister,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,cpufreq_notify_transition,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,cpufreq_core_init,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,amd_pstate_register_driver,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,mas_wr_store_entry,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,mas_update_gap,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,cp_data_write,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,mas_wmb_replace,residual TRAP sites without records,3,selected.json; candidate-sites.csv
+original,mas_store_prealloc,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,mas_store,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,plist_requeue,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,radix_tree_tag_set,residual TRAP sites without records,2,selected.json; candidate-sites.csv
+original,radix_tree_insert,residual TRAP sites without records,5,selected.json; candidate-sites.csv
+original,radix_tree_extend,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,seq_buf_path,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+original,strlcat,residual TRAP sites without records,1,selected.json; candidate-sites.csv
+assembly_body,copy_mc_enhanced_fast_string,unavailable,0,all-120.json
+assembly_body,__switch_to_asm,unavailable,0,all-120.json
+assembly_body,blake2s_compress_avx512,lifted,1,all-120.json
+assembly_body,blake2s_compress_ssse3,lifted,1,all-120.json
+assembly_body,asm_load_gs_index,unavailable,0,all-120.json
+assembly_body,ibt_selftest,unavailable,0,all-120.json
+assembly_body,int3_selftest_asm,unavailable,0,all-120.json
+assembly_body,copy_to_nontemporal,lifted,1,all-120.json
+assembly_body,csum_partial_copy_generic,lifted,1,all-120.json
+assembly_body,asm_acpi_mp_play_dead,unavailable,0,all-120.json
+assembly_body,rdmsr_safe_regs,lifted,1,all-120.json
+assembly_body,wrmsr_safe_regs,lifted,1,all-120.json
+assembly_body,__memcpy,lifted,1,all-120.json
+assembly_body,__pi_startup_64_load_idt,unavailable,0,all-120.json
+assembly_body,copy_page,lifted,1,all-120.json
+assembly_body,sha256_ni_finup2x,unavailable,0,all-120.json
+assembly_body,sha256_ni_transform,lifted,1,all-120.json
+assembly_body,sha256_transform_avx,lifted,1,all-120.json
+assembly_body,sha256_transform_rorx,lifted,1,all-120.json
+assembly_body,sha256_transform_ssse3,lifted,1,all-120.json
+assembly_body,write_ibpb,unavailable,0,all-120.json
+assembly_body,__WARN_trap,unavailable,0,all-120.json
+assembly_body,__clear_pages_unrolled,lifted,1,all-120.json
+assembly_body,__fentry__,lifted,1,all-120.json
+assembly_body,__get_user_1,unavailable,0,all-120.json
+assembly_body,__get_user_2,unavailable,0,all-120.json
+assembly_body,__get_user_4,unavailable,0,all-120.json
+assembly_body,__get_user_8,unavailable,0,all-120.json
+assembly_body,__get_user_nocheck_1,unavailable,0,all-120.json
+assembly_body,__get_user_nocheck_2,unavailable,0,all-120.json
+assembly_body,__get_user_nocheck_4,unavailable,0,all-120.json
+assembly_body,__get_user_nocheck_8,unavailable,0,all-120.json
+assembly_body,__memmove,lifted,1,all-120.json
+assembly_body,__memset,lifted,1,all-120.json
+assembly_body,__pi___startup_64,unavailable,0,all-120.json
+assembly_body,__pi_memcpy,lifted,1,all-120.json
+assembly_body,__pi_memset,lifted,1,all-120.json
+assembly_body,__pi_startup_64_setup_gdt_idt,unavailable,0,all-120.json
+assembly_body,__put_user_1,unavailable,0,all-120.json
+assembly_body,__put_user_2,unavailable,0,all-120.json
+assembly_body,__put_user_4,unavailable,0,all-120.json
+assembly_body,__put_user_8,unavailable,0,all-120.json
+assembly_body,__put_user_nocheck_1,unavailable,0,all-120.json
+assembly_body,__put_user_nocheck_2,unavailable,0,all-120.json
+assembly_body,__put_user_nocheck_4,unavailable,0,all-120.json
+assembly_body,__put_user_nocheck_8,unavailable,0,all-120.json
+assembly_body,__static_call_return,lifted,1,all-120.json
+assembly_body,__sw_hweight32,lifted,1,all-120.json
+assembly_body,__sw_hweight64,lifted,1,all-120.json
+assembly_body,arch_bpf_timed_may_goto,unavailable,0,all-120.json
+assembly_body,clear_bhb_loop,unavailable,0,all-120.json
+assembly_body,compat_sys_epoll_pwait,assembly alias,0,all-120.json
+assembly_body,compat_sys_epoll_pwait2,assembly alias,0,all-120.json
+assembly_body,compat_sys_fadvise64_64,assembly alias,0,all-120.json
+assembly_body,compat_sys_fanotify_mark,assembly alias,0,all-120.json
+assembly_body,compat_sys_get_robust_list,assembly alias,0,all-120.json
+assembly_body,compat_sys_getitimer,assembly alias,0,all-120.json
+assembly_body,compat_sys_getsockopt,assembly alias,0,all-120.json
+assembly_body,compat_sys_io_pgetevents,assembly alias,0,all-120.json
+assembly_body,compat_sys_io_pgetevents_time64,assembly alias,0,all-120.json
+assembly_body,compat_sys_io_setup,assembly alias,0,all-120.json
+assembly_body,compat_sys_io_submit,assembly alias,0,all-120.json
+assembly_body,compat_sys_ipc,assembly alias,0,all-120.json
+assembly_body,compat_sys_kexec_load,assembly alias,0,all-120.json
+assembly_body,compat_sys_keyctl,assembly alias,0,all-120.json
+assembly_body,compat_sys_mq_getsetattr,assembly alias,0,all-120.json
+assembly_body,compat_sys_mq_notify,assembly alias,0,all-120.json
+assembly_body,compat_sys_mq_open,assembly alias,0,all-120.json
+assembly_body,compat_sys_msgctl,assembly alias,0,all-120.json
+assembly_body,compat_sys_msgrcv,assembly alias,0,all-120.json
+assembly_body,compat_sys_msgsnd,assembly alias,0,all-120.json
+assembly_body,compat_sys_old_msgctl,assembly alias,0,all-120.json
+assembly_body,compat_sys_old_semctl,assembly alias,0,all-120.json
+assembly_body,compat_sys_old_shmctl,assembly alias,0,all-120.json
+assembly_body,compat_sys_open_by_handle_at,assembly alias,0,all-120.json
+assembly_body,compat_sys_ppoll_time32,assembly alias,0,all-120.json
+assembly_body,compat_sys_process_vm_readv,assembly alias,0,all-120.json
+assembly_body,compat_sys_process_vm_writev,assembly alias,0,all-120.json
+assembly_body,compat_sys_pselect6_time32,assembly alias,0,all-120.json
+assembly_body,compat_sys_recv,assembly alias,0,all-120.json
+assembly_body,compat_sys_recvfrom,assembly alias,0,all-120.json
+assembly_body,compat_sys_recvmmsg_time32,assembly alias,0,all-120.json
+assembly_body,compat_sys_recvmmsg_time64,assembly alias,0,all-120.json
+assembly_body,compat_sys_recvmsg,assembly alias,0,all-120.json
+assembly_body,compat_sys_rt_sigtimedwait_time32,assembly alias,0,all-120.json
+assembly_body,compat_sys_s390_ipc,assembly alias,0,all-120.json
+assembly_body,compat_sys_semctl,assembly alias,0,all-120.json
+assembly_body,compat_sys_sendmmsg,assembly alias,0,all-120.json
+assembly_body,compat_sys_sendmsg,assembly alias,0,all-120.json
+assembly_body,compat_sys_set_robust_list,assembly alias,0,all-120.json
+assembly_body,compat_sys_setitimer,assembly alias,0,all-120.json
+assembly_body,compat_sys_setsockopt,assembly alias,0,all-120.json
+assembly_body,compat_sys_shmat,assembly alias,0,all-120.json
+assembly_body,compat_sys_shmctl,assembly alias,0,all-120.json
+assembly_body,compat_sys_signalfd,assembly alias,0,all-120.json
+assembly_body,compat_sys_signalfd4,assembly alias,0,all-120.json
+assembly_body,compat_sys_socketcall,assembly alias,0,all-120.json
+assembly_body,compat_sys_timer_create,assembly alias,0,all-120.json
+assembly_body,copy_page_regs,lifted,1,all-120.json
+assembly_body,ftrace_caller,unavailable,0,all-120.json
+assembly_body,ftrace_regs_caller,unavailable,0,all-120.json
+assembly_body,ftrace_stub,lifted,1,all-120.json
+assembly_body,ftrace_stub_direct_tramp,unavailable,0,all-120.json
+assembly_body,ftrace_stub_graph,lifted,1,all-120.json
+assembly_body,int3_selftest_callee,lifted,1,all-120.json
+assembly_body,memcpy,lifted,1,all-120.json
+assembly_body,memcpy_orig,lifted,1,all-120.json
+assembly_body,memmove,lifted,1,all-120.json
+assembly_body,memset,lifted,1,all-120.json
+assembly_body,memset_orig,lifted,1,all-120.json
+assembly_body,native_save_fl,unavailable,0,all-120.json
+assembly_body,nop_func,lifted,1,all-120.json
+assembly_body,preempt_schedule_notrace_thunk,lifted,1,all-120.json
+assembly_body,preempt_schedule_thunk,lifted,1,all-120.json
+assembly_body,rep_movs_alternative,unavailable,0,all-120.json
+assembly_body,rep_stos_alternative,lifted,1,all-120.json
+assembly_body,sev_verify_cbit,unavailable,0,all-120.json
+assembly_body,this_cpu_cmpxchg16b_emu,unavailable,0,all-120.json
+assembly_body,verify_cpu,unavailable,0,all-120.json
+assembly_body,warn_thunk_thunk,unavailable,0,all-120.json
+WK,,run,073245,experiments/wk-whole-kernel/STATUS.md; completed 073245
+WK,,compiled,13885,experiments/wk-whole-kernel/STATUS.md; completed 073245
+WK,,admitted,2856,experiments/wk-whole-kernel/STATUS.md; completed 073245
+WK,,closure_complete,2650,experiments/wk-whole-kernel/STATUS.md; completed 073245
+WK,,P_owned_admission_losses,0,experiments/wk-whole-kernel/STATUS.md; completed 073245
+all_120,,overlay byte-identical,1,prior p-mc-refusals all-120.bc; current all-120.bc
