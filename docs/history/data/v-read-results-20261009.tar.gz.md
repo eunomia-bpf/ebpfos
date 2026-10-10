@@ -1,56 +1,36 @@
-# v-read-results-20261009.tar.gz
+# Returned source read views: historical evidence
 
-Recorded 2026-10-10 from `results/v-read-results-20261009.tar.gz`. Run date 2026-10-09 (name); lane V; stored allocation 15,765,504 bytes.
+Raw: `results/v-read-results-20261009.tar.gz`. Original CSV pages: [v-read-results-20261009.tar.gz.001.csv](v-read-results-20261009.tar.gz.001.csv), [v-read-results-20261009.tar.gz.002.csv](v-read-results-20261009.tar.gz.002.csv), [v-read-results-20261009.tar.gz.003.csv](v-read-results-20261009.tar.gz.003.csv), [v-read-results-20261009.tar.gz.004.csv](v-read-results-20261009.tar.gz.004.csv).
+[Named table extract](v-read-results-20261009.tar.gz.schema.csv) preserves every original schema line,
+source-defined fields and the previous analysis's technical observations.
+[Lane round history](../2026-10-10-v-verifier-rounds.md) retains the sequence.
+This review ran no compiler, verifier or guest.
 
-The existing committed analysis describes the experiment and its inputs:
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Returned source read views | Not measured; no rule admission credit | Separate saved native/eBPF KVM boots for `v_read_incoming_view`: 4,096 pairs, zero differences; six-word observations also report zero differences. |
 
-From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
+The baseline verifier rejects invalid caller arguments into the member-view function. Caller-fact, module-order and extraction regressions remain diagnostics. Compiler base `8b49eaef` plus this rule uses other stages frozen from WK `091650`. The execution image is the separately identified historical #108 image, not a current stock-image result. Core execution and WK admission increase remain unmeasured.
+Commands, source/plugin/compiler identities, verifier logs and failed attempts
+remain in the original CSV pages. These are historical observations for the
+recorded inputs, not a new whole-image result or BusyBox execution. Host
+compiler counts and artifact classifications remain diagnostics. Repeated
+selected log lines retain occurrence counts and first/last coordinates, not
+the ordering of repetitions; no missing execution is inferred.
 
-> Returned-read-view raw: `results/v-read-results-20261009.tar.gz` (whole-image
-> LLVM checks, core compiler comparisons, caller-fact/module-order/extraction
-> regressions, separate KVM boots and stock logs, exact source/binary snapshots).
-> Compiler base `8b49eaef` plus this rule; other stages frozen from WK `091650`.
-> Core execution and WK admission increase remain unmeasured; canonical files are
-> referenced only. The KVM execution image is the separately identified #108 image.
+## Table schema recovery
 
-Recorded command/input/tool observations:
+Both saved tables match the historical source bytes: `e3a8a9736` ownership
+rules distinguish owner/pointer/count declarations from `zero owner field`;
+`1f8543dc9` expected-ID fixture pairs operation with decimal fixture-image
+BTF-function ID. [Consuming source evidence](v-global-address-words-20261009.tar.gz.schema.csv)
+defines these fields. Fixture IDs belong to the historical fixture image;
+they are not discovery results for the run's guest or today's image. The
+removed migration route is not restored.
 
-- `v-read-results-20261009/address-regression/returned-described.log`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
-- `v-read-results-20261009/address-regression/returned-described.log`: !19 = !{!"Ubuntu clang version 18.1.3 (1ubuntu1)"}
-- `v-read-results-20261009/address-regression/returned-extracted-identity-ir.log`: !5 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
+## Retention
 
-Observed results (source statements, including failed attempts):
-
-- `v-read-results-20261009/whole-after-pack.log`: pointer_result_abi tracefs_failed_creating
-- `v-read-results-20261009/address-regression.log`: {"positive_cases": 20, "excluded_cases": 37, "read_address_argument_type_checks": true, "idempotent": true, "pointer_result_and_source_prototype_retained": true, "prepared_reader_slot_retained_and_body_rechecked": true, "ignored_forwarding_propagates_in_either_module_order_and_rechecks_bodies": true, "read_forwarding_declarations_retained_and_changed_bodies_rechecked": true, "extracted_logical_abi_preserved": true, "linker_refuses_pointer_record_mismatch": true, "callback_table_source_prototype_preserved": true, "unused_argument_linker_refuses_pointer_record_mismatch": true, "unused_call_preserves_operand_effects": true, "returned_v
-- `v-read-results-20261009/whole-after-pack.log`: pointer_result_abi unpack_to_rootfs
-- `v-read-results-20261009/whole-after-pack.log`: pointer_result_abi find_link
-- `v-read-results-20261009/whole-after-pack.log`: pointer_result_abi get_gate_vma
-- `v-read-results-20261009.tar.gz:artifact-counts`: member_bytes=44356639
-- `v-read-results-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=13
-- `v-read-results-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=26
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 1,544 regular files and read 490 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- v-read-results-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-read-results-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [v-read-results-20261009.tar.gz.001.csv](v-read-results-20261009.tar.gz.001.csv), [v-read-results-20261009.tar.gz.002.csv](v-read-results-20261009.tar.gz.002.csv), [v-read-results-20261009.tar.gz.003.csv](v-read-results-20261009.tar.gz.003.csv), [v-read-results-20261009.tar.gz.004.csv](v-read-results-20261009.tar.gz.004.csv).
+Both table-schema holds are resolved. Raw remains until this analysis and
+every linked CSV page are pushed, and the archive is older than a day.
+Earlier positional observations are kept; the supplemental extract records
+their meaning without rerunning the input.

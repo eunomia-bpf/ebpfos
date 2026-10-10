@@ -1,0 +1,169 @@
+member,line_in_preview,record,key,value
+docs/history/data/v-scalar-read-20261009.tar.gz.md,1,prior_analysis,text,# v-scalar-read-20261009.tar.gz
+docs/history/data/v-scalar-read-20261009.tar.gz.md,2,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,3,prior_analysis,text,"Recorded 2026-10-10 from `results/v-scalar-read-20261009.tar.gz`. Run date 2026-10-09 (name); lane V; stored allocation 16,162,816 bytes."
+docs/history/data/v-scalar-read-20261009.tar.gz.md,4,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,5,prior_analysis,text,The existing committed analysis describes the experiment and its inputs:
+docs/history/data/v-scalar-read-20261009.tar.gz.md,6,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,7,prior_analysis,text,From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
+docs/history/data/v-scalar-read-20261009.tar.gz.md,8,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,9,prior_analysis,text,"> Scalar-read raw: `results/v-scalar-read-20261009.tar.gz` (`whole-type-counts.json`,"
+docs/history/data/v-scalar-read-20261009.tar.gz.md,10,prior_analysis,text,"> `core-observations.json`, `records-complete/`, `chains/`, `writers/`,"
+docs/history/data/v-scalar-read-20261009.tar.gz.md,11,prior_analysis,text,"> `differential-final/`, `observations.json`, baseline logs and compiler snapshots)."
+docs/history/data/v-scalar-read-20261009.tar.gz.md,12,prior_analysis,text,> The baseline load fails native record matching before the root is checked;
+docs/history/data/v-scalar-read-20261009.tar.gz.md,13,prior_analysis,text,> its eBPF execution has zero cases. The first after-run passed verification but
+docs/history/data/v-scalar-read-20261009.tar.gz.md,14,prior_analysis,text,> failed the harness's source-name match. Core execution and WK delta are unmeasured.
+docs/history/data/v-scalar-read-20261009.tar.gz.md,15,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,16,prior_analysis,text,Recorded command/input/tool observations:
+docs/history/data/v-scalar-read-20261009.tar.gz.md,17,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,18,prior_analysis,text,"- `v-scalar-read-20261009/chains/chains-ir.log`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !33, splitDebugInlining: false, nameTableKind: None)"
+docs/history/data/v-scalar-read-20261009.tar.gz.md,19,prior_analysis,text,"- `v-scalar-read-20261009/chains/chains-ir.log`: !67 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+docs/history/data/v-scalar-read-20261009.tar.gz.md,20,prior_analysis,text,"- `v-scalar-read-20261009/chains/linked-ir.log`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !33, splitDebugInlining: false, nameTableKind: None)"
+docs/history/data/v-scalar-read-20261009.tar.gz.md,21,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,22,prior_analysis,text,"Observed results (source statements, including failed attempts):"
+docs/history/data/v-scalar-read-20261009.tar.gz.md,23,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,24,prior_analysis,text,- `v-scalar-read-20261009/baseline/bpf-kvm.log`: libbpf: prog '__v_scalar_driver': BPF program load failed: -ENOENT
+docs/history/data/v-scalar-read-20261009.tar.gz.md,25,prior_analysis,text,- `v-scalar-read-20261009/baseline/bpf-kvm.log`: libbpf: prog '__v_scalar_driver': failed to load: -ENOENT
+docs/history/data/v-scalar-read-20261009.tar.gz.md,26,prior_analysis,text,- `v-scalar-read-20261009/baseline/bpf-kvm.log`: libbpf: failed to load object '/program.o'
+docs/history/data/v-scalar-read-20261009.tar.gz.md,27,prior_analysis,text,- `v-scalar-read-20261009.tar.gz:artifact-counts`: member_bytes=45264847
+docs/history/data/v-scalar-read-20261009.tar.gz.md,28,prior_analysis,text,- `v-scalar-read-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=22
+docs/history/data/v-scalar-read-20261009.tar.gz.md,29,prior_analysis,text,- `v-scalar-read-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=26
+docs/history/data/v-scalar-read-20261009.tar.gz.md,30,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,31,prior_analysis,text,"The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle."
+docs/history/data/v-scalar-read-20261009.tar.gz.md,32,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,33,prior_analysis,text,"Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence."
+docs/history/data/v-scalar-read-20261009.tar.gz.md,34,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,35,prior_analysis,text,"Inspection listed 1,168 regular files and read 169 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+docs/history/data/v-scalar-read-20261009.tar.gz.md,36,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,37,prior_analysis,text,Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+docs/history/data/v-scalar-read-20261009.tar.gz.md,38,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,39,prior_analysis,text,"Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied."
+docs/history/data/v-scalar-read-20261009.tar.gz.md,40,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,41,prior_analysis,text,Key-data format revision: 2.
+docs/history/data/v-scalar-read-20261009.tar.gz.md,42,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,43,prior_analysis,text,Reader inspection version: 9.
+docs/history/data/v-scalar-read-20261009.tar.gz.md,44,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,45,prior_analysis,text,Table format revision: 2.
+docs/history/data/v-scalar-read-20261009.tar.gz.md,46,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,47,prior_analysis,text,Extraction limitations (current raw availability is recorded in the inventory):
+docs/history/data/v-scalar-read-20261009.tar.gz.md,48,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,49,prior_analysis,text,"- v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review"
+docs/history/data/v-scalar-read-20261009.tar.gz.md,50,prior_analysis,text,"- v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review"
+docs/history/data/v-scalar-read-20261009.tar.gz.md,51,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,52,prior_analysis,text,"This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here."
+docs/history/data/v-scalar-read-20261009.tar.gz.md,53,prior_analysis,text,
+docs/history/data/v-scalar-read-20261009.tar.gz.md,54,prior_analysis,text,"CSV extracts: [v-scalar-read-20261009.tar.gz.001.csv](v-scalar-read-20261009.tar.gz.001.csv), [v-scalar-read-20261009.tar.gz.002.csv](v-scalar-read-20261009.tar.gz.002.csv), [v-scalar-read-20261009.tar.gz.003.csv](v-scalar-read-20261009.tar.gz.003.csv)."
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,source_schema,exact_table_source,e3a8a9736:tools/componentizer/migrate/rules.tsv
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,source_schema,consumer_evidence,docs/history/data/v-global-address-words-20261009.tar.gz.schema.csv
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,1,original,text,"# Owned array cardinality is a semantic ownership fact, not encoded in BTF."
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,2,original,text,# owner_type pointer_field scalar_count_field
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,3,original,text,pipe_inode_info bufs ring_size
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,3,source_defined,record_kind,owned_array_cardinality
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,3,source_defined,owner_type,pipe_inode_info
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,3,source_defined,pointer_field,bufs
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,3,source_defined,scalar_count_field,ring_size
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,4,original,text,"# BTF calls private an integer, but pipe_buf_operations can use it as an"
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,5,original,text,# opaque pointer. Only the zero-valued anonymous-buffer case is portable.
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,6,original,text,zero pipe_buffer private
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,6,source_defined,record_kind,zero_only
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,6,source_defined,owner_type,pipe_buffer
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,6,source_defined,field,private
+v-scalar-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,6,source_defined,generator_field_kind,GM_ZERO
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,source_schema,exact_table_source,1f8543dc9:tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,source_schema,consumer_evidence,docs/history/data/v-global-address-words-20261009.tar.gz.schema.csv
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,original,text,xadd64	29746
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,source_defined,operation,xadd64
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,source_defined,fixture_image_btf_function_id_decimal,29746
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,original,text,atomic64	29723
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,source_defined,operation,atomic64
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,source_defined,fixture_image_btf_function_id_decimal,29723
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,original,text,atomic32	29722
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,source_defined,operation,atomic32
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,source_defined,fixture_image_btf_function_id_decimal,29722
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,original,text,bit64	29724
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,source_defined,operation,bit64
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,source_defined,fixture_image_btf_function_id_decimal,29724
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,original,text,compiler_barrier	29730
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,source_defined,operation,compiler_barrier
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,source_defined,fixture_image_btf_function_id_decimal,29730
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,original,text,tzcnt64	29745
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,source_defined,operation,tzcnt64
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,source_defined,fixture_image_btf_function_id_decimal,29745
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,original,text,load32	29734
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,source_defined,operation,load32
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,source_defined,fixture_image_btf_function_id_decimal,29734
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,original,text,current_task	29732
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,source_defined,operation,current_task
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,source_defined,fixture_image_btf_function_id_decimal,29732
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,original,text,cmp_mask	29729
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,source_defined,operation,cmp_mask
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,source_defined,fixture_image_btf_function_id_decimal,29729
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,original,text,pushf64	29738
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,source_defined,operation,pushf64
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,source_defined,fixture_image_btf_function_id_decimal,29738
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,original,text,cli_save	29727
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,source_defined,operation,cli_save
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,source_defined,fixture_image_btf_function_id_decimal,29727
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,original,text,popf64_restore	29735
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,source_defined,operation,popf64_restore
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,source_defined,fixture_image_btf_function_id_decimal,29735
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,original,text,read_cr3	29743
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,source_defined,operation,read_cr3
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,source_defined,fixture_image_btf_function_id_decimal,29743
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,original,text,read_cr0	29741
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,source_defined,operation,read_cr0
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,source_defined,fixture_image_btf_function_id_decimal,29741
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,original,text,read_cr2	29742
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,source_defined,operation,read_cr2
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,source_defined,fixture_image_btf_function_id_decimal,29742
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,original,text,read_cr4	29744
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,source_defined,operation,read_cr4
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,source_defined,fixture_image_btf_function_id_decimal,29744
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,original,text,rdtsc	29739
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,source_defined,operation,rdtsc
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,source_defined,fixture_image_btf_function_id_decimal,29739
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,original,text,rdtscp	29740
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,source_defined,operation,rdtscp
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,source_defined,fixture_image_btf_function_id_decimal,29740
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,original,text,cpuid	29731
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,source_defined,operation,cpuid
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,source_defined,fixture_image_btf_function_id_decimal,29731
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,original,text,clflush	29725
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,source_defined,operation,clflush
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,source_defined,fixture_image_btf_function_id_decimal,29725
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,original,text,clflushopt	29726
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,source_defined,operation,clflushopt
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,source_defined,fixture_image_btf_function_id_decimal,29726
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,original,text,clwb	29728
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,source_defined,operation,clwb
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,source_defined,fixture_image_btf_function_id_decimal,29728
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,original,text,prefetcht0	29736
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,source_defined,operation,prefetcht0
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,source_defined,fixture_image_btf_function_id_decimal,29736
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,original,text,prefetchw	29737
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,source_defined,operation,prefetchw
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,source_defined,fixture_image_btf_function_id_decimal,29737
+v-scalar-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,source_defined,scope,historical fixture only; not this run or current image ID discovery
