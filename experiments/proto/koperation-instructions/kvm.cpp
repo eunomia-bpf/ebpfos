@@ -18,7 +18,7 @@ static void emit(unsigned char *memory,unsigned address,std::initializer_list<un
   printf("EMIT address=0x%x bytes=",address);for(auto byte:bytes)printf("%02x",byte);puts("");
 }
 int main(int argc,char **argv) {
-  if(argc!=2)return 2;
+  if(argc!=2 && argc!=3)return 2;
   int kvm=open("/dev/kvm",O_RDWR);checked(kvm>=0,"open kvm");
   int version=ioctl(kvm,KVM_GET_API_VERSION,0);printf("KVM_API=%d\n",version);checked(version==12,"KVM API");
   int vm=ioctl(kvm,KVM_CREATE_VM,0);checked(vm>=0,"create VM");
@@ -35,6 +35,13 @@ int main(int argc,char **argv) {
   emit(mem,0x40200,{0x9c,0x58,0xfa,0x50,0x9d,0xc3});
   emit(mem,0x40300,{0x89,0xf9,0x0f,0x32,0x48,0xc1,0xe2,0x20,0x48,0x09,0xd0,0xc3});
   emit(mem,0x40400,{0x65,0x48,0x8b,0x04,0x25,0,0,0,0,0xc3});
+  if(argc==3) {
+    std::ifstream input(argv[2],std::ios::binary);
+    std::vector<char> compiled((std::istreambuf_iterator<char>(input)),{});
+    checked(!compiled.empty()&&compiled.size()<0x10000,"compiled boot input");
+    memcpy(mem+0x50000,compiled.data(),compiled.size());
+    printf("BOOT_IMAGE bytes=%zu address=0x50000\n",compiled.size());
+  }
   int cpu=ioctl(vm,KVM_CREATE_VCPU,0);checked(cpu>=0,"create CPU");
   kvm_sregs s={};checked(!ioctl(cpu,KVM_GET_SREGS,&s),"get registers");
   s.cr0=0x80000011;s.cr3=0x1000;s.cr4=0x20;s.efer=0x500;
