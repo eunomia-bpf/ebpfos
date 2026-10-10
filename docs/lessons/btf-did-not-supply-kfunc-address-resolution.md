@@ -1,6 +1,6 @@
 # BTF did not supply the kfunc's executable address
 
-The tiny diagnostic kernel enabled BPF, JIT and BTF but omitted the symbol lookup needed to turn a kfunc's BTF identity into its callable address. Finding a valid function type is separate from locating executable code. The historical fix enabled the existing kernel symbol facility rather than changing verifier semantics. [August 29 configuration repair](https://github.com/eunomia-bpf/ebpfos/commit/bac33d725d86d069fc33c5337675967e08f198ff).
+The tiny diagnostic build requested BPF, JIT and BTF but did not explicitly request the symbol lookup needed to turn a kfunc's BTF identity into its callable address. Finding a valid function type is separate from locating executable code. The historical fix enabled the existing kernel symbol facility rather than changing verifier semantics. [August 29 configuration repair](https://github.com/eunomia-bpf/ebpfos/commit/bac33d725d86d069fc33c5337675967e08f198ff).
 
 ## What happened
 
@@ -12,7 +12,7 @@ This pinned kernel also had project-specific component/KOperation checks, so it 
 
 ## Root cause
 
-A configuration small enough to boot and emit BTF did not include every service consumed by the admission/linking path. BTF supplied names/types; the executable-address resolver was a separate configured facility. This differs from [stale numeric descriptors](descriptor-id-drift.md): even the right identity needs a resolvable implementation. [Configuration change](https://github.com/eunomia-bpf/ebpfos/commit/bac33d725d86d069fc33c5337675967e08f198ff), [disabled lookup implementation](https://github.com/eunomia-bpf/ebpfos-linux/blob/9af1b8ebf9876f9d275c4b2b590e20ef597de49b/include/linux/kallsyms.h).
+Requesting BTF and JIT facilities did not exhaust the configuration dependencies consumed by the admission/linking path. BTF supplied names/types; the executable-address resolver was a separate configured facility. This differs from [stale numeric descriptors](descriptor-id-drift.md): even the right identity needs a resolvable implementation. [Configuration change](https://github.com/eunomia-bpf/ebpfos/commit/bac33d725d86d069fc33c5337675967e08f198ff), [disabled lookup implementation](https://github.com/eunomia-bpf/ebpfos-linux/blob/9af1b8ebf9876f9d275c4b2b590e20ef597de49b/include/linux/kallsyms.h).
 
 ## Options and trade-offs
 
