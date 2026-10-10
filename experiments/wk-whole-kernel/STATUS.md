@@ -18,7 +18,10 @@ Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own
 | loop_bound: infinite loop detected at insn # | 187 | U |
 | pointer_provenance: # invalid mem access 'mem_or_null' | 165 | V |
 | verifier stopped at memory store without diagnostic | 148 | U |
+| codegen: unimplemented opcode | 106 | U |
 
-Open: missing bodies/bindings and open edges block closure coverage. Full diagnostics, examples and named-callee rankings: `results/wk-20261009T212020Z/summary.json.gz`. All-eBPF execution and whole-image single-rule timing remain unmeasured. Current cache population: `wk-20261010T001808Z`; WK is the sole full-run owner.
+Missing callees ranked by compiled functions blocked (overlapping sets): `sized_strscpy` 8941 (P); `__ebpfos_bound_apic_call_read` 8923 (unavailable body/binding, SC); `copy_from_kernel_nofault` 8923 (P); `_prb_read_valid` 8920 (P); `ktime_get_with_offset` 8918 (SC).
+
+Open: missing bodies/bindings and open edges block closure coverage. Full diagnostics, examples and named-callee rankings: `results/wk-20261009T212020Z/summary.json.gz`. All-eBPF execution and whole-image single-rule timing remain unmeasured. P9 cache: 63 tests pass; population `wk-20261010T001808Z` is active. Single-pass timing follows automatically. Two-function KVM control: cold 1.864s, warm 0.009s (bounded control). WK is the sole full-run owner.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-wk-whole-kernel-rounds.md#status).
