@@ -1,0 +1,9 @@
+raw,entry,max_visits,remainder_placement,rc,processed,limit,max_states_per_insn,total_states,peak_states,mark_read,translated_slots,jit_bytes,entry_jit_bytes
+results/proto-bpf-loop-four-remainder-placement-20261010,q36_guard_inline,36,first,-7,1000001,1000000,53,29088,1208,0,,,
+results/proto-bpf-loop-four-remainder-placement-20261010,l36_guard_inline,36,last,0,918727,1000000,50,34150,1481,0,922,5036,1492
+results/proto-bpf-loop-four-next-bounds-20261010,q37_guard_inline,37,first,-7,1000001,1000000,53,29088,1208,0,,,
+results/proto-bpf-loop-four-next-bounds-20261010,q38_guard_inline,38,first,-7,1000001,1000000,53,29088,1208,0,,,
+results/proto-bpf-loop-four-next-bounds-20261010,q39_guard_inline,39,first,-7,1000001,1000000,53,29088,1208,0,,,
+results/proto-bpf-loop-four-next-bounds-20261010,l37_guard_inline,37,last,0,918727,1000000,50,34150,1481,0,922,5036,1492
+results/proto-bpf-loop-four-next-bounds-20261010,l38_guard_inline,38,last,0,918727,1000000,50,34150,1481,0,922,5036,1492
+results/proto-bpf-loop-four-next-bounds-20261010,l39_guard_inline,39,last,0,918727,1000000,50,34150,1481,0,922,5036,1492
