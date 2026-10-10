@@ -47,15 +47,7 @@ JIT sizes, coverage and IR constants, 1,808 bytes. `head` means before,
 [results/proto-paired-odd-placement-20261010/](../../../results/proto-paired-odd-placement-20261010/):
 ~4.4 MiB compressed sources, commands, IR, objects/disassembly, KVM
 serial/archive, full verifier logs, translated BPF, comparisons and audit.
-Originals retained until analysis/CSV push; compressed evidence retained
-afterward. Canonical image/library read in place; no whole-image run.
+Compressed evidence retained; canonical image/library read in place. No whole-image run.
 
-Reproduce from the repository root with a fresh output path:
-
-```sh
-python3 experiments/proto/paired-odd-placement/run.py --out results/proto-paired-odd-placement-NEW
-python3 experiments/proto/paired-odd-placement/extract.py --out results/proto-paired-odd-placement-NEW --csv experiments/proto/paired-odd-placement/results.csv
-```
-
-**Next:** Does a 32-bit paired-loop counter change code size or proof work
-while preserving both 64-bit scalar arguments and recurrence?
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-paired-odd-placement-rounds.md).
+[Cleanup audit](../../../results/docs-cleanup-paired-odd-placement-20261010.tar.gz); [CSV](cleanup-paired-odd-placement.csv).
