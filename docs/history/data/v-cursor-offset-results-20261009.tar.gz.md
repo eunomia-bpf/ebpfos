@@ -1,47 +1,26 @@
-# v-cursor-offset-results-20261009.tar.gz
+# Cursor pointer results: saved offset ABI
 
-Recorded 2026-10-10 from `results/v-cursor-offset-results-20261009.tar.gz`. Run date 2026-10-09 (name); lane V; stored allocation 13,975,552 bytes.
+Raw: `results/v-cursor-offset-results-20261009.tar.gz`. Key data: [v-cursor-offset-results-20261009.tar.gz.001.csv](v-cursor-offset-results-20261009.tar.gz.001.csv).
+The prior analysis's technical details remain in CSV. This condensation uses
+published extracts and runs no compiler, verifier or guest.
 
-The existing committed analysis describes the experiment and its inputs:
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Same-object cursor results use offsets | Unmeasured; no Linux-function/WK credit | Saved final KVM `v_cursor_outputs`: 4096 paired cases, zero differences; first arguments 1–256. |
 
-From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
+## Current result and open problems
 
-> Cursor-result raw: `results/v-cursor-offset-results-20261009.tar.gz`
-> (`core-summary.json`, whole-image LLVM logs, cursor/extraction/linking regressions,
-> `differential-final-after/`, earlier KVM failures, source/compiler snapshots).
-> Compiler base `66db43fe` plus this rule; other stages frozen from WK `091650`.
-> Core execution and WK admission delta are unmeasured. No separate whole-image
-> load loop ran; canonical files are referenced only.
+Compiler base `66db43fe` plus the rule used other frozen WK `091650` stages. The saved baseline failure is “math between map_value pointer and register with unbounded min value is not allowed”; earlier guest failures remain in CSV. Final guest execution uses historical image SHA-256 `7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`, LLVM 18.1.3 and plugin `836a42a9d38dd4cb8982e9f8f90a0d877a65140c0f3a5bb08be2e867f03bb37b`. Saved host regressions retain source stores, loop PHIs, extracted source types, idempotence and return-convention mismatch refusals; read-graph controls remove stale profiles, recheck changed bodies and exclude unknown declarations. Atomic exclusions are LLVM diagnostics only. Whole-image LLVM checks and unchanged CORE compilation are diagnostics. The archive explicitly reports CORE execution false, WK delta unmeasured and no separate whole-image load loop.
 
-Recorded command/input/tool observations:
+Commands, diagnostic failures and recorded identities remain in the extracts.
+Missing identity fields remain unknown. Source inventories and artifact/ELF
+classifications are build diagnostics. Selected identical log repetitions
+retain occurrence counts and first/last source coordinates without their
+full ordering. No saved success token establishes whole-image execution,
+BusyBox, arbitrary interleavings or a semantic proof.
 
-- `v-cursor-offset-results-20261009/current-regression/callee-ir.log`: !5 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
-- `v-cursor-offset-results-20261009/current-regression/caller-ir.log`: !5 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
-- `v-cursor-offset-results-20261009/current-regression/original-ir.log`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !13, splitDebugInlining: false, nameTableKind: None)
+## Retention
 
-Observed results (source statements, including failed attempts):
-
-- `v-cursor-offset-results-20261009/after-pack.log`: pointer_result_abi tracefs_failed_creating
-- `v-cursor-offset-results-20261009/before-pack.log`: pointer_result_abi tracefs_failed_creating
-- `v-cursor-offset-results-20261009/after-__v_scalar_driver-type.log`: {"call_parameters":0,"container_relations":0,"field_accesses":0,"fixed_memory_equalities":0,"forward_enums":0,"global_storage_roots":0,"import_prototypes":0,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_exchanges":0,"pointer_values":0,"prototypes":0,"read_chain_loads":0,"same_object_pointer_differences":1,"unused_pointer_operands":0,"user_address_copies":0}
-- `v-cursor-offset-results-20261009/after-control-prepare.log`: CURSOR_RESULT_CONTRACTS functions=CURSOR_RESULT_ABI v_cursor_outputs argument=0 bytes=17
-- `v-cursor-offset-results-20261009/after-pack.log`: pointer_result_abi unpack_to_rootfs
-- `v-cursor-offset-results-20261009.tar.gz:artifact-counts`: member_bytes=35007087
-- `v-cursor-offset-results-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=25
-- `v-cursor-offset-results-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=10
-
-The extract contains 7,053 observation/field/table rows from 43 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 450 regular files and read 216 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [v-cursor-offset-results-20261009.tar.gz.001.csv](v-cursor-offset-results-20261009.tar.gz.001.csv).
+Raw remains until this analysis and all companion CSVs are pushed and its
+actual archive/member timestamps are older than a day. Its existing
+[INDEX](INDEX.md) entry records the original path and retention status.
