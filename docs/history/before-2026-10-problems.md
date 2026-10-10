@@ -250,7 +250,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-09:** [A struct-only storage analysis missed pointer-array slots](../lessons/nested-pointer-array-analysis-gap.md) — Nested slot traversal repaired; exported dynamic table authority remained **open**.
 - **09-09:** [QEMU exit status was confused with the guest outcome](../lessons/qemu-exit-ignored-after-success-markers.md) — Runner repaired; real full compiled-workload completion remains **open**.
 - **09-09:** [A shadowed local variable stopped slab image generation](../lessons/generator-variable-shadowing.md) — Historical local defect repaired; exact historical variable diagnosis remains **open**.
-- **09-09:** [A compiler worker disappeared without a completion event](../lessons/worker-lifetime-across-supervisor-command.md) — Detached resume survived command exit; termination cause and later-turn survival remain historically **open**.
+- **09-09:** [A compiler worker disappeared without a completion event](../lessons/worker-lifetime-across-supervisor-command.md) — Detached resume later survived supervisor turns without delivery; original termination cause remains historically **open**.
 - **09-16:** [A sentinel-loop countdown overwrote the lookup result](../lessons/sentinel-loop-result-clobber.md) — Fixed in the recorded scope.
 - **09-17:** [A copied object's address was not the original Linux address](../lessons/address-representation-substitution.md) — Copy/alias route retired; source addresses and object identity remain **open**.
 - **09-18:** [A scalar lookup in tuple keys produced a false negative](../lessons/diagnostic-set-key-shape.md) — Fixed in the recorded scope.

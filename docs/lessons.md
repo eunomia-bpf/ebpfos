@@ -955,7 +955,7 @@ The [register and cycle review](history/2026-10-10-lessons-register-and-cycle-fo
 
 ## Process
 
-- [A compiler worker disappeared without a completion event](lessons/worker-lifetime-across-supervisor-command.md) — A resumed detached worker survived command exit; original termination and future-turn survival remained unknown.
+- [A compiler worker disappeared without a completion event](lessons/worker-lifetime-across-supervisor-command.md) — Detached resume later survived supervisor turns without implementation; process survival, delivery and undiagnosed termination are separate.
 - [Historical test-patch and trajectory replay limits](lessons/historical-test-patches-and-trajectories.md) — Missing replay actions, environments, concrete patches and evaluator contracts summarized with their original evidence.
 - [A review judged an extension interface as a different research goal](lessons/review-criteria-versus-declared-goal.md) — A review can reject an OS extension interface for failing to be a unique application or an end-to-end acceleration, even though those are different proposed goals.
 - [A failed review generator was treated as a weak design direction](lessons/generation-failure-versus-research-evidence.md) — Failure to obtain a generated design review is missing evidence about that direction, rather than evidence that the direction is weak.
