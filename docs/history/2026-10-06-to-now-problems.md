@@ -24,6 +24,8 @@ The [producer/store follow-up](2026-10-10-lessons-producer-and-store-followup.md
 continues through source `6885107d`, completing current grouped-loop, store, outstanding-work and data-publication records with its adjacent CSV.
 The [delay/permission follow-up](2026-10-10-lessons-delay-and-permission-followup.md)
 continues through source `926ae33a`, completing optional-loop, mapped-store, delayed-work and reporting records with its adjacent CSV; mutable-alias, numbered-failure and compact-metadata traps have separate files.
+The [effects/context follow-up](2026-10-10-lessons-effects-and-context-followup.md)
+continues through source `83659f1e`, completing scalar choices, loop effects, work successors, mappings and SMP contexts; poison, missing producer input, diagnostic recipe and manual index traps have separate files with an adjacent check-data CSV.
 H1 owns [the pre-October collection](before-2026-10-problems.md); H2 owns
 [October 1–6](2026-10-01-to-06-problems.md). October 6 overlaps deliberately:
 H2 records the abandoned routes, while this review follows the end-state
