@@ -1,0 +1,88 @@
+member,line_in_preview,record,key,value
+kfifo-ir-capacity-variable-esize-init-in-20261002/sources.txt,2,observation,text,source_method_result=/workspaces/repository/results/kfifo-lifecycle-persistent16migraterename-20261003
+kfifo-ir-capacity-variable-esize-init-in-20261002/sources.txt,2,field,source_method_result,/workspaces/repository/results/kfifo-lifecycle-persistent16migraterename-20261003
+kfifo-ir-capacity-variable-esize-init-in-20261002/sources.txt,3,observation,text,x86_descriptor_result=/workspaces/repository/results/kfifo-binding-x86-v5-wide3-20261002
+kfifo-ir-capacity-variable-esize-init-in-20261002/sources.txt,3,field,x86_descriptor_result,/workspaces/repository/results/kfifo-binding-x86-v5-wide3-20261002
+kfifo-ir-capacity-variable-esize-init-in-20261002/summary.txt,1,observation,text,KFIFO_VARIABLE_ESIZE_LOAD_REJECT errno=13
+kfifo-ir-capacity-variable-esize-init-in-20261002/summary.txt,1,field,errno,13
+kfifo-ir-capacity-variable-esize-init-in-20261002/summary.txt,3,observation,text,qemu_status=1
+kfifo-ir-capacity-variable-esize-init-in-20261002/summary.txt,3,field,qemu_status,1
+kfifo-ir-capacity-variable-esize-init-in-20261002/summary.txt,4,observation,text,method_mode=init_in
+kfifo-ir-capacity-variable-esize-init-in-20261002/summary.txt,4,field,method_mode,init_in
+kfifo-ir-capacity-variable-esize-init-in-20261002/console.log,206,observation,text,processed 264 insns (limit 1000000) max_states_per_insn 1 total_states 13 peak_states 13 mark_read 0
+kfifo-ir-capacity-variable-esize-init-in-20261002/capacity.json,0,json,callee,__kfifo_init
+kfifo-ir-capacity-variable-esize-init-in-20261002/capacity.json,0,json,capacity_upper_bound_bytes,32
+kfifo-ir-capacity-variable-esize-init-in-20261002/capacity.json,0,json,element_bytes,2
+kfifo-ir-capacity-variable-esize-init-in-20261002/capacity.json,0,json,element_kind,range_upper_bound
+kfifo-ir-capacity-variable-esize-init-in-20261002/capacity.json,0,json,entry,kfifo_variable_esize
+kfifo-ir-capacity-variable-esize-init-in-20261002/capacity.json,0,json,extent_kind,range_upper_bound
+kfifo-ir-capacity-variable-esize-init-in-20261002/capacity.json,0,json,map,state
+kfifo-ir-capacity-variable-esize-init-in-20261002/capacity.json,0,json,state_offset,20
+kfifo-ir-capacity-variable-esize-init-in-20261002/execution-capacity.json,0,json,callee,__kfifo_init
+kfifo-ir-capacity-variable-esize-init-in-20261002/execution-capacity.json,0,json,capacity_upper_bound_bytes,32
+kfifo-ir-capacity-variable-esize-init-in-20261002/execution-capacity.json,0,json,element_bytes,2
+kfifo-ir-capacity-variable-esize-init-in-20261002/execution-capacity.json,0,json,element_kind,range_upper_bound
+kfifo-ir-capacity-variable-esize-init-in-20261002/execution-capacity.json,0,json,entry,kfifo_variable_esize
+kfifo-ir-capacity-variable-esize-init-in-20261002/execution-capacity.json,0,json,extent_kind,range_upper_bound
+kfifo-ir-capacity-variable-esize-init-in-20261002/execution-capacity.json,0,json,map,state
+kfifo-ir-capacity-variable-esize-init-in-20261002/execution-capacity.json,0,json,state_offset,20
+kfifo-ir-capacity-variable-esize-init-in-20261002/identity.txt,1,observation,text,e31bb1fdc4fbbd761f17782f729066b65870c7e711b7fb6621259aa164dd96f3  /workspaces/repository/results/kfifo-ir-capacity-variable-esize-init-in-20261002/work.RCCK7u/bzImage
+kfifo-ir-capacity-variable-esize-init-in-20261002/identity.txt,2,observation,text,2c63d9b0fc0a914057c087254ab8f414ed1766b713179b95bcc74ed366f64405  /workspaces/repository/results/kfifo-ir-capacity-variable-esize-init-in-20261002/analysis-wrapper.ll
+kfifo-ir-capacity-variable-esize-init-in-20261002/identity.txt,3,observation,text,4cfc026c953c8ce8fa9d0909852fde898488e1ff6a1e4810afbce3739c45bc00  /workspaces/repository/results/kfifo-ir-capacity-variable-esize-init-in-20261002/wrapper.ll
+kfifo-ir-capacity-variable-esize-init-in-20261002/identity.txt,4,observation,text,43078c27348fcfabc3aaaaa0e4a54d6887540366be4f5a3164b43e389df29f35  /workspaces/repository/results/kfifo-ir-capacity-variable-esize-init-in-20261002/final.ll
+kfifo-ir-capacity-variable-esize-init-in-20261002/identity.txt,5,observation,text,08825d8cfeb0f10e0f261415b62a5ee968d74b80571171a7db1b2c53b9282755  /workspaces/repository/results/kfifo-ir-capacity-variable-esize-init-in-20261002/variable_esize.bpf.o
+kfifo-ir-capacity-variable-esize-init-in-20261002/identity.txt,6,observation,text,34db63e55bffb2aba9c2343124664005eddecb4b2dbdd58c2cc5b28e976d5923  /workspaces/repository/results/kfifo-ir-capacity-variable-esize-init-in-20261002/runner
+kfifo-ir-capacity-variable-esize-init-in-20261002/identity.txt,7,observation,text,20fad40cfebb1d4973ae5994a80651be4503a5c5253a1fb6e4cd06ec0a7d79d5  /workspaces/repository/results/kfifo-ir-capacity-variable-esize-init-in-20261002/capacity.json
+kfifo-ir-capacity-variable-esize-init-in-20261002/identity.txt,8,observation,text,6af90452b0f89a65aaa1e68b453b9cbe47b72fe6312ab43bc64ae9e8e1360bd8  /workspaces/repository/results/kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json
+kfifo-ir-capacity-variable-esize-init-in-20261002/identity.txt,9,observation,text,d8bfaa8b8a5cfda7a18e4c685c17debaa87b6eba93360affd87f6ab59b517382  /workspaces/repository/results/kfifo-ir-capacity-variable-esize-init-in-20261002/extract
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,descriptor_size,24
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,state_size,116
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars.length,4
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[0].descriptor,in
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[0].state,produced
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[0].descriptor_offset,0
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[0].state_offset,8
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[1].descriptor,out
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[1].state,consumed
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[1].descriptor_offset,4
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[1].state_offset,4
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[2].descriptor,mask
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[2].state,mask
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[2].descriptor_offset,8
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[2].state_offset,12
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[3].descriptor,esize
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[3].state,esize
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[3].descriptor_offset,12
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,scalars[3].state_offset,16
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,pointers.length,1
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,pointers[0].descriptor,data
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,pointers[0].state,data
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,pointers[0].descriptor_offset,16
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,pointers[0].state_offset,20
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,pointers[0].target_count,32
+kfifo-ir-capacity-variable-esize-init-in-20261002/checked/binding-plan.json,0,json,pointers[0].required_capacity,32
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,descriptor_size,24
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,state_size,116
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars.length,4
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[0].descriptor,in
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[0].state,produced
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[0].descriptor_offset,0
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[0].state_offset,8
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[1].descriptor,out
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[1].state,consumed
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[1].descriptor_offset,4
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[1].state_offset,4
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[2].descriptor,mask
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[2].state,mask
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[2].descriptor_offset,8
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[2].state_offset,12
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[3].descriptor,esize
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[3].state,esize
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[3].descriptor_offset,12
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,scalars[3].state_offset,16
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,pointers.length,1
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,pointers[0].descriptor,data
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,pointers[0].state,data
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,pointers[0].descriptor_offset,16
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,pointers[0].state_offset,20
+kfifo-ir-capacity-variable-esize-init-in-20261002/unbound/binding-plan.json,0,json,pointers[0].target_count,32

@@ -1,17 +1,8 @@
 member,line_in_preview,record,key,value
-kfifo-ir-capacity-variable-esize-init-20261002/capacity-check.log,1,observation,text,descriptor_size=24 state_size=116 scalars=4 pointers=1
-kfifo-ir-capacity-variable-esize-init-20261002/capacity-check.log,1,field,descriptor_size,24
-kfifo-ir-capacity-variable-esize-init-20261002/capacity-check.log,1,field,state_size,116
-kfifo-ir-capacity-variable-esize-init-20261002/capacity-check.log,1,field,scalars,4
-kfifo-ir-capacity-variable-esize-init-20261002/capacity-check.log,1,field,pointers,1
-kfifo-ir-capacity-variable-esize-init-20261002/sources.txt,1,observation,text,loader_commit=59f89c7
-kfifo-ir-capacity-variable-esize-init-20261002/sources.txt,1,field,loader_commit,59f89c7
 kfifo-ir-capacity-variable-esize-init-20261002/sources.txt,2,observation,text,source_method_result=/workspaces/repository/results/kfifo-lifecycle-persistent16migraterename-20261003
 kfifo-ir-capacity-variable-esize-init-20261002/sources.txt,2,field,source_method_result,/workspaces/repository/results/kfifo-lifecycle-persistent16migraterename-20261003
 kfifo-ir-capacity-variable-esize-init-20261002/sources.txt,3,observation,text,x86_descriptor_result=/workspaces/repository/results/kfifo-binding-x86-v5-wide3-20261002
 kfifo-ir-capacity-variable-esize-init-20261002/sources.txt,3,field,x86_descriptor_result,/workspaces/repository/results/kfifo-binding-x86-v5-wide3-20261002
-kfifo-ir-capacity-variable-esize-init-20261002/sources.txt,4,observation,text,method_mode=init
-kfifo-ir-capacity-variable-esize-init-20261002/sources.txt,4,field,method_mode,init
 kfifo-ir-capacity-variable-esize-init-20261002/summary.txt,1,observation,text,KFIFO_VARIABLE_ESIZE_INIT_PASS methods=1 variants=4 calls=4 map_checks=4
 kfifo-ir-capacity-variable-esize-init-20261002/summary.txt,1,field,methods,1
 kfifo-ir-capacity-variable-esize-init-20261002/summary.txt,1,field,variants,4
@@ -26,8 +17,6 @@ kfifo-ir-capacity-variable-esize-init-20261002/console.log,14,field,methods,1
 kfifo-ir-capacity-variable-esize-init-20261002/console.log,14,field,variants,4
 kfifo-ir-capacity-variable-esize-init-20261002/console.log,14,field,calls,4
 kfifo-ir-capacity-variable-esize-init-20261002/console.log,14,field,map_checks,4
-kfifo-ir-capacity-variable-esize-init-20261002/console.log,16,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
-kfifo-ir-capacity-variable-esize-init-20261002/console.log,16,field,status,0
 kfifo-ir-capacity-variable-esize-init-20261002/capacity.json,0,json,callee,__kfifo_init
 kfifo-ir-capacity-variable-esize-init-20261002/capacity.json,0,json,capacity_upper_bound_bytes,32
 kfifo-ir-capacity-variable-esize-init-20261002/capacity.json,0,json,element_bytes,2
@@ -53,11 +42,6 @@ kfifo-ir-capacity-variable-esize-init-20261002/identity.txt,6,observation,text,0
 kfifo-ir-capacity-variable-esize-init-20261002/identity.txt,7,observation,text,20fad40cfebb1d4973ae5994a80651be4503a5c5253a1fb6e4cd06ec0a7d79d5  /workspaces/repository/results/kfifo-ir-capacity-variable-esize-init-20261002/capacity.json
 kfifo-ir-capacity-variable-esize-init-20261002/identity.txt,8,observation,text,6af90452b0f89a65aaa1e68b453b9cbe47b72fe6312ab43bc64ae9e8e1360bd8  /workspaces/repository/results/kfifo-ir-capacity-variable-esize-init-20261002/checked/binding-plan.json
 kfifo-ir-capacity-variable-esize-init-20261002/identity.txt,9,observation,text,d8bfaa8b8a5cfda7a18e4c685c17debaa87b6eba93360affd87f6ab59b517382  /workspaces/repository/results/kfifo-ir-capacity-variable-esize-init-20261002/extract
-kfifo-ir-capacity-variable-esize-init-20261002/layout.log,1,observation,text,descriptor_size=24 state_size=116 scalars=4 pointers=1
-kfifo-ir-capacity-variable-esize-init-20261002/layout.log,1,field,descriptor_size,24
-kfifo-ir-capacity-variable-esize-init-20261002/layout.log,1,field,state_size,116
-kfifo-ir-capacity-variable-esize-init-20261002/layout.log,1,field,scalars,4
-kfifo-ir-capacity-variable-esize-init-20261002/layout.log,1,field,pointers,1
 kfifo-ir-capacity-variable-esize-init-20261002/checked/binding-plan.json,0,json,descriptor_size,24
 kfifo-ir-capacity-variable-esize-init-20261002/checked/binding-plan.json,0,json,state_size,116
 kfifo-ir-capacity-variable-esize-init-20261002/checked/binding-plan.json,0,json,scalars.length,4
