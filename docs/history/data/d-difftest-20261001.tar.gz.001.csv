@@ -1,0 +1,167 @@
+member,line_in_preview,record,key,value
+d-difftest-20261001/host-check/pipe-buggy/trace.txt,1,observation,text,# difftest pipe trace v1 seed=7 ops=400
+d-difftest-20261001/host-check/pipe-buggy/trace.txt,1,field,seed,7
+d-difftest-20261001/host-check/pipe-buggy/trace.txt,1,field,ops,400
+d-difftest-20261001/host-check/pipe-buggy/divergence.txt,1,observation,text,DIVERGENCE line 1
+d-difftest-20261001/host-check/pipe-buggy/divergence.txt,2,observation,text,lhs: W       4095   0 7b58e285 00000000
+d-difftest-20261001/host-check/pipe-buggy/divergence.txt,3,observation,text,rhs: W       4096   0 b6121faf 00000000
+d-difftest-20261001/host-check/pipe-self/trace.txt,1,observation,text,# difftest pipe trace v1 seed=7 ops=400
+d-difftest-20261001/host-check/pipe-self/trace.txt,1,field,seed,7
+d-difftest-20261001/host-check/pipe-self/trace.txt,1,field,ops,400
+d-difftest-20261001/host-check/block-self/trace.txt,1,observation,text,# difftest block trace v1 seed=7 ops=400 size=4194304
+d-difftest-20261001/host-check/block-self/trace.txt,1,field,seed,7
+d-difftest-20261001/host-check/block-self/trace.txt,1,field,ops,400
+d-difftest-20261001/host-check/block-self/trace.txt,1,field,size,4194304
+d-difftest-20261001/host-check/eventfd-buggy/trace.txt,1,observation,text,# difftest eventfd trace v1 seed=7 ops=400
+d-difftest-20261001/host-check/eventfd-buggy/trace.txt,1,field,seed,7
+d-difftest-20261001/host-check/eventfd-buggy/trace.txt,1,field,ops,400
+d-difftest-20261001/host-check/eventfd-buggy/divergence.txt,1,observation,text,DIVERGENCE line 5
+d-difftest-20261001/host-check/eventfd-buggy/divergence.txt,2,observation,text,lhs: D0 3a30000000000000
+d-difftest-20261001/host-check/eventfd-buggy/divergence.txt,3,observation,text,rhs: D0 0100000000000000
+d-difftest-20261001/host-check/block-buggy/trace.txt,1,observation,text,# difftest block trace v1 seed=7 ops=400 size=4194304
+d-difftest-20261001/host-check/block-buggy/trace.txt,1,field,seed,7
+d-difftest-20261001/host-check/block-buggy/trace.txt,1,field,ops,400
+d-difftest-20261001/host-check/block-buggy/trace.txt,1,field,size,4194304
+d-difftest-20261001/host-check/block-buggy/divergence.txt,1,observation,text,DIVERGENCE line 14494
+d-difftest-20261001/host-check/block-buggy/divergence.txt,2,observation,text,lhs: D444416 b622361f802ad1f32131c2ee41f77152189fa51108fa4437047e2698d8690cfe
+d-difftest-20261001/host-check/block-buggy/divergence.txt,3,observation,text,rhs: D444416 ec22361f802ad1f32131c2ee41f77152189fa51108fa4437047e2698d8690cfe
+d-difftest-20261001/host-check/eventfd-self/trace.txt,1,observation,text,# difftest eventfd trace v1 seed=7 ops=400
+d-difftest-20261001/host-check/eventfd-self/trace.txt,1,field,seed,7
+d-difftest-20261001/host-check/eventfd-self/trace.txt,1,field,ops,400
+d-difftest-20261001/host-selftest.log,1,observation,text,DIFTTEST_PASS linux vs linux: 0 divergences ops=400 seed=7 out=/workspaces/repository/results/d-difftest-20261001/host-selftest/self
+d-difftest-20261001/host-selftest.log,1,field,ops,400
+d-difftest-20261001/host-selftest.log,1,field,seed,7
+d-difftest-20261001/host-selftest.log,1,field,out,/workspaces/repository/results/d-difftest-20261001/host-selftest/self
+d-difftest-20261001/host-selftest.log,2,observation,text,DIFTTEST_DIVERGENCE linux vs buggy seed=7
+d-difftest-20261001/host-selftest.log,2,field,seed,7
+d-difftest-20261001/host-selftest.log,3,observation,text,DIVERGENCE line 1
+d-difftest-20261001/host-selftest.log,6,observation,text,DIFTTEST_SELFTEST_PASS out=/workspaces/repository/results/d-difftest-20261001/host-selftest
+d-difftest-20261001/host-selftest.log,6,field,out,/workspaces/repository/results/d-difftest-20261001/host-selftest
+d-difftest-20261001/kvm-block/console.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00142-ge8e495f9d4a1-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #26 SMP PREEMPT_DYNAMIC Thu Oct  1 10:28:09 UTC 2026"
+d-difftest-20261001/kvm-block/console.log,16,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1
+d-difftest-20261001/kvm-block/console.log,16,field,console,ttyS0
+d-difftest-20261001/kvm-block/console.log,16,field,panic,-1
+d-difftest-20261001/kvm-block/console.log,56,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+d-difftest-20261001/kvm-block/console.log,66,observation,text,[    0.002372] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+d-difftest-20261001/kvm-block/console.log,226,observation,text,[    0.804198] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
+d-difftest-20261001/kvm-block/console.log,226,field,timestamp_bits,56
+d-difftest-20261001/kvm-block/console.log,226,field,max_order,18
+d-difftest-20261001/kvm-block/console.log,226,field,bucket_order,0
+d-difftest-20261001/kvm-block/console.log,258,observation,text,"[    0.848277] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+d-difftest-20261001/kvm-block/console.log,316,observation,text,"[    0.936968]   ""trace_clock=local"""
+d-difftest-20261001/kvm-block/console.log,316,field,trace_clock,"local"""
+d-difftest-20261001/kvm-block/console.log,352,observation,text,BRD_INSMOD_FAIL
+d-difftest-20261001/kvm-block/console.log,354,observation,text,GUEST_LINUX_RC=0
+d-difftest-20261001/kvm-block/console.log,354,field,GUEST_LINUX_RC,0
+d-difftest-20261001/kvm-block/root/bin/trace.txt,1,observation,text,# difftest block trace v1 seed=7 ops=400 size=4194304
+d-difftest-20261001/kvm-block/root/bin/trace.txt,1,field,seed,7
+d-difftest-20261001/kvm-block/root/bin/trace.txt,1,field,ops,400
+d-difftest-20261001/kvm-block/root/bin/trace.txt,1,field,size,4194304
+d-difftest-20261001/kvm-block/trace.txt,1,observation,text,# difftest block trace v1 seed=7 ops=400 size=4194304
+d-difftest-20261001/kvm-block/trace.txt,1,field,seed,7
+d-difftest-20261001/kvm-block/trace.txt,1,field,ops,400
+d-difftest-20261001/kvm-block/trace.txt,1,field,size,4194304
+d-difftest-20261001/host-check.log,1,observation,text,DIFTTEST_PASS pipe linux vs linux: 0 divergences ops=400 seed=7 out=/workspaces/repository/results/d-difftest-20261001/host-check/pipe-self
+d-difftest-20261001/host-check.log,1,field,ops,400
+d-difftest-20261001/host-check.log,1,field,seed,7
+d-difftest-20261001/host-check.log,1,field,out,/workspaces/repository/results/d-difftest-20261001/host-check/pipe-self
+d-difftest-20261001/host-check.log,2,observation,text,DIFTTEST_DIVERGENCE pipe linux vs buggy seed=7
+d-difftest-20261001/host-check.log,2,field,seed,7
+d-difftest-20261001/host-check.log,3,observation,text,DIVERGENCE line 1
+d-difftest-20261001/host-check.log,6,observation,text,DIFTTEST_PASS eventfd linux vs linux: 0 divergences ops=400 seed=7 out=/workspaces/repository/results/d-difftest-20261001/host-check/eventfd-self
+d-difftest-20261001/host-check.log,6,field,ops,400
+d-difftest-20261001/host-check.log,6,field,seed,7
+d-difftest-20261001/host-check.log,6,field,out,/workspaces/repository/results/d-difftest-20261001/host-check/eventfd-self
+d-difftest-20261001/host-check.log,7,observation,text,DIFTTEST_DIVERGENCE eventfd linux vs buggy seed=7
+d-difftest-20261001/host-check.log,7,field,seed,7
+d-difftest-20261001/host-check.log,8,observation,text,DIVERGENCE line 5
+d-difftest-20261001/host-check.log,11,observation,text,DIFTTEST_PASS block linux vs linux: 0 divergences ops=400 seed=7 out=/workspaces/repository/results/d-difftest-20261001/host-check/block-self
+d-difftest-20261001/host-check.log,11,field,ops,400
+d-difftest-20261001/host-check.log,11,field,seed,7
+d-difftest-20261001/host-check.log,11,field,out,/workspaces/repository/results/d-difftest-20261001/host-check/block-self
+d-difftest-20261001/host-check.log,12,observation,text,DIFTTEST_DIVERGENCE block linux vs buggy seed=7
+d-difftest-20261001/host-check.log,12,field,seed,7
+d-difftest-20261001/host-check.log,13,observation,text,DIVERGENCE line 14494
+d-difftest-20261001/host-check.log,16,observation,text,DIFTTEST_SELFTEST_PASS out=/workspaces/repository/results/d-difftest-20261001/host-check
+d-difftest-20261001/host-check.log,16,field,out,/workspaces/repository/results/d-difftest-20261001/host-check
+d-difftest-20261001/kvm-pipe/console.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00115-g08efae4d4261-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #8 SMP PREEMPT_DYNAMIC Thu Oct  1 08:48:21 UTC 2026"
+d-difftest-20261001/kvm-pipe/console.log,15,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1
+d-difftest-20261001/kvm-pipe/console.log,15,field,console,ttyS0
+d-difftest-20261001/kvm-pipe/console.log,15,field,panic,-1
+d-difftest-20261001/kvm-pipe/console.log,55,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+d-difftest-20261001/kvm-pipe/console.log,65,observation,text,[    0.002385] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+d-difftest-20261001/kvm-pipe/console.log,177,observation,text,[    0.905358] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
+d-difftest-20261001/kvm-pipe/console.log,177,field,timestamp_bits,56
+d-difftest-20261001/kvm-pipe/console.log,177,field,max_order,18
+d-difftest-20261001/kvm-pipe/console.log,177,field,bucket_order,0
+d-difftest-20261001/kvm-pipe/console.log,209,observation,text,"[    0.951818] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+d-difftest-20261001/kvm-pipe/console.log,329,observation,text,"[    1.579942]   ""trace_clock=local"""
+d-difftest-20261001/kvm-pipe/console.log,329,field,trace_clock,"local"""
+d-difftest-20261001/kvm-pipe/console.log,333,observation,text,[    1.589263] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+d-difftest-20261001/kvm-pipe/console.log,359,observation,text,GUEST_LINUX_RC=0
+d-difftest-20261001/kvm-pipe/console.log,359,field,GUEST_LINUX_RC,0
+d-difftest-20261001/kvm-pipe/root/bin/trace.txt,1,observation,text,# difftest pipe trace v1 seed=7 ops=400
+d-difftest-20261001/kvm-pipe/root/bin/trace.txt,1,field,seed,7
+d-difftest-20261001/kvm-pipe/root/bin/trace.txt,1,field,ops,400
+d-difftest-20261001/kvm-pipe/trace.txt,1,observation,text,# difftest pipe trace v1 seed=7 ops=400
+d-difftest-20261001/kvm-pipe/trace.txt,1,field,seed,7
+d-difftest-20261001/kvm-pipe/trace.txt,1,field,ops,400
+d-difftest-20261001/kvm-eventfd/console.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00115-g08efae4d4261-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #8 SMP PREEMPT_DYNAMIC Thu Oct  1 08:48:21 UTC 2026"
+d-difftest-20261001/kvm-eventfd/console.log,15,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1
+d-difftest-20261001/kvm-eventfd/console.log,15,field,console,ttyS0
+d-difftest-20261001/kvm-eventfd/console.log,15,field,panic,-1
+d-difftest-20261001/kvm-eventfd/console.log,55,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+d-difftest-20261001/kvm-eventfd/console.log,65,observation,text,[    0.002393] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+d-difftest-20261001/kvm-eventfd/console.log,181,observation,text,[    0.863499] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
+d-difftest-20261001/kvm-eventfd/console.log,181,field,timestamp_bits,56
+d-difftest-20261001/kvm-eventfd/console.log,181,field,max_order,18
+d-difftest-20261001/kvm-eventfd/console.log,181,field,bucket_order,0
+d-difftest-20261001/kvm-eventfd/console.log,213,observation,text,"[    0.908699] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+d-difftest-20261001/kvm-eventfd/console.log,331,observation,text,"[    1.545291]   ""trace_clock=local"""
+d-difftest-20261001/kvm-eventfd/console.log,331,field,trace_clock,"local"""
+d-difftest-20261001/kvm-eventfd/console.log,335,observation,text,[    1.553625] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+d-difftest-20261001/kvm-eventfd/console.log,359,observation,text,GUEST_LINUX_RC=0
+d-difftest-20261001/kvm-eventfd/console.log,359,field,GUEST_LINUX_RC,0
+d-difftest-20261001/kvm-eventfd/root/bin/trace.txt,1,observation,text,# difftest eventfd trace v1 seed=7 ops=400
+d-difftest-20261001/kvm-eventfd/root/bin/trace.txt,1,field,seed,7
+d-difftest-20261001/kvm-eventfd/root/bin/trace.txt,1,field,ops,400
+d-difftest-20261001/kvm-eventfd/trace.txt,1,observation,text,# difftest eventfd trace v1 seed=7 ops=400
+d-difftest-20261001/kvm-eventfd/trace.txt,1,field,seed,7
+d-difftest-20261001/kvm-eventfd/trace.txt,1,field,ops,400
+d-difftest-20261001/kvm/console.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00115-g08efae4d4261-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #8 SMP PREEMPT_DYNAMIC Thu Oct  1 08:48:21 UTC 2026"
+d-difftest-20261001/kvm/console.log,16,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1
+d-difftest-20261001/kvm/console.log,16,field,console,ttyS0
+d-difftest-20261001/kvm/console.log,16,field,panic,-1
+d-difftest-20261001/kvm/console.log,56,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+d-difftest-20261001/kvm/console.log,66,observation,text,[    0.002463] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+d-difftest-20261001/kvm/console.log,186,observation,text,[    0.918643] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
+d-difftest-20261001/kvm/console.log,186,field,timestamp_bits,56
+d-difftest-20261001/kvm/console.log,186,field,max_order,18
+d-difftest-20261001/kvm/console.log,186,field,bucket_order,0
+d-difftest-20261001/kvm/console.log,218,observation,text,"[    0.964819] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+d-difftest-20261001/kvm/console.log,334,observation,text,"[    1.593491]   ""trace_clock=local"""
+d-difftest-20261001/kvm/console.log,334,field,trace_clock,"local"""
+d-difftest-20261001/kvm/console.log,338,observation,text,[    1.602682] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+d-difftest-20261001/kvm/console.log,360,observation,text,GUEST_LINUX_RC=0
+d-difftest-20261001/kvm/console.log,360,field,GUEST_LINUX_RC,0
+d-difftest-20261001/kvm/root/bin/trace.txt,1,observation,text,# difftest trace v1 seed=7 ops=400
+d-difftest-20261001/kvm/root/bin/trace.txt,1,field,seed,7
+d-difftest-20261001/kvm/root/bin/trace.txt,1,field,ops,400
+d-difftest-20261001/kvm/trace.txt,1,observation,text,# difftest trace v1 seed=7 ops=400
+d-difftest-20261001/kvm/trace.txt,1,field,seed,7
+d-difftest-20261001/kvm/trace.txt,1,field,ops,400
+d-difftest-20261001/kvm.log,1,observation,text,GUEST_LINUX_RC=0
+d-difftest-20261001/kvm.log,1,field,GUEST_LINUX_RC,0
+d-difftest-20261001/kvm.log,2,observation,text,DIFTTEST_KVM_PASS linux(host) vs linux(guest): 0 divergences seed=7 qemu=0 out=/workspaces/repository/results/d-difftest-20261001/kvm
+d-difftest-20261001/kvm.log,2,field,seed,7
+d-difftest-20261001/kvm.log,2,field,qemu,0
+d-difftest-20261001/kvm.log,2,field,out,/workspaces/repository/results/d-difftest-20261001/kvm
+d-difftest-20261001/host-selftest/buggy/trace.txt,1,observation,text,# difftest trace v1 seed=7 ops=400
+d-difftest-20261001/host-selftest/buggy/trace.txt,1,field,seed,7
+d-difftest-20261001/host-selftest/buggy/trace.txt,1,field,ops,400
+d-difftest-20261001/host-selftest/buggy/divergence.txt,1,observation,text,DIVERGENCE line 1
+d-difftest-20261001/host-selftest/buggy/divergence.txt,2,observation,text,lhs: W       4095   0 68921219 00000000
+d-difftest-20261001/host-selftest/buggy/divergence.txt,3,observation,text,rhs: W       4096   0 430e1108 00000000
+d-difftest-20261001/host-selftest/self/trace.txt,1,observation,text,# difftest trace v1 seed=7 ops=400
+d-difftest-20261001/host-selftest/self/trace.txt,1,field,seed,7
+d-difftest-20261001/host-selftest/self/trace.txt,1,field,ops,400

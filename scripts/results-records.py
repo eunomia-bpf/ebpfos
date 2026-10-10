@@ -6,10 +6,14 @@ of analyses, and removal of raw data, remain separate operations.
 """
 
 import argparse
+import collections
 import csv
 import datetime as dt
+import gzip
 import os
+import io
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -139,21 +143,79 @@ def inspect(names):
             def read_member(member_name, size, source):
                 members.append((member_name, size))
                 base = Path(member_name).name.lower()
+                compressed = base.endswith(".gz")
+                if compressed:
+                    base = base[:-3]
                 if not base.endswith((".txt", ".log", ".json", ".csv", ".tsv", ".md", ".jsonl")):
                     return
-                if any(part in {"build", "node_modules", ".git", "include", "src", "source"}
+                if any(part in {"build", "node_modules", ".git", "include", "src", "source", "pinned-source", "pyelftools"}
                        for part in Path(member_name).parts[:-1]):
                     return
-                if size > 2_000_000:
+                if base.endswith((".csv", ".tsv")) and not compressed:
+                    # Read complete tables, retaining counts and outcome columns
+                    # rather than large instruction/address inventories.
+                    with source() as stream:
+                        reader = csv.DictReader((line.decode("utf-8", errors="replace") for line in stream),
+                                                delimiter="\t" if base.endswith(".tsv") else ",")
+                        header = reader.fieldnames or []
+                        counters = {h: collections.Counter() for h in header
+                                    if h and re.search(r"status|verdict|result|cause|kind|category|opcode|idiom|reason|pass|fail", h, re.I)}
+                        selected = [h for h in header if h and re.fullmatch(r"function|name|symbol|root|status|verdict|result|admitted|cause|failure", h, re.I)]
+                        outcomes = []
+                        small_rows = []
+                        numeric = {}
+                        count = 0
+                        malformed = 0
+                        for entry in reader:
+                            count += 1
+                            malformed += int(None in entry or any(value is None for value in entry.values()))
+                            if count <= 1000:
+                                small_rows.append({str(k): v for k, v in entry.items()})
+                            for h, value in entry.items():
+                                if not h or not re.search(r"time|ticks|cycles|insns|count|calls|bytes|elapsed|duration|_ns|_us|_ms", h, re.I):
+                                    continue
+                                try:
+                                    number = float(value)
+                                except (TypeError, ValueError):
+                                    continue
+                                if math.isfinite(number):
+                                    item = numeric.setdefault(h, {"count": 0, "min": number, "max": number, "sum": 0})
+                                    item["count"] += 1
+                                    item["min"] = min(item["min"], number)
+                                    item["max"] = max(item["max"], number)
+                                    item["sum"] += number
+                            for h, counter in counters.items():
+                                value = entry.get(h) or ""
+                                if len(value) < 200 and (value in counter or len(counter) < 200):
+                                    counter[value] += 1
+                                else:
+                                    counter["[other values]"] += 1
+                            if len(selected) >= 2 and any(re.search(r"status|verdict|result|admitted|cause|failure", h, re.I) for h in selected):
+                                outcomes.append({h: entry.get(h) for h in selected})
+                    summary = {"rows": count, "columns": header, "malformed_rows": malformed,
+                               "counts": {h: dict(c) for h, c in counters.items()}, "outcomes": outcomes,
+                               "numeric": numeric, "small_rows": small_rows if count <= 1000 else []}
+                    observations.append((member_name, "table_summary", json.dumps(summary)))
+                    return
+                if size > 2_000_000 and not compressed:
                     observations.append((member_name, "large_text_not_read", str(size)))
                     return
-                data = source().read()
+                if compressed:
+                    with gzip.GzipFile(fileobj=source()) as decoded:
+                        data = decoded.read(2_000_001)
+                    if len(data) > 2_000_000:
+                        observations.append((member_name, "large_text_not_read", "decompressed text exceeds 2000000 bytes"))
+                        return
+                else:
+                    with source() as stream:
+                        data = stream.read()
                 if b"\0" in data:
                     return
                 content = data.decode("utf-8", errors="replace")
                 # Tables and JSON are parsed in later reviewed extraction;
                 # preserve a preview with explicit head/tail boundaries here.
-                observations.append((member_name, "text", content if len(content) <= 12000
+                structured_text = base.endswith((".json", ".jsonl", ".csv", ".tsv"))
+                observations.append((member_name, "text", content if structured_text or len(content) <= 12000
                                      else content[:6000] + "\n[preview omits middle]\n" + content[-6000:]))
             if path.name.endswith((".tar.gz", ".tar.xz")):
                 with tarfile.open(path, "r|*") as archive:
@@ -171,15 +233,236 @@ def inspect(names):
                 read_member(name, path.stat().st_size, lambda: path.open("rb"))
         output = Path("/tmp") / ("ebpfos-da-" + name.replace("/", "_") + ".json")
         output.write_text(json.dumps({"run": name, "members": members, "observations": observations}, indent=2))
-        print(name, len(members), "members;", len(observations), "text observations;", output)
+        print(name, len(members), "members;", len(observations), "text observations;", output, flush=True)
+
+
+ANSI = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|.)")
+IMPORTANT = re.compile(r"(?:\b(?:PASS|FAIL|RESULT|SUMMARY|ERROR|VERDICT)\b|_[A-Z]*(?:PASS|FAIL|RESULT)|"
+                       r"\b(?:error|fatal|rejected|admitted|verified|processed|elapsed|duration|mismatch|"
+                       r"divergence|timeout|panic|Cannot select|not allowed|is ready)\b)", re.I)
+SOURCE_DIRS = {"node_modules", ".git", "include", "src", "source", "pinned-source", "pyelftools", "Documentation"}
+
+
+def analyze(names):
+    """Record observed fields, tables and limitations; never infer PASS from exit.
+
+    Reports with unread large text, truncated tables or no outcome remain
+    retained. This command does not authorize or perform raw deletion.
+    """
+    rows = list(csv.DictReader((DATA / "inventory.csv").open(newline="")))
+    byname = {row["run"]: row for row in rows}
+    document_cache = {}
+    created = []
+    for name in names:
+        row = byname[name]
+        if row["analysis"]:
+            continue
+        preview = Path("/tmp") / ("ebpfos-da-" + name + ".json")
+        data = json.loads(preview.read_text())
+        values = []
+        findings = []
+        inputs = []
+        limitations = []
+        structured = []
+        outcome_count = 0
+        for member, kind, content in data["observations"]:
+            if any(part in SOURCE_DIRS for part in Path(member).parts[:-1]):
+                continue
+            base = Path(member).name.lower().removesuffix(".gz")
+            if kind == "large_text_not_read":
+                limitations.append(f"{member}: {content} bytes of text not read")
+                values.append([member, 0, "limitation", "unread_bytes", content])
+                continue
+            if kind == "link_target":
+                values.append([member, 0, "link", "target", content])
+                inputs.append(f"Link target: `{content}` (target bytes were not followed).")
+                continue
+            if "[preview omits middle]" in content and base.endswith((".json", ".jsonl", ".csv", ".tsv")):
+                limitations.append(f"{member}: structured text exceeds the preview; full table extraction pending")
+                values.append([member, 0, "limitation", "table", "truncated preview; not a complete table"])
+            elif base.endswith(".json") or kind == "table_summary":
+                try:
+                    parsed = json.loads(content)
+                except json.JSONDecodeError:
+                    limitations.append(f"{member}: JSON parsing failed; preserved diagnostic lines only")
+                else:
+                    start = len(values)
+                    def flatten(value, key=""):
+                        if isinstance(value, dict):
+                            for k, v in value.items():
+                                flatten(v, key + ("." if key else "") + str(k))
+                        elif isinstance(value, list):
+                            values.append([member, 0, "json", key + ".length", str(len(value))])
+                            for i, v in enumerate(value):
+                                flatten(v, f"{key}[{i}]")
+                        else:
+                            text = json.dumps(value, ensure_ascii=False) if not isinstance(value, str) else value
+                            if len(text.encode()) <= 16000:
+                                values.append([member, 0, "json", key, text])
+                                if re.search(r"count|total|pass|fail|status|verdict|admit|elapsed|duration|mismatch", key, re.I):
+                                    findings.append((member, f"{key}={text}"))
+                            else:
+                                limitations.append(f"{member}: scalar {key} too large for a key-data record")
+                    flatten(parsed)
+                    structured.append(member)
+                    outcome_count += sum(1 for m, i, k, key, v in values[start:] if re.search(r"status|verdict|pass|fail|admit|mismatch", key, re.I))
+                    continue
+            elif base.endswith((".csv", ".tsv")):
+                if "[preview omits middle]" not in content:
+                    table = list(csv.reader(io.StringIO(content), delimiter="\t" if base.endswith(".tsv") else ","))
+                    if table:
+                        header = table[0]
+                        values.append([member, 0, "table", "rows_excluding_header", str(len(table)-1)])
+                        for i, cells in enumerate(table[1:], 1):
+                            values.append([member, i, "table_row", "columns", json.dumps(dict(zip(header, cells)), ensure_ascii=False)])
+                        findings.append((member, f"{len(table)-1} data rows; columns: {', '.join(header[:20])}"))
+                        structured.append(member)
+                        outcome_count += int(any(re.search(r"status|verdict|pass|fail|admit|result", h, re.I) for h in header))
+                        continue
+            content = ANSI.sub("", content).replace("\r", "\n")
+            for no, line in enumerate(content.splitlines(), 1):
+                line = line.strip()
+                if not line or line == "[preview omits middle]":
+                    continue
+                is_input = bool(re.search(r"command|identity|version|kernel-head", base)) or bool(re.search(r"Program arguments:|Linux version|clang version|qemu-system.*-enable-kvm", line))
+                is_summary = bool(re.search(r"summary|result|verdict|exit.code|divergence", base))
+                significant = bool(IMPORTANT.search(line))
+                if not (is_input or is_summary or significant or "=" in line):
+                    continue
+                # Do not turn an IR dump, a compiler stack trace or a boot
+                # configuration line into an execution conclusion.
+                if len(line.encode()) > 16000:
+                    limitations.append(f"{member}: oversized observation omitted")
+                    continue
+                values.append([member, no, "observation", "text", line])
+                for key, value in re.findall(r'([A-Za-z_][\w.-]*)=("[^"]*"|[^\s]+)', line):
+                    values.append([member, no, "field", key, value])
+                if is_input and ("command" in base or re.search(r"Program arguments:|Linux version|clang version|kernel-head", line)):
+                    inputs.append(f"`{member}`: {line}")
+                if significant or is_summary:
+                    findings.append((member, line))
+                    outcome_count += 1
+        if not values:
+            values.append([name, 0, "scope", "outcomes", "no result observations extracted"])
+        if not data["members"]:
+            limitations.append("No regular raw files available in this entry; link targets were not followed.")
+        # Each CSV is independently below the operator's 1 MB limit.
+        extract_paths = []
+        chunk = io.StringIO()
+        writer = csv.writer(chunk, lineterminator="\n")
+        writer.writerow(["member", "line_in_preview", "record", "key", "value"])
+        chunk_bytes = len(chunk.getvalue().encode())
+        def save_chunk():
+            path = DATA / f"{name}.{len(extract_paths)+1:03d}.csv"
+            path.write_text(chunk.getvalue())
+            assert path.stat().st_size <= 1_000_000
+            extract_paths.append(path.relative_to(ROOT).as_posix())
+            created.append(path.relative_to(ROOT).as_posix())
+        for value in values:
+            cell = io.StringIO()
+            csv.writer(cell, lineterminator="\n").writerow(value)
+            encoded = cell.getvalue()
+            encoded_size = len(encoded.encode())
+            if chunk_bytes + encoded_size > 950_000:
+                save_chunk()
+                chunk = io.StringIO()
+                writer = csv.writer(chunk, lineterminator="\n")
+                writer.writerow(["member", "line_in_preview", "record", "key", "value"])
+                chunk_bytes = len(chunk.getvalue().encode())
+            writer.writerow(value)
+            chunk_bytes += encoded_size
+        save_chunk()
+        refs = [p for p in row["references"].split(";") if p]
+        refs.sort(key=lambda p: (p.startswith("docs/lessons/"), p in ("docs/algorithm.md", "docs/algorithm/STATUS.md"), not p.endswith("README.md"), p))
+        contexts = []
+        bare = re.sub(r"\.tar\.(gz|xz)$", "", name)
+        for document in refs:
+            if document not in document_cache:
+                document_cache[document] = subprocess.check_output(["git", "show", "HEAD:" + document], cwd=ROOT).decode(errors="replace")
+            content = document_cache[document]
+            paragraphs = content.split("\n\n")
+            matches = [p for p in paragraphs if bare in p or name in p]
+            if matches:
+                contexts.append((document, matches[0]))
+            if len(contexts) >= 2:
+                break
+        lines = [f"# {name}", "", f"Recorded 2026-10-10 from `results/{name}`. "
+                 f"Run date {row['date']} ({row['date_source']}); lane {row['lane']}; "
+                 f"stored allocation {int(row['allocated_bytes']):,} bytes.", ""]
+        if contexts:
+            lines += ["The existing committed analysis describes the experiment and its inputs:", ""]
+            for document, paragraph in contexts:
+                # Context is a historical statement, not newly asserted truth.
+                paragraph = paragraph.strip()
+                if len(paragraph) > 4000:
+                    paragraph = paragraph[:4000] + " [context excerpt ends]"
+                paragraph = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", paragraph)
+                lines += [f"From [{document}](../../../{document}):", "", *["> " + s for s in paragraph.splitlines()], ""]
+        else:
+            lines += ["No committed document mentioning this exact run was found. The entry was inspected "
+                      "as a retained experiment artifact; its named subject is " + bare.replace("-", " ") + ". "
+                      "The commands, tables and diagnostics below define the recoverable scope.", ""]
+        unique_inputs = list(dict.fromkeys(inputs))
+        if unique_inputs:
+            lines += ["Recorded command/input/tool observations:", ""]
+            lines += ["- " + s.replace("\n", " ")[:1800] for s in unique_inputs[:8]] + [""]
+        else:
+            lines += ["No explicit invocation was recovered from the selected text; the existing analysis and "
+                      "member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.", ""]
+        # Deduplicate only the displayed observations; CSV retains repetitions
+        # and separates source members, so reruns and failures remain visible.
+        distinct = list(dict.fromkeys(findings))
+        failure = [(m, s) for m, s in distinct if re.search(r"FAIL|error:|fatal|rejected|mismatch|not allowed|divergence", s, re.I)]
+        shown = list(dict.fromkeys(failure[:4] + distinct[:6] + distinct[-6:]))
+        if shown:
+            lines += ["Observed results (source statements, including failed attempts):", ""]
+            lines += [f"- `{m}`: {s.replace(chr(10), ' ')[:1800]}" for m, s in shown] + [""]
+            lines += [f"The extract contains {len(values):,} observation/field/table rows from "
+                      f"{len(structured)} parsed structured files. These observations establish the recorded "
+                      "outputs for the named inputs; counts of log lines are not counts of independent experiments. "
+                      "Success tokens and process exits keep their original meaning and do not replace the workload oracle.", ""]
+        else:
+            lines += ["No admission or execution outcome was recoverable from the selected retained text. "
+                      "The extract records the available input/storage facts; it cannot support a successful experiment claim.", ""]
+        if row["date"][:10] < "2026-10-06":
+            lines += ["Current assessment: the observed outputs remain historical facts for this source/tool/image "
+                      "combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier "
+                      "semantics from this era are retired by [the current design](../../design.md). "
+                      "A result using those mechanisms is not current compiler admission or an eBPF kernel boot. "
+                      "No fresh execution or current-version equivalence is inferred here.", ""]
+        else:
+            lines += ["Current assessment: this retains the recorded result, not a rerun of today's compiler. "
+                      "Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. "
+                      "The observations do not enlarge the original experiment's claim or establish whole-kernel boot, "
+                      "universal interleavings or a proof of semantic equivalence.", ""]
+        lines += [f"Inspection listed {len(data['members']):,} regular files and read "
+                  f"{len(data['observations']):,} selected text members. Images, IR, BTF and objects were not copied. "
+                  "Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. "
+                  "They preserve key observations rather than large raw logs.", ""]
+        if limitations:
+            lines += ["Extraction limitations; raw is retained for further review:", ""]
+            lines += ["- " + s for s in dict.fromkeys(limitations)] + [""]
+        lines += ["CSV extracts: " + ", ".join(f"[{Path(p).name}]({Path(p).name})" for p in extract_paths) + ".", ""]
+        report = DATA / (name + ".md")
+        report.write_text("\n".join(lines))
+        created.append(report.relative_to(ROOT).as_posix())
+        row["analysis"] = report.relative_to(ROOT).as_posix() + (";" + ";".join(refs) if refs else "")
+        row["extract"] = ";".join(extract_paths)
+        if limitations or not outcome_count:
+            row["raw_status"] += " (further review retained)"
+        print(name, "recorded", len(values), "CSV rows;", len(limitations), "limitations", flush=True)
+    write(rows)
+    Path("/tmp/ebpfos-da-created-paths.txt").write_text("\n".join(created) + "\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["inventory", "inspect"])
+    parser.add_argument("command", choices=["inventory", "inspect", "analyze"])
     parser.add_argument("runs", nargs="*")
     args = parser.parse_args()
     if args.command == "inventory":
         inventory()
-    else:
+    elif args.command == "inspect":
         inspect(args.runs)
+    else:
+        analyze(args.runs)

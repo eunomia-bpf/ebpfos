@@ -1,0 +1,2 @@
+member,line_in_preview,record,key,value
+g-migrate-kernel-nowait-build-20261001.log,54,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#23)
