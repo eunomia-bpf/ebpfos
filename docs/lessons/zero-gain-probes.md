@@ -46,6 +46,8 @@ or claiming admission progress. Its adjacent CSV and
 `results/sc-native-subrecord-effects-20261010.tar.gz` retain the paired C++
 diagnostics; no KVM run occurred.
 
+This check is the 2026-10-10 [bbd1e744](https://github.com/eunomia-bpf/ebpfos/commit/bbd1e744) scope: 132 stores and 331 pointer values from eight APIC, clock, tracepoint, scheduler, printk and allocator functions. Its 105 data-store and 109 scoped-store classifications describe different views, not additive new writers. Six improved nominal identities left all source writer and callback-field classifications identical. LLVM 18.1.3 host analysis establishes no stock load, execution, APIC/clock closure repair or performance benefit. The [paired rows](../../experiments/sc-static-calls/native-subrecord-effects-20261010.csv) retain the useful semantic probe and zero applicability separately.
+
 Inference: candidate prevalence was mistaken for an immediately removable first failure; the affected functions still had other compiler, prototype, descriptor or memory barriers.
 
 ## Options and trade-offs
