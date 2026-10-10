@@ -237,6 +237,7 @@ The [syscall and owners review](history/2026-10-10-lessons-syscall-owners-follow
 
 ## Verification model
 
+- [An inner countdown did not bound its enclosing cycle](lessons/inner-countdown-versus-enclosing-cycle.md) — Counter resets, nested calls and source effects need whole-cycle proof; graph matching alone supplies no outer bound.
 - [A bounded string length does not describe the whole destination](lessons/user-string-termination-and-tail.md) — Equal successful string lengths concealed truncation ambiguity and different tail bytes at page boundaries.
 - [A typed syscall register frame differs from its raw address](lessons/syscall-task-register-pointer-types.md) — Actual entry/helper pointer types permitted readable fields without granting register writes or authority to raw frame bits.
 - [EFAULT at syscall entry can leave user bytes written](lessons/syscall-user-store-failure-effects.md) — Matching nofault helper effects did not establish direct pointer authority, faulting-copy equivalence or completed-byte counts.
