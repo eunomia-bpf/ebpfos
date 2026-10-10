@@ -1,43 +1,13 @@
-# proto-bpf-private-continuation-shared-map-loads-20261010
+# Shared data retains load-dependent private-call timing
 
-Recorded 2026-10-10 from `results/proto-bpf-private-continuation-shared-map-loads-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-private-continuation-shared-map-loads-20261010/`. LLVM 18.1.3/BPF v3 and a C++ libbpf harness load pointer-first/last five-argument private steps at four/sixteen visits and an empty control from one small ELF. The first object creates data; subsequent objects reuse its map with `bpf_map__reuse_fd`. The [map observations](proto-bpf-private-continuation-shared-map-loads-20261010.maps.csv) show the same kernel map ID, with real programs referencing it and empty controls referencing no map. Native code/data stay fixed. One-vCPU/4-GiB KVM runs canonical Linux 7.1.8 #10 with unchanged stock verifier/JIT/budgets, reporting AMD EPYC 7R12. Clocksource identity was unobserved.
 
-The existing committed document records experiment context and inputs:
+The [admission](proto-bpf-private-continuation-shared-map-loads-20261010.admission.csv) retains load success separately from residual errno, and equal first/last verifier work. The [checks](proto-bpf-private-continuation-shared-map-loads-20261010.checks.csv) preserve final agreement across counts for one cheap forward walk. Rotating groups and both window schedules time only the hot-0 255-record workload, with warmups and replay. Final timed snapshots agree; intermediate repetitions were not individually observed. The sample pages and [baselines](proto-bpf-private-continuation-shared-map-loads-20261010.baselines.csv) retain all outliers and unmultiplexed hardware perf cycles, with serialized TSC ticks separate.
 
-From [experiments/proto/bpf-private-continuation-shared-map-loads/README.md](../../../experiments/proto/bpf-private-continuation-shared-map-loads/README.md):
+The [paired argument contrasts](proto-bpf-private-continuation-shared-map-loads-20261010.paired-cycles.csv) and [changes across loads](proto-bpf-private-continuation-shared-map-loads-20261010.paired-load-change.csv) vary across resident program groups even with shared data. Reversing windows preserves each group's median sign; [order contrasts](proto-bpf-private-continuation-shared-map-loads-20261010.paired-order-change.csv) contain zero in their middle halves. These descriptive quartiles are not confidence intervals or proof of zero effects. [Placed function comparisons](proto-bpf-private-continuation-shared-map-loads-20261010.functions.csv) retain identical repeated recurrence bodies alongside varying entry/dispatch code and addresses. Shared data removes varying map placement within this guest, without isolating code placement, warming, predecessor windows, host scheduling or load timing. A separate-map guest changed both placement and harness, so its difference cannot be assigned solely to sharing.
 
-> **Raw:** `results/proto-bpf-private-continuation-shared-map-loads-20261010/`.
-> This analysis and 24 adjacent CSVs (475,110 bytes) cover one successful KVM run
-> and host build/code diagnostics. Compressed source snapshots, stock logs, CPU
-> info, timing windows, native/BPF/JIT code and byte-exact archived scratch
-> cover this scoped run. Archived duplicates retire
-> only after analysis and CSVs are pushed; compressed raw remains.
+Current assessment: [native gaps](proto-bpf-private-continuation-shared-map-loads-20261010.native-gap.csv) include distinct native-empty-function and BPF-empty-getpid entry paths plus map/state/measurement costs; they are no isolated call price or kernel ratio. The [completed producer](../../../experiments/proto/bpf-private-continuation-shared-map-loads/README.md) and [shared-data lesson](../../lessons/px2-shared-data-does-not-remove-load-variation.md) select no universal argument winner. Final agreement adds no Linux volatile history, concurrency, fault, lock/IRQ/RCU safety, independent pointer authority, compiler rule or WK gain.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `proto-bpf-private-continuation-shared-map-loads-20261010/results.json.gz`: record.admitted=40
-- `proto-bpf-private-continuation-shared-map-loads-20261010/results.json.gz`: verification.load0-first4[0].total_states=3202
-- `proto-bpf-private-continuation-shared-map-loads-20261010/results.json.gz`: verification.load0-last4[0].total_states=3202
-- `proto-bpf-private-continuation-shared-map-loads-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-private-continuation-shared-map-loads-20261010/btf-functions.csv.gz`: numeric.arg_count.max=5.0
-- `proto-bpf-private-continuation-shared-map-loads-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=45.0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 472 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-private-continuation-shared-map-loads-20261010.001.csv](proto-bpf-private-continuation-shared-map-loads-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
