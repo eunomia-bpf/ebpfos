@@ -1,34 +1,15 @@
-# proto-list-tree-writer-phases-20261010
+# Native list and tree fields change meaning across writer phases
 
-Recorded 2026-10-10 from `results/proto-list-tree-writer-phases-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-list-tree-writer-phases-20261010/`. [Commands](proto-list-tree-writer-phases-20261010.commands.csv) retain a read-only LLVM 18 C++ census of canonical linked IR/BTF and extraction of list_sort, rb_insert_color, rb_erase and direct callees. Canonical inputs were read in place. The extracted native object had no undefined symbols; local wrappers use copied Linux list/tree headers with a minimal native support context. One actual single-vCPU, 4-GiB KVM guest running canonical Linux 7.1.8 #10 executes the native control; guest CHECK and PROBE_RC succeed. This is a native user-space fixture in Linux, rather than an eBPF verifier run or compiled kernel boot.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto list tree writer phases 20261010. The commands, tables and diagnostics below define the recoverable scope.
+[Native phase measurements](proto-list-tree-writer-phases-20261010.native-phases.csv) show zero initialization, construction, linking, transient sorting, removal and reconstruction for varying populations and seeds. List_sort's comparator observes temporary NULL next pointers although constructed/linked list nodes use non-NULL links; list_del leaves poison. Hlist removal resets links, and rb nodes retain nullable child links and masked parent encodings across phases. The control checks list order/topology, emptiness and measured tree structure; it is a bounded fixture, not complete source-state coverage or concurrent kernel observation.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+[Coverage](proto-list-tree-writer-phases-20261010.coverage.csv), [writer groups](proto-list-tree-writer-phases-20261010.writer-groups.csv) and the indexed per-writer CSV parts preserve direct stores, atomics, initializer slots and expanded bulk writes with source coordinates. BTF-backed layout, stack/IR-only candidates, unresolved pointers, bulk writes, external globals and opaque calls remain distinct. The final compressed census source extends earlier snapshots with bulk accounting; those earlier snapshots remain raw diagnostics. Phase labels are inferred from function/inline/file names. LLVM known-nonzero candidates and BTF field layouts provide neither lifetime nor universal non-null authority. Opaque writes and unclassified phases prevent a whole-image writer proof.
 
-Observed results (source statements, including failed attempts):
+[Host failures](proto-list-tree-writer-phases-20261010.host-failures.csv) retain LLVM range/private-API failures and missing native support headers/functions before corrected builds. The [existing LLVM mutation lesson](../../lessons/llvm-metadata-operands-are-not-mutable-range.md) now covers alias erasure through the public per-node API. Adding vdso/const.h and a local rcu_dereference_raw definition repaired this isolated build; the latter does not model a kernel RCU lifetime. Raw source snapshots and failed attempts retain that limitation.
 
-- `proto-list-tree-writer-phases-20261010/coverage.tsv.gz`: numeric.count.count=19
-- `proto-list-tree-writer-phases-20261010/coverage.tsv.gz`: numeric.count.min=120.0
-- `proto-list-tree-writer-phases-20261010/coverage.tsv.gz`: numeric.count.max=60035.0
-- `proto-list-tree-writer-phases-20261010/work/coverage.tsv`: numeric.count.min=120.0
-- `proto-list-tree-writer-phases-20261010/work/coverage.tsv`: numeric.count.max=60035.0
-- `proto-list-tree-writer-phases-20261010/work/coverage.tsv`: numeric.count.sum=251832.0
+Current assessment: a blanket non-null field contract would contradict measured Linux data-structure phases, and source write declarations cannot turn layout evidence into pointer trust. This informs the [typed-memory lesson](../../lessons/typed-memory-model.md) without changing product instructions, verifier checks or budgets. No eBPF execution, stock admission gain or compiled-runtime retirement follows. Raw retains a completion hold for the producer's final census/header assessment.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 61 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [proto-list-tree-writer-phases-20261010.001.csv](proto-list-tree-writer-phases-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

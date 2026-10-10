@@ -1,0 +1,60 @@
+member,returncode,diagnostics
+census-build.gz,1,"In file included from experiments/proto/list-tree-writer-phases/census.cpp:3:
+In file included from experiments/proto/list-tree-writer-phases/writer_bindings.h:3:
+experiments/proto/list-tree-writer-phases/btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+    4 | #include <bpf/btf.h>
+      |          ^~~~~~~~~~~
+1 error generated."
+inline-build-before.gz,1,"In file included from /workspaces/repository/experiments/proto/list-tree-writer-phases/inline.c:3:
+In file included from /workspaces/repository/experiments/proto/list-tree-writer-phases/headers/linux/list.h:9:
+/workspaces/repository/experiments/proto/list-tree-writer-phases/headers/linux/const.h:4:10: fatal error: 'vdso/const.h' file not found
+    4 | #include <vdso/const.h>
+      |          ^~~~~~~~~~~~~~
+1 error generated."
+inline-build-rcu-before.gz,1,"In file included from /workspaces/repository/experiments/proto/list-tree-writer-phases/inline.c:4:
+/workspaces/repository/experiments/proto/list-tree-writer-phases/headers/linux/rbtree.h:460:11: error: call to undeclared function 'rcu_dereference_raw'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  460 |                         node = rcu_dereference_raw(node->rb_left);
+      |                                ^
+/workspaces/repository/experiments/proto/list-tree-writer-phases/headers/linux/rbtree.h:460:9: error: incompatible integer to pointer conversion assigning to 'struct rb_node *' from 'int' [-Wint-conversion]
+  460 |                         node = rcu_dereference_raw(node->rb_left);
+      |                              ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspaces/repository/experiments/proto/list-tree-writer-phases/headers/linux/rbtree.h:462:9: error: incompatible integer to pointer conversion assigning to 'struct rb_node *' from 'int' [-Wint-conversion]
+  462 |                         node = rcu_dereference_raw(node->rb_right);
+      |                              ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 errors generated."
+inspect-build-before.gz,1,"experiments/proto/list-tree-writer-phases/inspect.cpp:12:12: error: member access into incomplete type 'llvm::Module'
+   12 |   auto *f=m->getFunction(""__vector_schedule_cleanup"");if(!f)return 4;
+      |            ^
+/usr/lib/llvm-18/include/llvm/IR/Value.h:47:7: note: forward declaration of 'llvm::Module'
+   47 | class Module;
+      |       ^
+In file included from experiments/proto/list-tree-writer-phases/inspect.cpp:3:
+In file included from /usr/lib/llvm-18/include/llvm/IRReader/IRReader.h:18:
+In file included from /usr/lib/llvm-18/include/llvm/Bitcode/BitcodeReader.h:16:
+In file included from /usr/lib/llvm-18/include/llvm/ADT/ArrayRef.h:13:
+In file included from /usr/lib/llvm-18/include/llvm/ADT/SmallVector.h:28:
+In file included from /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/memory:78:
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/unique_ptr.h:97:16: error: invalid application of 'sizeof' to an incomplete type 'llvm::Module'
+   97 |         static_assert(sizeof(_Tp)>0,
+      |                       ^~~~~~~~~~~
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/unique_ptr.h:404:4: note: in instantiation of member function 'std::default_delete<llvm::Module>::operator()' requested here
+  404 |           get_deleter()(std::move(__ptr));
+      |           ^
+experiments/proto/list-tree-writer-phases/inspect.cpp:11:10: note: in instantiation of member function 'std::unique_ptr<llvm::Module>::~unique_ptr' requested here
+   11 |   auto m=getLazyIRFileModule(argv[1],e,c,true);if(!m)return 3;
+      |          ^
+/usr/lib/llvm-18/include/llvm/IR/Value.h:47:7: note: forward declaration of 'llvm::Module'
+   47 | class Module;
+      |       ^
+2 errors generated."
+native-build-after.gz,1,"experiments/proto/list-tree-writer-phases/native.cpp:33:23: error: no member named 'clear' in 'llvm::iterator_range<llvm::ilist_iterator<llvm::ilist_detail::node_options<llvm::GlobalAlias, false, false, void, false>, false, false>>'
+   33 |   selected->aliases().clear();
+      |   ~~~~~~~~~~~~~~~~~~~ ^
+1 error generated."
+native-build-fixed.gz,1,"experiments/proto/list-tree-writer-phases/native.cpp:34:13: error: 'getAliasList' is a private member of 'llvm::Module'
+   34 |   selected->getAliasList().clear();
+      |   ~~~~~~~~~~^~~~~~~~~~~~
+/usr/lib/llvm-18/include/llvm/IR/Module.h:640:27: note: declared private here
+  640 |   AliasListType          &getAliasList()              { return AliasList; }
+      |                           ^
+1 error generated."

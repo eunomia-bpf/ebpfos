@@ -46,3 +46,8 @@ and state which metadata the repaired helper changes for comparison.
 [Debug-array iterator copy](llvm-debug-arrays-need-iterator-copy.md),
 [dispatcher ordering](dispatcher-publication-order-used-host-addresses.md),
 [producer reports](field-binding-write-site-publication.md).
+
+
+## Alias collection recurrence
+
+The [native list/tree extraction](../history/data/proto-list-tree-writer-phases-20261010.md) retained two LLVM 18 host failures: `Module::aliases()` exposes an inspection range without `clear`, and `getAliasList()` is private. The corrected source iterates `make_early_inc_range(selected->aliases())`, refuses an alias with retained uses and calls `eraseFromParent()` on unused aliases. [Original diagnostics and corrected build](../history/data/proto-list-tree-writer-phases-20261010.host-failures.csv), [commands](../history/data/proto-list-tree-writer-phases-20261010.commands.csv). This is the same inspection-versus-mutation API mistake; it adds no verifier rule. Preserving uses is necessary before erasing unrelated declarations from this native diagnostic, and the later guest success does not erase the failed host attempts.
