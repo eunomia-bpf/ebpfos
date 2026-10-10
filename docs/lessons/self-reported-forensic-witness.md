@@ -10,6 +10,8 @@ An earlier, related [June 14 cache content review](https://github.com/eunomia-bp
 
 The July 28 [service implementation review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-service-config-rotation-implementation-review.md) found another observation-only defect: the runner checked HTTP bytes internally but wrote the expected response label into raw state. It was changed to record actual bytes from a new request, with JSON-safe encoding. The record identifies a review defect, not a guest wrong-body acceptance. An internal comparison can support bounded correctness while still leaving an independently unrecomputable raw claim; preserving the consumed bytes adds small request/record effort.
 
+The July 30 [mdtest implementation review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-30-rq2-mdtest-cold-metadata-implementation-review.md) found cache-drop success and ext4 identity represented by asserted booleans/constants. The repair retained the requested value/byte count, actual write return and errno, and fresh-mount statfs value. Host checks passed; the subsequent guest still needed to execute these operations. A declared filesystem or successful-looking flag cannot substitute for an observed syscall result, and raw observations avoid guessing environmental state without adding product identity gates.
+
 ## Root cause
 
 The proposed evidence and the mechanism shared the same reporting source, so a reporting error could agree with the claim without witnessing actual state.

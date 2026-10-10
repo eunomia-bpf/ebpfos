@@ -8,6 +8,8 @@ The July 1 [TableFS report](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/
 
 The earlier [June 15 real-ccache report](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-15-w4-real-ccache-kvm-witness.md) found that installed ccache 4.9.1 did not support --format=json. The runner used --print-stats key/value output and parsed the required fields; `results/phase1/20260615T-parent-key-poc/w4-ccache-real-stats.txt` recorded two misses and two direct hits. The report describes a host capability check, not a separately archived failed workload attempt. The real KVM compile and later policy-content check remained separate stages; correcting statistics syntax did not establish that compilation itself used the policy.
 
+The July 30 [mdtest implementation](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-30-rq2-mdtest-cold-metadata-implementation.md) found mdtest 4.0.0 has no --version option. The host feasibility check used its fixed Git tag/commit rather than inventing a binary version command. The same source check found Ninja requires example/passthrough_ll although Meson names the example passthrough_ll. These repaired invocation contracts before any guest cell existed; no workload or verifier failure is credited from the rejected commands.
+
 ## Root cause
 
 The invocations assumed GNU option spelling or multiple-value parsing that the actual programs did not implement. The reports directly identify the valid syntax; this differs from an upstream harness calling a retired command, covered by [CLI drift](stale-workload-cli-contract.md).

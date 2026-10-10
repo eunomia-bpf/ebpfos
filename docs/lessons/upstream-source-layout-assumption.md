@@ -6,6 +6,8 @@ An orchestration check can reject valid upstream source when it assumes the wron
 
 The [June 14 source-fetch report](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-14-real-workload-fetch-infrastructure.md) records make workload-provenance initially failing its nginx layout check on June 14: nginx 1.26.3 has configure at the source root, rather than auto/configure. After correcting that path, source acquisition passed; `results/workloads/provenance/nginx-source.json` records the input. The report supplies no separately named failed-run artifact. This differs from [relative paths changing base inside a child](workload-artifact-path-bases.md): the assumed upstream path itself was wrong.
 
+The July 29 [Spindle post-review correction](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-29-spindle-hpc-staging-plan-review.md) supplies a second layout assumption: for the actual frozen configuration, testsuite/test_driver was already the generated ELF, with no .libs/test_driver or libtool shell wrapper. The build check recorded that actual ELF before any KVM root was created, retaining the reviewed command/environment and 47 objects. Assuming another libtool configuration’s layout would reject the real producer; inspecting the selected build preserves source fidelity at little effort.
+
 ## Root cause
 
 The check encoded a mistaken layout assumption. The report establishes the correction, without identifying where the original assumption came from.
