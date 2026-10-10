@@ -252,5 +252,24 @@ class Caching(unittest.TestCase):
         self.assertIs(runner.compile_all,compile_units)
         self.assertIs(runner.assemble_all,prepare_loads)
 
+    def test_timing_compacts_soft_wrapped_prose_without_changing_tables(self):
+        from single_pass_benchmark import timed_status
+        status=('# Whole-image batch\n\nCanonical counts and\nunchanged real bodies.\n\n'
+                'Initial compile-cache population: actual duration\nwith complete raw evidence.\n\n'
+                '| Normalized cause | Functions | Owner |\n|---|---:|---|\n'
+                '| dependency not compiled | 9 | SC |\n'
+                '| inline assembly: typed storage | 3 | U |\n'
+                '| codegen: unimplemented opcode | 2 | U |\n\n'
+                'Named blockers and\nlinked evidence remain.\n')
+        data=dict(plugin='loop-counts.so',elapsed_seconds=180,operations={},
+                  delta={'compiled':0,'admitted':0,'closure_complete':0})
+        updated=timed_status(status,data)
+        self.assertIn('Canonical counts and unchanged real bodies.',updated)
+        self.assertIn('Named blockers and linked evidence remain.',updated)
+        self.assertIn('actual duration with complete raw evidence. Single-pass',updated)
+        self.assertIn('3.00 minutes',updated)
+        self.assertEqual([line for line in status.splitlines() if line.startswith('|')],
+                         [line for line in updated.splitlines() if line.startswith('|')])
+
 
 if __name__=='__main__':unittest.main()

@@ -47,14 +47,26 @@ def timing_line(data):
         'Raw timing: `results/wk-cache/single-pass-timing.json.gz`.')
 
 
+def compact_paragraphs(text):
+    """Join soft-wrapped report prose, preserving table and heading lines."""
+    lines=[]
+    structural=('#','|','- ','* ','>','```')
+    for line in text.splitlines():
+        if (line and lines and lines[-1] and
+                not line.startswith(structural) and not lines[-1].startswith(structural)):
+            lines[-1]+=' '+line.strip()
+        else:lines.append(line)
+    return '\n'.join(lines)+'\n'
+
+
 def timed_status(status, data):
     text=status.replace(' Single-pass loop-rule timing queued after initial cache population.','')
-    lines=text.splitlines()
+    lines=compact_paragraphs(text).splitlines()
     for n,line in enumerate(lines):
         if line.startswith(('Content-addressed rerun:', 'Initial compile-cache population:')):
             lines[n]=line+' '+timing_line(data)
             return '\n'.join(lines)+'\n'
-    return text+'\n'+timing_line(data)+'\n'
+    return '\n'.join(lines)+'\n\n'+timing_line(data)+'\n'
 
 
 def restore(build, snapshot, replacements):

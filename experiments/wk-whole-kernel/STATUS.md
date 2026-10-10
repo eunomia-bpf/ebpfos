@@ -1,41 +1,25 @@
 # Whole-image batch
 
-Last completed `212020`: **13,893/20,965 compiled; 2,829 own-body admitted;
-2,602 closure-complete**. Delta: compiled 0; admitted +20 (21 gained/one lost);
-closed +18 (18 gained/zero lost). No per-rule attribution. All-eBPF boot/BusyBox untested.
+Last completed `212020`: **13,893/20,965 compiled; 2,829 own-body admitted; 2,602 closure-complete**. Delta: compiled 0; admitted +20 (21 gained/one lost); closed +18 (18 gained/zero lost). No per-rule attribution. All-eBPF boot/BusyBox untested.
 
-Active `wk-20261010T001808Z`: **13,851 compiled**, -42 (17 gained/59 lost).
-58 losses require typed CPU/context storage (P); one exceeds BPF stack (U).
-Eight formerly admitted/five formerly closed now fail compilation;
-stock admission/closure pending. [Causes](../../results/wk-20261010T001808Z/compiler-clusters.json.gz),
-[names/delta](../../results/wk-20261010T001808Z/compiler-function-delta.json.gz),
-[ELF audit](../../results/wk-20261010T001808Z/compiled-object-audit.json.gz).
+Active `wk-20261010T001808Z`: **13,851 compiled**, -42 (17 gained/59 lost). 58 losses require typed CPU/context storage (U); one exceeds BPF stack (U). Eight formerly admitted/five formerly closed now fail compilation; stock admission/closure pending. [Causes](../../results/wk-20261010T001808Z/compiler-clusters.json.gz), [names/delta](../../results/wk-20261010T001808Z/compiler-function-delta.json.gz), [ELF audit](../../results/wk-20261010T001808Z/compiled-object-audit.json.gz).
 
-Active graph: 9,072 compiled functions reach uncompiled callees; 9,098 reach
-missing/unavailable/indirect dependencies (overlapping). Structural blocker
-rank: `sized_strscpy` 8,752 (P); `__ebpfos_bound_apic_call_read` 8,737 (unavailable, SC);
-`copy_from_kernel_nofault` 8,737 (P); `_prb_read_valid` 8,734 (P);
-`__mod_zone_page_state` 8,733 (P).
-[Full rank/checks](../../results/wk-20261010T001808Z/compilation-dependency-ranking.json.gz).
+Active graph: 9,072 compiled functions reach uncompiled callees; 9,098 reach missing/unavailable/indirect dependencies (overlapping). Structural blocker rank: `sized_strscpy` 8,752 (P); `__ebpfos_bound_apic_call_read` 8,737 (unavailable, SC); `copy_from_kernel_nofault` 8,737 (P); `_prb_read_valid` 8,734 (U); `__mod_zone_page_state` 8,733 (U). [Full rank/checks](../../results/wk-20261010T001808Z/compilation-dependency-ranking.json.gz).
 
 | Current compile-only normalized cause | Functions | Owner |
 |---|---:|---|
-| inline assembly: typed CPU/context storage binding required | 3675 | P |
+| inline assembly: typed CPU/context storage binding required | 3675 | U |
 | types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2168 | SC |
 | inline assembly: opcode=TRAP; instruction or operand lowering required | 223 | P |
 | inline assembly: Linux exception recovery (MOVSB, type 3) | 129 | P |
 | codegen: unimplemented opcode | 106 | U |
 
-Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged.
-Own-body admission requires that named global's success, including before a
-later callee rejects. Real callees stay global except compiler-kept static
-helpers checked in caller context. Missing bodies/bindings and interrupted
-checks are unmeasured; no placeholders. Entries never execute.
+Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission requires that named global's success, including before a later callee rejects. Real callees stay global except compiler-kept static helpers checked in caller context. Missing bodies/bindings and interrupted checks are unmeasured; no placeholders. Entries never execute.
 
 | Completed-run normalized cause | Functions | Owner |
 |---|---:|---|
 | dependency not compiled | 9334 | P/U/V/SC (callees) |
-| inline assembly: typed CPU/context storage binding required | 3609 | P |
+| inline assembly: typed CPU/context storage binding required | 3609 | U |
 | types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2168 | SC |
 | inline assembly: opcode=TRAP; instruction or operand lowering required | 228 | P |
 | verifier_limit: The sequence of # jumps is too complex. | 196 | U |
@@ -44,19 +28,8 @@ checks are unmeasured; no placeholders. Entries never execute.
 | verifier stopped at memory store without diagnostic | 148 | U |
 | codegen: unimplemented opcode | 106 | U |
 
-Completed loss: `bpf_prog_ksym_find` unmeasured because its driver reaches
-8,193 jumps before the 15-instruction body (U); no closure loss.
-Completed blocker rank: `sized_strscpy` 8,941 (P); `__ebpfos_bound_apic_call_read`
-8,923 (unavailable, SC); `copy_from_kernel_nofault` 8,923 (P); `_prb_read_valid`
-8,920 (P); `ktime_get_with_offset` 8,918 (SC); sets overlap.
+Completed loss: `bpf_prog_ksym_find` unmeasured because its driver reaches 8,193 jumps before the 15-instruction body (U); no closure loss. Completed blocker rank: `sized_strscpy` 8,941 (P); `__ebpfos_bound_apic_call_read` 8,923 (unavailable, SC); `copy_from_kernel_nofault` 8,923 (P); `_prb_read_valid` 8,920 (U); `ktime_get_with_offset` 8,918 (SC); sets overlap.
 
-**Open:** missing bodies/bindings/open edges; all-eBPF execution; single-rule
-whole-image timing. [Completed diagnostics](../../results/wk-20261009T212020Z/summary.json.gz).
-P9 cache: 68 tests pass; active compilation complete, load preparation active.
-Single-pass timing follows with compilation/preparation/verdict/audit phases.
-Rebuildable compressed cache uses host scratch; raw stays on shared disk.
-Two-function KVM timing: cold 1.864s, warm 0.009s (bounded control).
-WK is the sole full-run owner.
+**Open:** missing bodies/bindings/open edges; all-eBPF execution; single-rule whole-image timing. [Completed diagnostics](../../results/wk-20261009T212020Z/summary.json.gz). Per-CPU owner labels corrected to U; measured counts unchanged. P9 cache: 69 tests pass; active compilation complete, load preparation active. Single-pass timing follows with compilation/preparation/verdict/audit phases. Rebuildable compressed cache uses host scratch; raw stays on shared disk. Two-function KVM timing: cold 1.864s, warm 0.009s (bounded control). WK is the sole full-run owner.
 
-[Full report and rounds](../../docs/history/2026-10-10-wk-whole-kernel-rounds.md#active-compile-only-report-before-condensation).
-[Preservation audit](../../results/docs-cleanup-wk-active-report-20261010.tar.gz).
+[Full report and rounds](../../docs/history/2026-10-10-wk-whole-kernel-rounds.md#active-compile-only-report-before-condensation). [Preservation audit](../../results/docs-cleanup-wk-active-report-20261010.tar.gz).

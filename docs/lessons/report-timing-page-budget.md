@@ -8,6 +8,8 @@ On 2026-10-10 [d441662f](https://github.com/eunomia-bpf/ebpfos/commit/d441662f) 
 
 The control anticipates a publication failure; it is not evidence that the queued replay finished. This lane did not rerun it.
 
+A second format control on 2026-10-10 found that the independently condensed WK page had 453 words but 62 physical lines because its prose was soft-wrapped. The checkpoint format check stopped before writing any change. Joining report prose while preserving heading/table lines restores the existing publication format and keeps every cause and blocker; the timing helper now performs the same normalization before adding timing. `results/wk-20261010T001808Z/report-soft-wrap-control.json.gz` retains the source page and explicitly synthetic timing control. No whole-image timing or new admission was measured by this control.
+
 ## Root cause
 
 The proposed timing section was appended to an already populated report rather than integrated into its existing summary space.

@@ -6,6 +6,8 @@ Assigning a lowering design to one lane and its implementation to another made a
 
 The original lessons record V designing per-CPU and U implementing it. The 2026-10-09 [per-CPU design](../idioms/per-cpu-pointers.md) and [U round archive](../history/2026-10-10-u-imports-rounds.md) document retirement of 93 instance-array objects at 277 sites in [a6bd9913](https://github.com/eunomia-bpf/ebpfos/commit/a6bd9913). [Implementation lanes](../implementation.md) assigns per-CPU design and code to U and states one owner per idiom.
 
+The same handoff problem appeared in WK reporting on 2026-10-10: the normalized cause `assembly: typed CPU/context storage binding required` was assigned to P, although the missing typed per-CPU producer belongs to U in [Implementation lanes](../implementation.md). The active compilation table contained 3,675 such failures and 58 losses into that cause. WK corrected the page labels; compiler/admission/closure counts did not change. `results/wk-20261010T001808Z/owner-attribution-control.json.gz` records the old labels, cause counts and the current owner rule. The raw compiler diagnostic remains unchanged.
+
 ## Root cause
 
 Inference: the ownership split reinforced an incorrect representation because the implementer could not readily repair the associated contract. Shared-checkout coordination is necessary; exclusive file ownership is not.
