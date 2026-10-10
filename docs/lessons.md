@@ -105,6 +105,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Packing only the return value discarded unchanged parameter descriptions](lessons/return-abi-versus-parameter-type-facts.md) — A changed result ABI need not erase unchanged, independently checked arguments.
 - [Cloned retained debug variables still belonged to the original function](lessons/cloned-retained-debug-scopes.md) — Clone retained metadata ownership together with the instructions.
 - [Recovering a declaration type used the wrong LLVM metadata storage](lessons/declaration-debug-node-storage.md) — Declaration reconstruction must respect uniqued versus distinct metadata.
+- [An annotation iterator assumed the wrong LLVM metadata operand kind](lessons/llvm-debug-annotation-operand-shape.md) — Traverse actual annotation operands rather than assuming a typed node array.
 - [Cloned debug nodes stopped a structurally matching call rewrite](lessons/cloned-debug-prototype-identity.md) — Equivalent recreated type nodes failed an in-memory pointer comparison.
 - [Loop-carried pointer type recovery](lessons/pointer-type-recovery-cycles.md) — Validate every backedge under a known anchor before publishing a descriptive fact.
 - [Substring parsing changed unsigned BTF enums into signed values](lessons/btf-integer-encoding.md) — The SIGNED test also matched UNSIGNED in 28 historical signatures.
@@ -296,7 +297,9 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Separate LLVM identities falsely rejected equivalent unit types](lessons/llvm-unit-type-identity.md) — Structural ABI and constant mapping distinguished equivalence from compiler object identity.
 - [A signature was judged by unrelated same-tag BTF records](lessons/signature-btf-records.md) — Follow actual signature type IDs instead of aggregating every record with its tag.
 - [Equal storage layouts concealed different pointer tags](lessons/btf-pointer-tag-versions.md) — Dropped user/RCU tags collided in type versions and migration contracts.
+- [A misplaced pointer-tag attribute made the recovery fixture test no tag](lessons/btf-type-tag-fixture-placement.md) — Verify that the native fixture actually emitted the tag being tested.
 - [A registration marker was mistaken for a pointer contract](lessons/registration-tags-versus-pointer-contracts.md) — BTF completion needed precise annotation handling after dispatch reconstruction.
+- [BTF type zero was classified as an unsupported return before checking effects](lessons/btf-void-return-classification.md) — A valid void result still requires actual argument and effect analysis.
 - [An exclusive component lease prevented shared arena methods](lessons/arena-map-lease-sharing.md) — Ordinary arena sharing worked while a project lease rejected the second method.
 - [Path selection was not implementation ownership](lessons/namei-ownership-boundary.md) — The original VFS hook solved a narrower problem than replaceable OS components.
 - [Executing pre-admitted code has fewer dependencies than loading new code](lessons/bootstrap-code-and-loader-dependencies.md) — executing already-admitted self-contained code and loading a new component have different prerequisite closures.

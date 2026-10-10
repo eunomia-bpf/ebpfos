@@ -1,0 +1,23 @@
+# An annotation iterator assumed the wrong LLVM metadata operand kind
+
+LLVM debug annotations must be traversed using their actual metadata representation. A typed iterator that assumes another node kind can assert before type recovery reaches BPF codegen.
+
+## What happened
+
+The 2026-10-05 a7184ead import-recovery report retains an initial annotation iterator hitting LLVM's typed-array assertion. Traversing raw metadata operands repaired the failure; the corrected tagged repeated-pass regression exercised it. Every final candidate object replayed identically, and the 100-object stock KVM comparison remained zero admissions. Raw failed compiler diagnostics, tests and source: results/v-btf-imports-20261005.tar.gz. [Whole native-import recovery record](https://github.com/eunomia-bpf/ebpfos/blob/a7184ead/experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7184ead).
+
+## Root cause
+
+The report identifies a typed-array iterator assertion and the raw-operand repair. It does not establish a general LLVM iterator defect; attributing it to upstream would exceed that evidence. Inference: the pass assumed an operand contract its input did not satisfy. [Whole native-import recovery record](https://github.com/eunomia-bpf/ebpfos/blob/a7184ead/experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7184ead).
+
+## Options and trade-offs
+
+Reading actual operand kinds preserves annotations with modest LLVM API effort. Removing annotations avoids the crash but loses source access contracts. Guessing an expected node kind risks another assertion or misdescription; unsupported annotations should remain unknown. This fits today's accurate types and ordinary compiler emission under unchanged stock verification, with no measured runtime gain. [Whole native-import recovery record](https://github.com/eunomia-bpf/ebpfos/blob/a7184ead/experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7184ead).
+
+## Decision and rule location
+
+The C++ pass used raw metadata traversal and retained the tagged repeat test. [Design Compilation](../design.md) and [AGENTS.md](../../AGENTS.md) own real LLVM failures and preserved source contracts. The observed traversal failure was fixed. [Whole native-import recovery record](https://github.com/eunomia-bpf/ebpfos/blob/a7184ead/experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7184ead).
+
+## Notice it early
+
+Exercise real compiler-produced annotations and repeat the pass on its own output. Verify the module before codegen and retain malformed/unsupported metadata diagnostics separately from stock-load failures. [Whole native-import recovery record](https://github.com/eunomia-bpf/ebpfos/blob/a7184ead/experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7184ead).
