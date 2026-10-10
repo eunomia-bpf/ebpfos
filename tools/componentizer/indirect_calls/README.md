@@ -159,6 +159,14 @@ Atomic field updates are recorded by discovery but not encoded yet. Closed
 SSA PHI/select function values are encoded locally without changing their
 other uses. No function address relocation is needed by the dispatch.
 
+Reads through compatible pointer alternatives retain every actual source
+field. A closed call dispatches over their target union, while each field
+keeps its own prototype and producers. All fields feeding the load must use
+the same identity encoding; an unsupported producer or reader on one field
+blocks the entire merged representation. Each field's binding entry records
+the shared reader and dispatcher, so publication covers changes to either
+target set. Nominal identities and unresolved source effects are unchanged.
+
 A selected field's copy sources must use the same entry representation.
 The compiler includes those source fields, including cyclic dependencies,
 and encodes the group only if every producer and reader is supported.

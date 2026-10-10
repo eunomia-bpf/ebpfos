@@ -318,6 +318,7 @@ def main():
     run(['clang++', '-O1', here/'test_read_residences.cpp', '-o', out/'read-residences',
          '-I'+str(here.parents[2]/'kernel/tools/lib'), *flags, '-l:libbpf.so.1', '-lelf', '-lz'])
     run([out/'read-residences', out/'fixture.bc', out/'fixture.o', 'control'])
+    run([out/'read-residences', out/'fixture.bc', out/'fixture.o', 'observer'])
     run([out/'read-residences', out/'object_copy_prototype_fixture.bc',
          out/'object_copy_prototype_fixture.o', 'mismatch'])
     indexed=discover('indexed_fixture')

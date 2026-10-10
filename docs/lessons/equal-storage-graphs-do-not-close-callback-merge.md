@@ -74,3 +74,21 @@ Unsupported dispatch representation remains explicitly unresolved. The fourth,
 clock-source query is unchanged. The adjacent CSV and
 `results/sc-read-alternatives-20261010.tar.gz` retain these scoped checks;
 unknown writers remain open, with no WK acceptance or KVM execution claimed.
+
+## A shared dispatch still needs every source field
+
+The following [dispatch repair](../../experiments/sc-static-calls/MERGE-DISPATCH-20261010.md)
+extends lowering to compatible field alternatives. The previous lowerer
+rejected a closed three-target call because it required one source field.
+Both fields now retain their own contracts and producers, encode the same
+function identities and record the shared dispatcher and reader in their
+publication entries. No nominal identity is merged.
+
+An existing compiler control compares the committed single-field lowerer
+with this rule. A raw pointer-order observer on just one input blocks both
+fields at the representation fixed point; an incompatible prototype remains
+unresolved. Encoding only the other input would change the meaning of the
+merged load. Unknown source inputs and out-of-record reads remain refused.
+The report's adjacent CSV and `results/sc-merge-dispatch-20261010.tar.gz`
+retain these compiler checks. The canonical firmware fields still have
+unknown writers; WK acceptance and KVM differential execution are pending.

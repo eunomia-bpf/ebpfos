@@ -1,0 +1,7 @@
+control,fields,targets,dispatch_lowered,encoded_reader_fields,published_reader_fields,prototype_refused,raw_observer_refused,newly_admitted,differential,bpf_instructions,bpf_callx,check_passed,bpf_direct_calls
+baseline,2,3,0,0,0,0,0,unmeasured,not run,,,1,
+control,2,3,1,2,2,0,0,unmeasured,not run,,,1,
+observer,2,3,0,0,2,0,1,unmeasured,not run,,,1,
+mismatch,2,1,0,0,2,1,0,unmeasured,not run,,,1,
+BPF object,,,,,,,,unmeasured,not run,366,0,1,37
+existing compiler suite,,,,,,,,unmeasured,not run,,,1,

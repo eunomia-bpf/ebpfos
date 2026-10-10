@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Compile compatible callback field alternatives as one dispatch and publish it with every source field | Pending WK; [existing three-target control now lowers](MERGE-DISPATCH-20261010.md), canonical unknown writers remain | Compiler controls; KVM differential pending |
 | Retain all actual source fields on callback pointer merges | Pending WK; [three firmware call sites recovered](READ-ALTERNATIVES-20261010.md), unknown writers remain | Two existing C++ compiler controls and four scoped canonical queries pass; KVM not run |
 | Check actual source records on core callback pointer merges | 0; [prerequisite identified](CORE-TYPE-FLOW-20261010.md), no product change | Four scoped C++ queries; KVM not run |
 | Pair static-call key and callback reads by source object | No per-rule credit | Not executed |

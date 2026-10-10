@@ -9,6 +9,15 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
   std::set<Field> encodedFields;
   std::set<GlobalVariable *> encodedTables;
   IndirectAnalysis *sourceAnalysis=nullptr;
+  std::map<LoadInst *,std::set<Field>> readFields;
+  bool fieldsEncoded(const std::set<Field> &fields) {
+    return !fields.empty() && llvm::all_of(fields,[&](Field field){return encodedFields.count(field);});
+  }
+  bool encodedLoad(LoadInst *load) {
+    return sourceAnalysis &&
+      (fieldsEncoded(readFields.at(load)) ||
+       encodedTables.count(sourceAnalysis->a.callbackTable(load->getPointerOperand())));
+  }
   bool representationABI(const AttributeSet &attributes) {
     for(auto kind:{Attribute::Alignment,Attribute::Dereferenceable,Attribute::DereferenceableOrNull,
                   Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,
@@ -53,9 +62,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     auto *bare=v->stripPointerCastsAndAliases();bool okay=false;
     if(function(bare) || isa<ConstantPointerNull>(bare))okay=true;
     else if(auto *arg=dyn_cast<Argument>(bare))okay=encodedArguments.count(arg);
-    else if(auto *load=dyn_cast<LoadInst>(bare))okay=sourceAnalysis &&
-      (encodedFields.count(sourceAnalysis->residence(load->getPointerOperand(),load)) ||
-       encodedTables.count(sourceAnalysis->a.callbackTable(load->getPointerOperand()))) &&
+    else if(auto *load=dyn_cast<LoadInst>(bare))okay=encodedLoad(load) &&
       (load->getType()->isPointerTy() || load->getType()->isIntegerTy(64));
     else if(auto *zero=dyn_cast<ConstantInt>(bare))okay=zero->isZero() && zero->getBitWidth()==64;
     else if(auto *cast=dyn_cast<Operator>(bare);cast && cast->getOpcode()==Instruction::PtrToInt &&
@@ -120,9 +127,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     IRBuilder<> builder(before);auto *type=builder.getInt64Ty();auto *bare=v->stripPointerCastsAndAliases();
     if(auto *f=function(bare))return ConstantInt::get(type,identity(f));
     if(auto *arg=dyn_cast<Argument>(bare);arg && encodedArguments.count(arg))return builder.CreatePtrToInt(arg,type,"entry.identity");
-    if(auto *load=dyn_cast<LoadInst>(bare);load && sourceAnalysis &&
-       (encodedFields.count(sourceAnalysis->residence(load->getPointerOperand(),load)) ||
-        encodedTables.count(sourceAnalysis->a.callbackTable(load->getPointerOperand()))))
+    if(auto *load=dyn_cast<LoadInst>(bare);load && encodedLoad(load))
       return load->getType()->isIntegerTy(64) ? static_cast<Value *>(load) : builder.CreatePtrToInt(load,type,"entry.identity");
     if(isa<ConstantPointerNull>(bare))return ConstantInt::get(type,0);
     if(auto *zero=dyn_cast<ConstantInt>(bare);zero && zero->isZero())return ConstantInt::get(type,0);
@@ -227,6 +232,11 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     CallbackSpecialize specialization;specialization.run(m,path);
     Analysis a(m,path,false);IndirectAnalysis analysis(a);analysis.discover();
     sourceAnalysis=&analysis;
+    // Freeze source residences before rewriting initializers and stores.
+    // Field validation revisits readers while solving a shared encoding.
+    readFields.clear();
+    for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i))
+      readFields.emplace(load,analysis.readResidences(load->getPointerOperand(),load));
     std::map<Field,json::Array> producerSites;
     if(std::getenv("EBPFOS_FIELD_BINDINGS_OUT"))
       for(auto &[field,info]:analysis.fields)producerSites.emplace(field,analysis.producerSites(info));
@@ -234,8 +244,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     for(auto &[copy,pairs]:analysis.transfers)for(auto [output,input]:pairs)
       readers[input].insert(copy->getFunction());
     for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i)) {
-      auto field=analysis.residence(load->getPointerOperand(),load);
-      if(field.first)readers[field].insert(&f);
+      for(auto field:readFields.at(load))readers[field].insert(&f);
     }
     // A folded immutable field still owns a code dependency. Publishing its
     // initializer owner must republish the specialized reader with it.
@@ -247,7 +256,8 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     std::map<CallBase *,IndirectAnalysis::Site *> calls;
     for(auto &s:analysis.sites)calls[s.call]=&s;
     std::set<Field> selected;
-    for(auto &s:analysis.sites)if(s.closed && s.fields.size()==1)selected.insert(*s.fields.begin());
+    for(auto &s:analysis.sites)if(s.closed)for(auto field:s.fields)
+      if(analysis.fields[field].unknown.empty())selected.insert(field);
     // Source fields feeding a selected field need the same representation,
     // including fields that are copied but never called themselves.
     bool added=true;
@@ -279,7 +289,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
            !analysis.clears.count(dyn_cast<MemSetInst>(call)) &&
            (memory.reads || memory.writes))selected.clear();
       }
-      if(auto *load=dyn_cast<LoadInst>(&i))if(!analysis.residence(load->getPointerOperand(),load).first) {
+      if(auto *load=dyn_cast<LoadInst>(&i))if(readFields.at(load).empty()) {
         if(a.callbackTable(load->getPointerOperand()))continue;
         if(analysis.privateDataAccess(load->getPointerOperand(),load->getType())) {
           ++analysis.privateDataReads;continue;
@@ -333,19 +343,17 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         else okay &= isa<Constant>(source.value) &&
           (function(source.value) || isa<ConstantPointerNull>(source.value));
       }
-      for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i))
-        if(analysis.residence(load->getPointerOperand(),load)==field)for(auto *user:load->users()) {
-          if(auto *call=dyn_cast<CallBase>(user))okay &= calls.count(call) && calls[call]->closed &&
-            calls[call]->fields.size()==1 && call->getCalledOperand()==load;
-          else if(auto *store=dyn_cast<StoreInst>(user))okay &= store->getValueOperand()==load &&
-            selected.count(analysis.residence(store->getPointerOperand(),store)) &&
-            m.getDataLayout().getTypeStoreSize(store->getValueOperand()->getType())==8;
-          else if(auto *compare=dyn_cast<ICmpInst>(user)) {
-            auto *other=compare->getOperand(compare->getOperand(0)==load ? 1 : 0);
-            okay &= compare->isEquality() && (isa<ConstantPointerNull>(other) ||
-              (function(other) && r.targets.count(function(other))));
-          } else okay=false;
+      for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i)) {
+        const auto &alternatives=readFields.at(load);
+        if(alternatives.count(field)) {
+          // Every address alternative observes the same identity encoding.
+          // Losing one field's readers/producers invalidates the merged load
+          // on the next fixed-point iteration, rather than rewriting half.
+          okay &= llvm::all_of(alternatives,[&](Field input){return selected.count(input);});
+          std::set<Value *> values;
+          okay &= storageValueUsers(load,a,calls,values);
         }
+      }
       for(auto &s:analysis.sites)if(s.fields.count(field))
         okay &= isa<CallInst>(s.call) && !s.call->hasOperandBundles() && !cast<CallInst>(s.call)->isMustTailCall() &&
           !s.call->getFunctionType()->isVarArg() && scalarABI(*s.call) && s.call->arg_size()<5;
@@ -382,7 +390,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     }
     std::set<Value *> storageValues;
     for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i))
-      if(encodedTables.count(a.callbackTable(load->getPointerOperand()))) {
+      if(encodedLoad(load)) {
         bool okay=storageValueUsers(load,a,calls,storageValues);
         if(!okay)report_fatal_error("callback storage representation changed after solving users");
       }
@@ -419,14 +427,10 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
             encoded(cast<Constant>(source.value)),m.getDataLayout()));
         }
       }
-      for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i))
-        if(analysis.residence(load->getPointerOperand(),load)==field)for(auto *user:load->users())
-          if(auto *compare=dyn_cast<ICmpInst>(user))for(unsigned index=0;index<2;++index)
-            if(function(compare->getOperand(index)))compare->setOperand(index,encoded(cast<Constant>(compare->getOperand(index))));
     }
     unsigned lowered=0,blocked=0,ordinal=0;json::Array unresolved;
     for(auto &s:analysis.sites) {
-      auto *old=dyn_cast<CallInst>(s.call);bool field=s.fields.size()==1 && selected.count(*s.fields.begin());
+      auto *old=dyn_cast<CallInst>(s.call);bool field=fieldsEncoded(s.fields);
       if(!s.closed || !old || old->hasOperandBundles() || old->isMustTailCall() || s.call->getFunctionType()->isVarArg() || !scalarABI(*s.call) ||
          (s.values.targets.size()>1 && ((!field && !scalarFlow(s.call->getCalledOperand())) || s.call->arg_size()>=5))) {
         // Keep the source reason on the call through extraction and ABI
@@ -446,7 +450,11 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         unresolved.push_back(std::move(row));
         ++blocked;continue;
       }
-      auto *md=description(a,s.prototype,field ? analysis.name(*s.fields.begin()) : "value-flow",s.values.targets,true);
+      std::string name="value-flow";
+      if(field) {
+        name.clear();for(auto input:s.fields){if(!name.empty())name+=" | ";name+=analysis.name(input);}
+      }
+      auto *md=description(a,s.prototype,name,s.values.targets,true);
       // A singleton needs no selector or rewritten storage representation.
       // Keep producing loads/calls (including atomic/volatile effects) intact.
       // Discovery has already checked the complete set and both prototypes.
@@ -456,7 +464,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         if(field)selector=builder.CreatePtrToInt(old->getCalledOperand(),builder.getInt64Ty(),"entry.identity");
         else {DenseMap<Value *,Value *> cache;selector=encode(old->getCalledOperand(),old,cache);}
         auto *entry=dispatch(a,s,ordinal++);
-        if(field)dispatchers[*s.fields.begin()].insert(entry);
+        if(field)for(auto input:s.fields)dispatchers[input].insert(entry);
         SmallVector<Value *> arguments{selector};
         for(auto &arg:old->args())arguments.push_back(arg);
         auto *call=builder.CreateCall(entry,arguments);call->setDebugLoc(old->getDebugLoc());

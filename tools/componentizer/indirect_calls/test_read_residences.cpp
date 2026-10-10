@@ -12,7 +12,8 @@ int main(int argc,char **argv) {
   Analysis a(*module,argv[2],false);IndirectAnalysis effects(a);
   // Reuse two existing source controls. These are compiler diagnostics,
   // not a new closure fixture or a KVM execution claim.
-  bool mismatch=StringRef(argv[3])=="mismatch";
+  StringRef mode(argv[3]);
+  bool mismatch=mode=="mismatch",observer=mode=="observer";
   auto *left=module->getNamedGlobal(mismatch ? "source" : "add_operations");
   auto *right=module->getNamedGlobal(mismatch ? "destination" : "unrelated");
   if(!left || !right)return 2;
@@ -31,9 +32,19 @@ int main(int argc,char **argv) {
   builder.CreateRetVoid();
   assert(!a.objectType(merged)); // No new nominal pointer authority.
   assert(!effects.residence(merged,load).first);
-  assert(effects.readResidences(merged,load).size()==2);
+  auto alternatives=effects.readResidences(merged,load);
+  assert(alternatives.size()==2);
   assert(effects.readResidences(unknown,unknownLoad).empty());
   assert(effects.readResidences(overrun,overrunLoad).empty());
+  // The two unsupported addresses test discovery above. Remove their unused
+  // loads so this lowering control has exactly the supported source readers.
+  overrunLoad->eraseFromParent();cast<Instruction>(overrun)->eraseFromParent();
+  unknownLoad->eraseFromParent();cast<Instruction>(unknown)->eraseFromParent();
+  if(observer) {
+    builder.SetInsertPoint(call);
+    auto *observed=builder.CreateLoad(PointerType::get(context,0),left);
+    builder.CreateICmpUGT(observed,ConstantPointerNull::get(PointerType::get(context,0)),"raw.address.order");
+  }
   effects.discover();
   auto values=effects.sourceFlow(load);
   auto site=llvm::find_if(effects.sites,[&](auto &site){return site.call==call;});
@@ -47,13 +58,51 @@ int main(int argc,char **argv) {
     assert(values.unknown.empty());
   }
   assert(!verifyModule(*module,&errs()));
-  // Multi-field storage still needs a common encoded representation.
-  // Discovery must not let CALLX escape when that lowering is unavailable.
+  // Compatible fields share the encoding and dispatch. A raw address observer
+  // on either input or an incompatible contract blocks the complete channel.
   setenv("EBPFOS_STATIC_CALL_BTF",argv[2],1);ModuleAnalysisManager manager;
   IndirectLower lower;lower.run(*module,manager);
-  assert(call->getMetadata("ebpfos.unresolved.call"));
+  bool refused=mismatch || observer || mode=="baseline";
+  if(refused) {
+    assert(call->getMetadata("ebpfos.unresolved.call"));
+    for(auto field:alternatives)assert(!lower.encodedFields.count(field));
+  }
+  else {
+    unsigned dispatchCalls=0;Function *mergedEntry=nullptr;
+    for(auto &instruction:instructions(*f))if(auto *lowered=dyn_cast<CallBase>(&instruction))
+      if(auto *entry=function(lowered->getCalledOperand());entry && entry->hasFnAttribute("ebpfos.generated")) {
+        ++dispatchCalls;mergedEntry=entry;assert(lowered->getMetadata("ebpfos.binding"));
+        unsigned directTargets=0;
+        for(auto &body:instructions(*entry))if(auto *direct=dyn_cast<CallBase>(&body);direct && !isa<IntrinsicInst>(direct)) {
+          assert(function(direct->getCalledOperand()));++directTargets;
+        }
+        assert(directTargets==3);
+        assert(cast<SwitchInst>(entry->getEntryBlock().getTerminator())->getNumCases()==3);
+      }
+    assert(dispatchCalls==1);
+    assert(lower.encodedFields.size()>=2);
+    unsigned published=0;
+    for(auto *row:module->getNamedMetadata("ebpfos.field.bindings")->operands()) {
+      auto *readers=cast<MDNode>(row->getOperand(3));
+      bool reader=false;for(auto &value:readers->operands())
+        reader |= cast<ValueAsMetadata>(value)->getValue()==f;
+      if(reader) {
+        ++published;bool registered=false;
+        for(auto &value:cast<MDNode>(row->getOperand(4))->operands())
+          registered |= cast<ValueAsMetadata>(value)->getValue()==mergedEntry;
+        assert(registered);
+      }
+    }
+    assert(published==2);
+  }
   assert(!verifyModule(*module,&errs()));
+  if(argc>4) {
+    std::error_code error;raw_fd_ostream output(argv[4],error);
+    if(error)return 2;
+    module->print(output,nullptr);
+  }
   outs()<<json::Value(json::Object{{"mode",argv[3]},{"fields",2},{"targets",int64_t(values.targets.size())},
     {"prototype_refused",bool(values.unknown.count("btf_prototype_mismatch"))},
-    {"unknown_input_refused",true},{"overrun_refused",true},{"nominal_authority_unchanged",true}})<<'\n';
+    {"unknown_input_refused",true},{"overrun_refused",true},{"nominal_authority_unchanged",true},
+    {"dispatch_lowered",!refused},{"raw_observer_refused",observer && refused}})<<'\n';
 }
