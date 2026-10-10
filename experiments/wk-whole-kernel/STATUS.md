@@ -1,12 +1,12 @@
 # Whole-image batch
 
-Last completed `212020`: **13,893/20,965 compiled; 2,829 own-body admitted; 2,602 closure-complete**. Delta: compiled 0; admitted +20 (21 gained/one lost); closed +18 (18 gained/zero lost). Attribution unavailable; all-eBPF boot/BusyBox untested.
+Completed `212020`: **13,893/20,965 compiled; 2,829 own-body admitted; 2,602 closure-complete**. Delta: compiled 0; admitted +20 (21 gained/one lost); closed +18 (18 gained/zero lost). Attribution unavailable; all-eBPF boot/BusyBox untested.
 
 Active `wk-20261010T001808Z`: **13,851 compiled**, -42 (17 gained/59 lost). Losses: 58 typed CPU/context storage, one BPF stack (U). Eight formerly admitted/five closed fail compilation; full admission/closure pending. [Causes](../../results/wk-20261010T001808Z/compiler-clusters.json.gz), [names/delta](../../results/wk-20261010T001808Z/compiler-function-delta.json.gz), [ELF audit](../../results/wk-20261010T001808Z/compiled-object-audit.json.gz).
 
 Early checkpoint: **115/512 selected originals own-body admitted** in 248.930s; six gained/nine lost versus `212020` in this cohort (six own CPU-offset rejections; three unmeasured). 494 raw verdicts reusable; 18 saturated 8-MiB logs stay uncached. Full delta pending. [Checkpoint](../../results/wk-early-stock-20261010T0144/summary.json.gz).
 
-Of 17 compilation gains, **13 load attempts: one own body admitted; 12 unmeasured**. Nine latest hit dependencies in 9.554s; all verdicts reusable. `mod_node_page_state` blocks six and `down_write` one (U); two loads name compiled callees absent from open groups. [Coverage](../../results/wk-compile-gains-stock-20261010/compilation-gain-coverage.json.gz), [observed callees](../../results/wk-compile-gains-stock-20261010/observed-load-symbols.json.gz). [Earlier three](../../results/wk-newly-compiled-stock-20261010/summary.json.gz) remain unmeasured after open groups/callee ABI stop (one saturated log).
+Of 17 compilation gains, **13 load attempts: one own body admitted; 12 unmeasured**. Nine hit dependencies in 9.554s; verdicts reusable. `mod_node_page_state` blocks six and `down_write` one (U); two loads name compiled callees absent from open groups. [Coverage](../../results/wk-compile-gains-stock-20261010/compilation-gain-coverage.json.gz), [observed callees](../../results/wk-compile-gains-stock-20261010/observed-load-symbols.json.gz). [Earlier three](../../results/wk-newly-compiled-stock-20261010/summary.json.gz) remain unmeasured after open groups/callee ABI stop (one saturated log).
 
 Active graph: 9,072 compiled roots reach uncompiled callees; 9,098 reach missing/unavailable/indirect dependencies (overlap). Blockers: `sized_strscpy` 8,752 (P); `__ebpfos_bound_apic_call_read` 8,737 (unavailable, SC); `copy_from_kernel_nofault` 8,737 (P); `_prb_read_valid` 8,734 (U); `__mod_zone_page_state` 8,733 (U). [Full rank/checks](../../results/wk-20261010T001808Z/compilation-dependency-ranking.json.gz).
 
