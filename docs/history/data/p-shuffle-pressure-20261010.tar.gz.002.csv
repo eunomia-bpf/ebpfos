@@ -1,0 +1,1285 @@
+member,line_in_preview,record,key,value
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].function,__sw_hweight32
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].lifted,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/lib/hweight.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].opcodes.ADD32rr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].opcodes.AND32i32,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].opcodes.AND32ri,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].opcodes.IMUL32rri,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].opcodes.MOV32rr,4
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].opcodes.POP64r,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].opcodes.PUSH64r,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].opcodes.SHR32r1,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].opcodes.SHR32ri,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].opcodes.SUB32rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].result_identity_inputs.length,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].result_identity_inputs[0],-1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].result_identity_inputs[1],1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].size,56
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].status,lifted
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[47].unresolved_inline_call_sites,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].decoded_instructions,24
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].direction_flag_clear_on_entry,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].function,__sw_hweight64
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].lifted,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/lib/hweight.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].opcodes.ADD64rr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].opcodes.AND64rr,4
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].opcodes.IMUL64rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].opcodes.MOV64ri,4
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].opcodes.MOV64rr,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].opcodes.POP64r,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].opcodes.PUSH64r,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].opcodes.SHR64r1,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].opcodes.SHR64ri,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].opcodes.SUB64rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].result_identity_inputs.length,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].result_identity_inputs[0],-1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].result_identity_inputs[1],1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].size,94
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].status,lifted
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[48].unresolved_inline_call_sites,121
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].decoded_instructions,20
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].failure,local frame call requires stack argument and escape analysis
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].function,arch_bpf_timed_may_goto
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/net/bpf_timed_may_goto.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].opcodes.CALL64pcrel32,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].opcodes.LEA64r,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].opcodes.LEAVE64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].opcodes.MOV64rr,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].opcodes.POP64r,6
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].opcodes.PUSH64r,7
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].size,36
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].status,unavailable
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[49].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].decoded_instructions,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].failure,call requires a linked scalar C register ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].function,clear_bhb_loop
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/entry/entry_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].opcodes.CALL64pcrel32,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].opcodes.JCC_1,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].opcodes.JMP_1,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].opcodes.JMP_4,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].opcodes.LFENCE,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].opcodes.MOV32ri,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].opcodes.MOV64rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].opcodes.POP64r,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].opcodes.PUSH64r,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].opcodes.RET64,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].opcodes.SUB32ri8,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].size,166
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].status,unavailable
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[50].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[51].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[51].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[51].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[51].function,compat_sys_epoll_pwait
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[51].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[51].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[51].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[51].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[51].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[51].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[52].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[52].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[52].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[52].function,compat_sys_epoll_pwait2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[52].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[52].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[52].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[52].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[52].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[52].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[53].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[53].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[53].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[53].function,compat_sys_fadvise64_64
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[53].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[53].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[53].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[53].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[53].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[53].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[54].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[54].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[54].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[54].function,compat_sys_fanotify_mark
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[54].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[54].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[54].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[54].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[54].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[54].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[55].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[55].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[55].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[55].function,compat_sys_get_robust_list
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[55].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[55].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[55].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[55].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[55].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[55].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[56].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[56].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[56].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[56].function,compat_sys_getitimer
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[56].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[56].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[56].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[56].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[56].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[56].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[57].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[57].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[57].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[57].function,compat_sys_getsockopt
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[57].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[57].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[57].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[57].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[57].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[57].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[58].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[58].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[58].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[58].function,compat_sys_io_pgetevents
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[58].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[58].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[58].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[58].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[58].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[58].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[59].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[59].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[59].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[59].function,compat_sys_io_pgetevents_time64
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[59].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[59].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[59].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[59].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[59].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[59].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[60].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[60].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[60].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[60].function,compat_sys_io_setup
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[60].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[60].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[60].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[60].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[60].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[60].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[61].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[61].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[61].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[61].function,compat_sys_io_submit
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[61].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[61].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[61].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[61].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[61].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[61].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[62].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[62].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[62].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[62].function,compat_sys_ipc
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[62].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[62].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[62].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[62].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[62].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[62].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[63].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[63].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[63].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[63].function,compat_sys_kexec_load
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[63].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[63].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[63].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[63].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[63].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[63].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[64].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[64].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[64].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[64].function,compat_sys_keyctl
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[64].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[64].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[64].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[64].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[64].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[64].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[65].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[65].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[65].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[65].function,compat_sys_mq_getsetattr
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[65].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[65].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[65].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[65].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[65].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[65].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[66].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[66].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[66].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[66].function,compat_sys_mq_notify
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[66].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[66].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[66].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[66].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[66].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[66].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[67].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[67].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[67].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[67].function,compat_sys_mq_open
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[67].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[67].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[67].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[67].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[67].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[67].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[68].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[68].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[68].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[68].function,compat_sys_msgctl
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[68].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[68].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[68].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[68].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[68].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[68].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[69].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[69].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[69].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[69].function,compat_sys_msgrcv
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[69].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[69].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[69].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[69].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[69].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[69].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[70].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[70].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[70].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[70].function,compat_sys_msgsnd
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[70].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[70].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[70].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[70].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[70].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[70].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[71].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[71].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[71].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[71].function,compat_sys_old_msgctl
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[71].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[71].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[71].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[71].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[71].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[71].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[72].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[72].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[72].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[72].function,compat_sys_old_semctl
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[72].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[72].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[72].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[72].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[72].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[72].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[73].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[73].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[73].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[73].function,compat_sys_old_shmctl
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[73].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[73].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[73].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[73].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[73].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[73].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[74].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[74].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[74].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[74].function,compat_sys_open_by_handle_at
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[74].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[74].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[74].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[74].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[74].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[74].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[75].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[75].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[75].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[75].function,compat_sys_ppoll_time32
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[75].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[75].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[75].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[75].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[75].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[75].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[76].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[76].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[76].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[76].function,compat_sys_process_vm_readv
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[76].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[76].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[76].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[76].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[76].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[76].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[77].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[77].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[77].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[77].function,compat_sys_process_vm_writev
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[77].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[77].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[77].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[77].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[77].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[77].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[78].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[78].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[78].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[78].function,compat_sys_pselect6_time32
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[78].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[78].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[78].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[78].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[78].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[78].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[79].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[79].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[79].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[79].function,compat_sys_recv
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[79].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[79].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[79].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[79].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[79].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[79].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[80].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[80].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[80].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[80].function,compat_sys_recvfrom
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[80].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[80].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[80].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[80].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[80].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[80].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[81].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[81].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[81].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[81].function,compat_sys_recvmmsg_time32
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[81].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[81].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[81].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[81].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[81].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[81].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[82].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[82].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[82].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[82].function,compat_sys_recvmmsg_time64
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[82].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[82].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[82].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[82].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[82].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[82].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[83].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[83].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[83].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[83].function,compat_sys_recvmsg
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[83].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[83].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[83].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[83].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[83].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[83].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[84].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[84].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[84].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[84].function,compat_sys_rt_sigtimedwait_time32
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[84].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[84].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[84].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[84].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[84].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[84].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[85].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[85].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[85].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[85].function,compat_sys_s390_ipc
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[85].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[85].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[85].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[85].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[85].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[85].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[86].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[86].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[86].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[86].function,compat_sys_semctl
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[86].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[86].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[86].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[86].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[86].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[86].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[87].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[87].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[87].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[87].function,compat_sys_sendmmsg
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[87].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[87].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[87].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[87].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[87].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[87].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[88].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[88].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[88].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[88].function,compat_sys_sendmsg
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[88].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[88].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[88].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[88].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[88].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[88].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[89].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[89].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[89].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[89].function,compat_sys_set_robust_list
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[89].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[89].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[89].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[89].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[89].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[89].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[90].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[90].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[90].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[90].function,compat_sys_setitimer
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[90].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[90].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[90].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[90].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[90].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[90].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[91].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[91].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[91].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[91].function,compat_sys_setsockopt
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[91].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[91].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[91].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[91].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[91].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[91].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[92].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[92].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[92].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[92].function,compat_sys_shmat
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[92].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[92].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[92].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[92].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[92].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[92].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[93].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[93].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[93].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[93].function,compat_sys_shmctl
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[93].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[93].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[93].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[93].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[93].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[93].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[94].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[94].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[94].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[94].function,compat_sys_signalfd
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[94].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[94].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[94].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[94].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[94].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[94].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[95].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[95].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[95].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[95].function,compat_sys_signalfd4
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[95].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[95].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[95].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[95].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[95].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[95].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[96].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[96].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[96].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[96].function,compat_sys_socketcall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[96].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[96].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[96].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[96].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[96].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[96].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[97].alias_target,sys_ni_syscall
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[97].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[97].failure,alias requires prototype-compatible linking to existing IR body
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[97].function,compat_sys_timer_create
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[97].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[97].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[97].size,17
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[97].status,assembly alias
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[97].target_has_ir_body,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[97].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].abi_source,prototype established by assembly tail transfer
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].decoded_instructions,53
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].function,copy_page_regs
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].lifted,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/lib/copy_page_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].opcodes.ADD64ri8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].opcodes.DEC32r,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].opcodes.DEC64r,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].opcodes.JCC_1,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].opcodes.LEA64r,4
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].opcodes.MOV32ri,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].opcodes.MOV64mr,18
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].opcodes.MOV64rm,18
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].opcodes.NOOPL,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].opcodes.NOOPW,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].opcodes.PREFETCHT0,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].opcodes.SUB64ri8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].size,216
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].status,lifted
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[98].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].decoded_instructions,33
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].failure,symbolic data relocation requires typed data binding
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].function,ftrace_caller
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/kernel/ftrace_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].opcodes.ADD64ri32,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].opcodes.CALL64pcrel32,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].opcodes.LEA64r,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].opcodes.MOV64mi32,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].opcodes.MOV64mr,11
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].opcodes.MOV64rm,12
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].opcodes.MOV64rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].opcodes.SUB64ri32,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].opcodes.SUB64ri8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].size,195
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].status,unavailable
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[99].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].decoded_instructions,91
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].failure,symbolic data relocation requires typed data binding
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].function,ftrace_regs_caller
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/kernel/ftrace_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.ADD64ri32,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.ADD64ri8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.AND64ri8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.CALL64pcrel32,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.INT3,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.JCC_1,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.LEA64r,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.MOV64mi32,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.MOV64mr,26
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.MOV64ri32,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.MOV64rm,38
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.MOV64rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.POPF64,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.PUSHF64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.RET64,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.SUB64ri32,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.SUB64ri8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.TEST64rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].opcodes.TEST8i8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].size,477
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].status,unavailable
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[100].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[101].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[101].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[101].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[101].decoded_instructions,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[101].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[101].failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[101].function,ftrace_stub
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[101].lifted,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[101].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/kernel/ftrace_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[101].opcodes.ENDBR64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[101].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[101].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[101].size,5
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[101].status,lifted
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[101].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[102].abi_failure,no observed caller ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[102].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[102].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[102].decoded_instructions,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[102].direction_flag_clear_on_entry,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[102].failure,no observed caller ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[102].function,ftrace_stub_direct_tramp
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[102].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[102].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/kernel/ftrace_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[102].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[102].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[102].size,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[102].status,unavailable
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[102].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[103].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[103].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[103].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[103].decoded_instructions,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[103].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[103].failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[103].function,ftrace_stub_graph
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[103].lifted,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[103].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/kernel/ftrace_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[103].opcodes.ENDBR64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[103].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[103].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[103].size,5
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[103].status,lifted
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[103].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].decoded_instructions,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].function,int3_selftest_callee
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].lifted,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].missing_source_object,.build/p-asm-files/alternative-module.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].object,LLVM module assembly
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].opcodes.MOV32mi,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].size,7
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].status,lifted
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[104].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].abi_source,LLVM memory intrinsic runtime C ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].decoded_instructions,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].function,memcpy
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].lifted,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/lib/memcpy_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].opcodes.ENDBR64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].opcodes.JMP_1,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].size,15
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].status,lifted
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[105].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].abi_source,prototype established by assembly tail transfer
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].decoded_instructions,74
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].function,memcpy_orig
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].lifted,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/lib/memcpy_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.ADD32ri8,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.ADD64rr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.CMP32ri8,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.CMP64ri8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.CMP8rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.JCC_1,9
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.JMP_1,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.LEA64r,4
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.MOV32mr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.MOV32rm,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.MOV64mr,14
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.MOV64rm,14
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.MOV64rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.MOV8mr,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.MOVZX32rm8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.MOVZX64rm8,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.NOOPL,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.RET64,4
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.SUB32ri8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.SUB64ri8,4
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].opcodes.SUB64rr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].size,271
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].status,lifted
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[106].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].abi_source,LLVM memory intrinsic runtime C ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].decoded_instructions,114
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].function,memmove
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].lifted,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/lib/memmove_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.ADD64ri8,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.ADD64rr,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.CLD,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.CMP64ri32,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.CMP64ri8,7
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.CMP64rr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.CMP8rr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.ENDBR64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.JCC_1,13
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.JCC_4,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.JMP_1,4
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.JMP_4,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.LEA64r,7
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.MOV16mr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.MOV16rm,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.MOV32mr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.MOV32rm,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.MOV64mr,16
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.MOV64rm,16
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.MOV64rr,5
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.MOV8mr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.MOV8rm,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.MOVSQ,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.NOOP,6
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.SHR64ri,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.STD,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.SUB64ri8,4
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].opcodes.SUB64rr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].size,425
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].status,lifted
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[107].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].abi_source,LLVM memory intrinsic runtime C ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].decoded_instructions,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].function,memset
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].lifted,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/lib/memset_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].opcodes.ENDBR64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].opcodes.JMP_1,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].size,21
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].status,lifted
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[108].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].abi_source,prototype established by assembly tail transfer
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].decoded_instructions,48
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].function,memset_orig
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].lifted,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/lib/memset_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.ADD64rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.AND32ri8,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.CMP64ri8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.DEC32r,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.DEC64r,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.IMUL64rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.JCC_1,8
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.JMP_4,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.LEA64r,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.MOV32rr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.MOV64mr,10
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.MOV64ri,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.MOV64ri32,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.MOV64rr,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.MOV8mr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.MOVZX32rr8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.NOOPL,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.NOOPW,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.SHR32ri,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.SHR64ri,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].opcodes.SUB64rr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].size,172
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].status,lifted
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[109].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].abi_failure,no observed caller ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].decoded_instructions,4
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].direction_flag_clear_on_entry,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].failure,no observed caller ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].function,native_save_fl
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/kernel/irqflags.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].opcodes.ENDBR64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].opcodes.POP64r,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].opcodes.PUSHF64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].size,7
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].status,unavailable
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[110].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].decoded_instructions,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].function,nop_func
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].lifted,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].missing_source_object,.build/p-asm-files/alternative-module.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].object,LLVM module assembly
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].opcodes.ENDBR64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].size,5
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].status,lifted
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[111].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].decoded_instructions,23
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].function,preempt_schedule_notrace_thunk
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].lifted,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/entry/thunk.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].opcodes.CALL64pcrel32,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].opcodes.MOV64rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].opcodes.POP64r,10
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].opcodes.PUSH64r,10
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].rebound_single_call_sites,471
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].result_identity_inputs.length,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].result_identity_inputs[0],0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].size,37
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].status,lifted
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[112].unresolved_inline_call_sites,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].decoded_instructions,23
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].function,preempt_schedule_thunk
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].lifted,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/entry/thunk.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].opcodes.CALL64pcrel32,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].opcodes.MOV64rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].opcodes.POP64r,10
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].opcodes.PUSH64r,10
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].rebound_single_call_sites,1204
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].result_identity_inputs.length,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].result_identity_inputs[0],0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].size,37
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].status,lifted
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[113].unresolved_inline_call_sites,59
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].decoded_instructions,41
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].failure,fault MOV requires its image descriptor
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].function,rep_movs_alternative
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/lib/copy_user_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.ADD64ri8,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.ADD64rr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.AND32ri8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.AND64ri8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.CMP32ri8,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.CMP64ri8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.DEC64r,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.INC64r,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.JCC_1,7
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.JMP_1,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.LEA64r,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.MOV32rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.MOV64mr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.MOV64rm,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.MOV64rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.MOV8mr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.MOV8rm,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.MOVSQ,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.RET64,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.SHR64ri,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.SUB32ri8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.SUB64rr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].opcodes.TEST32rr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].size,113
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].status,unavailable
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[114].unresolved_inline_call_sites,231
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].abi_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].decoded_instructions,35
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].direction_flag_clear_on_entry,true
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].failure,fault MOV requires its image descriptor
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].function,rep_stos_alternative
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].native_caller_zero_high_inputs.length,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].native_caller_zero_high_inputs[0],0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/lib/clear_page_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].opcodes.ADD64ri8,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].opcodes.CMP32ri8,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].opcodes.CMP64ri8,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].opcodes.DEC64r,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].opcodes.INC64r,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].opcodes.JCC_1,9
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].opcodes.JMP_1,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].opcodes.MOV64mr,9
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].opcodes.MOV8mr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].opcodes.RET64,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].opcodes.SUB32ri8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].opcodes.SUB64ri8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].opcodes.TEST32rr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].size,103
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].status,unavailable
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[115].unresolved_inline_call_sites,11
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[116].abi_failure,no observed caller ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[116].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[116].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[116].decoded_instructions,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[116].direction_flag_clear_on_entry,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[116].failure,no observed caller ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[116].function,sev_verify_cbit
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[116].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[116].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/kernel/head_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[116].opcodes.MOV64rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[116].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[116].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[116].size,4
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[116].status,unavailable
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[116].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].abi_failure,no observed caller ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].decoded_instructions,16
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].direction_flag_clear_on_entry,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].failure,no observed caller ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].function,this_cpu_cmpxchg16b_emu
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/lib/cmpxchg16b_emu.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].opcodes.AND32mi8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].opcodes.CLI,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].opcodes.CMP64rm,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].opcodes.JCC_1,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].opcodes.MOV64mr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].opcodes.MOV64rm,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].opcodes.OR32mi8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].opcodes.POPF64,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].opcodes.PUSHF64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].opcodes.RET64,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].size,45
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].status,unavailable
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[117].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].abi_failure,no observed caller ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].decoded_instructions,72
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].direction_flag_clear_on_entry,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].failure,no observed caller ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].function,verify_cpu
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/kernel/head_64.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.AND32i32,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.AND32ri,4
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.BTR32ri8,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.CMP32i32,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.CMP32ri,7
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.CMP32ri8,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.CPUID,6
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.JCC_1,15
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.JCC_4,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.JMP_1,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.MOV16ri,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.MOV32ri,9
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.MOV32rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.POPF64,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.PUSH64i8,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.PUSHF64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.RDMSR,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.RET64,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.SHR32ri,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.TEST16rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.WRMSR,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.XOR16rr,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.XOR32ri,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].opcodes.XOR32rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].size,241
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].status,unavailable
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[118].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].abi_failure,no observed caller ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].closures_blocked,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].decode_failure,
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].decoded_instructions,23
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].direction_flag_clear_on_entry,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].failure,no observed caller ABI
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].function,warn_thunk_thunk
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].lifted,false
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].object,/workspaces/repository/.build/p-shuffle-helper-20261010/assembly-source-objects/arch/x86/entry/entry.o
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].opcodes.CALL64pcrel32,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].opcodes.MOV64rr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].opcodes.POP64r,10
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].opcodes.PUSH64r,10
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].opcodes.RET64,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].rebound_single_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].size,37
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].status,unavailable
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,functions[119].unresolved_inline_call_sites,0
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,lifted,29
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.__htab_map_lookup_and_delete_batch,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.__save_altstack,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.__x64_sys_file_getattr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.__x64_sys_getcpu,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.__x64_sys_getgroups,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.__x64_sys_listns,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.__x64_sys_pidfd_send_signal,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.__x64_sys_prctl,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.__x64_sys_sched_getattr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.__x64_sys_sched_setattr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.alloc_low_pages,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.bpf_ebpfos_effect_clear_user,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.bpf_obj_get_info_by_fd,6
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.bpf_obj_get_next_id,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.bpf_token_get_info_by_fd,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.btf_get_info_by_fd,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.cap_validate_magic,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.clear_page,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.copy_fpstate_to_sigframe,4
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.copy_process,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.copy_siginfo_to_user,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.dup_task_struct,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.elf_load,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.file_ioctl,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.freeze_inc,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.freeze_super,4
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.generic_map_delete_batch,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.generic_map_lookup_batch,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.generic_map_update_batch,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.get_tsc_mode,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.handle_mm_fault,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.ioctl_getflags,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.iov_iter_zero,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.kernel_clone,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.kernel_init_pages,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.kernel_wait4,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.memweight,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.ns_ioctl,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.perf_copy_attr,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.pidfd_ioctl,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.pipe_ioctl,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.pty_bsd_ioctl,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.pty_unix98_ioctl,3
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.random_ioctl,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.read_zero,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.receive_fd,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.setup_arch_pebs_sample_data,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.setup_pebs_adaptive_sample_data,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.shmem_get_folio_gfp,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.thaw_super_locked,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.tty_mode_ioctl,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.vfs_open_tree,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.vt_do_diacrit,2
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_owners.vt_do_kbkeycode_ioctl,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,native_inline_register_sites,79
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,rebound_callers.length,1251
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,schema,1
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,selected,120
+p-shuffle-pressure-20261010/diagnostics/constant-all.json,0,json,unavailable,44
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,109,repeated_observation,occurrences,2
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,109,repeated_observation,last_source_line,159
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,13,observation,text,"/usr/lib/llvm-18/include/llvm/ADT/SmallVector.h:1175:7: error: static assertion failed due to requirement 'sizeof(asm_lifter::VectorState::Shuffle) <= 256': You are trying to use a default number of inlined elements for `SmallVector<T>` but `sizeof(T)` is really big! Please use an explicit number of inlined elements with `SmallVector<T, N>` to make sure you really want that much inline storage."
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,30,observation,text,.build/p-shuffle-helper-20261010/source/tools/componentizer/plan/asm_function_lifter.h:1696:48: error: use of undeclared identifier 'inst'; did you mean 'FunctionInstruction::inst'?
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,37,observation,text,.build/p-shuffle-helper-20261010/source/tools/componentizer/plan/asm_function_lifter.h:1696:19: error: variable 'freeze' with type 'auto *' has incompatible initializer of type 'const llvm::FreezeInst'
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,40,observation,text,.build/p-shuffle-helper-20261010/source/tools/componentizer/plan/asm_function_lifter.h:1700:30: error: use of undeclared identifier 'inst'; did you mean 'rint'?
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,52,observation,text,.build/p-shuffle-helper-20261010/source/tools/componentizer/plan/asm_function_lifter.h:1703:49: error: use of undeclared identifier 'inst'
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,55,observation,text,.build/p-shuffle-helper-20261010/source/tools/componentizer/plan/asm_function_lifter.h:1703:80: error: use of undeclared identifier 'inst'
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,58,observation,text,.build/p-shuffle-helper-20261010/source/tools/componentizer/plan/asm_function_lifter.h:1704:25: error: use of undeclared identifier 'inst'
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,61,observation,text,.build/p-shuffle-helper-20261010/source/tools/componentizer/plan/asm_function_lifter.h:1704:32: error: use of undeclared identifier 'inst'; did you mean 'int'?
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,65,observation,text,.build/p-shuffle-helper-20261010/source/tools/componentizer/plan/asm_function_lifter.h:1704:36: error: cannot use dot operator on a type
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,68,observation,text,.build/p-shuffle-helper-20261010/source/tools/componentizer/plan/asm_function_lifter.h:1706:43: error: use of undeclared identifier 'inst'
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,71,observation,text,.build/p-shuffle-helper-20261010/source/tools/componentizer/plan/asm_function_lifter.h:1706:51: error: use of undeclared identifier 'inst'; did you mean 'int'?
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,75,observation,text,.build/p-shuffle-helper-20261010/source/tools/componentizer/plan/asm_function_lifter.h:1706:55: error: cannot use dot operator on a type
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,78,observation,text,.build/p-shuffle-helper-20261010/source/tools/componentizer/plan/asm_function_lifter.h:1707:20: error: use of undeclared identifier 'inst'; did you mean 'int'?
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,82,observation,text,.build/p-shuffle-helper-20261010/source/tools/componentizer/plan/asm_function_lifter.h:1707:24: error: cannot use dot operator on a type
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,85,observation,text,.build/p-shuffle-helper-20261010/source/tools/componentizer/plan/asm_function_lifter.h:1707:39: error: use of undeclared identifier 'inst'; did you mean 'int'?
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,89,observation,text,.build/p-shuffle-helper-20261010/source/tools/componentizer/plan/asm_function_lifter.h:1707:43: error: cannot use dot operator on a type
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,109,observation,text,/usr/lib/llvm-18/include/llvm/Support/Casting.h:64:53: error: no matching function for call to 'classof'
+p-shuffle-pressure-20261010/diagnostics/constant-build.log,150,observation,text,/usr/lib/llvm-18/include/llvm/Support/Casting.h:490:54: error: functional-style cast from rvalue to reference type 'CastReturnType' (aka 'const llvm::FreezeInst &')
+p-shuffle-pressure-20261010/diagnostics/catalog.json,0,json,functions.length,497
+p-shuffle-pressure-20261010/diagnostics/catalog.json,0,json,linker_map,/workspaces/canonical/20261006-2d3e88d9f/linker.map
+p-shuffle-pressure-20261010/diagnostics/catalog.json,0,json,source_archive,results/p-asm-attribution-20261007.tar.gz
+p-shuffle-pressure-20261010/diagnostics/catalog.json,0,json,source_member,p-asm-attribution-20261007/census-with-module.json
+p-shuffle-pressure-20261010/analysis-inputs.json,0,json,llvm,Ubuntu LLVM version 18.1.3
+p-shuffle-pressure-20261010/analysis-inputs.json,0,json,git,85328e32dc65f33a1fb417102ba77d45956d09d2
+p-shuffle-pressure-20261010/analysis-inputs.json,0,json,backend,frozen WK110731
+p-shuffle-pressure-20261010/analysis-inputs.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f/
+p-shuffle-pressure-20261010/analysis-inputs.json,0,json,product_rule_retained,false
+p-shuffle-pressure-20261010/analysis-inputs.json,0,json,KVM_execution,false
+p-shuffle-pressure-20261010/analysis-inputs.json,0,json,stock_load,false
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,rows,514
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,columns.length,7
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,columns[0],kind
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,columns[1],rule
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,columns[2],function
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,columns[3],outcome
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,columns[4],value
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,columns[5],detail
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,columns[6],raw
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,malformed_rows,0
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,header_recognized,true
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,preface.length,0
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,schema_known,true
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,schema_source,named header
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,counts.kind.assembly_body,480
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,counts.kind.assembly_count,20
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,counts.kind.scoped_compile,9
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,counts.kind.core_hub,3
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,counts.kind.trial_failure,2
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,outcomes.length,0
+p-shuffle-pressure-20261010/csv-before-lf.csv,0,json,small_rows.length,514
+p-shuffle-pressure-20261010/csv-publication-check.log,16,observation,text,"+assembly_body,baseline,int3_selftest_asm,unavailable,0,unsupported opcode (semantics or KOperation required): INT3,diagnostics/baseline-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,46,observation,text,"+assembly_body,baseline,__WARN_trap,unavailable,0,unsupported declared ABI,diagnostics/baseline-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,52,observation,text,"+assembly_body,baseline,__get_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,54,observation,text,"+assembly_body,baseline,__get_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,56,observation,text,"+assembly_body,baseline,__get_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,58,observation,text,"+assembly_body,baseline,__get_user_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,60,observation,text,"+assembly_body,baseline,__get_user_nocheck_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,64,observation,text,"+assembly_body,baseline,__get_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,66,observation,text,"+assembly_body,baseline,__get_user_nocheck_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,80,observation,text,"+assembly_body,baseline,__put_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,82,observation,text,"+assembly_body,baseline,__put_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,84,observation,text,"+assembly_body,baseline,__put_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,92,observation,text,"+assembly_body,baseline,__put_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/baseline-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,266,observation,text,"+assembly_body,outlined-shuffle,int3_selftest_asm,unavailable,0,unsupported opcode (semantics or KOperation required): INT3,diagnostics/candidate-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,296,observation,text,"+assembly_body,outlined-shuffle,__WARN_trap,unavailable,0,unsupported declared ABI,diagnostics/candidate-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,302,observation,text,"+assembly_body,outlined-shuffle,__get_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,304,observation,text,"+assembly_body,outlined-shuffle,__get_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,306,observation,text,"+assembly_body,outlined-shuffle,__get_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,308,observation,text,"+assembly_body,outlined-shuffle,__get_user_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,310,observation,text,"+assembly_body,outlined-shuffle,__get_user_nocheck_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,314,observation,text,"+assembly_body,outlined-shuffle,__get_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,316,observation,text,"+assembly_body,outlined-shuffle,__get_user_nocheck_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,330,observation,text,"+assembly_body,outlined-shuffle,__put_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,332,observation,text,"+assembly_body,outlined-shuffle,__put_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,334,observation,text,"+assembly_body,outlined-shuffle,__put_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,342,observation,text,"+assembly_body,outlined-shuffle,__put_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/candidate-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,516,observation,text,"+assembly_body,constant-local-fold,int3_selftest_asm,unavailable,0,unsupported opcode (semantics or KOperation required): INT3,diagnostics/constant-literal-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,546,observation,text,"+assembly_body,constant-local-fold,__WARN_trap,unavailable,0,unsupported declared ABI,diagnostics/constant-literal-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,552,observation,text,"+assembly_body,constant-local-fold,__get_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,554,observation,text,"+assembly_body,constant-local-fold,__get_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,556,observation,text,"+assembly_body,constant-local-fold,__get_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,558,observation,text,"+assembly_body,constant-local-fold,__get_user_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,560,observation,text,"+assembly_body,constant-local-fold,__get_user_nocheck_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,564,observation,text,"+assembly_body,constant-local-fold,__get_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,566,observation,text,"+assembly_body,constant-local-fold,__get_user_nocheck_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,580,observation,text,"+assembly_body,constant-local-fold,__put_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,582,observation,text,"+assembly_body,constant-local-fold,__put_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,584,observation,text,"+assembly_body,constant-local-fold,__put_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,592,observation,text,"+assembly_body,constant-local-fold,__put_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-literal-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,766,observation,text,"+assembly_body,constant-bswap,int3_selftest_asm,unavailable,0,unsupported opcode (semantics or KOperation required): INT3,diagnostics/constant-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,796,observation,text,"+assembly_body,constant-bswap,__WARN_trap,unavailable,0,unsupported declared ABI,diagnostics/constant-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,802,observation,text,"+assembly_body,constant-bswap,__get_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,804,observation,text,"+assembly_body,constant-bswap,__get_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,806,observation,text,"+assembly_body,constant-bswap,__get_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,808,observation,text,"+assembly_body,constant-bswap,__get_user_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,810,observation,text,"+assembly_body,constant-bswap,__get_user_nocheck_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,814,observation,text,"+assembly_body,constant-bswap,__get_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,816,observation,text,"+assembly_body,constant-bswap,__get_user_nocheck_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,830,observation,text,"+assembly_body,constant-bswap,__put_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,832,observation,text,"+assembly_body,constant-bswap,__put_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,834,observation,text,"+assembly_body,constant-bswap,__put_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,842,observation,text,"+assembly_body,constant-bswap,__put_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/constant-all.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,1004,observation,text,"+scoped_compile,baseline,sha256_transform_rorx,codegen,66,""error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."",diagnostics/rejected-helper-scope.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,1006,observation,text,"+scoped_compile,outlined-shuffle,sha256_transform_rorx,codegen,106,""error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."",diagnostics/rejected-helper-scope.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,1008,observation,text,"+scoped_compile,constant-local-fold,sha256_transform_rorx,codegen,66,""error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."",diagnostics/constant-literal-scope.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,1010,observation,text,"+scoped_compile,constant-bytewise,sha256_transform_rorx,codegen,97,""error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."",diagnostics/rejected-constant-scope.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,1012,observation,text,"+scoped_compile,constant-bswap,sha256_transform_rorx,codegen,95,""error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."",diagnostics/scope.json"
+p-shuffle-pressure-20261010/csv-publication-check.log,1022,observation,text,"+core_hub,WK132432,_prb_read_valid,assembly-requirements,0,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681,results/wk-20261010T132432Z/per-function.jsonl.gz"
+p-shuffle-pressure-20261010/csv-publication-check.log,1022,field,opcode,MOV32rm;
+p-shuffle-pressure-20261010/csv-publication-check.log,1024,observation,text,"+core_hub,WK132432,copy_from_kernel_nofault,assembly-requirements,0,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault,results/wk-20261010T132432Z/per-function.jsonl.gz"
+p-shuffle-pressure-20261010/csv-publication-check.log,1024,field,opcode,MOV64rm;
+p-shuffle-pressure-20261010/csv-publication-check.log,1026,observation,text,"+core_hub,WK132432,sized_strscpy,assembly-requirements,0,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962,results/wk-20261010T132432Z/per-function.jsonl.gz"
+p-shuffle-pressure-20261010/csv-publication-check.log,1026,field,opcode,MOV64rm
+p-shuffle-pressure-20261010/csv-publication-check.log,1026,field,type,20
+p-shuffle-pressure-20261010/csv-publication-check.log,1026,field,data,20
+p-shuffle-pressure-20261010/csv-publication-check.log,1026,field,fixup,.text:3;
+p-shuffle-pressure-20261010/csv-publication-check.log,1028,observation,text,"+trial_failure,IRBuilder anchor,,segmentation_fault,1,Builder insertion point retained erased first result load; fresh builder per live result fixes it,diagnostics/erased-anchor-crash.log"
+p-shuffle-pressure-20261010/csv-publication-check.log,1030,observation,text,"+trial_failure,SmallVector capacity,,compile_failure,1,LLVM 18 rejects default inline capacity for a 648-byte record; explicit zero capacity builds,diagnostics/constant-build.log"
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,regular_files,873
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,member_bytes,51245197
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..gz,19
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..log,28
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..mir,7
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..bc,21
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..tsv,8
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..json,12
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..so,29
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],8
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..o,29
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..ll,30
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..py,268
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..sh,19
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..c,85
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,132
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..cc,1
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..md,13
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..h,147
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..lds,1
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..S,15
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,29
+p-shuffle-pressure-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,29
