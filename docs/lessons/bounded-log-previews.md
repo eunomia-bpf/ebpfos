@@ -2,6 +2,8 @@
 
 An evidence extract can omit a decisive failure while retaining the complete raw log. Searching only the beginning and end of a log is not a complete search of its diagnostics, and line numbers in that preview are not original source coordinates.
 
+The oldest retained [October 1 planner record](../history/data/p-planner-20261001.tar.gz.md) later exposed a different size boundary: one selected summary line exceeded the per-record scalar limit. A sequential read recovered its planner fields and complete printed counter into a [supplemental CSV](../history/data/p-planner-20261001.tar.gz.diagnostics.csv), without replacing the earlier extracts or rereading their compiler outputs. The historical writer and committed table establish that its printed taxonomy is actually a composition-edge counter; the [counter lesson](planner-taxonomy-reused-counter.md) records that defect. The original reader-limit observation remains historical metadata, while the current recovery resolves the hold. No generic reader change, compiler run or guest execution followed.
+
 ## What happened
 
 On 2026-10-10 [cd117a69](https://github.com/eunomia-bpf/ebpfos/commit/cd117a69) changed the data extractor's log handling. Its prior implementation read selected text up to 2 MB, then reduced nonstructured text above 12,000 characters to the first and last 6,000 with an omission marker. The repair retains selected `.log`/`.txt` contents in full within that existing size bound and marks inspection version 2. New analyses identify source-line coordinates; older extracts explicitly retain preview coordinates. Evidence is the [exact script revision](https://github.com/eunomia-bpf/ebpfos/blob/cd117a69/scripts/results-records.py) and [retained data index](../history/data/INDEX.md).
