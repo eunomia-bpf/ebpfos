@@ -78,6 +78,8 @@ def main():
                         help='sample both scalar-input axes without enumerating their whole product')
     parser.add_argument('--scalar-argument-mask', action='append', default=[],
                         help='same diagnostic scalar argument=index mask domain in both arms (index=mask)')
+    parser.add_argument('--scalar-global-word', action='append', default=[],
+                        help='same mutable scalar state input in both arms (global=input-word-index)')
     a = parser.parse_args()
     if not 0 < a.input_seed_stride < 1 << 64:
         parser.error('--input-seed-stride must fit a positive uint64')
@@ -90,6 +92,8 @@ def main():
         parser.error('--memory-input requires an original source unit')
     if a.scalar_argument_mask and not a.bpf_unit:
         parser.error('--scalar-argument-mask requires an original source unit')
+    if a.scalar_global_word and not a.bpf_unit:
+        parser.error('--scalar-global-word requires an original source unit')
     if a.native_scalar_global_input and (not a.memory_input or not a.instruction_effects):
         parser.error('--native-scalar-global-input requires --memory-input and --instruction-effects')
     if a.percpu_scalar_storage and (not a.memory_input or not a.instruction_effects):
@@ -153,6 +157,7 @@ def main():
         source.write_bytes(gzip.decompress(a.bpf_unit.read_bytes()))
         memory_options = ['--memory-input'] if a.memory_input else []
         memory_options += ['--scalar-argument-mask=' + value for value in a.scalar_argument_mask]
+        memory_options += ['--scalar-global-word=' + value for value in a.scalar_global_word]
         if a.writer_view:
             memory_options += ['--view-input',str(a.writer_view.resolve())]
         if a.observation_selector:
@@ -340,6 +345,7 @@ while true; do /bin/busybox sleep 60; done
         'distinct_results': sorted({line.split()[-1] for line in native}),
         'first_argument_range': [a.first_min, a.first_max], 'vcpus': 4,
         'input_seed_stride': a.input_seed_stride,
+        'scalar_global_words': a.scalar_global_word,
         'native_source': str(a.control_source or (a.canonical / 'linked-ir.bc')),
         'native_control_bitcode': str(a.native_control_bitcode) if a.native_control_bitcode else None,
         'native_scalar_global_inputs': [dict(global_name=value.split('=',1)[0],

@@ -7,6 +7,7 @@
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
@@ -28,6 +29,8 @@ static cl::opt<bool> ExportOnly("export-only", cl::init(false));
 static cl::opt<bool> MemoryInput("memory-input", cl::init(false));
 static cl::list<std::string> ScalarArgumentMasks("scalar-argument-mask",
     cl::desc("diagnostic input domain: zero-based scalar argument=unsigned mask"));
+static cl::list<std::string> ScalarGlobalWords("scalar-global-word",
+    cl::desc("diagnostic state input: mutable integer global=zero-based input word"));
 
 struct MemoryRead { int64_t offset; IntegerType *type; Align alignment; };
 struct MemoryPointer { int64_t offset; unsigned target; };
@@ -245,6 +248,12 @@ int main(int argc, char **argv) {
     // Native source instructions stay in the separate oracle. The BPF input
     // must already contain their compiler lowering before this leaf check.
     if (Native && call->isInlineAsm()) continue;
+    // The compiler's empty memory-clobber barrier remains an ordering
+    // constraint in the source body and emits no machine operation.
+    if (auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand()); assembly &&
+        assembly->getAsmString().empty() && assembly->hasSideEffects() &&
+        assembly->getConstraintString() == "~{memory}" && call->arg_empty() &&
+        call->getType()->isVoidTy()) continue;
     auto *f = call->getCalledFunction();
     if (!f || !f->isIntrinsic()) { errs() << "scalar test requires a complete leaf body\n"; return 2; }
   }
@@ -284,6 +293,24 @@ int main(int argc, char **argv) {
   entry->addFnAttr(Attribute::NoInline); entry->addFnAttr(Attribute::OptimizeNone);
   IRBuilder<> b(BasicBlock::Create(c, "entry", entry));
   auto *storage = ArrayType::get(b.getInt64Ty(), 6);
+  SmallPtrSet<GlobalVariable *, 4> initializedGlobals;
+  for (const std::string &description : ScalarGlobalWords) {
+    auto [name, wordText] = StringRef(description).split('=');
+    unsigned index;
+    auto *global = unit->getGlobalVariable(name, true);
+    auto *integer = global ? dyn_cast<IntegerType>(global->getValueType()) : nullptr;
+    if (wordText.getAsInteger(10, index) || index >= 5 || !integer ||
+        integer->getBitWidth() > 64 || integer->getBitWidth() < 8 ||
+        !isPowerOf2_32(integer->getBitWidth()) || !global->hasInitializer() ||
+        global->isConstant() || global->isThreadLocal() || global->getAddressSpace() ||
+        global->getSection().contains("percpu") || !initializedGlobals.insert(global).second) {
+      errs() << "invalid scalar global word: " << description << '\n'; return 1;
+    }
+    auto *slot = b.CreateConstInBoundsGEP2_32(storage, entry->getArg(0), 0, index);
+    auto *word = b.CreateAlignedLoad(b.getInt64Ty(), slot, Align(8));
+    b.CreateAlignedStore(b.CreateZExtOrTrunc(word, integer), global,
+        global->getAlign().valueOrOne());
+  }
   SmallVector<Value *, 5> args;
   DenseMap<unsigned, uint64_t> scalarMasks;
   for (const std::string &description : ScalarArgumentMasks) {

@@ -29,6 +29,21 @@ ran. Page lifetime, fault recovery and CPU-local context remained intact.
 
 ## Root cause
 
+The later [single-word compiler control and CSV](../../experiments/v-verifier/SINGLE-WORD-BOUNDS-CONTROL-20261010.md)
+reproduces this distinction in actual `test_taint`. A candidate extended the
+fixed-array rule to scalar globals and refined the lifted word index to zero.
+Canonical stock KVM changed from rc −13 (8-byte map, offset 536870904) to rc 0,
+with the named global independently checked in 17 processed instructions.
+Its 4,096 separate native/eBPF pairs all match **only for input bits 0–63**,
+with 64 different taint words. The original canonical instruction is a
+register-index memory BTQ, whose defined mapped neighboring-word behavior is
+not bounded by the named eight-byte operand. Thus neither the admitted
+candidate nor this restricted comparison establishes faithful compilation.
+The index-rule edits were withdrawn; WK credit is zero. The reusable scalar
+state-input diagnostic remains. Raw:
+`results/v-singleword-bounds-20261010.tar.gz`, including the candidate diff,
+both stock verdicts, source instructions and the restricted case corpus.
+
 The [Intel BT/BTS reference](https://cdrdv2-public.intel.com/812383/253666-sdm-vol-2a.pdf#page=240)
 distinguishes a register's modulo indexing from a memory bit string.
 Image-revision [bitops.h](https://github.com/eunomia-bpf/ebpfos-linux/blob/b809cfaaf37b/arch/x86/include/asm/bitops.h)

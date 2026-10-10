@@ -27,6 +27,8 @@ struct floats { double x, y; };
 struct oversized { unsigned long long word[6]; };
 struct sret { unsigned long long word[3]; };
 unsigned long long pointer_scalar(void *p) { return 0; }
+volatile unsigned long long diagnostic_word;
+unsigned long long global_bit(unsigned int bit) { return (diagnostic_word >> (bit & 63)) & 1; }
 __attribute__((noinline)) struct sret sret_result(unsigned long long x, unsigned long long y) {
   return (struct sret){{x,y,x^y}};
 }
@@ -87,10 +89,32 @@ run('unused_pointer', [args.driver, '--native', '--input', args.out / 'source.bc
 run('pointer_argument', [args.driver, '--native', '--input', args.out / 'source.bc',
                         '--entry', 'pointer_scalar', '--scalar-argument-mask=0=15',
                         '--out', args.out / 'pointer-argument.bc'], expected=1)
+run('global_word', [args.driver, '--native', '--input', args.out / 'source.bc',
+                   '--entry', 'global_bit', '--scalar-global-word=diagnostic_word=1',
+                   '--scalar-argument-mask=0=63', '--out', args.out / 'global-word.bc'])
+run('global_word_build', ['clang-18', '-O2', '-fPIC', '-shared',
+                         args.out / 'global-word.bc', '-o', args.out / 'global-word.so'])
+global_call = ctypes.CDLL(str((args.out / 'global-word.so').resolve())).__v_scalar_driver
+global_call.argtypes = [ctypes.POINTER(ctypes.c_uint64)]
+global_call.restype = ctypes.c_int
+for word in (0, 1, 0xffffffffffffffff, 0x0123456789abcdef):
+    for bit in range(128):
+        request = (ctypes.c_uint64 * 6)(bit, word, 0, 0, 0, 0)
+        assert global_call(request) == 0
+        assert request[5] == ((word >> (bit & 63)) & 1)
+        pairs += 1
+for label, options in [('unknown_global', ['missing=1']),
+                       ('bad_global_word', ['diagnostic_word=5']),
+                       ('duplicate_global', ['diagnostic_word=1', 'diagnostic_word=2'])]:
+    run(label, [args.driver, '--native', '--input', args.out / 'source.bc',
+                '--entry', 'global_bit', *['--scalar-global-word=' + x for x in options],
+                '--out', args.out / (label + '.bc')], expected=1)
 (args.out / 'summary.json').write_text(json.dumps({
     'host_diagnostic_pairs': pairs, 'differences': 0,
     'rejected_result_kinds': ['pointer', 'floating', 'over_five_output_words'],
     'controls': ['union_and_bitfield_payload_with_padding', 'two_integer_words', 'existing_sret_result', 'existing_scalar_result', 'masked_scalar_domain'],
     'rejected_mask_options': ['unknown_argument', 'duplicate_argument', 'pointer_argument'],
+    'scalar_global_pairs': 512,
+    'rejected_global_options': ['unknown_global', 'bad_global_word', 'duplicate_global'],
 }, indent=2) + '\n')
 print(f'{pairs} host diagnostic pairs; zero differences; three unsupported result kinds refused')
