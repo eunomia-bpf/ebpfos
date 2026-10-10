@@ -10,6 +10,8 @@ The distinct 2026-10-10 [inline alternative fact-binding repair](inline-alternat
 
 The [2026-10-10 ordinary C forwarding check](../../experiments/p-asm-files/BATCH.md), [133e258d](https://github.com/eunomia-bpf/ebpfos/commit/133e258d), extends the same distinction to assembly functions declared with an i32 parameter. Native 32-bit definitions propagate through C tail wrappers only when every incoming transfer is covered and the function address does not escape. Eleven host tests pass and 1,024 separately executed KVM native/BPF pairs match; canonical stock admission of the family processes 65 instructions. The all-120 kernel result remains 34 definitions/47 aliases/39 unavailable, with no original-function admission gain. Raw: `results/p-c-abi-20261010.tar.gz`; [key CSV](../../experiments/p-asm-files/c-abi-20261010.csv). Distinct [missed assembly address uses](native-caller-address-escapes.md), [incomplete LKGS decoding](incomplete-native-caller-index.md) and [map-data classification](linker-map-data-as-code.md) now have their own evidence/trade-off records.
 
+The subsequent [call-context repair](../../experiments/p-asm-files/BATCH.md) found that the exported `copy_mc_to_kernel` wrapper has no observed incoming native call, so its high bits remain unknown even with a complete decoder. A fact proved at one direct caller does not require every other caller to satisfy it: the compiler emits the same MC body under that input fact and rewrites only the proven calls. Eight calls in four core functions now use one six-instruction assembly variant; original unknown calls remain unavailable. Its stock check stops before the body on the original incomplete pointer prototype. Thirteen host tests and 1,024 separate KVM native/BPF pairs pass, with no new original admission. Raw: `results/p-caller-cfg-20261010.tar.gz`; [CSV](../../experiments/p-asm-files/call-contexts-20261010.csv). The full-image caller index still rejects undecoded LKGS; no missing instruction was treated as a NOP.
+
 ## Root cause
 
 The report directly identifies register coalescing and the invalid widening assumption. Inference: the LLVM operand's declared width was mistaken for the architectural contents of its complete constraint-bound register.
@@ -30,4 +32,4 @@ Compare original native assembly and lifted IR with nonzero high register bits a
 
 ## Related lessons
 
-[Inline alternative input facts](inline-alternative-input-facts.md), [resolved branch facts](mc-branch-register-facts.md), [BPF call ABI](bpf-call-abi.md).
+[Inline alternative input facts](inline-alternative-input-facts.md), [resolved branch facts](mc-branch-register-facts.md), [BPF call ABI](bpf-call-abi.md), [stack byval slots](asm-stack-byval-register-slots.md).

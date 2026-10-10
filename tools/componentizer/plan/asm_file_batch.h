@@ -310,6 +310,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     DISubroutineType *prototype=nullptr;
     std::vector<CallInst *> calls;std::string failure;
     std::set<CallInst *> clearCallers;
+    std::map<std::set<unsigned>,std::vector<CallInst *>> cContexts;
     unsigned unresolved=0;bool created=false;
   };
   std::map<std::string,Binding> bindings;
@@ -361,6 +362,31 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       std::map<std::string,unsigned> owners;
       bool compatible=true;
       if (!binding.created) {
+        // A C ABI does not define the high half of an i32 argument. A
+        // particular native caller can still establish it. Preserve that
+        // context independently of unknown exported or indirect callers;
+        // only these direct source calls may use the resulting MC variant.
+        std::map<std::string,std::vector<CallInst *>> cCallers;
+        for (auto *user:binding.function->users())
+          if (auto *call=dyn_cast<CallInst>(user);call &&
+              call->getCalledOperand()==binding.function &&
+              call->getFunctionType()==binding.function->getFunctionType() &&
+              call->getCallingConv()==CallingConv::C)
+            cCallers[call->getFunction()->getName().str()].push_back(call);
+        for (auto &[owner,calls]:cCallers) {
+          std::set<unsigned> zeroHigh;
+          for (auto &argument:binding.function->args()) {
+            if (!argument.getType()->isIntegerTy(32)) continue;
+            auto reg=machineRegister(binding.abi.inputs[argument.getArgNo()]);
+            if (reg && !reg->shift && facts.zeroHigh(owner,target->second.address,
+                reg->index,calls.size(),true)) zeroHigh.insert(argument.getArgNo());
+          }
+          if (!zeroHigh.empty()) {
+            auto &contexts=binding.cContexts[zeroHigh];
+            contexts.insert(contexts.end(),calls.begin(),calls.end());
+          }
+        }
+
         compatible=incoming.callableOnly(*binding.function);
         owners=facts.callers(target->second.address);
         compatible&=facts.completeIncomingIndex();
@@ -656,6 +682,39 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
           }
           if (!constants.empty()) outcome["result_constants"]=std::move(constants);
         }
+      }
+    }
+    if (!success && decodeFailure.empty() && binding.failure.empty() &&
+        binding.function && !binding.created && !binding.cContexts.empty()) {
+      json::Array variants;
+      unsigned rebound=0;
+      for (auto &[inputs,calls]:binding.cContexts) {
+        FunctionRegisterABI context=binding.abi;
+        context.zeroHighInputs.insert(inputs.begin(),inputs.end());
+        std::string suffix;
+        for (unsigned input:context.zeroHighInputs) suffix+="_"+std::to_string(input);
+        auto *variant=Function::Create(binding.function->getFunctionType(),
+            GlobalValue::ExternalLinkage,"__ebpfos_asm_call_"+name+"_zh"+suffix,module);
+        variant->copyAttributesFrom(binding.function);
+        std::string variantFailure;
+        FunctionEmitter emitter(*variant,decoder,*object);
+        if (!emitter.emit(instructions,context,variantFailure)) {
+          variant->eraseFromParent();continue;
+        }
+        debugInfo(*variant,*object,symbol,binding.prototype);
+        result.definitions.push_back(variant);
+        json::Array facts;
+        for (unsigned input:context.zeroHighInputs) facts.push_back(input);
+        variants.push_back(json::Object{{"function",variant->getName()},
+            {"zero_high_inputs",std::move(facts)},{"rebound_c_calls",int64_t(calls.size())}});
+        for (auto *call:calls) {
+          reboundOwners.insert(call->getFunction()->getName().str());
+          call->setCalledFunction(variant);++rebound;
+        }
+      }
+      if (!variants.empty()) {
+        outcome["caller_variants"]=std::move(variants);
+        outcome["rebound_c_call_sites"]=rebound;
       }
     }
     outcome["lifted"]=success;outcome["failure"]=failure;

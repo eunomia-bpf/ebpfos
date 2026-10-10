@@ -16,6 +16,15 @@ __attribute__((noinline)) unsigned long c_count_forward1(unsigned long a,unsigne
 __attribute__((noinline)) unsigned long c_count_forward2(unsigned long a,unsigned long b,unsigned count) {
  return c_count_leaf2(a,b,count);
 }
+/* Exported source entries with no observed native caller retain unknown
+ * register high halves. Their calls must stay bound to the original entry;
+ * only the proven driver contexts can use a lifted variant. */
+__attribute__((noinline)) unsigned long c_count_unknown1(unsigned long a,unsigned long b,unsigned count) {
+ return c_count_leaf1(a,b,count);
+}
+__attribute__((noinline)) unsigned long c_count_unknown2(unsigned long a,unsigned long b,unsigned count) {
+ return c_count_leaf2(a,b,count);
+}
 SEC("syscall") __attribute__((noinline)) int write_closure_driver(const struct request *request) {
  unsigned seed=request->seed&511;
  unsigned count=seed==0?0:seed==1?~0U:seed<34?1U<<(seed-2):seed*0x9e3779b9U;

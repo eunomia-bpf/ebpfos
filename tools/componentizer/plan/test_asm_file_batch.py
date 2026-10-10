@@ -321,6 +321,83 @@ declare void @llvm.write_register.i64(metadata,i64)
             escaped=ir.split('define void @escaped()',1)[1].split('}',1)[0]
             self.assertIn('read_register',escaped);self.assertIn('write_register',escaped)
 
+    def test_stack_byval_argument_is_not_a_c_register_slot(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            (work/'input.ll').write_text('target triple = "x86_64-pc-linux-gnu"\ndeclare i32 @whole(ptr byval(i64),i32)\n')
+            (work/'fixture.S').write_text('.text\n.globl whole\n.type whole,@function\nwhole: movl %esi,%eax\nretq\n.size whole,.-whole\n')
+            subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',work/'fixture.S','-o',work/'fixture.o'],check=True,capture_output=True)
+            (work/'catalog.json').write_text(json.dumps(dict(functions=[dict(function='whole',size=1,
+                source_candidates=[dict(object=str(work/'fixture.o'),nonrelocated_bytes_match=True)])])))
+            (work/'features.tsv').write_text('7 0\n')
+            subprocess.run([BUILD/'batch',work/'input.ll',work/'catalog.json',work/'features.tsv','none',work/'overlay.bc',work/'report.json'],check=True,capture_output=True)
+            outcome=json.loads((work/'report.json').read_text())['functions'][0]
+            self.assertFalse(outcome['lifted'],outcome)
+            self.assertEqual(outcome['abi_failure'],'unsupported declared ABI')
+
+    def test_c_call_context_variants_preserve_unknown_callers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            source='''target triple = "x86_64-pc-linux-gnu"
+declare i64 @whole(i64,i64,i32)
+define i64 @known(i64 %a,i64 %b,i32 %count) {
+ %r=call i64 @whole(i64 %a,i64 %b,i32 %count)
+ ret i64 %r
+}
+define i64 @unknown(i64 %a,i64 %b,i32 %count) {
+ %r=tail call i64 @whole(i64 %a,i64 %b,i32 %count)
+ ret i64 %r
+}
+'''
+            template='''.text
+.globl whole
+.type whole,@function
+whole: movq %rdx,%rax
+addq %rdi,%rax
+xorq %rsi,%rax
+retq
+.size whole,.-whole
+.globl known
+.type known,@function
+known: PREFIX
+call whole
+retq
+.size known,.-known
+.globl unknown
+.type unknown,@function
+unknown: jmp whole
+.size unknown,.-unknown
+'''
+            (work/'features.tsv').write_text('7 0\n')
+            for prefix,success in [('movl %edx,%edx',True),
+                                   ('movabsq $0x100000000,%rdx',False),
+                                   ('movw %dx,%dx',False),('nop',False),
+                                   ('movl %edx,%edx; call whole; movabsq $0x100000000,%rdx',False)]:
+                with self.subTest(prefix=prefix):
+                    (work/'input.ll').write_text(source)
+                    (work/'fixture.S').write_text(template.replace('PREFIX',prefix))
+                    subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',work/'fixture.S','-o',work/'fixture.o'],check=True,capture_output=True)
+                    subprocess.run(['ld.lld-18',work/'fixture.o','-e','known','-o',work/'native.elf','-Map='+str(work/'linker.map')],check=True,capture_output=True)
+                    (work/'catalog.json').write_text(json.dumps(dict(functions=[dict(function='whole',size=1,
+                        source_candidates=[dict(object=str(work/'fixture.o'),nonrelocated_bytes_match=True)])],linker_map=str(work/'linker.map'))))
+                    subprocess.run(['opt-18','-load-pass-plugin',BUILD/'batch.so',
+                        '-passes=ebpfos-asm-file-batch,verify',work/'input.ll','-S','-o',work/'prepared.ll'],
+                        check=True,capture_output=True,env=dict(os.environ,EBPFOS_ASM_FILES_CATALOG=str(work/'catalog.json'),
+                        EBPFOS_ASM_FILES_FEATURES=str(work/'features.tsv'),EBPFOS_ASM_FILES_IMAGE=str(work/'native.elf'),
+                        EBPFOS_ASM_FILES_REPORT=str(work/'report.json')))
+                    report=json.loads((work/'report.json').read_text());outcome=report['functions'][0]
+                    self.assertFalse(outcome['lifted'],outcome)
+                    self.assertEqual(report['lifted'],0,report)
+                    self.assertEqual(report['caller_variants'],int(success),report)
+                    ir=(work/'prepared.ll').read_text()
+                    self.assertIn('tail call i64 @whole',ir)
+                    if success:
+                        self.assertEqual(outcome['caller_variants'][0]['zero_high_inputs'],[2])
+                        self.assertEqual(outcome['rebound_c_call_sites'],1)
+                        self.assertIn('call i64 @__ebpfos_asm_call_whole_zh_2',ir)
+                        self.assertIn('zext i32 %arg2 to i64',ir)
+                    else:self.assertNotIn('__ebpfos_asm_call_whole',ir)
+
     def test_c_abi_upper_halves_follow_native_tail_callers(self):
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory)

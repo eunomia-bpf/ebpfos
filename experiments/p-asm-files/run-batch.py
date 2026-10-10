@@ -69,7 +69,8 @@ try:
         assert (args.out/'assembly.bc').read_bytes() == (args.out/'pass-assembly.bc').read_bytes(), \
             'standalone batch and WK module pass emit different bodies'
     report = json.loads((args.out/'report.json').read_text())
-    print(f"{report['selected']} rows: {report['lifted']} lifted, "
+    print(f"{report['selected']} rows: {report['lifted']} image definitions, "
+          f"{report.get('caller_variants',0)} call-context definitions, "
           f"{report['assembly_aliases']} aliases, {report['unavailable']} unavailable")
 finally:
     (args.out/'commands.txt').write_text('\n'.join(commands) + '\n')

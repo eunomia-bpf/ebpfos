@@ -50,9 +50,11 @@ Error writeReport(AssemblyBatchResult &result,StringRef path) {
   for (auto *function:result.definitions) definitions.push_back(function->getName());
   for (auto *function:result.auxiliaries) auxiliaries.push_back(function->getName());
   for (auto &name:result.reboundCallers) callers.push_back(name);
-  unsigned aliases=0,unavailable=0,existing=0;
+  unsigned aliases=0,unavailable=0,existing=0,lifted=0,variants=0;
   for (auto &value:result.functions) {
     auto &row=*value.getAsObject();
+    lifted+=row.getBoolean("lifted").value_or(false);
+    if (auto *contexts=row.getArray("caller_variants")) variants+=contexts->size();
     if (row.getString("status")=="assembly alias") ++aliases;
     if (row.getString("status")=="existing IR body") ++existing;
     if (row.getString("status")!="unavailable") continue;
@@ -62,7 +64,7 @@ Error writeReport(AssemblyBatchResult &result,StringRef path) {
   }
   std::error_code ec;raw_fd_ostream output(path,ec);if (ec) return errorCodeToError(ec);
   output<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},
-      {"selected",int64_t(result.functions.size())},{"lifted",int64_t(result.definitions.size())},
+      {"selected",int64_t(result.functions.size())},{"lifted",lifted},{"caller_variants",variants},
       {"assembly_aliases",aliases},{"unavailable",unavailable},
       {"existing_ir_bodies",existing},{"native_inline_register_sites",result.nativeInlineRegisterSites},
       {"admission_measured",false},{"definitions",std::move(definitions)},

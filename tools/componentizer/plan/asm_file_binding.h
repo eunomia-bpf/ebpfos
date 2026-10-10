@@ -40,6 +40,19 @@ inline bool inlineABI(CallBase &call,FunctionRegisterABI &abi) {
 inline bool cABI(Function &function,FunctionRegisterABI &abi) {
   if (function.getCallingConv()!=CallingConv::C || function.isVarArg() || function.arg_size()>6 ||
       function.hasFnAttribute("ebpfos.asm.register-abi")) return false;
+  auto scalar=[](Type *type) {
+    return (type->isIntegerTy() && type->getIntegerBitWidth()<=64) ||
+        (type->isPointerTy() && !type->getPointerAddressSpace());
+  };
+  if ((!function.getReturnType()->isVoidTy() && !scalar(function.getReturnType())) ||
+      llvm::any_of(function.args(),[&](Argument &arg) {
+        if (!scalar(arg.getType())) return true;
+        for (auto attribute:{Attribute::ByVal,Attribute::StructRet,Attribute::InAlloca,
+            Attribute::ByRef,Attribute::Preallocated,Attribute::Nest,Attribute::SwiftSelf,
+            Attribute::SwiftError,Attribute::InReg})
+          if (function.hasParamAttribute(arg.getArgNo(),attribute)) return true;
+        return false;
+      })) return false;
   static const char *arguments[]={"RDI","RSI","RDX","RCX","R8","R9"};
   for (unsigned i=0;i<function.arg_size();++i) abi.inputs.push_back(arguments[i]);
   if (!function.getReturnType()->isVoidTy()) abi.outputs.push_back("RAX");

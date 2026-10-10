@@ -1,0 +1,26 @@
+metric,function,before,after,evidence,note
+selected,,120,120,assembly-report-abi-final.json,all-120 MC only; no whole-image BPF batch
+lifted,,34,34,assembly-report-abi-final.json,all-120 MC only; no whole-image BPF batch
+assembly_aliases,,47,47,assembly-report-abi-final.json,all-120 MC only; no whole-image BPF batch
+unavailable,,39,39,assembly-report-abi-final.json,all-120 MC only; no whole-image BPF batch
+native_inline_register_sites,,75,75,assembly-report-abi-final.json,all-120 MC only; no whole-image BPF batch
+caller_variants,,0,1,assembly-report-abi-final.json,one real assembly extent; original entry remains unavailable to unproved callers
+rebound_c_calls,copy_mc_enhanced_fast_string,0,8,assembly-report-abi-final.json,four original callers: _copy_mc_to_iter/copy_page_range/folio_mc_copy/handle_mm_fault
+new_original_admissions,,0,0,scoped-results.json,WK full-run attribution pending; no scoped named-body admission
+scoped_compiled,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2,0,1,scoped-results.json,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+bpf_instructions,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2,,6,scoped-results.json,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+own_body_verdict,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2,not_checked,not_checked,kvm/0.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+scoped_compiled,_copy_mc_to_iter,0,0,scoped-results.json,error: unlowered x86 assembly: segmented opcode=INC32m; typed CPU/context storage binding required in _copy_mc_to_iter
+scoped_compiled,copy_page_range,0,0,scoped-results.json,error: unlowered x86 assembly: segmented opcode=DEC32m; typed CPU/context storage binding required in copy_page_range
+scoped_compiled,folio_mc_copy,1,1,scoped-results.json,libbpf: failed to find BTF for extern 'vmemmap_base': -2
+bpf_instructions,folio_mc_copy,42,42,scoped-results.json,libbpf: failed to find BTF for extern 'vmemmap_base': -2
+own_body_verdict,folio_mc_copy,not_checked,not_checked,kvm/0.tar.gz,libbpf: failed to find BTF for extern 'vmemmap_base': -2
+scoped_compiled,handle_mm_fault,0,0,scoped-results.json,LLVM ERROR: unresolved indirect call target set before BPF code generation
+KVM_pairs,,0,1024,differential-abi-final/summary.json,"native and BPF execute separately; source unknown-call entries retained, proven calls specialized"
+KVM_differences,,0,0,differential-abi-final/summary.json,two assembly leaves consume full RDX for C i32 input; all bits/UINT32_MAX
+family_stock_admission,,0,True,differential-abi-final/admission-verifier.log,canonical admission and existing L1 execution; 65 processed instructions; limits unchanged
+host_tests,,0,13,test-abi-final.log,"positive/negative call contexts, mixed native calls, prior register/section controls and stack-byval ABI"
+unsupported_byval_accepted,,1,0,byval-before.log; test-abi-final.log; byval-native.s,LLVM18 puts the following count in EDI; old binder assigned RSI
+P_owned_WK_regressions,,0,0,../../results/wk-20261010T001808Z/summary.json.gz,completed losses U/V; active sha256_blocks_generic codegen loss U
+overlay_unchanged_after_abi_correction,,1,1,checks.json,ABI correction preserved already tested emitted IR
+scoped_ir_unchanged_after_abi_correction,,1,1,checks.json,ABI correction preserved already tested emitted IR
