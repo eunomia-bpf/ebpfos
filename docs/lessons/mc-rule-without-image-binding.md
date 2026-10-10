@@ -1,0 +1,65 @@
+# An implemented MC rule still lacked its image binding
+
+A residual assembly instruction can mean a missing image descriptor rather
+than an unimplemented instruction. Treating both as a new lifting problem
+wastes compiler work and obscures the remaining typed-memory obligations.
+
+## What happened
+
+On 2026-10-10 [895fe045](https://github.com/eunomia-bpf/ebpfos/commit/895fe045)
+reviewed six WK core failures. Canonical BTF lacked `local_add64` and
+`local_cmpxchg64`, although the MC rules existed. Four source bodies compiled
+with matching L1 `c8da94d59`; paired objects before/after the diagnostic
+repair were identical. Two pointer-valued exchanges still required source
+alignment and typed pointer storage. Ten host controls and 48 report tests
+passed. Raw: `results/p-core-rmw-20261010.tar.gz`, with paired objects,
+compiler identities, selected units and stock load logs; the
+[preserved report](../history/2026-10-10-p-asm-files-rounds.md)
+keeps the scoped evidence.
+
+Stock KVM admitted none of the four: two pointer rejections, one unresolved
+IRQ binding, and one entry-complexity failure without an independent body
+verdict. The diagnostic shares the lowering's actual MC/constraint checks
+without emitting IR. No instruction family or admission gain was added.
+
+## Root cause
+
+The old generic residual-assembly message did not distinguish missing
+lowering, absent KOperation binding and missing pointer authority. A rule
+implemented in the compiler does not put its descriptor in every image;
+a scalar descriptor also cannot supply pointer-storage authority.
+
+## Options and trade-offs
+
+Reimplementing an existing opcode is costly and cannot add an absent image
+contract. Selecting a matching L1 image/BTF preserves the intended operation
+but requires actual binding and compilation against it; old objects cannot
+be assumed compatible. Shared diagnostic queries cost modest compiler work
+and keep failure explanations aligned with the lowering without runtime
+cost. Adding permissive pointer casts or a native call substitute would
+evade the unsolved semantics. [Design P1/P3/P4](../design.md) requires a
+single-instruction contract, faithful effects and stock acceptance separately.
+This experiment measures no runtime speed or full-image gain.
+
+## Decision and rule location
+
+[The assembly requirements pass](../../tools/componentizer/plan/asm_inline_requirements.h)
+uses the actual lowering queries; [Design Compilation](../design.md) and
+[AGENTS.md](../../AGENTS.md) own the architecture and unchanged verifier.
+Pointer-valued exchange remains blocked rather than acquiring scalar
+authority. This improves diagnosis, not admission policy.
+
+## Notice it early
+
+Check the image's actual descriptor name/type, the applicable MC rule and
+source operand contract independently. Compare paired emitted objects when
+a claimed repair only changes messages. Keep driver failures unmeasured
+when the original body's independent check never starts.
+
+## Related lessons
+
+[Descriptor identity drift](descriptor-id-drift.md),
+[assembly backend residue](assembly-backend-residue.md),
+[typed-memory model](typed-memory-model.md),
+[source alignment versus verifier storage](source-alignment-versus-verifier-storage.md),
+[first failure attribution](first-emitted-failure-attribution.md).

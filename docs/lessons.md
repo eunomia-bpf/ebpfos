@@ -6,6 +6,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Compilation and lifting
 
+- [An implemented MC rule still lacked its image binding](lessons/mc-rule-without-image-binding.md) — Residual assembly needed an actual image descriptor or pointer contract rather than another opcode implementation.
+- [Mutable table reads needed real loads at constant addresses](lessons/mutable-table-loads-stay-live.md) — Finite branching exposed stock-verifiable source addresses while retaining shared mutable storage and updates.
 - [Separate function extractions duplicated shared source state](lessons/separate-extractions-duplicate-state.md) — Independently extracted per-CPU functions carried duplicate definitions before the host control could link.
 - [An unlocked bit update needed its original carry result](lessons/unlocked-bit-carry-contract.md) — Neither void unlocked operations nor result-bearing locked operations preserved the source contract.
 - [A bounded stack index became a prohibited pointer OR](lessons/bpf-stack-index-or-selection.md) — Backend address selection made the no-atomic control fail before it could test the barrier.
@@ -264,6 +266,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 ## Measurement
 
 - [Sample count was treated as a computed confidence interval](lessons/sample-count-without-confidence-interval.md) — Having several samples does not mean a confidence interval has been calculated.
+- [A later assembly failure displaced the first reported blocker](lessons/first-emitted-failure-attribution.md) — Category-first parsing relabelled 349 functions and sent 238 to a different owner without rerunning compilation.
 - [Opening an alias did not test its updated contents](lessons/opening-file-without-update-content-oracle.md) — A pathname can remain accessible while resolving to stale data.
 - [The summary omitted newly executed policy tests](lessons/summary-omits-executed-tests.md) — Adding tests to an execution target does not automatically update its report.
 - [Candidate trace hits were named as redirected-operation coverage](lessons/candidate-trace-hits-versus-policy-engagement.md) — Counting substring matches for hand-selected names in a host trace does not measure how often an attached policy redirected the workload.
