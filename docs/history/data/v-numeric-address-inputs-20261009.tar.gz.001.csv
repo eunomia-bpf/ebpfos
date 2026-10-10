@@ -6636,3 +6636,5 @@ v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kern
 v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1018].lowering_status,not_lowered
 v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1019].function,__x64_sys_sched_getparam
 v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1019].lowering_status,not_lowered
+v-numeric-address-inputs-20261009.tar.gz,0,retention,freed_allocated_bytes,15036416
+v-numeric-address-inputs-20261009.tar.gz,0,retention,deleted_after_pushed_commit,b215bde3d912deefd2dbde7dc4c494b4244b58ee
