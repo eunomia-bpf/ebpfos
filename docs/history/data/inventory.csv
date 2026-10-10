@@ -2107,15 +2107,15 @@ u-writer-values-20261009.tar.gz,2614,4096,2026-10-09,name,U,,,retained archive,,
 u-zero-stores-20261009.tar.gz,1204,4096,2026-10-09,name,U,,,retained archive,,2026-10-09T13:25:06.587579+00:00,0,
 v-arg-read-graphs-20261009.tar.gz,15265741,15269888,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T05:35:52.194176+00:00,0,
 v-bounded-writer-loops-20261009.tar.gz,13607356,13611008,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T14:41:54.980320+00:00,0,
-v-byval-arguments-20261009.tar.gz,11193518,11198464,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T02:54:03.226666+00:00,0,
+v-byval-arguments-20261009.tar.gz,11193518,11198464,2026-10-09,name,V,docs/history/data/v-byval-arguments-20261009.tar.gz.md,docs/history/data/v-byval-arguments-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T02:54:03.226666+00:00,0,2026-10-09T02:54:01+00:00
 v-callback-result-reads-20261009.tar.gz,7348736,7352320,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T21:52:38.160477+00:00,0,
-v-chain-address-20261009.tar.gz,18717224,18722816,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T01:53:15.850770+00:00,0,
+v-chain-address-20261009.tar.gz,18717224,18722816,2026-10-09,name,V,docs/history/data/v-chain-address-20261009.tar.gz.md,docs/history/data/v-chain-address-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T01:53:15.850770+00:00,0,2026-10-09T01:52:53+00:00
 v-const-union-alias-20261009.tar.gz,18123872,18128896,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T19:35:56.652386+00:00,0,
 v-cursor-member-regression-20261009.tar.gz,36538746,36544512,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T16:25:14.407915+00:00,0,
 v-cursor-offset-results-20261009.tar.gz,13972368,13975552,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T15:05:18.417535+00:00,0,
 v-decoded-word-reads-20261009.tar.gz,16260473,16265216,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T22:51:01.297361+00:00,0,
 v-enclosing-atomic-regression-20261009.tar.gz,7374582,7380992,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T15:49:59.810483+00:00,0,
-v-entry-tags-20261009.tar.gz,29222640,29229056,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T00:57:13.805462+00:00,0,
+v-entry-tags-20261009.tar.gz,29222640,29229056,2026-10-09,name,V,docs/history/data/v-entry-tags-20261009.tar.gz.md,docs/history/data/v-entry-tags-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T00:57:13.805462+00:00,0,2026-10-09T00:56:28+00:00
 v-forward-reads-20261009.tar.gz,23073011,23080960,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T08:56:21.352469+00:00,0,
 v-global-address-words-20261009.tar.gz,23888351,23891968,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T13:37:50.998029+00:00,0,
 v-global-record-addresses-20261009.tar.gz,11941986,11943936,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T18:05:50.737814+00:00,0,
@@ -2130,10 +2130,10 @@ v-nullable-types-20261009.tar.gz,17510718,17518592,2026-10-09,name,V,,,retained 
 v-numeric-address-inputs-20261009.tar.gz,15035180,15036416,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T17:41:57.702081+00:00,0,
 v-numeric-call-reads-20261009.tar.gz,8502205,8503296,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T17:14:16.985440+00:00,0,
 v-pointer-joins-20261009.tar.gz,12805599,12808192,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T18:58:05.856286+00:00,0,
-v-pointer-return-20261009.tar.gz,25059178,25063424,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T02:15:36.377990+00:00,0,
+v-pointer-return-20261009.tar.gz,25059178,25063424,2026-10-09,name,V,docs/history/data/v-pointer-return-20261009.tar.gz.md,docs/history/data/v-pointer-return-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T02:15:36.377990+00:00,0,2026-10-09T02:15:33+00:00
 v-private-pointer-projection-20261009.tar.gz,28320026,28327936,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T23:45:26.511281+00:00,0,
-v-promoted-pointer-fields-20261009.tar.gz,8976327,8982528,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T03:51:27.488157+00:00,0,
-v-read-address-abi-20261009.tar.gz,18326067,18333696,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T00:28:27.292183+00:00,0,
+v-promoted-pointer-fields-20261009.tar.gz,8976327,8982528,2026-10-09,name,V,docs/history/data/v-promoted-pointer-fields-20261009.tar.gz.md,docs/history/data/v-promoted-pointer-fields-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T03:51:27.488157+00:00,0,2026-10-09T03:50:58+00:00
+v-read-address-abi-20261009.tar.gz,18326067,18333696,2026-10-09,name,V,docs/history/data/v-read-address-abi-20261009.tar.gz.md,docs/history/data/v-read-address-abi-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T00:28:27.292183+00:00,0,2026-10-09T00:28:05+00:00
 v-read-copy-20261009.tar.gz,28005701,28012544,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T07:00:48.083865+00:00,0,
 v-read-cursors-20261009.tar.gz,13718843,13725696,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T09:27:00.989725+00:00,0,
 v-read-results-20261009.tar.gz,15758350,15765504,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T12:10:54.241448+00:00,0,

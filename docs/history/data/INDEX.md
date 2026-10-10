@@ -2116,15 +2116,15 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | u-zero-stores-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-zero-stores-20261009 |  |  | retained archive |
 | v-arg-read-graphs-20261009.tar.gz | 15,269,888 | 2026-10-09 | V: v-arg-read-graphs-20261009 |  |  | retained archive |
 | v-bounded-writer-loops-20261009.tar.gz | 13,611,008 | 2026-10-09 | V: v-bounded-writer-loops-20261009 |  |  | retained archive |
-| v-byval-arguments-20261009.tar.gz | 11,198,464 | 2026-10-09 | V: v-byval-arguments-20261009 |  |  | retained archive |
+| v-byval-arguments-20261009.tar.gz | 11,198,464 | 2026-10-09 | V: v-byval-arguments-20261009 | [analysis](v-byval-arguments-20261009.tar.gz.md) | [CSV](v-byval-arguments-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | v-callback-result-reads-20261009.tar.gz | 7,352,320 | 2026-10-09 | V: v-callback-result-reads-20261009 |  |  | retained archive |
-| v-chain-address-20261009.tar.gz | 18,722,816 | 2026-10-09 | V: v-chain-address-20261009 |  |  | retained archive |
+| v-chain-address-20261009.tar.gz | 18,722,816 | 2026-10-09 | V: v-chain-address-20261009 | [analysis](v-chain-address-20261009.tar.gz.md) | [CSV](v-chain-address-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | v-const-union-alias-20261009.tar.gz | 18,128,896 | 2026-10-09 | V: v-const-union-alias-20261009 |  |  | retained archive |
 | v-cursor-member-regression-20261009.tar.gz | 36,544,512 | 2026-10-09 | V: v-cursor-member-regression-20261009 |  |  | retained archive |
 | v-cursor-offset-results-20261009.tar.gz | 13,975,552 | 2026-10-09 | V: v-cursor-offset-results-20261009 |  |  | retained archive |
 | v-decoded-word-reads-20261009.tar.gz | 16,265,216 | 2026-10-09 | V: v-decoded-word-reads-20261009 |  |  | retained archive |
 | v-enclosing-atomic-regression-20261009.tar.gz | 7,380,992 | 2026-10-09 | V: v-enclosing-atomic-regression-20261009 |  |  | retained archive |
-| v-entry-tags-20261009.tar.gz | 29,229,056 | 2026-10-09 | V: v-entry-tags-20261009 |  |  | retained archive |
+| v-entry-tags-20261009.tar.gz | 29,229,056 | 2026-10-09 | V: v-entry-tags-20261009 | [analysis](v-entry-tags-20261009.tar.gz.md) | [CSV](v-entry-tags-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | v-forward-reads-20261009.tar.gz | 23,080,960 | 2026-10-09 | V: v-forward-reads-20261009 |  |  | retained archive |
 | v-global-address-words-20261009.tar.gz | 23,891,968 | 2026-10-09 | V: v-global-address-words-20261009 |  |  | retained archive |
 | v-global-record-addresses-20261009.tar.gz | 11,943,936 | 2026-10-09 | V: v-global-record-addresses-20261009 |  |  | retained archive |
@@ -2139,10 +2139,10 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-numeric-address-inputs-20261009.tar.gz | 15,036,416 | 2026-10-09 | V: v-numeric-address-inputs-20261009 |  |  | retained archive |
 | v-numeric-call-reads-20261009.tar.gz | 8,503,296 | 2026-10-09 | V: v-numeric-call-reads-20261009 |  |  | retained archive |
 | v-pointer-joins-20261009.tar.gz | 12,808,192 | 2026-10-09 | V: v-pointer-joins-20261009 |  |  | retained archive |
-| v-pointer-return-20261009.tar.gz | 25,063,424 | 2026-10-09 | V: v-pointer-return-20261009 |  |  | retained archive |
+| v-pointer-return-20261009.tar.gz | 25,063,424 | 2026-10-09 | V: v-pointer-return-20261009 | [analysis](v-pointer-return-20261009.tar.gz.md) | [CSV](v-pointer-return-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | v-private-pointer-projection-20261009.tar.gz | 28,327,936 | 2026-10-09 | V: v-private-pointer-projection-20261009 |  |  | retained archive |
-| v-promoted-pointer-fields-20261009.tar.gz | 8,982,528 | 2026-10-09 | V: v-promoted-pointer-fields-20261009 |  |  | retained archive |
-| v-read-address-abi-20261009.tar.gz | 18,333,696 | 2026-10-09 | V: v-read-address-abi-20261009 |  |  | retained archive |
+| v-promoted-pointer-fields-20261009.tar.gz | 8,982,528 | 2026-10-09 | V: v-promoted-pointer-fields-20261009 | [analysis](v-promoted-pointer-fields-20261009.tar.gz.md) | [CSV](v-promoted-pointer-fields-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| v-read-address-abi-20261009.tar.gz | 18,333,696 | 2026-10-09 | V: v-read-address-abi-20261009 | [analysis](v-read-address-abi-20261009.tar.gz.md) | [CSV](v-read-address-abi-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | v-read-copy-20261009.tar.gz | 28,012,544 | 2026-10-09 | V: v-read-copy-20261009 |  |  | retained archive |
 | v-read-cursors-20261009.tar.gz | 13,725,696 | 2026-10-09 | V: v-read-cursors-20261009 |  |  | retained archive |
 | v-read-results-20261009.tar.gz | 15,765,504 | 2026-10-09 | V: v-read-results-20261009 |  |  | retained archive |
