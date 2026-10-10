@@ -219,12 +219,18 @@ def inspect(names):
                             schema_known = True
                             variable_width = True
                             schema_source = "tools/ownership/ir_pass.cpp and scale_report.py: read_raw"
+                        elif (not has_header and base == "native-identities.tsv" and len(first) == 2
+                              and re.fullmatch(r"[0-9a-fA-F]+", first[1])):
+                            header = ["symbol", "native_address_hex"]
+                            schema_known = True
+                            schema_source = "072b381e:tools/componentizer/indirect/native_identity.cpp output loop (retired native route)"
                         if not has_header and first:
                             import itertools
                             reader = itertools.chain([first], reader)
                         counters = {h: collections.Counter() for h in header
                                     if h and re.search(r"status|verdict|result|cause|kind|category|opcode|idiom|reason|pass|fail|admit|stage|mismatch|differences", h, re.I)}
-                        selected = [h for h in header if h and re.fullmatch(r"function|name|symbol|root|status|verdict|result|admitted|cause|failure", h, re.I)]
+                        selected = [h for h in header if h and re.fullmatch(
+                            r"id|function|name|symbol|root|entry|index|status|verdict|result|admitted|cause|failure|first_failure|first_failure_stage|stage|reason|errno|lowering_status|compiler_emitted", h, re.I)]
                         outcomes = []
                         small_rows = []
                         numeric = {}
@@ -232,7 +238,8 @@ def inspect(names):
                                           if re.search(r"time|ticks|cycles|insns|count|calls|bytes|elapsed|duration|_ns|_us|_ms", h, re.I)]
                         counter_fields = [(header.index(h), h, c) for h, c in counters.items()]
                         selected_fields = [(header.index(h), h) for h in selected]
-                        keep_outcomes = len(selected) >= 2 and any(re.search(r"status|verdict|result|admitted|cause|failure", h, re.I) for h in selected)
+                        keep_outcomes = len(selected) >= 2 and any(re.search(
+                            r"status|verdict|result|admitted|cause|failure|stage|reason|errno|compiler_emitted", h, re.I) for h in selected)
                         count = 0
                         malformed = 0
                         for cells in reader:
@@ -327,7 +334,7 @@ def inspect(names):
                 newest = path.stat().st_mtime
                 read_member(name, path.stat().st_size, lambda: path.open("rb"))
         output = Path("/tmp") / ("ebpfos-da-" + name.replace("/", "_") + ".json")
-        output.write_text(json.dumps({"run": name, "inspection_version": 7, "members": members, "observations": observations,
+        output.write_text(json.dumps({"run": name, "inspection_version": 8, "members": members, "observations": observations,
                                       "newest_member_mtime": newest, "raw_mtime": path.lstat().st_mtime}, indent=2))
         print(name, len(members), "members;", len(observations), "text observations;", output, flush=True)
 

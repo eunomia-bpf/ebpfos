@@ -54,3 +54,5 @@ Inspect the first record before choosing named or positional parsing. Assembly e
 ## Related lessons
 
 [Streaming archive adapters](streaming-tar-text-wrapper.md), [bounded log extracts](bounded-log-previews.md), [CSV publication format](csv-writer-git-whitespace.md), [evidence count versus validation](recursive-evidence-count-versus-direct-validation.md).
+
+The retained `i-array-unified-20261005` tables also showed two report-reader cases. Its 1,062-row outcome tables use `first_failure_stage`/`first_failure`, and build tables use `stage`/`reason`; selecting only exact `status`/`verdict` column names preserved aggregate categories but omitted their function pairs from those tables. These named columns are now selected together with function names. Its 33,371-row `native-identities.tsv` is headerless: the output loop in `072b381e:tools/componentizer/indirect/native_identity.cpp` writes symbol then hexadecimal address. This source-defined format is recorded as a retired native-route input inventory, not as an admission result or a mechanism to restore. Retained earlier records are reread with both corrections.
