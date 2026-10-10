@@ -31,3 +31,10 @@ LLVM 18.1.3, canonical IR/BTF referenced in place. Initial counterexample-test
 and LLVM operator-class build failures are retained as host diagnostics.
 No KVM run, kernel change, source guards or duplicate WK batch. Raw retires
 only after this analysis and key CSVs are pushed and its archive is verified.
+
+The compiler correction and analysis are pushed as `3bca42d8c`. Raw is
+byte-verified in `results/u-pointer-origins-20261010.tar.gz`: **432 files,
+4,452,023 raw bytes, 1,969,031 compressed bytes**.
+[Inventory/archive hash](pointer-origins-retention-20261010.csv). Loose raw
+and the finished `.build/u-pointer-origins/` retire only after this update
+and inventory are pushed; canonical inputs and active memory-control builds stay.
