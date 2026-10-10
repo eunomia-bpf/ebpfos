@@ -1,8 +1,12 @@
 # Equal caller counts did not determine the cost of sharing
 
+Equal caller counts, helper-call totals and JIT text do not determine runtime
+cost. Changing when complete input records reach each caller can affect each
+placement without establishing a consistent change in sharing's penalty.
+
 ## What happened
 
-The 2026-10-10 [prototype analysis](../../experiments/proto/loop-caller-order/README.md),
+The 2026-10-10 [59ba9799](https://github.com/eunomia-bpf/ebpfos/commit/59ba9799)'s [prototype analysis](../../experiments/proto/loop-caller-order/README.md),
 [timing summary](../../experiments/proto/loop-caller-order/results.csv),
 [sharing pairs](../../experiments/proto/loop-caller-order/sharing.csv),
 [order pairs](../../experiments/proto/loop-caller-order/order.csv),
@@ -35,7 +39,7 @@ is −6.621, middle half −29.660 to +4.016, 33/101 positive pairs. All eight
 BPF/native changes in sharing penalty have middle halves containing zero.
 The run does not establish a consistent improvement from interleaving.
 
-## Causes and limits
+## Root cause
 
 Changing only the selector would associate a caller with different counts
 and seeds. This experiment moves complete records, preserving each caller's
@@ -44,6 +48,11 @@ this does not isolate branch prediction, instruction caches or a call price.
 Native dispatch uses jump tables; BPF dispatch uses branches. Native shared
 recurrences preserve registers and make loop calls, while inline bodies are
 leaves. Layout and register allocation also differ between placements.
+Inference: a placement estimate based only on static text or counts misses
+temporal input order and the generated path. The observed zero-count cost
+cannot be explained by dynamic group calls, which do not execute there;
+no individual CPU mechanism was isolated. [Order pairs and actual inputs](../../experiments/proto/loop-caller-order/order.csv),
+[complete-record permutations](../../experiments/proto/loop-caller-order/inputs.csv).
 
 Both orders use the same loaded programs and code addresses in one guest,
 so order does not trigger a new verifier or JIT compilation. Processed
@@ -66,7 +75,7 @@ question. Aggregate matching does not establish every volatile store, fault
 or concurrent observation. The permutation changes the workload's event
 order and supplies no permission to reorder Linux source effects.
 
-## Options and rule location
+## Options and trade-offs
 
 Measure representative temporal orders as well as counts when deciding
 inlining or shared-body placement; fixed count distributions alone leave
@@ -77,6 +86,32 @@ No Linux-function speed, WK gain or general placement policy follows.
 [Design P2–P4/P6/P9](../design.md) owns source semantics and placement;
 [AGENTS.md](../../AGENTS.md) owns stock verification and execution evidence.
 This is measurement effort with no product or kernel change.
+
+Inlining avoids group calls at repeated-text cost; sharing reduces text but
+adds calls/register frames. Comparing full record permutations on the same
+loaded programs costs measurement effort without recompilation or different
+stock checking. It preserves per-caller inputs for this comparison, but the
+workload's dynamic store order changes: applying that permutation as a Linux
+compiler rewrite would need a separate semantic argument. Additional shuffled
+or representative workloads could refine placement decisions; these results
+do not price a call or prove branch/cache behavior. [Control construction and
+scope](../../experiments/proto/loop-caller-order/README.md).
+
+## Decision and rule location
+
+Keep input order and the paired comparison explicit under [design
+Performance/P2–P4/P6/P9](../design.md). No general placement policy or source
+reordering rule is selected. [AGENTS.md](../../AGENTS.md) owns unchanged stock
+limits and real evidence; these toy loads supply no whole-image gain.
+
+## Notice it early
+
+Permute complete records, then check exact per-caller count/seed membership
+and unchanged code addresses. Compute the four-window order effect within
+each trial before summarizing; subtracting marginal medians answers another
+question. Retain all samples and distinguish descriptive middle halves from
+confidence intervals. Include zero-count controls when counts are used to
+explain timing. [Executed recipe and extracted distributions](../../experiments/proto/loop-caller-order/README.md).
 
 ## Related lessons
 

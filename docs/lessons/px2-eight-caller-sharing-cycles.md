@@ -1,8 +1,12 @@
 # Smaller eight-caller text left mixed-input timing inconclusive
 
+Sharing a repeated loop body can reduce loaded text and verifier work while
+adding calls and changing native code shape. Those savings do not establish
+faster execution, especially when paired cycle samples remain noisy.
+
 ## What happened
 
-The 2026-10-10 [prototype and analysis](../../experiments/proto/loop-eight-step-sharing-cycles/README.md),
+The 2026-10-10 [acb59780](https://github.com/eunomia-bpf/ebpfos/commit/acb59780)'s [prototype and analysis](../../experiments/proto/loop-eight-step-sharing-cycles/README.md),
 [summary](../../experiments/proto/loop-eight-step-sharing-cycles/results.csv),
 [paired differences](../../experiments/proto/loop-eight-step-sharing-cycles/paired.csv),
 [all samples](../../experiments/proto/loop-eight-step-sharing-cycles/samples.csv),
@@ -27,7 +31,7 @@ Neither establishes a consistent mixed-input gain. Small-count BPF pairs
 give +4.844 (+3.043 to +7.473; 87 positive), while native small spans zero.
 Whole-group comparisons also span zero, with substantial outliers retained.
 
-## Causes and measurement limits
+## Root cause
 
 Inlining repeats eight updates in each caller; sharing moves them into a
 195-byte helper and introduces loop calls. Actual JIT retains 15 static
@@ -41,6 +45,10 @@ Shared source group calls/batch are 0/256/3,584/1,920 for zero/small/groups/
 mixed inputs. Those are source accounting, not dynamic event counts, and do
 not determine cycles. Layout, register allocation, entry/counter glue,
 scheduling and frequency remain confounders.
+Inference: assigning a universal speed gain to the 27.4% text reduction
+would conflate static representation with the separately observed execution
+windows. The experiment does not isolate a cause for individual timing
+differences. [Measured pairs](../../experiments/proto/loop-eight-step-sharing-cycles/paired.csv).
 
 All 20 negative adjusted-cycle values and four negative adjusted TSC values
 remain. Small/native/shared trial 88 measured 24,676 cycles against a
@@ -61,7 +69,7 @@ states rise 2,410→2,413; peak stays 232 and maximum states/instruction 37.
 All 19 ELF functions emit zero BPF stack sizes; machine frames remain.
 Proof work and text savings do not establish faster execution.
 
-## Options and rule location
+## Options and trade-offs
 
 Sharing can save loaded text while adding calls and caller frames. Inlining
 avoids those calls and repeats bodies. Preserve common-baseline pairs and
@@ -72,6 +80,31 @@ measurement/compiler-placement effort and no general policy selected.
 [AGENTS.md](../../AGENTS.md) owns unchanged stock verification and real
 evidence. No Linux-function speed or WK gain follows. Aggregate checks do
 not prove every input, dynamic update, fault or concurrent observation.
+
+Faithful Linux compilation must retain store ordering, faults and concurrent
+observations, beyond the final-value checks in this toy control. Inlining
+avoids group calls at repeated-text cost; sharing costs calls/register saves
+and may improve instruction locality. Choosing between them requires compiler
+placement and representative timing effort. All loads use stock proof rules
+and limits; cheaper proof work is not permission to weaken them. No isolated
+call price or general placement threshold was measured. [Actual native/JIT
+shapes and scope](../../experiments/proto/loop-eight-step-sharing-cycles/README.md).
+
+## Decision and rule location
+
+Keep text, proof work and execution distributions separate under [design
+Performance and Measurement](../design.md). The control chooses no product
+placement policy or Linux-function speed claim. [AGENTS.md](../../AGENTS.md)
+requires real execution evidence and honest limitations.
+
+## Notice it early
+
+Keep complete loaded-function sizes, paired samples and baselines alongside
+medians/quartiles. Retain negative adjusted samples and distinguish noisy
+subtraction from negative work; inspect whether baselines cancel in the
+actual paired comparison. A post-run count of other guests does not measure
+contention in timed windows. Vary complete input order separately before
+attributing a difference to sharing. [Samples and post-run host scope](../../experiments/proto/loop-eight-step-sharing-cycles/README.md).
 
 ## Related lessons
 
