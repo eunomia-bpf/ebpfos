@@ -1,0 +1,5 @@
+source,source_line,function,expected_test_retval,scope
+lk-caller-context-cpp-20261005/host/test-returns.tsv,1,first,5,"expected-return input, not observed execution"
+lk-caller-context-cpp-20261005/host/test-returns.tsv,2,second,11,"expected-return input, not observed execution"
+lk-caller-context-cpp-20261005/static-kvm/test-returns.tsv,1,first,5,"expected-return input, not observed execution"
+lk-caller-context-cpp-20261005/static-kvm/test-returns.tsv,2,second,11,"expected-return input, not observed execution"

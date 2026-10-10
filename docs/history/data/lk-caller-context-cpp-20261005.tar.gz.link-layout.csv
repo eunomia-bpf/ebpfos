@@ -1,0 +1,15 @@
+source,source_line,caller,callee,kind,function,entry_programs,entry_users,policy,reachability
+lk-caller-context-cpp-20261005/host/calls.tsv,2,first,picked,compiled_direct,,,,,
+lk-caller-context-cpp-20261005/host/calls.tsv,3,second,picked,compiled_direct,,,,,
+lk-caller-context-cpp-20261005/host/global-layout.tsv,2,,,,first,1,first,global,direct
+lk-caller-context-cpp-20261005/host/global-layout.tsv,3,,,,picked,2,"first,second",global,direct
+lk-caller-context-cpp-20261005/host/global-layout.tsv,4,,,,second,1,second,global,direct
+lk-caller-context-cpp-20261005/host/inventory.tsv,2,,,,first,,,,
+lk-caller-context-cpp-20261005/host/inventory.tsv,3,,,,second,,,,
+lk-caller-context-cpp-20261005/host/inventory.tsv,4,,,,picked,,,,
+lk-caller-context-cpp-20261005/retry/layout.tsv,2,,,,first,1,first,global,direct
+lk-caller-context-cpp-20261005/retry/layout.tsv,3,,,,picked,2,"first,second",static,direct
+lk-caller-context-cpp-20261005/retry/layout.tsv,4,,,,second,1,second,global,direct
+lk-caller-context-cpp-20261005/stale-controls/layout.tsv,2,,,,first,1,first,global,direct
+lk-caller-context-cpp-20261005/stale-controls/layout.tsv,3,,,,picked,2,"first,second",static,direct
+lk-caller-context-cpp-20261005/stale-controls/layout.tsv,4,,,,second,1,second,global,direct

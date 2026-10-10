@@ -1,0 +1,33 @@
+source,scope,observation
+lk-caller-context-cpp-20261005/feedback-unit-controls.log,"saved host diagnostic, not KVM","..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+"
+lk-caller-context-cpp-20261005/initial-native-host-binding-failure.log,"saved host diagnostic, not KVM","COMMAND clang -shared -fPIC .build/lk-component-linker/caller-context/global.bc -o .build/lk-component-linker/caller-context/initial-native-host.so
+/usr/bin/ld: /tmp/global-4c41ba.o: warning: relocation against `values' in read-only section `.text'
+/usr/bin/ld: /tmp/global-4c41ba.o: relocation R_X86_64_PC32 against symbol `values' can not be used when making a shared object; recompile with -fPIC
+/usr/bin/ld: final link failed: bad value
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+"
+lk-caller-context-cpp-20261005/stale-controls/feedback.log,"saved host diagnostic, not KVM","COMMAND python3 experiments/lk-component-linker/retry-policy.py --layout results/lk-caller-context-cpp-20261005/host/global-layout.tsv --input .build/lk-component-linker/caller-context/global.bc --work .build/lk-component-linker/caller-context/retry --out results/lk-caller-context-cpp-20261005/stale-controls --console results/lk-caller-context-cpp-20261005/global-kvm/console.log
+{""admission"": ""not_run"", ""caller_context_retry"": ""picked"", ""policy"": ""static"", ""scope"": ""one existing member's LLVM and BTF linkage; unchanged bodies and boundaries"", ""raw_rejection"": ""/workspaces/repository/results/lk-caller-context-cpp-20261005/global-kvm/console.log"", ""object"": ""/workspaces/repository/.build/lk-component-linker/caller-context/retry/component.o"", ""programs_loaded"": 0, ""admitted_functions"": 0, ""per_call_cost_ns"": null, ""composed_count"": 0}
+returncode=0
+
+COMMAND python3 experiments/lk-component-linker/retry-policy.py --layout results/lk-caller-context-cpp-20261005/host/global-layout.tsv --input .build/lk-component-linker/caller-context/global.bc --work .build/lk-component-linker/caller-context/retry --out results/lk-caller-context-cpp-20261005/stale-controls --console results/lk-caller-context-cpp-20261005/static-kvm/console.log
+Traceback (most recent call last):
+  File ""/workspaces/repository/experiments/lk-component-linker/retry-policy.py"", line 89, in <module>
+    main()
+  File ""/workspaces/repository/experiments/lk-component-linker/retry-policy.py"", line 60, in main
+    member = rejected_member(args.console.read_text(), [
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/workspaces/repository/experiments/lk-component-linker/retry-policy.py"", line 20, in rejected_member
+    raise ValueError(""no failed bundle admission in supplied console"")
+ValueError: no failed bundle admission in supplied console
+returncode=1
+STALE_RETRY_OUTPUT_CONTROL_PASS
+"
+lk-caller-context-cpp-20261005/stale-controls/policy.log,"saved host diagnostic, not KVM","COMMAND /workspaces/repository/.build/lk-component-linker/link --input /workspaces/repository/.build/lk-component-linker/caller-context/global.bc --caller-context-retry picked --out /workspaces/repository/.build/lk-component-linker/caller-context/retry/retry.bc
+{""admission"":""not_run"",""caller_context_retry"":""picked"",""policy"":""static"",""scope"":""one existing member's LLVM and BTF linkage; unchanged bodies and boundaries""}
+"

@@ -1,0 +1,8 @@
+source,source_line,diagnostic
+lk-caller-context-cpp-20261005/global-kvm/console.log,417,"R2 unbounded memory access, make sure to bounds check any such access"
+lk-caller-context-cpp-20261005/global-kvm/console.log,418,verification time 97 usec
+lk-caller-context-cpp-20261005/global-kvm/console.log,420,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-caller-context-cpp-20261005/static-kvm/console.log,407,verification time 93 usec
+lk-caller-context-cpp-20261005/static-kvm/console.log,409,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-caller-context-cpp-20261005/static-kvm/console.log,416,verification time 73 usec
+lk-caller-context-cpp-20261005/static-kvm/console.log,418,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0

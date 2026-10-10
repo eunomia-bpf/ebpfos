@@ -1,65 +1,15 @@
-# lk-caller-context-cpp-20261005.tar.gz
+# C++ linkage-only caller-context retry and stock fixture execution
 
-Recorded 2026-10-10 from `results/lk-caller-context-cpp-20261005.tar.gz`. Run date 2026-10-05 (name); lane LK; stored allocation 45,056 bytes.
+Recorded from `results/lk-caller-context-cpp-20261005.tar.gz`. Historical LK uses Clang/LLVM 18.1.3 to compile a C fixture whose two syscall entries call the same array reader with fixed indices. The C++ retry changes one existing global member's LLVM/BTF linkage to static. It refuses roots, imports, already-static members and typed publication boundaries. The Python adapter reads verifier feedback and invokes the C++ linker and ordinary llc; no source-text or ELF repair producer is restored.
 
-The existing committed analysis describes the experiment and its inputs:
+The [measured scope](lk-caller-context-cpp-20261005.tar.gz.measured-scope.csv), [layout](lk-caller-context-cpp-20261005.tar.gz.link-layout.csv) and [planning controls](lk-caller-context-cpp-20261005.tar.gz.planning.csv) separate host checks from guest measurements. Source cache, prototypes and executable sections remain unchanged; LLVM/BTF linkage changes the checker contract. Planned copies and duplication describe caller-context checking, rather than independent function implementations or measured execution costs. Refusal and stale-feedback controls retain honest failure paths.
 
-From [docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md](../../../docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md):
+Four-vCPU KVM runs unchanged GCC 13.3.0/GNU ld 2.42 Linux 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC with libbpf v1.8 and zero loader flags. The [guest identities](lk-caller-context-cpp-20261005.tar.gz.guest-scope.csv), [verdicts and invocations](lk-caller-context-cpp-20261005.tar.gz.guest-verdicts.csv) and [verifier work](lk-caller-context-cpp-20261005.tar.gz.verifier-work.csv) preserve the global reader's unbounded-access rejection and the static retry's admission and matching CPU 0–3 test-run invocations. The [expected-return inputs](lk-caller-context-cpp-20261005.tar.gz.expected-returns.csv) follow the whitespace-separated function/value schema written by the [historical fixture](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-caller-context.py) and consumed by [component-admit.c](../../../experiments/lk-component-linker/component-admit.c). Those inputs alone are not observed results. Guest exit zero also accompanies the intended failed load and cannot imply admission.
 
-> **R/V/U/I/S caller-context retry handoff (2026-10-05):** the remaining
-> source-text/ELF-repair retry path is removed. `link --caller-context-retry
-> MEMBER --input lowered.bc --out retry.bc` changes only one existing global
-> member's LLVM/BTF linkage. Program roots, typed publication boundaries,
-> imports and already-static functions refuse. `retry-policy.py` now only
-> reads verifier logs/layout reports and launches C++ plus normal `llc`.
-> Source/prototypes/executable sections stay unchanged; stale feedback clears
-> old object/success artifacts. Real four-vCPU #108 stock feedback drives the
-> adapter: global array-index member rejects unbounded access in 97 us;
-> static retry admits **2 programs / 3 fixture functions / global 2, static 1 /
-> 4 copies / duplication 1.33**, **48 CPU 0–3 comparisons**, verification
-> **166 us**, scope joins **0**. Object exactly matches direct C++ output.
-> **Costs unmeasured / linked composed 0 / gain 0**; no native publication or
-> cohort improvement. R's separate c775 result stays **16 clean running /
-> 19 bound of 1,009**. Raw `results/lk-caller-context-cpp-20261005.tar.gz`.
-> General L1 import emission/full linked publication remain open; no removed
-> producer restored/called. Own obsolete builds removed and results archived.
+The [attempts](lk-caller-context-cpp-20261005.tar.gz.attempts.csv) retain failed shared-oracle preparation and stale-feedback controls separately. The expanded [PIC lesson](../../lessons/pic-libbpf-shared-llvm-plugin.md) explains the host binding choice; the [global-caller lesson](../../lessons/btf-global-caller-range-loss.md) explains why independent global verification and checking with genuine caller bounds differ.
 
-Recorded command/input/tool observations:
+Current assessment: the [producer handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md#rpum3s-compiled-cut-handoff-2026-10-05) records a real bounded fixture retry, not a cohort improvement. Its general compiled linking/publication and per-call costs remain unmeasured; independent historical R totals belong to other runs. Native coexistence is retired today. This run establishes neither complete Linux closure admission nor eBPF BusyBox boot or WK gain.
 
-- `lk-caller-context-cpp-20261005/collection-controls/commands.log`: COMMAND clang -g -O1 -c /tmp/lk-collection-0tp3ov7x/image.c -o /tmp/lk-collection-0tp3ov7x/image.o
-- `lk-caller-context-cpp-20261005/collection-controls/commands.log`: COMMAND pahole -J /tmp/lk-collection-0tp3ov7x/image.o
-- `lk-caller-context-cpp-20261005/collection-controls/commands.log`: COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /tmp/lk-collection-0tp3ov7x/image.o --out /tmp/lk-collection-0tp3ov7x/types.json
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `lk-caller-context-cpp-20261005/cohort-controls/controls.log`: subprocess.CalledProcessError: Command '['/workspaces/repository/.build/lk-component-linker/link', '--manifest', '/tmp/lk-cohort-adapter-ajop43gw/manifest.json.gz', '--plan-out', '/tmp/lk-cohort-adapter-ajop43gw/adapter/plan.json', '--coverage', '/tmp/lk-cohort-adapter-ajop43gw/coverage.tsv']' returned non-zero exit status 1.
-- `lk-caller-context-cpp-20261005/collection-controls/commands.log`: actual linked import BTF function type mismatch: foo
-- `lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json`: summary.per_function_admitted=0
-- `lk-caller-context-cpp-20261005.tar.gz:artifact-counts`: member_bytes=189420
-- `lk-caller-context-cpp-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=10
-- `lk-caller-context-cpp-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_1=1
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 70 regular files and read 46 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- lk-caller-context-cpp-20261005/host/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- lk-caller-context-cpp-20261005/static-kvm/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [lk-caller-context-cpp-20261005.tar.gz.001.csv](lk-caller-context-cpp-20261005.tar.gz.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

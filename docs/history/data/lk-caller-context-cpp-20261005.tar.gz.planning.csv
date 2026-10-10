@@ -1,0 +1,170 @@
+source,field,value
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,bindings,"[{""btf_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""exporter"": ""z-callee"", ""importer"": ""a-caller"", ""interface_type_versions"": {}, ""shared_type_versions"": {}, ""symbol"": ""foo""}, {""btf_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""exporter"": ""a-caller"", ""importer"": ""z-callee"", ""interface_type_versions"": {}, ""shared_type_versions"": {}, ""symbol"": ""root""}]"
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,components,[]
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,dependency_order,"[{""components"": [""a-caller"", ""z-callee""], ""stubs_first"": true}]"
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,image_binding_check.accepted,2
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,image_binding_check.refused,0
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,linked_collection.components,"[{""entry_pairs"": ""/tmp/lk-collection-0tp3ov7x/root-pairs.tsv"", ""export_check"": {""component"": ""a-caller"", ""component_import_symbols"": [""foo""], ""component_imports"": 1, ""exports"": 1, ""native_context_exports"": 0, ""pointer_context_exports"": 0, ""scope"": ""actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution""}, ""id"": ""a-caller"", ""inventory"": ""/tmp/lk-collection-0tp3ov7x/root-inventory.tsv"", ""object"": ""/tmp/lk-collection-0tp3ov7x/root.o""}, {""entry_pairs"": ""/tmp/lk-collection-0tp3ov7x/foo-pairs.tsv"", ""export_check"": {""component"": ""z-callee"", ""component_import_symbols"": [""root""], ""component_imports"": 1, ""exports"": 1, ""native_context_exports"": 0, ""pointer_context_exports"": 0, ""scope"": ""actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution""}, ""id"": ""z-callee"", ""inventory"": ""/tmp/lk-collection-0tp3ov7x/foo-inventory.tsv"", ""object"": ""/tmp/lk-collection-0tp3ov7x/foo.o""}]"
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,linked_collection.dependency_order,"[{""components"": [""a-caller"", ""z-callee""], ""stubs_first"": true}]"
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,native_candidates,[]
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,refused_bindings,[]
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,replacement_importers.a-caller,"[""z-callee""]"
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,replacement_importers.z-callee,"[""a-caller""]"
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,schema,ebpfos-component-link-plan-1
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,scope,static diagnostic
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,summary.ambiguous,0
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,summary.cohort,0
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,summary.per_function_admitted,0
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,summary.per_function_compiled,0
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,summary.selected_component_candidates,0
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,summary.unassigned,0
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,summary.uniquely_assigned,0
+lk-caller-context-cpp-20261005/collection-controls/actual-cycle-plan.json,unassigned_members,[]
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,bindings,"[{""btf_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""exporter"": ""z-callee"", ""importer"": ""a-caller"", ""interface_type_versions"": {}, ""shared_type_versions"": {}, ""symbol"": ""foo""}]"
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,components,[]
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,dependency_order,"[{""components"": [""z-callee""], ""stubs_first"": false}, {""components"": [""a-caller""], ""stubs_first"": false}]"
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,image_binding_check.accepted,1
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,image_binding_check.refused,0
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,linked_collection.components,"[{""entry_pairs"": ""/tmp/lk-collection-0tp3ov7x/root-pairs.tsv"", ""export_check"": {""component"": ""a-caller"", ""component_import_symbols"": [], ""component_imports"": 0, ""exports"": 1, ""native_context_exports"": 0, ""pointer_context_exports"": 0, ""scope"": ""actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution""}, ""id"": ""a-caller"", ""inventory"": ""/tmp/lk-collection-0tp3ov7x/root-inventory.tsv"", ""object"": ""/tmp/lk-collection-0tp3ov7x/root.o""}]"
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,linked_collection.dependency_order,"[{""components"": [""a-caller""], ""stubs_first"": false}]"
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,native_candidates,[]
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,refused_bindings,[]
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,replacement_importers.a-caller,[]
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,replacement_importers.z-callee,"[""a-caller""]"
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,schema,ebpfos-component-link-plan-1
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,scope,static diagnostic
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,summary.ambiguous,0
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,summary.cohort,0
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,summary.per_function_admitted,0
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,summary.per_function_compiled,0
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,summary.selected_component_candidates,0
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,summary.unassigned,0
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,summary.uniquely_assigned,0
+lk-caller-context-cpp-20261005/collection-controls/local-member-plan.json,unassigned_members,[]
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,bindings,"[{""btf_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""exporter"": ""z-callee"", ""importer"": ""a-caller"", ""interface_type_versions"": {}, ""shared_type_versions"": {}, ""symbol"": ""foo""}, {""btf_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""exporter"": ""a-caller"", ""importer"": ""z-callee"", ""interface_type_versions"": {}, ""shared_type_versions"": {}, ""symbol"": ""root""}]"
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,components,[]
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,dependency_order,"[{""components"": [""a-caller"", ""z-callee""], ""stubs_first"": true}]"
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,image_binding_check.accepted,2
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,image_binding_check.refused,0
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,linked_collection.components,"[{""entry_pairs"": ""/tmp/lk-collection-0tp3ov7x/root-pairs.tsv"", ""export_check"": {""component"": ""a-caller"", ""component_import_symbols"": [""foo""], ""component_imports"": 1, ""exports"": 1, ""native_context_exports"": 0, ""pointer_context_exports"": 0, ""scope"": ""actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution""}, ""id"": ""a-caller"", ""inventory"": ""/tmp/lk-collection-0tp3ov7x/root-inventory.tsv"", ""object"": ""/tmp/lk-collection-0tp3ov7x/root.o""}, {""entry_pairs"": ""/tmp/lk-collection-0tp3ov7x/foo-pairs.tsv"", ""export_check"": {""component"": ""z-callee"", ""component_import_symbols"": [], ""component_imports"": 0, ""exports"": 1, ""native_context_exports"": 0, ""pointer_context_exports"": 0, ""scope"": ""actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution""}, ""id"": ""z-callee"", ""inventory"": ""/tmp/lk-collection-0tp3ov7x/foo-inventory.tsv"", ""object"": ""/tmp/lk-collection-0tp3ov7x/foo.o""}]"
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,linked_collection.dependency_order,"[{""components"": [""z-callee""], ""stubs_first"": false}, {""components"": [""a-caller""], ""stubs_first"": false}]"
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,native_candidates,[]
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,refused_bindings,[]
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,replacement_importers.a-caller,"[""z-callee""]"
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,replacement_importers.z-callee,"[""a-caller""]"
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,schema,ebpfos-component-link-plan-1
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,scope,static diagnostic
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,summary.ambiguous,0
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,summary.cohort,0
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,summary.per_function_admitted,0
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,summary.per_function_compiled,0
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,summary.selected_component_candidates,0
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,summary.unassigned,0
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,summary.uniquely_assigned,0
+lk-caller-context-cpp-20261005/collection-controls/manifest-cycle-plan.json,unassigned_members,[]
+lk-caller-context-cpp-20261005/collection-controls/plan.json,bindings,"[{""btf_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""exporter"": ""z-callee"", ""importer"": ""a-caller"", ""interface_type_versions"": {}, ""shared_type_versions"": {}, ""symbol"": ""foo""}]"
+lk-caller-context-cpp-20261005/collection-controls/plan.json,components,[]
+lk-caller-context-cpp-20261005/collection-controls/plan.json,dependency_order,"[{""components"": [""z-callee""], ""stubs_first"": false}, {""components"": [""a-caller""], ""stubs_first"": false}]"
+lk-caller-context-cpp-20261005/collection-controls/plan.json,image_binding_check.accepted,1
+lk-caller-context-cpp-20261005/collection-controls/plan.json,image_binding_check.refused,0
+lk-caller-context-cpp-20261005/collection-controls/plan.json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-caller-context-cpp-20261005/collection-controls/plan.json,linked_collection.components,"[{""entry_pairs"": ""/tmp/lk-collection-0tp3ov7x/root-pairs.tsv"", ""export_check"": {""component"": ""a-caller"", ""component_import_symbols"": [""foo""], ""component_imports"": 1, ""exports"": 1, ""native_context_exports"": 0, ""pointer_context_exports"": 0, ""scope"": ""actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution""}, ""id"": ""a-caller"", ""inventory"": ""/tmp/lk-collection-0tp3ov7x/root-inventory.tsv"", ""object"": ""/tmp/lk-collection-0tp3ov7x/root.o""}, {""entry_pairs"": ""/tmp/lk-collection-0tp3ov7x/foo-pairs.tsv"", ""export_check"": {""component"": ""z-callee"", ""component_import_symbols"": [], ""component_imports"": 0, ""exports"": 1, ""native_context_exports"": 0, ""pointer_context_exports"": 0, ""scope"": ""actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution""}, ""id"": ""z-callee"", ""inventory"": ""/tmp/lk-collection-0tp3ov7x/foo-inventory.tsv"", ""object"": ""/tmp/lk-collection-0tp3ov7x/foo.o""}]"
+lk-caller-context-cpp-20261005/collection-controls/plan.json,linked_collection.dependency_order,"[{""components"": [""z-callee""], ""stubs_first"": false}, {""components"": [""a-caller""], ""stubs_first"": false}]"
+lk-caller-context-cpp-20261005/collection-controls/plan.json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-caller-context-cpp-20261005/collection-controls/plan.json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-caller-context-cpp-20261005/collection-controls/plan.json,native_candidates,[]
+lk-caller-context-cpp-20261005/collection-controls/plan.json,refused_bindings,[]
+lk-caller-context-cpp-20261005/collection-controls/plan.json,replacement_importers.a-caller,[]
+lk-caller-context-cpp-20261005/collection-controls/plan.json,replacement_importers.z-callee,"[""a-caller""]"
+lk-caller-context-cpp-20261005/collection-controls/plan.json,schema,ebpfos-component-link-plan-1
+lk-caller-context-cpp-20261005/collection-controls/plan.json,scope,static diagnostic
+lk-caller-context-cpp-20261005/collection-controls/plan.json,summary.ambiguous,0
+lk-caller-context-cpp-20261005/collection-controls/plan.json,summary.cohort,0
+lk-caller-context-cpp-20261005/collection-controls/plan.json,summary.per_function_admitted,0
+lk-caller-context-cpp-20261005/collection-controls/plan.json,summary.per_function_compiled,0
+lk-caller-context-cpp-20261005/collection-controls/plan.json,summary.selected_component_candidates,0
+lk-caller-context-cpp-20261005/collection-controls/plan.json,summary.unassigned,0
+lk-caller-context-cpp-20261005/collection-controls/plan.json,summary.uniquely_assigned,0
+lk-caller-context-cpp-20261005/collection-controls/plan.json,unassigned_members,[]
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,bindings,"[{""btf_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""exporter"": ""z-callee"", ""importer"": ""a-caller"", ""interface_type_versions"": {}, ""shared_type_versions"": {}, ""symbol"": ""foo""}]"
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,components,[]
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,dependency_order,"[{""components"": [""z-callee""], ""stubs_first"": false}, {""components"": [""a-caller""], ""stubs_first"": false}, {""components"": [""unused-component""], ""stubs_first"": false}]"
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,image_binding_check.accepted,1
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,image_binding_check.refused,1
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,linked_collection.components,"[{""entry_pairs"": ""/tmp/lk-collection-0tp3ov7x/root-pairs.tsv"", ""export_check"": {""component"": ""a-caller"", ""component_import_symbols"": [""foo""], ""component_imports"": 1, ""exports"": 1, ""native_context_exports"": 0, ""pointer_context_exports"": 0, ""scope"": ""actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution""}, ""id"": ""a-caller"", ""inventory"": ""/tmp/lk-collection-0tp3ov7x/root-inventory.tsv"", ""object"": ""/tmp/lk-collection-0tp3ov7x/root.o""}, {""entry_pairs"": ""/tmp/lk-collection-0tp3ov7x/foo-pairs.tsv"", ""export_check"": {""component"": ""z-callee"", ""component_import_symbols"": [], ""component_imports"": 0, ""exports"": 1, ""native_context_exports"": 0, ""pointer_context_exports"": 0, ""scope"": ""actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution""}, ""id"": ""z-callee"", ""inventory"": ""/tmp/lk-collection-0tp3ov7x/foo-inventory.tsv"", ""object"": ""/tmp/lk-collection-0tp3ov7x/foo.o""}]"
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,linked_collection.dependency_order,"[{""components"": [""z-callee""], ""stubs_first"": false}, {""components"": [""a-caller""], ""stubs_first"": false}]"
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,native_candidates,[]
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,refused_bindings,"[{""importer"": ""a-caller"", ""reason"": ""loading image BTF function type mismatch or unavailable"", ""symbol"": ""unused""}]"
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,replacement_importers.a-caller,[]
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,replacement_importers.unused-component,[]
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,replacement_importers.z-callee,"[""a-caller""]"
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,schema,ebpfos-component-link-plan-1
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,scope,static diagnostic
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,summary.ambiguous,0
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,summary.cohort,0
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,summary.per_function_admitted,0
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,summary.per_function_compiled,0
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,summary.selected_component_candidates,0
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,summary.unassigned,0
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,summary.uniquely_assigned,0
+lk-caller-context-cpp-20261005/collection-controls/refused-subset-plan.json,unassigned_members,[]
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,bindings,"[{""btf_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""exporter"": ""z-callee"", ""importer"": ""a-caller"", ""interface_type_versions"": {}, ""shared_type_versions"": {}, ""symbol"": ""foo""}, {""btf_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""exporter"": ""unused-component"", ""importer"": ""a-caller"", ""interface_type_versions"": {}, ""shared_type_versions"": {}, ""symbol"": ""unused""}]"
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,components,[]
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,dependency_order,"[{""components"": [""unused-component""], ""stubs_first"": false}, {""components"": [""z-callee""], ""stubs_first"": false}, {""components"": [""a-caller""], ""stubs_first"": false}]"
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,image_binding_check.accepted,2
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,image_binding_check.refused,0
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,linked_collection.components,"[{""entry_pairs"": ""/tmp/lk-collection-0tp3ov7x/root-pairs.tsv"", ""export_check"": {""component"": ""a-caller"", ""component_import_symbols"": [""foo""], ""component_imports"": 1, ""exports"": 1, ""native_context_exports"": 0, ""pointer_context_exports"": 0, ""scope"": ""actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution""}, ""id"": ""a-caller"", ""inventory"": ""/tmp/lk-collection-0tp3ov7x/root-inventory.tsv"", ""object"": ""/tmp/lk-collection-0tp3ov7x/root.o""}, {""entry_pairs"": ""/tmp/lk-collection-0tp3ov7x/foo-pairs.tsv"", ""export_check"": {""component"": ""z-callee"", ""component_import_symbols"": [], ""component_imports"": 0, ""exports"": 1, ""native_context_exports"": 0, ""pointer_context_exports"": 0, ""scope"": ""actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution""}, ""id"": ""z-callee"", ""inventory"": ""/tmp/lk-collection-0tp3ov7x/foo-inventory.tsv"", ""object"": ""/tmp/lk-collection-0tp3ov7x/foo.o""}]"
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,linked_collection.dependency_order,"[{""components"": [""z-callee""], ""stubs_first"": false}, {""components"": [""a-caller""], ""stubs_first"": false}]"
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,native_candidates,[]
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,refused_bindings,[]
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,replacement_importers.a-caller,[]
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,replacement_importers.unused-component,"[""a-caller""]"
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,replacement_importers.z-callee,"[""a-caller""]"
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,schema,ebpfos-component-link-plan-1
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,scope,static diagnostic
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,summary.ambiguous,0
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,summary.cohort,0
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,summary.per_function_admitted,0
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,summary.per_function_compiled,0
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,summary.selected_component_candidates,0
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,summary.unassigned,0
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,summary.uniquely_assigned,0
+lk-caller-context-cpp-20261005/collection-controls/subset-plan.json,unassigned_members,[]
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,ambiguous_members.duplicate,"[""d"", ""e""]"
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,ambiguous_members.foo,"[""b"", ""private-copy""]"
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,bindings,"[{""btf_prototype"": ""[\""fn\"",\""long\"",[\""long\""]]"", ""exporter"": ""b"", ""importer"": ""a"", ""interface_type_versions"": {""object"": ""v1""}, ""shared_type_versions"": {""object"": ""v1""}, ""symbol"": ""foo""}, {""btf_prototype"": ""[\""fn\"",\""long\"",[\""long\""]]"", ""exporter"": ""c"", ""importer"": ""b"", ""interface_type_versions"": {""object"": ""v1""}, ""shared_type_versions"": {""object"": ""v1""}, ""symbol"": ""bar""}, {""btf_prototype"": ""[\""fn\"",\""long\"",[\""long\""]]"", ""exporter"": ""b"", ""importer"": ""c"", ""interface_type_versions"": {""object"": ""v1""}, ""shared_type_versions"": {""object"": ""v1""}, ""symbol"": ""foo""}]"
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,components,"[{""all_members"": [""root"", ""member_only""], ""id"": ""a"", ""ownership"": ""fixture"", ""per_function_admitted"": 1, ""per_function_compiled"": 1, ""selected_cohort_members"": [""root""]}]"
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,dependency_order,"[{""components"": [""b"", ""c""], ""stubs_first"": true}, {""components"": [""a""], ""stubs_first"": false}, {""components"": [""d""], ""stubs_first"": false}, {""components"": [""e""], ""stubs_first"": false}, {""components"": [""private-copy""], ""stubs_first"": false}]"
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,native_candidates,"[{""importer"": ""a"", ""kind"": ""native_candidate_requires_counted_U_binding"", ""symbol"": ""outside""}]"
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,refused_bindings,[]
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,replacement_importers.a,[]
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,replacement_importers.b,"[""a"", ""c""]"
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,replacement_importers.c,"[""b""]"
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,replacement_importers.d,[]
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,replacement_importers.e,[]
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,replacement_importers.private-copy,[]
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,schema,ebpfos-component-link-plan-1
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,scope,static diagnostic
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,summary.ambiguous,2
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,summary.cohort,4
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,summary.per_function_admitted,2
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,summary.per_function_compiled,3
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,summary.selected_component_candidates,1
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,summary.unassigned,1
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,summary.uniquely_assigned,1
+lk-caller-context-cpp-20261005/planner-controls/private-copy-plan.json,unassigned_members,"[""absent""]"

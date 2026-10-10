@@ -1,0 +1,13 @@
+source,source_line,record,object,rc,object_programs,programs_loaded,admitted_functions,global,static,member_copies,verification_load_wall_ns,per_call_cost,composed_count,execution,comparisons,active,program,symbol,linkage,cpus
+lk-caller-context-cpp-20261005/global-kvm/console.log,426,LK_COMPONENT_RESULT,/object-0.o,-13,2,0,0,0,0,0,1164540,unmeasured,0,not_run,0,,,,,
+lk-caller-context-cpp-20261005/global-kvm/console.log,427,LK_COMPONENT_TOTAL,,,,0,0,,,,,unmeasured,0,not_run,0,0,,,,
+lk-caller-context-cpp-20261005/global-kvm/console.log,429,LK_COMPONENT_GUEST_EXIT,,,,,,,,,,,,,,,,,,
+lk-caller-context-cpp-20261005/static-kvm/console.log,412,LK_COMPONENT_FUNCTION,,,,,,,,,,,,,,,first,first,1,
+lk-caller-context-cpp-20261005/static-kvm/console.log,413,LK_COMPONENT_FUNCTION,,,,,,,,,,,,,,,first,picked,0,
+lk-caller-context-cpp-20261005/static-kvm/console.log,414,LK_COMPONENT_EXECUTION,,,,,,,,,,,,,24,,first,,,4
+lk-caller-context-cpp-20261005/static-kvm/console.log,421,LK_COMPONENT_FUNCTION,,,,,,,,,,,,,,,second,second,1,
+lk-caller-context-cpp-20261005/static-kvm/console.log,422,LK_COMPONENT_FUNCTION,,,,,,,,,,,,,,,second,picked,0,
+lk-caller-context-cpp-20261005/static-kvm/console.log,423,LK_COMPONENT_EXECUTION,,,,,,,,,,,,,24,,second,,,4
+lk-caller-context-cpp-20261005/static-kvm/console.log,424,LK_COMPONENT_RESULT,/object-0.o,0,2,2,3,2,1,4,1211190,unmeasured,0,fixture_test_run,48,,,,,
+lk-caller-context-cpp-20261005/static-kvm/console.log,425,LK_COMPONENT_TOTAL,,,,2,3,,,,,unmeasured,0,fixture_test_run,48,2,,,,
+lk-caller-context-cpp-20261005/static-kvm/console.log,428,LK_COMPONENT_GUEST_EXIT,,,,,,,,,,,,,,,,,,
