@@ -9889,3 +9889,5 @@ p-xadd-proof-20261009/baseline-mc.json,0,json,opcodes[66].function_names[77],hta
 p-xadd-proof-20261009/baseline-mc.json,0,json,opcodes[66].function_names[78],htab_map_update_elem_in_place
 p-xadd-proof-20261009/baseline-mc.json,0,json,opcodes[66].function_names[79],identify_cpu
 p-xadd-proof-20261009/baseline-mc.json,0,json,opcodes[66].function_names[80],init_mem_mapping
+p-xadd-proof-20261009.tar.gz,0,retention,freed_allocated_bytes,2834432
+p-xadd-proof-20261009.tar.gz,0,retention,deleted_after_pushed_commit,7f522165bf3c9b1122a2b221b1cdc11351931ff2
