@@ -12,6 +12,19 @@ On October 4, [complete Step 16](../history/toolchain-before-end-state/orphaned-
 
 ## Root cause
 
+The [local-record continuation](../../experiments/sc-static-calls/LOCAL-CALLBACK-RECORDS-20261010.md)
+found closed callback values hidden behind private helpers receiving a stack
+record. Inlining alone left eight indirect calls in `sort_extable`; forwarding
+the initial stores before scalar promotion and constant control folding removes
+them. The final eight-function query also removes sorting-helper dependencies
+from `static_call_init`, `groups_sort` and `sort_main_extable`, retaining ordinary
+direct calls to the supplied callbacks. BTF slot/prototype checks precede that
+optimization. Seven compiler controls retain nominal mismatches, open inputs,
+operand bundles, field-write contracts and an actual writing callee. Raw
+`results/sc-local-callback-forwarding-20261010.tar.gz` retains intermediate and
+final diagnostics. This is host LLVM evidence; WK admission and KVM execution
+are pending, and the original public helper interfaces remain open.
+
 The backend ISA output and verifier-supported instruction set differed. Inference: type compatibility alone was insufficient to establish a closed callable target set.
 
 ## Options and trade-offs

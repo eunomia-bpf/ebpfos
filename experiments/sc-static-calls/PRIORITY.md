@@ -30,6 +30,15 @@ not close the set. APIC and clock retain unknown updates/writes. No SC-owned
 admission losses. The completed headline is **2,904 own-body / 2,696
 closure-complete** (+38/+37 overall); gains are not attributed to SC rules.
 
+Completed WK `162136` now has **2,910 own-body / 2,699 closure-complete**
+(+6/+3, no losses). Its compiled-closure ranking puts APIC read at **9,146**,
+`do_swap` at **9,146**, `__sort_r` at **9,144** and clock read at **9,142**.
+The CORE/image table above retains its explicitly saved `132432` graph scope;
+these compiled-closure counts are a different population. APIC/clock still
+retain unknown writes/updates. The [local-record rule](LOCAL-CALLBACK-RECORDS-20261010.md)
+addresses those core sorting callbacks through actual stored values, without
+closing public inputs or discarding the leading bindings' unknown effects.
+
 Raw: `results/sc-code-dependencies-20261010.tar.gz` (`priority.json`,
 `rank_saved.py`), reading WK `132432` in place and
 [CORE-132432.csv](../m2-busybox-set/CORE-132432.csv). Earlier

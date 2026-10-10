@@ -257,6 +257,16 @@ every matching storage alternative constrains the span. Exact code slots and
 unknown callback writes retain those alternatives. Call discovery still
 requires the complete source graph and actual BTF prototype.
 
+Private helpers receiving a fixed local callback record are inlined before
+actual-callback specialization. Every identified callback store must match its
+slot's BTF prototype. LLVM store forwarding, scalar promotion and constant
+control folding expose the supplied callbacks; only affected callers receive
+that cleanup. The original interfaces and open inputs remain available, and
+captures or writing callees keep their memory effects. This is ordinary source
+optimization, with no pointer permission or loop-bound change. Calls carrying
+operand bundles, optnone bodies and helpers with separate field-write contracts
+remain unchanged. The publication report counts `local_record_helpers_inlined`.
+
 When a write overlaps callbacks, every matching native field retains its
 unknown stored value. The analysis scopes the write only after all storage
 views cover its complete span; full zero clears contribute NULL to all

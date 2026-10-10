@@ -41,3 +41,19 @@ static callback const nullable_callbacks[]={target,0,target};
 __attribute__((optnone)) long nullable_flow(unsigned index,long x) {
     return store_and_invoke(nullable_callbacks[index%3],x);
 }
+/* Local callback transport must become visible before specializing its user.
+ * Inlining retains ordinary source pointer values, rather than encoding an
+ * open or mutable record based only on a matching callback signature. */
+static __attribute__((noinline)) long local_leaf(const struct saved_callback *slot,long x) {
+    return slot->fn(x);
+}
+static __attribute__((noinline)) long local_middle(const struct saved_callback *slot,long x,unsigned active) {
+    return active ? local_leaf(slot,x) : -1;
+}
+__attribute__((noinline)) long local_carrier(callback fn,long x) {
+    struct saved_callback slot={fn};
+    return local_middle(&slot,x,1);
+}
+long local_known(long x) { return local_carrier(target,x); }
+long local_open(callback fn,long x) { return local_carrier(fn,x); }
+unsigned long nominal_other(unsigned long x) { return x+1; }

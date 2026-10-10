@@ -11,6 +11,83 @@ struct CallbackSpecialize {
   unsigned rewritten=0;
   unsigned recordRewritten=0,recordClones=0;
   unsigned finiteRewritten=0,finiteClones=0;
+  unsigned localRecordInlined=0;
+  bool localCallbackRecord(AllocaInst *local,Analysis &source) {
+    if(!local || !local->isStaticAlloca() || local->getAddressSpace() ||
+       !local->getAllocatedType()->isSized())return false;
+    unsigned record=source.objectType(local);std::set<unsigned> visited;
+    if(!record || !callbackRecord(source,record,visited))return false;
+    // This selects ordinary inlining, not a storage or call contract. The
+    // source slot and supplied callback must still have the same BTF type.
+    bool stored=false;
+    for(auto &instruction:instructions(local->getFunction()))if(auto *store=dyn_cast<StoreInst>(&instruction)) {
+      if(getUnderlyingObject(store->getPointerOperand())!=local)continue;
+      auto *pointer=source.btf.type(source.btf.strip(source.addressType(store->getPointerOperand())));
+      auto *prototype=pointer && btf_is_ptr(pointer) ? source.btf.type(source.btf.strip(pointer->type)) : nullptr;
+      if(!prototype || !btf_is_func_proto(prototype))continue;
+      auto *value=store->getValueOperand()->stripPointerCastsAndAliases();unsigned actual=0;
+      if(auto *target=function(value))actual=source.prototype(target);
+      else if(auto *argument=dyn_cast<Argument>(value)) {
+        auto *owner=source.btf.type(source.prototype(argument->getParent()));
+        int parameter=source.sourceParameter(argument);
+        auto *type=owner && btf_is_func_proto(owner) && parameter>=0 ?
+          source.btf.type(source.btf.strip(btf_params(owner)[parameter].type)) : nullptr;
+        if(type && btf_is_ptr(type))actual=type->type;
+      } else if(isa<ConstantPointerNull>(value))continue;
+      std::set<std::pair<unsigned,unsigned>> checked;
+      if(!actual || !sameType(source.btf,pointer->type,actual,checked))return false;
+      stored=true;
+    }
+    return stored;
+  }
+  void inlineLocalRecords(Module &module,const char *btf) {
+    PassBuilder builder;LoopAnalysisManager loops;FunctionAnalysisManager functions;
+    CGSCCAnalysisManager scc;ModuleAnalysisManager modules;
+    builder.registerModuleAnalyses(modules);builder.registerCGSCCAnalyses(scc);
+    builder.registerFunctionAnalyses(functions);builder.registerLoopAnalyses(loops);
+    builder.crossRegisterProxies(loops,functions,scc,modules);
+    std::set<std::pair<Function *,Function *>> processed;
+    for(;;) {
+      SmallVector<CallInst *,16> calls;
+      {
+        Analysis source(module,btf,false);
+        for(auto &caller:module)for(auto &instruction:instructions(caller)) {
+          auto *call=dyn_cast<CallInst>(&instruction);
+          auto *callee=call ? function(call->getCalledOperand()) : nullptr;
+          if(!callee || callee==&caller || caller.hasFnAttribute(Attribute::OptimizeNone) ||
+             callee->isDeclaration() || !callee->hasLocalLinkage() ||
+             callee->isVarArg() || callee->hasFnAttribute(Attribute::OptimizeNone) ||
+             callee->getMetadata("ebpfos.source.write.fields") ||
+             call->isMustTailCall() || call->hasOperandBundles() ||
+             call->getFunctionType()!=callee->getFunctionType() || call->getCallingConv()!=callee->getCallingConv() ||
+             processed.count({&caller,callee}) || !isInlineViable(*callee).isSuccess())continue;
+          for(auto &argument:call->args())
+            if(localCallbackRecord(dyn_cast<AllocaInst>(getUnderlyingObject(argument)),source)) {
+              calls.push_back(call);break;
+            }
+        }
+      }
+      if(calls.empty())break;
+      std::set<Function *> changed;
+      for(auto *call:calls) {
+        auto *caller=call->getFunction(),*callee=function(call->getCalledOperand());
+        processed.emplace(caller,callee);InlineFunctionInfo information;
+        if(InlineFunction(*call,information).isSuccess()){changed.insert(caller);++localRecordInlined;}
+      }
+      if(changed.empty())break;
+      // Expose local stores/loads and constant source guards before callback
+      // specialization. Other functions retain their original optimization
+      // shape; no pointer permission, ID encoding or loop bound is supplied.
+      FunctionPassManager cleanup;
+      cleanup.addPass(EarlyCSEPass());cleanup.addPass(SROAPass(SROAOptions::ModifyCFG));
+      cleanup.addPass(InstCombinePass());cleanup.addPass(SimplifyCFGPass());
+      cleanup.addPass(SROAPass(SROAOptions::ModifyCFG));cleanup.addPass(EarlyCSEPass());
+      cleanup.addPass(InstCombinePass());cleanup.addPass(SimplifyCFGPass());
+      for(auto *function:changed) {
+        functions.invalidate(*function,PreservedAnalyses::none());cleanup.run(*function,functions);
+      }
+    }
+  }
   bool callbackRecord(Analysis &source,unsigned id,std::set<unsigned> &seen) {
     id=source.btf.strip(id);if(!seen.insert(id).second)return false;
     auto *type=source.btf.type(id);if(!type)return false;
@@ -233,6 +310,7 @@ struct CallbackSpecialize {
     }
   }
   void run(Module &module,const char *btf) {
+    inlineLocalRecords(module,btf);
     ebpfos::BTF recordBtf(btf);
     bool changed=true;
     while(changed) {

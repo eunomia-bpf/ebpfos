@@ -677,6 +677,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"specializations",std::move(specialization.records)},
         {"specialized_calls",specialization.rewritten},{"specialized_call_sites",std::move(specialization.sites)},
         {"constant_record_calls",specialization.recordRewritten},{"constant_record_specializations",specialization.recordClones},
+        {"local_record_helpers_inlined",specialization.localRecordInlined},
         {"finite_callback_calls",specialization.finiteRewritten},{"finite_callback_specializations",specialization.finiteClones},
         {"callback_refusals",specialization.refusalReport()},{"unresolved_calls",std::move(unresolved)},
         {"write_effects",std::move(writeEffects)},

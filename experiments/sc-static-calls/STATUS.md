@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Expose typed local callback records through private helpers before actual-callback specialization | Pending WK; [four real sorting callers retain direct callbacks instead of unresolved helper dependencies](LOCAL-CALLBACK-RECORDS-20261010.md) | Seven compiler boundary controls and existing suites pass; KVM pending |
 | Retain bounded variable addresses within complete private allocations when classifying source writes | Pending WK; [204 false unknown writes removed in 604 scoped stores](PRIVATE-INDEXED-EFFECTS-20261010.md), APIC/clock remain open | Thirteen indexed-storage and fifteen private-writer compiler controls, plus existing suites, pass; KVM pending |
 | Follow bounded scalar writes through private helpers without treating local scratch as global callback storage | Pending WK; [324 false unknown writes removed in scoped source checks](PRIVATE-WRITER-EFFECTS-20261010.md), leading sets remain open | Fifteen compiler boundary controls and existing suites pass; KVM pending |
 | Pair tracepoint registration reads through source descriptors and callback objects, including erased pointer slots | Pending WK; [289 initialized pairs at each of four scoped calls](REGISTRATION-PAIRS-20261010.md), unknown inputs/writers remain | Eleven existing compiler variants pass; KVM pending |
@@ -45,10 +46,11 @@ closure gain is predicted. [Ranking](PRIORITY.md); no SC-owned regression.
 
 [Source-effect prerequisites](effect-prerequisites.md): WK already lifts assembly before SC, but `__switch_to_asm` still lacks its stack-register binding (8,639 closures blocked). Its unavailable effects cannot be discarded. APIC/clock remain open; no product or admission change.
 
-Latest completed WK `132432`: **2,904 own-body / 2,696 closure-complete**
-(net **+38 / +37**, no per-rule attribution or admission losses). **2,168
-indirect / 134 binding** barrier members remain. APIC read blocks **8,937**
-compiled closures and clock read **8,932**. M2's current source ranking puts
+Latest completed WK `162136`: **2,910 own-body / 2,699 closure-complete**
+(net **+6 / +3**, no per-rule attribution or admission losses). **2,168
+indirect-call** compiler barriers remain. APIC read blocks **9,146**
+compiled closures, sorting helpers **9,146 / 9,144** and clock read **9,142**.
+M2's saved `132432` source ranking puts
 `clocksource.read` first at **1,491 core / 14,389 image roots**; both target
 sets retain unknown source effects. [Current ranking](PRIORITY.md).
 

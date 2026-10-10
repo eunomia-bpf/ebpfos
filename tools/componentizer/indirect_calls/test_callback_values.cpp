@@ -9,7 +9,71 @@
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
+#include <cassert>
 using namespace llvm;
+static void checkLocalRecordControls(const char *path,const char *btf) {
+  for(StringRef mode:{"control","mismatch","caller-optnone","contract","bundle","external","mutation"}) {
+    LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
+    assert(module);auto *carrier=module->getFunction("local_carrier");
+    auto *middle=module->getFunction("local_middle");assert(carrier && middle);
+    CallInst *forward=nullptr;StoreInst *store=nullptr;
+    for(auto &instruction:instructions(carrier)) {
+      if(auto *call=dyn_cast<CallInst>(&instruction);call && function(call->getCalledOperand())==middle)forward=call;
+      if(auto *write=dyn_cast<StoreInst>(&instruction))store=write;
+    }
+    assert(forward && store);
+    if(mode=="mismatch")store->setOperand(0,module->getFunction("nominal_other"));
+    if(mode=="caller-optnone")carrier->addFnAttr(Attribute::OptimizeNone);
+    if(mode=="contract")middle->setMetadata("ebpfos.source.write.fields",MDNode::get(context,{}));
+    if(mode=="external")middle->setLinkage(GlobalValue::ExternalLinkage);
+    if(mode=="bundle") {
+      SmallVector<Value *> arguments;for(auto &argument:forward->args())arguments.push_back(argument);
+      OperandBundleDef bundle("deopt",std::vector<Value *>{ConstantInt::get(Type::getInt32Ty(context),1)});
+      auto *call=CallInst::Create(forward->getFunctionType(),forward->getCalledOperand(),arguments,{bundle},"",forward);
+      call->setCallingConv(forward->getCallingConv());call->setAttributes(forward->getAttributes());
+      call->setDebugLoc(forward->getDebugLoc());forward->replaceAllUsesWith(call);forward->eraseFromParent();
+    }
+    if(mode=="mutation") {
+      middle->setMemoryEffects(MemoryEffects::unknown());middle->removeParamAttr(0,Attribute::ReadOnly);
+      middle->removeParamAttr(0,Attribute::NoCapture);
+      forward->setMemoryEffects(MemoryEffects::unknown());forward->removeParamAttr(0,Attribute::ReadOnly);
+      forward->removeParamAttr(0,Attribute::NoCapture);
+      IRBuilder<> builder(&*middle->getEntryBlock().getFirstInsertionPt());
+      builder.CreateCall(module->getOrInsertFunction("unknown_local_writer",
+        FunctionType::get(builder.getVoidTy(),{builder.getPtrTy()},false)),{middle->getArg(0)});
+    }
+    CallbackSpecialize specialization;specialization.inlineLocalRecords(*module,btf);
+    bool exposed=mode=="control" || mode=="mutation";
+    assert(bool(specialization.localRecordInlined)==exposed);
+    if(mode=="control") {
+      unsigned calls=0,loads=0;
+      for(auto &instruction:instructions(carrier)) {
+        loads+=isa<LoadInst>(instruction);
+        if(auto *call=dyn_cast<CallBase>(&instruction))calls+=call->getCalledOperand()==carrier->getArg(0);
+      }
+      assert(calls==1 && !loads);
+      specialization.run(*module,btf);
+      auto *known=module->getFunction("local_known"),*open=module->getFunction("local_open");
+      bool targetCalled=false,openPreserved=false;
+      for(auto &instruction:instructions(known))if(auto *call=dyn_cast<CallBase>(&instruction))
+        if(auto *callee=function(call->getCalledOperand());callee && callee!=carrier)
+          for(auto &operation:instructions(callee))if(auto *invoke=dyn_cast<CallBase>(&operation))
+            targetCalled |= function(invoke->getCalledOperand())==module->getFunction("target");
+      for(auto &instruction:instructions(open))if(auto *call=dyn_cast<CallBase>(&instruction))
+        openPreserved |= function(call->getCalledOperand())==carrier;
+      assert(targetCalled && openPreserved);
+    } else if(mode=="mutation") {
+      bool writer=false,load=false;
+      for(auto &instruction:instructions(carrier)) {
+        load |= isa<LoadInst>(instruction);
+        if(auto *call=dyn_cast<CallBase>(&instruction))
+          writer |= function(call->getCalledOperand())==module->getFunction("unknown_local_writer");
+      }
+      assert(writer && load);
+    }
+    assert(!verifyModule(*module,&errs()));
+  }
+}
 int main(int argc,char **argv) {
   if(argc!=6)return 2;
   LLVMContext context;SMDiagnostic diagnostic;
@@ -17,6 +81,7 @@ int main(int argc,char **argv) {
   auto *target=module->getFunction("target");auto *saved=module->getNamedGlobal("saved");
   if(!target || !saved)return 2;
   auto source=parseIRFile(argv[2],diagnostic,context);if(!source)return 2;
+  checkLocalRecordControls(argv[2],argv[3]);
   auto *flow=source->getFunction("singleton_flow");if(!flow)return 2;
   unsigned sourceLoads=0;
   for(auto &instruction:instructions(flow))if(auto *call=dyn_cast<CallBase>(&instruction))
@@ -111,6 +176,7 @@ int main(int argc,char **argv) {
         expression->getOperand(0)->stripPointerCastsAndAliases()==target;
   }
   outs()<<json::Value(json::Object{{"code_pointer_stores",stores},{"null_pointer_stores",nullStores},
-    {"code_address_observations",observations},{"source_loaded_callback",sourceLoads}})<<'\n';
+    {"code_address_observations",observations},{"source_loaded_callback",sourceLoads},
+    {"local_record_controls",7}})<<'\n';
   return stores && nullStores && observations && sourceLoads ? 0 : 1;
 }

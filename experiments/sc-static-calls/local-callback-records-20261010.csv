@@ -1,0 +1,38 @@
+kind,function_or_case,metric,before,after,detail,evidence
+source_query,sort,indirect_calls,0,12,Eight materialized source bodies; LLVM verify passes,scoped.txt;scoped.log
+source_query,sort,direct_callees,__sort_r,,Dependencies; no stock admission claim,scoped.txt
+source_query,sort_r,indirect_calls,0,0,Eight materialized source bodies; LLVM verify passes,scoped.txt;scoped.log
+source_query,sort_r,direct_callees,__sort_r,__sort_r,Dependencies; no stock admission claim,scoped.txt
+source_query,sort_extable,indirect_calls,0,0,Eight materialized source bodies; LLVM verify passes,scoped.txt;scoped.log
+source_query,sort_extable,direct_callees,__sort_r,"cmp_ex_sort,swap_ex",Dependencies; no stock admission claim,scoped.txt
+source_query,__sort_r,indirect_calls,8,8,Eight materialized source bodies; LLVM verify passes,scoped.txt;scoped.log
+source_query,__sort_r,direct_callees,do_swap,do_swap,Dependencies; no stock admission claim,scoped.txt
+source_query,do_swap,indirect_calls,2,2,Eight materialized source bodies; LLVM verify passes,scoped.txt;scoped.log
+source_query,do_swap,direct_callees,,,Dependencies; no stock admission claim,scoped.txt
+source_query,static_call_init,indirect_calls,0,0,Eight materialized source bodies; LLVM verify passes,scoped.txt;scoped.log
+source_query,static_call_init,direct_callees,"__mutex_lock_slowpath,__mutex_unlock_slowpath,__sort_r,arch_static_call_transform,cpus_read_lock,cpus_read_unlock","__mutex_lock_slowpath,__mutex_unlock_slowpath,arch_static_call_transform,cpus_read_lock,cpus_read_unlock,static_call_site_cmp,static_call_site_swap",Dependencies; no stock admission claim,scoped.txt
+source_query,groups_sort,indirect_calls,0,0,Eight materialized source bodies; LLVM verify passes,scoped.txt;scoped.log
+source_query,groups_sort,direct_callees,__sort_r,gid_cmp,Dependencies; no stock admission claim,scoped.txt
+source_query,sort_main_extable,indirect_calls,0,0,Eight materialized source bodies; LLVM verify passes,scoped.txt;scoped.log
+source_query,sort_main_extable,direct_callees,"__sort_r,_printk","_printk,cmp_ex_sort,swap_ex",Dependencies; no stock admission claim,scoped.txt
+source_query,eight_bodies,helpers_inlined,0,25,Ordinary LLVM inlining; original interfaces retained,scoped.txt
+intermediate,sort_extable,indirect_calls,8,0,EarlyCSE store forwarding added before scalar promotion,after.txt;final.txt
+compiler_control,control,verdict,,pass,Local callback exposed; constant caller specializes; public input stays open,control-final.json;controls-source-final.cpp
+compiler_control,mismatch,verdict,,pass,Unsupported carrier remains uninlined,control-final.json;controls-source-final.cpp
+compiler_control,caller-optnone,verdict,,pass,Unsupported carrier remains uninlined,control-final.json;controls-source-final.cpp
+compiler_control,contract,verdict,,pass,Unsupported carrier remains uninlined,control-final.json;controls-source-final.cpp
+compiler_control,bundle,verdict,,pass,Unsupported carrier remains uninlined,control-final.json;controls-source-final.cpp
+compiler_control,external,verdict,,pass,Unsupported carrier remains uninlined,control-final.json;controls-source-final.cpp
+compiler_control,mutation,verdict,,pass,Unknown writer and subsequent load retained,control-final.json;controls-source-final.cpp
+compiler_suite,static,verdict,,pass,Host compiler suite; no KVM,static-controls.log
+compiler_suite,indirect,verdict,,pass,Host compiler suite; no KVM,indirect-controls.log
+compiler_control,final_plugin,helpers_inlined,0,2,Published count and LLVM verification pass,final-bindings.json;final-control.log
+WK_162136,whole_image,compiled,13932,13964,Completed WK baseline; does not test this rule,wk-162136-summary.json.gz;wk-162136-function-delta.json.gz
+WK_162136,whole_image,admitted,2904,2910,Completed WK baseline; does not test this rule,wk-162136-summary.json.gz;wk-162136-function-delta.json.gz
+WK_162136,whole_image,closure_complete,2696,2699,Completed WK baseline; does not test this rule,wk-162136-summary.json.gz;wk-162136-function-delta.json.gz
+WK_162136,__ebpfos_bound_apic_call_read,compiled_closures_blocked,,9146,unavailable body or binding,wk-162136-summary.json.gz
+WK_162136,do_swap,compiled_closures_blocked,,9146,not compiled,wk-162136-summary.json.gz
+WK_162136,__sort_r,compiled_closures_blocked,,9144,not compiled,wk-162136-summary.json.gz
+WK_162136,ktime_get_with_offset,compiled_closures_blocked,,9142,not compiled,wk-162136-summary.json.gz
+WK_162136,whole_image,lost_functions,,0,No SC-owned regression in completed baseline,wk-162136-function-delta.json.gz
+acceptance,local_callback_rule,newly_admitted,,pending,Await WK containing this verified source; KVM differential not run,LOCAL-CALLBACK-RECORDS-20261010.md
