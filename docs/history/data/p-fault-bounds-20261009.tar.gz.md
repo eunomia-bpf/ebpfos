@@ -1,41 +1,21 @@
-# p-fault-bounds-20261009.tar.gz
+# Typed MOV source-footprint admission controls
 
-Recorded 2026-10-10 from `results/p-fault-bounds-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 704,512 bytes.
+Raw: `results/p-fault-bounds-20261009.tar.gz`. [Key CSV](p-fault-bounds-20261009.tar.gz.001.csv) preserves saved source controls, complete commands/identity/summary, verifier and guest load output, initial failures and prior technical report. This review launched no compiler, verifier or guest.
 
-The existing committed analysis describes the experiment and its inputs:
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Exact typed MOV source footprints remain subject to stock readable-memory bounds | No Linux admission delta measured; family controls only | Saved KVM load-only: 1/2/4/8-byte exact sources accepted; undersized sources and null rejected with -EACCES; no execution |
 
-From [docs/history/2026-10-10-p-asm-files-rounds.md](../../../docs/history/2026-10-10-p-asm-files-rounds.md):
+## Current result and open problems
 
-> Stock typed memory checks require a readable/writable source footprint.
-> Eight load-only KVM controls admit the exact 1/2/4/8-byte MOV footprints and
-> reject undersized/null sources: `results/p-fault-bounds-20261009.tar.gz`.
-> Unknown kernel addresses, actual recovery, readonly sources and P7 context
-> remain open. The native null-address SMAP failure is retained; the typed
-> proof rejects that address. No probe-read substitution is used.
+The saved summary and guest load records agree: exact-width controls expose an admitted global function, while the invalid controls do not. The CSV keeps each source width, allocation size, load return, errno and global-function result separately; successful return is not reinterpreted as a failure from a residual errno. These are compiler-generated family controls, not newly admitted Linux functions or a native/eBPF differential. No instruction-family program was executed.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Actual saved identity uses LLVM 18.1.3, kernel `da496fc4b`, `.build/p-fault-load-image`, image `0146fe98459e…` and separately recorded BTF. It explicitly records no whole-image batch and no execution. This image does not replace canonical WK's image or count as a whole-kernel load.
 
-Observed results (source statements, including failed attempts):
+The first code-generation attempt failed because the `license` symbol collided with the section name; that assembler failure precedes the completed load-only controls. The CSV preserves its exact errors and controller argv. The [existing license-symbol lesson](../../lessons/px2-bpf-license-symbol.md) covers that namespace trap; it is not a verifier rejection.
 
-- `p-fault-bounds-20261009/initial-codegen-failure.log`: <unknown>:0: error: symbol 'license' is already defined
-- `p-fault-bounds-20261009/initial-codegen-failure.log`: <unknown>:0: error: license changed binding to STB_GLOBAL
-- `p-fault-bounds-20261009/initial-controller.log`: subprocess.CalledProcessError: Command '['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/.build/p-fault-bounds-20261009/mov8-exact-lifted.bc', '-o', '/workspaces/repository/.build/p-fault-bounds-20261009/mov8-exact.o']' returned non-zero exit status 1.
-- `p-fault-bounds-20261009/summary.json`: cases[7].expected_admitted=false
-- `p-fault-bounds-20261009.tar.gz:artifact-counts`: regular_files=89
-- `p-fault-bounds-20261009.tar.gz:artifact-counts`: member_bytes=1591616
+Unknown kernel addresses, actual exception recovery, read-only source behavior and incoming P7 register/context bindings remain open. No probe-read substitution, source-footprint relaxation, fault-recovery success, kernel boot or BusyBox execution follows from the admission controls. The native null-address SMAP failure cited by the prior report remains outside this load-only result.
 
-The extract contains 1,390 observation/field/table rows from 5 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+## Retention
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 89 regular files and read 59 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-fault-bounds-20261009.tar.gz.001.csv](p-fault-bounds-20261009.tar.gz.001.csv).
+Raw remains until this analysis and its CSV are pushed and actual file/member timestamps are older than a day. [INDEX](INDEX.md) records retention. Historical raw paths identify the original saved controls.
