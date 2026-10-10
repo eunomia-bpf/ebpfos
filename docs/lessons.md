@@ -265,6 +265,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Verification model
 
+- [A nullable reload did not establish a valid write destination](lessons/nullable-reload-is-not-a-valid-write-destination.md) — A load-only NULL-store/reload chain admitted a destination write despite correct value typing and field authority, stopping rollout.
 - [A typed store must preserve the verifier's read-side nonnull facts](lessons/typed-store-read-facts.md) — Source-derived views admit real LRU execution, but a nullable field reload still admits an invalid write destination; rollout stops.
 - [Union pointers and expired RCU pointers share a trust modifier](lessons/union-pointers-and-expired-rcu-share-trust.md) — Initial union walks and expired RCU stores shared PTR_UNTRUSTED; source-derived subobject arguments pass stock global checking without a trust waiver.
 - [An absent configured field was not a verifier rejection](lessons/missing-fixture-prerequisite-not-verdict.md) — A missing source or BTF prerequisite supplied no verifier verdict and required an explicit untested row.
@@ -857,6 +858,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [A filesystem path did not name the retained tar member](lessons/archive-member-root-versus-filesystem-path.md) — An extra results prefix failed archive validation while raw stayed intact until corrected member-relative lookup passed.
 - [Parent repository access did not configure the kernel repository](lessons/parent-repository-access-did-not-cover-kernel.md) — Repository-specific key names and SSH routes repaired the setup gap; no original access error or successful push was retained.
 - [A readable metadata file still depended on its parent directory](lessons/readable-file-versus-directory-search-permissions.md) — Explicit directory setup complemented the file mode; the old access diagnostic and outcome remain unreported.
 - [Readable host BTF was preferred over the target kernel's types](lessons/host-btf-versus-target-kernel-types.md) — Target-first extraction repaired the selection rule; the retained CI patches supply no failing type diagnostic or completed run.

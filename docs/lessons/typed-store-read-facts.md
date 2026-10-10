@@ -47,31 +47,6 @@ The same control's host setup traps have separate records: [PIC libbpf objects](
 
 The retry's [missing configured-field prerequisite](missing-fixture-prerequisite-not-verdict.md) is an untested case, rather than a fortieth verifier verdict.
 
-Archive retirement also caught a member-root mismatch: the validation used
-`results/<run>/...` although tar members began at `<run>/...`. The failed lookup
-kept raw intact; relative lookup then verified every byte before deletion.
-[Retirement extract](../../experiments/u-imports/typed-pointer-stores-retirement-20261010.csv).
+The archive validation's distinct [member-root mismatch](archive-member-root-versus-filesystem-path.md) now has its own problem, evidence and trade-offs.
 
-## Nullable fields also invalidate write destinations
-
-The 2026-10-10 follow-up first admits and executes the real canonical LRU
-writer after source-derived typed subobject arguments and fixed-array branch
-emission (64/64 topology/effect matches against separate native Linux). A
-subsequent **load-only** global stores NULL to nullable `list_head.prev`,
-reloads it, then writes through the result. The candidate admits all ten
-instructions: the reload produces ordinary `ptr_list_head()`, without a
-maybe-NULL fact. Correct stored-value type and destination field authority
-therefore do not establish destination validity. This program was never
-executed; the controller exits 3 and rollout stops. The kernel patch was
-removed, with no product rule/gitlink. Evidence: [follow-up verdict CSV and
-analysis](../../experiments/u-imports/typed-store-source-views-20261010.md),
-`results/u-modeled-store-20261010/`, `null-chain-verifier.tar.gz`,
-`matrix-nullable-null-chain.verifier`; [decision boundary](../idioms/memory-model.md).
-
-An ordinary walked pointer supports protected reads; permitting writes through
-it adds an address-validity obligation. Passing required wrong-value and
-expired-reference negatives did not cover this counterexample. Retaining
-nullable destination facts could strengthen a generic model; relying on
-preserved source validity instead requires an explicit operator decision.
-Neither choice is implemented here. These finite executions do not prove
-arbitrary object lifetime or supply a performance claim.
+The later 2026-10-10 [nullable-reload destination counterexample](nullable-reload-is-not-a-valid-write-destination.md) is a separate trap: source-derived views first admit real LRU execution, then a nullable reload admits an invalid destination. The unsafe chain never executes and rollout remains stopped; its complete follow-up evidence and options now live in that individual file.

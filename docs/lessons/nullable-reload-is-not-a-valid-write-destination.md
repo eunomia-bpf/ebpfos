@@ -1,0 +1,33 @@
+# A nullable reload did not establish a valid write destination
+
+Checking a pointer store's value type and writer authority does not prove that a subsequently loaded pointer is a valid destination. A candidate allowed NULL in a nullable field, reloaded it as an ordinary typed pointer, and admitted a write through that result. The [source-view control](../../experiments/u-imports/typed-store-source-views-20261010.md) exposes a destination-validity gap distinct from storing NULL into a field that stock reads already promise is nonnull.
+
+## What happened
+
+On 2026-10-10, [0df18484](https://github.com/eunomia-bpf/ebpfos/commit/0df18484e46816182fc1fb31745118fdaca4a78a) published 42 follow-up KVM admission verdicts: ten admit, 32 reject, plus one missing prerequisite without a verdict. Source-derived zero-offset `list_head *` arguments passed stock global-call checking; wrong task/scalar inputs rejected. Fixed-array field branches then let the independently checked real `__bpf_lru_node_move_to_free` admit at 68 processed instructions. Its 64 topology/effect snapshots matched unchanged native IR in a separate guest. These were C++ diagnostic preparation helpers, not integrated compiler rules. [Verdicts](../../experiments/u-imports/typed-store-source-views-20261010.csv), [64 differential pairs](../../experiments/u-imports/typed-store-lru-differential-20261010.csv).
+
+The final load-only global wrote NULL to nullable `list_head.prev`, reloaded it as `R3=ptr_list_head()`, and wrote to `R3->prev`. The verifier admitted ten instructions under the unchanged million-instruction limit. Its stored value had the correct type and the writer had field authority. This invalid-destination program was **never executed**; controller exit 3 stopped rollout, and the temporary kernel patch was reversed. Required wrong-value, missing/other-global authority, expired RCU/reference and invalid-global-argument negatives still rejected. [Exact trace and scope](../../experiments/u-imports/typed-store-source-views-20261010.md).
+
+Candidate Linux #2 used base `39766d799e0f`, LLVM 18.1.3, pahole 1.31 and four-vCPU KVM; the analysis records candidate/native image hashes. [b3f1c604](https://github.com/eunomia-bpf/ebpfos/commit/b3f1c6040dff0f90db58d360c7babcd516a14a6b) retained the combined initial/follow-up raw as `results/u-modeled-store-20261010.tar.gz` after byte verification and pushed analysis/CSVs. The [retirement extract](../../experiments/u-imports/typed-store-source-views-retirement-20261010.csv) records 115 files archived. This lessons review ran no verifier or writer.
+
+## Root cause
+
+An ordinary BTF-walked pointer supplied protected-read typing without retaining a maybe-NULL destination fact. Allowing stores through that type exposed an additional safety obligation. Exact stored-value type, field permissions and modeled lifetime checks did not establish this address's validity. This is the [recorded verifier counterexample](../../experiments/u-imports/typed-store-source-views-20261010.md), not an observed crash or proof that every original Linux writer is invalid.
+
+## Options and trade-offs
+
+- **Retain/check nullable destination facts generically:** could reject this chain while preserving legitimate nullable publication, source addresses and layouts. It needs coordinated read/write analysis and new controls; effort and admission/performance effects remain unmeasured. It is a proposed extension of the checking model, not a landed fix. [Current question](../idioms/memory-model.md).
+- **Rely explicitly on preserved Linux source validity for ordinary destinations:** could keep faithful source code without proving every destination from arbitrary bytecode. It narrows the memory-safety claim and requires an operator decision; the existing ordinary-lifetime assumption does not authorize this additional assumption. [Decision boundary](../../experiments/u-imports/typed-store-source-views-20261010.md).
+- **Forbid every nullable store or waive destination checks:** the former loses valid nullable Linux fields; the latter cannot support the observed safety property. Blanket representation changes add compiler/runtime effort and alter layouts. Neither fits the current [design verification model](../design.md#verification) or [AGENTS.md](../../AGENTS.md) authorization.
+
+## Decision and rule location
+
+Rollout is stopped; no kernel gitlink, compiler rule or WK gain landed. [Memory-model.md](../idioms/memory-model.md) owns the unresolved model decision and [implementation U](../implementation.md#lanes) records the hold. The admitted real LRU positive does not override the subsequent negative control or establish arbitrary object lifetime.
+
+## Notice it early
+
+Test pointer publication followed by reload **and use as a destination**, alongside invalid stored values and authority negatives. Keep an unsafe negative load-only and retain the exact global validation/register trace. This proposed matrix extension follows the [ten-instruction admission](../../experiments/u-imports/typed-store-source-views-20261010.csv); successful read or valid-object differentials alone miss it.
+
+## Related lessons
+
+[Read-side nonnull field promises](typed-store-read-facts.md), [union and expired RCU trust](union-pointers-and-expired-rcu-share-trust.md), [memory-model gap](typed-memory-model.md), and [field permission versus value type](px2-field-authority-value-type.md).
