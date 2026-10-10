@@ -23,4 +23,4 @@ Shared [cursor analysis/source CSV](v-cursor-member-regression-20261009.tar.gz.m
 
 ## Retention
 
-Raw remains until this short analysis and its CSV are pushed and the actual 24-hour cutoff passes: 2026-10-10 16:54:27 UTC. The [INDEX](INDEX.md) records retention.
+Raw removed after this analysis and its CSV were pushed (commit `a2ff65dc`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
