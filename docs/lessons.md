@@ -259,6 +259,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 - [A futex registration carries its own wake mask](lessons/px1-futex-wake-bitset-state.md).
 
+- [LLVM merged branch-local calls before the verifier could distinguish them](lessons/px2-branch-call-merging.md).
+
 ## Measurement
 
 - [A corrupted entry-kind spill hid which invocation failed](lessons/entry-kind-spill-accounting.md) — Nested private-frame aliasing moved outer calls into the timer bucket and made a zero task-error counter misleading.
