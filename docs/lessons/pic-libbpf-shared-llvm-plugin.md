@@ -6,6 +6,8 @@ A static libbpf archive suitable for a standalone executable is not automaticall
 
 On 2026-10-10 [2fd4a2c8](https://github.com/eunomia-bpf/ebpfos/commit/2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28) retains failed host preparation of its shared LLVM type plugin. The working LLVM 18.1.3 recipe uses PIC `sharedobjs/libbpf-in.o` with LLVM's shared-plugin flags. Build logs and commands remain in `results/u-typed-pointer-stores-20261010.tar.gz`, separate from later KVM cases. [Recipe](../../tests/typed-pointer-stores/README.md), [analysis](../../experiments/u-imports/typed-pointer-stores-20261010.md).
 
+The 2026-10-10 withheld local-XOR trial repeated this host-only failure when its bindings plugin linked the canonical non-PIC static archive: `R_X86_64_TPOFF32` against `buf.0` could not be used in a shared object. Using the shared libbpf selected by WK repaired preparation. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md) cite `results/p-memory-xor-20261010.tar.gz`, `build-bindings-static-before.log` and the final plugin/KVM logs. The later 1,024 passing local cases did not cover the originals' LOCK prefixes; the candidate was removed and no admission gain is claimed.
+
 ## Root cause
 
 The library objects did not satisfy the shared consumer's position-independent link requirements. This is a host build mismatch, not evidence of a Linux, BTF or verifier defect. [Recorded prerequisite](../../tests/typed-pointer-stores/README.md).

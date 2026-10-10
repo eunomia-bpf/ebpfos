@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "asm_inline_constraints.h"
+#include "mc_bit_update.h"
 #include "asm_object_assembler.h"
 #include "asm_sections.h"
 #include "koperation_result.h"
@@ -59,6 +60,18 @@ inline std::string inlineAssemblyRequirement(CallBase &call, InlineAsm &assembly
   // No emitted IR is needed to distinguish missing instruction bindings
   // from a source pointer contract or an unsupported instruction pattern.
   StringRef opcode = opcodes->getName(instructions.front().getOpcode());
+  const auto &first=instructions.front();
+  const auto &description=opcodes->get(first.getOpcode());
+  // LOCK is an MC prefix flag, so an opcode-only report loses the
+  // distinction between a local update and a remote atomic operation.
+  // Preserve it even when the narrow instruction's effect has no rule.
+  constexpr unsigned lockPrefix=0x10; // LLVM 18 X86 MC flag, also used by liftMemoryRmw.
+  bool logicalMemory=false;
+  for (StringRef operation:{"AND","OR","XOR"}) for (unsigned bits:{8U,16U,32U,64U})
+    for (StringRef form:{"mr","mi","mi8","mi32"})
+      logicalMemory|=opcode==operation.str()+std::to_string(bits)+form.str();
+  if (first.getFlags()==lockPrefix && logicalMemory && description.mayLoad() && description.mayStore())
+    return "locked opcode="+opcode.str()+"; atomic memory update requires typed storage or instruction-result binding";
   if (opcode.starts_with("CMPXCHG")) liftCmpxchg(&call, &assembly, nullptr, &requirement);
   else if (opcode.starts_with("XCHG")) liftXchg(&call, &assembly, nullptr, &requirement);
   else if (opcode.starts_with("XADD")) liftXadd(&call, &assembly, nullptr, &requirement);

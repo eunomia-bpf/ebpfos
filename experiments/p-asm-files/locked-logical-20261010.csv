@@ -1,0 +1,158 @@
+kind,name,rule,value,verdict,note
+original,clear_ti_thread_flag,MC LOCK logical memory,1,atomic effect requirement (U),"WK 801; AND8mi; matching sites, not an admission or full-run attribution"
+original,copy_thread,MC LOCK logical memory,1,atomic effect requirement (U),"WK 1297; AND8mi; matching sites, not an admission or full-run attribution"
+original,fpu_clone,MC LOCK logical memory,1,atomic effect requirement (U),"WK 1359; OR8mi; matching sites, not an admission or full-run attribution"
+original,enable_step,MC LOCK logical memory,3,atomic effect requirement (U),"WK 1445; OR8mi; matching sites, not an admission or full-run attribution"
+original,user_disable_single_step,MC LOCK logical memory,2,atomic effect requirement (U),"WK 1447; AND8mi; matching sites, not an admission or full-run attribution"
+original,parse_topology_leaf,MC LOCK logical memory,1,atomic effect requirement (U),"WK 1484; OR8mi; matching sites, not an admission or full-run attribution"
+original,get_cpu_cap,MC LOCK logical memory,13,atomic effect requirement (U),"WK 1510; OR8mi; matching sites, not an admission or full-run attribution"
+original,check_null_seg_clears_base,MC LOCK logical memory,2,atomic effect requirement (U),"WK 1523; OR8mi; matching sites, not an admission or full-run attribution"
+original,arch_prctl_spec_ctrl_set,MC LOCK logical memory,14,atomic effect requirement (U),"WK 1566; OR8mi; matching sites, not an admission or full-run attribution"
+original,init_intel,MC LOCK logical memory,9,atomic effect requirement (U),"WK 1699; OR8mi; matching sites, not an admission or full-run attribution"
+original,early_init_amd,MC LOCK logical memory,13,atomic effect requirement (U),"WK 1710; OR8mi; matching sites, not an admission or full-run attribution"
+original,init_amd,MC LOCK logical memory,20,atomic effect requirement (U),"WK 1712; OR8mi; matching sites, not an admission or full-run attribution"
+original,early_init_hygon,MC LOCK logical memory,7,atomic effect requirement (U),"WK 1723; OR8mi; matching sites, not an admission or full-run attribution"
+original,init_hygon,MC LOCK logical memory,6,atomic effect requirement (U),"WK 1725; OR8mi; matching sites, not an admission or full-run attribution"
+original,early_init_centaur,MC LOCK logical memory,3,atomic effect requirement (U),"WK 1727; OR8mi; matching sites, not an admission or full-run attribution"
+original,init_centaur,MC LOCK logical memory,4,atomic effect requirement (U),"WK 1728; OR8mi; matching sites, not an admission or full-run attribution"
+original,early_init_zhaoxin,MC LOCK logical memory,3,atomic effect requirement (U),"WK 1729; OR8mi; matching sites, not an admission or full-run attribution"
+original,init_zhaoxin,MC LOCK logical memory,3,atomic effect requirement (U),"WK 1730; OR8mi; matching sites, not an admission or full-run attribution"
+original,disable_smp,MC LOCK logical memory,3,atomic effect requirement (U),"WK 1933; OR8mi; matching sites, not an admission or full-run attribution"
+original,arch_uprobe_analyze_insn,MC LOCK logical memory,1,atomic effect requirement (U),"WK 2312; OR8mi; matching sites, not an admission or full-run attribution"
+original,tasklet_unlock,MC LOCK logical memory,1,atomic effect requirement (U),"WK 2988; AND8mi; matching sites, not an admission or full-run attribution"
+original,recalc_sigpending_tsk,MC LOCK logical memory,1,atomic effect requirement (U),"WK 3169; OR8mi; matching sites, not an admission or full-run attribution"
+original,signal_wake_up_state,MC LOCK logical memory,1,atomic effect requirement (U),"WK 3170; OR8mi; matching sites, not an admission or full-run attribution"
+original,flush_signals,MC LOCK logical memory,1,atomic effect requirement (U),"WK 3196; AND8mi; matching sites, not an admission or full-run attribution"
+original,unbind_worker,MC LOCK logical memory,1,atomic effect requirement (U),"WK 3414; AND8mi; matching sites, not an admission or full-run attribution"
+original,kthread_stop,MC LOCK logical memory,2,atomic effect requirement (U),"WK 3664; OR8mi; matching sites, not an admission or full-run attribution"
+original,kthread_set_per_cpu,MC LOCK logical memory,1,atomic effect requirement (U),"WK 3711; AND8mi; matching sites, not an admission or full-run attribution"
+original,setup_irq_thread,MC LOCK logical memory,1,atomic effect requirement (U),"WK 5378; OR8mi; matching sites, not an admission or full-run attribution"
+original,irq_thread,MC LOCK logical memory,1,atomic effect requirement (U),"WK 5382; OR8mi; matching sites, not an admission or full-run attribution"
+original,task_set_syscall_user_dispatch,MC LOCK logical memory,1,atomic effect requirement (U),"WK 6179; AND8mi; matching sites, not an admission or full-run attribution"
+original,syscall_regfunc,MC LOCK logical memory,1,atomic effect requirement (U),"WK 6824; OR8mi; matching sites, not an admission or full-run attribution"
+original,syscall_unregfunc,MC LOCK logical memory,1,atomic effect requirement (U),"WK 6825; AND8mi; matching sites, not an admission or full-run attribution"
+original,__ftrace_clear_event_pids,MC LOCK logical memory,1,atomic effect requirement (U),"WK 7764; AND8mi; matching sites, not an admission or full-run attribution"
+original,event_enable_probe,MC LOCK logical memory,1,atomic effect requirement (U),"WK 7809; AND8mi; matching sites, not an admission or full-run attribution"
+original,trace_event_trigger_enable_disable,MC LOCK logical memory,1,atomic effect requirement (U),"WK 7866; OR8mi; matching sites, not an admission or full-run attribution"
+original,update_cond_flag,MC LOCK logical memory,1,atomic effect requirement (U),"WK 7868; OR8mi; matching sites, not an admission or full-run attribution"
+original,event_enable_trigger,MC LOCK logical memory,1,atomic effect requirement (U),"WK 7897; AND8mi; matching sites, not an admission or full-run attribution"
+original,rht_unlock,MC LOCK logical memory,1,atomic effect requirement (U),"WK 10749; AND8mi; matching sites, not an admission or full-run attribution"
+original,uprobe_munmap,MC LOCK logical memory,1,atomic effect requirement (U),"WK 10787; OR8mi; matching sites, not an admission or full-run attribution"
+original,uprobe_dup_mmap,MC LOCK logical memory,2,atomic effect requirement (U),"WK 10793; OR8mi; matching sites, not an admission or full-run attribution"
+original,__filemap_get_folio_mpol,MC LOCK logical memory,2,atomic effect requirement (U),"WK 10879; XOR8mi; matching sites, not an admission or full-run attribution"
+original,folio_wake_bit,MC LOCK logical memory,1,atomic effect requirement (U),"WK 10882; AND8mi; matching sites, not an admission or full-run attribution"
+original,filemap_fault,MC LOCK logical memory,4,atomic effect requirement (U),"WK 10910; XOR8mi; matching sites, not an admission or full-run attribution"
+original,folio_unlock,MC LOCK logical memory,1,atomic effect requirement (U),"WK 10930; XOR8mi; matching sites, not an admission or full-run attribution"
+original,folio_end_read,MC LOCK logical memory,1,atomic effect requirement (U),"WK 10934; XOR8mr; matching sites, not an admission or full-run attribution"
+original,folio_end_private_2,MC LOCK logical memory,1,atomic effect requirement (U),"WK 10935; AND8mi; matching sites, not an admission or full-run attribution"
+original,file_check_and_advance_wb_err,MC LOCK logical memory,2,atomic effect requirement (U),"WK 10953; AND8mi; matching sites, not an admission or full-run attribution"
+original,__oom_reap_task_mm,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11038; OR8mi; matching sites, not an admission or full-run attribution"
+original,folio_mark_dirty_lock,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11081; XOR8mi; matching sites, not an admission or full-run attribution"
+original,__folio_cancel_dirty,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11095; AND8mi; matching sites, not an admission or full-run attribution"
+original,unlock_page,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11126; XOR8mi; matching sites, not an admission or full-run attribution"
+original,truncate_inode_pages_range,MC LOCK logical memory,4,atomic effect requirement (U),"WK 11220; XOR8mi; matching sites, not an admission or full-run attribution"
+original,truncate_inode_pages_final,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11225; OR8mi; matching sites, not an admission or full-run attribution"
+original,mapping_try_invalidate,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11228; XOR8mi; matching sites, not an admission or full-run attribution"
+original,invalidate_inode_pages2_range,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11231; XOR8mi; matching sites, not an admission or full-run attribution"
+original,prepare_kswapd_sleep,MC LOCK logical memory,3,atomic effect requirement (U),"WK 11340; AND8mi; matching sites, not an admission or full-run attribution"
+original,shmem_undo_range,MC LOCK logical memory,6,atomic effect requirement (U),"WK 11386; XOR8mi; matching sites, not an admission or full-run attribution"
+original,shmem_get_partial_folio,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11388; XOR8mi; matching sites, not an admission or full-run attribution"
+original,shmem_get_folio_gfp,MC LOCK logical memory,4,atomic effect requirement (U),"WK 11392; XOR8mi; matching sites, not an admission or full-run attribution"
+original,shmem_read_folio_gfp,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11399; XOR8mi; matching sites, not an admission or full-run attribution"
+original,shmem_get_inode,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11403; OR8mi; matching sites, not an admission or full-run attribution"
+original,shmem_file_read_iter,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11405; XOR8mi; matching sites, not an admission or full-run attribution"
+original,shmem_file_splice_read,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11409; XOR8mi; matching sites, not an admission or full-run attribution"
+original,shmem_symlink,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11424; OR8mi; matching sites, not an admission or full-run attribution"
+original,shmem_get_link,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11432; XOR8mi; matching sites, not an admission or full-run attribution"
+original,shmem_lock,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11447; OR8mi; matching sites, not an admission or full-run attribution"
+original,shmem_evict_inode,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11459; OR8mi; matching sites, not an admission or full-run attribution"
+original,bdi_register_va,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11587; OR8mi; matching sites, not an admission or full-run attribution"
+original,pcpu_alloc_first_chunk,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11731; OR8mi; matching sites, not an admission or full-run attribution"
+original,gup_fast_pud_leaf,MC LOCK logical memory,1,atomic effect requirement (U),"WK 11905; OR8mi; matching sites, not an admission or full-run attribution"
+original,fault_dirty_shared_page,MC LOCK logical memory,1,atomic effect requirement (U),"WK 12010; XOR8mi; matching sites, not an admission or full-run attribution"
+original,exit_mmap,MC LOCK logical memory,1,atomic effect requirement (U),"WK 12116; OR8mi; matching sites, not an admission or full-run attribution"
+original,folio_add_anon_rmap_ptes,MC LOCK logical memory,1,atomic effect requirement (U),"WK 12253; OR8mi; matching sites, not an admission or full-run attribution"
+original,try_to_claim_block,MC LOCK logical memory,1,atomic effect requirement (U),"WK 12467; OR8mi; matching sites, not an admission or full-run attribution"
+original,free_reserved_page,MC LOCK logical memory,1,atomic effect requirement (U),"WK 12475; AND8mi; matching sites, not an admission or full-run attribution"
+original,free_to_partial_list,MC LOCK logical memory,1,atomic effect requirement (U),"WK 12648; OR8mi; matching sites, not an admission or full-run attribution"
+original,rht_unlock.14809,MC LOCK logical memory,1,atomic effect requirement (U),"WK 13889; AND8mi; matching sites, not an admission or full-run attribution"
+original,wb_workfn,MC LOCK logical memory,1,atomic effect requirement (U),"WK 14144; OR8mi; matching sites, not an admission or full-run attribution"
+original,page_cache_pipe_buf_try_steal,MC LOCK logical memory,1,atomic effect requirement (U),"WK 14203; XOR8mi; matching sites, not an admission or full-run attribution"
+original,vfs_dedupe_file_range_compare,MC LOCK logical memory,2,atomic effect requirement (U),"WK 14371; XOR8mi; matching sites, not an admission or full-run attribution"
+original,rht_unlock.15334,MC LOCK logical memory,1,atomic effect requirement (U),"WK 14376; AND8mi; matching sites, not an admission or full-run attribution"
+original,pidfs_exit,MC LOCK logical memory,1,atomic effect requirement (U),"WK 14387; OR8mi; matching sites, not an admission or full-run attribution"
+original,clear_refs_pte_range,MC LOCK logical memory,1,atomic effect requirement (U),"WK 14498; AND8mi; matching sites, not an admission or full-run attribution"
+original,ramfs_get_inode,MC LOCK logical memory,1,atomic effect requirement (U),"WK 15002; OR8mi; matching sites, not an admission or full-run attribution"
+original,acpi_battery_probe,MC LOCK logical memory,1,atomic effect requirement (U),"WK 17390; OR8mi; matching sites, not an admission or full-run attribution"
+original,acpi_battery_init_alarm,MC LOCK logical memory,1,atomic effect requirement (U),"WK 17397; AND8mi; matching sites, not an admission or full-run attribution"
+original,n_tty_open,MC LOCK logical memory,1,atomic effect requirement (U),"WK 17684; AND8mi; matching sites, not an admission or full-run attribution"
+original,n_tty_set_termios,MC LOCK logical memory,3,atomic effect requirement (U),"WK 17690; OR8mi; matching sites, not an admission or full-run attribution"
+original,n_tty_write_wakeup,MC LOCK logical memory,1,atomic effect requirement (U),"WK 17693; AND8mi; matching sites, not an admission or full-run attribution"
+original,tty_ldisc_lock,MC LOCK logical memory,2,atomic effect requirement (U),"WK 17744; OR8mi; matching sites, not an admission or full-run attribution"
+original,tty_ldisc_unlock,MC LOCK logical memory,2,atomic effect requirement (U),"WK 17754; AND8mi; matching sites, not an admission or full-run attribution"
+original,tty_ldisc_release,MC LOCK logical memory,3,atomic effect requirement (U),"WK 17759; OR8mi; matching sites, not an admission or full-run attribution"
+original,tty_port_hangup,MC LOCK logical memory,1,atomic effect requirement (U),"WK 17805; OR8mi; matching sites, not an admission or full-run attribution"
+original,tty_port_close_end,MC LOCK logical memory,1,atomic effect requirement (U),"WK 17810; AND8mi; matching sites, not an admission or full-run attribution"
+original,tty_port_close,MC LOCK logical memory,1,atomic effect requirement (U),"WK 17811; OR8mi; matching sites, not an admission or full-run attribution"
+original,pty_open,MC LOCK logical memory,2,atomic effect requirement (U),"WK 17857; AND8mi; matching sites, not an admission or full-run attribution"
+original,pty_close,MC LOCK logical memory,3,atomic effect requirement (U),"WK 17858; OR8mi; matching sites, not an admission or full-run attribution"
+original,pty_unthrottle,MC LOCK logical memory,1,atomic effect requirement (U),"WK 17863; OR8mi; matching sites, not an admission or full-run attribution"
+original,uart_shutdown,MC LOCK logical memory,1,atomic effect requirement (U),"WK 18149; OR8mi; matching sites, not an admission or full-run attribution"
+original,uart_port_activate,MC LOCK logical memory,1,atomic effect requirement (U),"WK 18160; OR8mi; matching sites, not an admission or full-run attribution"
+original,fw_devlink_purge_absent_suppliers,MC LOCK logical memory,1,atomic effect requirement (U),"WK 18524; OR8mi; matching sites, not an admission or full-run attribution"
+original,__fw_devlink_pickup_dangling_consumers,MC LOCK logical memory,1,atomic effect requirement (U),"WK 18631; OR8mi; matching sites, not an admission or full-run attribution"
+original,serport_ldisc_hangup,MC LOCK logical memory,1,atomic effect requirement (U),"WK 19259; OR8mi; matching sites, not an admission or full-run attribution"
+original,serport_serio_open,MC LOCK logical memory,1,atomic effect requirement (U),"WK 19263; OR8mi; matching sites, not an admission or full-run attribution"
+original,serport_serio_close,MC LOCK logical memory,1,atomic effect requirement (U),"WK 19264; AND8mi; matching sites, not an admission or full-run attribution"
+original,alps_set_abs_params_v7,MC LOCK logical memory,2,atomic effect requirement (U),"WK 19585; OR8mi; matching sites, not an admission or full-run attribution"
+original,alps_set_abs_params_ss4_v2,MC LOCK logical memory,1,atomic effect requirement (U),"WK 19589; OR8mi; matching sites, not an admission or full-run attribution"
+original,alps_set_abs_params_mt_common,MC LOCK logical memory,2,atomic effect requirement (U),"WK 19593; OR8mi; matching sites, not an admission or full-run attribution"
+original,amd_pstate_profile_probe,MC LOCK logical memory,3,atomic effect requirement (U),"WK 20037; OR8mi; matching sites, not an admission or full-run attribution"
+control,and8_locked,MC prefix classification,1,passed,locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding
+control,and8_split,MC prefix classification,1,passed,locked opcode=AND8mi; atomic memory update requires typed storage or instruction-result binding
+control,and8_plain,MC prefix classification,1,passed,opcode=AND8mi; instruction or operand lowering required
+control,and16_locked,MC prefix classification,1,passed,locked opcode=AND16mi8; atomic memory update requires typed storage or instruction-result binding
+control,and16_split,MC prefix classification,1,passed,locked opcode=AND16mi8; atomic memory update requires typed storage or instruction-result binding
+control,and16_plain,MC prefix classification,1,passed,opcode=AND16mi8; instruction or operand lowering required
+control,and32_locked,MC prefix classification,1,passed,locked opcode=AND32mi8; atomic memory update requires typed storage or instruction-result binding
+control,and32_split,MC prefix classification,1,passed,locked opcode=AND32mi8; atomic memory update requires typed storage or instruction-result binding
+control,and32_plain,MC prefix classification,1,passed,opcode=AND32mi8; instruction or operand lowering required
+control,and64_locked,MC prefix classification,1,passed,locked opcode=AND64mi8; atomic memory update requires typed storage or instruction-result binding
+control,and64_split,MC prefix classification,1,passed,locked opcode=AND64mi8; atomic memory update requires typed storage or instruction-result binding
+control,and64_plain,MC prefix classification,1,passed,opcode=AND64mi8; instruction or operand lowering required
+control,or8_locked,MC prefix classification,1,passed,locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding
+control,or8_split,MC prefix classification,1,passed,locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding
+control,or8_plain,MC prefix classification,1,passed,opcode=OR8mi; instruction or operand lowering required
+control,or16_locked,MC prefix classification,1,passed,locked opcode=OR16mi8; atomic memory update requires typed storage or instruction-result binding
+control,or16_split,MC prefix classification,1,passed,locked opcode=OR16mi8; atomic memory update requires typed storage or instruction-result binding
+control,or16_plain,MC prefix classification,1,passed,opcode=OR16mi8; instruction or operand lowering required
+control,or32_locked,MC prefix classification,1,passed,locked opcode=OR32mi8; atomic memory update requires typed storage or instruction-result binding
+control,or32_split,MC prefix classification,1,passed,locked opcode=OR32mi8; atomic memory update requires typed storage or instruction-result binding
+control,or32_plain,MC prefix classification,1,passed,opcode=OR32mi8; instruction or operand lowering required
+control,or64_locked,MC prefix classification,1,passed,locked opcode=OR64mi8; atomic memory update requires typed storage or instruction-result binding
+control,or64_split,MC prefix classification,1,passed,locked opcode=OR64mi8; atomic memory update requires typed storage or instruction-result binding
+control,or64_plain,MC prefix classification,1,passed,opcode=OR64mi8; instruction or operand lowering required
+control,xor8_locked,MC prefix classification,1,passed,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+control,xor8_split,MC prefix classification,1,passed,locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding
+control,xor8_plain,MC prefix classification,1,passed,opcode=XOR8mi; instruction or operand lowering required
+control,xor16_locked,MC prefix classification,1,passed,locked opcode=XOR16mi8; atomic memory update requires typed storage or instruction-result binding
+control,xor16_split,MC prefix classification,1,passed,locked opcode=XOR16mi8; atomic memory update requires typed storage or instruction-result binding
+control,xor16_plain,MC prefix classification,1,passed,opcode=XOR16mi8; instruction or operand lowering required
+control,xor32_locked,MC prefix classification,1,passed,locked opcode=XOR32mi8; atomic memory update requires typed storage or instruction-result binding
+control,xor32_split,MC prefix classification,1,passed,locked opcode=XOR32mi8; atomic memory update requires typed storage or instruction-result binding
+control,xor32_plain,MC prefix classification,1,passed,opcode=XOR32mi8; instruction or operand lowering required
+control,xor64_locked,MC prefix classification,1,passed,locked opcode=XOR64mi8; atomic memory update requires typed storage or instruction-result binding
+control,xor64_split,MC prefix classification,1,passed,locked opcode=XOR64mi8; atomic memory update requires typed storage or instruction-result binding
+control,xor64_plain,MC prefix classification,1,passed,opcode=XOR64mi8; instruction or operand lowering required
+count,originals_examined,diagnostic or withheld experiment,109,measured,61 OR8mi; 29 AND8mi; 18 XOR8mi; one XOR8mr
+count,MC_sites_examined,diagnostic or withheld experiment,476,measured,query leaves the original LLVM IR unchanged
+count,original_admission_gain,diagnostic or withheld experiment,0,measured,classification only; WK next full run owns metrics
+count,MC_controls,diagnostic or withheld experiment,36,measured,"LOCK, separately written LOCK, and unprefixed forms; four widths"
+count,report_tests,diagnostic or withheld experiment,50,measured,host report/owner suite
+count,withheld_host_tests,diagnostic or withheld experiment,4,measured,unlocked XOR width/flag controls; candidate removed
+count,withheld_KVM_pairs,diagnostic or withheld experiment,1024,measured,native and BPF guests separately; no original body executed
+count,withheld_KVM_differences,diagnostic or withheld experiment,0,measured,unlocked XOR only; does not answer locked original sites
+count,withheld_family_processed,diagnostic or withheld experiment,464,measured,stock limits unchanged
+count,withheld_product_changes,diagnostic or withheld experiment,0,measured,"compiler, generator, bindings and kernel candidate all reverted"
+withheld_negative,null,typed XOR memory proof,3,stock rejection,"0: R1=ctx() R10=fp0 ; asm volatile(""xorb $1,%0"" : ""+m""(*word) : : ""memory"");return 0; @ memory_xor_driver.c:24 0: (b7) r1 = 0                        ; R1=0 1: (b7) r2 = 1                        ; R2=1 2: (71) r3 = *(u8 *)(r1 +0) R1 invalid mem access 'scalar' processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0 "
+withheld_negative,bounds,typed XOR memory proof,4,stock rejection,"0: R1=ctx() R10=fp0 ; asm volatile(""xorq $-128,%0"" : ""+m""(*word) : : ""memory"");return 0; @ memory_xor_driver.c:29 0: (18) r1 = 0xffffc900000a6000       ; R1=map_value(map=.bss.bytes,ks=4,vs=24) 2: (07) r1 += 23                      ; R1=map_value(map=.bss.bytes,ks=4,vs=24,imm=23) 3: (b7) r2 = -128                     ; R2=-128 4: (79) r3 = *(u64 *)(r1 +0) invalid access to map value, value_size=24 off=23 size=8 R1 min value is outside of the allowed memory range processed 4 insns (limit 1000000)"

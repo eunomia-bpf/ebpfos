@@ -159,6 +159,7 @@ def owner(cause, candidates):
     # original per-CPU area's typed producer, owned by U, not instruction
     # decoding. Keep other assembly and exception recovery failures with P.
     if 'typed CPU/context storage' in cause: return 'U'
+    if 'atomic memory update requires typed storage or instruction-result binding' in cause: return 'U'
     if 'pointer exchange requires source alignment and typed pointer storage' in cause: return 'V'
     if re.search(r'CTTZ|CTLZ|CTPOP', cause, re.I): return 'U'
     if 'abi' in cause.lower(): return 'V'

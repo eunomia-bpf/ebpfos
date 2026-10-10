@@ -396,6 +396,18 @@ processed 12 insns (limit 1000000)
         self.assertEqual(owner(normalized,[]),'V')
         self.assertEqual(owner('blocked_subprogram: '+normalized,[]),'V')
 
+    def test_locked_logical_requirement_keeps_the_effect_owner(self):
+        row=dict(compiled=False,compiler_stage='assembly-requirements')
+        for operation in ('AND','OR','XOR'):
+            for bits in (8,16,32,64):
+                text=f'error: unlowered x86 assembly: locked opcode={operation}{bits}mi; atomic memory update requires typed storage or instruction-result binding in caller'
+                normalized,diagnostic=compiler_cause(row,text)
+                self.assertIn('locked opcode=',normalized)
+                self.assertEqual(owner(normalized,[]),'U')
+                self.assertEqual(owner('blocked_subprogram: '+normalized,[]),'U')
+        normalized,_=compiler_cause(row,'error: unlowered x86 assembly: opcode=XOR8mi; instruction or operand lowering required in caller')
+        self.assertEqual(owner(normalized,[]),'P')
+
     def test_function_error_suffix_is_context_not_a_compiler_diagnostic(self):
         row = dict(compiled=False, compiler_stage='types')
         fatal = 'LLVM ERROR: unresolved indirect call target set before BPF code generation'
