@@ -8,6 +8,8 @@ A BPF load may contain many global functions, check some successfully and then r
 
 The 2026-10-10 [a028b3bf varargs control](https://github.com/eunomia-bpf/ebpfos/commit/a028b3bf5333fa8f5cfb7bcfefa9a62418ddd11b) repeats the source/emitted-name mismatch. The initial guest loads successfully but reports `MISSING_GLOBAL_ROOT` and executes zero BPF cases; 4,096 native cases remain saved. The corrected emitted-BTF-name run independently validates the scalar root and matches 4,096 separate native/BPF cases. Its missing-root attempt is not a verifier rejection or executed comparison. Both attempts remain in `results/v-varargs-results-20261010.tar.gz`, `generic/` and `generic-final/`. [Analysis/CSV](../../experiments/v-verifier/VARARGS-RESULTS-20261010.md).
 
+The [saved-read call control](../history/data/v-saved-read-calls-20261009.tar.gz.md) is another recurrence: its initial stock load admits the representative globals, but a plain-name query finds no encoded BTF root and completes no comparison. Correcting the query produces the saved final 4,096 matching native/eBPF pairs; the old-type-pass nullable-memory refusal is a separate control. The adjacent source and case extracts preserve those attempts without treating a harness-name failure as a verifier rejection or crediting the whole-image writer comparison with an admission.
+
 ## Root cause
 
 The [core integer-return execution and CSV](../../experiments/v-verifier/CORE-TIME-RESULT-20261010.md)
