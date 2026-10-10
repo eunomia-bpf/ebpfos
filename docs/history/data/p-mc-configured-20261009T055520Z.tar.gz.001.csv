@@ -5670,3 +5670,5 @@ p-mc-configured-20261009T055520Z/subprogram-verdicts.jsonl.gz,2061,observation,t
 p-mc-configured-20261009T055520Z/subprogram-verdicts.jsonl.gz,2062,observation,text,"{""function"": ""__probestub_mem_connect"", ""load_id"": 8306, ""raw_function"": ""__wk_btf_5f5f70726f6265737475625f6d656d5f636f6e6e656374"", ""subprogram"": 1, ""verdict"": ""admitted""}"
 p-mc-configured-20261009T055520Z/subprogram-verdicts.jsonl.gz,2063,observation,text,"{""function"": ""__probestub_bpf_xdp_link_attach_failed"", ""load_id"": 8308, ""raw_function"": ""__wk_btf_5f5f70726f6265737475625f6270665f7864705f6c696e6b5f6174746163685f6661696c6564"", ""subprogram"": 1, ""verdict"": ""admitted""}"
 p-mc-configured-20261009T055520Z/subprogram-verdicts.jsonl.gz,2064,observation,text,"{""function"": ""__bpf_prog_ret0_warn"", ""load_id"": 8320, ""raw_function"": ""__wk_btf_5f5f6270665f70726f675f726574305f7761726e"", ""subprogram"": 1, ""verdict"": ""admitted""}"
+p-mc-configured-20261009T055520Z.tar.gz,0,retention,freed_allocated_bytes,180326400
+p-mc-configured-20261009T055520Z.tar.gz,0,retention,deleted_after_pushed_commit,5108d5d4daea5032784f33409a3efbed9891b6d4

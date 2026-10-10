@@ -41,3 +41,6 @@ source coordinates and repetition counts, not repetition order; the earlier
 bounded extraction remains in Git history. Artifact counts and ELF metadata
 are build diagnostics, not guest execution. No compiler, loader or KVM run was
 launched, and no canonical IR/BTF/image was copied.
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `5108d5d4`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
