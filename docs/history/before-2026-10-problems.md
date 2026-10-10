@@ -184,6 +184,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-31:** [The analyzer required states the workload never forced readers to see](../lessons/scheduled-state-coverage.md) — Fixed in the recorded scope.
 - **07-31:** [BTF did not imply an fexit attachment site existed](../lessons/tracing-btf-without-ftrace-site.md) — Fixed in the recorded scope.
 - **07-31:** [A faster workload overwhelmed its complete-history capture](../lessons/unbounded-evidence-capture.md) — Fixed in the recorded scope.
+- **07-31:** [Forked children updated private error counters](../lessons/fork-private-error-accounting.md) — Host accounting repair; no executed false-success guest claimed.
+- **07-31:** [A conditional subshell suppressed Bash failure exit](../lessons/conditional-subshell-errexit.md) — Host failure propagation repaired with a missing-image injection.
+- **07-31:** [A live KCSAN gauge was counted as cumulative activity](../lessons/live-gauge-versus-cumulative-engagement.md) — Gauge and cumulative activity separated; sanitizer proof remains open.
 - **08-01:** [Recording teardown did not establish when it happened](../lessons/continuation-teardown-event-order.md) — Fixed in the recorded scope.
 - **08-01:** [Internal device numbers did not match the userspace map-key ABI](../lessons/device-number-abi-encoding.md) — Fixed in the recorded scope.
 - **08-01:** [The guest root did not provide a writable mountpoint parent](../lessons/guest-mountpoint-parent.md) — Fixed in the recorded scope.
