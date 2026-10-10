@@ -45,7 +45,7 @@ An address-keyed effect and an in-flight caller can require different repairs.
 One input-device message split raw record 12. The analysis records the exact
 notice removed only from its parsing view; the compressed raw console retains
 both fragments, following the existing
-[serial attribution lesson](guest-output-attribution.md).
+[serial attribution lesson](interleaved-serial-records.md).
 
 ## Decision and rule location
 

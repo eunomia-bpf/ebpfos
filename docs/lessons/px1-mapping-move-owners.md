@@ -58,4 +58,4 @@ frame-quiescence proof and tests neither resizing nor MREMAP_DONTUNMAP.
 
 ## Related lessons
 
-[Mapping splits](px1-mapping-split-owners.md), [retained source after DONTUNMAP](px1-mapping-dontunmap-owners.md), [exec outcomes](px1-scm-rights-cycle-mapping-exec.md), [guest output attribution](guest-output-attribution.md).
+[Mapping splits](px1-mapping-split-owners.md), [retained source after DONTUNMAP](px1-mapping-dontunmap-owners.md), [exec outcomes](px1-scm-rights-cycle-mapping-exec.md), [guest output attribution](interleaved-serial-records.md).

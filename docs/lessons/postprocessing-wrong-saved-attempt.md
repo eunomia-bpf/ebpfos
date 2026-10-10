@@ -24,4 +24,4 @@ Confirm the selected archive and actual load result before interpreting parsed o
 
 ## Related lessons
 
-[Verifier log capacity](px2-verifier-log-capacity.md), [guest output attribution](guest-output-attribution.md), [prepared inventory](px2-prepared-inventory.md), [partial checkpoint scope](partial-stock-cohort-scope.md).
+[Verifier log capacity](px2-verifier-log-capacity.md), [guest output attribution](interleaved-serial-records.md), [prepared inventory](px2-prepared-inventory.md), [partial checkpoint scope](partial-stock-cohort-scope.md).

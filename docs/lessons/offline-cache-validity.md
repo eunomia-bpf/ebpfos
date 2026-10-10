@@ -157,4 +157,4 @@ work. Neither option establishes a new stock verdict or a changed-rule clock.
 
 [Equivalent unbounded options](unbounded-option-cache-recipe.md) records the separate diagnostic recipe mismatch in [874ed400](https://github.com/eunomia-bpf/ebpfos/commit/874ed400); its 579.305-second unchanged host restore establishes no changed-rule end-to-end or stock metric.
 
-[python main module state](python-main-module-state.md), [report timing page budget](report-timing-page-budget.md), [guest output attribution](guest-output-attribution.md), [stale output files](stale-output-files.md), [duplicate image batches](duplicate-image-batches.md).
+[python main module state](python-main-module-state.md), [report timing page budget](report-timing-page-budget.md), [guest output attribution](interleaved-serial-records.md), [stale output files](stale-output-files.md), [duplicate image batches](duplicate-image-batches.md).
