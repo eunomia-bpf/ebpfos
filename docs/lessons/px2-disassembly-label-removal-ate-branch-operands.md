@@ -6,7 +6,7 @@ compiler output and encoded instructions stayed intact.
 
 ## What happened
 
-During the [overflow-flags prototype](../../experiments/proto/bpf-loop-paired-overflow-flags/README.md),
+On 2026-10-10 [e5c544d1](https://github.com/eunomia-bpf/ebpfos/commit/e5c544d1365b7ec1495024fbaa3033f54d057598), during the [overflow-flags prototype](../../experiments/proto/bpf-loop-paired-overflow-flags/README.md),
 the inherited read-only report parser used ` <[^>]+>$` to remove a trailing
 `<LBB...>` label. A line such as `if r2 < -0x1f goto +0x3b <LBB0_58>` matched
 from the comparison operator through the label's closing bracket. All six
@@ -36,6 +36,8 @@ disassembly formats. Earlier inherited reports may have shortened guard
 text; their original dumps remain the authority, and this commit does not
 claim to have repaired historical extracts.
 
+Using the actual instruction dump before normalization preserves the comparison with little reporting effort; a full structured decoder would cost more and is unnecessary for this observed annotation bug. Rewriting instruction bytes to agree with shortened text would change the measured subject and violate [Design P4](../design.md). This repair changes neither Linux behavior, stock acceptance nor runtime performance; saved encoded bytes and relocations are the independent comparison here.
+
 ## Decision and rule location
 
 The correction stays in this prototype's [extractor](../../experiments/proto/bpf-loop-paired-overflow-flags/inspect-loops.py).
@@ -46,3 +48,7 @@ compiler or product transformation was changed.
 
 Check complete branch expressions, including operands and displacement,
 against the saved original dump when normalizing symbol annotations.
+
+## Related lessons
+
+[Encoded branch forms](px2-exported-loop-branch-encoding.md), [overflow-flag measurements](px2-kernel-overflow-flag-reverses-ordinal-promotion.md), [regex IR census](regex-ir-census.md).

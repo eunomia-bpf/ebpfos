@@ -6,7 +6,7 @@ nonzero-divisor exceptions and the independent remainder/register results.
 
 ## What happened
 
-The [native divide control](../../experiments/proto/divide-error-results/README.md)
+On 2026-10-10 [a4b6ec06](https://github.com/eunomia-bpf/ebpfos/commit/a4b6ec06e6738f763eb7182852ec5c2edbf2298d), the [native divide control](../../experiments/proto/divide-error-results/README.md)
 ran 768 unsigned/signed 64-bit instruction cases in a four-vCPU KVM guest,
 including 384 actual hard-timer calls. All expected outputs, exception counts
 and context checks passed; the guest exited zero.
@@ -52,6 +52,8 @@ impossible for a particular source use; they cannot make the tested faulting
 instruction a successful operation. This prototype implements no compiler
 solution or verifier extension. Native timings include observer/recovery and
 a 332.670 µs outlier; no compiled performance result follows.
+
+Retaining both register inputs and exception sequencing adds compiler analysis/control effort under [Design P2/P3/P4](../design.md). A proof that the actual source use cannot fault can reduce emitted work, while a runtime divisor check does not supply static quotient bounds or preserve overflow exceptions. Changing the stock verifier is not an option for erasing these effects; native register evidence supplies a differential target, not implemented admission.
 
 ## Decision and rule location
 
