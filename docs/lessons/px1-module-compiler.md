@@ -17,6 +17,8 @@ This is a native prototype build fact, not a BPF compiler limitation.
 Rules remain in `AGENTS.md` (honest toolchain identities) and
 `docs/implementation.md` (prototypes outside the product path).
 
+The same compiler substitution failed on 2026-10-02 in the source-to-IR front end. [c12cb85d](https://github.com/eunomia-bpf/ebpfos/commit/c12cb85d) and [the ramfs boundary record](../history/toolchain-before-end-state/retired-takeover/experiments/modules/fs/x86-mmu-boundary.md) report that replacing the compiler in the shared GCC Kbuild command with Clang produced misleading unsupported GCC-flag errors. The front end instead rejected non-Clang saved commands and used an actual Clang 18.1.3 MMU build; repeated IR was byte-identical. Raw: `results/m3-ramfs-mmu-20261002/ramfs-{gcc,clang}-guard/`. Neither selected read/write closure emitted BPF or reached KVM. Reusing the actual Clang command preserves the configured Linux input at build effort; translating GCC flags by guesswork would change the experiment before assembly lifting is tested. Rejecting that unsupported input reports a front-end limitation honestly and grants no stock-verifier authority.
+
 ## Root cause
 
 Kbuild supplied flags from the GCC-built test kernel that Clang did not accept.
