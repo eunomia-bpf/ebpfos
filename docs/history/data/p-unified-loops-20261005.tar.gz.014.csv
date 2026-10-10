@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-unified-loops-20261005/fixed/14100-codegen.log.gz,308998,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_hw_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 p-unified-loops-20261005/fixed/14100-codegen.log.gz,314419,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_workqueue_activate_work void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 p-unified-loops-20261005/fixed/14100-codegen.log.gz,319840,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_process_wait void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 p-unified-loops-20261005/fixed/14100-codegen.log.gz,325261,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_timer_cancel void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
@@ -3799,6 +3800,7 @@ p-unified-loops-20261005/fixed/build.tsv,0,json,columns[4],entry
 p-unified-loops-20261005/fixed/build.tsv,0,json,columns[5],object
 p-unified-loops-20261005/fixed/build.tsv,0,json,malformed_rows,0
 p-unified-loops-20261005/fixed/build.tsv,0,json,header_recognized,true
+p-unified-loops-20261005/fixed/build.tsv,0,json,preface.length,0
 p-unified-loops-20261005/fixed/build.tsv,0,json,schema_known,true
 p-unified-loops-20261005/fixed/build.tsv,0,json,schema_source,named header
 p-unified-loops-20261005/fixed/build.tsv,0,json,counts.stage.built,779
@@ -3907,6 +3909,107 @@ p-unified-loops-20261005/fixed/build.tsv,0,json,"counts.reason.error: kernel-src
 p-unified-loops-20261005/fixed/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5e1d2fc9ab10: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 p-unified-loops-20261005/fixed/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (ptr, ptr, ptr, i64, i64, ptr): stack arguments are not supported",1
 p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.length,1031
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.,779
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.native_argument_count,16
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: Branch target out of insn range,4
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/dcache.c:1839:2: in function __d_alloc void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,38
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (i32, ptr, i32, ptr, ptr, ptr, ptr): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11112.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.[long values],36
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64): stack arguments are not supported",4
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i32, ptr, ptr): stack arguments are not supported",2
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i64, i64, i32, i32, ptr): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/slub.c:4548:4: in function slab_alloc_node void (ptr, i32, i32, ptr): A call to built-in function 'memset' is not supported.",8
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: unimplemented opcode: 22,12
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158856457,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150934824,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:1080:2: in function __set_task_comm void (ptr, ptr, i1, ptr): A call to built-in function 'memcpy' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5c9986d220a0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x562b289de0b0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5089044,12
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, i32, i64, i32, i32, i64): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/drivers/char/random.c:403:4: in function _get_random_bytes void (ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i32, i32, i64, ptr): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 3221117,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1746640,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function copy_page_range void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/fork.c:2113:3: in function copy_process void (ptr, i32, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297561",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/drivers/char/random.c:319:2: in function crng_make_state void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr): aggregate returns are not supported",2
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151089608,3
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2158715819,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64, i64, ptr, ptr): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, i32, i32, ptr, ptr): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158881549,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, ptr, ptr, ptr, i64, i32, ptr): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/include/linux/bitmap.h:286:2: in function dup_fd void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/string_helpers.c:1011:3: in function dup_task_struct void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, ptr, i32, i32, i64): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2031412,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 8662767,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158937185,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5861966,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.LLVM ERROR: Broken module found, compilation aborted!",2
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, ptr, ptr, i32, i32, i32): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5802cc057fc0: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 1516460,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x599201952b10: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function handle_mm_fault void (ptr, i64, i32, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/softirq.c:625:4: in function handle_softirqs void (i1, ptr): 0x5d40fdcf0480: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/softirq.c:625:4 too many arguments",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr, i64, i64): aggregate returns are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/slub.c:4548:4: in function kmem_cache_alloc_from_sheaf_noprof void (ptr, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/slub.c:2650:4: in function kmem_cache_free_bulk void (ptr, i64, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (i64, i64, i64, i64, i64, i64): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3823723,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x565ed25a34f0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11120.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x593b4bf42820: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/kernel/fork.c:1170:2: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{di}' at line 12093904,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, ptr): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, ptr, ptr, i64, i64, i64): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/percpu.c:1893:3: in function pcpu_alloc_noprof void (i64, i64, i1, i32, ptr): A call to built-in function 'memset' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/events/internal.h:182:2: in function perf_event_exit_event void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",2
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/arch/x86/include/asm/pgtable.h:1460:2: in function pgd_alloc void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3376876,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149275340,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158922357,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151017378,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x5e0733122570: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (ptr, ptr, ptr, i16, i32, i64): stack arguments are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x5e666aa5b8f0: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{di}' at line 11016148,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149121614,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2792:0: in function ebpfos_function_entry { i64, i64 } (i64, i64, ptr): aggregate returns are not supported",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149604699,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2386120,1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5e1d2fc9ab10: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+p-unified-loops-20261005/fixed/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (ptr, ptr, ptr, i64, i64, ptr): stack arguments are not supported",1
 p-unified-loops-20261005/fixed/build.tsv,0,json,small_rows.length,0
 p-unified-loops-20261005/fixed/13523-entry.json,0,json,sane_fdtable_size.error,native_btf_function_count_0
 p-unified-loops-20261005/fixed/13284-entry.json,0,json,d_lru_add.arguments.length,1
@@ -6346,124 +6449,3 @@ p-unified-loops-20261005/1359-5.log.gz,13405,observation,text,indirect_target	__
 p-unified-loops-20261005/1359-5.log.gz,13513,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
 p-unified-loops-20261005/1359-5.log.gz,13575,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
 p-unified-loops-20261005/1359-5.log.gz,13597,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,13659,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,13724,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,14370,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,14478,observation,text,indirect_target	__SCT__tp_func_mm_filemap_delete_from_page_cache	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,14540,observation,text,indirect_target	__SCT__tp_func_mm_filemap_delete_from_page_cache	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,14562,observation,text,indirect_target	__SCT__tp_func_mm_filemap_delete_from_page_cache	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,14624,observation,text,indirect_target	__SCT__tp_func_mm_filemap_delete_from_page_cache	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,14689,observation,text,indirect_target	__SCT__tp_func_mm_filemap_delete_from_page_cache	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,15335,observation,text,indirect_target	__SCT__tp_func_mm_filemap_delete_from_page_cache	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,15443,observation,text,indirect_target	__SCT__tp_func_mm_lru_activate	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,15505,observation,text,indirect_target	__SCT__tp_func_mm_lru_activate	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,15527,observation,text,indirect_target	__SCT__tp_func_mm_lru_activate	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,15589,observation,text,indirect_target	__SCT__tp_func_mm_lru_activate	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,15654,observation,text,indirect_target	__SCT__tp_func_mm_lru_activate	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,16300,observation,text,indirect_target	__SCT__tp_func_mm_lru_activate	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,16408,observation,text,indirect_target	__SCT__tp_func_mm_lru_insertion	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,16470,observation,text,indirect_target	__SCT__tp_func_mm_lru_insertion	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,16492,observation,text,indirect_target	__SCT__tp_func_mm_lru_insertion	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,16554,observation,text,indirect_target	__SCT__tp_func_mm_lru_insertion	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,16619,observation,text,indirect_target	__SCT__tp_func_mm_lru_insertion	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,17265,observation,text,indirect_target	__SCT__tp_func_mm_lru_insertion	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,17373,observation,text,indirect_target	__SCT__tp_func_mm_page_free_batched	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,17435,observation,text,indirect_target	__SCT__tp_func_mm_page_free_batched	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,17457,observation,text,indirect_target	__SCT__tp_func_mm_page_free_batched	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,17519,observation,text,indirect_target	__SCT__tp_func_mm_page_free_batched	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,17584,observation,text,indirect_target	__SCT__tp_func_mm_page_free_batched	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,18230,observation,text,indirect_target	__SCT__tp_func_mm_page_free_batched	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,18338,observation,text,indirect_target	__SCT__tp_func_mm_setup_per_zone_wmarks	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,18400,observation,text,indirect_target	__SCT__tp_func_mm_setup_per_zone_wmarks	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,18422,observation,text,indirect_target	__SCT__tp_func_mm_setup_per_zone_wmarks	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,18484,observation,text,indirect_target	__SCT__tp_func_mm_setup_per_zone_wmarks	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,18549,observation,text,indirect_target	__SCT__tp_func_mm_setup_per_zone_wmarks	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,19195,observation,text,indirect_target	__SCT__tp_func_mm_setup_per_zone_wmarks	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,19303,observation,text,indirect_target	__SCT__tp_func_mm_vmscan_write_folio	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,19365,observation,text,indirect_target	__SCT__tp_func_mm_vmscan_write_folio	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,19387,observation,text,indirect_target	__SCT__tp_func_mm_vmscan_write_folio	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,19449,observation,text,indirect_target	__SCT__tp_func_mm_vmscan_write_folio	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,19514,observation,text,indirect_target	__SCT__tp_func_mm_vmscan_write_folio	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,20160,observation,text,indirect_target	__SCT__tp_func_mm_vmscan_write_folio	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,20268,observation,text,indirect_target	__SCT__tp_func_notifier_register	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,20330,observation,text,indirect_target	__SCT__tp_func_notifier_register	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,20352,observation,text,indirect_target	__SCT__tp_func_notifier_register	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,20414,observation,text,indirect_target	__SCT__tp_func_notifier_register	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,20479,observation,text,indirect_target	__SCT__tp_func_notifier_register	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,21125,observation,text,indirect_target	__SCT__tp_func_notifier_register	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,21233,observation,text,indirect_target	__SCT__tp_func_notifier_run	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,21295,observation,text,indirect_target	__SCT__tp_func_notifier_run	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,21317,observation,text,indirect_target	__SCT__tp_func_notifier_run	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,21379,observation,text,indirect_target	__SCT__tp_func_notifier_run	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,21444,observation,text,indirect_target	__SCT__tp_func_notifier_run	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,22090,observation,text,indirect_target	__SCT__tp_func_notifier_run	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,22198,observation,text,indirect_target	__SCT__tp_func_notifier_unregister	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,22260,observation,text,indirect_target	__SCT__tp_func_notifier_unregister	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,22282,observation,text,indirect_target	__SCT__tp_func_notifier_unregister	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,22344,observation,text,indirect_target	__SCT__tp_func_notifier_unregister	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,22409,observation,text,indirect_target	__SCT__tp_func_notifier_unregister	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,23055,observation,text,indirect_target	__SCT__tp_func_notifier_unregister	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,23163,observation,text,indirect_target	__SCT__tp_func_oom_score_adj_update	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,23225,observation,text,indirect_target	__SCT__tp_func_oom_score_adj_update	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,23247,observation,text,indirect_target	__SCT__tp_func_oom_score_adj_update	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,23309,observation,text,indirect_target	__SCT__tp_func_oom_score_adj_update	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,23374,observation,text,indirect_target	__SCT__tp_func_oom_score_adj_update	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,24020,observation,text,indirect_target	__SCT__tp_func_oom_score_adj_update	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,24128,observation,text,indirect_target	__SCT__tp_func_pelt_cfs_tp	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,24190,observation,text,indirect_target	__SCT__tp_func_pelt_cfs_tp	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,24212,observation,text,indirect_target	__SCT__tp_func_pelt_cfs_tp	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,24274,observation,text,indirect_target	__SCT__tp_func_pelt_cfs_tp	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,24339,observation,text,indirect_target	__SCT__tp_func_pelt_cfs_tp	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,24985,observation,text,indirect_target	__SCT__tp_func_pelt_cfs_tp	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,25093,observation,text,indirect_target	__SCT__tp_func_pelt_dl_tp	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,25155,observation,text,indirect_target	__SCT__tp_func_pelt_dl_tp	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,25177,observation,text,indirect_target	__SCT__tp_func_pelt_dl_tp	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,25239,observation,text,indirect_target	__SCT__tp_func_pelt_dl_tp	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,25304,observation,text,indirect_target	__SCT__tp_func_pelt_dl_tp	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,25950,observation,text,indirect_target	__SCT__tp_func_pelt_dl_tp	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,26058,observation,text,indirect_target	__SCT__tp_func_pelt_hw_tp	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,26120,observation,text,indirect_target	__SCT__tp_func_pelt_hw_tp	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,26142,observation,text,indirect_target	__SCT__tp_func_pelt_hw_tp	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,26204,observation,text,indirect_target	__SCT__tp_func_pelt_hw_tp	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,26269,observation,text,indirect_target	__SCT__tp_func_pelt_hw_tp	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,26915,observation,text,indirect_target	__SCT__tp_func_pelt_hw_tp	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,27023,observation,text,indirect_target	__SCT__tp_func_pelt_irq_tp	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,27085,observation,text,indirect_target	__SCT__tp_func_pelt_irq_tp	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,27107,observation,text,indirect_target	__SCT__tp_func_pelt_irq_tp	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,27169,observation,text,indirect_target	__SCT__tp_func_pelt_irq_tp	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,27234,observation,text,indirect_target	__SCT__tp_func_pelt_irq_tp	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,27880,observation,text,indirect_target	__SCT__tp_func_pelt_irq_tp	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,27988,observation,text,indirect_target	__SCT__tp_func_pelt_rt_tp	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,28050,observation,text,indirect_target	__SCT__tp_func_pelt_rt_tp	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,28072,observation,text,indirect_target	__SCT__tp_func_pelt_rt_tp	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,28134,observation,text,indirect_target	__SCT__tp_func_pelt_rt_tp	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,28199,observation,text,indirect_target	__SCT__tp_func_pelt_rt_tp	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,28845,observation,text,indirect_target	__SCT__tp_func_pelt_rt_tp	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,28953,observation,text,indirect_target	__SCT__tp_func_pelt_se_tp	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,29015,observation,text,indirect_target	__SCT__tp_func_pelt_se_tp	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,29037,observation,text,indirect_target	__SCT__tp_func_pelt_se_tp	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,29099,observation,text,indirect_target	__SCT__tp_func_pelt_se_tp	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,29164,observation,text,indirect_target	__SCT__tp_func_pelt_se_tp	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,29810,observation,text,indirect_target	__SCT__tp_func_pelt_se_tp	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,29918,observation,text,indirect_target	__SCT__tp_func_percpu_create_chunk	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,29980,observation,text,indirect_target	__SCT__tp_func_percpu_create_chunk	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,30002,observation,text,indirect_target	__SCT__tp_func_percpu_create_chunk	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,30064,observation,text,indirect_target	__SCT__tp_func_percpu_create_chunk	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,30129,observation,text,indirect_target	__SCT__tp_func_percpu_create_chunk	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,30775,observation,text,indirect_target	__SCT__tp_func_percpu_create_chunk	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,30883,observation,text,indirect_target	__SCT__tp_func_percpu_destroy_chunk	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,30945,observation,text,indirect_target	__SCT__tp_func_percpu_destroy_chunk	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,30967,observation,text,indirect_target	__SCT__tp_func_percpu_destroy_chunk	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,31029,observation,text,indirect_target	__SCT__tp_func_percpu_destroy_chunk	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,31094,observation,text,indirect_target	__SCT__tp_func_percpu_destroy_chunk	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,31740,observation,text,indirect_target	__SCT__tp_func_percpu_destroy_chunk	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,31848,observation,text,indirect_target	__SCT__tp_func_rcu_utilization	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,31910,observation,text,indirect_target	__SCT__tp_func_rcu_utilization	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,31932,observation,text,indirect_target	__SCT__tp_func_rcu_utilization	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,31994,observation,text,indirect_target	__SCT__tp_func_rcu_utilization	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,32059,observation,text,indirect_target	__SCT__tp_func_rcu_utilization	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,32705,observation,text,indirect_target	__SCT__tp_func_rcu_utilization	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/1359-5.log.gz,32813,observation,text,indirect_target	__SCT__tp_func_sb_clear_inode_writeback	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,32875,observation,text,indirect_target	__SCT__tp_func_sb_clear_inode_writeback	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-unified-loops-20261005/1359-5.log.gz,32897,observation,text,indirect_target	__SCT__tp_func_sb_clear_inode_writeback	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-unified-loops-20261005/1359-5.log.gz,32959,observation,text,indirect_target	__SCT__tp_func_sb_clear_inode_writeback	__traceiter_x86_fpu_xstate_check_failed	native_import

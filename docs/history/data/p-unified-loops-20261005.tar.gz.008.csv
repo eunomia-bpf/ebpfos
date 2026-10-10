@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+p-unified-loops-20261005/fixed/13504-entry.json,0,json,expand_files.arguments.length,2
+p-unified-loops-20261005/fixed/13504-entry.json,0,json,expand_files.arguments[0],ptr
+p-unified-loops-20261005/fixed/13504-entry.json,0,json,expand_files.arguments[1],i32
 p-unified-loops-20261005/fixed/13504-entry.json,0,json,expand_files.btf_func,34733
 p-unified-loops-20261005/fixed/13504-entry.json,0,json,expand_files.btf_proto,18210
 p-unified-loops-20261005/fixed/13504-entry.json,0,json,expand_files.entry,ebpfos_function_entry
@@ -6004,5 +6007,3 @@ p-unified-loops-20261005/fixed/1375-5.log.gz,6821,observation,text,indirect_targ
 p-unified-loops-20261005/fixed/1375-5.log.gz,6843,observation,text,indirect_target	__SCT__tp_func_initcall_level	__traceiter_bpf_xdp_link_attach_failed	native_import
 p-unified-loops-20261005/fixed/1375-5.log.gz,6905,observation,text,indirect_target	__SCT__tp_func_initcall_level	__traceiter_x86_fpu_xstate_check_failed	native_import
 p-unified-loops-20261005/fixed/1375-5.log.gz,6970,observation,text,indirect_target	__SCT__tp_func_initcall_level	acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/fixed/1375-5.log.gz,7616,observation,text,indirect_target	__SCT__tp_func_initcall_level	thermal_acpi_passive_trip_temp	native_import
-p-unified-loops-20261005/fixed/1375-5.log.gz,7724,observation,text,indirect_target	__SCT__tp_func_initcall_start	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram

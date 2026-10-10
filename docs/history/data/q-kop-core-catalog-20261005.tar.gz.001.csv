@@ -36,6 +36,7 @@ q-kop-core-catalog-20261005/data/opcode-manifest.tsv,0,json,columns[9],source_re
 q-kop-core-catalog-20261005/data/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-core-catalog-20261005/data/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-core-catalog-20261005/data/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-core-catalog-20261005/data/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-core-catalog-20261005/data/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-core-catalog-20261005/data/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-core-catalog-20261005/data/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -373,6 +374,7 @@ q-kop-core-catalog-20261005/data/intrinsic-opcodes.tsv,0,json,columns[6],source_
 q-kop-core-catalog-20261005/data/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 q-kop-core-catalog-20261005/data/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 q-kop-core-catalog-20261005/data/intrinsic-opcodes.tsv,0,json,header_recognized,true
+q-kop-core-catalog-20261005/data/intrinsic-opcodes.tsv,0,json,preface.length,0
 q-kop-core-catalog-20261005/data/intrinsic-opcodes.tsv,0,json,schema_known,true
 q-kop-core-catalog-20261005/data/intrinsic-opcodes.tsv,0,json,schema_source,named header
 q-kop-core-catalog-20261005/data/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4665
@@ -8964,4 +8966,3 @@ q-kop-core-catalog-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4291].fun
 q-kop-core-catalog-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4291].lowering_status,not_lowered
 q-kop-core-catalog-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4292].function,__find_nth_and_bit
 q-kop-core-catalog-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4292].lowering_status,not_lowered
-q-kop-core-catalog-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4293].function,__find_nth_and_andnot_bit

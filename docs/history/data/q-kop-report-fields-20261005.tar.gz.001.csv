@@ -14,6 +14,7 @@ q-kop-report-fields-20261005/data/opcode-manifest.tsv,0,json,columns[9],source_r
 q-kop-report-fields-20261005/data/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-report-fields-20261005/data/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-report-fields-20261005/data/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-report-fields-20261005/data/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-report-fields-20261005/data/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-report-fields-20261005/data/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-report-fields-20261005/data/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -351,6 +352,7 @@ q-kop-report-fields-20261005/data/intrinsic-opcodes.tsv,0,json,columns[6],source
 q-kop-report-fields-20261005/data/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 q-kop-report-fields-20261005/data/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 q-kop-report-fields-20261005/data/intrinsic-opcodes.tsv,0,json,header_recognized,true
+q-kop-report-fields-20261005/data/intrinsic-opcodes.tsv,0,json,preface.length,0
 q-kop-report-fields-20261005/data/intrinsic-opcodes.tsv,0,json,schema_known,true
 q-kop-report-fields-20261005/data/intrinsic-opcodes.tsv,0,json,schema_source,named header
 q-kop-report-fields-20261005/data/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4659
@@ -8886,5 +8888,3 @@ q-kop-report-fields-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4263].fu
 q-kop-report-fields-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4263].lowering_status,not_lowered
 q-kop-report-fields-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4264].function,_copy_to_iter
 q-kop-report-fields-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4264].lowering_status,not_lowered
-q-kop-report-fields-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4265].function,_copy_from_iter
-q-kop-report-fields-20261005/data/intrinsic-opcodes.tsv,0,json,outcomes[4265].lowering_status,not_lowered

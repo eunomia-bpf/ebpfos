@@ -1,4 +1,17 @@
 member,line_in_preview,record,key,value
+q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2591].function,bp_constraints_unlock
+q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2591].lowering_status,not_lowered
+q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2592].function,bp_constraints_unlock
+q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2592].lowering_status,not_lowered
+q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2593].function,task_bp_pinned
+q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2593].lowering_status,not_lowered
+q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2594].function,task_bp_pinned
+q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2594].lowering_status,not_lowered
+q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2595].function,rht_unlock
+q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2595].lowering_status,not_lowered
+q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2596].function,rht_unlock
+q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2596].lowering_status,not_lowered
+q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2597].function,uprobe_write
 q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2597].lowering_status,not_lowered
 q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2598].function,uprobe_write
 q-kop-directive-encoding-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[2598].lowering_status,not_lowered
@@ -4050,6 +4063,7 @@ q-kop-directive-encoding-20261005/before-5/opcode-manifest.tsv,0,json,columns[9]
 q-kop-directive-encoding-20261005/before-5/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-directive-encoding-20261005/before-5/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/before-5/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/before-5/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-5/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/before-5/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/before-5/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -4387,6 +4401,7 @@ q-kop-directive-encoding-20261005/before-5/intrinsic-opcodes.tsv,0,json,columns[
 q-kop-directive-encoding-20261005/before-5/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 q-kop-directive-encoding-20261005/before-5/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/before-5/intrinsic-opcodes.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/before-5/intrinsic-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-5/intrinsic-opcodes.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/before-5/intrinsic-opcodes.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/before-5/intrinsic-opcodes.tsv,0,json,outcomes.length,0
@@ -4409,6 +4424,7 @@ q-kop-directive-encoding-20261005/before-5/candidate-opcodes.tsv,0,json,columns[
 q-kop-directive-encoding-20261005/before-5/candidate-opcodes.tsv,0,json,columns[8],column_9
 q-kop-directive-encoding-20261005/before-5/candidate-opcodes.tsv,0,json,malformed_rows,2
 q-kop-directive-encoding-20261005/before-5/candidate-opcodes.tsv,0,json,header_recognized,false
+q-kop-directive-encoding-20261005/before-5/candidate-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-5/candidate-opcodes.tsv,0,json,schema_known,false
 q-kop-directive-encoding-20261005/before-5/candidate-opcodes.tsv,0,json,schema_source,unknown
 q-kop-directive-encoding-20261005/before-5/candidate-opcodes.tsv,0,json,outcomes.length,0
@@ -4450,6 +4466,7 @@ q-kop-directive-encoding-20261005/kvm/data/opcode-manifest.tsv,0,json,columns[9]
 q-kop-directive-encoding-20261005/kvm/data/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-directive-encoding-20261005/kvm/data/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/kvm/data/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/kvm/data/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/kvm/data/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/kvm/data/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/kvm/data/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -4787,6 +4804,7 @@ q-kop-directive-encoding-20261005/kvm/data/intrinsic-opcodes.tsv,0,json,columns[
 q-kop-directive-encoding-20261005/kvm/data/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 q-kop-directive-encoding-20261005/kvm/data/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/kvm/data/intrinsic-opcodes.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/kvm/data/intrinsic-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/kvm/data/intrinsic-opcodes.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/kvm/data/intrinsic-opcodes.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/kvm/data/intrinsic-opcodes.tsv,0,json,outcomes.length,0
@@ -4795,6 +4813,7 @@ q-kop-directive-encoding-20261005/kvm/table.tsv,0,json,rows,0
 q-kop-directive-encoding-20261005/kvm/table.tsv,0,json,columns.length,0
 q-kop-directive-encoding-20261005/kvm/table.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/kvm/table.tsv,0,json,header_recognized,false
+q-kop-directive-encoding-20261005/kvm/table.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/kvm/table.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/kvm/table.tsv,0,json,schema_source,empty table
 q-kop-directive-encoding-20261005/kvm/table.tsv,0,json,outcomes.length,0
@@ -4915,6 +4934,7 @@ q-kop-directive-encoding-20261005/before-8/opcode-manifest.tsv,0,json,columns[9]
 q-kop-directive-encoding-20261005/before-8/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-directive-encoding-20261005/before-8/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/before-8/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/before-8/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-8/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/before-8/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/before-8/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -5252,6 +5272,7 @@ q-kop-directive-encoding-20261005/before-8/intrinsic-opcodes.tsv,0,json,columns[
 q-kop-directive-encoding-20261005/before-8/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 q-kop-directive-encoding-20261005/before-8/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/before-8/intrinsic-opcodes.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/before-8/intrinsic-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-8/intrinsic-opcodes.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/before-8/intrinsic-opcodes.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/before-8/intrinsic-opcodes.tsv,0,json,outcomes.length,0
@@ -5274,6 +5295,7 @@ q-kop-directive-encoding-20261005/before-8/candidate-opcodes.tsv,0,json,columns[
 q-kop-directive-encoding-20261005/before-8/candidate-opcodes.tsv,0,json,columns[8],column_9
 q-kop-directive-encoding-20261005/before-8/candidate-opcodes.tsv,0,json,malformed_rows,2
 q-kop-directive-encoding-20261005/before-8/candidate-opcodes.tsv,0,json,header_recognized,false
+q-kop-directive-encoding-20261005/before-8/candidate-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-8/candidate-opcodes.tsv,0,json,schema_known,false
 q-kop-directive-encoding-20261005/before-8/candidate-opcodes.tsv,0,json,schema_source,unknown
 q-kop-directive-encoding-20261005/before-8/candidate-opcodes.tsv,0,json,outcomes.length,0
@@ -5315,6 +5337,7 @@ q-kop-directive-encoding-20261005/before-0/opcode-manifest.tsv,0,json,columns[9]
 q-kop-directive-encoding-20261005/before-0/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-directive-encoding-20261005/before-0/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/before-0/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/before-0/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-0/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/before-0/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/before-0/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -5652,6 +5675,7 @@ q-kop-directive-encoding-20261005/before-0/intrinsic-opcodes.tsv,0,json,columns[
 q-kop-directive-encoding-20261005/before-0/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 q-kop-directive-encoding-20261005/before-0/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/before-0/intrinsic-opcodes.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/before-0/intrinsic-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-0/intrinsic-opcodes.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/before-0/intrinsic-opcodes.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/before-0/intrinsic-opcodes.tsv,0,json,outcomes.length,0
@@ -5674,6 +5698,7 @@ q-kop-directive-encoding-20261005/before-0/candidate-opcodes.tsv,0,json,columns[
 q-kop-directive-encoding-20261005/before-0/candidate-opcodes.tsv,0,json,columns[8],column_9
 q-kop-directive-encoding-20261005/before-0/candidate-opcodes.tsv,0,json,malformed_rows,2
 q-kop-directive-encoding-20261005/before-0/candidate-opcodes.tsv,0,json,header_recognized,false
+q-kop-directive-encoding-20261005/before-0/candidate-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-0/candidate-opcodes.tsv,0,json,schema_known,false
 q-kop-directive-encoding-20261005/before-0/candidate-opcodes.tsv,0,json,schema_source,unknown
 q-kop-directive-encoding-20261005/before-0/candidate-opcodes.tsv,0,json,outcomes.length,0
@@ -5715,6 +5740,7 @@ q-kop-directive-encoding-20261005/after-8/opcode-manifest.tsv,0,json,columns[9],
 q-kop-directive-encoding-20261005/after-8/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-directive-encoding-20261005/after-8/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/after-8/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/after-8/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/after-8/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/after-8/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/after-8/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -6052,6 +6078,7 @@ q-kop-directive-encoding-20261005/after-8/intrinsic-opcodes.tsv,0,json,columns[6
 q-kop-directive-encoding-20261005/after-8/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 q-kop-directive-encoding-20261005/after-8/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/after-8/intrinsic-opcodes.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/after-8/intrinsic-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/after-8/intrinsic-opcodes.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/after-8/intrinsic-opcodes.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/after-8/intrinsic-opcodes.tsv,0,json,outcomes.length,0
@@ -6076,6 +6103,7 @@ q-kop-directive-encoding-20261005/before-1/opcode-manifest.tsv,0,json,columns[9]
 q-kop-directive-encoding-20261005/before-1/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-directive-encoding-20261005/before-1/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/before-1/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/before-1/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-1/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/before-1/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/before-1/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -6413,6 +6441,7 @@ q-kop-directive-encoding-20261005/before-1/intrinsic-opcodes.tsv,0,json,columns[
 q-kop-directive-encoding-20261005/before-1/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 q-kop-directive-encoding-20261005/before-1/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/before-1/intrinsic-opcodes.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/before-1/intrinsic-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-1/intrinsic-opcodes.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/before-1/intrinsic-opcodes.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/before-1/intrinsic-opcodes.tsv,0,json,outcomes.length,0
@@ -6435,6 +6464,7 @@ q-kop-directive-encoding-20261005/before-1/candidate-opcodes.tsv,0,json,columns[
 q-kop-directive-encoding-20261005/before-1/candidate-opcodes.tsv,0,json,columns[8],column_9
 q-kop-directive-encoding-20261005/before-1/candidate-opcodes.tsv,0,json,malformed_rows,2
 q-kop-directive-encoding-20261005/before-1/candidate-opcodes.tsv,0,json,header_recognized,false
+q-kop-directive-encoding-20261005/before-1/candidate-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-1/candidate-opcodes.tsv,0,json,schema_known,false
 q-kop-directive-encoding-20261005/before-1/candidate-opcodes.tsv,0,json,schema_source,unknown
 q-kop-directive-encoding-20261005/before-1/candidate-opcodes.tsv,0,json,outcomes.length,0
@@ -6476,6 +6506,7 @@ q-kop-directive-encoding-20261005/before-2/opcode-manifest.tsv,0,json,columns[9]
 q-kop-directive-encoding-20261005/before-2/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-directive-encoding-20261005/before-2/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/before-2/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/before-2/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-2/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/before-2/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/before-2/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -6813,6 +6844,7 @@ q-kop-directive-encoding-20261005/before-2/intrinsic-opcodes.tsv,0,json,columns[
 q-kop-directive-encoding-20261005/before-2/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 q-kop-directive-encoding-20261005/before-2/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/before-2/intrinsic-opcodes.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/before-2/intrinsic-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-2/intrinsic-opcodes.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/before-2/intrinsic-opcodes.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/before-2/intrinsic-opcodes.tsv,0,json,outcomes.length,0
@@ -6835,6 +6867,7 @@ q-kop-directive-encoding-20261005/before-2/candidate-opcodes.tsv,0,json,columns[
 q-kop-directive-encoding-20261005/before-2/candidate-opcodes.tsv,0,json,columns[8],column_9
 q-kop-directive-encoding-20261005/before-2/candidate-opcodes.tsv,0,json,malformed_rows,2
 q-kop-directive-encoding-20261005/before-2/candidate-opcodes.tsv,0,json,header_recognized,false
+q-kop-directive-encoding-20261005/before-2/candidate-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-2/candidate-opcodes.tsv,0,json,schema_known,false
 q-kop-directive-encoding-20261005/before-2/candidate-opcodes.tsv,0,json,schema_source,unknown
 q-kop-directive-encoding-20261005/before-2/candidate-opcodes.tsv,0,json,outcomes.length,0
@@ -6876,6 +6909,7 @@ q-kop-directive-encoding-20261005/before-4/opcode-manifest.tsv,0,json,columns[9]
 q-kop-directive-encoding-20261005/before-4/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-directive-encoding-20261005/before-4/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/before-4/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/before-4/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-4/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/before-4/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/before-4/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -7213,6 +7247,7 @@ q-kop-directive-encoding-20261005/before-4/intrinsic-opcodes.tsv,0,json,columns[
 q-kop-directive-encoding-20261005/before-4/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 q-kop-directive-encoding-20261005/before-4/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/before-4/intrinsic-opcodes.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/before-4/intrinsic-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/before-4/intrinsic-opcodes.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/before-4/intrinsic-opcodes.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/before-4/intrinsic-opcodes.tsv,0,json,outcomes.length,0
@@ -7242,6 +7277,7 @@ q-kop-directive-encoding-20261005/after-4/opcode-manifest.tsv,0,json,columns[9],
 q-kop-directive-encoding-20261005/after-4/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-directive-encoding-20261005/after-4/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/after-4/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/after-4/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/after-4/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/after-4/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/after-4/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -7579,6 +7615,7 @@ q-kop-directive-encoding-20261005/after-4/intrinsic-opcodes.tsv,0,json,columns[6
 q-kop-directive-encoding-20261005/after-4/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 q-kop-directive-encoding-20261005/after-4/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/after-4/intrinsic-opcodes.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/after-4/intrinsic-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/after-4/intrinsic-opcodes.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/after-4/intrinsic-opcodes.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/after-4/intrinsic-opcodes.tsv,0,json,outcomes.length,0
@@ -7603,6 +7640,7 @@ q-kop-directive-encoding-20261005/after-2/opcode-manifest.tsv,0,json,columns[9],
 q-kop-directive-encoding-20261005/after-2/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-directive-encoding-20261005/after-2/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/after-2/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/after-2/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/after-2/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/after-2/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/after-2/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -7940,6 +7978,7 @@ q-kop-directive-encoding-20261005/after-2/intrinsic-opcodes.tsv,0,json,columns[6
 q-kop-directive-encoding-20261005/after-2/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 q-kop-directive-encoding-20261005/after-2/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/after-2/intrinsic-opcodes.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/after-2/intrinsic-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/after-2/intrinsic-opcodes.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/after-2/intrinsic-opcodes.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/after-2/intrinsic-opcodes.tsv,0,json,outcomes.length,0
@@ -7964,6 +8003,7 @@ q-kop-directive-encoding-20261005/after-7/opcode-manifest.tsv,0,json,columns[9],
 q-kop-directive-encoding-20261005/after-7/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-directive-encoding-20261005/after-7/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/after-7/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/after-7/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/after-7/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/after-7/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/after-7/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -8301,6 +8341,7 @@ q-kop-directive-encoding-20261005/after-7/intrinsic-opcodes.tsv,0,json,columns[6
 q-kop-directive-encoding-20261005/after-7/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 q-kop-directive-encoding-20261005/after-7/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/after-7/intrinsic-opcodes.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/after-7/intrinsic-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/after-7/intrinsic-opcodes.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/after-7/intrinsic-opcodes.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/after-7/intrinsic-opcodes.tsv,0,json,outcomes.length,0
@@ -8325,6 +8366,7 @@ q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,columns[9],
 q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -8406,43 +8448,3 @@ q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[
 q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[4][8],void(unsigned long*)
 q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[4][9],same_verified_irq_token_and_initial_IF_enabled
 q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[4][10],true
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5].length,11
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][0],MOV64rc
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][1],MOV64rc
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][2],"mov %cr3, %rax"
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][3],0f20d8
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][4],0f20d8
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][5],typed_effect
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][6],3bd85dc6c766312b03e3b3a51252311e88c44f78c9ef312efcdae5d02b9eccd2
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][7],bpf_ebpfos_kop_read_cr3
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][8],u64()
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][9],bind_recipe_abi
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][10],true
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6].length,11
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][0],READ_CR0
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][1],MOV64rc
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][2],"mov %cr0, %rax"
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][3],0f20c0
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][4],0f20c0
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][5],typed_effect
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][6],24d38824cac96139cf85a17251f6a766b6dc6c97c5487b3c52ba9a8abf3cfc46
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][7],bpf_ebpfos_kop_read_cr0
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][8],u64()
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][9],bind_recipe_abi
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][10],true
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7].length,11
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][0],READ_CR2
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][1],MOV64rc
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][2],"mov %cr2, %rax"
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][3],0f20d0
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][4],0f20d0
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][5],typed_effect
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][6],6722e35033eb959791c7df422c86ece760bdb7d79fba7a1008fe632da622ce87
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][7],bpf_ebpfos_kop_read_cr2
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][8],u64()
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][9],bind_recipe_abi
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][10],true
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[8].length,11
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[8][0],READ_CR4
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[8][1],MOV64rc
-q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[8][2],"mov %cr4, %rax"

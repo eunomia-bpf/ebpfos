@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+p-unified-loops-20261005/fixed/18220-5.log.gz,15577,observation,text,indirect_target	__SCT__x86_pmu_add	error	native_import
+p-unified-loops-20261005/fixed/18220-5.log.gz,15700,observation,text,indirect_target	__SCT__x86_pmu_add	hw_failure_emergency_action_func	native_import
+p-unified-loops-20261005/fixed/18220-5.log.gz,15715,observation,text,indirect_target	__SCT__x86_pmu_add	iget_failed	native_import
+p-unified-loops-20261005/fixed/18220-5.log.gz,16948,observation,text,indirect_target	__SCT__x86_pmu_del	error	native_import
 p-unified-loops-20261005/fixed/18220-5.log.gz,17071,observation,text,indirect_target	__SCT__x86_pmu_del	hw_failure_emergency_action_func	native_import
 p-unified-loops-20261005/fixed/18220-5.log.gz,17086,observation,text,indirect_target	__SCT__x86_pmu_del	iget_failed	native_import
 p-unified-loops-20261005/fixed/18220-5.log.gz,18319,observation,text,indirect_target	__SCT__x86_pmu_disable	error	native_import
@@ -6431,6 +6435,3 @@ p-unified-loops-20261005/fixed/13656-5.log.gz,2161,observation,text,indirect_tar
 p-unified-loops-20261005/fixed/13656-5.log.gz,2162,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_get_object_info	native_import
 p-unified-loops-20261005/fixed/13656-5.log.gz,2163,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_get_parent	native_import
 p-unified-loops-20261005/fixed/13656-5.log.gz,2164,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_get_possible_resources	native_import
-p-unified-loops-20261005/fixed/13656-5.log.gz,2165,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_get_resource_memory	native_import
-p-unified-loops-20261005/fixed/13656-5.log.gz,2166,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_get_type	native_import
-p-unified-loops-20261005/fixed/13656-5.log.gz,2167,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_hot_trip_temp	native_import

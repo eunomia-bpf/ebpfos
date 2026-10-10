@@ -363,6 +363,7 @@ p-caller-residue-20261005/affected/build.tsv,0,json,columns[4],entry
 p-caller-residue-20261005/affected/build.tsv,0,json,columns[5],object
 p-caller-residue-20261005/affected/build.tsv,0,json,malformed_rows,0
 p-caller-residue-20261005/affected/build.tsv,0,json,header_recognized,true
+p-caller-residue-20261005/affected/build.tsv,0,json,preface.length,0
 p-caller-residue-20261005/affected/build.tsv,0,json,schema_known,true
 p-caller-residue-20261005/affected/build.tsv,0,json,schema_source,named header
 p-caller-residue-20261005/affected/build.tsv,0,json,counts.stage.entry,13
@@ -761,6 +762,7 @@ p-caller-residue-20261005/affected/koperation-data/btf-bindings.tsv,0,json,colum
 p-caller-residue-20261005/affected/koperation-data/btf-bindings.tsv,0,json,columns[6],abi
 p-caller-residue-20261005/affected/koperation-data/btf-bindings.tsv,0,json,malformed_rows,0
 p-caller-residue-20261005/affected/koperation-data/btf-bindings.tsv,0,json,header_recognized,true
+p-caller-residue-20261005/affected/koperation-data/btf-bindings.tsv,0,json,preface.length,0
 p-caller-residue-20261005/affected/koperation-data/btf-bindings.tsv,0,json,schema_known,true
 p-caller-residue-20261005/affected/koperation-data/btf-bindings.tsv,0,json,schema_source,named header
 p-caller-residue-20261005/affected/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -948,6 +950,7 @@ p-caller-residue-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,
 p-caller-residue-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,columns[1],descriptor
 p-caller-residue-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,malformed_rows,0
 p-caller-residue-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,header_recognized,true
+p-caller-residue-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,preface.length,0
 p-caller-residue-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,schema_known,true
 p-caller-residue-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,schema_source,named header
 p-caller-residue-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,outcomes.length,0
@@ -991,6 +994,7 @@ p-caller-residue-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,
 p-caller-residue-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 p-caller-residue-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 p-caller-residue-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,header_recognized,true
+p-caller-residue-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,preface.length,0
 p-caller-residue-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,schema_known,true
 p-caller-residue-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,schema_source,named header
 p-caller-residue-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4660
@@ -7764,6 +7768,3 @@ p-caller-residue-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,
 p-caller-residue-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3382].lowering_status,not_lowered
 p-caller-residue-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3383].function,bprm_execve
 p-caller-residue-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3383].lowering_status,not_lowered
-p-caller-residue-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3384].function,bprm_execve
-p-caller-residue-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3384].lowering_status,not_lowered
-p-caller-residue-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3385].function,count

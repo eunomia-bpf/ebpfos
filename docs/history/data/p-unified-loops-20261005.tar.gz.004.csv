@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-unified-loops-20261005/14099-5.log.gz,62626,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	compare_xstate_offsets	native_import
 p-unified-loops-20261005/14099-5.log.gz,62627,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	compat_vma_mmap	native_import
 p-unified-loops-20261005/14099-5.log.gz,62628,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	component_add	native_import
 p-unified-loops-20261005/14099-5.log.gz,62629,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	component_bind_all	native_import
@@ -6541,4 +6542,3 @@ p-unified-loops-20261005/13026-5.log.gz,2231,observation,text,indirect_target	__
 p-unified-loops-20261005/13026-5.log.gz,2232,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	bpf_strcspn	native_import
 p-unified-loops-20261005/13026-5.log.gz,2233,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	bpf_strspn	native_import
 p-unified-loops-20261005/13026-5.log.gz,2234,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	bpf_strstr	native_import
-p-unified-loops-20261005/13026-5.log.gz,2235,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	bpf_struct_ops_map_link_fill_link_info	native_import

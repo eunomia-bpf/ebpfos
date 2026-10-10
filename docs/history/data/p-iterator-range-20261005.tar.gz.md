@@ -22,11 +22,11 @@ Observed results (source statements, including failed attempts):
 - `p-iterator-range-20261005/aborted-6dff/affected/11177-5.log`: indirect_target	folio_batch_move_lru	__bpf_trace_bpf_xdp_link_attach_failed	native_import
 - `p-iterator-range-20261005/aborted-6dff/affected/11177-5.log`: indirect_target	folio_batch_move_lru	__probestub_bpf_xdp_link_attach_failed	native_import
 - `p-iterator-range-20261005/aborted-6dff/affected/11177-5.log`: indirect_target	folio_batch_move_lru	__probestub_x86_fpu_xstate_check_failed	native_import
-- `p-iterator-range-20261005/stock/stock-loads.tsv`: outcomes[760].failure=other_verifier_or_interleaved
+- `p-iterator-range-20261005/stock/stock-loads.tsv`: counts.diagnostic_kind.libbpf_load=7
 - `p-iterator-range-20261005.tar.gz:artifact-counts`: regular_files=7809
 - `p-iterator-range-20261005.tar.gz:artifact-counts`: member_bytes=15144593
 
-The extract contains 62,436 observation/field/table rows from 1868 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -36,7 +36,11 @@ Identical selected lines within one log are stored once with occurrence count an
 
 Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
+Key-data format revision: 2.
+
 Reader inspection version: 9.
+
+Table format revision: 2.
 
 Extraction limitations; raw is retained for further review:
 
@@ -47,4 +51,4 @@ Extraction limitations; raw is retained for further review:
 
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
-CSV extracts: [p-iterator-range-20261005.tar.gz.001.csv](p-iterator-range-20261005.tar.gz.001.csv), [p-iterator-range-20261005.tar.gz.002.csv](p-iterator-range-20261005.tar.gz.002.csv), [p-iterator-range-20261005.tar.gz.003.csv](p-iterator-range-20261005.tar.gz.003.csv), [p-iterator-range-20261005.tar.gz.004.csv](p-iterator-range-20261005.tar.gz.004.csv), [p-iterator-range-20261005.tar.gz.005.csv](p-iterator-range-20261005.tar.gz.005.csv), [p-iterator-range-20261005.tar.gz.006.csv](p-iterator-range-20261005.tar.gz.006.csv), [p-iterator-range-20261005.tar.gz.007.csv](p-iterator-range-20261005.tar.gz.007.csv), [p-iterator-range-20261005.tar.gz.008.csv](p-iterator-range-20261005.tar.gz.008.csv).
+CSV extracts: [p-iterator-range-20261005.tar.gz.001.csv](p-iterator-range-20261005.tar.gz.001.csv), [p-iterator-range-20261005.tar.gz.002.csv](p-iterator-range-20261005.tar.gz.002.csv), [p-iterator-range-20261005.tar.gz.003.csv](p-iterator-range-20261005.tar.gz.003.csv), [p-iterator-range-20261005.tar.gz.004.csv](p-iterator-range-20261005.tar.gz.004.csv), [p-iterator-range-20261005.tar.gz.005.csv](p-iterator-range-20261005.tar.gz.005.csv).

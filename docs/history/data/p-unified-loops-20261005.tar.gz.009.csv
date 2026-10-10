@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+p-unified-loops-20261005/fixed/1375-5.log.gz,7616,observation,text,indirect_target	__SCT__tp_func_initcall_level	thermal_acpi_passive_trip_temp	native_import
+p-unified-loops-20261005/fixed/1375-5.log.gz,7724,observation,text,indirect_target	__SCT__tp_func_initcall_start	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
 p-unified-loops-20261005/fixed/1375-5.log.gz,7786,observation,text,indirect_target	__SCT__tp_func_initcall_start	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
 p-unified-loops-20261005/fixed/1375-5.log.gz,7808,observation,text,indirect_target	__SCT__tp_func_initcall_start	__traceiter_bpf_xdp_link_attach_failed	native_import
 p-unified-loops-20261005/fixed/1375-5.log.gz,7870,observation,text,indirect_target	__SCT__tp_func_initcall_start	__traceiter_x86_fpu_xstate_check_failed	native_import
@@ -6183,5 +6185,3 @@ p-unified-loops-20261005/fixed/13273-5.log.gz,3088,observation,text,indirect_tar
 p-unified-loops-20261005/fixed/13273-5.log.gz,3089,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_ds_load1_begin_op	native_import
 p-unified-loops-20261005/fixed/13273-5.log.gz,3090,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_ds_load2_begin_op	native_import
 p-unified-loops-20261005/fixed/13273-5.log.gz,3091,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_fan_speed_cmp	native_import
-p-unified-loops-20261005/fixed/13273-5.log.gz,3092,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_fwnode_graph_parse_endpoint	native_import
-p-unified-loops-20261005/fixed/13273-5.log.gz,3093,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_ged_request_interrupt	native_import

@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+p-unified-loops-20261005/fixed/13065-5.log.gz,2483,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	kernfs_fop_open	native_import
+p-unified-loops-20261005/fixed/13065-5.log.gz,2484,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	kernfs_fop_poll	native_import
 p-unified-loops-20261005/fixed/13065-5.log.gz,2485,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	kernfs_fop_readdir	native_import
 p-unified-loops-20261005/fixed/13065-5.log.gz,2486,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	kernfs_fop_release	native_import
 p-unified-loops-20261005/fixed/13065-5.log.gz,2487,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	kernfs_iop_rmdir	native_import
@@ -6397,6 +6399,3 @@ p-unified-loops-20261005/fixed/13570-entry.json,0,json,mnt_add_to_ns.entry,ebpfo
 p-unified-loops-20261005/fixed/13570-entry.json,0,json,mnt_add_to_ns.entry_calling_convention,0
 p-unified-loops-20261005/fixed/13570-entry.json,0,json,mnt_add_to_ns.result,void
 p-unified-loops-20261005/fixed/13570-entry.json,0,json,mnt_add_to_ns.source_calling_convention,8
-p-unified-loops-20261005/fixed/13504-entry.json,0,json,expand_files.arguments.length,2
-p-unified-loops-20261005/fixed/13504-entry.json,0,json,expand_files.arguments[0],ptr
-p-unified-loops-20261005/fixed/13504-entry.json,0,json,expand_files.arguments[1],i32

@@ -14,6 +14,7 @@ q-kop-cxx-20261005/data/opcode-manifest.tsv,0,json,columns[9],source_requirement
 q-kop-cxx-20261005/data/opcode-manifest.tsv,0,json,columns[10],host_guard
 q-kop-cxx-20261005/data/opcode-manifest.tsv,0,json,malformed_rows,0
 q-kop-cxx-20261005/data/opcode-manifest.tsv,0,json,header_recognized,true
+q-kop-cxx-20261005/data/opcode-manifest.tsv,0,json,preface.length,0
 q-kop-cxx-20261005/data/opcode-manifest.tsv,0,json,schema_known,true
 q-kop-cxx-20261005/data/opcode-manifest.tsv,0,json,schema_source,named header
 q-kop-cxx-20261005/data/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -352,6 +353,7 @@ q-kop-cxx-20261005/data/candidate-opcodes.tsv,0,json,columns[7],column_8
 q-kop-cxx-20261005/data/candidate-opcodes.tsv,0,json,columns[8],column_9
 q-kop-cxx-20261005/data/candidate-opcodes.tsv,0,json,malformed_rows,0
 q-kop-cxx-20261005/data/candidate-opcodes.tsv,0,json,header_recognized,false
+q-kop-cxx-20261005/data/candidate-opcodes.tsv,0,json,preface.length,0
 q-kop-cxx-20261005/data/candidate-opcodes.tsv,0,json,schema_known,false
 q-kop-cxx-20261005/data/candidate-opcodes.tsv,0,json,schema_source,unknown
 q-kop-cxx-20261005/data/candidate-opcodes.tsv,0,json,outcomes.length,0

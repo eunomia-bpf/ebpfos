@@ -1,4 +1,30 @@
 member,line_in_preview,record,key,value
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1747].lowering_status,not_lowered
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1748].function,trace_event_raw_event_pstate_sample
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1748].lowering_status,not_lowered
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1749].function,perf_trace_pstate_sample
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1749].lowering_status,not_lowered
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1750].function,perf_trace_pstate_sample
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1750].lowering_status,not_lowered
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1751].function,trace_event_raw_event_pm_qos_update
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1751].lowering_status,not_lowered
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1752].function,trace_event_raw_event_pm_qos_update
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1752].lowering_status,not_lowered
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1753].function,perf_trace_pm_qos_update
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1753].lowering_status,not_lowered
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1754].function,perf_trace_pm_qos_update
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1754].lowering_status,not_lowered
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1755].function,trace_event_raw_event_guest_halt_poll_ns
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1755].lowering_status,not_lowered
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1756].function,trace_event_raw_event_guest_halt_poll_ns
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1756].lowering_status,not_lowered
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1757].function,perf_trace_guest_halt_poll_ns
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1757].lowering_status,not_lowered
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1758].function,perf_trace_guest_halt_poll_ns
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1758].lowering_status,not_lowered
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1759].function,trace_event_raw_event_dev_pm_qos_request
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1759].lowering_status,not_lowered
+q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1760].function,trace_event_raw_event_dev_pm_qos_request
 q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1760].lowering_status,not_lowered
 q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1761].function,perf_trace_dev_pm_qos_request
 q-kop-explicit-reloc-20261005/before-data/intrinsic-opcodes.tsv,0,json,outcomes[1761].lowering_status,not_lowered
@@ -5808,6 +5834,7 @@ q-kop-explicit-reloc-20261005/before-data/btf-bindings.tsv,0,json,columns[5],ser
 q-kop-explicit-reloc-20261005/before-data/btf-bindings.tsv,0,json,columns[6],abi
 q-kop-explicit-reloc-20261005/before-data/btf-bindings.tsv,0,json,malformed_rows,0
 q-kop-explicit-reloc-20261005/before-data/btf-bindings.tsv,0,json,header_recognized,true
+q-kop-explicit-reloc-20261005/before-data/btf-bindings.tsv,0,json,preface.length,0
 q-kop-explicit-reloc-20261005/before-data/btf-bindings.tsv,0,json,schema_known,true
 q-kop-explicit-reloc-20261005/before-data/btf-bindings.tsv,0,json,schema_source,named header
 q-kop-explicit-reloc-20261005/before-data/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -5995,6 +6022,7 @@ q-kop-explicit-reloc-20261005/before-data/core-btf-bindings.tsv,0,json,columns[0
 q-kop-explicit-reloc-20261005/before-data/core-btf-bindings.tsv,0,json,columns[1],descriptor
 q-kop-explicit-reloc-20261005/before-data/core-btf-bindings.tsv,0,json,malformed_rows,0
 q-kop-explicit-reloc-20261005/before-data/core-btf-bindings.tsv,0,json,header_recognized,true
+q-kop-explicit-reloc-20261005/before-data/core-btf-bindings.tsv,0,json,preface.length,0
 q-kop-explicit-reloc-20261005/before-data/core-btf-bindings.tsv,0,json,schema_known,true
 q-kop-explicit-reloc-20261005/before-data/core-btf-bindings.tsv,0,json,schema_source,named header
 q-kop-explicit-reloc-20261005/before-data/core-btf-bindings.tsv,0,json,outcomes.length,0

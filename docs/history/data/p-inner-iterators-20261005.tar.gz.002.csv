@@ -1818,6 +1818,7 @@ p-inner-iterators-20261005/affected/build.tsv,0,json,columns[4],entry
 p-inner-iterators-20261005/affected/build.tsv,0,json,columns[5],object
 p-inner-iterators-20261005/affected/build.tsv,0,json,malformed_rows,0
 p-inner-iterators-20261005/affected/build.tsv,0,json,header_recognized,true
+p-inner-iterators-20261005/affected/build.tsv,0,json,preface.length,0
 p-inner-iterators-20261005/affected/build.tsv,0,json,schema_known,true
 p-inner-iterators-20261005/affected/build.tsv,0,json,schema_source,named header
 p-inner-iterators-20261005/affected/build.tsv,0,json,counts.stage.built,52
@@ -2833,6 +2834,7 @@ p-inner-iterators-20261005/affected.tsv,0,json,columns[2],column_3
 p-inner-iterators-20261005/affected.tsv,0,json,columns[3],column_4
 p-inner-iterators-20261005/affected.tsv,0,json,malformed_rows,0
 p-inner-iterators-20261005/affected.tsv,0,json,header_recognized,false
+p-inner-iterators-20261005/affected.tsv,0,json,preface.length,0
 p-inner-iterators-20261005/affected.tsv,0,json,schema_known,false
 p-inner-iterators-20261005/affected.tsv,0,json,schema_source,unknown
 p-inner-iterators-20261005/affected.tsv,0,json,outcomes.length,0
@@ -3257,6 +3259,7 @@ p-inner-iterators-20261005/before-build.tsv,0,json,columns[4],entry
 p-inner-iterators-20261005/before-build.tsv,0,json,columns[5],object
 p-inner-iterators-20261005/before-build.tsv,0,json,malformed_rows,0
 p-inner-iterators-20261005/before-build.tsv,0,json,header_recognized,true
+p-inner-iterators-20261005/before-build.tsv,0,json,preface.length,0
 p-inner-iterators-20261005/before-build.tsv,0,json,schema_known,true
 p-inner-iterators-20261005/before-build.tsv,0,json,schema_source,named header
 p-inner-iterators-20261005/before-build.tsv,0,json,counts.stage.built,791
@@ -3343,6 +3346,85 @@ p-inner-iterators-20261005/before-build.tsv,0,json,"counts.reason.error: <unknow
 p-inner-iterators-20261005/before-build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x59d67273b170: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 p-inner-iterators-20261005/before-build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x63d6878b0580: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.length,1062
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.,791
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.native_argument_count,18
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.unavailable_native_import,12
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,50
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x000061b7b93cbd95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-array-route/unified/units/units/11177.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.[long values],47
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x600dd8ad3a50: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x584acff4cb10: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,29
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158858397,1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x0000621b947ead95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150934800,1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x0000653c3b146d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x55a4b9aceb60: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5a9e4ea1b610: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5089020,14
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.variadic_native_entry,1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-array-route/unified/units/units/3563.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x0000649d0d5aad95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x0000610fa9382d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1746616,1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537",1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: publish_entry_context_result_abi,4
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,3
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x00005ac0deae4d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x000058d0056c7d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x60a2e1ba84b0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158883489,1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x5bb9344946e0: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x00005619ec8b3d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2149273749,1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x00005bc8e65afd95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158939125,1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5861942,1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x00005d43153e6d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5b310f8d8b60: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x56b05cbf6a50: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x00005f60c051cd95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x00005a1b801f1d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x612d23785470: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x5cf1f34536a0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-array-route/unified/units/units/11185.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x5d1470b8a200: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x5e99b4829cf0: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x00005996cc927d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x00005d2195c10d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: kernel-src/kernel/printk/printk.c:2237:4: in function printk_sprint.step void (ptr): A call to built-in function 'memmove' is not supported.,1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x00005c67da0b2d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3376852,1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149592721,1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158924297,1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151017354,1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x5ce7753a8bb0: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x557ab752f600: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x000060b35f8add95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149121590,1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x00005e1a3ef3cd95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x000063ba3f5e2d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149604675,1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2386096,1
+p-inner-iterators-20261005/before-build.tsv,0,json,outcomes.counts.reason.#13 0x00005879bd78ad95 _start (/usr/lib/llvm-18/bin/llc+0x10d95),1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x59d67273b170: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+p-inner-iterators-20261005/before-build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x63d6878b0580: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 p-inner-iterators-20261005/before-build.tsv,0,json,small_rows.length,0
 p-inner-iterators-20261005/before-compiler-config.json,0,json,native_var_plugin,/workspaces/repository/.build/r-array-route/compiler/native_var_debug.so
 p-inner-iterators-20261005/before-compiler-config.json,0,json,native_identity_tool,/workspaces/repository/.build/r-array-route/compiler/native-identity
@@ -3444,6 +3526,7 @@ p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,columns[3],detail
 p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,columns[4],compiler_emitted
 p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,malformed_rows,0
 p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,header_recognized,true
+p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,preface.length,0
 p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,schema_known,true
 p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,schema_source,named header
 p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,counts.first_failure_stage.load,768
@@ -7661,135 +7744,3 @@ p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1026].fi
 p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1026].compiler_emitted,1
 p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1027].function,vma_interval_tree_augment_rotate
 p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1027].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1027].first_failure,typed_container_offset
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1027].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1028].function,vma_interval_tree_insert
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1028].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1028].first_failure,typed_container_offset
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1028].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1029].function,vma_interval_tree_insert_after
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1029].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1029].first_failure,typed_container_offset
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1029].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1030].function,vma_interval_tree_remove
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1030].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1030].first_failure,bounds_or_loop
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1030].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1031].function,vma_link
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1031].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1031].first_failure,native_kfunc_permission
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1031].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1032].function,vma_link_file
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1032].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1032].first_failure,native_kfunc_permission
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1032].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1033].function,vma_merge_new_range
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1033].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1033].first_failure,instruction_at_verifier_log_end
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1033].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1034].function,vma_modify
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1034].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1034].first_failure,instruction_at_verifier_log_end
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1034].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1035].function,vma_modify_flags
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1035].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1035].first_failure,native_kfunc_permission
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1035].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1036].function,vma_prepare
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1036].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1036].first_failure,native_kfunc_permission
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1036].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1037].function,vma_set_page_prot
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1037].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1037].first_failure,native_kfunc_permission
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1037].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1038].function,vma_shrink
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1038].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1038].first_failure,instruction_at_verifier_log_end
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1038].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1039].function,vma_wants_writenotify
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1039].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1039].first_failure,native_kfunc_permission
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1039].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1040].function,vms_complete_munmap_vmas
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1040].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1040].first_failure,scalar_dereference
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1040].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1041].function,vms_gather_munmap_vmas
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1041].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1041].first_failure,native_kfunc_permission
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1041].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1042].function,vprintk_emit
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1042].first_failure_stage,codegen
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1042].first_failure,<inline asm>:1:2: error: invalid register/token name
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1042].compiler_emitted,0
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1043].function,vprintk_store
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1043].first_failure_stage,codegen
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1043].first_failure,"LLVM ERROR: Cannot select: 0x5f227279d130: ch = vacopy 0x5f227279d4b0, FrameIndex:i64<0>, 0x5f227279b190, SrcValue:ch<0x5f2271fdb3c0>, SrcValue:ch<0x5f2271fdde80>, kernel-src/kernel/printk/printk.c:2306:2"
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1043].compiler_emitted,0
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1044].function,vruntime_eligible
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1044].first_failure_stage,
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1044].first_failure,
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1044].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1045].function,wait_consider_task
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1045].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1045].first_failure,instruction_at_verifier_log_end
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1045].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1046].function,wait_for_space
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1046].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1046].first_failure,scalar_dereference
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1046].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1047].function,wake_up_new_task
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1047].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1047].first_failure,native_kfunc_permission
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1047].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1048].function,wakeup_preempt
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1048].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1048].first_failure,native_kfunc_permission
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1048].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1049].function,wakeup_preempt_fair
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1049].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1049].first_failure,instruction_at_verifier_log_end
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1049].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1050].function,wakeup_preempt_idle
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1050].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1050].first_failure,native_kfunc_permission
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1050].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1051].function,watchdog_check_skew
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1051].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1051].first_failure,native_kfunc_permission
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1051].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1052].function,watchdog_check_skew_remote
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1052].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1052].first_failure,btf_argument_type_incomplete
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1052].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1053].function,woken_wake_function
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1053].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1053].first_failure,btf_argument_type_incomplete
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1053].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1054].function,worker_enter_idle
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1054].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1054].first_failure,instruction_at_verifier_log_end
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1054].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1055].function,workingset_activation
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1055].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1055].first_failure,instruction_at_verifier_log_end
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1055].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1056].function,would_dump
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1056].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1056].first_failure,native_kfunc_permission
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1056].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1057].function,wq_worker_running
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1057].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1057].first_failure,scalar_dereference
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1057].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1058].function,wq_worker_sleeping
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1058].first_failure_stage,load
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1058].first_failure,scalar_dereference
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1058].compiler_emitted,1
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1059].function,x64_setup_rt_frame
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1059].first_failure_stage,codegen
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1059].first_failure,<inline asm>:1:2: error: invalid register/token name
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1059].compiler_emitted,0
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1060].function,xattr_resolve_name
-p-inner-iterators-20261005/before-composed-outcomes.tsv,0,json,outcomes[1060].first_failure_stage,load

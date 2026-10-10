@@ -1,4 +1,44 @@
 member,line_in_preview,record,key,value
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5].length,11
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][0],MOV64rc
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][1],MOV64rc
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][2],"mov %cr3, %rax"
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][3],0f20d8
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][4],0f20d8
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][5],typed_effect
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][6],3bd85dc6c766312b03e3b3a51252311e88c44f78c9ef312efcdae5d02b9eccd2
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][7],bpf_ebpfos_kop_read_cr3
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][8],u64()
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][9],bind_recipe_abi
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[5][10],true
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6].length,11
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][0],READ_CR0
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][1],MOV64rc
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][2],"mov %cr0, %rax"
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][3],0f20c0
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][4],0f20c0
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][5],typed_effect
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][6],24d38824cac96139cf85a17251f6a766b6dc6c97c5487b3c52ba9a8abf3cfc46
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][7],bpf_ebpfos_kop_read_cr0
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][8],u64()
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][9],bind_recipe_abi
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[6][10],true
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7].length,11
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][0],READ_CR2
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][1],MOV64rc
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][2],"mov %cr2, %rax"
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][3],0f20d0
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][4],0f20d0
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][5],typed_effect
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][6],6722e35033eb959791c7df422c86ece760bdb7d79fba7a1008fe632da622ce87
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][7],bpf_ebpfos_kop_read_cr2
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][8],u64()
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][9],bind_recipe_abi
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[7][10],true
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[8].length,11
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[8][0],READ_CR4
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[8][1],MOV64rc
+q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[8][2],"mov %cr4, %rax"
 q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[8][3],0f20e0
 q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[8][4],0f20e0
 q-kop-directive-encoding-20261005/after-5/opcode-manifest.tsv,0,json,small_rows[8][5],typed_effect
@@ -215,6 +255,7 @@ q-kop-directive-encoding-20261005/after-5/intrinsic-opcodes.tsv,0,json,columns[6
 q-kop-directive-encoding-20261005/after-5/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 q-kop-directive-encoding-20261005/after-5/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 q-kop-directive-encoding-20261005/after-5/intrinsic-opcodes.tsv,0,json,header_recognized,true
+q-kop-directive-encoding-20261005/after-5/intrinsic-opcodes.tsv,0,json,preface.length,0
 q-kop-directive-encoding-20261005/after-5/intrinsic-opcodes.tsv,0,json,schema_known,true
 q-kop-directive-encoding-20261005/after-5/intrinsic-opcodes.tsv,0,json,schema_source,named header
 q-kop-directive-encoding-20261005/after-5/intrinsic-opcodes.tsv,0,json,outcomes.length,0

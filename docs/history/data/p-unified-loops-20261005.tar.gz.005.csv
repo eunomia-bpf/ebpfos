@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-unified-loops-20261005/13026-5.log.gz,2235,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	bpf_struct_ops_map_link_fill_link_info	native_import
 p-unified-loops-20261005/13026-5.log.gz,2236,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	bpf_struct_ops_map_link_poll	native_import
 p-unified-loops-20261005/13026-5.log.gz,2237,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	bpf_token_release	native_import
 p-unified-loops-20261005/13026-5.log.gz,2238,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	bpf_tracing_link_fill_link_info	native_import
@@ -2903,6 +2904,7 @@ p-unified-loops-20261005/outcomes.tsv,0,json,columns[2],first_failure
 p-unified-loops-20261005/outcomes.tsv,0,json,columns[3],detail
 p-unified-loops-20261005/outcomes.tsv,0,json,malformed_rows,0
 p-unified-loops-20261005/outcomes.tsv,0,json,header_recognized,true
+p-unified-loops-20261005/outcomes.tsv,0,json,preface.length,0
 p-unified-loops-20261005/outcomes.tsv,0,json,schema_known,true
 p-unified-loops-20261005/outcomes.tsv,0,json,schema_source,named header
 p-unified-loops-20261005/outcomes.tsv,0,json,counts.first_failure_stage.,776
@@ -7674,5 +7676,3 @@ p-unified-loops-20261005/14217-5.log.gz,2735,observation,text,indirect_target	__
 p-unified-loops-20261005/14217-5.log.gz,2736,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_traces_open	native_import
 p-unified-loops-20261005/14217-5.log.gz,2737,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_tty_driver	native_import
 p-unified-loops-20261005/14217-5.log.gz,2738,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_vfsmnt	native_import
-p-unified-loops-20261005/14217-5.log.gz,2739,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_vfsstat	native_import
-p-unified-loops-20261005/14217-5.log.gz,2740,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	simple_attr_release	native_import

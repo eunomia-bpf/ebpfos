@@ -856,6 +856,7 @@ p-instruction-20261005/affected/build.tsv,0,json,columns[4],entry
 p-instruction-20261005/affected/build.tsv,0,json,columns[5],object
 p-instruction-20261005/affected/build.tsv,0,json,malformed_rows,0
 p-instruction-20261005/affected/build.tsv,0,json,header_recognized,true
+p-instruction-20261005/affected/build.tsv,0,json,preface.length,0
 p-instruction-20261005/affected/build.tsv,0,json,schema_known,true
 p-instruction-20261005/affected/build.tsv,0,json,schema_source,named header
 p-instruction-20261005/affected/build.tsv,0,json,counts.stage.built,13
@@ -1180,6 +1181,7 @@ p-instruction-20261005/affected/koperation-data/btf-bindings.tsv,0,json,columns[
 p-instruction-20261005/affected/koperation-data/btf-bindings.tsv,0,json,columns[6],abi
 p-instruction-20261005/affected/koperation-data/btf-bindings.tsv,0,json,malformed_rows,0
 p-instruction-20261005/affected/koperation-data/btf-bindings.tsv,0,json,header_recognized,true
+p-instruction-20261005/affected/koperation-data/btf-bindings.tsv,0,json,preface.length,0
 p-instruction-20261005/affected/koperation-data/btf-bindings.tsv,0,json,schema_known,true
 p-instruction-20261005/affected/koperation-data/btf-bindings.tsv,0,json,schema_source,named header
 p-instruction-20261005/affected/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -1367,6 +1369,7 @@ p-instruction-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,col
 p-instruction-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,columns[1],descriptor
 p-instruction-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,malformed_rows,0
 p-instruction-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,header_recognized,true
+p-instruction-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,preface.length,0
 p-instruction-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,schema_known,true
 p-instruction-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,schema_source,named header
 p-instruction-20261005/affected/koperation-data/core-btf-bindings.tsv,0,json,outcomes.length,0
@@ -1410,6 +1413,7 @@ p-instruction-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,col
 p-instruction-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 p-instruction-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 p-instruction-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,header_recognized,true
+p-instruction-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,preface.length,0
 p-instruction-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,schema_known,true
 p-instruction-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,schema_source,named header
 p-instruction-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4660
@@ -7876,6 +7880,3 @@ p-instruction-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,out
 p-instruction-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3229].function,__purge_vmap_area_lazy
 p-instruction-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3229].lowering_status,not_lowered
 p-instruction-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3230].function,__purge_vmap_area_lazy
-p-instruction-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3230].lowering_status,not_lowered
-p-instruction-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3231].function,pfn_valid
-p-instruction-20261005/affected/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3231].lowering_status,not_lowered

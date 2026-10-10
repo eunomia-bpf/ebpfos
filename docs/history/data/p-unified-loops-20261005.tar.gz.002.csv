@@ -787,6 +787,7 @@ p-unified-loops-20261005/returnaddr-residue.tsv,0,json,columns[3],column_4
 p-unified-loops-20261005/returnaddr-residue.tsv,0,json,columns[4],column_5
 p-unified-loops-20261005/returnaddr-residue.tsv,0,json,malformed_rows,10
 p-unified-loops-20261005/returnaddr-residue.tsv,0,json,header_recognized,false
+p-unified-loops-20261005/returnaddr-residue.tsv,0,json,preface.length,0
 p-unified-loops-20261005/returnaddr-residue.tsv,0,json,schema_known,false
 p-unified-loops-20261005/returnaddr-residue.tsv,0,json,schema_source,unknown
 p-unified-loops-20261005/returnaddr-residue.tsv,0,json,outcomes.length,0
@@ -6607,4 +6608,3 @@ p-unified-loops-20261005/4628-5.log.gz,2300,observation,text,indirect_target	__S
 p-unified-loops-20261005/4628-5.log.gz,2301,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	device_match_acpi_handle	native_import
 p-unified-loops-20261005/4628-5.log.gz,2302,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	device_match_any	native_import
 p-unified-loops-20261005/4628-5.log.gz,2303,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	device_match_devt	native_import
-p-unified-loops-20261005/4628-5.log.gz,2304,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	device_match_fwnode	native_import

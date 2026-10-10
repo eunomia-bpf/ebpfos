@@ -1,4 +1,159 @@
 member,line_in_preview,record,key,value
+p-unified-loops-20261005/13656-5.log.gz,62672,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracefs_show_options	native_import
+p-unified-loops-20261005/13656-5.log.gz,62673,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracefs_syscall_rmdir	native_import
+p-unified-loops-20261005/13656-5.log.gz,62674,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	traceoff_trigger_print	native_import
+p-unified-loops-20261005/13656-5.log.gz,62675,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	traceon_trigger_print	native_import
+p-unified-loops-20261005/13656-5.log.gz,62676,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffer_meta_open	native_import
+p-unified-loops-20261005/13656-5.log.gz,62677,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffers_flush	native_import
+p-unified-loops-20261005/13656-5.log.gz,62678,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffers_mmap	native_import
+p-unified-loops-20261005/13656-5.log.gz,62679,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffers_open	native_import
+p-unified-loops-20261005/13656-5.log.gz,62680,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffers_poll	native_import
+p-unified-loops-20261005/13656-5.log.gz,62681,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffers_release	native_import
+p-unified-loops-20261005/13656-5.log.gz,62682,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_clock_open	native_import
+p-unified-loops-20261005/13656-5.log.gz,62683,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_clock_show	native_import
+p-unified-loops-20261005/13656-5.log.gz,62684,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_err_log_open	native_import
+p-unified-loops-20261005/13656-5.log.gz,62685,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_err_log_release	native_import
+p-unified-loops-20261005/13656-5.log.gz,62686,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_err_log_seq_show	native_import
+p-unified-loops-20261005/13656-5.log.gz,62687,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_free_buffer_release	native_import
+p-unified-loops-20261005/13656-5.log.gz,62688,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_last_boot_open	native_import
+p-unified-loops-20261005/13656-5.log.gz,62689,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_mark_open	native_import
+p-unified-loops-20261005/13656-5.log.gz,62690,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_mark_release	native_import
+p-unified-loops-20261005/13656-5.log.gz,62691,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open	native_import
+p-unified-loops-20261005/13656-5.log.gz,62692,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open_file_tr	native_import
+p-unified-loops-20261005/13656-5.log.gz,62693,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open_generic	native_import
+p-unified-loops-20261005/13656-5.log.gz,62694,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open_generic_tr	native_import
+p-unified-loops-20261005/13656-5.log.gz,62695,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open_options	native_import
+p-unified-loops-20261005/13656-5.log.gz,62696,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open_pipe	native_import
+p-unified-loops-20261005/13656-5.log.gz,62697,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_poll_pipe	native_import
+p-unified-loops-20261005/13656-5.log.gz,62698,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release	native_import
+p-unified-loops-20261005/13656-5.log.gz,62699,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_file_tr	native_import
+p-unified-loops-20261005/13656-5.log.gz,62700,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_generic_tr	native_import
+p-unified-loops-20261005/13656-5.log.gz,62701,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_options	native_import
+p-unified-loops-20261005/13656-5.log.gz,62702,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_pipe	native_import
+p-unified-loops-20261005/13656-5.log.gz,62703,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_saved_cmdlines_open	native_import
+p-unified-loops-20261005/13656-5.log.gz,62704,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_saved_tgids_open	native_import
+p-unified-loops-20261005/13656-5.log.gz,62705,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_seq_release	native_import
+p-unified-loops-20261005/13656-5.log.gz,62706,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_single_release_tr	native_import
+p-unified-loops-20261005/13656-5.log.gz,62707,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_stat_open	native_import
+p-unified-loops-20261005/13656-5.log.gz,62708,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_stat_release	native_import
+p-unified-loops-20261005/13656-5.log.gz,62709,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_time_stamp_mode_open	native_import
+p-unified-loops-20261005/13656-5.log.gz,62710,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_time_stamp_mode_show	native_import
+p-unified-loops-20261005/13656-5.log.gz,62711,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_trace_options_open	native_import
+p-unified-loops-20261005/13656-5.log.gz,62712,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_trace_options_show	native_import
+p-unified-loops-20261005/13656-5.log.gz,62713,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tramp_mremap	native_import
+p-unified-loops-20261005/13656-5.log.gz,62714,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	trigger_show	native_import
+p-unified-loops-20261005/13656-5.log.gz,62715,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_dev_name_to_number	native_import
+p-unified-loops-20261005/13656-5.log.gz,62716,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_do_resize	native_import
+p-unified-loops-20261005/13656-5.log.gz,62717,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_get_icount	native_import
+p-unified-loops-20261005/13656-5.log.gz,62718,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_ldiscs_seq_show	native_import
+p-unified-loops-20261005/13656-5.log.gz,62719,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_open	native_import
+p-unified-loops-20261005/13656-5.log.gz,62720,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_poll	native_import
+p-unified-loops-20261005/13656-5.log.gz,62721,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_release	native_import
+p-unified-loops-20261005/13656-5.log.gz,62722,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_set_termios	native_import
+p-unified-loops-20261005/13656-5.log.gz,62723,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_standard_install	native_import
+p-unified-loops-20261005/13656-5.log.gz,62724,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_add_one_port	native_import
+p-unified-loops-20261005/13656-5.log.gz,62725,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_get_icount	native_import
+p-unified-loops-20261005/13656-5.log.gz,62726,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_get_info_user	native_import
+p-unified-loops-20261005/13656-5.log.gz,62727,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_install	native_import
+p-unified-loops-20261005/13656-5.log.gz,62728,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_open	native_import
+p-unified-loops-20261005/13656-5.log.gz,62729,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_port_activate	native_import
+p-unified-loops-20261005/13656-5.log.gz,62730,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_proc_show	native_import
+p-unified-loops-20261005/13656-5.log.gz,62731,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_resume_port	native_import
+p-unified-loops-20261005/13656-5.log.gz,62732,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_set_info_user	native_import
+p-unified-loops-20261005/13656-5.log.gz,62733,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_suspend_port	native_import
+p-unified-loops-20261005/13656-5.log.gz,62734,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	umount_check	native_import
+p-unified-loops-20261005/13656-5.log.gz,62735,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	univ8250_console_setup	native_import
+p-unified-loops-20261005/13656-5.log.gz,62736,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uptime_proc_show	native_import
+p-unified-loops-20261005/13656-5.log.gz,62737,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uuid_parse	native_import
+p-unified-loops-20261005/13656-5.log.gz,62738,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vcs_open	native_import
+p-unified-loops-20261005/13656-5.log.gz,62739,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vcs_poll	native_import
+p-unified-loops-20261005/13656-5.log.gz,62740,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vcs_release	native_import
+p-unified-loops-20261005/13656-5.log.gz,62741,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vdso_mremap	native_import
+p-unified-loops-20261005/13656-5.log.gz,62742,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	version_proc_show	native_import
+p-unified-loops-20261005/13656-5.log.gz,62743,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vfs_dedupe_file_range	native_import
+p-unified-loops-20261005/13656-5.log.gz,62744,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vfs_fileattr_get	native_import
+p-unified-loops-20261005/13656-5.log.gz,62745,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vfs_get_fsid	native_import
+p-unified-loops-20261005/13656-5.log.gz,62746,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vfs_parse_fs_param	native_import
+p-unified-loops-20261005/13656-5.log.gz,62747,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vfs_parse_fs_param_source	native_import
+p-unified-loops-20261005/13656-5.log.gz,62748,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vfs_statfs	native_import
+p-unified-loops-20261005/13656-5.log.gz,62749,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vfs_utimes	native_import
+p-unified-loops-20261005/13656-5.log.gz,62750,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vmalloc_info_show	native_import
+p-unified-loops-20261005/13656-5.log.gz,62751,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vmstat_show	native_import
+p-unified-loops-20261005/13656-5.log.gz,62752,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vprintk	native_import
+p-unified-loops-20261005/13656-5.log.gz,62753,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vprintk_default	native_import
+p-unified-loops-20261005/13656-5.log.gz,62754,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vt_console_setup	native_import
+p-unified-loops-20261005/13656-5.log.gz,62755,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vt_resize	native_import
+p-unified-loops-20261005/13656-5.log.gz,62756,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	wq_affn_dfl_get	native_import
+p-unified-loops-20261005/13656-5.log.gz,62757,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	wq_affn_dfl_set	native_import
+p-unified-loops-20261005/13656-5.log.gz,62758,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ww_mutex_lock	native_import
+p-unified-loops-20261005/13656-5.log.gz,62759,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ww_mutex_lock_interruptible	native_import
+p-unified-loops-20261005/13656-5.log.gz,62760,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ww_mutex_trylock	native_import
+p-unified-loops-20261005/13656-5.log.gz,62761,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	xol_mremap	native_import
+p-unified-loops-20261005/13656-5.log.gz,62762,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	xz_dec_run	native_import
+p-unified-loops-20261005/13656-5.log.gz,62763,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	zoneinfo_show	native_import
+p-unified-loops-20261005/730-codegen.log,1,repeated_observation,occurrences,2
+p-unified-loops-20261005/730-codegen.log,1,repeated_observation,last_source_line,2
+p-unified-loops-20261005/730-codegen.log,3,repeated_observation,occurrences,4
+p-unified-loops-20261005/730-codegen.log,3,repeated_observation,last_source_line,151
+p-unified-loops-20261005/730-codegen.log,7,repeated_observation,occurrences,4
+p-unified-loops-20261005/730-codegen.log,7,repeated_observation,last_source_line,163
+p-unified-loops-20261005/730-codegen.log,19,repeated_observation,occurrences,2
+p-unified-loops-20261005/730-codegen.log,19,repeated_observation,last_source_line,50
+p-unified-loops-20261005/730-codegen.log,43,repeated_observation,occurrences,4
+p-unified-loops-20261005/730-codegen.log,43,repeated_observation,last_source_line,144
+p-unified-loops-20261005/730-codegen.log,85,repeated_observation,occurrences,2
+p-unified-loops-20261005/730-codegen.log,85,repeated_observation,last_source_line,155
+p-unified-loops-20261005/730-codegen.log,89,repeated_observation,occurrences,2
+p-unified-loops-20261005/730-codegen.log,89,repeated_observation,last_source_line,120
+p-unified-loops-20261005/730-codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{di}' at line 11016148
+p-unified-loops-20261005/730-codegen.log,3,observation,text,<inline asm>:1:5: error: invalid register/token name
+p-unified-loops-20261005/730-codegen.log,7,observation,text,<inline asm>:1:2: error: invalid register/token name
+p-unified-loops-20261005/730-codegen.log,19,observation,text,"error: invalid operand in inline asm: '1:	movl ${0:k},%es"
+p-unified-loops-20261005/730-codegen.log,43,observation,text,".error ""extable_type_reg: bad register argument"""
+p-unified-loops-20261005/730-codegen.log,85,observation,text,<inline asm>:28:48: error: missing value for required parameter 'reg' in macro 'extable_type_reg'
+p-unified-loops-20261005/730-codegen.log,89,observation,text,"error: invalid operand in inline asm: '1:	movl ${0:k},%ds"
+p-unified-loops-20261005/12820-codegen.log,1,observation,text,"error: kernel-src/fs/splice.c:1228:9: in function do_sendfile void (ptr): 0x5cb77e51c4d0: i64 = GlobalAddress<ptr @do_splice_direct_actor> 0, kernel-src/fs/splice.c:1228:9 @[ kernel-src/fs/read_write.c:1372:12 ] too many arguments"
+p-unified-loops-20261005/5884-entry.json,0,json,rcu_gp_cleanup.arguments.length,0
+p-unified-loops-20261005/5884-entry.json,0,json,rcu_gp_cleanup.btf_func,43056
+p-unified-loops-20261005/5884-entry.json,0,json,rcu_gp_cleanup.btf_proto,822
+p-unified-loops-20261005/5884-entry.json,0,json,rcu_gp_cleanup.entry,ebpfos_function_entry
+p-unified-loops-20261005/5884-entry.json,0,json,rcu_gp_cleanup.entry_calling_convention,0
+p-unified-loops-20261005/5884-entry.json,0,json,rcu_gp_cleanup.result,void
+p-unified-loops-20261005/5884-entry.json,0,json,rcu_gp_cleanup.source_calling_convention,8
+p-unified-loops-20261005/2943-entry.json,0,json,do_wait.arguments.length,1
+p-unified-loops-20261005/2943-entry.json,0,json,do_wait.arguments[0],ptr
+p-unified-loops-20261005/2943-entry.json,0,json,do_wait.btf_func,33884
+p-unified-loops-20261005/2943-entry.json,0,json,do_wait.btf_proto,13844
+p-unified-loops-20261005/2943-entry.json,0,json,do_wait.entry,ebpfos_function_entry
+p-unified-loops-20261005/2943-entry.json,0,json,do_wait.entry_calling_convention,0
+p-unified-loops-20261005/2943-entry.json,0,json,do_wait.result,i64
+p-unified-loops-20261005/2943-entry.json,0,json,do_wait.source_calling_convention,8
+p-unified-loops-20261005/13070-entry.json,0,json,legitimize_links.arguments.length,1
+p-unified-loops-20261005/13070-entry.json,0,json,legitimize_links.arguments[0],ptr
+p-unified-loops-20261005/13070-entry.json,0,json,legitimize_links.btf_func,38736
+p-unified-loops-20261005/13070-entry.json,0,json,legitimize_links.btf_proto,19829
+p-unified-loops-20261005/13070-entry.json,0,json,legitimize_links.entry,ebpfos_function_entry
+p-unified-loops-20261005/13070-entry.json,0,json,legitimize_links.entry_calling_convention,0
+p-unified-loops-20261005/13070-entry.json,0,json,legitimize_links.result,i1
+p-unified-loops-20261005/13070-entry.json,0,json,legitimize_links.source_calling_convention,8
+p-unified-loops-20261005/13500-entry.json,0,json,fd_install.arguments.length,2
+p-unified-loops-20261005/13500-entry.json,0,json,fd_install.arguments[0],i32
+p-unified-loops-20261005/13500-entry.json,0,json,fd_install.arguments[1],ptr
+p-unified-loops-20261005/13500-entry.json,0,json,fd_install.btf_func,34809
+p-unified-loops-20261005/13500-entry.json,0,json,fd_install.btf_proto,18240
+p-unified-loops-20261005/13500-entry.json,0,json,fd_install.entry,ebpfos_function_entry
+p-unified-loops-20261005/13500-entry.json,0,json,fd_install.entry_calling_convention,0
+p-unified-loops-20261005/13500-entry.json,0,json,fd_install.result,void
+p-unified-loops-20261005/13500-entry.json,0,json,fd_install.source_calling_convention,0
+p-unified-loops-20261005/13522-entry.json,0,json,dup_fd.arguments.length,2
+p-unified-loops-20261005/13522-entry.json,0,json,dup_fd.arguments[0],ptr
+p-unified-loops-20261005/13522-entry.json,0,json,dup_fd.arguments[1],ptr
+p-unified-loops-20261005/13522-entry.json,0,json,dup_fd.btf_func,34002
+p-unified-loops-20261005/13522-entry.json,0,json,dup_fd.btf_proto,17949
+p-unified-loops-20261005/13522-entry.json,0,json,dup_fd.entry,ebpfos_function_entry
+p-unified-loops-20261005/13522-entry.json,0,json,dup_fd.entry_calling_convention,0
+p-unified-loops-20261005/13522-entry.json,0,json,dup_fd.result,ptr
+p-unified-loops-20261005/13522-entry.json,0,json,dup_fd.source_calling_convention,0
 p-unified-loops-20261005/3586-entry.json,0,json,task_work_run.arguments.length,0
 p-unified-loops-20261005/3586-entry.json,0,json,task_work_run.btf_func,45869
 p-unified-loops-20261005/3586-entry.json,0,json,task_work_run.btf_proto,822
@@ -6350,131 +6505,3 @@ p-unified-loops-20261005/13663-5.log.gz,62090,observation,text,indirect_target	_
 p-unified-loops-20261005/13663-5.log.gz,62091,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cdev_device_add	native_import
 p-unified-loops-20261005/13663-5.log.gz,62092,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	check_offline	native_import
 p-unified-loops-20261005/13663-5.log.gz,62093,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	check_one_child	native_import
-p-unified-loops-20261005/13663-5.log.gz,62094,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	chrdev_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62095,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	class_compat_create_link	native_import
-p-unified-loops-20261005/13663-5.log.gz,62096,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cmdline_proc_show	native_import
-p-unified-loops-20261005/13663-5.log.gz,62097,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cmp_btf_name_size	native_import
-p-unified-loops-20261005/13663-5.log.gz,62098,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cmp_ex_sort	native_import
-p-unified-loops-20261005/13663-5.log.gz,62099,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cmp_instances	native_import
-p-unified-loops-20261005/13663-5.log.gz,62100,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cmp_ips	native_import
-p-unified-loops-20261005/13663-5.log.gz,62101,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cmp_ptr_to_u32	native_import
-p-unified-loops-20261005/13663-5.log.gz,62102,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cmp_range	native_import
-p-unified-loops-20261005/13663-5.log.gz,62103,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cmp_subprogs	native_import
-p-unified-loops-20261005/13663-5.log.gz,62104,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	comm_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62105,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	comm_show	native_import
-p-unified-loops-20261005/13663-5.log.gz,62106,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	compare_xstate_offsets	native_import
-p-unified-loops-20261005/13663-5.log.gz,62107,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	compat_vma_mmap	native_import
-p-unified-loops-20261005/13663-5.log.gz,62108,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	component_add	native_import
-p-unified-loops-20261005/13663-5.log.gz,62109,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	component_bind_all	native_import
-p-unified-loops-20261005/13663-5.log.gz,62110,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	component_compare_dev	native_import
-p-unified-loops-20261005/13663-5.log.gz,62111,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	component_compare_dev_name	native_import
-p-unified-loops-20261005/13663-5.log.gz,62112,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	component_compare_of	native_import
-p-unified-loops-20261005/13663-5.log.gz,62113,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	con_copy_unimap	native_import
-p-unified-loops-20261005/13663-5.log.gz,62114,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	con_install	native_import
-p-unified-loops-20261005/13663-5.log.gz,62115,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	con_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62116,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	container_device_attach	native_import
-p-unified-loops-20261005/13663-5.log.gz,62117,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	copy_fsxattr_to_user	native_import
-p-unified-loops-20261005/13663-5.log.gz,62118,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	copy_string_kernel	native_import
-p-unified-loops-20261005/13663-5.log.gz,62119,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cpcompare	native_import
-p-unified-loops-20261005/13663-5.log.gz,62120,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cpu_latency_qos_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62121,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cpu_latency_qos_release	native_import
-p-unified-loops-20261005/13663-5.log.gz,62122,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cpu_subsys_match	native_import
-p-unified-loops-20261005/13663-5.log.gz,62123,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cpu_uevent	native_import
-p-unified-loops-20261005/13663-5.log.gz,62124,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cpufreq_add_dev	native_import
-p-unified-loops-20261005/13663-5.log.gz,62125,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cpuidle_register	native_import
-p-unified-loops-20261005/13663-5.log.gz,62126,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cpuinfo_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62127,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cpumask_any_and_distribute	native_import
-p-unified-loops-20261005/13663-5.log.gz,62128,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cred_fscmp	native_import
-p-unified-loops-20261005/13663-5.log.gz,62129,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	d_mark_tmpfile_name	native_import
-p-unified-loops-20261005/13663-5.log.gz,62130,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	dcache_dir_close	native_import
-p-unified-loops-20261005/13663-5.log.gz,62131,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	dcache_dir_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62132,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	dcache_readdir	native_import
-p-unified-loops-20261005/13663-5.log.gz,62133,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	default_affinity_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62134,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	default_affinity_show	native_import
-p-unified-loops-20261005/13663-5.log.gz,62135,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	default_post_xol_op	native_import
-p-unified-loops-20261005/13663-5.log.gz,62136,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	default_pre_xol_op	native_import
-p-unified-loops-20261005/13663-5.log.gz,62137,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	dev_uevent	native_import
-p-unified-loops-20261005/13663-5.log.gz,62138,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_add_groups	native_import
-p-unified-loops-20261005/13663-5.log.gz,62139,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_add_of_node	native_import
-p-unified-loops-20261005/13663-5.log.gz,62140,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_add_software_node	native_import
-p-unified-loops-20261005/13663-5.log.gz,62141,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_check_offline	native_import
-p-unified-loops-20261005/13663-5.log.gz,62142,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_create_bin_file	native_import
-p-unified-loops-20261005/13663-5.log.gz,62143,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_create_file	native_import
-p-unified-loops-20261005/13663-5.log.gz,62144,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_driver_attach	native_import
-p-unified-loops-20261005/13663-5.log.gz,62145,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_is_dependent	native_import
-p-unified-loops-20261005/13663-5.log.gz,62146,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_match_acpi_dev	native_import
-p-unified-loops-20261005/13663-5.log.gz,62147,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_match_acpi_handle	native_import
-p-unified-loops-20261005/13663-5.log.gz,62148,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_match_any	native_import
-p-unified-loops-20261005/13663-5.log.gz,62149,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_match_devt	native_import
-p-unified-loops-20261005/13663-5.log.gz,62150,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_match_fwnode	native_import
-p-unified-loops-20261005/13663-5.log.gz,62151,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_match_name	native_import
-p-unified-loops-20261005/13663-5.log.gz,62152,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_match_of_node	native_import
-p-unified-loops-20261005/13663-5.log.gz,62153,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_match_type	native_import
-p-unified-loops-20261005/13663-5.log.gz,62154,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_rename	native_import
-p-unified-loops-20261005/13663-5.log.gz,62155,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	device_reorder_to_tail	native_import
-p-unified-loops-20261005/13663-5.log.gz,62156,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	devinfo_show	native_import
-p-unified-loops-20261005/13663-5.log.gz,62157,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	devkmsg_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62158,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	devkmsg_poll	native_import
-p-unified-loops-20261005/13663-5.log.gz,62159,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	devkmsg_release	native_import
-p-unified-loops-20261005/13663-5.log.gz,62160,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	devm_battery_hook_register	native_import
-p-unified-loops-20261005/13663-5.log.gz,62161,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	devm_device_add_group	native_import
-p-unified-loops-20261005/13663-5.log.gz,62162,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	devm_mbox_controller_register	native_import
-p-unified-loops-20261005/13663-5.log.gz,62163,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	devm_register_reboot_notifier	native_import
-p-unified-loops-20261005/13663-5.log.gz,62164,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	devpts_fill_super	native_import
-p-unified-loops-20261005/13663-5.log.gz,62165,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	devpts_parse_param	native_import
-p-unified-loops-20261005/13663-5.log.gz,62166,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	devpts_show_options	native_import
-p-unified-loops-20261005/13663-5.log.gz,62167,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	devres_release_group	native_import
-p-unified-loops-20261005/13663-5.log.gz,62168,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	direct_splice_actor	native_import
-p-unified-loops-20261005/13663-5.log.gz,62169,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	do_wait_intr	native_import
-p-unified-loops-20261005/13663-5.log.gz,62170,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	do_wait_intr_irq	native_import
-p-unified-loops-20261005/13663-5.log.gz,62171,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	driver_create_file	native_import
-p-unified-loops-20261005/13663-5.log.gz,62172,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	dummy_cmp	native_import
-p-unified-loops-20261005/13663-5.log.gz,62173,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	dyn_event_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62174,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	dyn_event_seq_show	native_import
-p-unified-loops-20261005/13663-5.log.gz,62175,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	early_serial8250_rs2_setup	native_import
-p-unified-loops-20261005/13663-5.log.gz,62176,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	early_serial8250_setup	native_import
-p-unified-loops-20261005/13663-5.log.gz,62177,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ebpfos_admission_release	native_import
-p-unified-loops-20261005/13663-5.log.gz,62178,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ebpfos_fops_route_poll	native_import
-p-unified-loops-20261005/13663-5.log.gz,62179,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ebpfos_fops_route_release	native_import
-p-unified-loops-20261005/13663-5.log.gz,62180,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ebpfos_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62181,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ebpfos_release	native_import
-p-unified-loops-20261005/13663-5.log.gz,62182,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ec_parse_io_ports	native_import
-p-unified-loops-20261005/13663-5.log.gz,62183,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	empty_dir_readdir	native_import
-p-unified-loops-20261005/13663-5.log.gz,62184,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	environ_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62185,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	eprobe_dyn_event_show	native_import
-p-unified-loops-20261005/13663-5.log.gz,62186,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	eprobe_trigger_print	native_import
-p-unified-loops-20261005/13663-5.log.gz,62187,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	errseq_check_and_advance	native_import
-p-unified-loops-20261005/13663-5.log.gz,62188,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	event_enable_trigger_print	native_import
-p-unified-loops-20261005/13663-5.log.gz,62189,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	event_trigger_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62190,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	event_trigger_release	native_import
-p-unified-loops-20261005/13663-5.log.gz,62191,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	eventfs_iterate	native_import
-p-unified-loops-20261005/13663-5.log.gz,62192,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	execdomains_proc_show	native_import
-p-unified-loops-20261005/13663-5.log.gz,62193,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	execute_in_process_context	native_import
-p-unified-loops-20261005/13663-5.log.gz,62194,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	f_show	native_import
-p-unified-loops-20261005/13663-5.log.gz,62195,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	fan_get_cur_state	native_import
-p-unified-loops-20261005/13663-5.log.gz,62196,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	fan_get_max_state	native_import
-p-unified-loops-20261005/13663-5.log.gz,62197,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	faux_match	native_import
-p-unified-loops-20261005/13663-5.log.gz,62198,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	fifo_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62199,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	filemap_flush_nr	native_import
-p-unified-loops-20261005/13663-5.log.gz,62200,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	filesystems_proc_show	native_import
-p-unified-loops-20261005/13663-5.log.gz,62201,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	filp_close	native_import
-p-unified-loops-20261005/13663-5.log.gz,62202,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	filter_match_preds	native_import
-p-unified-loops-20261005/13663-5.log.gz,62203,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	find_submount	native_import
-p-unified-loops-20261005/13663-5.log.gz,62204,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	finish_no_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62205,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	fix_up_power_if_applicable	native_import
-p-unified-loops-20261005/13663-5.log.gz,62206,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	folio_mc_copy	native_import
-p-unified-loops-20261005/13663-5.log.gz,62207,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	fpid_show	native_import
-p-unified-loops-20261005/13663-5.log.gz,62208,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	frag_show	native_import
-p-unified-loops-20261005/13663-5.log.gz,62209,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	fscontext_release	native_import
-p-unified-loops-20261005/13663-5.log.gz,62210,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_avail_addrs_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62211,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_avail_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62212,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_enabled_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62213,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_event_avail_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62214,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_event_release	native_import
-p-unified-loops-20261005/13663-5.log.gz,62215,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_event_set_npid_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62216,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_event_set_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62217,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_event_set_pid_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62218,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_event_show_filters_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62219,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_event_show_triggers_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62220,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_filter_open	native_import
-p-unified-loops-20261005/13663-5.log.gz,62221,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_formats_open	native_import

@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-unified-loops-20261005/4628-5.log.gz,2304,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	device_match_fwnode	native_import
 p-unified-loops-20261005/4628-5.log.gz,2305,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	device_match_name	native_import
 p-unified-loops-20261005/4628-5.log.gz,2306,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	device_match_of_node	native_import
 p-unified-loops-20261005/4628-5.log.gz,2307,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	device_match_type	native_import
@@ -6136,4 +6137,3 @@ p-unified-loops-20261005/14099-5.log.gz,62622,observation,text,indirect_target	_
 p-unified-loops-20261005/14099-5.log.gz,62623,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	cmp_subprogs	native_import
 p-unified-loops-20261005/14099-5.log.gz,62624,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	comm_open	native_import
 p-unified-loops-20261005/14099-5.log.gz,62625,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	comm_show	native_import
-p-unified-loops-20261005/14099-5.log.gz,62626,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	compare_xstate_offsets	native_import

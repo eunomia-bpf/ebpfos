@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+p-unified-loops-20261005/14217-5.log.gz,2739,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	show_vfsstat	native_import
+p-unified-loops-20261005/14217-5.log.gz,2740,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	simple_attr_release	native_import
 p-unified-loops-20261005/14217-5.log.gz,2741,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	simple_open	native_import
 p-unified-loops-20261005/14217-5.log.gz,2742,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	simple_read_folio	native_import
 p-unified-loops-20261005/14217-5.log.gz,2743,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	simple_rmdir	native_import
@@ -6259,5 +6261,3 @@ p-unified-loops-20261005/fixed/13065-5.log.gz,2479,observation,text,indirect_tar
 p-unified-loops-20261005/fixed/13065-5.log.gz,2480,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	kd_sound_helper	native_import
 p-unified-loops-20261005/fixed/13065-5.log.gz,2481,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	kernfs_dir_fop_release	native_import
 p-unified-loops-20261005/fixed/13065-5.log.gz,2482,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	kernfs_fop_mmap	native_import
-p-unified-loops-20261005/fixed/13065-5.log.gz,2483,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	kernfs_fop_open	native_import
-p-unified-loops-20261005/fixed/13065-5.log.gz,2484,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	kernfs_fop_poll	native_import
