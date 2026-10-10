@@ -244,6 +244,7 @@ The [register and cycle review](history/2026-10-10-lessons-register-and-cycle-fo
 
 ## Verification model
 
+- [An inserted offset ceiling lacked its source range argument](lessons/constant-ceiling-without-source-range.md) — A slab offset guard moved the reported verifier frontier without establishing the source bound that made its new condition redundant.
 - [Depending on a loop counter did not prove progress](lessons/ssa-dependence-versus-loop-progress.md) — Machine-operation identity and SSA dependence did not establish an increasing recurrence or a source trip bound.
 - [An inner countdown did not bound its enclosing cycle](lessons/inner-countdown-versus-enclosing-cycle.md) — Counter resets, nested calls and source effects need whole-cycle proof; graph matching alone supplies no outer bound.
 - [A bounded string length does not describe the whole destination](lessons/user-string-termination-and-tail.md) — Equal successful string lengths concealed truncation ambiguity and different tail bytes at page boundaries.
