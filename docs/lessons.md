@@ -410,6 +410,7 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 - [RCU protection does not make repeated binding loads one version](lessons/px1-callback-entry-snapshot.md) — RCU protected both versions while repeated loads still selected a mixed callback.
 - [Callback rebinding changed which execution cancellation could find](lessons/px1-work-callback-identity.md) — Changing the callback while an old body ran permitted overlap and made item cancellation miss that execution.
 - [An unchanged work callback can overlap after its queue changes](lessons/px1-workqueue-identity.md) — Moving work between distinct pools hid old execution even with a stable callback identity.
+- [A synchronous item join can leave an older queue's execution alive](lessons/px1-workqueue-join-scope.md) — Item cancellation joined a held destination execution while the older source-pool body remained alive.
 - [A timer-dependent release helper delayed an in-flight timer test](lessons/px1-timer-release-progress.md) — A switching test’s release mechanism depended on another timer wakeup.
 - [JIT return thunks belong to the emitted dependency closure](lessons/jit-return-thunk-closure.md) — Mitigation-selected return code introduced dependencies absent from the source BPF graph.
 - [Queued callbacks retain code and captured state layout](lessons/px1-queued-callback-state.md) — An RCU grace period completed while queued jobs still held old code and old-layout payloads.
