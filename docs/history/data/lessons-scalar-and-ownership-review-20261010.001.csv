@@ -1,0 +1,580 @@
+member,line_in_preview,record,key,value
+lessons-scalar-and-ownership-review-20261010/delta-commit-bodies.txt.gz,91,observation,text,wk: retire published invalid replay intermediates
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths.length,25
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[0].path,docs/history/data/i-module-asm-20261005.tar.gz.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[0].paragraphs,8
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[1].path,docs/history/data/i-route-compiler-20261005.tar.gz.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[1].paragraphs,8
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].path,docs/history/data/lessons-completion-and-inputs-review-20261010.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].paragraphs,5
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].path,docs/history/data/lessons-packet-and-private-review-20261010.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].paragraphs,6
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].path,docs/history/data/lk-bound-import-20261005.tar.gz.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].paragraphs,7
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].path,docs/history/data/p-required-objects-20261010.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].paragraphs,4
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].path,docs/history/data/p-required-objects-20261010.tar.gz.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].paragraphs,6
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].path,docs/history/data/proto-bpf-private-continuation-return-cursor-20261010.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].paragraphs,7
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].path,docs/history/data/proto-bpf-private-continuation-scalar-end-20261010.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].paragraphs,15
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].path,docs/history/data/px1-spliced-pipe-page-ownership-20261010a.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].paragraphs,7
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].path,docs/history/data/px1-tee-pipe-buffer-lifetime-20261010a.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].paragraphs,16
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].path,docs/history/data/px3-xadd-memory-ticket-races-20261010-01.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].paragraphs,5
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].path,docs/history/data/px3-xadd-memory-ticket-races-20261010-02.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].paragraphs,17
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].path,docs/history/data/sc-binding-values-20261010.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].paragraphs,16
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].path,docs/history/data/sc-bitfield-code-transport-20261009-archive-audit.json.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].paragraphs,8
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].path,docs/history/data/sc-bitfield-code-transport-20261009-commit.json.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].paragraphs,8
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].path,docs/history/data/sc-bitfield-code-transport-20261009.tar.gz.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].paragraphs,10
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].path,docs/history/data/sc-code-dependencies-20261010.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].paragraphs,5
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].path,docs/history/data/sc-code-dependencies-20261010.tar.gz.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].paragraphs,8
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].path,docs/history/data/sc-stack-code-transport-20261009-archive-audit.json.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].paragraphs,8
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].path,docs/history/data/sc-stack-code-transport-20261009-commit.json.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].paragraphs,8
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[21].path,docs/history/data/sc-stack-code-transport-20261009.tar.gz.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[21].paragraphs,11
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[22].path,docs/history/data/v-offset-next-20261010.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[22].paragraphs,5
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[23].path,docs/history/data/v-offset-next-20261010.tar.gz.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[23].paragraphs,7
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[24].path,docs/history/data/wk-20261010T155611Z.md
+lessons-scalar-and-ownership-review-20261010/changed-analysis-scope.json.gz,0,json,paths[24].paragraphs,13
+lessons-scalar-and-ownership-review-20261010/supplemental-reading.json.gz,0,json,distinct-bit-updates-share-a-memory-word.md,"# Distinct bit updates still share a memory word
+
+The [bit-update prototype](../../experiments/proto/bit-update-shared-word/README.md)
+executes 1,536 native four-worker trials / 6,144 BTS/BTR/BTC operations in
+a real KVM AMD guest. Workers select either one common bit or four distinct
+bits in an aligned ordinary RAM word. Independent analysis compares every
+final word and returned carry with all 24 indivisible worker orders.
+
+One unprefixed BTR trial clears distinct bits 0–3 from initial `1111` yet
+finishes at `1001`, retaining bits 0 and 3. All four workers return CF=1,
+the correct old value of their own bit. Checking carry alone would miss the
+two absent clears. Two unprefixed shared-bit BTC trials finish at one after
+four toggles and return only one CF=1, instead of the two in a serial order.
+All 768 LOCK trials fit a complete order. The remaining 765 unprefixed
+trials also fit; that bounded sample does not grant them atomicity.
+
+Logical disjointness of selected bits does not imply independent memory
+updates. The compiler's shared memory effects must retain the instruction's
+actual access and update contract. Opcode, LOCK prefix and old-bit result
+must stay together; replacing an unlocked source with LOCK changes its
+effects, while a void replacement loses carry. The
+[primary instruction reference](https://cdrdv2-public.intel.com/812383/253666-sdm-vol-2a.pdf#page=244)
+specifies old-bit CF and LOCK atomicity; the existing
+[unlocked carry contract](unlocked-bit-carry-contract.md) records the compiler
+binding obligation. This prototype adds a measured shared-word counterexample,
+not a product fix or a general concurrency proof.
+
+The README analyzes `results/px3-bit-update-shared-word-20261010-01/`;
+its adjacent [CSV](../../experiments/proto/bit-update-shared-word/measurements.csv)
+retains all trials, carries, timing windows and verdicts. All guards,
+unrelated bits and context checks pass. Compressed raw remains retained.
+No BPF admission, replacement, other width, fault or interrupt execution was
+tested. Timings include instrumentation and outlier causes remain untraced.
+"
+lessons-scalar-and-ownership-review-20261010/supplemental-reading.json.gz,0,json,pipe-page-reference-count-includes-non-pipe-holders.md,"# A pipe page can have references outside the pipe
+
+The [tee lifetime run](../history/data/px1-tee-pipe-buffer-lifetime-20261010a.md) retains a failed host extraction assumption: its first file-backed page snapshot had three references where the parser assumed two. The [case extract](../history/data/px1-tee-pipe-buffer-lifetime-20261010a.cases.csv) preserves that failed check separately from the passing native guest and subsequent extraction. The original parser and traceback remain compressed in the run.
+
+The fixture obtains file-backed pages through `splice` from a memfd. Pipe references are only part of the page's ownership; the file mapping and other holders can contribute. The corrected reader uses the observed baseline and checks the extra reference from `tee`, the drop after each owner closes, and the surviving pipe's final reference. A hard-coded total cannot substitute for those observed changes. The saved snapshot does not identify every holder individually.
+
+A completed `synchronize_rcu()` also leaves the queued pipe buffer's page and stored confirm/release methods intact. The last pipe can still read shared file-page mutation after the original owners close. This extends the [published-reference lesson](px1-rollback-published-reference.md): a grace period joins covered readers but does not consume independently owned queued objects. No code was unloaded, migrated or replaced in this fixture, so the result is a lifetime obligation rather than a tested replacement mechanism. LS owns the lesson index.
+"
+lessons-scalar-and-ownership-review-20261010/supplemental-reading.json.gz,0,json,px2-carried-cursor-reduces-work-with-larger-code.md,"# Carrying cursor reduces verification work while enlarging code
+
+Passing progress directly across private calls can reduce stock verifier work
+without reducing code size or changing admission. State counts and processed
+instructions need not move together.
+
+The [carried-cursor prototype](../../experiments/proto/bpf-private-continuation-carried-cursor/README.md)
+pairs private steps at sizes 1/4/16/40. Both callers pass captured end, initialize
+a 24-byte continuation and compare unsigned cursor returns against end. The
+carried form also passes cursor, initially zero and then the previous returned
+value, instead of reading it from private volatile state. Both retain step
+state/result stores, final publication and direct static call ceilings
+255/64/16/7. LLVM 18.1.3/BPF v3 ran in one stock Linux 7.1.8 #10 KVM guest with
+unchanged budgets.
+
+Carrying cursor reduces processed work from 72,421 to 68,460 at one visit,
+76,219 to 62,246 at four, and 160,559 to 112,768 at sixteen. Both forty-visit
+forms still stop at 1,000,001. The four- and sixteen-visit carried forms have
+more total states (3,203 versus 3,014; 4,675 versus 4,456) despite lower
+processed work. The one-visit carried form has more peak states (290 versus
+270). Failed prefixes do not estimate eventual work or support a cost delta.
+
+LLVM and BTF retain two step arguments for reload (pointer and four-byte end)
+and three for carry (plus four-byte cursor). The caller initializes the return
+register to zero and copies it into the third argument register before each
+call. The step replaces the cursor field load with a register move; register
+allocation and zero-extension moves also change. Entries grow 32→34 BPF slots
+and steps grow 36→37 or 56→57. Local frames remain 24 bytes for entries and
+8/24 for steps; dispatchers have identical object bytes within pairs. Thus this
+is not an isolated load-cost measurement or an identified pruning mechanism.
+Successful level-one logs retain aggregates rather than detailed paths.
+Both failures exhaust work during contextual checking before independent
+global recurrence validation, without a memory rejection.
+
+All 32,768 native and 24,576 admitted BPF final comparisons match across counts
+0–255, two recurrence cohorts, two target distributions and four walk patterns.
+Rejected BPF forms never execute; no timing was collected. The report and
+13 adjacent CSVs cite compressed raw under
+`results/proto-bpf-private-continuation-carried-cursor-20261010/`.
+
+Measure actual progress transport and emitted code rather than expecting
+fewer private reads to imply fewer instructions or an admission gain. These
+synthetic final snapshots do not justify removing a Linux volatile read or
+establish read/write history, faults, concurrency, lock/IRQ/RCU continuation
+safety, independent pointer authority, a compiler rule or WK gain.
+[Design Execution and Verification](../design.md) retain those obligations.
+
+Related: [scalar end](px2-scalar-end-restores-private-sixteen-visit-admission.md),
+[cursor returns](px2-returned-cursor-shrinks-code-but-loses-sixteen-visit-admission.md).
+"
+lessons-scalar-and-ownership-review-20261010/supplemental-reading.json.gz,0,json,preparer_patch,"commit e10f447c1ae55c8f532f202984d063b2cba4e2e8
+Author: Yunwei 123 <yunwei356@gmail.com>
+Date:   Sat Oct 10 16:01:56 2026 +0000
+
+    asm: require retained source objects for normal batch preparation
+
+diff --git a/experiments/p-asm-files/prepare-batch.py b/experiments/p-asm-files/prepare-batch.py
+index 0bb263145..390ec3027 100644
+--- a/experiments/p-asm-files/prepare-batch.py
++++ b/experiments/p-asm-files/prepare-batch.py
+@@ -24,6 +24,9 @@ parser.add_argument('--linked-only', action='store_true', help='skip automatic s
+ args = parser.parse_args()
+ if bool(args.object_build) != bool(args.rebind_tool):
+     parser.error('--object-build and --rebind-tool are used together')
++if not args.object_build and not args.linked_only and not args.source_object_archive.is_file():
++    parser.error(f'required source-object archive is missing: {args.source_object_archive}; '
++                 'use --linked-only only for a linked-image diagnostic')
+ with tarfile.open(args.archive) as archive:
+     census = json.load(archive.extractfile(args.member))
+ # Drop the repeated ancestor lists and census-only observations. Selection,
+@@ -32,10 +35,7 @@ fields = ('function', 'size', 'address', 'closures_blocked', 'source_candidates'
+           'ir_alias_source', 'module_asm_alias_target')
+ rows = [{key: row[key] for key in fields if key in row} for row in census['functions']]
+ args.out.parent.mkdir(parents=True, exist_ok=True)
+-args.out.write_text(json.dumps({'source_archive': str(args.archive),
+-                               'source_member': args.member, 'linker_map': str(args.native_linker_map),
+-                               'functions': rows}, indent=2) + '\n')
+-if not args.object_build and not args.linked_only and args.source_object_archive.exists():
++if not args.object_build and not args.linked_only:
+     args.object_build=args.out.parent/'assembly-source-objects'
+     prefix=args.source_object_archive.name.removesuffix('.tar.gz')+'/source-objects/'
+     restored=0
+@@ -46,6 +46,8 @@ if not args.object_build and not args.linked_only and args.source_object_archive
+             if relative.is_absolute() or '..' in relative.parts:raise ValueError('source object outside output directory')
+             target=args.object_build/relative;target.parent.mkdir(parents=True,exist_ok=True)
+             target.write_bytes(archive.extractfile(member).read());restored+=1
++    if not restored:
++        parser.error(f'source-object archive contains no source-objects/*.o: {args.source_object_archive}')
+     args.rebind_tool=args.out.parent/'assembly-input-tools/rebind-objects'
+     args.rebind_tool.parent.mkdir(parents=True,exist_ok=True)
+     flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','all','--system-libs'],text=True))
+@@ -53,6 +55,9 @@ if not args.object_build and not args.linked_only and args.source_object_archive
+     print('restore source objects:',args.source_object_archive,'objects='+str(restored),flush=True)
+     print(shlex.join(command),flush=True)
+     subprocess.run(command,check=True)
++args.out.write_text(json.dumps({'source_archive': str(args.archive),
++                               'source_member': args.member, 'linker_map': str(args.native_linker_map),
++                               'functions': rows}, indent=2) + '\n')
+ if args.object_build:
+     rebound=args.out.with_suffix('.rebound.json')
+     with tarfile.open(args.image_archive) as archive:
+diff --git a/experiments/p-asm-files/test_prepare_batch.py b/experiments/p-asm-files/test_prepare_batch.py
+index 002f9b600..cad79e66f 100644
+--- a/experiments/p-asm-files/test_prepare_batch.py
++++ b/experiments/p-asm-files/test_prepare_batch.py
+@@ -52,8 +52,39 @@ retq
+                 self.assertEqual(Path(candidate['object']).read_bytes(),(work/'input1.o').read_bytes())
+             out=work/'linked/catalog.json'
+             subprocess.run(['python3',HERE/'prepare-batch.py','--archive',work/'census.tar.gz','--member','census.json',
+-                '--native-linker-map',work/'linker.map','--source-object-archive',work/'absent.tar.gz','--out',out],check=True,capture_output=True)
++                '--native-linker-map',work/'linker.map','--source-object-archive',work/'absent.tar.gz',
++                '--linked-only','--out',out],check=True,capture_output=True)
+             self.assertEqual(json.loads(out.read_text())['functions'],census['functions'])
+ 
++    def test_missing_source_archive_cannot_silently_drop_object_context(self):
++        with tempfile.TemporaryDirectory() as directory:
++            work=Path(directory)
++            out=work/'catalog.json'
++            out.write_text('previous catalog\n')
++            run=subprocess.run(['python3',HERE/'prepare-batch.py',
++                '--source-object-archive',work/'absent.tar.gz','--out',out],capture_output=True,text=True)
++            self.assertEqual(run.returncode,2,run.stderr)
++            self.assertIn('required source-object archive is missing',run.stderr)
++            self.assertEqual(out.read_text(),'previous catalog\n')
++
++    def test_archive_without_objects_is_not_a_linked_only_batch(self):
++        with tempfile.TemporaryDirectory() as directory:
++            work=Path(directory)
++            with tarfile.open(work/'census.tar.gz','w:gz') as archive:
++                raw=b'{""functions"":[]}'
++                member=tarfile.TarInfo('census.json');member.size=len(raw)
++                archive.addfile(member,io.BytesIO(raw))
++            with tarfile.open(work/'empty.tar.gz','w:gz'):
++                pass
++            out=work/'catalog.json'
++            out.write_text('previous catalog\n')
++            run=subprocess.run(['python3',HERE/'prepare-batch.py',
++                '--archive',work/'census.tar.gz','--member','census.json',
++                '--source-object-archive',work/'empty.tar.gz','--out',out],
++                capture_output=True,text=True)
++            self.assertEqual(run.returncode,2,run.stderr)
++            self.assertIn('contains no source-objects/*.o',run.stderr)
++            self.assertEqual(out.read_text(),'previous catalog\n')
++
+ 
+ if __name__=='__main__':unittest.main()
+"
+lessons-scalar-and-ownership-review-20261010/supplemental-reading.json.gz,0,json,new_M2_section,"diff --git a/docs/history/2026-10-10-m2-busybox-set-rounds.md b/docs/history/2026-10-10-m2-busybox-set-rounds.md
+index 1f2f36489..d02762fa9 100644
+--- a/docs/history/2026-10-10-m2-busybox-set-rounds.md
++++ b/docs/history/2026-10-10-m2-busybox-set-rounds.md
+@@ -11844,3 +11844,64 @@ survive, while schema meaning remains unresolved.
+ ### M2 maintenance detail before this data handoff
+ 
+ | M2 | assistant B (model-6.1-sol) | CORE/STATUS joined to completed WK `132432`; switching frozen. Oct 7+ data: retire pushed aged raw, then newly aged runs, then resolve extraction holds. | One-page [STATUS/CSVs](../../experiments/m2-busybox-set/STATUS.md) and [CORE/CSV](../../experiments/m2-busybox-set/CORE.md): 2,904 original own-body admissions / 2,696 closures; +38/+37 with no losses against `110731`, no per-rule attribution. Recorded CORE is 1,928 image members with 73 admitted/59 closed; five scheduling/thunk names rejoin it. [Data index](data/INDEX.md): thirteen more raw inputs retired by M2 after every extract pushed, including seven recovered SC discovery archives and newly aged V regression/code-transport records. [Writer-span review](data/v-type-writer-spans-20261008.tar.gz.md) preserves every positional table cell and both bounded comparisons; schema remains unresolved and shared cleanup already retired raw. No uncovered aged run or eligible unheld raw at the check; P/U extraction holds and active WK/tool inputs remain. [Earlier detail](2026-10-10-m2-busybox-set-rounds.md#m2-maintenance-detail-before-2026-10-10-1540-utc) preserves prior technical records. No M2 compiler/KVM run; boot/BusyBox remains untested. |
++
++
++## Deferred stack-code record preparation — 2026-10-10 15:58 UTC
++
++| Rule / record | Functions newly admitted | Differential test / saved result |
++| --- | --- | --- |
++| [Fixed native stack-code transport](data/sc-stack-code-transport-20261009.tar.gz.md) | 0; candidate deferred, no canonical effect delta | Saved final host control passes candidate and fails baseline; no KVM differential or original Linux execution. |
++
++The archive and its audit/commit reports are condensed to one page. Every
++previous technical narrative remains in the existing CSVs, with all companion
++pages linked through the data index. The saved decision keeps the candidate
++unshipped and its owned source restored; the existing zero-gain lesson now
++links this earlier control. No compiler, verifier or guest was launched and
++no canonical input was copied. WK's latest completed result remains `132432`;
++its newer replay is incomplete and supplies no replacement CORE/STATUS join.
++
++All three short analyses and extracts are pushed before retirement. Raw
++remains until the actual archive/audit cutoffs, 16:01:20/21 UTC, and commit
++record cutoff, 16:05:25 UTC. These are prepared upcoming records, not completed
++retirements. Active WK data remains owned by WK.
++
++
++## Newly aged stack-code retirement — 2026-10-10 16:02 UTC
++
++| Rule / record | Functions newly admitted | Differential test / saved result |
++| --- | --- | --- |
++| [Fixed stack-code transport](data/sc-stack-code-transport-20261009.tar.gz.md) | 0; candidate deferred, canonical effect deltas empty | Saved host candidate passes/baseline fails; no KVM differential. Archive and audit raw retired after all analyses/extracts pushed and actual cutoffs passed. |
++| [Non-overlapping bitfield code transport](data/sc-bitfield-code-transport-20261009.tar.gz.md) | 0; candidate deferred, no target closure or call lowering | Saved host suites pass; effects retain targets/calls while adding writers. No KVM differential. Short archive/audit/commit analyses and extracts pushed; raw still inside retention window. |
++
++The earlier technical narratives remain in their original companion CSVs.
++Initial failed comparisons and final decisions are separate observations;
++source-effect accounting is not admission. Existing zero-gain lesson entries
++link both deferred records. No compiler, verifier or guest was launched,
++canonical inputs were not copied, and current CORE/STATUS remain joined to
++completed WK `132432` with no attribution to these historical candidates.
++
++No uncovered aged run or eligible unheld raw remained at the check. The
++stack-code commit record becomes eligible at 16:05:25 UTC. Bitfield archive,
++audit and commit cutoffs are 16:16:25, 16:16:26 and 16:20:59 UTC respectively.
++Active WK and documented tool inputs remain with their owners.
++
++<a id=""m2-maintenance-detail-before-2026-10-10-1602-utc""></a>
++
++### M2 maintenance detail before this retirement handoff
++
++| M2 | assistant B (model-6.1-sol) | CORE/STATUS joined to completed WK `132432`; switching frozen. Oct 7+ data: retire pushed aged raw, then newly aged runs, then resolve extraction holds. | One-page [STATUS/CSVs](../../experiments/m2-busybox-set/STATUS.md) and [CORE/CSV](../../experiments/m2-busybox-set/CORE.md): 2,904 original own-body admissions / 2,696 closures; +38/+37 with no losses against `110731`, no per-rule attribution. Recorded CORE: 1,928 image members, 73 admitted/59 closed. [Data index](data/INDEX.md): three more raw archives retired after all extracts pushed. [Historical P MC](data/p-mc-configured-20261008T233556Z.tar.gz.md) text-size/name holds and [U union-padding](data/u-union-padding-20261009.tar.gz.md) six table-schema holds resolved; [V enclosing-atomic](data/v-enclosing-atomic-regression-20261009.tar.gz.md) retired at actual cutoff. No uncovered aged run or eligible unheld raw at check; active WK/tool inputs stay owned by their lanes. [Writer-span review](data/v-type-writer-spans-20261008.tar.gz.md) retains positional cells despite absent raw and unresolved schema. [Earlier detail](2026-10-10-m2-busybox-set-rounds.md#m2-maintenance-detail-before-2026-10-10-1554-utc) preserves prior technical records. No M2 compiler/KVM run; boot/BusyBox untested. |
++
++
++## Stack-code publication raw retired — 2026-10-10 16:06 UTC
++
++| Rule / record | Functions newly admitted | Differential test / saved result |
++| --- | --- | --- |
++| [Stack-code publication metadata](data/sc-stack-code-transport-20261009-commit.json.md) | None; metadata only | Historical report publication checks; no execution. Raw retired after pushed analysis/extract and actual 24-hour cutoff. |
++
++All three stack-code raw inputs are now retired, with their saved decision,
++failures and key observations preserved in committed CSVs. Bitfield raw remains
++inside its 16:16–16:20 UTC retention window. CORE/STATUS remain joined to
++completed WK `132432`; no replacement full result is available. No compiler,
++verifier or guest was launched, no canonical input copied, and no uncovered
++aged run or eligible unheld raw remained at the check. The shared implementation
++page has pending changes from another lane; this handoff preserves them.
+"
+lessons-scalar-and-ownership-review-20261010/supplemental-reading.json.gz,0,json,docs/history/wk-runs/wk-20261010T155611Z-start.md,"# WK: corrected frozen-input replay started
+
+Raw: `results/wk-20261010T155611Z/`. [Actual invocation/input comparison CSV](wk-20261010T155611Z-start.csv). The sole detached controller (PID 1002526 at the recorded observation) is running the complete 20,965-original plus 344-auxiliary inventory against the stock KVM guest. This is an active invocation; no completed clock, new admission or closure delta is claimed. The completed canonical baseline remains **13,932 compiled / 2,904 own-body admitted / 2,696 closure-complete**, with +36/+38/+37 and zero losses versus `110731`.
+
+The [first attempt](wk-20261010T152947Z-start.md) was stopped before KVM because a live assembly catalog added eleven helpers. The [repair and host controls](wk-20261010T152947Z-prepared-input-repair.md) are pushed as `0b046918b`. This corrected invocation actually restores the baseline's generated prepared IR from its existing compressed content-addressed output. The full prepared-source hash matches `0d14a18a61cf4d31a1f698b51e84cb9f5353c50494ff01e1290b5f1634c1f265`; all **21,309 inventory rows / 8,173,020 bytes** match the baseline byte for byte. The canonical input identities and pass order match, and exactly one generated compiler artifact changes: `loop-counts.so`. Actual input comparison is retained in `replay-start.json.gz`, `prepared-snapshot.json.gz`, both inventories and compiler identities; `replay-start-control.py.gz` preserves the reader. No canonical IR/BTF/image is copied.
+
+The baseline plugin is `fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a`; the prior replacement is `87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb`. This artifact contains two loop passes, so it is a single-plugin comparison rather than isolated-rule attribution or a distribution of typical changes. Existing reached-pass-prefix compile keys reuse unchanged results; exact loaded objects, real callee bodies and prototypes key stock verdict reuse. Missing bodies remain dependency-not-compiled, with no placeholders. Named global successes and closure are audited from retained stock evidence. Test entries are never executed, guest configuration and verifier limits are unchanged.
+
+The previous complete single-plugin clock is 35.10 minutes and the few-minute target remains unmet. This replay will publish its complete elapsed/phase clocks, reuse/new-work counts, normalized causes and named gains/losses after the full stock audit. Its prior-plugin counts will not replace the captured canonical report. The controller then adopts current compiler sources through the ordinary watcher. U's typed-store rule is still withdrawn after its NULL-store/reload counterexample; no L1 or paired verdict is claimed.
+
+This analysis and adjacent CSV are pushed while compilation is active. Active generated units/objects are retained. Completed raw runs remain `110731` and `132432`; stopped-attempt cleanup follows its already pushed analysis/extract and compressed partial table.
+"
+lessons-scalar-and-ownership-review-20261010/supplemental-reading.json.gz,0,json,docs/history/wk-runs/wk-20261010T152947Z-cleanup.md,"# WK: retire generated outputs of the invalid replay
+
+Raw: `results/wk-20261010T152947Z/`. [Exact cleanup and retained-bundle CSV](wk-20261010T152947Z-cleanup.csv). The [input-drift repair analysis and CSV](wk-20261010T152947Z-prepared-input-repair.md) were pushed as `0b046918b`; the [corrected active invocation and CSV](wk-20261010T155611Z-start.md) were pushed as `fc28346bd` before this cleanup. The stopped controller was absent, and the corrected PID 1002526 remained alive. No compiler stage or KVM load was run by this cleanup.
+
+Removed stopped-attempt generated units/objects, its private build directory and the host restore/readback control directory: **4371 files / 826,915,322 bytes**. The published compressed partial table retains 3,342 completed rows and 2,068 emitting results; the stopped attempt has no complete compilation, admission, closure or latency claim. Additional in-flight generated artifacts are discarded. The executed controls, compiler artifacts, source snapshots, failed diagnostics and repair results remain compressed in the cited raw directory.
+
+Compiler logs, row records and extraction logs are bundled as ZIPs of their original gzip members. Original member bytes were held in memory and compared with every bundled member; the bundler also checked CRC before removing the source directories. No raw diagnostic payload was dropped by bundling. `prepared-freeze-control/cleanup.py.gz` and `cleanup.json.gz` retain the cleanup and observed counts. Canonical IR/BTF/images and the active corrected replay's payload are untouched. The only completed full raw directories remain `110731` and `132432`.
+"
+lessons-scalar-and-ownership-review-20261010/publication-scope.json.gz,0,json,publication_source,7e363c6b2f821902c220e8d2d63b7a028e310bcf
+lessons-scalar-and-ownership-review-20261010/publication-scope.json.gz,0,json,publication_files,1240
+lessons-scalar-and-ownership-review-20261010/publication-scope.json.gz,0,json,indexed_lines,1235
+lessons-scalar-and-ownership-review-20261010/publication-scope.json.gz,0,json,missing.length,5
+lessons-scalar-and-ownership-review-20261010/publication-scope.json.gz,0,json,missing[0],distinct-bit-updates-share-a-memory-word.md
+lessons-scalar-and-ownership-review-20261010/publication-scope.json.gz,0,json,missing[1],memory-xadd-needs-lock-for-shared-tickets.md
+lessons-scalar-and-ownership-review-20261010/publication-scope.json.gz,0,json,missing[2],pipe-page-reference-count-includes-non-pipe-holders.md
+lessons-scalar-and-ownership-review-20261010/publication-scope.json.gz,0,json,missing[3],px2-carried-cursor-reduces-work-with-larger-code.md
+lessons-scalar-and-ownership-review-20261010/publication-scope.json.gz,0,json,missing[4],px2-scalar-end-restores-private-sixteen-visit-admission.md
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,summary.source,f4a0b12b035fd53c2241a403dcceb7e105bb4660
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,summary.base,dbb92c34fc16bf3f93c065d0124c6102be3e00d3
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,58
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,7857
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,4799
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,summary.history_files,13623
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3561
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6387417491
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,128
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,records.length,13655
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,chronology.length,7857
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,58
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],2a12a3e43856755cefd315d097708d2502e43588 2026-10-10 docs: record repeated pointer casts and their proof cost
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],b308f691468487f0eccd72038d0a099345e3969c 2026-10-10 docs: record October bootstrap retirement coverage and open problems
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],4ce0543c1eaeb1a501157c80931a29748c9d377e 2026-10-10 docs(m2): preserve deferred stack-code control and upcoming retirement scope
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],79eb49e91548c88333927ef2b8765e3f90c01487 2026-10-10 docs(data): resolve October 5 evidence for i-module-asm-20261005.tar.gz
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],6370e2e1ef6891da78c00583ddf4392d2193b7cf 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],9bb251ea0d1b688bc388661ccd93044d4480317a 2026-10-10 docs(data): resolve October 5 evidence for i-route-compiler-20261005.tar.gz
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],ea93a0b40448fc021b7601f68ead18d7a319e7d9 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],5c2a3fbcb075b75baee4ddea7babc2ec8700e847 2026-10-10 docs(data): resolve October 5 evidence for lk-bound-import-20261005.tar.gz
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],81af86cd689baef2eed2d1c02486e3ea1d6d4944 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],b7d8a0d3024184e40a6e693e243afc66dcee0706 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],1cf9854fa8dc4918de8ceff24a008c9b8b99fa34 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],0ea2995f6007d820a0c5d2be07564a5bd59fb14f 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],5640040d54e7bf6281b20a296faba70ef8bbf3d0 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],a964c614e873802cf80df68c7941e2018056798c 2026-10-10 docs: connect cast reuse to register value survival
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],85bc51034b49147671d18b51dc87dced880948f5 2026-10-10 proto: compare cursor and completion returns in private BPF steps
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],9f1b1717c70fb03f3b72693a472b543a92b9b8c7 2026-10-10 proto: measure spliced pipe page ownership and source close
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],78b1500868a81cd4da97e5a256ebd2fd5b70fabb 2026-10-10 docs: record repeated cast and register effect history audit
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],fc28346bd702655db2f1c2ea6610931896db8baa 2026-10-10 wk: publish corrected frozen-input replay invocation
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],3db5afc7d0ef035fc19f8a5727e70fd6122e6bc6 2026-10-10 docs(data): condense deferred bitfield-code transport and retain decision evidence
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],df951ea0edfb17c9e1f41cbbc6eb0dd7342085b1 2026-10-10 docs(data): retire newly aged published stack-code archive and audit
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],e10f447c1ae55c8f532f202984d063b2cba4e2e8 2026-10-10 asm: require retained source objects for normal batch preparation
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],6d26d9312bc4c48cb06f7cb85b755bd6934ddf88 2026-10-10 docs: complete private completion controls and frozen-input trade-offs
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],02fd0d26b937e4cb4f4d6bb42cbda4790972c313 2026-10-10 wk: retire published invalid replay intermediates
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],1d580375afaaeef6aeb527a1976787c9c3b9da9b 2026-10-10 docs(m2): record aged stack-code retirement and bitfield retention cutoffs
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],9b19b319a72faaf5a6b0c9522808585701811b4e 2026-10-10 docs(data): preserve measured outcomes for lessons-packet-and-private-review-20261010
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],e74030695be9a9bc8f8f47117f9c617f3dea15a6 2026-10-10 docs(data): preserve measured outcomes for lessons-completion-and-inputs-review-20261010
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],f8e045c128c9cf67c9c21b9cd123ef3420544656 2026-10-10 docs: complete atomic exchange and kernel macro lessons
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],207625661ad2948c916d4832765398cc5f4cc8a9 2026-10-10 docs: distinguish fixture and source-inventory preparation failures
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],d427b11e700d891e0ab84c125ff199ef64bb8e1d 2026-10-10 docs: separate used-initializer code dependencies from graph accounting
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],180b8064fc3788768550c750c6f8c37cbff63300 2026-10-10 docs(data): record archived required-object preparation
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],e0c78936591bd060394de61f64d80d4e6c24ffac 2026-10-10 docs(data): preserve measured outcomes for p-required-objects-20261010.tar.gz
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],e45a6a50abe0085e18128723016ae3b8a1979aef 2026-10-10 docs(data): connect preparation with completed p-required-objects-20261010 evidence
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],434cd03d074956491e611022da303a6b11f0bd61 2026-10-10 docs(data): preserve measured outcomes for proto-bpf-private-continuation-return-cursor-20261010
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],9ae4ee4dfbd55dc794c8716fea39732f5c93b34a 2026-10-10 docs(data): preserve measured outcomes for px1-spliced-pipe-page-ownership-20261010a
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],dd07fe468e7395d242b8a8873697bddee92bf95e 2026-10-10 docs(data): preserve measured outcomes for px3-xadd-memory-ticket-races-20261010-01
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],8aa39a7f7b2f158e9733bec39be5cd8b03147c98 2026-10-10 docs: retain October compiler ABI and composition evidence limits
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],c27eec1594ed9d92abafe2e20eb1182a69ee0c1c 2026-10-10 docs(data): preserve measured outcomes for sc-code-dependencies-20261010.tar.gz
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],3bebab198571d718934a27edef84bdd704cb7417 2026-10-10 docs: retain the later invalidation of the initial frozen replay
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],6fd76fdf6dbbcbfa621d68d71e7bef57f86e4163 2026-10-10 docs(data): connect preparation with completed sc-code-dependencies-20261010 evidence
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],087fb71016d5e100dfc35cc4b8283324c4cc8260 2026-10-10 docs(data): preserve measured outcomes for v-offset-next-20261010.tar.gz
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],ab4c739ac61fd01a844422feee99c8d1ef2c3190 2026-10-10 docs(data): connect preparation with completed v-offset-next-20261010 evidence
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],8e845df6644b69a4b817969c5c1dc7d7105d5ca0 2026-10-10 docs(data): retire aged stack-code publication raw after pushed evidence
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],7ac37a1d9ede70d34e0976a587c6202b9fee0b5b 2026-10-10 docs(data): record cleanup of 2 published raw entries
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],fef8f0daf59ac3ed13608aad8b154911d3207fe3 2026-10-10 docs: record October fixture and source-inventory review coverage
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],5aff4eb7657aff6cb395e6c98609eab2ea40c827 2026-10-10 docs(m2): record completed stack-code raw retirement
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],611f0ea507a3b982e6cdca3eb28ca80d0b7c246e 2026-10-10 docs(data): clarify assembly preparation scope
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],45f322752780bed3ff8297f7f5b02cf886f113d6 2026-10-10 docs(data): record return-effect and component-import archive retirements
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],ed5a0606b8c00abe56591b7af51f2597aa4707a5 2026-10-10 docs: qualify masked pointer spill permission and value uses
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],2fb594ecb72d4690ab4f5d244e2be05003626c05 2026-10-10 docs(m2): update stack-code retention after shared plan publication
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],36a9efe5b22c3ca90b16d55467edca36b906d8b9 2026-10-10 proto: measure concurrent XADD tickets with and without LOCK
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],22be27c4502d201b3c935507310b079922036c82 2026-10-10 docs: follow arena arithmetic through verifier width fixups
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],47ff164a25a296febd52b282ce2bb7dca0557c27 2026-10-10 docs: publish completion and prepared-input history review evidence
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],9d13596bff3b931a708763de768f0a21d1f5832c 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],87699dbc66d27fb1db4cd909d9b40945b007cc2f 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],f2e945d243066d61f7863aac7965a6d56d38cd8f 2026-10-10 proto: measure scalar end transport in private BPF steps
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],eff9ffbdd9a309bb3c82771af08ee6e5e6bb943f 2026-10-10 docs: publish manual completion review index and lane status
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],e58e208fd5a950600f3e5f0e55a3d7c186d2353f 2026-10-10 docs: close October era publication and availability cross-check
+lessons-scalar-and-ownership-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],f4a0b12b035fd53c2241a403dcceb7e105bb4660 2026-10-10 docs: record mask width and spill permission history audit
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,7,observation,text,"The native-route and closure-round period, before the all-eBPF end state. Each line links the problem's evidence, root cause, options and current rule. Dates identify retained era evidence, including inherited problems explicitly retired then; within a day, untimed records are grouped rather than assigned invented timestamps. **Fixed** means the recorded defect was repaired in its stated scope; **retired** means the mechanism was removed; **open** identifies a remaining obligation. Present-day status is an inference from [design.md](../design.md) and [implementation.md](../implementation.md), not a new execution result. Historical native-route successes supply no current closure-complete credit."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,20,observation,text,"+- **10-01, inherited:** [A separately merged launch adapter bypassed source analysis](../lessons/launch-adapter-outside-source-analysis.md) — Earlier LLVM linking exposed imports but left the guest rejected; adapter retired, complete compiled bootstrap and pointer contracts remain **open**."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,47,observation,text,"+The full [October 1 removal body and scoped deletion inventory](https://github.com/eunomia-bpf/ebpfos/commit/6c54c86127220040998dd9c4a6e83c1cac71313b) connect these inherited September defects to retirement of target_successor_runtime.py, target_upstream_jit_request.py, the adapter IR and both fixtures. Four existing lessons now retain that exact era boundary, without relabeling September host repairs as October execution. Sparse CPU metadata and object uniqueness do not prove allocation/refill or migration; selected byte replay does not prove live ownership or typed publication; earlier shared LLVM analysis left the recorded guest rejected. Those compiler/OS obligations remain open under today's [design](../design.md). The sorted-record repair and removed producer/consumer close the historical packaging contract, without authorization to recreate its redundant certificate gate."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,53,observation,text,"+This continuation read the complete [historical bound-import fixture](https://github.com/eunomia-bpf/ebpfos/blob/2b8caf8e9419e73210d2ce57cb263e9669038d0c/tools/componentizer/component_link/test-indirect-imports.py), its full October 5 body and complete fixture patch, the whole [73-line direct-entry report](toolchain-before-end-state/orphaned-bindings/i-indirect/COMPILER-PORT.md), and the existing fixture, call-contract, enum-encoding, relocation and debug-node lessons. The full I/LK source reports are already covered by the original whole-document review; this continuation additionally inspected complete I Steps 21–22 without claiming a new whole rereading of every unchanged report. Small LK attempt/host-result/guest-verdict/identity CSVs were read whole. Larger port/assembly outcome and scope CSVs were consumed in read-only analysis for stage counts and selected fields; truncated bulk output is not counted as a whole document or every cell read by eye. No original compressed raw, canonical IR, BTF or image was opened or replayed for this continuation."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,57,observation,text,"+Existing [call-contract](../lessons/component-call-contract-loss.md), [enum ABI](../lessons/btf-integer-encoding.md) and [relocation](../lessons/relocation-overlap-instruction.md) lessons retain the exact recovered scopes: original and current-only host controls are distinct; canonical #24 load/open failures execute no body; the #108 ordinary-subprogram oracle is not dynamic publication; 991 entry descriptions are not 991 emitted BPF objects; and different workload call totals do not measure speed. The assembly pair remains 763 compiled/21 admitted and bound/20 exercised with zero paired gain. Today's complete typed source/callee/data closure remains open; native import/coexistence mechanisms are retired."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,85,observation,text,- **08-27:** [A later dereference did not make every machine result a pointer](../lessons/koperation-result-width-versus-pointer-use.md) — Historical void/narrow result filter repaired; faithful machine results and pointer admission remain **open**.
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,91,observation,text,- **09-16:** [A sentinel-loop countdown overwrote the lookup result](../lessons/sentinel-loop-result-clobber.md) — Stale matcher/result repair recorded; terminator-read and request-identity claims corrected; general source-faithful lookup remains **open**.
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,98,observation,text,- **09-18:** [Host BPF setup failed before verifier admission](../lessons/host-bpf-capabilities-versus-guest-verdict.md) — Host capability/configuration limit kept diagnostic distinct from guest admission; September 30 KVM follow-up still unexecuted in that report; arena route retired.
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,101,observation,text,- **09-19:** [An i32 return type did not authorize a new errno path](../lessons/return-width-is-not-error-contract.md) — Invented errno fallback removed; arena route retired; faithful full error/cleanup closure remains **open**.
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,102,observation,text,"- **09-19:** [An arena probe cast a map immediate instead of its mapped address](../lessons/arena-probe-address-origin.md) — Address construction repaired in two sequential one-page controls; original invalid raw not independently recovered, general typed lifetime remains **open**."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,117,observation,text,"-The [collection](before-2026-10-problems.md) contains 366 individually documented problems bearing on the compiler, kernel/BPF, stock verifier, KVM, workspace/build infrastructure and organization, plus three summaries of unrelated historical work. The [consolidation table](before-2026-10-consolidation.csv) preserves the 99 workload, evaluation-harness and test-patch/trajectory problems absorbed into those summaries, including their dates, verdicts and immutable links to the previously published detail. This reorganizes the original 359-problem reading pass; it does not discard its source coverage. Each current chronological target appears once in the grouped index. The lesson files contain evidence, root cause, options, current rule and early detection. Historical questions left unexecuted or undiagnosed remain marked open; completing this documentation lane does not complete the compiler or revive the retired architectures."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,118,observation,text,"+The [collection](before-2026-10-problems.md) contains 367 individually documented problems bearing on the compiler, kernel/BPF, stock verifier, KVM, workspace/build infrastructure and organization, plus three summaries of unrelated historical work. The [consolidation table](before-2026-10-consolidation.csv) preserves the 99 workload, evaluation-harness and test-patch/trajectory problems absorbed into those summaries, including their dates, verdicts and immutable links to the previously published detail. This reorganizes the original 359-problem reading pass; it does not discard its source coverage. Each current chronological target appears once in the grouped index. The lesson files contain evidence, root cause, options, current rule and early detection. Historical questions left unexecuted or undiagnosed remain marked open; completing this documentation lane does not complete the compiler or revive the retired architectures."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,120,observation,text,"The lane read all 1,203 full commit messages selected through `2026-09-30T23:59:59Z`, from the first commit, [4918f885](https://github.com/eunomia-bpf/ebpfos/commit/4918f885), to the September 30 history. Git's date filter determines membership; the collection explains its calendar-date convention. The initial phase/history/operator documents and whole historical design snapshots were read, followed by the remaining experiment and review documents. The [path-level reading register](before-2026-10-reading.csv) accounts for all **940 distinct Markdown paths** touched by that era's log. Nine are identical archived copies of already-read documents; the register identifies their source. Recorded continuation references identify the whole snapshot read; empty reference fields identify the initial reading pass, without inventing an exact revision record. This is coverage of retained documents and selected whole snapshots, not a claim that every historical edit of every document was independently reread."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,125,observation,text,"Validation at [dcce430ef015](https://github.com/eunomia-bpf/ebpfos/commit/dcce430ef015) passed for **369 chronological targets**, **1,557 parent-repository and 84 kernel Git objects**, sorted dates, one grouped-index entry and all five sections per target, resolving local/consolidation links, all 99 exact original mappings, all 940 reading paths and all 1,203 parent-era commit memberships. Both existing CSVs remain below 1 MB. Concurrent dirty Markdown was checked at its committed version. This follow-up created no results directory or execution dataset, ran no compiler/host/KVM control, deleted no raw, copied no canonical IR/BTF/image and changed no product code. Small batches staged and pushed only explicit owned paths/hunks while preserving concurrent work."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,130,observation,text,"+A September 18 source/log review on 2026-10-10 adds the distinct [repeated pointer-cast cost problem](../lessons/repeated-pointer-casts-increase-proof-work.md), pushed in [2a12a3e43](https://github.com/eunomia-bpf/ebpfos/commit/2a12a3e43), and extends the existing [overwritten-register lesson](../lessons/overwritten-register-kept-pointer-alias.md), pushed in [a964c614e](https://github.com/eunomia-bpf/ebpfos/commit/a964c614e873802cf80df68c7941e2018056798c). The new file and extension each update their matching single grouped-index and chronological entry. The original projection counterexample and its withdrawal are already fully described in the verified/executed-divergence lesson and were not duplicated. The collection now has **370 targets: 367 detailed lessons and three unrelated-topic summaries**, preserving all 99 original mappings."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,132,observation,text,"+Two complete full-body selections were reread with `git log --reverse --format='%H%n%cI%n%B'`: nine bodies with `--since=2026-09-10T00:00:00Z --until=2026-09-19T00:00:00Z -- tools/component-gen/ebpfos_pointer_provenance_pass.cpp tests/llvm-guarded-pointer-integer`, and eight bodies with `--since=2026-09-18T00:00:00Z --until=2026-09-19T00:00:00Z -- tools/component-gen/target_upstream_jit_request.py tests/llvm-guarded-pointer-integer/test_arena_cast_dedupe.py`. Their union has **15 distinct commits**. A separate one-body cast-fixture selection overlaps those records. The whole [c20ce7dc helper/integration patch](https://github.com/eunomia-bpf/ebpfos/commit/c20ce7dc7d6aa63e01e833f1958b2e278699efb8), whole [126-line cast fixture](https://github.com/eunomia-bpf/ebpfos/blob/1e3cce494278762ea9ba3f4c9feaa0e82c8a20d1/tests/llvm-guarded-pointer-integer/test_arena_cast_dedupe.py) and complete Make invocation patch were read. The complete August [MOV transfer repair](https://github.com/eunomia-bpf/ebpfos/commit/4b676c9b98a62b3e5d4b8e46c0b2a999e50defd3), whole projected-constant fixture at 0868e10c and complete c3d27010 replacement-control patch were read. Cast insertion was a scoped source read; these are not fresh whole readings of the large retired packer or provenance pass."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,132,field,format,'%H%n%cI%n%B'`:
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,132,field,since,2026-09-10T00:00:00Z
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,132,field,until,2026-09-19T00:00:00Z
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,132,field,since,2026-09-18T00:00:00Z
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,132,field,until,2026-09-19T00:00:00Z
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,134,observation,text,"+The pinned kernel's complete check_atomic_rmw, atomic-load/store helpers and check_atomic dispatcher were inspected in [kernel/bpf/verifier.c at b9f21ad1](https://github.com/eunomia-bpf/ebpfos-linux/blob/b9f21ad136a09594ec22f255f2c35e7c81fd9ba2/kernel/bpf/verifier.c). This is function scope, not a whole verifier reread or new kernel-log audit. Whole design at c20ce7dc was read; its blob `3c6eb82ed08ec94f007d77a5bdf0ae78b354e5a9` matches previously reviewed September snapshots. Whole June–September phase record and successor retrospective were reread, as were the full verified/executed-divergence, overwritten-register and linear-survival lessons. AGENTS/current design were read whole; current index/TODO/chronology were scoped locators. Clipped combined displays were recovered in bounded pieces. Original completed era coverage remains **940 whole-document paths, 1,203 full parent bodies and 103 project-kernel bodies**."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,136,observation,text,"+The new lesson attributes casts 7,094→4,346, packed instructions 145,483→142,735 and peak states 2,422→461 to the complete original c20ce7dc commit body. Its named raw directory was unavailable here and had no tracked era-end files; no original serial comparison is independently recovered or rerun. The body explicitly retains the one-million processed-instruction refusal. Smaller static code and peak states are neither total-work equivalence nor a runtime speedup, and the baseline still contained a shared result stub instead of real source callees. The ten authored cast controls call only a host selector; no fixture invocation or BPF load was made by this lane. Reuse requires the same value, a path through the earlier conversion and no intervening modeled clobber; branch entries, ADD/reload, calls and independent registers are kept distinct."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,140,observation,text,"+Validation at [a964c614e873](https://github.com/eunomia-bpf/ebpfos/commit/a964c614e873802cf80df68c7941e2018056798c) passed for **370 chronological targets**, **1,564 parent-repository and 85 kernel Git objects**, sorted dates, one grouped-index entry and all five sections per target, resolving local/consolidation links, all 99 exact original mappings, all 940 reading paths and all 1,203 parent-era commit memberships. Both existing CSVs remain below 1 MB. Concurrent dirty Markdown was checked at its committed version; another lane's initially staged compiler batch was preserved while this lane read sources. This follow-up created no results directory or execution dataset, ran no compiler/host/KVM control, deleted no raw, copied no canonical IR/BTF/image and changed no product code. Small batches staged and pushed only explicit owned paths/hunks, preserving concurrent work. The final wording says the cast fixture calls the host selector, without suggesting an independently observed passing invocation."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,149,observation,text,"+Whole historical design at d9da97ad was read; comparison confirms the same blob `b8bcdba48913f33abb6cef15bfb502ebf61826fe` at 6a5d096f. The full [a673b1cc7 kernel body](https://github.com/eunomia-bpf/ebpfos-linux/commit/a673b1cc7c1cb9292a478e98c36ddd2fafc8112e) was reread, keeping its private loop-widening subject explicit. Complete reg_not_null, check_stack_write_fixed_off, adjust_reg_min_max_vals and check_alu_op functions were read at that pin. Complete short pointer-kind predicates, the permission helper in include/linux/bpf.h, and the relevant initialization/fixup branches were inspected. The era-end ab7bbbc2b arena arithmetic and fixup branches were cross-checked at their actual line positions. These are function/branch reads, not whole verifier, fixups or header rereads, and no modified-kernel behavior is credited as a fresh unchanged-stock result. The full existing spill, address-representation and arena-confinement lessons were read; AGENTS/current design were read whole, while current index/chronology/TODO were scoped. Combined clipped displays were recovered in bounded pieces. Original completed coverage remains **940 whole-document paths, 1,203 full parent bodies and 103 project-kernel bodies**."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,151,observation,text,"+The spill extension records ten authored additions, all using AND with 4095. The positive control asserts a word-width frame store and appended MOV32 before kernel fixups; it supplies no passing invocation, byte/halfword scalarization result or native/guest value comparison from this lane. Source inspection qualifies the original unconditional-scalar claim: ALU32 pointer copies first consult the actual allow_ptr_leaks condition, initialized through a CAP_PERFMON token check. No new permission, unprivileged load result or relaxed check is proposed. The helper's missing address/ALU64/load use treatment, the no-store negative's limited discrimination and index-only pair membership remain explicit source inferences. Ordinary producer pairing is retained; no real malformed request, accepted miscompilation, nondeterministic output or corrupt access is asserted."
+lessons-scalar-and-ownership-review-20261010/era-owner-idiom-patch.txt.gz,155,observation,text,"+Validation at [9d13596bff3b](https://github.com/eunomia-bpf/ebpfos/commit/9d13596bff3b) passed for **370 chronological targets**, **1,566 parent-repository and 88 kernel Git objects**, sorted dates, one grouped-index entry and all five sections per target, resolving local/consolidation links, all 99 exact original mappings, all 940 reading paths and all 1,203 parent-era commit memberships. Both existing CSVs remain below 1 MB. Concurrent dirty Markdown was checked at its committed version. This follow-up created no results directory or execution dataset, ran no compiler/host/KVM control, deleted no raw, copied no canonical IR/BTF/image and changed no product code. Small batches staged and pushed only explicit owned paths/hunks while preserving concurrent work."
+lessons-scalar-and-ownership-review-20261010:artifact-counts,0,json,regular_files,6
+lessons-scalar-and-ownership-review-20261010:artifact-counts,0,json,member_bytes,876077
+lessons-scalar-and-ownership-review-20261010:artifact-counts,0,json,extensions..gz,6
