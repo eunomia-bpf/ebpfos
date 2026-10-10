@@ -36,6 +36,8 @@ The [syscall and owners review](history/2026-10-10-lessons-syscall-owners-follow
 
 The [register and cycle review](history/2026-10-10-lessons-register-and-cycle-followup.md) extends the source review through `74626249`: native definition controls, narrowed indices, string byte effects, nested/cyclic owners, warmup history and an absent-raw refresh regression, with its adjacent CSV and retained compressed checks.
 
+The [ports and entered-calls review](history/2026-10-10-lessons-ports-and-entered-calls-followup.md) extends the source review through `fb0a629d`: immediate operands, actual interrupt context, original file users, dispatch controls and fixture preparation, with its adjacent CSV and retained compressed checks.
+
 ## Compilation and lifting
 
 - [A traversal matcher required the loaded value to reuse its address register](lessons/traversal-matcher-required-one-register.md) — A nonzero next-field load can use distinct address and result registers; matching grants no traversal proof.
@@ -406,6 +408,7 @@ The [register and cycle review](history/2026-10-10-lessons-register-and-cycle-fo
 - [A retained non-socket file does not root its owning socket cycle](lessons/px1-scm-rights-cycle-retained-reader.md) — Collection removed queued owners while a separate reader reference preserved its original methods until final close.
 - [Collecting queued owners leaves an entered sleeping call alive](lessons/px1-scm-rights-cycle-sleeping-reader.md) — A sleeping read retained its file and wait after collection dropped queued owners and every reader descriptor closed.
 - [One reader file can retain several entered calls after collection](lessons/px1-scm-rights-cycle-two-readers.md) — Joining one read left its sibling's original file and wait alive after descriptors and queued owners disappeared.
+- [A mapping retains future methods after file descriptors disappear](lessons/px1-scm-rights-cycle-mapped-reader.md) — A retained VMA invoked original fault methods after descriptor and queued owners disappeared in a native control.
 - [Receive shutdown reports readability without a queued datagram](lessons/receive-shutdown-readiness-with-empty-queue.md) — Shutdown readiness survived queue consumption while actual nonblocking receive returned EAGAIN.
 - [A truncated MSG_PEEK does not discard the queued file suffix](lessons/px1-scm-rights-partial-peek.md) — Partial peek installation destroyed only the copied list, leaving both original queued owners for a later receive.
 - [Read shutdown does not release queued file owners](lessons/px1-scm-rights-read-shutdown.md) — Receive shutdown retained existing datagrams and their file references until consumption or final socket release.
@@ -573,6 +576,7 @@ The [register and cycle review](history/2026-10-10-lessons-register-and-cycle-fo
 - [A native dispatch option changed both code shape and warmup sensitivity](lessons/px2-native-dispatch-shape-warmup.md) — Common callee bodies retained different measured history effects when native entries used jump tables or branch trees.
 - [Uniform target counts did not price a skewed native dispatch workload](lessons/px2-native-dispatch-target-skew.md) — Changed target frequencies altered relative dispatch costs with the same native entries, callees and work counts.
 - [Different branch directions did not establish a relative dispatch penalty](lessons/px2-native-dispatch-hot-position.md) — A matched dominant-target swap changed compiled branch paths without establishing a consistent relative timing change.
+- [A numeric-switch probability hint disappeared before native code generation](lessons/px2-native-dispatch-probability-loss.md) — Identical unlinked code and discarded profile metadata prevent timing-site differences from establishing a hint benefit.
 - [Equal caller counts did not determine the cost of sharing](lessons/px2-caller-order-sharing.md) — Complete-record order changed observed timing on the same loaded code without establishing a consistent change in sharing cost.
 - [Smaller eight-caller text left mixed-input timing inconclusive](lessons/px2-eight-caller-sharing-cycles.md) — Shared helpers saved loaded text while mixed-input paired cycle distributions supplied no consistent execution gain.
 - [Holding group width equal changed the apparent sharing threshold](lessons/px2-eight-step-sharing-break-even.md) — A matched-width comparison separated helper-sharing cost from the text savings of narrower groups.
