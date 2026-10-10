@@ -379,3 +379,5 @@ p-xchg-proof-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,4
 p-xchg-proof-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..c,1
 p-xchg-proof-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..py,1
 p-xchg-proof-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2
+p-xchg-proof-kvm-20261009.tar.gz,0,retention,freed_allocated_bytes,372736
+p-xchg-proof-kvm-20261009.tar.gz,0,retention,deleted_after_pushed_commit,7698f70dcebef68cd74a8644fed1b0f9806e3a36

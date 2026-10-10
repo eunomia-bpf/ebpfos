@@ -9916,3 +9916,5 @@ p-xchg-proof-20261009/baseline-mc.json,0,json,opcodes[63].function_names[18],__d
 p-xchg-proof-20261009/baseline-mc.json,0,json,opcodes[63].function_names[19],__do_trace_cdev_update
 p-xchg-proof-20261009/baseline-mc.json,0,json,opcodes[63].function_names[20],__do_trace_console
 p-xchg-proof-20261009/baseline-mc.json,0,json,opcodes[63].function_names[21],__do_trace_contention_begin
+p-xchg-proof-20261009.tar.gz,0,retention,freed_allocated_bytes,2555904
+p-xchg-proof-20261009.tar.gz,0,retention,deleted_after_pushed_commit,7698f70dcebef68cd74a8644fed1b0f9806e3a36
