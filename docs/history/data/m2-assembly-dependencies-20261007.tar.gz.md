@@ -19,7 +19,7 @@ No invocation was recovered from selected text; file labels identify scope, with
 | `m2-assembly-dependencies-20261007/fixture-controls.log` | `diagnostic` | 16 inline cases + module call, unknown/partial/data controls, deterministic output and unchanged input: pass |
 | `m2-assembly-dependencies-20261007/assembly-calls-summary.json` | `module_assembly.instruction_count` | 281 |
 
-[Key extract](m2-assembly-dependencies-20261007.tar.gz.key.csv): 320 rows, 36,329 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-assembly-dependencies-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
@@ -27,5 +27,4 @@ Inspection streamed 16 regular members; 9 selected text observations. Images, IR
 
 ## Retention
 
-Raw retained for linked historical reports. Full JSON aggregation agrees with the saved summary: 32,837 inline sites in 7,566 functions; 2,150 sites in 1,515 functions contain calls. Parser failures affect 16,745 sites and unexpanded templates 21,887; these categories overlap. Exact transfer and flag distributions are extracted. `measurement_only=true`: no new compiler, verifier, KVM or closure-complete result is claimed.
-
+Raw removed after this analysis and its CSV were pushed (commit `047570db`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

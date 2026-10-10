@@ -24,7 +24,7 @@ The original recorded control covers `__memcpy`, `memcpy_orig`. Its summary reco
 | `p-asm-copy-family-20261007/admission-verifier.log` | `diagnostic` | processed 4215 insns (limit 1000000) max_states_per_insn 4 total_states 45 peak_states 45 mark_read 0 |
 
 
-[Key extract](p-asm-copy-family-20261007.tar.gz.key.csv): 496 rows, 42,378 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](p-asm-copy-family-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
@@ -32,5 +32,4 @@ Inspection streamed 58 regular members; 48 selected text observations. Images, I
 
 ## Retention
 
-Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
-
+Raw removed after this analysis and its CSV were pushed (commit `047570db`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

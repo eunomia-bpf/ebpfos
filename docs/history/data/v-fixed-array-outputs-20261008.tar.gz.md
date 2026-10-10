@@ -25,7 +25,7 @@ Host contract controls explicitly decline stock admission claims. The CSV keeps 
 | `v-fixed-array-outputs-20261008/host/typed.log` | `diagnostic` | {"call_parameters":4,"container_relations":0,"field_accesses":2,"forward_enums":0,"global_storage_roots":0,"import_prototypes":0,"integer_pointer_values":1,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_ |
 
 
-[Key extract](v-fixed-array-outputs-20261008.tar.gz.key.csv): 1,472 rows, 156,332 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](v-fixed-array-outputs-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
@@ -33,5 +33,4 @@ Inspection streamed 166 regular members; 103 selected text observations. Images,
 
 ## Retention
 
-Raw retained for the linked historical report. The archived `changed-contracts.cpp` writer declares function, zero-based argument index and writable byte extent; all ten headerless rows now have named cells in the CSV. Earlier positional cells remain. Original `get_avenrun` admission and execution remain unmeasured; contract rows add no admissions.
-
+Raw removed after this analysis and its CSV were pushed (commit `047570db`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
