@@ -28,6 +28,15 @@ blobs trigger recomputation rather than admission or a cached rejection.
 
 Inference: redundant canonical artifacts, expanded raw output and large numbers of compressed tiny files all contributed; no per-lane disk attribution is inferred without an inventory.
 
+The later [data retirement continuation](../history/data/RETIREMENT.md) found
+another source of retained output: the data cleanup selected directories and
+tar archives but skipped standalone historical logs and JSON reports. Their
+analyses and extracts were already pushed and they had aged beyond the
+retention window. The cleanup now includes standalone report formats, using
+the same publication, age and active-use checks. The linked retirement CSV
+records those removals and the documented reasons for retaining other raw.
+No canonical inputs or active WK output were touched.
+
 ## Options and trade-offs
 
 Keeping everything expanded eases inspection but consumes capacity. Per-run canonical copies improve local convenience while multiplying the largest assets. Reusing durable originals and compressing completed output costs archive/read effort, preserves raw evidence and avoids verifier/runtime changes. Keeping compact historical tables while limiting full raw runs trades deep old diagnostics for reliable ongoing work; cited unavailable artifacts must remain honestly identified.

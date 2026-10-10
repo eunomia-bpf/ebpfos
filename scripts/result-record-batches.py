@@ -176,7 +176,7 @@ def cleanup(streamed_only=False):
         if raw.is_symlink() or not raw.exists():
             continue
         directory = raw.is_dir()
-        if not directory and (not name.endswith((".tar.gz", ".tar.xz")) or not raw.is_file()):
+        if not directory and (not name.endswith((".tar.gz", ".tar.xz", ".log", ".json", ".csv", ".tsv", ".txt", ".log.gz", ".csv.gz", ".tsv.gz", ".txt.gz")) or not raw.is_file()):
             continue
         stat = raw.stat()
         age_date = row.get("newest_raw_utc") or row["mtime_utc"]

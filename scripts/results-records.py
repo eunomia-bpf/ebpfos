@@ -481,7 +481,7 @@ def analyze(names, refresh=False):
                 continue
             base = Path(member).name.lower().removesuffix(".gz")
             if kind == "large_text_not_read":
-                limitations.append(f"{member}: {content} bytes of text not read")
+                limitations.append(f"{member}: text exceeded the reader limit; its size is recorded in the CSV")
                 values.append([member, 0, "limitation", "unread_bytes", content])
                 continue
             if kind == "inspection_scope":
@@ -503,7 +503,7 @@ def analyze(names, refresh=False):
                 else:
                     start = len(values)
                     if kind == "table_summary" and parsed.get("malformed_rows", 0):
-                        limitations.append(f"{member}: {parsed['malformed_rows']} rows disagree with the table header")
+                        limitations.append(f"{member}: some rows disagree with the table header; the CSV records the extent")
                     if kind == "table_summary" and not parsed.get("schema_known", parsed.get("header_recognized", True)):
                         limitations.append(f"{member}: no unambiguous named header; cells retained by position, column meanings need review")
                     def flatten(value, key=""):
@@ -554,7 +554,9 @@ def analyze(names, refresh=False):
                                 text = "\n".join(dict.fromkeys(lines[:4] + lines[-2:]))
                             if len(text.encode()) <= 16000:
                                 values.append([member, 0, "json", key, text])
-                                if re.search(r"count|total|pass|fail|status|verdict|admit|elapsed|duration|mismatch|error|reason|(?:^|\.)rows$|^regular_files$|^member_bytes$|^elf_headers\.", key, re.I):
+                                if (re.search(r"count|total|pass|fail|status|verdict|admit|elapsed|duration|mismatch|error|reason", key, re.I)
+                                        and not (kind in {"table_summary", "artifact_summary"}
+                                                 and re.search(r"rows|bytes|regular_files|^counts|^elf_headers", key, re.I))):
                                     findings.append((member, f"{key}={text}"))
                             else:
                                 limitations.append(f"{member}: scalar {key} too large for a key-data record")
@@ -570,7 +572,7 @@ def analyze(names, refresh=False):
                         values.append([member, 0, "table", "rows_excluding_header", str(len(table)-1)])
                         for i, cells in enumerate(table[1:], 1):
                             values.append([member, i, "table_row", "columns", json.dumps(dict(zip(header, cells)), ensure_ascii=False)])
-                        findings.append((member, f"{len(table)-1} data rows; columns: {', '.join(header[:20])}"))
+                        findings.append((member, f"Recorded table columns: {', '.join(header[:20])}; see the linked CSV"))
                         structured.append(member)
                         outcome_count += int(any(re.search(r"status|verdict|pass|fail|admit|result", h, re.I) for h in header))
                         continue
@@ -658,8 +660,8 @@ def analyze(names, refresh=False):
             if len(contexts) >= 1:
                 break
         lines = [f"# {name}", "", f"Recorded 2026-10-10 from `results/{name}`. "
-                 f"Run date {row['date']} ({row['date_source']}); lane {row['lane']}; "
-                 f"stored allocation {int(row['allocated_bytes']):,} bytes.", ""]
+                 f"Run date {row['date']} ({row['date_source']}); lane {row['lane']}. "
+                 "Storage and raw availability are recorded in the [inventory](INDEX.md).", ""]
         if contexts:
             lines += ["The existing committed document records experiment context and inputs:", ""]
             for document, paragraph in contexts:
