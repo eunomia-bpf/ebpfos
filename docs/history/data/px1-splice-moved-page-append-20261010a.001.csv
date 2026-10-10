@@ -1,0 +1,10 @@
+member,line_in_preview,record,key,value
+px1-splice-moved-page-append-20261010a/build.log.gz,2,observation,text,probe.c:54:13: error: implicit declaration of function ‘page_ref_count’ [-Werror=implicit-function-declaration]
+px1-splice-moved-page-append-20261010a/build.log.gz,2,field,Werror,implicit-function-declaration]
+px1-splice-moved-page-append-20261010a/build.log.gz,6,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: probe.o] Error 1
+px1-splice-moved-page-append-20261010a/build.log.gz,7,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+px1-splice-moved-page-append-20261010a/build.log.gz,8,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+px1-splice-moved-page-append-20261010a/build.log.gz,9,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+px1-splice-moved-page-append-20261010a:artifact-counts,0,json,regular_files,3
+px1-splice-moved-page-append-20261010a:artifact-counts,0,json,member_bytes,2115
+px1-splice-moved-page-append-20261010a:artifact-counts,0,json,extensions..gz,3
