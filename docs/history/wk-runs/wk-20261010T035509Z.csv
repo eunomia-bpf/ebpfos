@@ -1,80 +1,94 @@
 scope,metric,value,unit,raw_source
-partial compilation,attempted,17300,functions,progress.json.gz
-partial compilation,compiled,11337,functions,progress.json.gz
-partial compilation,inventory,21322,functions,progress.json.gz
+original functions,denominator,20965,functions,summary.json.gz
+original functions,measured,20965,functions,summary.json.gz
+original functions,compiled,13875,functions,summary.json.gz
+original functions,own_body_admitted,2840,functions,summary.json.gz
+original functions,closure_complete,2639,functions,summary.json.gz
+auxiliary functions,measured,357,functions,summary.json.gz
+auxiliary functions,compiled,226,functions,summary.json.gz
+auxiliary functions,admitted,11,functions,summary.json.gz
+delta versus results/wk-20261010T001808Z,compiled,24,functions,summary.json.gz
+delta versus results/wk-20261010T001808Z,admitted,27,functions,summary.json.gz
+delta versus results/wk-20261010T001808Z,closure_complete,34,functions,summary.json.gz
+normalized cause,dependency not compiled,9330,functions,summary.json.gz
+normalized cause,assembly: typed CPU/context storage binding required,3711,functions,summary.json.gz
+normalized cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2168,functions,summary.json.gz
+normalized cause,assembly: opcode=TRAP; instruction or operand lowering required,252,functions,summary.json.gz
+normalized cause,verifier_limit: The sequence of # jumps is too complex.,222,functions,summary.json.gz
+normalized cause,loop_bound: infinite loop detected at insn #,185,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'mem_or_null',175,functions,summary.json.gz
+normalized cause,no_diagnostic_store,145,functions,summary.json.gz
+normalized cause,dependency binding unresolved,134,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'scalar',116,functions,summary.json.gz
+normalized cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,109,functions,summary.json.gz
+normalized cause,codegen: unimplemented opcode,106,functions,summary.json.gz
+normalized cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,92,functions,summary.json.gz
+normalized cause,codegen: unsupported argument ABI,90,functions,summary.json.gz
+normalized cause,assembly: opcode=STAC; instruction or operand lowering required,89,functions,summary.json.gz
+normalized cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",70,functions,summary.json.gz
+normalized cause,"assembly: Linux exception recovery (RDMSR, type 9)",68,functions,summary.json.gz
+normalized cause,verifier_limit: BPF program is too large. Processed # insn,65,functions,summary.json.gz
+normalized cause,linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,63,functions,summary.json.gz
+normalized cause,assembly: opcode=OR8mi; instruction or operand lowering required,61,functions,summary.json.gz
+blocking callee (overlapping sets),sized_strscpy,8930,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_apic_call_read,8915,functions,summary.json.gz
+blocking callee (overlapping sets),copy_from_kernel_nofault,8915,functions,summary.json.gz
+blocking callee (overlapping sets),_prb_read_valid,8912,functions,summary.json.gz
+blocking callee (overlapping sets),__mod_zone_page_state,8911,functions,summary.json.gz
+blocking callee (overlapping sets),ktime_get_with_offset,8910,functions,summary.json.gz
+blocking callee (overlapping sets),mod_node_page_state,8908,functions,summary.json.gz
+blocking callee (overlapping sets),strncpy_from_user,8906,functions,summary.json.gz
+blocking callee (overlapping sets),cpu_util,8905,functions,summary.json.gz
+blocking callee (overlapping sets),ktime_get,8905,functions,summary.json.gz
+cache operation,build/sections.so_reused,1,operations,summary.json.gz
+cache operation,build/abi.so_reused,1,operations,summary.json.gz
+cache operation,build/subprograms.so_reused,1,operations,summary.json.gz
+cache operation,build/cttz.so_reused,1,operations,summary.json.gz
+cache operation,build/induction.so_reused,1,operations,summary.json.gz
+cache operation,build/memory.so_reused,1,operations,summary.json.gz
+cache operation,build/bounds.so_reused,1,operations,summary.json.gz
+cache operation,build/returns.so_reused,1,operations,summary.json.gz
+cache operation,build/arg-packets.so_reused,1,operations,summary.json.gz
+cache operation,build/types.so_reused,1,operations,summary.json.gz
+cache operation,build/loop-counts.so_reused,1,operations,summary.json.gz
+cache operation,build/clamp.so_reused,1,operations,summary.json.gz
+cache operation,build/fences.so_reused,1,operations,summary.json.gz
+cache operation,build/kop-bindings.so_reused,1,operations,summary.json.gz
+cache operation,build/bindings.so_reused,1,operations,summary.json.gz
+cache operation,build/assembly.so_reused,1,operations,summary.json.gz
+cache operation,build/loader_reused,1,operations,summary.json.gz
+cache operation,build/wide-integers.so_reused,1,operations,summary.json.gz
+cache operation,build/identities.so_reused,1,operations,summary.json.gz
+cache operation,build/rounded.so_reused,1,operations,summary.json.gz
+cache operation,build/offsets.so_reused,1,operations,summary.json.gz
+cache operation,build/roundtrips.so_reused,1,operations,summary.json.gz
+cache operation,build/scaled.so_reused,1,operations,summary.json.gz
+cache operation,build/tables.so_reused,1,operations,summary.json.gz
+cache operation,build/units_reused,1,operations,summary.json.gz
+cache operation,build/asm-files.so_reused,1,operations,summary.json.gz
+cache operation,build/driver_reused,1,operations,summary.json.gz
+cache operation,build/linker_reused,1,operations,summary.json.gz
+cache operation,image/assembly_executed,1,operations,summary.json.gz
+cache operation,image/bindings_executed,1,operations,summary.json.gz
+cache operation,image/prepare_executed,1,operations,summary.json.gz
+cache operation,lower/idioms_reused,21310,operations,summary.json.gz
+cache operation,lower/assembly_executed,22555,operations,summary.json.gz
+cache operation,lower/optimize_executed,22555,operations,summary.json.gz
+cache operation,lower/types_executed,22555,operations,summary.json.gz
+cache operation,lower/assembly-requirements_executed,20263,operations,summary.json.gz
+cache operation,lower/codegen_executed,6306,operations,summary.json.gz
+cache operation,lower/codegen_reused,9268,operations,summary.json.gz
+cache operation,lower/idioms_executed,1245,operations,summary.json.gz
+cache operation,extraction_executed,1,operations,summary.json.gz
+cache operation,link/source_executed,1233,operations,summary.json.gz
+cache operation,link/driver_executed,5568,operations,summary.json.gz
+cache operation,link/driver_reused,8533,operations,summary.json.gz
+cache operation,link/codegen_executed,4335,operations,summary.json.gz
+cache operation,link/codegen_reused,8533,operations,summary.json.gz
+cache operation,stock_load_executed,2867,operations,summary.json.gz
+cache operation,stock_load_reused,11161,operations,summary.json.gz
+before report/audit,elapsed,10240.022932293825,seconds,summary.json.gz
 host regression diagnostics,tests_passed,85,tests,evidence-control.json.gz
 host archive metadata control,before_missing_fields,3,observations,evidence-control.json.gz
 host archive metadata control,after_missing_fields,0,observations,evidence-control.json.gz
 host archive metadata control,after_equal_extracts,True,observations,evidence-control.json.gz
-incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
-completed compilation only,compiled_originals,13875,functions,compiler-checkpoint.json.gz
-completed compilation only,compiled_auxiliary,226,functions,compiler-checkpoint.json.gz
-completed compilation only,original_denominator,20965,functions,compiler-checkpoint.json.gz
-completed compilation only,compiled_total,14101,functions,compiler-checkpoint.json.gz
-compiler delta gained,adjust_scalar_min_max_vals,1,function,compiler-checkpoint.json.gz
-compiler delta gained,bhi_apply_mitigation,1,function,compiler-checkpoint.json.gz
-compiler delta gained,bpf_ebpfos_x86_rdseed64,1,function,compiler-checkpoint.json.gz
-compiler delta gained,cpu_set_bug_bits,1,function,compiler-checkpoint.json.gz
-compiler delta gained,event_trace_init_fields,1,function,compiler-checkpoint.json.gz
-compiler delta gained,fpu__init_system_xstate,1,function,compiler-checkpoint.json.gz
-compiler delta gained,its_apply_mitigation,1,function,compiler-checkpoint.json.gz
-compiler delta gained,l1tf_apply_mitigation,1,function,compiler-checkpoint.json.gz
-compiler delta gained,mds_apply_mitigation,1,function,compiler-checkpoint.json.gz
-compiler delta gained,mmio_apply_mitigation,1,function,compiler-checkpoint.json.gz
-compiler delta gained,native_calibrate_tsc,1,function,compiler-checkpoint.json.gz
-compiler delta gained,retbleed_apply_mitigation,1,function,compiler-checkpoint.json.gz
-compiler delta gained,retbleed_parse_cmdline,1,function,compiler-checkpoint.json.gz
-compiler delta gained,rfds_apply_mitigation,1,function,compiler-checkpoint.json.gz
-compiler delta gained,show_stat,1,function,compiler-checkpoint.json.gz
-compiler delta gained,spec_ctrl_bhi_dis,1,function,compiler-checkpoint.json.gz
-compiler delta gained,spectre_v2_apply_mitigation,1,function,compiler-checkpoint.json.gz
-compiler delta gained,spectre_v2_parse_cmdline,1,function,compiler-checkpoint.json.gz
-compiler delta gained,spectre_v2_select_rsb_mitigation,1,function,compiler-checkpoint.json.gz
-compiler delta gained,srso_apply_mitigation,1,function,compiler-checkpoint.json.gz
-compiler delta gained,ssb_apply_mitigation,1,function,compiler-checkpoint.json.gz
-compiler delta gained,taa_apply_mitigation,1,function,compiler-checkpoint.json.gz
-compiler delta gained,tsa_apply_mitigation,1,function,compiler-checkpoint.json.gz
-compiler delta gained,tsx_init,1,function,compiler-checkpoint.json.gz
-compiler delta gained,vmscape_parse_cmdline,1,function,compiler-checkpoint.json.gz
-compiler delta lost,sha256_blocks_generic,1,function,compiler-checkpoint.json.gz
-compile cache operation,build/sections.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/abi.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/subprograms.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/cttz.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/induction.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/memory.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/bounds.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/returns.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/arg-packets.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/types.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/loop-counts.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/clamp.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/fences.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/kop-bindings.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/bindings.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/assembly.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/loader_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/wide-integers.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/identities.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/rounded.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/offsets.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/roundtrips.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/scaled.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/tables.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/units_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/asm-files.so_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/driver_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,build/linker_reused,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/assembly_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/bindings_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/prepare_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/idioms_reused,21310,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/assembly_executed,21322,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/optimize_executed,21322,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/types_executed,21322,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/assembly-requirements_executed,19103,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/codegen_executed,5146,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/codegen_reused,9268,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/idioms_executed,12,operations,compiler-checkpoint.json.gz
-compile cache operation,extraction_executed,1,operations,compiler-checkpoint.json.gz
-compile phase before preparation,cache_elapsed,2043.3145790668204,seconds,compiler-checkpoint.json.gz
