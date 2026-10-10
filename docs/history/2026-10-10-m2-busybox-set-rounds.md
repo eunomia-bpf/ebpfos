@@ -12536,3 +12536,28 @@ updated, with no new lesson file. At the queue check, no uncovered eligible
 or unrecorded run remains; next actual cutoff is V pointer-joins 18:58:05 UTC.
 Other documented holds and active WK/tool inputs remain. No new M2 compiler,
 verifier, KVM or whole-image round; no canonical copies; boot/BusyBox untested.
+
+## Pointer-join retirement and store-record preparation — 2026-10-10 19:05 UTC
+
+| Rule / record | Functions newly admitted | Differential test / evidence |
+| --- | --- | --- |
+| Historical local pointer joins | Linux gain unmeasured; original local-slot control admitted | [Analysis/CSVs](data/v-pointer-joins-20261009.tar.gz.md): saved final native/BPF cases match; initial assignment-marker failure and old-type-pass refusal retained. |
+| Historical fault-store footprints | No scoped Linux admission; original driver control admitted | [Analysis/CSVs](data/p-stores-20261009.tar.gz.md): saved initial/final valid-destination payloads match; NULL/short bounds refuse; recovery/concurrent ordering untested. |
+
+V recovery/index: `7497b6032` / `5a5aea971`. Another lane retired raw at the
+actual cutoff (`4d9fad4df`, pre-deletion publication `72534a4f`); every
+then-linked companion matches that published source. M2 did not delete it;
+availability reconciled at `c68d45d94`. The new [assignment-marker lesson](../lessons/assignment-markers-describe-stack-storage.md)
+was indexed with its file (`cfe20a93d`).
+
+P's compact analysis and recovered logs/commands/prior narrative are pushed
+(`7080cb8e3`). A concurrent refresh displaced its selected link update;
+`e5c5b8656` restores the two named rows and verifies the published companions.
+The existing [shared-checkout lesson](../lessons/shared-checkout-commits.md)
+records that recurrence (`f49409dcf`). P raw stays until 19:07:44 UTC.
+
+The queue has no uncovered eligible or unrecorded run. Remaining holds and
+active WK inputs stay retained. WK's completed verdicts remain `162136`;
+active `181917` adds no completed stock join. Switching and CORE membership
+stay frozen, STATUS/CORE stay one page. No M2 compiler/verifier/KVM run,
+whole-image batch or canonical copy; boot/BusyBox untested.
