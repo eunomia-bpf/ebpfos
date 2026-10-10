@@ -1,0 +1,10 @@
+source,source_line,diagnostic
+i-entry-bridge-20261005/slot-kvm/snapshot-header-mismatch.log,707,"/workspaces/repository/.build/i-entry-src/kernel/bpf/verifier.c:6651:62: error: too few arguments to function call, expected 5, have 4"
+i-entry-bridge-20261005/slot-kvm/snapshot-include-mismatch.log,349,/workspaces/repository/.build/i-entry-src/kernel/ebpfos/imports-generated.c:26:10: fatal error: 'cut-imports-generated.inc' file not found
+i-entry-bridge-20261005/slot-kvm/same-file-copy-attempt.log,1,cp: '/workspaces/repository/results/i-entry-bridge-20261005/slot-kvm/native-contract.json' and '/workspaces/repository/results/i-entry-bridge-20261005/slot-kvm/native-contract.json' are the same file
+i-entry-bridge-20261005/slot-kvm/failed-seal-console.log,202,libbpf: BTF loading error: -EINVAL
+i-entry-bridge-20261005/slot-kvm/failed-seal-console.log,231,[12] FUNC ebpfos_function_entry type_id=9 Invalid arg#1
+i-entry-bridge-20261005/slot-kvm/failed-seal-console.log,240,I_SLOT_FAIL seal errno=18
+i-entry-bridge-20261005/slot-kvm/failed-map-info-console.log,201,libbpf: BTF loading error: -EINVAL
+i-entry-bridge-20261005/slot-kvm/failed-map-info-console.log,230,[12] FUNC ebpfos_function_entry type_id=9 Invalid arg#1
+i-entry-bridge-20261005/slot-kvm/failed-map-info-console.log,239,I_SLOT_FAIL program maps errno=14

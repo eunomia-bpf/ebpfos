@@ -1,0 +1,15 @@
+source,source_line,record,id,jit_bytes,errno,status,compiled_delta,fallback_delta,composed,exercised,compared,compiled,fallback
+i-entry-bridge-20261005/slot-kvm/failed-map-info-console.log,238,I_SLOT_ADMITTED,4,1091,,,,,,,,,
+i-entry-bridge-20261005/slot-kvm/failed-map-info-console.log,239,I_SLOT_FAIL,,,14,,,,,,,,
+i-entry-bridge-20261005/slot-kvm/failed-map-info-console.log,240,I_SLOT_GUEST_EXIT,,,,1,,,,,,,
+i-entry-bridge-20261005/slot-kvm/console.log,205,I_SLOT_ADMITTED,4,1091,,,,,,,,,
+i-entry-bridge-20261005/slot-kvm/console.log,206,I_SLOT_BUSYBOX,,,,,44,0,,,,,
+i-entry-bridge-20261005/slot-kvm/console.log,207,I_SLOT_PASS,,,,,,,1,1,12000,10044,2288
+i-entry-bridge-20261005/slot-kvm/console.log,208,I_SLOT_GUEST_EXIT,,,,0,,,,,,,
+i-entry-bridge-20261005/slot-kvm/failed-seal-console.log,239,I_SLOT_ADMITTED,4,1091,,,,,,,,,
+i-entry-bridge-20261005/slot-kvm/failed-seal-console.log,240,I_SLOT_FAIL,,,18,,,,,,,,
+i-entry-bridge-20261005/slot-kvm/failed-seal-console.log,241,I_SLOT_GUEST_EXIT,,,,1,,,,,,,
+i-entry-bridge-20261005/slot-kvm/driver.log,3,I_SLOT_ADMITTED,4,1091,,,,,,,,,
+i-entry-bridge-20261005/slot-kvm/driver.log,4,I_SLOT_BUSYBOX,,,,,44,0,,,,,
+i-entry-bridge-20261005/slot-kvm/driver.log,5,I_SLOT_PASS,,,,,,,1,1,12000,10044,2288
+i-entry-bridge-20261005/slot-kvm/driver.log,6,I_SLOT_GUEST_EXIT,,,,0,,,,,,,
