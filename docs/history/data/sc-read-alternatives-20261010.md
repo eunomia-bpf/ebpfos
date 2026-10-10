@@ -1,30 +1,11 @@
-# sc-read-alternatives-20261010
+# Read alternatives in host callback discovery
 
-Recorded 2026-10-10 from `results/sc-read-alternatives-20261010`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/sc-read-alternatives-20261010/`. Saved commands compile the ordinary indirect-call and object-copy/prototype fixtures with Clang at `-O1 -g`, with function specialization disabled, then run `ebpfos-indirect-discovery,verify`. Before/after IR and fixture discovery JSON are retained; exact compiler version, stock loader output and KVM execution are absent from this snapshot.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc read alternatives 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The [query extract](sc-read-alternatives-20261010.queries.csv) preserves field definitions, dependencies, call origins, targets, nullability, open/closed decisions and unknown writes. In the object-copy fixture the source method has a known body and compatible erased LLVM call shape, but its BTF prototype disagrees and the callback remains open. Copying callback storage does not remove that type or write obligation. The original CSVs in the [index](INDEX.md) retain saved command and artifact observations.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Current assessment: host discovery outputs for selected fixtures, with no canonical Linux query or completed safety/stock-admission comparison yet retained. Exact pointer alternatives must preserve source records, offsets and type obligations; an available body or LLVM prototype alone does not close a callback. The existing [signature-record lesson](../../lessons/signature-btf-records.md) records this distinction. Raw is held for the active SC producer to finish its query and comparisons.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-- `sc-read-alternatives-20261010/object_copy_prototype_fixture-discovery.json`: unattributed_writes[0].reason=opaque_indirect_memory_effect
-- `sc-read-alternatives-20261010/build.log`: In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 14 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [sc-read-alternatives-20261010.001.csv](sc-read-alternatives-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
