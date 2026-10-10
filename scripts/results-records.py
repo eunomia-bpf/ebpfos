@@ -245,11 +245,11 @@ def inspect(names):
                             header = ["metric", "count"]
                             schema_known = True
                             schema_source = "tools/componentizer/plan/import_layout_compare.py, import_second_hop_compare.py and module_machine_frontier.py: summary output"
-                        elif (not has_header and base == "recursion.tsv" and len(first) == 2
+                        elif (not has_header and base == "recursion.tsv" and len(first) in (2, 3)
                               and first[0].isdigit() and first[1].startswith("/")):
-                            header = ["provider_expansion_depth", "source_file"]
+                            header = ["provider_expansion_depth", "source_file"] + (["added_functions"] if len(first) == 3 else [])
                             schema_known = True
-                            schema_source = "df6925612:tools/componentizer/imports/trial.py recursion output (retired native-import route)"
+                            schema_source = "df6925612 and a65311551:tools/componentizer/imports/trial.py recursion output (retired native-import route); optional third cell names added functions"
                         elif (not has_header and re.fullmatch(r"[0-9]+\.tsv", base)
                               and len(first) == 3 and all(cell.isdigit() for cell in first)
                               and any(part.startswith("field-") or part in {"load-before", "load-after"}
