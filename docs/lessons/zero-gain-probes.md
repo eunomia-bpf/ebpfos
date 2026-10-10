@@ -38,6 +38,8 @@ The earlier [September 8 stored-pointer rule](https://github.com/eunomia-bpf/ebp
 
 ## Root cause
 
+On 2026-10-10 [315277e2](https://github.com/eunomia-bpf/ebpfos/commit/315277e2c8973210e833386bb221ec08e66aa61c), SC tested a recursion-set cleanup against 54 ranked core callback prototype pairs. Baseline and candidate both return 49 compatible/five rejected, so the product candidate is withheld. [Source-effect prerequisites and CSV](../../experiments/sc-static-calls/effect-prerequisites.md), raw `results/sc-core-prototype-20261010.tar.gz`, retain C++ BTF diagnostics and the separate CRLF reporting failure. Neither successful type comparisons nor removing completed recursion pairs supplies callback authority, closes an effect set or establishes stock admission. No IR discovery, KVM, full batch or performance experiment ran; the probe avoids maintaining a rule with no observed recovery.
+
 The subsequent SC [exact subrecord check](../../experiments/sc-static-calls/native-subrecord-effects.md)
 recovered six native identities through constant aggregate member addresses,
 but changed no write classification or callback-field set in 132 stores from

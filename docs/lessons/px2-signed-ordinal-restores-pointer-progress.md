@@ -65,4 +65,6 @@ spills together. Include actual kernel overflow options before attributing a pro
 
 ## Related lessons
 
+The separate later [overflow-flag comparison](px2-kernel-overflow-flag-reverses-ordinal-promotion.md) now measures the previously open flag question, and the [wide-ordinal comparison](px2-wide-ordinal-keeps-kernel-overflow-flags.md) tests pointer progress with the flag retained. Those results do not retroactively change this default-flags experiment.
+
 [Narrow unmasked ordinals](px2-narrow-unmasked-ordinal-keeps-address-construction.md), [wide ordinal pointer bias](px2-unmasked-ordinal-becomes-biased-pointer.md), [loop counter width](px2-loop-counter-width.md).
