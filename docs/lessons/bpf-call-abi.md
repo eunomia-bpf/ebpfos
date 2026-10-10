@@ -33,11 +33,17 @@ The October 4 LK initial `pinned-compact` diagnostic accepted an int-versus-u64 
 
 The distinct 2026-10-10 [native SRet lesson](native-sret-is-still-an-aggregate-result.md) records why a void IR return can still request an unsupported native record-result convention, with the private output-storage repair, actual `build_open_how` comparison and pending containing-WK gain.
 
+The [October 5 C++ import-ABI controls](../history/data/lk-cpp-import-abi-20261005.tar.gz.md) retain actual Clang signed-char and byval calling conventions. Compatible imports preserve return/argument extension and storage alignment; recreated declarations take the call's ABI attributes, and named imports are checked too. The [intended refusals](../history/data/lk-cpp-import-abi-20261005.tar.gz.abi-refusals.csv) reject changed extension/alignment despite compatible-looking LLVM pointer/value types. Prototype and BTF type compatibility alone cannot replace the physical call ABI. Native purity is not invented for a pending component call. These are host diagnostics, with no new admission or invocation.
+
+The same run's [failed attempts](../history/data/lk-cpp-import-abi-20261005.tar.gz.attempts.csv) preserve a hand-edited declaration with signext in an invalid position before declaration metadata. LLVM reports `expected type` before the intended ABI comparison, so that attempt cannot count as a correct contract rejection. A later actual-Clang fixture also failed for missing native-binding inputs before reaching its intended check. Completed corrected controls remain separate from both preparation failures.
+
 ## Root cause
 
 The distinct [unused-pointer prototype lesson](unused-pointer-prototype-checks.md) records [6f97305a](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a)'s 2026-10-10 smaller-arity case. It preserves argument-producing effects and logical BTF types without requiring an unobserved physical pointer's size; it supplies no whole-image gain.
 
 BPF calls pass at most five register arguments on the studied backend; Linux’s native calling convention can use more and return aggregates. Inference: representing the IR prototype as if native ABI support transferred directly to BPF created the mismatch.
+
+The October 5 defect is narrower than an argument-count limit: identical-looking LLVM value/pointer types did not establish compatible return/argument extension or byval storage alignment. Recreated declarations also needed the actual call attributes. Inference: reconstructing only a function type discarded part of the physical interface. The [actual Clang fixture at bf682ddf](https://github.com/eunomia-bpf/ebpfos/blob/bf682ddf3102cea9be92b1d92defa378f4a4b185/tools/componentizer/component_link/test-import-abi.py) checks existing, recreated and named imports, with five completed extension/alignment refusals in the [extract](../history/data/lk-cpp-import-abi-20261005.tar.gz.abi-refusals.csv).
 
 ## Options and trade-offs
 
@@ -50,6 +56,8 @@ Packing only named direct callees is a smaller compiler change, but it leaves th
 A typed bounded adapter was small enough for that historical entry contract but introduced chunking and distinct program-return/status channels. Passing the standalone structure unchanged would violate the real entry extent; silently dropping bytes or errno changes Linux behavior. Today generic C++ call lowering must preserve the original caller/callee data flow rather than revive a native VFS adapter. Extra packet copies and repeated calls may cost time, but no speed or general pipe-equivalence result was measured by this load. [E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md).
 
 Accepting any load-compatible scalar return minimizes loader work but fails the compiler's exact source-ABI contract. Comparing real return widths and shared type versions adds small interface-checking effort and catches this observed mismatch without changing the verifier. A deliberate adapter would need to preserve the source's signedness, extension and truncation behavior rather than merely make both types look alike. Native/freplace transport is retired; today's compiled calls retain those real ABI obligations. This diagnostic reports no runtime-speed benefit. [Whole LK initial and multi-entry record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md).
+
+Comparing actual calling convention, extension and storage attributes across every import adds C++ interface-analysis work while preserving signed-char results and aggregate storage. Copying the real call attributes when recreating a declaration is small compiler work; inventing purity on a pending component call could instead erase source effects. Type-only comparison is simpler but misses the observed mismatch. An explicit adapter would need to preserve the real values, alignment and ordering under the stock verifier; none was measured here. BTF/type versions and actual provider resolution remain separate obligations, and native binding is retired under [the current design](../design.md). [Recovered host scope](../history/data/lk-cpp-import-abi-20261005.tar.gz.md).
 
 ## Decision and rule location
 
@@ -66,6 +74,8 @@ Classify each over-limit call by its actual IR target, and join the first backen
 Compare the physical entry frame, input/output extents and status convention at both ends before loading. Include short transfers and negative errors; a matching method ID does not check any of these. [E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md).
 
 Include integer return-width mismatches in binding controls and inspect actual emitted BTF, alongside the source logical type. Distinguish verifier load compatibility from the stronger source call contract the compiler and linker must preserve. [Whole LK initial and multi-entry record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md).
+
+For import controls, exercise existing, recreated and named declarations with actual Clang signed-char/byval output. A parser error or missing native-binding input precedes the intended comparison; the retained pending-import libbpf extern-BTF failure is object opening on the host, not stock loading. Confirm the specific extension/alignment refusal before assigning contract-check credit. [Attempt stages](../history/data/lk-cpp-import-abi-20261005.tar.gz.attempts.csv), [completed host controls](../history/data/lk-cpp-import-abi-20261005.tar.gz.host-observations.csv).
 
 ## Source order versus lowered packet order
 
@@ -117,7 +127,3 @@ pending at that snapshot. Neither fixture execution nor a successful leaf
 load establishes an all-eBPF kernel boot.
 
 [pointer return globals](pointer-return-globals.md), [native caller bridges](native-caller-bridges.md), [debug type recovery](debug-type-recovery.md).
-
-The [October 5 C++ import-ABI controls](../history/data/lk-cpp-import-abi-20261005.tar.gz.md) retain actual Clang signed-char and byval calling conventions. Compatible imports preserve return/argument extension and storage alignment; recreated declarations take the call's ABI attributes, and named imports are checked too. The [intended refusals](../history/data/lk-cpp-import-abi-20261005.tar.gz.abi-refusals.csv) reject changed extension/alignment despite compatible-looking LLVM pointer/value types. Prototype and BTF type compatibility alone cannot replace the physical call ABI. Native purity is not invented for a pending component call. These are host diagnostics, with no new admission or invocation.
-
-The same run's [failed attempts](../history/data/lk-cpp-import-abi-20261005.tar.gz.attempts.csv) preserve a hand-edited declaration with signext in an invalid position before declaration metadata. LLVM reports `expected type` before the intended ABI comparison, so that attempt cannot count as a correct contract rejection. A later actual-Clang fixture also failed for missing native-binding inputs before reaching its intended check. Completed corrected controls remain separate from both preparation failures.
