@@ -260,3 +260,14 @@ guest or invented value. Its 31-record CSV preserves the full CRLF fragments
 as JSON, all 24 native cases and the separate post-join observations. Raw
 `results/px1-pipe-poll-merge-wait-20261010a/` stays unchanged; neither a broad
 filter nor another guest run was used.
+
+The [native exit-release control](../../experiments/proto/user-join-exit-release/analysis.md)
+retains a watchdog message splitting run A case 2's `dead_gate_open` and a
+greatest-stack-depth informational message splitting run B case 23's
+`private_fd`. Inspection preceded extraction; its parsing copy removes
+only those exact CRLF fragments at checked case/neighbor positions. The
+57-record CSV retains both fragments as JSON and every original field
+from both guests. Raw `results/px1-user-join-exit-release-20261010a/` and
+`results/px1-user-join-exit-release-20261010b/` remain unchanged. Neither
+notice is discarded as evidence, the stack message is not treated as a
+failure, and no broad filter or guest rerun was used for extraction.

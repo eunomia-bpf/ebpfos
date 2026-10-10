@@ -78,3 +78,45 @@ to a proof of stack quiescence. [Complete measured cases](../../experiments/prot
 [Publication versus retirement](px1-rcu-publication-retirement.md),
 [registration wake gaps](px1-wait-rebind-wakeup-gap.md),
 [pipe readiness](px1-pipe-poll-slot-readiness.md).
+
+## Controlled exit release and ordinary RCU
+
+The [exit-release follow-up](../../experiments/proto/user-join-exit-release/analysis.md)
+makes the remaining execution concrete. A worker unshares its file table,
+opens a native test file and returns without closing it. Its actual final
+file-release callback either returns immediately or sleeps on a private
+wait queue. In the corrected four-vCPU KVM guest, all 24 cases pass:
+12 paused callbacks remain asleep with the same entry and function after
+user join, an ordinary `synchronize_rcu()` and a 3/20 ms hold. They run in
+the exiting worker with NULL `mm`, `PF_EXITING` and RCU read nesting zero.
+Nine post-join snapshot timestamps precede the callback's later start
+timestamp; this establishes later invocation independently of task-state
+sampling. User join and an ordinary grace period do not drain this callback.
+
+After opening the gate, the observer reads irrevocable `TASK_DEAD` first,
+then acquires `on_cpu=0`, and runs a second grace period. The native source
+sets `TASK_DEAD` before the worker's final schedule, and `finish_task`
+releases `on_cpu`. That boundary establishes that this worker cannot
+resume its exit-release frame. The next CPU can still perform scheduler
+cleanup after clearing `on_cpu`; queued callbacks and other holders require
+their own drain. A callback's return marker immediately before its C
+return is also insufficient on its own. No code is retired in this control.
+
+The first guest also passed 24 numerical checks, but post-run source review
+caught the observer acquiring `on_cpu` before reading state. That order can
+combine a pre-execution zero with a later dead state. Its terminal-boundary
+interpretation is withdrawn; no executed assertion failure is claimed.
+The corrective guest changes only those reads and their comment. Keep
+source-order reasoning separate from passing sampled values, and preserve
+the original diagnostic alongside the corrected execution.
+
+Raw `results/px1-user-join-exit-release-20261010a/` and
+`results/px1-user-join-exit-release-20261010b/` retain both consoles,
+first source and scope withdrawal. The adjacent
+[57-record CSV](../../experiments/proto/user-join-exit-release/measurements.csv)
+covers all 48 cases, both grace periods, exact console repairs and the
+withdrawn observation order. Actual native Linux/toolchain identities and
+clock notices remain in the analysis. Paused join-to-return-marker samples
+span 11.13–143.00 ms including deliberate holds and grace-period work;
+they are not a runtime latency bound. This recurrence adds no new rule or
+admission claim: [Design Safety](../design.md#safety) still owns retirement.
