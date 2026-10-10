@@ -397,7 +397,7 @@
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
         "source_revision": "e5604910b",
         "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
-        "evidence": "results/u-minmax-closures-20261007.tar.gz:final/",
+        "evidence": "docs/history/data/u-minmax-closures-20261007.tar.gz.md (original member: final/)",
         "canonical_load_separate": true
       }
     },
@@ -437,7 +437,7 @@
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
         "source_revision": "e5604910b",
         "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
-        "evidence": "results/u-refcount32-closures-20261007.tar.gz:final/",
+        "evidence": "docs/history/data/u-refcount32-closures-20261007.tar.gz.md (original member: final/)",
         "canonical_load_separate": true
       }
     },
@@ -527,7 +527,7 @@
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
         "source_revision": "e5604910b",
         "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
-        "evidence": "results/u-null-writes-closures-20261007.tar.gz:final-artifact/",
+        "evidence": "docs/history/data/u-null-writes-closures-20261007.tar.gz.md (original member: final-artifact/)",
         "canonical_load_separate": true
       }
     },
@@ -579,7 +579,7 @@
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
         "source_revision": "e5604910b9cd2999d749654d202118fa727c1c83",
         "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
-        "evidence": "results/u-borrow-writes-closures-20261007.tar.gz:final-artifact/",
+        "evidence": "docs/history/data/u-borrow-writes-closures-20261007.tar.gz.md (original member: final-artifact/)",
         "canonical_load_separate": true
       }
     },
@@ -639,7 +639,7 @@
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
         "source_revision": "e5604910b9cd2999d749654d202118fa727c1c83",
         "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
-        "evidence": "results/u-dynptr-range-closures-20261007.tar.gz:final/",
+        "evidence": "docs/history/data/u-dynptr-range-closures-20261007.tar.gz.md (original member: final/)",
         "canonical_load_separate": true
       }
     },
@@ -682,7 +682,7 @@
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
         "source_revision": "e5604910b9cd2999d749654d202118fa727c1c83",
         "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
-        "evidence": "results/u-dynptr-range-closures-20261007.tar.gz:final/",
+        "evidence": "docs/history/data/u-dynptr-range-closures-20261007.tar.gz.md (original member: final/)",
         "canonical_load_separate": true
       },
       "source_btf_recheck": {
@@ -741,7 +741,7 @@
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
         "source_revision": "e5604910b9cd2999d749654d202118fa727c1c83",
         "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
-        "evidence": "results/u-inode-count-closures-20261007.tar.gz:u-inode-count-closures-20261007/",
+        "evidence": "docs/history/data/u-inode-count-closures-20261007.tar.gz.md (original member: u-inode-count-closures-20261007/)",
         "canonical_load_separate": true
       }
     },
@@ -1067,7 +1067,7 @@
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
         "source_revision": "e5604910b9cd2999d749654d202118fa727c1c83",
         "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
-        "evidence": "results/u-rtc-write-closures-20261007.tar.gz:u-rtc-write-closures-20261007/",
+        "evidence": "docs/history/data/u-rtc-write-closures-20261007.tar.gz.md (original member: u-rtc-write-closures-20261007/)",
         "canonical_load_separate": true
       }
     },
@@ -1784,7 +1784,7 @@
       "state_rows": 2048,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-dynptr-views-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-dynptr-views-2d3e88d-20261007.tar.gz.md",
       "canonical_admission_evidence": "results/m2-range-dynptr-round-20261007.tar.gz",
       "canonical_admission_member": "m2-range-dynptr-round-20261007/v-canonical-load",
       "object_sha256": "0213bf8b6ae6e41303fff06a289fdcaa93f5cf5c799abfc83e7864df89161092",
@@ -1932,7 +1932,7 @@
       "state_rows": 2048,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-dynptr-full-access-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-dynptr-full-access-20261007.tar.gz.md",
       "canonical_admission_evidence": "results/m2-dynptr-access-round-20261007.tar.gz",
       "canonical_admission_member": "m2-dynptr-access-round-20261007/canonical-load",
       "object_sha256": "728d9438d2a5d7fff5577064df86fbd926dd475bad42abdf64c4ae23cfef398a",
