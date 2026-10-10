@@ -8873,3 +8873,5 @@ sc-guarded-pointer-effects-20261009/guard-probe-fields.json,0,json,globals[12].t
 sc-guarded-pointer-effects-20261009/guard-probe-fields.json,0,json,globals[12].targets[3],hid_scan_main
 sc-guarded-pointer-effects-20261009/guard-probe-fields.json,0,json,globals[12].unknown.length,0
 sc-guarded-pointer-effects-20261009/guard-probe-fields.json,0,json,globals[12].writers.length,0
+sc-guarded-pointer-effects-20261009.tar.gz,0,retention,freed_allocated_bytes,32382976
+sc-guarded-pointer-effects-20261009.tar.gz,0,retention,deleted_after_pushed_commit,9130a5a37fdd1e7c3deb5aad023633b6cf14875f

@@ -13,3 +13,6 @@ Saved host run: `results/sc-guarded-pointer-effects-20261009.tar.gz`, compared w
 Saved missing-file failures (`before-assembly.json`) and static-call open/field-selection rejection logs remain evidence. Unknown writes/values are rejected by completeness analysis; source copies preserve only known global spans, mappings/prototypes are not guessed, and unsupported cases stay open. Host success tokens and artifact/ELF classifications do not substitute for stock admission or a workload oracle. Missing invocation/outcome evidence remains missing; identities are only those saved in CSV. Whole-kernel boot, interleavings and semantic equivalence are unproved.
 
 CSV observations are unchanged. Prior reader corrections remain in Git history. Streamed log repetitions retain counts and first/last source coordinates, without repetition ordering. No canonical IR/BTF/images or objects were copied.
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `9130a5a3`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
