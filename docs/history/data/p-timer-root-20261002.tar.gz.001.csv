@@ -1,0 +1,251 @@
+member,line_in_preview,record,key,value
+p-timer-root-20261002/qemu-exit-code.txt,1,observation,text,1
+p-timer-root-20261002/linkage-compare.tsv,0,json,rows,2
+p-timer-root-20261002/linkage-compare.tsv,0,json,columns.length,2
+p-timer-root-20261002/linkage-compare.tsv,0,json,columns[0],column_1
+p-timer-root-20261002/linkage-compare.tsv,0,json,columns[1],column_2
+p-timer-root-20261002/linkage-compare.tsv,0,json,malformed_rows,0
+p-timer-root-20261002/linkage-compare.tsv,0,json,header_recognized,false
+p-timer-root-20261002/linkage-compare.tsv,0,json,outcomes.length,0
+p-timer-root-20261002/linkage-compare.tsv,0,json,small_rows.length,2
+p-timer-root-20261002/linkage-compare.tsv,0,json,small_rows[0].length,2
+p-timer-root-20261002/linkage-compare.tsv,0,json,small_rows[0][0],results/p-timer-root-20261002/root.o
+p-timer-root-20261002/linkage-compare.tsv,0,json,small_rows[0][1],FUNC id=43 linkage=1 proto=42
+p-timer-root-20261002/linkage-compare.tsv,0,json,small_rows[1].length,2
+p-timer-root-20261002/linkage-compare.tsv,0,json,small_rows[1][0],results/p-timer-root-internal-20261002/root.o
+p-timer-root-20261002/linkage-compare.tsv,0,json,small_rows[1][1],FUNC id=43 linkage=0 proto=42
+p-timer-root-20261002/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT_DYNAMIC Fri Oct  2 04:42:15 UTC 2026"
+p-timer-root-20261002/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+p-timer-root-20261002/guest.log,16,field,console,ttyS0
+p-timer-root-20261002/guest.log,16,field,init,/init
+p-timer-root-20261002/guest.log,16,field,panic,-1
+p-timer-root-20261002/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+p-timer-root-20261002/guest.log,74,observation,text,[    0.002374] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+p-timer-root-20261002/guest.log,210,observation,text,[    0.029361] Kernel command line: console=ttyS0 init=/init panic=-1
+p-timer-root-20261002/guest.log,210,field,console,ttyS0
+p-timer-root-20261002/guest.log,210,field,init,/init
+p-timer-root-20261002/guest.log,210,field,panic,-1
+p-timer-root-20261002/guest.log,214,observation,text,[    0.029398] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+p-timer-root-20261002/guest.log,228,observation,text,"[    0.034760] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1"
+p-timer-root-20261002/guest.log,228,field,HWalign,"64,"
+p-timer-root-20261002/guest.log,228,field,Order,"0-3,"
+p-timer-root-20261002/guest.log,228,field,MinObjects,"0,"
+p-timer-root-20261002/guest.log,228,field,CPUs,"4,"
+p-timer-root-20261002/guest.log,228,field,Nodes,1
+p-timer-root-20261002/guest.log,236,observation,text,[    0.035772] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+p-timer-root-20261002/guest.log,236,field,NR_CPUS,64
+p-timer-root-20261002/guest.log,236,field,nr_cpu_ids,4.
+p-timer-root-20261002/guest.log,244,observation,text,"[    0.035775] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+p-timer-root-20261002/guest.log,244,field,rcu_fanout_leaf,"16,"
+p-timer-root-20261002/guest.log,244,field,nr_cpu_ids,4
+p-timer-root-20261002/guest.log,246,observation,text,[    0.035796] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+p-timer-root-20261002/guest.log,246,field,rcu_task_cb_adjust,1
+p-timer-root-20261002/guest.log,246,field,rcu_task_cpu_ids,4.
+p-timer-root-20261002/guest.log,274,observation,text,[    0.453625] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+p-timer-root-20261002/guest.log,274,field,vector,0x30
+p-timer-root-20261002/guest.log,274,field,apic1,0
+p-timer-root-20261002/guest.log,274,field,pin1,2
+p-timer-root-20261002/guest.log,274,field,apic2,-1
+p-timer-root-20261002/guest.log,274,field,pin2,-1
+p-timer-root-20261002/guest.log,278,observation,text,[    0.461758] Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=2200000)
+p-timer-root-20261002/guest.log,278,field,lpj,2200000)
+p-timer-root-20261002/guest.log,378,observation,text,[    0.547294] audit: type=2000 audit(1790917588.788:1): state=initialized audit_enabled=0 res=1
+p-timer-root-20261002/guest.log,378,field,type,2000
+p-timer-root-20261002/guest.log,378,field,state,initialized
+p-timer-root-20261002/guest.log,378,field,audit_enabled,0
+p-timer-root-20261002/guest.log,378,field,res,1
+p-timer-root-20261002/guest.log,416,observation,text,"[    0.576836] PCI: Using host bridge windows from ACPI; if necessary, use ""pci=nocrs"" and report a bug"
+p-timer-root-20261002/guest.log,416,field,pci,"nocrs"""
+p-timer-root-20261002/guest.log,530,observation,text,[    0.658770] NetLabel:  domain hash size = 128
+p-timer-root-20261002/guest.log,532,observation,text,[    0.659766] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+p-timer-root-20261002/guest.log,546,observation,text,"[    0.927752] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none"
+p-timer-root-20261002/guest.log,546,field,decodes,"io+mem,owns=io+mem,locks=none"
+p-timer-root-20261002/guest.log,616,observation,text,[    1.063054] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+p-timer-root-20261002/guest.log,616,field,timestamp_bits,56
+p-timer-root-20261002/guest.log,616,field,max_order,19
+p-timer-root-20261002/guest.log,616,field,bucket_order,0
+p-timer-root-20261002/guest.log,646,observation,text,"[    1.113061] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+p-timer-root-20261002/guest.log,732,observation,text,"[    1.256910]   ""trace_clock=local"""
+p-timer-root-20261002/guest.log,732,field,trace_clock,"local"""
+p-timer-root-20261002/guest.log,790,observation,text,"libbpf: elf: section(2) .text, size 224, link 0, flags 6, type=1"
+p-timer-root-20261002/guest.log,790,field,type,1
+p-timer-root-20261002/guest.log,794,observation,text,"libbpf: elf: section(3) syscall, size 112, link 0, flags 6, type=1"
+p-timer-root-20261002/guest.log,794,field,type,1
+p-timer-root-20261002/guest.log,798,observation,text,"libbpf: elf: section(4) .relsyscall, size 32, link 25, flags 40, type=9"
+p-timer-root-20261002/guest.log,798,field,type,9
+p-timer-root-20261002/guest.log,800,observation,text,"libbpf: elf: section(5) license, size 4, link 0, flags 2, type=1"
+p-timer-root-20261002/guest.log,800,field,type,1
+p-timer-root-20261002/guest.log,804,observation,text,"libbpf: elf: section(6) .maps, size 56, link 0, flags 3, type=1"
+p-timer-root-20261002/guest.log,804,field,type,1
+p-timer-root-20261002/guest.log,806,observation,text,"libbpf: elf: section(16) .BTF, size 1727, link 0, flags 0, type=1"
+p-timer-root-20261002/guest.log,806,field,type,1
+p-timer-root-20261002/guest.log,808,observation,text,"libbpf: elf: section(18) .BTF.ext, size 136, link 0, flags 0, type=1"
+p-timer-root-20261002/guest.log,808,field,type,1
+p-timer-root-20261002/guest.log,810,observation,text,"libbpf: elf: section(20) .eh_frame, size 80, link 0, flags 2, type=1"
+p-timer-root-20261002/guest.log,810,field,type,1
+p-timer-root-20261002/guest.log,814,observation,text,"libbpf: elf: section(21) .rel.eh_frame, size 32, link 25, flags 40, type=9"
+p-timer-root-20261002/guest.log,814,field,type,9
+p-timer-root-20261002/guest.log,818,observation,text,"libbpf: elf: section(25) .symtab, size 528, link 1, flags 0, type=2"
+p-timer-root-20261002/guest.log,818,field,type,2
+p-timer-root-20261002/guest.log,828,observation,text,libbpf: map 'ebpfos_component_arena': found type = 33.
+p-timer-root-20261002/guest.log,830,observation,text,libbpf: map 'ebpfos_component_arena': found max_entries = 64.
+p-timer-root-20261002/guest.log,832,observation,text,libbpf: map 'ebpfos_component_arena': found map_flags = 0x400.
+p-timer-root-20261002/guest.log,836,observation,text,libbpf: map 'p_entry_root': found type = 2.
+p-timer-root-20261002/guest.log,838,observation,text,"libbpf: map 'p_entry_root': found key [2], sz = 4."
+p-timer-root-20261002/guest.log,840,observation,text,"libbpf: map 'p_entry_root': found value [17], sz = 80."
+p-timer-root-20261002/guest.log,842,observation,text,libbpf: map 'p_entry_root': found max_entries = 1.
+p-timer-root-20261002/guest.log,852,observation,text,"libbpf: map 'ebpfos_component_arena': created successfully, fd=4"
+p-timer-root-20261002/guest.log,852,field,fd,4
+p-timer-root-20261002/guest.log,854,observation,text,"libbpf: map 'p_entry_root': created successfully, fd=5"
+p-timer-root-20261002/guest.log,854,field,fd,5
+p-timer-root-20261002/guest.log,872,observation,text,topo_order[0] = hrtimer_active
+p-timer-root-20261002/guest.log,874,observation,text,topo_order[1] = f_probe_entry
+p-timer-root-20261002/guest.log,878,observation,text,2: (bf) r2 = r10	r2: _ -> fp0+0
+p-timer-root-20261002/guest.log,880,observation,text,3: (07) r2 += -4	r2: fp0+0 -> fp0-4
+p-timer-root-20261002/guest.log,884,observation,text,2: (bf) r2 = r10	r2: _ -> fp0+0
+p-timer-root-20261002/guest.log,886,observation,text,3: (07) r2 += -4	r2: fp0+0 -> fp0-4
+p-timer-root-20261002/guest.log,892,observation,text,0: (b4) w1 = 0
+p-timer-root-20261002/guest.log,894,observation,text,1: (63) *(u32 *)(r10 -4) = r1
+p-timer-root-20261002/guest.log,896,observation,text,2: (bf) r2 = r10
+p-timer-root-20261002/guest.log,898,observation,text,3: (07) r2 += -4
+p-timer-root-20261002/guest.log,900,observation,text,4: (18) r1 = 0xffff90a6419cec00
+p-timer-root-20261002/guest.log,902,observation,text,6: (85) call bpf_map_lookup_elem#1 // r2=fp0-4
+p-timer-root-20261002/guest.log,902,field,r2,fp0-4
+p-timer-root-20261002/guest.log,904,observation,text,7: (15) if r0 == 0x0 goto pc+4
+p-timer-root-20261002/guest.log,906,observation,text,8: (bf) r1 = r0
+p-timer-root-20261002/guest.log,910,observation,text,10: (b4) w0 = 0
+p-timer-root-20261002/guest.log,914,observation,text,12: (b4) w0 = -1
+p-timer-root-20261002/guest.log,922,observation,text,14: (79) r2 = *(u64 *)(r1 +48)
+p-timer-root-20261002/guest.log,924,observation,text,15: (61) r3 = *(u32 *)(r2 +16)
+p-timer-root-20261002/guest.log,926,observation,text,16: (b7) r0 = 0
+p-timer-root-20261002/guest.log,928,observation,text,17: (bc) w4 = w3
+p-timer-root-20261002/guest.log,930,observation,text,18: (54) w4 &= 1
+p-timer-root-20261002/guest.log,932,observation,text,19: (16) if w4 == 0x0 goto pc+6
+p-timer-root-20261002/guest.log,934,observation,text,20: (b7) r0 = 0
+p-timer-root-20261002/guest.log,936,observation,text,21: (61) r3 = *(u32 *)(r2 +16)
+p-timer-root-20261002/guest.log,938,observation,text,22: (b7) r0 = 0
+p-timer-root-20261002/guest.log,940,observation,text,23: (bc) w4 = w3
+p-timer-root-20261002/guest.log,942,observation,text,24: (54) w4 &= 1
+p-timer-root-20261002/guest.log,944,observation,text,25: (56) if w4 != 0x0 goto pc-6
+p-timer-root-20261002/guest.log,946,observation,text,26: (b4) w0 = 1
+p-timer-root-20261002/guest.log,948,observation,text,27: (71) r4 = *(u8 *)(r1 +56)
+p-timer-root-20261002/guest.log,950,observation,text,28: (56) if w4 != 0x0 goto pc+8
+p-timer-root-20261002/guest.log,952,observation,text,29: (79) r4 = *(u64 *)(r2 +32)
+p-timer-root-20261002/guest.log,954,observation,text,30: (1d) if r4 == r1 goto pc+6
+p-timer-root-20261002/guest.log,956,observation,text,31: (b7) r0 = 0
+p-timer-root-20261002/guest.log,958,observation,text,32: (61) r4 = *(u32 *)(r2 +16)
+p-timer-root-20261002/guest.log,960,observation,text,33: (5e) if w4 != w3 goto pc-20
+p-timer-root-20261002/guest.log,962,observation,text,34: (b4) w0 = 0
+p-timer-root-20261002/guest.log,964,observation,text,35: (79) r3 = *(u64 *)(r1 +48)
+p-timer-root-20261002/guest.log,966,observation,text,36: (5d) if r2 != r3 goto pc-23
+p-timer-root-20261002/guest.log,972,observation,text,0: (b4) w1 = 0
+p-timer-root-20261002/guest.log,974,observation,text,1: (63) *(u32 *)(r10 -4) = r1        ; def: fp0-4h
+p-timer-root-20261002/guest.log,976,observation,text,2: (bf) r2 = r10
+p-timer-root-20261002/guest.log,978,observation,text,3: (07) r2 += -4
+p-timer-root-20261002/guest.log,980,observation,text,4: (18) r1 = 0xffff90a6419cec00
+p-timer-root-20261002/guest.log,984,observation,text,7: (15) if r0 == 0x0 goto pc+4
+p-timer-root-20261002/guest.log,986,observation,text,8: (bf) r1 = r0
+p-timer-root-20261002/guest.log,990,observation,text,10: (b4) w0 = 0
+p-timer-root-20261002/guest.log,994,observation,text,12: (b4) w0 = -1
+p-timer-root-20261002/guest.log,1000,observation,text,14: (79) r2 = *(u64 *)(r1 +48)
+p-timer-root-20261002/guest.log,1002,observation,text,15: (61) r3 = *(u32 *)(r2 +16)
+p-timer-root-20261002/guest.log,1004,observation,text,16: (b7) r0 = 0
+p-timer-root-20261002/guest.log,1006,observation,text,17: (bc) w4 = w3
+p-timer-root-20261002/guest.log,1008,observation,text,18: (54) w4 &= 1
+p-timer-root-20261002/guest.log,1010,observation,text,19: (16) if w4 == 0x0 goto pc+6
+p-timer-root-20261002/guest.log,1012,observation,text,20: (b7) r0 = 0
+p-timer-root-20261002/guest.log,1014,observation,text,21: (61) r3 = *(u32 *)(r2 +16)
+p-timer-root-20261002/guest.log,1016,observation,text,22: (b7) r0 = 0
+p-timer-root-20261002/guest.log,1018,observation,text,23: (bc) w4 = w3
+p-timer-root-20261002/guest.log,1020,observation,text,24: (54) w4 &= 1
+p-timer-root-20261002/guest.log,1022,observation,text,25: (56) if w4 != 0x0 goto pc-6
+p-timer-root-20261002/guest.log,1024,observation,text,26: (b4) w0 = 1
+p-timer-root-20261002/guest.log,1026,observation,text,27: (71) r4 = *(u8 *)(r1 +56)
+p-timer-root-20261002/guest.log,1028,observation,text,28: (56) if w4 != 0x0 goto pc+8
+p-timer-root-20261002/guest.log,1030,observation,text,29: (79) r4 = *(u64 *)(r2 +32)
+p-timer-root-20261002/guest.log,1032,observation,text,30: (1d) if r4 == r1 goto pc+6
+p-timer-root-20261002/guest.log,1034,observation,text,31: (b7) r0 = 0
+p-timer-root-20261002/guest.log,1036,observation,text,32: (61) r4 = *(u32 *)(r2 +16)
+p-timer-root-20261002/guest.log,1038,observation,text,33: (5e) if w4 != w3 goto pc-20
+p-timer-root-20261002/guest.log,1040,observation,text,34: (b4) w0 = 0
+p-timer-root-20261002/guest.log,1042,observation,text,35: (79) r3 = *(u64 *)(r1 +48)
+p-timer-root-20261002/guest.log,1044,observation,text,36: (5d) if r2 != r3 goto pc-23
+p-timer-root-20261002/guest.log,1050,observation,text,0: .......... (b4) w1 = 0
+p-timer-root-20261002/guest.log,1052,observation,text,1: .1........ (63) *(u32 *)(r10 -4) = r1
+p-timer-root-20261002/guest.log,1054,observation,text,2: .......... (bf) r2 = r10
+p-timer-root-20261002/guest.log,1056,observation,text,3: ..2....... (07) r2 += -4
+p-timer-root-20261002/guest.log,1058,observation,text,4: ..2....... (18) r1 = 0xffff90a6419cec00
+p-timer-root-20261002/guest.log,1062,observation,text,7: 0.2345.... (15) if r0 == 0x0 goto pc+4
+p-timer-root-20261002/guest.log,1064,observation,text,8: 0.2345.... (bf) r1 = r0
+p-timer-root-20261002/guest.log,1068,observation,text,10: .......... (b4) w0 = 0
+p-timer-root-20261002/guest.log,1072,observation,text,12: .......... (b4) w0 = -1
+p-timer-root-20261002/guest.log,1076,observation,text,1  14: .1........ (79) r2 = *(u64 *)(r1 +48)
+p-timer-root-20261002/guest.log,1078,observation,text,1  15: .12....... (61) r3 = *(u32 *)(r2 +16)
+p-timer-root-20261002/guest.log,1080,observation,text,1  16: .123...... (b7) r0 = 0
+p-timer-root-20261002/guest.log,1082,observation,text,1  17: .123...... (bc) w4 = w3
+p-timer-root-20261002/guest.log,1084,observation,text,1  18: .1234..... (54) w4 &= 1
+p-timer-root-20261002/guest.log,1086,observation,text,1  19: .1234..... (16) if w4 == 0x0 goto pc+6
+p-timer-root-20261002/guest.log,1088,observation,text,1  20: .12....... (b7) r0 = 0
+p-timer-root-20261002/guest.log,1090,observation,text,1  21: .12....... (61) r3 = *(u32 *)(r2 +16)
+p-timer-root-20261002/guest.log,1092,observation,text,1  22: .123...... (b7) r0 = 0
+p-timer-root-20261002/guest.log,1094,observation,text,1  23: .123...... (bc) w4 = w3
+p-timer-root-20261002/guest.log,1096,observation,text,1  24: .1234..... (54) w4 &= 1
+p-timer-root-20261002/guest.log,1098,observation,text,1  25: .1234..... (56) if w4 != 0x0 goto pc-6
+p-timer-root-20261002/guest.log,1100,observation,text,1  26: .123...... (b4) w0 = 1
+p-timer-root-20261002/guest.log,1102,observation,text,1  27: 0123...... (71) r4 = *(u8 *)(r1 +56)
+p-timer-root-20261002/guest.log,1104,observation,text,1  28: 01234..... (56) if w4 != 0x0 goto pc+8
+p-timer-root-20261002/guest.log,1106,observation,text,1  29: 0123...... (79) r4 = *(u64 *)(r2 +32)
+p-timer-root-20261002/guest.log,1108,observation,text,1  30: 01234..... (1d) if r4 == r1 goto pc+6
+p-timer-root-20261002/guest.log,1110,observation,text,1  31: .123...... (b7) r0 = 0
+p-timer-root-20261002/guest.log,1112,observation,text,1  32: .123...... (61) r4 = *(u32 *)(r2 +16)
+p-timer-root-20261002/guest.log,1114,observation,text,1  33: .1234..... (5e) if w4 != w3 goto pc-20
+p-timer-root-20261002/guest.log,1116,observation,text,1  34: .12....... (b4) w0 = 0
+p-timer-root-20261002/guest.log,1118,observation,text,1  35: 012....... (79) r3 = *(u64 *)(r1 +48)
+p-timer-root-20261002/guest.log,1120,observation,text,1  36: 0123...... (5d) if r2 != r3 goto pc-23
+p-timer-root-20261002/guest.log,1126,observation,text,0: R1=ctx() R10=fp0
+p-timer-root-20261002/guest.log,1126,field,R1,ctx()
+p-timer-root-20261002/guest.log,1126,field,R10,fp0
+p-timer-root-20261002/guest.log,1130,observation,text,0: (b4) w1 = 0                        ; R1=0
+p-timer-root-20261002/guest.log,1130,field,R1,0
+p-timer-root-20261002/guest.log,1132,observation,text,1: (63) *(u32 *)(r10 -4) = r1
+p-timer-root-20261002/guest.log,1136,observation,text,mark_precise: frame0: regs=r1 stack= before 0: (b4) w1 = 0
+p-timer-root-20261002/guest.log,1136,field,regs,r1
+p-timer-root-20261002/guest.log,1138,observation,text,2: R1=0 R10=fp0 fp-8=0000????
+p-timer-root-20261002/guest.log,1138,field,R1,0
+p-timer-root-20261002/guest.log,1138,field,R10,fp0
+p-timer-root-20261002/guest.log,1138,field,fp-8,0000????
+p-timer-root-20261002/guest.log,1140,observation,text,2: (bf) r2 = r10                      ; R2=fp0 R10=fp0
+p-timer-root-20261002/guest.log,1140,field,R2,fp0
+p-timer-root-20261002/guest.log,1140,field,R10,fp0
+p-timer-root-20261002/guest.log,1142,observation,text,3: (07) r2 += -4                      ; R2=fp-4
+p-timer-root-20261002/guest.log,1142,field,R2,fp-4
+p-timer-root-20261002/guest.log,1144,observation,text,"4: (18) r1 = 0xffff90a6419cec00       ; R1=map_ptr(map=p_entry_root,ks=4,vs=80)"
+p-timer-root-20261002/guest.log,1144,field,R1,"map_ptr(map=p_entry_root,ks=4,vs=80)"
+p-timer-root-20261002/guest.log,1146,observation,text,"6: (85) call bpf_map_lookup_elem#1    ; R0=map_value(map=p_entry_root,ks=4,vs=80)"
+p-timer-root-20261002/guest.log,1146,field,R0,"map_value(map=p_entry_root,ks=4,vs=80)"
+p-timer-root-20261002/guest.log,1148,observation,text,"7: (15) if r0 == 0x0 goto pc+4        ; R0=map_value(map=p_entry_root,ks=4,vs=80)"
+p-timer-root-20261002/guest.log,1148,field,R0,"map_value(map=p_entry_root,ks=4,vs=80)"
+p-timer-root-20261002/guest.log,1150,observation,text,"8: (bf) r1 = r0                       ; R1=map_value(map=p_entry_root,ks=4,vs=80)"
+p-timer-root-20261002/guest.log,1150,field,R1,"map_value(map=p_entry_root,ks=4,vs=80)"
+p-timer-root-20261002/guest.log,1158,observation,text,10: (b4) w0 = 0                       ; R0=0
+p-timer-root-20261002/guest.log,1158,field,R0,0
+p-timer-root-20261002/guest.log,1164,observation,text,"14: R1=mem_or_null(id=1,sz=80) R10=fp0"
+p-timer-root-20261002/guest.log,1164,field,R1,"mem_or_null(id=1,sz=80)"
+p-timer-root-20261002/guest.log,1164,field,R10,fp0
+p-timer-root-20261002/guest.log,1166,observation,text,; if (timer->is_queued || base->running == timer) @ hrtimer.c:1862
+p-timer-root-20261002/guest.log,1168,observation,text,14: (79) r2 = *(u64 *)(r1 +48)
+p-timer-root-20261002/guest.log,1172,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-timer-root-20261002/guest.log,1178,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+p-timer-root-20261002/guest.log,1178,field,fd,-2
+p-timer-root-20261002/guest.log,1180,observation,text,LOAD_RESULT -13
+p-timer-root-20261002/code-compare.txt,1,observation,text,source_text=identical
+p-timer-root-20261002/code-compare.txt,1,field,source_text,identical
+p-timer-root-20261002/code-compare.txt,2,observation,text,entry_text=identical
+p-timer-root-20261002/code-compare.txt,2,field,entry_text,identical
+p-timer-root-20261002/build.log,1,observation,text,P_X86_LOWER changed=4 unmapped=0
+p-timer-root-20261002/build.log,1,field,changed,4
+p-timer-root-20261002/build.log,1,field,unmapped,0
+p-timer-root-20261002/build.log,2,observation,text,P_X86_BYVAL changed=0
+p-timer-root-20261002/build.log,2,field,changed,0
+p-timer-root-20261002/build.log,3,observation,text,P_X86_LINE_LOCATIONS coalesced=31
+p-timer-root-20261002/build.log,3,field,coalesced,31
