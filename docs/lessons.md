@@ -624,7 +624,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Matching roles did not identify the publisher owning live FDs](lessons/role-identity-not-publisher-ownership.md) — A role number or equal program bytes identifies what can be called, not who holds the live resources.
 - [Enabling interrupts exposed inherited timer state](lessons/inherited-interrupt-handoff.md) — Historical CPU0 first-launch/IRQ ordering repaired and source-checked; actual pending IRQ closure and Linux handoff remain open.
 - [Cold CPU entry was invoked on CPUs already online](lessons/cold-entry-on-online-cpu.md) — Probe arguments/counts repaired; online-CPU cold replay removed, but publication progress did not run BusyBox; source-faithful compiled bootstrap remains open.
-- [Moving JIT bytes missed the tail-call dependencies](lessons/jit-tailcall-dependency-closure.md) — Unrecorded program-array and counter addresses caused a placement panic.
+- [Moving JIT bytes missed the tail-call dependencies](lessons/jit-tailcall-dependency-closure.md) — Undescribed direct/dynamic tail-call emissions were refused; retained PASS also contained cleanup warnings, and zero-exit SKIP was a separate branch.
 - [Donor publication did not establish a zero-C kernel](lessons/zero-c-donor-handoff.md) — Compiler artifacts, root publication and bounded continuation did not establish BusyBox or a complete compiled kernel.
 - [Native imports made compilation appear closure-complete](lessons/native-imports.md) — Registered native callees and D_L accounting measured a transitional route rather than an eBPF kernel.
 - [Linker addresses were mistaken for allocated storage](lessons/linker-address-versus-storage.md) — Scalar address binding cleared resolution without granting memory authority.
@@ -688,7 +688,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A timer-dependent release helper delayed an in-flight timer test](lessons/px1-timer-release-progress.md) — A switching test’s release mechanism depended on another timer wakeup.
 - [JIT return thunks belong to the emitted dependency closure](lessons/jit-return-thunk-closure.md) — Mitigation-selected return code introduced dependencies absent from the source BPF graph.
 - [Queued callbacks retain code and captured state layout](lessons/px1-queued-callback-state.md) — An RCU grace period completed while queued jobs still held old code and old-layout payloads.
-- [Placed JIT instructions also needed matching fault fixups](lessons/jit-fault-fixup-placement.md) — Final-address fixups also needed the successor’s consulted recovery state; symbol and call presence stayed partial checks.
+- [Placed JIT instructions also needed matching fault fixups](lessons/jit-fault-fixup-placement.md) — Resolved map immediates, moved exception entries and the successor’s consulted recovery state were separate obligations; cross-load byte equivalence remained structural.
 - [An invalidation reply did not establish pathname withdrawal](lessons/fuse-invalidation-visible-state.md) — Targeted FUSE notification errors coexisted with a still-visible stale cached entry.
 - [A workqueue flush did not finish a self-rearming chain](lessons/px1-work-flush-generations.md) — A later work generation survived the flush that drained the preceding generation.
 - [Rollback preserved state but lost a suppressed work invocation](lessons/px1-rollback-pending-work.md) — Enabling the drained old item did not recreate its rejected tail enqueue.
