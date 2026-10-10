@@ -725,9 +725,18 @@ struct IndirectAnalysis {
       else if(auto *select=dyn_cast<SelectInst>(value)) {
         pending.push_back(select->getTrueValue());pending.push_back(select->getFalseValue());
       } else if(auto *freeze=dyn_cast<FreezeInst>(value))pending.push_back(freeze->getOperand(0));
+      else if(auto *bits=dyn_cast<Operator>(value);
+              bits && (Instruction::isCast(bits->getOpcode()) ||
+                       Instruction::isBinaryOp(bits->getOpcode()))) {
+        // Pointer bits can still select the original marked allocation.
+        // Keep the refusal through arithmetic and width changes, even when
+        // a native declaration is retained on the decoded address. This is
+        // conservative storage taint, never pointer/type recovery.
+        for(auto &operand:bits->operands())pending.push_back(operand);
+      }
     }
-    // An indexed address is still derived from the same source storage.
-    // Its native pointee cannot erase a code-transport mark on that storage.
+    // A derived address's native pointee cannot erase a code-transport mark
+    // on its source storage, including address bits carried through integers.
     // This is an effect refusal, not a change to pointer/callee identity.
     return false;
   }

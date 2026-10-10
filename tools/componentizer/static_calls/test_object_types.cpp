@@ -89,7 +89,21 @@ int main(int argc,char **argv) {
     };
     auto *direct=indexed(marked),*selected=indexed(choice),*frozenAddress=indexed(frozenChoice);
     auto *phiAddress=indexed(merged),*ordinary=indexed(clean);
+    auto integerAddress=[&](Value *seed) {
+      auto *bits=build.CreatePtrToInt(seed,build.getInt64Ty());
+      auto *adjusted=build.CreateAdd(bits,test->getArg(0));
+      return build.CreateIntToPtr(build.CreateSub(adjusted,test->getArg(0)),marked->getType());
+    };
+    auto *decoded=integerAddress(marked),*cleanDecoded=integerAddress(clean);
+    auto *choiceDecoded=integerAddress(choice),*phiDecoded=integerAddress(merged);
+    auto *narrowDecoded=build.CreateIntToPtr(build.CreateZExt(
+      build.CreateTrunc(build.CreatePtrToInt(marked,build.getInt64Ty()),build.getInt32Ty()),build.getInt64Ty()),marked->getType());
+    // The declaration must precede the checked use. LLVM's value-dominance
+    // API does not consider a definition available inside that definition.
+    auto *declaration=build.CreateLoad(build.getInt64Ty(),clean);
     auto *write=build.CreateStore(build.getInt64(0),ordinary);build.CreateRetVoid();
+    for(auto *address:{decoded,cleanDecoded,choiceDecoded,phiDecoded,narrowDecoded})
+      erasedSource.sourceViews[address]={{address,0,unsigned(record),{declaration}}};
     IndirectAnalysis erasedEffects(erasedSource);
     if(!erasedEffects.erasedCodeObjects.count(marked) ||
        erasedEffects.erasedCodeObjects.count(clean))return 1;
@@ -102,8 +116,23 @@ int main(int argc,char **argv) {
         errs()<<"indexed address lost whole-object code transport\n";return 1;
       }
     }
+    for(auto *address:{decoded,choiceDecoded,phiDecoded,narrowDecoded}) {
+      std::set<IndirectAnalysis::Field> fields;json::Object row;
+      if(erasedSource.objectType(address) ||
+         erasedEffects.nonCodeSpan(address,8,0,write) ||
+         erasedEffects.writeSpanFields(address,8,0,write,fields) ||
+         erasedEffects.scopeUnknownWrite(address,8,write,row)) {
+        errs()<<"integer-derived address lost whole-object code transport\n";return 1;
+      }
+    }
+    std::set<IndirectAnalysis::Field> cleanFields;
+    if(erasedSource.objectType(cleanDecoded) ||
+       !erasedEffects.nonCodeSpan(cleanDecoded,8,0,write) ||
+       !erasedEffects.writeSpanFields(cleanDecoded,8,0,write,cleanFields) ||
+       !cleanFields.empty())return 1;
     if(!erasedEffects.nonCodeSpan(ordinary,8,0,write) || verifyModule(erasedModule,&errs()))return 1;
     outs()<<"Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass\n";
+    outs()<<"Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass\n";
   }
   IRBuilder<> mergePhis(loop->getFirstNonPHI());
   auto *callbacks=mergePhis.CreatePHI(firstCallback->getType(),2);

@@ -53,7 +53,9 @@ recorded git includes array effects `cc5b472f` and precedes erasure repair
 Raw ranking: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`).
 Target replay: `results/sc-hub-verdicts-20261010.tar.gz`
 (`bindings.json`, `verdicts.json`, `hubs.json`, `checks.json`, `check.py`).
-Source checks: `results/sc-array-index-effects-20261010.tar.gz`;
+Source checks: `results/sc-integer-address-erasure-20261010.tar.gz`
+(numeric address-origin repair; all 804 focused rows unchanged);
+`results/sc-array-index-effects-20261010.tar.gz`;
 `results/sc-indexed-code-erasure-20261010.tar.gz`;
 `results/sc-array-member-effects-20261010.tar.gz`.
 Earlier immutable-array specialization and compiler controls: [STATUS.md](STATUS.md),

@@ -90,7 +90,11 @@ function-pointer storage; it does not establish arbitrary source/BPF layout
 compatibility or arbitrary kernel entry contexts.
 
 Whole-object code-transport marks remain on addresses derived through GEPs,
-PHIs, selects and freezes. A native record stride does not establish data-only
+PHIs, selects, freezes, numeric casts and arithmetic carrying pointer bits.
+A native declaration on an integer-derived address cannot erase its marked
+storage origin; narrowing and mixed inputs retain the refusal as well. This
+propagation recovers no pointer identity, allocation bound or callee type.
+A native record stride does not establish data-only
 storage when its source object carries an unmapped code address. Such writes
 retain an unresolved effect; neither a data span nor a complete callback-field
 domain is inferred from the derived pointer's native type.
