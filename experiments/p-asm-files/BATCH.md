@@ -7,6 +7,26 @@ U owns routing.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Missing census `.o`: decode its exact linked-image extent with the existing MC section/CFG rules | **5 scoped image bodies admitted; 8 newly compiled.** All-120 changes **3/47/70 → 11/47/62** (definitions/aliases/unavailable), none lost | **1,024 matching KVM pairs** for configured branches/flags with retired object paths; canonical stock admission; 14 host methods pass |
+
+[Live-input CSV](live-assembly-20261010.csv) cites
+[`results/p-live-assembly-20261010.tar.gz`](../../results/p-live-assembly-20261010.tar.gz)
+(expanded run `results/p-live-assembly-20261010/`): WK `110731` still references
+66 removed `.build/u-endstate-kernel` objects. Both all-120 arms use LLVM 18.1.3,
+one frozen compiler, canonical IR/features and original ELF streamed from its
+existing archive, with 25 canonical descriptors. No canonical assets copied.
+Only the eight restored bodies use scoped WK `073245` compilation/stock KVM.
+`__fentry__`, `__sw_hweight32/64`, `ftrace_stub` and `ftrace_stub_graph` admit;
+`copy_page`, `__clear_pages_unrolled` and `memmove` compile but their pointer
+prototypes prevent own-body checking (V). Native/BPF family executions are
+separate, canonical native Linux / retained `070ca0e24` L1 respectively.
+Unsized recovery ranges, missing descriptors, unknown ABI and context state
+remain explicit requirements. The previous **35/47/38** report used available
+relocatable objects and different BTF; it is a different input set. WK's next
+full run supplies admission/closure attribution; no P-owned completed-run loss.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
 | MC `MOV64rc; MOV64cr` in one void asm site, same declared GP clobber, current CR3 only | **1 scoped canonical original:** `bpf_ebpfos_x86_reload_cr3`, 4 instructions. WK full delta pending | **1,024 matching KVM pairs**; RAX/R10 BPF forms, live scalars and unchanged CR3; 27 new host contract shapes and six refusal methods pass |
 
 [Combined-CR3 CSV](combined-cr3-20261010.csv) cites

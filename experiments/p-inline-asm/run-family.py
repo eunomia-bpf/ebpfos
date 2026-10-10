@@ -29,6 +29,7 @@ parser.add_argument('--bit-descriptor',action='store_true',help='LOCK BTS/BTR64 
 parser.add_argument('--local-bit-carry',action='store_true',help='local-bits family: bind the unlocked carry descriptor and test CF and inverted CF')
 parser.add_argument('--inline-call-alternatives',action='store_true',help='caller-registers: configured inline arithmetic replaces the original calls and keeps native-proved upper bits')
 parser.add_argument('--native-integer-definitions',action='store_true',help='caller-registers: prove upper halves after unconditional 32-bit integer writes')
+parser.add_argument('--retired-source-objects',action='store_true',help='configured-cfg: recover missing census objects from exact linked image extents')
 parser.add_argument('--immediate-ports',action='store_true',help='port-io: include immediate encodings with a live unchanged RDX')
 parser.add_argument('--string-ports',action='store_true',help='port-io: test INS/OUTS widths, REP, indices, count and flags')
 parser.add_argument('--local-bit-toggle',action='store_true',help='local-bits carry family: also test unlocked BTC and its separate image binding')
@@ -213,6 +214,10 @@ try:
                         symbols[fields[3]]=(fields[0],int(fields[1],16))
                 catalog['functions']=[dict(function=name,address=symbols[name][0],
                     size=symbols[name][1],source_candidates=[]) for name in names]
+                if args.retired_source_objects:
+                    for row in catalog['functions']:
+                        row['source_candidates']=[dict(object=str(build/'retired-census/calls.o'),
+                            nonrelocated_bytes_match=True)]
             for original,retained in (('oracle','native.elf'),('native.map','native.map'),('calls.o','calls.o')):
                 shutil.copy2(build/original,out/retained)
             retained=dict(catalog,linker_map=str(out/'native.map'))
@@ -232,6 +237,8 @@ try:
                 EBPFOS_ASM_FILES_REPORT=str(out/'assembly-report.json')))
         shutil.copy2(build/'functions.bc',out/'functions.bc')
         native_objects=[build/'calls.o']
+    if args.retired_source_objects and args.family!='configured-cfg':
+        raise ValueError('--retired-source-objects requires configured-cfg')
     source_input=build/('functions.bc' if native_objects else 'driver.bc')
     if args.family=='module-writes':
         if not args.asm_file_plugin or not args.units_tool:

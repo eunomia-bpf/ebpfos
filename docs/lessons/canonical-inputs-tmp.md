@@ -10,6 +10,16 @@ The October 4 e35a684a conditional fault-load report had completed all 999 compi
 
 At 05:27 UTC on October 4, [the whole October 4 V checkpoint](https://github.com/eunomia-bpf/ebpfos/blob/b320bebdbed3a90b1c17bffca1c45127127d3ceb/experiments/v-verifier/STATUS.md) records another consumer interruption: V started its corrected full run with the committed machine pass, but shared /tmp/p-atomicxor8-20261003/ IR and image disappeared before the splitter could read the IR. results/v-native-initializer-999-20261003/inventory.log records failed setup, with no guest result. The six standard dead-entry retry admissions were not rerun for that rule. The last completed combined count stayed 260 BPF objects/101 stock admissions and four previously measured composed functions; those counts did not measure this interrupted attempt.
 
+The 2026-10-10 assembly handoff exposed the same lifetime error in a census:
+WK `110731` referenced 66 objects under the removed `.build/u-endstate-kernel`.
+Only 3 of 120 bodies lifted. The generic MC rule now reads their exact linked
+image extents with the existing section decoder: 11 definitions, 47 aliases,
+62 explicit requirements; five of eight restored bodies pass scoped stock
+KVM. Corrupt objects and missing images remain failures, and unsized recovery
+ranges are not guessed. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md)
+cite `results/p-live-assembly-20261010.tar.gz`, baseline/candidate reports,
+`scoped/summary.json` and 1,024 separately executed CFG-family comparisons.
+
 ## Root cause
 
 Inference: disposable directories were treated as durable experiment inputs. Rebuilding could produce a different configured artifact and could not recover the exact old measurement.

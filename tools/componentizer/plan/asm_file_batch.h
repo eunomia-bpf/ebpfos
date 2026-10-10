@@ -511,6 +511,16 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
           break;
         }
     }
+    // A census can outlive its temporary relocatable objects. The linked
+    // image is still the assembled source, including alternatives and
+    // exception/jump tables. Decode the recorded extent through the same
+    // section-aware path as unattributed bodies; a missing file is neither
+    // an unavailable instruction nor permission to fabricate a replacement.
+    if (missingObject && !symbol && image) {
+      object=image;decodeFailure.clear();
+      outcome["object"]="linked image extent";
+      outcome["missing_source_object"]=path;
+    }
     if (object && symbol && indexedOriginalTails.insert(object).second) {
       // Collect every source prototype before creating any declaration: two
       // entry jumps with different C signatures cannot choose an ABI by row

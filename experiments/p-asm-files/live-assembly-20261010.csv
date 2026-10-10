@@ -1,0 +1,140 @@
+scope,function_or_metric,before,after,detail
+all120,selected,120,120,same canonical IR/features/image; 25 descriptors in both arms
+all120,lifted,3,11,same canonical IR/features/image; 25 descriptors in both arms
+all120,assembly_aliases,47,47,same canonical IR/features/image; 25 descriptors in both arms
+all120,unavailable,70,62,same canonical IR/features/image; 25 descriptors in both arms
+all120,caller_variants,0,0,same canonical IR/features/image; 25 descriptors in both arms
+all120,native_inline_register_sites,79,79,same canonical IR/features/image; 25 descriptors in both arms
+body,copy_mc_enhanced_fast_string,unavailable,unavailable,REP MOVSB exception recovery requires its image descriptor
+body,__switch_to_asm,unavailable,unavailable,unresolved external/indirect branch: 
+body,blake2s_compress_avx512,unavailable,unavailable,non-general-purpose memory base requires typed data binding
+body,blake2s_compress_ssse3,unavailable,unavailable,non-general-purpose memory base requires typed data binding
+body,asm_load_gs_index,unavailable,unavailable,"exception recovery required at offset 3: type/data 1, fixup section .text offset 5260"
+body,ibt_selftest,unavailable,unavailable,unresolved external/indirect branch: 
+body,int3_selftest_asm,unavailable,unavailable,unsupported opcode (semantics or KOperation required): INT3
+body,copy_to_nontemporal,unavailable,unavailable,fault MOV requires its image descriptor
+body,csum_partial_copy_generic,unavailable,unavailable,fault MOV requires its image descriptor
+body,asm_acpi_mp_play_dead,unavailable,unavailable,unresolved external/indirect branch: 
+body,rdmsr_safe_regs,unavailable,unavailable,safe RDMSR requires its image descriptor
+body,wrmsr_safe_regs,unavailable,unavailable,safe WRMSR requires its image descriptor
+body,__memcpy,unavailable,unavailable,unresolved external/indirect branch: 
+body,__pi_startup_64_load_idt,unavailable,unavailable,non-general-purpose memory base requires typed data binding
+body,copy_page,unavailable,lifted,
+body,sha256_ni_finup2x,unavailable,unavailable,non-general-purpose memory base requires typed data binding
+body,sha256_ni_transform,unavailable,unavailable,non-general-purpose memory base requires typed data binding
+body,sha256_transform_avx,unavailable,unavailable,non-general-purpose memory base requires typed data binding
+body,sha256_transform_rorx,unavailable,unavailable,non-general-purpose memory base requires typed data binding
+body,sha256_transform_ssse3,unavailable,unavailable,non-general-purpose memory base requires typed data binding
+body,write_ibpb,unavailable,unavailable,call requires a linked scalar C register ABI
+body,__WARN_trap,unavailable,unavailable,unsupported declared ABI
+body,__clear_pages_unrolled,unavailable,lifted,
+body,__fentry__,unavailable,lifted,
+body,__get_user_1,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__get_user_2,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__get_user_4,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__get_user_8,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__get_user_nocheck_1,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__get_user_nocheck_2,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__get_user_nocheck_4,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__get_user_nocheck_8,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__memmove,unavailable,unavailable,no observed caller ABI
+body,__memset,unavailable,unavailable,no observed caller ABI
+body,__pi___startup_64,unavailable,unavailable,no observed caller ABI
+body,__pi_memcpy,unavailable,unavailable,no observed caller ABI
+body,__pi_memset,unavailable,unavailable,no observed caller ABI
+body,__pi_startup_64_setup_gdt_idt,unavailable,unavailable,no observed caller ABI
+body,__put_user_1,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__put_user_2,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__put_user_4,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__put_user_8,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__put_user_nocheck_1,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__put_user_nocheck_2,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__put_user_nocheck_4,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__put_user_nocheck_8,unavailable,unavailable,out-of-line recovery has no sized executable symbol
+body,__static_call_return,lifted,lifted,
+body,__sw_hweight32,unavailable,lifted,
+body,__sw_hweight64,unavailable,lifted,
+body,arch_bpf_timed_may_goto,unavailable,unavailable,call requires a linked scalar C register ABI
+body,clear_bhb_loop,unavailable,unavailable,call requires a linked scalar C register ABI
+body,compat_sys_epoll_pwait,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_epoll_pwait2,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_fadvise64_64,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_fanotify_mark,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_get_robust_list,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_getitimer,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_getsockopt,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_io_pgetevents,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_io_pgetevents_time64,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_io_setup,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_io_submit,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_ipc,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_kexec_load,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_keyctl,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_mq_getsetattr,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_mq_notify,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_mq_open,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_msgctl,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_msgrcv,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_msgsnd,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_old_msgctl,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_old_semctl,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_old_shmctl,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_open_by_handle_at,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_ppoll_time32,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_process_vm_readv,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_process_vm_writev,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_pselect6_time32,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_recv,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_recvfrom,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_recvmmsg_time32,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_recvmmsg_time64,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_recvmsg,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_rt_sigtimedwait_time32,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_s390_ipc,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_semctl,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_sendmmsg,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_sendmsg,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_set_robust_list,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_setitimer,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_setsockopt,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_shmat,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_shmctl,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_signalfd,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_signalfd4,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_socketcall,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,compat_sys_timer_create,assembly alias,assembly alias,alias requires prototype-compatible linking to existing IR body
+body,copy_page_regs,unavailable,unavailable,no observed caller ABI
+body,ftrace_caller,unavailable,unavailable,call requires a linked scalar C register ABI
+body,ftrace_regs_caller,unavailable,unavailable,call requires a linked scalar C register ABI
+body,ftrace_stub,unavailable,lifted,
+body,ftrace_stub_direct_tramp,unavailable,unavailable,no observed caller ABI
+body,ftrace_stub_graph,unavailable,lifted,
+body,int3_selftest_callee,lifted,lifted,
+body,memcpy,unavailable,unavailable,unresolved external/indirect branch: 
+body,memcpy_orig,unavailable,unavailable,no observed caller ABI
+body,memmove,unavailable,lifted,
+body,memset,unavailable,unavailable,unresolved external/indirect branch: 
+body,memset_orig,unavailable,unavailable,no observed caller ABI
+body,native_save_fl,unavailable,unavailable,no observed caller ABI
+body,nop_func,lifted,lifted,
+body,preempt_schedule_notrace_thunk,unavailable,unavailable,call requires a linked scalar C register ABI
+body,preempt_schedule_thunk,unavailable,unavailable,call requires a linked scalar C register ABI
+body,rep_movs_alternative,unavailable,unavailable,fault MOV requires its image descriptor
+body,rep_stos_alternative,unavailable,unavailable,fault MOV requires its image descriptor
+body,sev_verify_cbit,unavailable,unavailable,no observed caller ABI
+body,this_cpu_cmpxchg16b_emu,unavailable,unavailable,no observed caller ABI
+body,verify_cpu,unavailable,unavailable,no observed caller ABI
+body,warn_thunk_thunk,unavailable,unavailable,no observed caller ABI
+scoped,copy_page,not compiled,not_checked,36 BPF instructions; arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+scoped,__clear_pages_unrolled,not compiled,not_checked,78 BPF instructions; arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+scoped,__fentry__,not compiled,admitted,1 BPF instructions; 
+scoped,__sw_hweight32,not compiled,admitted,16 BPF instructions; 
+scoped,__sw_hweight64,not compiled,admitted,24 BPF instructions; 
+scoped,ftrace_stub,not compiled,admitted,1 BPF instructions; 
+scoped,ftrace_stub_graph,not compiled,admitted,1 BPF instructions; 
+scoped,memmove,not compiled,not_checked,673 BPF instructions; arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+differential,matching_pairs,,1024,separate native/BPF KVM; configured alternatives/CFG/flags with absent census objects
+differential,differences,,0,canonical stock family admission; execution uses retained 070ca0e24 L1
+host,batch_test_methods,,14,all pass; includes missing image/corrupt object/outside-code extents
+wk,attributed_gain,,pending,WK alone runs the full image
+scoped,new_image_body_admissions,0,5,eight restored bodies compiled; three pointer prototypes not checked

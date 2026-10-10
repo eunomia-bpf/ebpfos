@@ -652,7 +652,9 @@ declare void @linked_return()
             rows = [dict(function=name, size=1, source_candidates=[
                 dict(object=str(work/'fixture.o'), nonrelocated_bytes_match=True)])
                 for name in ('copy_alias', 'rep_copy')]
-            rows.append(dict(function='linked_return', size=1, address=address))
+            rows.append(dict(function='linked_return', size=1, address=address,
+                source_candidates=[dict(object=str(work/'retired/fixture.o'),
+                    nonrelocated_bytes_match=True)]))
             (work/'catalog.json').write_text(json.dumps(dict(functions=rows)))
             (work/'features.tsv').write_text('7 0\n8 0\n')
             subprocess.run([BUILD/'batch', work/'input.ll', work/'catalog.json', work/'features.tsv',
@@ -669,6 +671,32 @@ declare void @linked_return()
                 self.assertIn('!dbg', declaration)
             subprocess.run(['opt-18', '-passes=verify', '-disable-output', work/'overlay.bc'],
                            check=True, capture_output=True)
+
+    def test_retired_object_recovery_needs_an_image_and_preserves_bad_object_errors(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            (work/'fixture.S').write_text('.text\n.globl leaf\n.type leaf,@function\nleaf: retq\n.size leaf,.-leaf\n')
+            subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+                work/'fixture.S','-o',work/'image.o'],check=True,capture_output=True)
+            (work/'input.ll').write_text('target triple="x86_64-pc-linux-gnu"\ndeclare void @leaf()\n')
+            (work/'features.tsv').write_text('7 0\n')
+            (work/'corrupt.o').write_text('not an assembled object')
+            for source,image,address,lifted in (
+                ('retired.o','none','0',0),
+                ('retired.o',str(work/'image.o'),'0',1),
+                ('corrupt.o',str(work/'image.o'),'0',0),
+                ('retired.o',str(work/'image.o'),'FFFFFFFF',0)):
+                with self.subTest(source=source,image=image,address=address):
+                    row=dict(function='leaf',size=1,address=address,source_candidates=[
+                        dict(object=str(work/source),nonrelocated_bytes_match=True)])
+                    (work/'catalog.json').write_text(json.dumps(dict(functions=[row])))
+                    subprocess.run([BUILD/'batch',work/'input.ll',work/'catalog.json',work/'features.tsv',
+                        image,work/'overlay.bc',work/'report.json'],check=True,capture_output=True)
+                    report=json.loads((work/'report.json').read_text())
+                    self.assertEqual(report['lifted'],lifted,report)
+                    if lifted:
+                        self.assertEqual(report['functions'][0]['object'],'linked image extent')
+                        self.assertEqual(report['functions'][0]['missing_source_object'],str(work/source))
 
     def test_partial_batch_predeclares_callees_and_preserves_original_callers(self):
         with tempfile.TemporaryDirectory() as directory:
