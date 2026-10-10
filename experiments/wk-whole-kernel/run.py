@@ -103,6 +103,13 @@ def source_key():
     for p in sorted(sources):
         h.update(str(p.relative_to(ROOT)).encode()); h.update(p.read_bytes())
     for p in sorted(HERE.glob('*.py')): h.update(p.read_bytes())
+    # Assembly input preparation is outside this directory. Its retained
+    # source objects restore relocation/constant metadata lost by stripped
+    # extents; changed preparation must reach the next image snapshot.
+    for p in [ROOT/'experiments/p-asm-files'/name for name in ('prepare-batch.py','rebind-objects.cpp')]:
+        h.update(p.read_bytes())
+    assembly_objects=ROOT/'results/p-string-ports-20261010.tar.gz'
+    if assembly_objects.exists():h.update(digest(assembly_objects).encode())
     for p in [image_btf(), image_binary(), *[CANONICAL/name for name in
             ['linked-ir.bc','vmlinux.btf','p-source-table.tsv','feature-bits.tsv','libbpf-current-cc0b.a']]]:
         h.update(digest(p).encode())

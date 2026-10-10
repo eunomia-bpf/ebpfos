@@ -1,0 +1,300 @@
+item,arm,value,detail,raw
+selected,baseline,120,all 120 real assembly entries,results/p-assembly-inputs-20261010/baseline.json
+lifted,baseline,19,all 120 real assembly entries,results/p-assembly-inputs-20261010/baseline.json
+assembly_aliases,baseline,47,all 120 real assembly entries,results/p-assembly-inputs-20261010/baseline.json
+unavailable,baseline,54,all 120 real assembly entries,results/p-assembly-inputs-20261010/baseline.json
+caller_variants,baseline,0,all 120 real assembly entries,results/p-assembly-inputs-20261010/baseline.json
+native_inline_register_sites,baseline,79,all 120 real assembly entries,results/p-assembly-inputs-20261010/baseline.json
+function:copy_mc_enhanced_fast_string,baseline,unavailable,REP MOVSB exception recovery requires its image descriptor,results/p-assembly-inputs-20261010/baseline.json
+function:__switch_to_asm,baseline,unavailable,function reads incoming state not bound by its caller ABI: unbound.register.4,results/p-assembly-inputs-20261010/baseline.json
+function:blake2s_compress_avx512,baseline,unavailable,non-general-purpose memory base requires typed data binding,results/p-assembly-inputs-20261010/baseline.json
+function:blake2s_compress_ssse3,baseline,unavailable,non-general-purpose memory base requires typed data binding,results/p-assembly-inputs-20261010/baseline.json
+function:asm_load_gs_index,baseline,unavailable,"exception recovery required at offset 3: type/data 1, fixup section .text offset 5260",results/p-assembly-inputs-20261010/baseline.json
+function:ibt_selftest,baseline,unavailable,unresolved external/indirect branch: ,results/p-assembly-inputs-20261010/baseline.json
+function:int3_selftest_asm,baseline,unavailable,unsupported opcode (semantics or KOperation required): INT3,results/p-assembly-inputs-20261010/baseline.json
+function:copy_to_nontemporal,baseline,unavailable,fault MOV requires its image descriptor,results/p-assembly-inputs-20261010/baseline.json
+function:csum_partial_copy_generic,baseline,unavailable,fault MOV requires its image descriptor,results/p-assembly-inputs-20261010/baseline.json
+function:asm_acpi_mp_play_dead,baseline,unavailable,unresolved external/indirect branch: ,results/p-assembly-inputs-20261010/baseline.json
+function:rdmsr_safe_regs,baseline,unavailable,safe RDMSR requires its image descriptor,results/p-assembly-inputs-20261010/baseline.json
+function:wrmsr_safe_regs,baseline,unavailable,safe WRMSR requires its image descriptor,results/p-assembly-inputs-20261010/baseline.json
+function:__memcpy,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:__pi_startup_64_load_idt,baseline,unavailable,non-general-purpose memory base requires typed data binding,results/p-assembly-inputs-20261010/baseline.json
+function:copy_page,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:sha256_ni_finup2x,baseline,unavailable,non-general-purpose memory base requires typed data binding,results/p-assembly-inputs-20261010/baseline.json
+function:sha256_ni_transform,baseline,unavailable,non-general-purpose memory base requires typed data binding,results/p-assembly-inputs-20261010/baseline.json
+function:sha256_transform_avx,baseline,unavailable,non-general-purpose memory base requires typed data binding,results/p-assembly-inputs-20261010/baseline.json
+function:sha256_transform_rorx,baseline,unavailable,non-general-purpose memory base requires typed data binding,results/p-assembly-inputs-20261010/baseline.json
+function:sha256_transform_ssse3,baseline,unavailable,non-general-purpose memory base requires typed data binding,results/p-assembly-inputs-20261010/baseline.json
+function:write_ibpb,baseline,unavailable,call requires a linked scalar C register ABI,results/p-assembly-inputs-20261010/baseline.json
+function:__WARN_trap,baseline,unavailable,unsupported declared ABI,results/p-assembly-inputs-20261010/baseline.json
+function:__clear_pages_unrolled,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:__fentry__,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:__get_user_1,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__get_user_2,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__get_user_4,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__get_user_8,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__get_user_nocheck_1,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__get_user_nocheck_2,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__get_user_nocheck_4,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__get_user_nocheck_8,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__memmove,baseline,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/baseline.json
+function:__memset,baseline,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/baseline.json
+function:__pi___startup_64,baseline,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/baseline.json
+function:__pi_memcpy,baseline,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/baseline.json
+function:__pi_memset,baseline,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/baseline.json
+function:__pi_startup_64_setup_gdt_idt,baseline,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/baseline.json
+function:__put_user_1,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__put_user_2,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__put_user_4,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__put_user_8,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__put_user_nocheck_1,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__put_user_nocheck_2,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__put_user_nocheck_4,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__put_user_nocheck_8,baseline,unavailable,out-of-line recovery has no sized executable symbol,results/p-assembly-inputs-20261010/baseline.json
+function:__static_call_return,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:__sw_hweight32,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:__sw_hweight64,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:arch_bpf_timed_may_goto,baseline,unavailable,local frame call requires stack argument and escape analysis,results/p-assembly-inputs-20261010/baseline.json
+function:clear_bhb_loop,baseline,unavailable,call requires a linked scalar C register ABI,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_epoll_pwait,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_epoll_pwait2,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_fadvise64_64,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_fanotify_mark,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_get_robust_list,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_getitimer,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_getsockopt,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_io_pgetevents,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_io_pgetevents_time64,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_io_setup,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_io_submit,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_ipc,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_kexec_load,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_keyctl,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_mq_getsetattr,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_mq_notify,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_mq_open,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_msgctl,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_msgrcv,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_msgsnd,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_old_msgctl,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_old_semctl,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_old_shmctl,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_open_by_handle_at,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_ppoll_time32,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_process_vm_readv,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_process_vm_writev,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_pselect6_time32,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_recv,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_recvfrom,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_recvmmsg_time32,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_recvmmsg_time64,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_recvmsg,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_rt_sigtimedwait_time32,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_s390_ipc,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_semctl,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_sendmmsg,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_sendmsg,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_set_robust_list,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_setitimer,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_setsockopt,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_shmat,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_shmctl,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_signalfd,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_signalfd4,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_socketcall,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:compat_sys_timer_create,baseline,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/baseline.json
+function:copy_page_regs,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:ftrace_caller,baseline,unavailable,native frame address escapes its private stack object,results/p-assembly-inputs-20261010/baseline.json
+function:ftrace_regs_caller,baseline,unavailable,call requires a linked scalar C register ABI,results/p-assembly-inputs-20261010/baseline.json
+function:ftrace_stub,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:ftrace_stub_direct_tramp,baseline,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/baseline.json
+function:ftrace_stub_graph,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:int3_selftest_callee,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:memcpy,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:memcpy_orig,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:memmove,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:memset,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:memset_orig,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:native_save_fl,baseline,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/baseline.json
+function:nop_func,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:preempt_schedule_notrace_thunk,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:preempt_schedule_thunk,baseline,lifted,,results/p-assembly-inputs-20261010/baseline.json
+function:rep_movs_alternative,baseline,unavailable,fault MOV requires its image descriptor,results/p-assembly-inputs-20261010/baseline.json
+function:rep_stos_alternative,baseline,unavailable,fault MOV requires its image descriptor,results/p-assembly-inputs-20261010/baseline.json
+function:sev_verify_cbit,baseline,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/baseline.json
+function:this_cpu_cmpxchg16b_emu,baseline,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/baseline.json
+function:verify_cpu,baseline,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/baseline.json
+function:warn_thunk_thunk,baseline,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/baseline.json
+selected,candidate,120,all 120 real assembly entries,results/p-assembly-inputs-20261010/candidate.json
+lifted,candidate,29,all 120 real assembly entries,results/p-assembly-inputs-20261010/candidate.json
+assembly_aliases,candidate,47,all 120 real assembly entries,results/p-assembly-inputs-20261010/candidate.json
+unavailable,candidate,44,all 120 real assembly entries,results/p-assembly-inputs-20261010/candidate.json
+caller_variants,candidate,0,all 120 real assembly entries,results/p-assembly-inputs-20261010/candidate.json
+native_inline_register_sites,candidate,79,all 120 real assembly entries,results/p-assembly-inputs-20261010/candidate.json
+function:copy_mc_enhanced_fast_string,candidate,unavailable,REP MOVSB exception recovery requires its image descriptor,results/p-assembly-inputs-20261010/candidate.json
+function:__switch_to_asm,candidate,unavailable,function reads incoming state not bound by its caller ABI: unbound.register.4,results/p-assembly-inputs-20261010/candidate.json
+function:blake2s_compress_avx512,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:blake2s_compress_ssse3,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:asm_load_gs_index,candidate,unavailable,"exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196",results/p-assembly-inputs-20261010/candidate.json
+function:ibt_selftest,candidate,unavailable,symbolic data relocation requires typed data binding,results/p-assembly-inputs-20261010/candidate.json
+function:int3_selftest_asm,candidate,unavailable,unsupported opcode (semantics or KOperation required): INT3,results/p-assembly-inputs-20261010/candidate.json
+function:copy_to_nontemporal,candidate,unavailable,fault MOV requires its image descriptor,results/p-assembly-inputs-20261010/candidate.json
+function:csum_partial_copy_generic,candidate,unavailable,fault MOV requires its image descriptor,results/p-assembly-inputs-20261010/candidate.json
+function:asm_acpi_mp_play_dead,candidate,unavailable,unresolved external/indirect branch: ,results/p-assembly-inputs-20261010/candidate.json
+function:rdmsr_safe_regs,candidate,unavailable,safe RDMSR requires its image descriptor,results/p-assembly-inputs-20261010/candidate.json
+function:wrmsr_safe_regs,candidate,unavailable,safe WRMSR requires its image descriptor,results/p-assembly-inputs-20261010/candidate.json
+function:__memcpy,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:__pi_startup_64_load_idt,candidate,unavailable,non-general-purpose memory base requires typed data binding,results/p-assembly-inputs-20261010/candidate.json
+function:copy_page,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:sha256_ni_finup2x,candidate,unavailable,indexed local memory access lacks a proved frame bound at pc.2042,results/p-assembly-inputs-20261010/candidate.json
+function:sha256_ni_transform,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:sha256_transform_avx,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:sha256_transform_rorx,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:sha256_transform_ssse3,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:write_ibpb,candidate,unavailable,symbolic data relocation requires typed data binding,results/p-assembly-inputs-20261010/candidate.json
+function:__WARN_trap,candidate,unavailable,unsupported declared ABI,results/p-assembly-inputs-20261010/candidate.json
+function:__clear_pages_unrolled,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:__fentry__,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:__get_user_1,candidate,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/p-assembly-inputs-20261010/candidate.json
+function:__get_user_2,candidate,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/p-assembly-inputs-20261010/candidate.json
+function:__get_user_4,candidate,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/p-assembly-inputs-20261010/candidate.json
+function:__get_user_8,candidate,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/p-assembly-inputs-20261010/candidate.json
+function:__get_user_nocheck_1,candidate,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/p-assembly-inputs-20261010/candidate.json
+function:__get_user_nocheck_2,candidate,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/candidate.json
+function:__get_user_nocheck_4,candidate,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/p-assembly-inputs-20261010/candidate.json
+function:__get_user_nocheck_8,candidate,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/p-assembly-inputs-20261010/candidate.json
+function:__memmove,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:__memset,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:__pi___startup_64,candidate,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/candidate.json
+function:__pi_memcpy,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:__pi_memset,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:__pi_startup_64_setup_gdt_idt,candidate,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/candidate.json
+function:__put_user_1,candidate,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/p-assembly-inputs-20261010/candidate.json
+function:__put_user_2,candidate,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/p-assembly-inputs-20261010/candidate.json
+function:__put_user_4,candidate,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/p-assembly-inputs-20261010/candidate.json
+function:__put_user_8,candidate,unavailable,incompatible single-call register ABIs,results/p-assembly-inputs-20261010/candidate.json
+function:__put_user_nocheck_1,candidate,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/candidate.json
+function:__put_user_nocheck_2,candidate,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/candidate.json
+function:__put_user_nocheck_4,candidate,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/p-assembly-inputs-20261010/candidate.json
+function:__put_user_nocheck_8,candidate,unavailable,incompatible single-call register ABIs,results/p-assembly-inputs-20261010/candidate.json
+function:__static_call_return,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:__sw_hweight32,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:__sw_hweight64,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:arch_bpf_timed_may_goto,candidate,unavailable,local frame call requires stack argument and escape analysis,results/p-assembly-inputs-20261010/candidate.json
+function:clear_bhb_loop,candidate,unavailable,call requires a linked scalar C register ABI,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_epoll_pwait,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_epoll_pwait2,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_fadvise64_64,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_fanotify_mark,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_get_robust_list,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_getitimer,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_getsockopt,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_io_pgetevents,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_io_pgetevents_time64,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_io_setup,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_io_submit,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_ipc,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_kexec_load,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_keyctl,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_mq_getsetattr,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_mq_notify,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_mq_open,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_msgctl,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_msgrcv,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_msgsnd,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_old_msgctl,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_old_semctl,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_old_shmctl,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_open_by_handle_at,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_ppoll_time32,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_process_vm_readv,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_process_vm_writev,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_pselect6_time32,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_recv,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_recvfrom,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_recvmmsg_time32,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_recvmmsg_time64,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_recvmsg,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_rt_sigtimedwait_time32,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_s390_ipc,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_semctl,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_sendmmsg,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_sendmsg,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_set_robust_list,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_setitimer,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_setsockopt,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_shmat,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_shmctl,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_signalfd,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_signalfd4,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_socketcall,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:compat_sys_timer_create,candidate,assembly alias,alias requires prototype-compatible linking to existing IR body,results/p-assembly-inputs-20261010/candidate.json
+function:copy_page_regs,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:ftrace_caller,candidate,unavailable,symbolic data relocation requires typed data binding,results/p-assembly-inputs-20261010/candidate.json
+function:ftrace_regs_caller,candidate,unavailable,symbolic data relocation requires typed data binding,results/p-assembly-inputs-20261010/candidate.json
+function:ftrace_stub,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:ftrace_stub_direct_tramp,candidate,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/candidate.json
+function:ftrace_stub_graph,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:int3_selftest_callee,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:memcpy,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:memcpy_orig,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:memmove,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:memset,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:memset_orig,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:native_save_fl,candidate,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/candidate.json
+function:nop_func,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:preempt_schedule_notrace_thunk,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:preempt_schedule_thunk,candidate,lifted,,results/p-assembly-inputs-20261010/candidate.json
+function:rep_movs_alternative,candidate,unavailable,fault MOV requires its image descriptor,results/p-assembly-inputs-20261010/candidate.json
+function:rep_stos_alternative,candidate,unavailable,fault MOV requires its image descriptor,results/p-assembly-inputs-20261010/candidate.json
+function:sev_verify_cbit,candidate,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/candidate.json
+function:this_cpu_cmpxchg16b_emu,candidate,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/candidate.json
+function:verify_cpu,candidate,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/candidate.json
+function:warn_thunk_thunk,candidate,unavailable,no observed caller ABI,results/p-assembly-inputs-20261010/candidate.json
+source_objects,candidate,29,"retained assembly .o files only, no canonical asset copy",results/p-assembly-inputs-20261010/prepare.log
+matched_source_functions,candidate,66,C++ nonrelocated instruction-byte comparison against original ELF,results/p-assembly-inputs-20261010/prepare.log
+scoped:blake2s_compress_avx512,candidate,not_compiled,"error: /workspaces/repository/kernel/lib/crypto/x86/blake2s-core.S:210:0: in function blake2s_compress_avx512 void (ptr, ptr, i64, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",results/p-assembly-inputs-20261010/scoped/summary.json
+scoped:blake2s_compress_ssse3,candidate,verifier_failure,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-assembly-inputs-20261010/scoped/summary.json
+instructions:blake2s_compress_ssse3,candidate,909,"BPF code generation, stock load attempted",results/p-assembly-inputs-20261010/scoped/summary.json
+scoped:sha256_ni_transform,candidate,libbpf_failure,libbpf: failed to find BTF for extern '__ebpfos_mc_sha256rnds2': -2,results/p-assembly-inputs-20261010/scoped/summary.json
+instructions:sha256_ni_transform,candidate,2944,"BPF code generation, stock load attempted",results/p-assembly-inputs-20261010/scoped/summary.json
+scoped:sha256_transform_avx,candidate,verifier_failure,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-assembly-inputs-20261010/scoped/summary.json
+instructions:sha256_transform_avx,candidate,2801,"BPF code generation, stock load attempted",results/p-assembly-inputs-20261010/scoped/summary.json
+scoped:sha256_transform_rorx,candidate,not_compiled,"error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",results/p-assembly-inputs-20261010/scoped/summary.json
+scoped:sha256_transform_ssse3,candidate,verifier_failure,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-assembly-inputs-20261010/scoped/summary.json
+instructions:sha256_transform_ssse3,candidate,2688,"BPF code generation, stock load attempted",results/p-assembly-inputs-20261010/scoped/summary.json
+scoped:__memmove,candidate,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-assembly-inputs-20261010/scoped/summary.json
+instructions:__memmove,candidate,673,"BPF code generation, stock load attempted",results/p-assembly-inputs-20261010/scoped/summary.json
+scoped:__memset,candidate,libbpf_failure,libbpf: failed to find BTF for extern 'memset_orig' [8] section: -2,results/p-assembly-inputs-20261010/scoped/summary.json
+instructions:__memset,candidate,2,"BPF code generation, stock load attempted",results/p-assembly-inputs-20261010/scoped/summary.json
+scoped:__pi_memcpy,candidate,libbpf_failure,libbpf: failed to find BTF for extern 'memcpy_orig' [13] section: -2,results/p-assembly-inputs-20261010/scoped/summary.json
+instructions:__pi_memcpy,candidate,2,"BPF code generation, stock load attempted",results/p-assembly-inputs-20261010/scoped/summary.json
+scoped:__pi_memset,candidate,libbpf_failure,libbpf: failed to find BTF for extern 'memset_orig' [8] section: -2,results/p-assembly-inputs-20261010/scoped/summary.json
+instructions:__pi_memset,candidate,2,"BPF code generation, stock load attempted",results/p-assembly-inputs-20261010/scoped/summary.json
+new_original_admissions,candidate,0,ten touched assembly bodies only,results/p-assembly-inputs-20261010/scoped/summary.json
+host_controls,candidate,pass,one method: original archive instead of rebuilt vmlinux; changed original bytes refused; missing source archive fallback,results/p-assembly-inputs-20261010/host-controls.log
+family:paired_cases,candidate,1024,"assembled-object PC-relative vector/scalar literals and displaced table address; all four indexed words, i32/i64 inputs and preserved scalars; native/BPF run separately",results/p-assembly-inputs-20261010/differential/summary.json
+family:differences,candidate,0,"assembled-object PC-relative vector/scalar literals and displaced table address; all four indexed words, i32/i64 inputs and preserved scalars; native/BPF run separately",results/p-assembly-inputs-20261010/differential/summary.json
+family:canonical_stock_load,candidate,True,"assembled-object PC-relative vector/scalar literals and displaced table address; all four indexed words, i32/i64 inputs and preserved scalars; native/BPF run separately",results/p-assembly-inputs-20261010/differential/summary.json
+family:stock_load,candidate,True,"assembled-object PC-relative vector/scalar literals and displaced table address; all four indexed words, i32/i64 inputs and preserved scalars; native/BPF run separately",results/p-assembly-inputs-20261010/differential/summary.json
+family:retained_source_input,candidate,True,"assembled-object PC-relative vector/scalar literals and displaced table address; all four indexed words, i32/i64 inputs and preserved scalars; native/BPF run separately",results/p-assembly-inputs-20261010/differential/summary.json
+family:original_object_removed_before_lifting,candidate,True,"assembled-object PC-relative vector/scalar literals and displaced table address; all four indexed words, i32/i64 inputs and preserved scalars; native/BPF run separately",results/p-assembly-inputs-20261010/differential/summary.json
+family_opcode:cfg32:ADD64ri8,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg32:AND32ri8,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg32:CMP32ri8,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg32:JCC_1,candidate,2,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg32:MOV32rm,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg32:MOVDQUmr,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg32:MOVDQUrm,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg32:PSHUFDri,candidate,2,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg32:RET64,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg32:SUB64ri8,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg32:TEST32ri,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg32:XOR32rr,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg64:AND64ri8,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg64:LEA64r,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg64:MOV64rm,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg64:RET64,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg64:XOR64rm,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_opcode:cfg64:XOR64rr,candidate,1,MC decoded opcode count,results/p-assembly-inputs-20261010/differential/assembly-report.json
+family_processed_instructions,canonical,117,stock verifier; unchanged 1000000 limit,results/p-assembly-inputs-20261010/differential/admission-verifier.log

@@ -10,13 +10,16 @@ int main(int argc,char**argv){
  auto input=MemoryBuffer::getFile(argv[1]);if(!input)return 2;
  auto parsed=json::parse((*input)->getBuffer());if(!parsed)return 2;
  auto &root=*parsed->getAsObject();auto symbols=readLinkerSymbols(*root.getString("linker_map"));
- auto image=object::ObjectFile::createObjectFile(argv[2]);if(!image)return 2;
+ // The persisted vmlinux was rebuilt after the census. Compare against
+ // the original linked image, which orchestration can stream from storage.
+ auto imageBytes=MemoryBuffer::getFileOrSTDIN(argv[2]);if(!imageBytes)return 2;
+ auto image=object::ObjectFile::createObjectFile((*imageBytes)->getMemBufferRef());if(!image)return 2;
  unsigned matched=0;
  for(auto &value:*root.getArray("functions")){
   auto &row=*value.getAsObject();auto name=*row.getString("function");
   auto native=symbols.find(name.str());if(native==symbols.end())continue;
   auto *candidates=row.getArray("source_candidates");if(!candidates)continue;
-  auto actual=symbolBytes(*image->getBinary(),native->second);if(!actual){consumeError(actual.takeError());continue;}
+  auto actual=symbolBytes(**image,native->second);if(!actual){consumeError(actual.takeError());continue;}
   bool rowMatched=false;
   for(auto &value:*candidates){
    auto &candidate=*value.getAsObject();auto path=candidate.getString("object");if(!path)continue;

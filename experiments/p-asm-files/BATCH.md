@@ -7,6 +7,27 @@ U owns routing.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Restore retained assembled objects for the MC batch; C++ compares their instruction extents against the original ELF, streamed from its archive | **0 scoped admissions; 10 newly lifted, 8 newly compiled.** All-120 **19/47/54 → 29/47/44**, none lost. Next: two stack overflows, three nullable-pointer rejects, one unknown pointer prototype, four missing bindings | **1,024 matching KVM pairs** for scalar/vector table loads after deleting the original `.o`; canonical stock family admission (117 processed instructions); original-image/mismatched-byte/missing-archive host control passes |
+
+[Assembly-input CSV](assembly-inputs-20261010.csv) cites
+[`results/p-assembly-inputs-20261010.tar.gz`](../../results/p-assembly-inputs-20261010.tar.gz)
+(expanded `results/p-assembly-inputs-20261010/`). Both all-120 arms use the
+same frozen LLVM 18.1.3 MC compiler and canonical 25-descriptor BTF/features;
+only input preparation changes. The existing
+[`p-string-ports` archive](../../results/p-string-ports-20261010.tar.gz) now
+supplies WK's **29 source objects / 66 matched functions** and is an active
+compiler input. No canonical IR/BTF/image is copied. Six BLAKE/SHA bodies and
+`__memmove`, `__memset`, `__pi_memcpy`, `__pi_memset` regain definitions.
+Only these ten use scoped WK `110731` stages and canonical stock KVM;
+no original is executed. Family native execution uses canonical Linux,
+BPF separately uses retained `070ca0e24`. The family orchestrator redirects
+the real lifter to the restored catalog; it substitutes no execution result.
+WK's watcher includes the preparation code and source archive; the next
+full run supplies admission/closure attribution. No completed WK admission
+losses. STAC/context, descriptors and frame bounds remain unresolved.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
 | ELF literals require file-backed contents and the complete read span; stores require typed writable data. Zero-byte LEA retains one-past addresses and section sharing | **0 image gains.** All-120 unchanged **19/47/54** (definitions/aliases/unavailable), overlay byte-identical; three invalid host cases now refused | **1,024 matching KVM pairs**, vector/scalar literals, displaced/indexed table addresses and all four words; canonical stock family admission (117 processed instructions); 16 host methods pass |
 
 [Constant-section CSV](constant-sections-20261010.csv) cites
