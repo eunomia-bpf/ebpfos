@@ -1,4 +1,28 @@
 member,line_in_preview,record,key,value
+v-numeric-call-reads-20261009/strstr-read-comparison.json,0,json,baseline.checked_reads,1
+v-numeric-call-reads-20261009/strstr-read-comparison.json,0,json,baseline.raw_byte_loads,1
+v-numeric-call-reads-20261009/strstr-read-comparison.json,0,json,baseline.root_untrusted,false
+v-numeric-call-reads-20261009/strstr-read-comparison.json,0,json,repaired.checked_reads,2
+v-numeric-call-reads-20261009/strstr-read-comparison.json,0,json,repaired.raw_byte_loads,0
+v-numeric-call-reads-20261009/strstr-read-comparison.json,0,json,repaired.root_untrusted,true
+v-numeric-call-reads-20261009/summary.json,0,json,rule,closed numeric call observations
+v-numeric-call-reads-20261009/summary.json,0,json,compiler_base,d46c16d81f27ca5c8cf9e5a4991e0284541a6883
+v-numeric-call-reads-20261009/summary.json,0,json,wk_newly_admitted,null
+v-numeric-call-reads-20261009/summary.json,0,json,core_read_comparison.baseline.checked_reads,1
+v-numeric-call-reads-20261009/summary.json,0,json,core_read_comparison.baseline.raw_byte_loads,1
+v-numeric-call-reads-20261009/summary.json,0,json,core_read_comparison.baseline.root_untrusted,false
+v-numeric-call-reads-20261009/summary.json,0,json,core_read_comparison.repaired.checked_reads,2
+v-numeric-call-reads-20261009/summary.json,0,json,core_read_comparison.repaired.raw_byte_loads,0
+v-numeric-call-reads-20261009/summary.json,0,json,core_read_comparison.repaired.root_untrusted,true
+v-numeric-call-reads-20261009/summary.json,0,json,paired_cases,4096
+v-numeric-call-reads-20261009/summary.json,0,json,differences,0
+v-numeric-call-reads-20261009/summary.json,0,json,independently_accepted_globals,4
+v-numeric-call-reads-20261009/summary.json,0,json,processed_instructions,1349
+v-numeric-call-reads-20261009/summary.json,0,json,verifier_instruction_limit,1000000
+v-numeric-call-reads-20261009/summary.json,0,json,baseline_rejection,At subprogram exit the register R0 is not a scalar value (mem_or_null)
+v-numeric-call-reads-20261009/summary.json,0,json,compiler_hashes.wk-offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+v-numeric-call-reads-20261009/summary.json,0,json,compiler_hashes.wk-assembly.so,a5b21236c949cbbdda25163f0a261155ea0d4f90082fe01967c997523dd6a855
+v-numeric-call-reads-20261009/summary.json,0,json,compiler_hashes.wk-sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
 v-numeric-call-reads-20261009/summary.json,0,json,compiler_hashes.baseline-arg-packets.so,edbd16edbe7ca1e55c048b9f2f40592bd490cebf9b2de52fe5b79209e9ee1f08
 v-numeric-call-reads-20261009/summary.json,0,json,compiler_hashes.wk-kop-bindings.so,e72b31b2d521ccfd2cff9959be82c2aa90a63b7b2bb1f293bdf9474bb091f0fd
 v-numeric-call-reads-20261009/summary.json,0,json,compiler_hashes.wk-types.so,779df0a97a8f5d977fd0a4ff4ab1b0aa8f4c82c80865aac9cfe6d98d5b681109
@@ -3868,3 +3892,26 @@ v-numeric-call-reads-20261009/wk-identity.json,0,json,lowering_stages[4][0],asse
 v-numeric-call-reads-20261009/wk-identity.json,0,json,lowering_stages[4][1].length,1
 v-numeric-call-reads-20261009/wk-identity.json,0,json,lowering_stages[4][1][0],assembly
 v-numeric-call-reads-20261009/wk-identity.json,0,json,lowering_stages[4][2],"p-x86-require-lowered,verify"
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,regular_files,1409
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,member_bytes,26706058
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..log,367
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..json,14
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..bc,266
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],8
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..o,10
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..so,27
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..md,12
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,118
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..h,127
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..sh,17
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..py,201
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..ll,109
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..c,81
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..lds,1
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..tsv,29
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..S,8
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..gz,12
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..patch,1
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,extensions..txt,1
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,10
+v-numeric-call-reads-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,27

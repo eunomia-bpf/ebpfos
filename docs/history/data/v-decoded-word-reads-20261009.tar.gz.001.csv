@@ -2524,3 +2524,21 @@ v-type-next-20261009/core-comparison.json,0,json,both_emit,true
 v-type-next-20261009/core-comparison.json,0,json,stock_admission_pending_wk,true
 v-type-next-20261009/regression-rcu_expedited_store/types.log,2,observation,text,"{""call_parameters"":12,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":2,""user_address_copies"":0}"
 v-type-next-20261009/regression-rcu_expedited_store/types.log,6,observation,text,pointer_result_abi _parse_integer_fixup_radix
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,regular_files,319
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,member_bytes,42664227
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,extensions..bc,82
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,extensions..log,139
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,extensions..o,20
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,extensions..json,17
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,extensions..ll,4
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,extensions..c,5
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,extensions..tsv,11
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,1
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,extensions..h,1
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,extensions..py,3
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,extensions..diff,1
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,extensions..so,23
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],11
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,extensions..gz,1
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,20
+v-decoded-word-reads-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,23

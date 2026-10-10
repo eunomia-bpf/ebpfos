@@ -26,25 +26,27 @@ Observed results (source statements, including failed attempts):
 - `v-read-results-20261009/whole-after-pack.log`: pointer_result_abi unpack_to_rootfs
 - `v-read-results-20261009/whole-after-pack.log`: pointer_result_abi find_link
 - `v-read-results-20261009/whole-after-pack.log`: pointer_result_abi get_gate_vma
-- `v-read-results-20261009/initial-differential-after/bpf-register-abi.log`: pointer_result_abi v_read_incoming_view
-- `v-read-results-20261009/initial-differential-after/bpf-register-abi.log`: pointer_result_abi v_read_member_view
-- `v-read-results-20261009/initial-differential-after/stock-verifier.log`: processed 187 insns (limit 1000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0
+- `v-read-results-20261009.tar.gz:artifact-counts`: member_bytes=44356639
+- `v-read-results-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=13
+- `v-read-results-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=26
 
-The extract contains 21,368 observation/field/table rows from 67 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 21,404 observation/field/table rows from 68 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 1,544 regular files and read 489 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 1,544 regular files and read 490 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - v-read-results-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-read-results-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-read-results-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - v-read-results-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [v-read-results-20261009.tar.gz.001.csv](v-read-results-20261009.tar.gz.001.csv), [v-read-results-20261009.tar.gz.002.csv](v-read-results-20261009.tar.gz.002.csv), [v-read-results-20261009.tar.gz.003.csv](v-read-results-20261009.tar.gz.003.csv), [v-read-results-20261009.tar.gz.004.csv](v-read-results-20261009.tar.gz.004.csv).

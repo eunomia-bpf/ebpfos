@@ -1,4 +1,9 @@
 member,line_in_preview,record,key,value
+v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[328].function,spurious_interrupt
+v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[328].lowering_status,not_lowered
+v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[329].function,spurious_interrupt
+v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[329].lowering_status,not_lowered
+v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[330].function,sysvec_spurious_apic_interrupt
 v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[330].lowering_status,not_lowered
 v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[331].function,sysvec_spurious_apic_interrupt
 v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[331].lowering_status,not_lowered
@@ -4948,7 +4953,3 @@ v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kern
 v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2803].lowering_status,not_lowered
 v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2804].function,perf_trace_mm_vmscan_kswapd_sleep
 v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2804].lowering_status,not_lowered
-v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2805].function,trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail
-v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2805].lowering_status,not_lowered
-v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2806].function,trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail
-v-numeric-address-inputs-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2806].lowering_status,not_lowered

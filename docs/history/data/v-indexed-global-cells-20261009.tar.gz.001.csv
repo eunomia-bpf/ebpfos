@@ -1383,3 +1383,19 @@ v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[20],-lelf
 v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[21],-lz
 v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[22],-lzstd
 v-indexed-global-cells-20261009/baseline-build-command.json,0,json,[23],"-Wl,-z,defs"
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,regular_files,160
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,member_bytes,15993578
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,extensions..bc,42
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,extensions..log,62
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,extensions..json,17
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,extensions..c,4
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],6
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,extensions..o,4
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,extensions..ll,3
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,extensions..txt,1
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,extensions..gz,13
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,extensions..h,1
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,extensions..so,6
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,extensions..py,1
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,4
+v-indexed-global-cells-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,6

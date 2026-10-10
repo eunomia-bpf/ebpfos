@@ -51,3 +51,6 @@ u-writer-next5-20261009/summary.json,0,json,final_source.plugin_sha256.types-aft
 u-writer-next5-20261009/summary.json,0,json,final_source.plugin_sha256.arg-packets-final.so,cae5ff0551cc22b603ae520272240f58442d3953389fbcd2c276407306527bc7
 u-writer-next5-20261009/summary.json,0,json,full_wk_acceptance,pending next compiler snapshot; wk-20261009T091650Z predates this rule
 u-writer-next5-20261009/summary.json,0,json,limits,"no loaded-pointer writes, ownership transfer or concurrent behavior established"
+u-writer-next5-20261009.tar.gz:artifact-counts,0,json,regular_files,2
+u-writer-next5-20261009.tar.gz:artifact-counts,0,json,member_bytes,2209
+u-writer-next5-20261009.tar.gz:artifact-counts,0,json,extensions..json,2

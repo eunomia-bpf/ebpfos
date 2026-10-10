@@ -1,4 +1,9 @@
 member,line_in_preview,record,key,value
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3521].lowering_status,not_lowered
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3522].function,d_alloc_parallel
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3522].lowering_status,not_lowered
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3523].function,d_alloc_parallel
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3523].lowering_status,not_lowered
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3524].function,d_alloc_parallel
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3524].lowering_status,not_lowered
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3525].function,d_alloc_parallel
@@ -2182,181 +2187,189 @@ v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_k
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4614].function,copy_from_user_nmi
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4614].lowering_status,not_lowered
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,small_rows.length,0
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,rows,20
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,rows,19
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns.length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[0],column_1
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[1],column_2
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[2],column_3
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[3],column_4
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[4],column_5
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[5],column_6
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],column_7
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[0],recipe_id
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[1],mc_opcode
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[2],encoding_hex
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[3],operation
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[4],descriptor
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[5],service
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],abi
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,malformed_rows,0
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,false
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,false
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,unknown
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,true
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,named header
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLI,1
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.POPF64,1
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.STI,1
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.MOV64rc,4
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.MOV64cr,1
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.RDTSC,1
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.RDTSCP,1
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.RDSEED64r,1
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CPUID,1
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLFLUSH,1
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLFLUSHOPT,1
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLWB,1
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.INVLPG,1
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PREFETCHT0,1
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PREFETCHW,1
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,outcomes.length,0
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows.length,20
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows.length,19
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][0],recipe_id
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][1],mc_opcode
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][2],encoding_hex
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][3],operation
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][4],descriptor
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][5],service
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][6],abi
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][0],PUSHF64
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][1],PUSHF64
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][2],9c
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][3],pushf64
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][4],bpf_ebpfos_kop_pushf64
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][5],bpf_ebpfos_x86_pushf64
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][6],u64()
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][0],PUSHF64
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][1],PUSHF64
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][2],9c
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][3],pushf64
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][4],bpf_ebpfos_kop_pushf64
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][5],bpf_ebpfos_x86_pushf64
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][6],u64()
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][0],CLI
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][1],CLI
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][2],fa
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][3],cli_save
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][4],bpf_ebpfos_kop_cli_save
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][5],bpf_local_irq_save
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][6],void(unsigned long*)
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][0],CLI
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][1],CLI
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][2],fa
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][3],cli_save
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][4],bpf_ebpfos_kop_cli_save
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][5],bpf_local_irq_save
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][0],POPF64
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][1],POPF64
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][2],9d
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][3],popf64_restore
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][4],bpf_ebpfos_kop_popf64_restore
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][5],bpf_local_irq_restore
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][6],void(unsigned long*)
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][0],POPF64
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][1],POPF64
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][2],9d
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][3],popf64_restore
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][4],bpf_ebpfos_kop_popf64_restore
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][0],STI
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][1],STI
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][2],fb
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][3],sti_restore
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][4],bpf_ebpfos_kop_sti_restore
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][5],bpf_local_irq_restore
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][6],void(unsigned long*)
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][0],STI
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][1],STI
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][2],fb
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][3],sti_restore
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][4],bpf_ebpfos_kop_sti_restore
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][5],bpf_local_irq_restore
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][6],void(unsigned long*)
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][0],MOV64rc
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][1],MOV64rc
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][2],0f20d8
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][3],read_cr3
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][4],bpf_ebpfos_kop_read_cr3
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][5],bpf_ebpfos_x86_read_cr3
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][6],u64()
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][0],MOV64rc
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][0],READ_CR0
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][1],MOV64rc
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][2],0f20d8
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][3],read_cr3
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][4],bpf_ebpfos_kop_read_cr3
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][5],bpf_ebpfos_x86_read_cr3
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][2],0f20c0
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][3],read_cr0
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][4],bpf_ebpfos_kop_read_cr0
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][5],bpf_ebpfos_x86_read_cr0
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][6],u64()
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][0],READ_CR0
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][0],READ_CR2
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][1],MOV64rc
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][2],0f20c0
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][3],read_cr0
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][4],bpf_ebpfos_kop_read_cr0
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][5],bpf_ebpfos_x86_read_cr0
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][2],0f20d0
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][3],read_cr2
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][4],bpf_ebpfos_kop_read_cr2
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][5],bpf_ebpfos_x86_read_cr2
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][6],u64()
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][0],READ_CR2
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][0],READ_CR4
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][1],MOV64rc
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][2],0f20d0
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][3],read_cr2
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][4],bpf_ebpfos_kop_read_cr2
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][5],bpf_ebpfos_x86_read_cr2
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][2],0f20e0
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][3],read_cr4
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][4],bpf_ebpfos_kop_read_cr4
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][5],bpf_ebpfos_x86_read_cr4
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][6],u64()
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][0],READ_CR4
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][1],MOV64rc
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][2],0f20e0
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][3],read_cr4
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][4],bpf_ebpfos_kop_read_cr4
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][5],bpf_ebpfos_x86_read_cr4
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][0],RELOAD_CR3
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][1],MOV64cr
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][2],0f22d8
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][3],reload_cr3
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][4],bpf_ebpfos_kop_reload_cr3
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][5],bpf_ebpfos_x86_reload_cr3
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][6],u64()
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][0],RELOAD_CR3
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][1],MOV64cr
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][2],0f22d8
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][3],reload_cr3
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][4],bpf_ebpfos_kop_reload_cr3
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][5],bpf_ebpfos_x86_reload_cr3
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][0],RDTSC
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][1],RDTSC
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][2],0f31
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][3],rdtsc
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][4],bpf_ebpfos_kop_rdtsc
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][5],bpf_ebpfos_x86_rdtsc
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][6],u64()
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][0],RDTSC
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][1],RDTSC
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][2],0f31
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][3],rdtsc
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][4],bpf_ebpfos_kop_rdtsc
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][5],bpf_ebpfos_x86_rdtsc
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][6],u64()
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][0],RDTSCP
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][1],RDTSCP
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][2],0f01f9
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][3],rdtscp
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][4],bpf_ebpfos_kop_rdtscp
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][5],bpf_ebpfos_x86_rdtscp
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][6],u64(u32*)
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][0],RDTSCP
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][1],RDTSCP
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][2],0f01f9
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][3],rdtscp
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][4],bpf_ebpfos_kop_rdtscp
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][5],bpf_ebpfos_x86_rdtscp
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][6],u64(u32*)
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][0],RDSEED64
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][1],RDSEED64r
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][2],480fc7f8
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][3],rdseed64
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][4],bpf_ebpfos_kop_rdseed64
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][5],bpf_ebpfos_x86_rdseed64
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][6],u64(u8*)
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][0],RDSEED64
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][1],RDSEED64r
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][2],480fc7f8
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][3],rdseed64
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][4],bpf_ebpfos_kop_rdseed64
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][5],bpf_ebpfos_x86_rdseed64
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][6],u64(u8*)
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][0],CPUID
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][1],CPUID
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][2],0fa2
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][3],cpuid
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][4],bpf_ebpfos_kop_cpuid
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][5],bpf_ebpfos_x86_cpuid
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][6],"u64(u32,u32,u64*)"
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][0],CPUID
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][1],CPUID
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][2],0fa2
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][3],cpuid
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][4],bpf_ebpfos_kop_cpuid
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][5],bpf_ebpfos_x86_cpuid
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][6],"u64(u32,u32,u64*)"
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][0],CLFLUSH
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][1],CLFLUSH
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][2],0fae3f
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][3],clflush
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][4],bpf_ebpfos_kop_clflush
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][5],bpf_ebpfos_x86_clflush
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][6],u64(u8*)
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][0],CLFLUSH
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][1],CLFLUSH
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][2],0fae3f
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][3],clflush
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][4],bpf_ebpfos_kop_clflush
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][5],bpf_ebpfos_x86_clflush
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][0],CLFLUSHOPT
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][1],CLFLUSHOPT
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][2],660fae3f
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][3],clflushopt
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][4],bpf_ebpfos_kop_clflushopt
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][5],bpf_ebpfos_x86_clflushopt
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][6],u64(u8*)
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][0],CLFLUSHOPT
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][1],CLFLUSHOPT
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][2],660fae3f
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][3],clflushopt
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][4],bpf_ebpfos_kop_clflushopt
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][5],bpf_ebpfos_x86_clflushopt
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][0],CLWB
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][1],CLWB
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][2],660fae37
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][3],clwb
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][4],bpf_ebpfos_kop_clwb
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][5],bpf_ebpfos_x86_clwb
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][6],u64(u8*)
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][0],CLWB
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][1],CLWB
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][2],660fae37
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][3],clwb
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][4],bpf_ebpfos_kop_clwb
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][5],bpf_ebpfos_x86_clwb
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][6],u64(u8*)
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][0],INVLPG
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][1],INVLPG
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][2],0f013f
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][3],invlpg
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][4],bpf_ebpfos_kop_invlpg
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][5],bpf_ebpfos_x86_invlpg
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][6],u64(u64)
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][0],INVLPG
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][1],INVLPG
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][2],0f013f
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][3],invlpg
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][4],bpf_ebpfos_kop_invlpg
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][5],bpf_ebpfos_x86_invlpg
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][6],u64(u64)
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][0],PREFETCHT0
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][1],PREFETCHT0
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][2],0f180f
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][3],prefetcht0
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][4],bpf_ebpfos_kop_prefetcht0
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][5],bpf_ebpfos_x86_prefetcht0
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][6],u64(u8*)
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][0],PREFETCHT0
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][1],PREFETCHT0
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][2],0f180f
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][3],prefetcht0
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][4],bpf_ebpfos_kop_prefetcht0
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][5],bpf_ebpfos_x86_prefetcht0
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][0],PREFETCHW
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][1],PREFETCHW
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][2],0f0d0f
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][3],prefetchw
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][4],bpf_ebpfos_kop_prefetchw
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][5],bpf_ebpfos_x86_prefetchw
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][6],u64(u8*)
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[19].length,7
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[19][0],PREFETCHW
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[19][1],PREFETCHW
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[19][2],0f0d0f
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[19][3],prefetchw
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[19][4],bpf_ebpfos_kop_prefetchw
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[19][5],bpf_ebpfos_x86_prefetchw
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[19][6],u64(u8*)
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/BTF-TYPES.md,3,observation,text,Build and run the C++ LLVM pass with the matching native BTF:
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/BTF-TYPES.md,8,observation,text,-load-pass-plugin=.build/v-btf-types/btf-types.so \
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/BTF-TYPES.md,8,field,load-pass-plugin,.build/v-btf-types/btf-types.so
@@ -6682,26 +6695,3 @@ v-integer-input-reads-20261009/after-pack.log,2041,observation,text,pointer_resu
 v-integer-input-reads-20261009/after-pack.log,2042,observation,text,pointer_result_abi range_string
 v-integer-input-reads-20261009/after-pack.log,2043,observation,text,pointer_result_abi resource_string
 v-integer-input-reads-20261009/after-pack.log,2044,observation,text,pointer_result_abi hex_range
-v-integer-input-reads-20261009/after-pack.log,2045,observation,text,pointer_result_abi put_dec
-v-integer-input-reads-20261009/after-pack.log,2046,observation,text,pointer_result_abi put_dec_full8
-v-integer-input-reads-20261009/after-pack.log,2047,observation,text,pointer_result_abi xas_store
-v-integer-input-reads-20261009/after-pack.log,2048,observation,text,pointer_result_abi xas_create
-v-integer-input-reads-20261009/after-pack.log,2049,observation,text,pointer_result_abi xas_load
-v-integer-input-reads-20261009/after-pack.log,2050,observation,text,pointer_result_abi xas_start
-v-integer-input-reads-20261009/after-pack.log,2051,observation,text,pointer_result_abi xas_alloc
-v-integer-input-reads-20261009/after-pack.log,2052,observation,text,pointer_result_abi xas_find_marked
-v-integer-input-reads-20261009/after-pack.log,2053,observation,text,pointer_result_abi xas_find_conflict
-v-integer-input-reads-20261009/after-pack.log,2054,observation,text,pointer_result_abi xas_find
-v-integer-input-reads-20261009/after-pack.log,2055,observation,text,pointer_result_abi xa_store
-v-integer-input-reads-20261009/after-pack.log,2056,observation,text,pointer_result_abi __xa_store
-v-integer-input-reads-20261009/after-pack.log,2057,observation,text,pointer_result_abi xa_load
-v-integer-input-reads-20261009/after-pack.log,2058,observation,text,pointer_result_abi xa_find_after
-v-integer-input-reads-20261009/after-pack.log,2059,observation,text,pointer_result_abi xa_find
-v-integer-input-reads-20261009/after-pack.log,2060,observation,text,pointer_result_abi xa_erase
-v-integer-input-reads-20261009/after-pack.log,2061,observation,text,pointer_result_abi __xa_erase
-v-integer-input-reads-20261009/after-pack.log,2062,observation,text,pointer_result_abi __xas_prev
-v-integer-input-reads-20261009/after-pack.log,2063,observation,text,pointer_result_abi __xas_next
-v-integer-input-reads-20261009/after-pack.log,2064,observation,text,pointer_result_abi __xa_cmpxchg
-v-integer-input-reads-20261009/after-pack.log,2065,observation,text,pointer_result_abi insn_get_modrm_reg_ptr
-v-integer-input-reads-20261009/after-pack.log,2066,observation,text,pointer_result_abi insn_get_addr_ref
-v-integer-input-reads-20261009/after-pack.log,2067,observation,text,pointer_result_abi __ebpfos_null_args_parse_args_2

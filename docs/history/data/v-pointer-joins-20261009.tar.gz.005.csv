@@ -1,4 +1,29 @@
 member,line_in_preview,record,key,value
+v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,164,observation,text,`ebpfos-btf-call-types` pass applies only the call descriptions.
+v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,171,observation,text,verified in its compiled caller context; it still needs complete admission
+v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,172,observation,text,"and a closure test. No native caller entry, argument helper or result channel"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,183,observation,text,[earlier standalone trial](../../experiments/v-verifier/BTF-LLVM-PASS.md).
+v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,186,observation,text,"and tags, a skipped ABI mismatch, and repeated-pass idempotence:"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/idioms/field-write-table.md,38,observation,text,KVM differential result.
+v-pointer-joins-20261009/compiler-source/tools/componentizer/idioms/README.md,21,observation,text,Aggregate result-buffer checks retain their stricter structural agreement.
+v-pointer-joins-20261009/compiler-source/tools/componentizer/idioms/README.md,59,observation,text,on both sides. The fetching exchange remains even if its result dies;
+v-pointer-joins-20261009/compiler-source/tools/componentizer/idioms/README.md,66,observation,text,"`test_hardware_fences.py --plugin PASS.so --out RESULTS` checks 200,000 host"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/idioms/README.md,76,observation,text,`btf_type_pass.cpp` uses stock `arg:untrusted` for source void/primitive
+v-pointer-joins-20261009/compiler-source/tools/componentizer/idioms/README.md,96,observation,text,A record writer may pass an exact source record or subobject to an ordinary
+v-pointer-joins-20261009/compiler-source/tools/componentizer/idioms/README.md,158,observation,text,result is nonwrapping and at most `a`. In the analysis copy combine LLVM known
+v-pointer-joins-20261009/compiler-source/tools/componentizer/idioms/README.md,170,observation,text,and unsupported/undefined folds supply no extra fact. Executable undef/poison
+v-pointer-joins-20261009/compiler-source/tools/componentizer/idioms/README.md,175,observation,text,now passes with 32 bytes of backing rather than 64; 16 bytes remain rejected.
+v-pointer-joins-20261009/compiler-source/tools/componentizer/idioms/README.md,187,observation,text,"unions, integer addresses and wider/function pointer payloads stay unsupported."
+v-pointer-joins-20261009/compiler-source/tools/componentizer/indirect_calls/README.md,29,observation,text,this summary does not lower an instruction or grant pointer authority.
+v-pointer-joins-20261009/compiler-source/tools/componentizer/indirect_calls/README.md,66,observation,text,"For a copy from a known global object, the source summary includes only that"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/indirect_calls/README.md,87,observation,text,mappings are not guessed. An IR ABI verdict is only reported for an actual
+v-pointer-joins-20261009/compiler-source/tools/componentizer/indirect_calls/README.md,112,observation,text,"must use a supported representation. Unsupported address observations,"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/indirect_calls/README.md,119,observation,text,unsupported.
+v-pointer-joins-20261009/compiler-source/tools/componentizer/indirect_calls/README.md,122,observation,text,identities; a collision is a compiler error. The source's function equality
+v-pointer-joins-20261009/compiler-source/tools/componentizer/indirect_calls/README.md,127,observation,text,Unknown writes/values are rejected by completeness analysis before this
+v-pointer-joins-20261009/compiler-source/tools/componentizer/indirect_calls/README.md,142,observation,text,versions and serialize publication at the design's drained epoch; this pass
+v-pointer-joins-20261009/compiler-source/tools/componentizer/static_calls/README.md,3,observation,text,"`pass.cpp` is an LLVM18 C++ plugin, built with `build.sh OUTPUT.so`."
+v-pointer-joins-20261009/compiler-source/tools/componentizer/static_calls/README.md,24,observation,text,The `ebpfos.static.calls` list makes the module-assembly pass exclude these
 v-pointer-joins-20261009/compiler-source/tools/componentizer/static_calls/README.md,63,observation,text,Exact object addresses pass through private actual arguments and defined
 v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,4,observation,text,`p-x86-koperation-data` module pass emits the existing L1 data headers and
 v-pointer-joins-20261009/compiler-source/tools/componentizer/plan/koperation-data.md,8,observation,text,clang++ -fPIC -shared -O2 tools/componentizer/plan/x86_ir_pass.cpp \
@@ -78,3 +103,25 @@ v-pointer-joins-20261009/core-observations.json,0,json,[1].local_allocations,1
 v-pointer-joins-20261009/core-observations.json,0,json,[1].real_calls.mas_walk,1
 v-pointer-joins-20261009/core-observations.json,0,json,[1].real_calls.mas_prev,2
 v-pointer-joins-20261009/core-observations.json,0,json,[1].real_calls.reusable_anon_vma,2
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,regular_files,1366
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,member_bytes,37898143
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..json,17
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..c,156
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..bc,20
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..log,69
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],12
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..o,5
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..txt,1
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..gz,13
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..py,407
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..h,260
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,241
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..sh,34
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..md,24
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..ll,54
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..tsv,10
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..lds,2
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..S,16
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,extensions..so,25
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,5
+v-pointer-joins-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,25

@@ -2583,3 +2583,21 @@ v-reader-registers-20261009/parser-repaired-kvm-depth/commands.json,0,json,[7].r
 v-reader-registers-20261009/parser-repaired-kvm-depth/commands.json,0,json,[7].stopped_after_marker,true
 v-reader-registers-20261009/parser-repaired-kvm-depth/stock-verifier.log,5607,observation,text,value -2147483648 makes map_value pointer be out of bounds
 v-reader-registers-20261009/parser-repaired-kvm-depth/stock-verifier.log,5608,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,regular_files,277
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,member_bytes,224157263
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,extensions..log,116
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,extensions..json,32
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,extensions..disassembly,4
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,extensions..txt,1
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,extensions..tsv,4
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,extensions..bc,59
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,extensions..c,7
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,extensions..ll,1
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,extensions..o,9
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,extensions..patch,1
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,extensions..libbpf,4
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,extensions..verifier,4
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,extensions..so,25
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],10
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,9
+v-reader-registers-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,25

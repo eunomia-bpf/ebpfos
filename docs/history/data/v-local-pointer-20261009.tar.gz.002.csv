@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1523].lowering_status,not_lowered
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1524].function,ring_buffer_resize
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1524].lowering_status,not_lowered
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1525].function,ring_buffer_resize
 v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1525].lowering_status,not_lowered
 v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1526].function,ring_buffer_resize
 v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1526].lowering_status,not_lowered
@@ -5380,7 +5384,3 @@ v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-i
 v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4214].lowering_status,not_lowered
 v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4215].function,_copy_to_iter
 v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4215].lowering_status,not_lowered
-v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4216].function,_copy_to_iter
-v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4216].lowering_status,not_lowered
-v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4217].function,_copy_to_iter
-v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4217].lowering_status,not_lowered

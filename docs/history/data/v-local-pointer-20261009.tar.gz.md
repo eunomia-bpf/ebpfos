@@ -24,25 +24,27 @@ Observed results (source statements, including failed attempts):
 - `v-local-pointer-20261009/differential-final.log`: RuntimeError: bpf KVM did not complete; see raw serial
 - `v-local-pointer-20261009/differential-final/bpf-kvm.log`: libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
 - `v-local-pointer-20261009/differential-final/bpf-argument-types.log`: {"call_parameters":2,"container_relations":0,"field_accesses":0,"forward_enums":0,"global_storage_roots":0,"import_prototypes":0,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_values":0,"prototypes":0,"read_chain_loads":0,"unused_pointer_operands":0}
-- `v-local-pointer-20261009/host-chain-graphs/good-table.tsv`: rows=2
-- `v-local-pointer-20261009/host-chain-graphs/good-units/functions-0.tsv`: rows=4
-- `v-local-pointer-20261009/host-chain-graphs/good-ipa-ir.log`: !135 = !DIDerivedType(tag: DW_TAG_member, name: "result", scope: !129, file: !3, line: 7, baseType: !12, size: 64, offset: 320)
+- `v-local-pointer-20261009.tar.gz:artifact-counts`: member_bytes=36928808
+- `v-local-pointer-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=20
+- `v-local-pointer-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=24
 
-The extract contains 15,562 observation/field/table rows from 80 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 15,598 observation/field/table rows from 81 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 1,523 regular files and read 549 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 1,523 regular files and read 550 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - v-local-pointer-20261009/compiler-source/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [v-local-pointer-20261009.tar.gz.001.csv](v-local-pointer-20261009.tar.gz.001.csv), [v-local-pointer-20261009.tar.gz.002.csv](v-local-pointer-20261009.tar.gz.002.csv), [v-local-pointer-20261009.tar.gz.003.csv](v-local-pointer-20261009.tar.gz.003.csv).

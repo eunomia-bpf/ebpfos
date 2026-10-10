@@ -149,3 +149,6 @@ u-writer-next3-20261009/summary.json,0,json,latest_completed_wk.functions,20965
 u-writer-next3-20261009/summary.json,0,json,native_body_llvm_diff,0
 u-writer-next3-20261009/summary.json,0,json,tagged_owner_branch_tested,false
 u-writer-next3-20261009/summary.json,0,json,concurrent_locking_claim,false
+u-writer-next3-20261009.tar.gz:artifact-counts,0,json,regular_files,2
+u-writer-next3-20261009.tar.gz:artifact-counts,0,json,member_bytes,5886
+u-writer-next3-20261009.tar.gz:artifact-counts,0,json,extensions..json,2

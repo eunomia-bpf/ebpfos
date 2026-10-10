@@ -1,4 +1,19 @@
 member,line_in_preview,record,key,value
+v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,820,observation,text,pointer_result_abi alloc_perf_context
+v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,821,observation,text,pointer_result_abi perf_cpu_task_ctx
+v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,822,observation,text,pointer_result_abi perf_pin_task_context
+v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,823,observation,text,pointer_result_abi find_lively_task_by_vpid
+v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,824,observation,text,pointer_result_abi perf_event_get
+v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,825,observation,text,pointer_result_abi perf_get_event
+v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,826,observation,text,pointer_result_abi perf_event_attrs
+v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,827,observation,text,pointer_result_abi inherit_event
+v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,828,observation,text,pointer_result_abi perf_get_aux
+v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,829,observation,text,pointer_result_abi perf_aux_output_begin
+v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,830,observation,text,pointer_result_abi rb_alloc
+v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,831,observation,text,pointer_result_abi perf_mmap_alloc_page
+v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,832,observation,text,pointer_result_abi perf_mmap_to_page
+v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,833,observation,text,pointer_result_abi get_callchain_entry
+v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,834,observation,text,pointer_result_abi get_perf_callchain
 v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,835,observation,text,pointer_result_abi register_wide_hw_breakpoint
 v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,836,observation,text,pointer_result_abi register_user_hw_breakpoint
 v-read-results-20261009/initial-result-diagnostics/whole-after-pack.log,837,observation,text,pointer_result_abi bp_constraints_lock
@@ -2492,3 +2507,26 @@ v-read-results-20261009/initial-differential-after/comparison.json,0,json,compil
 "
 v-read-results-20261009/initial-differential-after/comparison.json,0,json,plugin_sha256,836a42a9d38dd4cb8982e9f8f90a0d877a65140c0f3a5bb08be2e867f03bb37b
 v-read-results-20261009/initial-differential-after/stock-verifier.log,915,observation,text,processed 187 insns (limit 1000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0
+v-read-results-20261009.tar.gz:artifact-counts,0,json,regular_files,1544
+v-read-results-20261009.tar.gz:artifact-counts,0,json,member_bytes,44356639
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..log,406
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..ll,121
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..json,26
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..bc,265
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..tsv,41
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..o,13
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..c,80
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],13
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..py,223
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..txt,3
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..h,124
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..gz,40
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..sh,19
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,121
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..cc,1
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..md,13
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..lds,1
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..S,8
+v-read-results-20261009.tar.gz:artifact-counts,0,json,extensions..so,26
+v-read-results-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,13
+v-read-results-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,26

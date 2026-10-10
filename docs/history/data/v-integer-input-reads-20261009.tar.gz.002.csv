@@ -1,4 +1,9 @@
 member,line_in_preview,record,key,value
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1084].function,__ww_mutex_lock
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1084].lowering_status,not_lowered
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1085].function,__ww_mutex_lock
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1085].lowering_status,not_lowered
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1086].function,__ww_mutex_lock
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1086].lowering_status,not_lowered
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1087].function,__ww_mutex_lock
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1087].lowering_status,not_lowered
@@ -4869,8 +4874,3 @@ v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_k
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3520].function,d_alloc_parallel
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3520].lowering_status,not_lowered
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3521].function,d_alloc_parallel
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3521].lowering_status,not_lowered
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3522].function,d_alloc_parallel
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3522].lowering_status,not_lowered
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3523].function,d_alloc_parallel
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3523].lowering_status,not_lowered

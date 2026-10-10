@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1081].function,ww_mutex_lock_interruptible
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1081].lowering_status,not_lowered
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1082].function,ww_mutex_lock_interruptible
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1082].lowering_status,not_lowered
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1083].function,__ww_mutex_lock
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1083].lowering_status,not_lowered
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1084].function,__ww_mutex_lock
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1084].lowering_status,not_lowered
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1085].function,__ww_mutex_lock
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1085].lowering_status,not_lowered
@@ -4841,10 +4848,3 @@ v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3504].function,__d_obtain_alias
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3504].lowering_status,not_lowered
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3505].function,__d_obtain_alias
-v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3505].lowering_status,not_lowered
-v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3506].function,__d_lookup
-v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3506].lowering_status,not_lowered
-v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3507].function,__d_lookup
-v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3507].lowering_status,not_lowered
-v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3508].function,d_alloc_parallel
-v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3508].lowering_status,not_lowered

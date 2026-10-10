@@ -154,3 +154,6 @@ u-writer-next2-20261009/summary.json,0,json,product_and_test_source_sha256.tools
 u-writer-next2-20261009/summary.json,0,json,plugins_sha256.types-before.so,0866d3dc1385bf26112845c80ba1f5a079638c3652f69798a6cd9a8c087731f4
 u-writer-next2-20261009/summary.json,0,json,plugins_sha256.types-after.so,5a129659c7f7980bd3f1fe492593fe3f6132cacd484bf977ae85165ec7fc7e3d
 u-writer-next2-20261009/summary.json,0,json,plugins_sha256.types-final.so,0f9eb78acb8361d05ea19b439b1917606915b0a9dc3305ead251f16f5a5b4f6f
+u-writer-next2-20261009.tar.gz:artifact-counts,0,json,regular_files,2
+u-writer-next2-20261009.tar.gz:artifact-counts,0,json,member_bytes,6229
+u-writer-next2-20261009.tar.gz:artifact-counts,0,json,extensions..json,2

@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1892].lowering_status,not_lowered
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1893].function,bpf_obj_get_info_by_fd
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1893].lowering_status,not_lowered
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1894].function,bpf_obj_get_info_by_fd
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1894].lowering_status,not_lowered
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1895].function,bpf_obj_get_info_by_fd
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1895].lowering_status,not_lowered
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1896].function,bpf_obj_get_info_by_fd
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1896].lowering_status,not_lowered
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1897].function,bpf_task_fd_query
@@ -5266,10 +5273,3 @@ v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperati
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4528].function,therm_throt_device_show_package_throttle_total_time_ms
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4528].lowering_status,not_lowered
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4529].function,therm_throt_device_show_package_throttle_total_time_ms
-v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4529].lowering_status,not_lowered
-v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4530].function,therm_throt_device_show_package_throttle_max_time_ms
-v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4530].lowering_status,not_lowered
-v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4531].function,therm_throt_device_show_package_throttle_max_time_ms
-v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4531].lowering_status,not_lowered
-v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4532].function,therm_throt_device_show_package_throttle_count
-v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4532].lowering_status,not_lowered

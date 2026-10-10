@@ -134,3 +134,6 @@ u-writer-next4-20261009/summary.json,0,json,merged_execution.llvm_difference,0
 u-writer-next4-20261009/summary.json,0,json,merged_execution.bitcode_identical,true
 u-writer-next4-20261009/summary.json,0,json,merged_execution.object_identical,true
 u-writer-next4-20261009/summary.json,0,json,merged_execution.object_sha256,cc46834051be45ec840174575eee7d975e433e5ff52af73a8736c39dad204db7
+u-writer-next4-20261009.tar.gz:artifact-counts,0,json,regular_files,2
+u-writer-next4-20261009.tar.gz:artifact-counts,0,json,member_bytes,5284
+u-writer-next4-20261009.tar.gz:artifact-counts,0,json,extensions..json,2

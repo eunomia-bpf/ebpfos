@@ -2197,3 +2197,20 @@ v-type-current-20261009/wk-core-181325.json,0,json,verification,verifier_failure
 v-type-current-20261009/wk-core-181325.json,0,json,verifier_class,pointer_provenance
 v-type-current-20261009/wk-core-181325.json,0,json,verifier_instruction,15
 v-type-current-20261009/wk-core-181325.json,0,json,verifier_message,R6 invalid mem access 'mem_or_null'
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,regular_files,231
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,member_bytes,39702997
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,extensions..log,87
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,extensions..json,14
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,extensions..ll,3
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,extensions..bc,55
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,extensions..tsv,10
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,extensions..c,5
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,extensions..o,16
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,2
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,extensions..h,1
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,extensions..py,2
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,extensions..diff,1
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],8
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,extensions..so,27
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,16
+v-nullable-read-offsets-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,27

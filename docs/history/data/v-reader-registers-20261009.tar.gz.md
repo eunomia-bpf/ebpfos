@@ -23,18 +23,22 @@ Observed results (source statements, including failed attempts):
 - `v-reader-registers-20261009/parser-repaired-kvm-fixed/bpf-kvm.log`: libbpf: prog '__v_scalar_driver': BPF program load failed: -EINVAL
 - `v-reader-registers-20261009/parser-repaired-kvm-fixed/bpf-kvm.log`: libbpf: prog '__v_scalar_driver': failed to load: -EINVAL
 - `v-reader-registers-20261009/parser-repaired-kvm-fixed/bpf-kvm.log`: libbpf: failed to load object '/program.o'
-- `v-reader-registers-20261009/parser-repaired-kvm-depth/bpf-kvm.log`: libbpf: failed to load object '/program.o'
-- `v-reader-registers-20261009/parser-repaired-kvm-depth/stock-verifier.log`: value -2147483648 makes map_value pointer be out of bounds
-- `v-reader-registers-20261009/parser-repaired-kvm-depth/stock-verifier.log`: processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+- `v-reader-registers-20261009.tar.gz:artifact-counts`: member_bytes=224157263
+- `v-reader-registers-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=9
+- `v-reader-registers-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=25
 
-The extract contains 2,308 observation/field/table rows from 36 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 2,326 observation/field/table rows from 37 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 277 regular files and read 153 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 277 regular files and read 154 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [v-reader-registers-20261009.tar.gz.001.csv](v-reader-registers-20261009.tar.gz.001.csv).

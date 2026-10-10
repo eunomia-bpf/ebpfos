@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+v-global-record-addresses-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1567].function,trace_user_fault_read
+v-global-record-addresses-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1567].lowering_status,not_lowered
+v-global-record-addresses-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1568].function,trace_user_fault_read
+v-global-record-addresses-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1568].lowering_status,not_lowered
 v-global-record-addresses-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1569].function,trace_user_fault_read
 v-global-record-addresses-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1569].lowering_status,not_lowered
 v-global-record-addresses-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1570].function,trace_user_fault_read
@@ -4930,7 +4934,3 @@ v-global-record-addresses-20261009/baseline-source/tools/componentizer/whole_ker
 v-global-record-addresses-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4033].function,kernfs_vfs_user_xattr_set
 v-global-record-addresses-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4033].lowering_status,not_lowered
 v-global-record-addresses-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4034].function,kernfs_vfs_user_xattr_set
-v-global-record-addresses-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4034].lowering_status,not_lowered
-v-global-record-addresses-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4035].function,kernfs_vfs_user_xattr_set
-v-global-record-addresses-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4035].lowering_status,not_lowered
-v-global-record-addresses-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4036].function,kernfs_put

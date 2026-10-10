@@ -1,4 +1,9 @@
 member,line_in_preview,record,key,value
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1851].lowering_status,not_lowered
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1852].function,map_get_next_key
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1852].lowering_status,not_lowered
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1853].function,map_get_next_key
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1853].lowering_status,not_lowered
 v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1854].function,map_get_next_key
 v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1854].lowering_status,not_lowered
 v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1855].function,bpf_obj_get_next_id
@@ -4860,8 +4865,3 @@ v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_
 v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4283].function,__group_cpus_evenly
 v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4283].lowering_status,not_lowered
 v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4284].function,__group_cpus_evenly
-v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4284].lowering_status,not_lowered
-v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4285].function,__group_cpus_evenly
-v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4285].lowering_status,not_lowered
-v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4286].function,__group_cpus_evenly
-v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4286].lowering_status,not_lowered

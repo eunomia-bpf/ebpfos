@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1892].function,bpf_obj_get_info_by_fd
+v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1892].lowering_status,not_lowered
+v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1893].function,bpf_obj_get_info_by_fd
+v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1893].lowering_status,not_lowered
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1894].function,bpf_obj_get_info_by_fd
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1894].lowering_status,not_lowered
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1895].function,bpf_obj_get_info_by_fd
@@ -5101,7 +5105,3 @@ v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/ko
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4443].lowering_status,not_lowered
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4444].function,tioclinux
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4444].lowering_status,not_lowered
-v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4445].function,set_vesa_blanking
-v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4445].lowering_status,not_lowered
-v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4446].function,set_vesa_blanking
-v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4446].lowering_status,not_lowered

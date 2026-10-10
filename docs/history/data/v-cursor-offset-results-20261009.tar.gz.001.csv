@@ -7183,3 +7183,22 @@ v-cursor-offset-results-20261009/wk-partial-type-regressions.json,0,json,[3].ins
 v-cursor-offset-results-20261009/wk-partial-type-regressions.json,0,json,[3].archive,66.tar.gz
 v-cursor-offset-results-20261009/wk-partial-type-regressions.json,0,json,[3].load_id,13507
 v-cursor-offset-results-20261009/wk-partial-type-regressions.json,0,json,[3].verifier_class,pointer_provenance
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,regular_files,450
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,member_bytes,35007087
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,extensions..log,172
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,extensions..ll,20
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,extensions..json,28
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,extensions..py,11
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,extensions..so,25
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],15
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,extensions..gz,31
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,extensions..c,7
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,extensions..bc,111
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,extensions..o,10
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,extensions..tsv,14
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,2
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,extensions..h,2
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,extensions..txt,1
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,extensions..patch,1
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,25
+v-cursor-offset-results-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,10

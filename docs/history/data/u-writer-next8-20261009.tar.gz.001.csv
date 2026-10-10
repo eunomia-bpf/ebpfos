@@ -105,3 +105,6 @@ u-writer-next8-20261009/summary.json,0,json,full_wk_admission_delta,null
 u-writer-next8-20261009/summary.json,0,json,full_wk_status,pending next compiler snapshot
 u-writer-next8-20261009/summary.json,0,json,limitations,private parameter-copy body; saved dictionary views are not dereferenced; decompression and ownership transfer are not tested
 u-writer-next8-20261009/summary.json,0,json,commit,b3a67dd1
+u-writer-next8-20261009.tar.gz:artifact-counts,0,json,regular_files,2
+u-writer-next8-20261009.tar.gz:artifact-counts,0,json,member_bytes,4482
+u-writer-next8-20261009.tar.gz:artifact-counts,0,json,extensions..json,2

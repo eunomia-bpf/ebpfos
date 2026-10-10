@@ -26,25 +26,27 @@ Observed results (source statements, including failed attempts):
 - `v-cursor-member-regression-20261009/memory-call-tests-complete/dynamic-check.log`: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
 - `v-cursor-member-regression-20261009/memory-call-tests/image.log`: 1 error generated.
 - `v-cursor-member-regression-20261009/memory-call-tests-complete/nullable_phi-ir.log`: !89 = distinct !DISubprogram(name: "invalid", scope: !1, file: !1, line: 20, type: !37, scopeLine: 20, flags: DIFlagPrototyped, spFlags: DISPFlagDefinition, unit: !0, retainedNodes: !20)
-- `v-cursor-member-regression-20261009/original-graph.tsv`: rows=8
-- `v-cursor-member-regression-20261009/original-graph.tsv`: counts.kind.indirect_or_machine=1
-- `v-cursor-member-regression-20261009/original-graph.tsv`: counts.kind.compiled_direct=7
+- `v-cursor-member-regression-20261009.tar.gz:artifact-counts`: member_bytes=89713882
+- `v-cursor-member-regression-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=8
+- `v-cursor-member-regression-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=25
 
-The extract contains 13,428 observation/field/table rows from 44 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 13,464 observation/field/table rows from 45 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 1,077 regular files and read 308 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 1,077 regular files and read 309 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - v-cursor-member-regression-20261009/compiler-source/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [v-cursor-member-regression-20261009.tar.gz.001.csv](v-cursor-member-regression-20261009.tar.gz.001.csv), [v-cursor-member-regression-20261009.tar.gz.002.csv](v-cursor-member-regression-20261009.tar.gz.002.csv), [v-cursor-member-regression-20261009.tar.gz.003.csv](v-cursor-member-regression-20261009.tar.gz.003.csv).
