@@ -46,6 +46,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [Pointer-root records left executable address words unbound](lessons/pointer-root-records-without-bound-operands.md) — Root operands and resource views repaired; offline reverification did not predict real preflight; complete typed boot remains open.
 - [The idle probe was required to have the state-load ABI](lessons/probe-role-versus-operation-abi.md) — Donor, runner and stage ABI expectations repaired; non-negative values alone do not prove instruction compatibility; compiled boot remains open.
 - [Returning from initramfs unpack did not finish file release](lessons/initramfs-writers-outlived-unpack.md) — September 20 removed file-release calls; September 23 restored them in source, with no recorded exec witness.
 - [Compiling the script handler did not register it for exec](lessons/compiled-script-handler-was-not-registered.md) — Script registration added in source; actual compiled script launch remains **open**.
