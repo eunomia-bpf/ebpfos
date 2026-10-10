@@ -12248,3 +12248,34 @@ M2 launched no compiler, verifier or guest, copied no canonical IR/BTF/image,
 and created no new execution run. CORE/STATUS keep canonical `132432` and
 completed prior-plugin replay `155611`; the early-feedback link was pushed
 in `0db5e1698`. All-eBPF boot/BusyBox remains untested.
+
+## Local-storage raw retired and selected WK leaf joined — 2026-10-10 17:57 UTC
+
+| Rule | Functions newly admitted | Differential test / saved evidence |
+| --- | --- | --- |
+| Compare write-site identity separately from changing descriptions | 0 credited | [Site-count analysis/source CSVs](data/sc-optimized-local-storage-site-counts-20261009.tar.gz.md): resolved sites and existing refinements distinguished; no new write sites or execution |
+| Retire pushed local-storage and site-correction raw after actual cutoffs | 0; data maintenance | [Local-storage records/CSVs](data/sc-optimized-local-storage-20261009.tar.gz.md) and [site-correction records/CSVs](data/sc-optimized-local-storage-site-counts-20261009.tar.gz.md): all archive, audit and publication raw removed after every companion was pushed/indexed |
+| Join the latest current-source WK selection | `build_open_how` admitted and source-closed; full run pending | [Third WK selection/CSV](wk-runs/wk-20261010T162136Z-early-gains-3.md), [V separate KVM oracle/CSV](../../experiments/v-verifier/INTEGER-SRET-ABI-20261010.md): all returned bytes agree in that separate source control; no exclusive rule attribution |
+
+The correction and reporting lesson were pushed in `322b302af`, auxiliary
+records in `cd69e3bb8`, selected index links and patch-order lesson in
+`3f91ed7ad`. The previous numerical interpretation remains in CSV; the
+local-storage analysis links to the correction. Existing uncertain sites
+retain reason, address and value while their storage description changes.
+APIC/clock-source obligations and all field sets remain open.
+
+Local-storage archive/audit retirement was pushed in `74f74ee92`, its
+publication retirement in `777681051`; all site-correction raw retirement in
+`f3979e931`. CORE/STATUS join the third WK snapshot in `f7b6d35bc`; the earlier
+second selection was joined in `2c9e72511`. This selected leaf is outside the
+frozen core. Canonical `132432`, separate completed replay `155611` and their
+core counts remain unchanged; the active full admission/closure audit is pending.
+
+Every companion is published, parseable and within the size limit. No
+uncovered aged run or eligible unheld raw remains at this check; documented
+extraction/tool holds and active WK inputs are retained. Next actual cutoff:
+`v-global-record-addresses-20261009.tar.gz` at 18:05:50 UTC. No M2 compiler,
+verifier or guest was launched, and no canonical IR/BTF/image was copied.
+All-eBPF boot/BusyBox remains untested. The shared task table has an unrelated
+V edit in progress; this committed handoff records current M2 state without
+publishing that unverified edit.
