@@ -12,6 +12,6 @@ The [plans](lk-import-results-20261005.tar.gz.plans.csv) retain counted-native, 
 
 Current assessment: inferred implementation-specific optimizer promises still need revalidation across changed bodies, even when callable BTF is unchanged. This historical native/eBPF coexistence route is retired; its host repair does not establish compiled Linux replacement, current stock admission, BusyBox boot, measured call performance or WK gain.
 
-Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
+Storage, date, raw status and freed allocation are in the [index](INDEX.md). Raw was retired after the analysis and every indexed extract were pushed. No compiler or guest ran for this data review.
 
 Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
