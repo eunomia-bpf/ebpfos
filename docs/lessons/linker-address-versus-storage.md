@@ -25,3 +25,25 @@ The historical native binding is retired. Today's [design](../design.md) compile
 ## Notice it early
 
 Inspect ELF kind, binding, section and size alongside actual BTF; include zero-sized `STT_OBJECT`, undefined and relocatable-object controls. Pair a successful address-value comparison with a stock-rejected raw load, and retain downstream failures when resolution improves. Those controls are recorded in [15d54c1c](https://github.com/eunomia-bpf/ebpfos/commit/15d54c1c) and [I Steps 43–44](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md).
+
+
+## Exact storage-alias recurrence, 2026-10-10
+
+A linker assignment can instead name a real existing object: the canonical
+map's `jiffies = jiffies_64` has identical native symbol addresses and a defined
+eight-byte mutable LLVM target. An external declaration in extracted units
+lost that source storage identity. Recovering only exact symbolic assignments
+before extraction retains the target initializer, every volatile load and one
+shared definition; it emits no native address. Offset expressions and numeric
+boundaries remain excluded. The existing component linker and preparation
+share their physical storage compatibility check.
+
+[Analysis and CSV](../../experiments/v-verifier/LINKER-DATA-ALIASES-20261010.md)
+retain two independent canonical stock admissions, 4,096 equal separate
+native/eBPF KVM pairs of the actual `jiffies_read`, and host native-linker
+comparisons after mutable writes. Every guest output also equals its supplied
+state word. The first differential used an unlowered pointer ABI and rejected
+in the driver before BPF execution; the corrected input is the real compiled
+unit. Sixteen WK rows have the alias-related first diagnostic, but the next
+containing full-run admission count is pending. Raw:
+`results/v-linker-data-aliases-20261010.tar.gz`.

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Bounded per-function extraction for the whole-image measurement.
 #include "../debug_linkage.h"
+#include "../linker_data_aliases.h"
 #include "../component_link/callsite_contracts.h"
 #include "../component_link/code_dependencies.h"
 #include "../component_link/value_debug.h"
@@ -35,6 +36,7 @@
 #include <sys/resource.h>
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Required);
+static cl::opt<std::string> LinkerMap("linker-map", cl::init(""));
 static cl::opt<unsigned> Shard("shard", cl::init(0)), Shards("shards", cl::init(1));
 static cl::opt<unsigned> Limit("limit", cl::init(0));
 static cl::opt<unsigned> Start("start", cl::init(0)), Count("count", cl::init(0));
@@ -164,10 +166,11 @@ int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
   if (!Shards || Shard >= Shards) return 2;
   LLVMContext context; SMDiagnostic error;
-  bool lazy = LazyInput && !Prepare && !Inventory;
+  bool lazy = LazyInput && !Prepare && !Inventory && LinkerMap.empty();
   auto source = lazy ? getLazyIRFileModule(Input, error, context)
                      : parseIRFile(Input, error, context);
   if (!source) { error.print(argv[0], errs()); return 1; }
+  ebpfos::resolveLinkerDataAliases(*source, LinkerMap);
   // RAUW of a function alias must also update references in unread bodies.
   // Preserve the existing eager canonicalization for such modules. Prepared
   // image inputs have already had these aliases canonicalized.

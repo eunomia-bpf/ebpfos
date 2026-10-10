@@ -116,7 +116,7 @@ def source_key():
     assembly_objects=ROOT/'results/p-string-ports-20261010.tar.gz'
     if assembly_objects.exists():h.update(digest(assembly_objects).encode())
     for p in [image_btf(), image_binary(), libbpf_archive(), *[CANONICAL/name for name in
-            ['linked-ir.bc','vmlinux.btf','p-source-table.tsv','feature-bits.tsv']]]:
+            ['linked-ir.bc','vmlinux.btf','linker.map','p-source-table.tsv','feature-bits.tsv']]]:
         h.update(digest(p).encode())
     return h.hexdigest()
 
@@ -229,6 +229,17 @@ def environment():
                 EBPFOS_TYPE_BTF=str(image_btf()),
                 EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
                 P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
+
+
+def preparation_linker_map(snapshot):
+    # Frozen compilers retain their original preparation interface. Earlier
+    # unit readers have no linker-map option; current snapshots record this
+    # actual input and can repeat the same preparation for an image comparison.
+    if snapshot:
+        with gzip.open(snapshot/'identity.json.gz', 'rt') as stream:
+            if 'linker.map' not in json.load(stream)['input']:
+                return None
+    return CANONICAL/'linker.map'
 
 
 def prepare_call_bindings(build, run):
@@ -862,7 +873,9 @@ def run_once(args):
     rc, names = invoke([build/'driver', '--input', CANONICAL/'linked-ir.bc', '--out', '/dev/null', '--source-names'], run/'source-names.gz')
     if rc: raise RuntimeError('source debug names: '+names[-2000:])
     packed(run/'function-debug-names.tsv.gz', names.encode())
+    linker_map = preparation_linker_map(snapshot)
     identities = {name: digest(CANONICAL/name) for name in ['linked-ir.bc', 'vmlinux.btf', 'image.bzImage', 'p-source-table.tsv']}
+    if linker_map is not None: identities['linker.map'] = digest(linker_map)
     identities['source_btf'] = identities['vmlinux.btf']
     identities.update({'vmlinux.btf': digest(image_btf()), 'image.bzImage': digest(image_binary())})
     compiler = {p.name: digest(p) for p in build.iterdir() if p.is_file()}
@@ -917,10 +930,13 @@ def run_once(args):
         prepared = prepare_call_bindings(build, run)
         (build/'assembly.bc').unlink()
         argv = [build/'units','--input',prepared,'--out',build/'prepared','--prepare']
+        if linker_map is not None: argv += ['--linker-map',linker_map]
         if CACHE is None: rc,text = invoke(argv,run/'prepare.gz')
         if CACHE is not None:
             # --out names a directory, but only the derived linked unit is a result.
-            recipe = dict(kind='image/prepare',input=CACHE.file(prepared),reader=CACHE.file(build/'units'),context=CACHE.context)
+            recipe = dict(kind='image/prepare',input=CACHE.file(prepared),reader=CACHE.file(build/'units'),
+                          linker_map=CACHE.file(linker_map) if linker_map is not None else None,
+                          context=CACHE.context)
             rc,text = CACHE.command(recipe,argv,run/'prepare.gz',{'unit':build/'prepared/linked.bc'},invoke)
         if rc: raise RuntimeError(text)
         prepared.unlink(); prepared = build/'prepared/linked.bc'

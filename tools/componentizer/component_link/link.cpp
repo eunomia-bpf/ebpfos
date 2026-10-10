@@ -26,6 +26,7 @@
 #include "scopes.h"
 #include "subprograms.h"
 #include "unit_types.h"
+#include "../linker_data_aliases.h"
 #include "../../ownership/btf_model.h"
 #include <bpf/libbpf.h>
 #include <fstream>
@@ -136,9 +137,9 @@ static bool resolveDataAliases(Module &module,const std::set<std::string> &membe
     }
     GlobalVariable *target=found->second.front();
     std::set<std::pair<Type *,Type *>> seen;
-    if (global.getAddressSpace()!=target->getAddressSpace() ||
-        global.isConstant()!=target->isConstant() ||
-        !sameUnitType(global.getValueType(),target->getValueType(),seen)) {
+    if (!ebpfos::linkerDataStorageMatches(global,*target,[&](Type *left,Type *right) {
+          return sameUnitType(left,right,seen);
+        })) {
       errs()<<"incompatible linker data alias: "<<global.getName()<<'\n'; return false;
     }
     errs()<<"component_data_alias "<<global.getName()<<" -> "<<target->getName()<<'\n';

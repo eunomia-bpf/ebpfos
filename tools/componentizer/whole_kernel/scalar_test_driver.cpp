@@ -19,11 +19,13 @@
 #include "llvm/Transforms/Utils/ValueMapper.h"
 #include "../idioms/numeric_address_uses.h"
 #include "../idioms/integer_result_abi.h"
+#include "../linker_data_aliases.h"
 #include <optional>
 #include <tuple>
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Required);
 static cl::opt<std::string> Entry("entry", cl::Required);
+static cl::opt<std::string> LinkerMap("linker-map", cl::init(""));
 static cl::opt<bool> Native("native", cl::init(false));
 static cl::opt<bool> ExportOnly("export-only", cl::init(false));
 static cl::opt<bool> MemoryInput("memory-input", cl::init(false));
@@ -206,6 +208,7 @@ int main(int argc, char **argv) {
   LLVMContext c; SMDiagnostic diagnostic;
   auto source = parseIRFile(Input, diagnostic, c);
   if (!source) { diagnostic.print(argv[0], errs()); return 1; }
+  ebpfos::resolveLinkerDataAliases(*source, LinkerMap);
   auto *original = source->getFunction(Entry);
   if (ExportOnly) {
     // Compiler controls already contain their C test driver. Export the

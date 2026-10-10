@@ -69,6 +69,18 @@ it is not a general clean-tree gate, source-identity proof or bootstrap result.
 
 The recurrence is published in [4f71f2ed](https://github.com/eunomia-bpf/ebpfos/commit/4f71f2edb5da292b4c6b06c95ae9898aca1f86d2). The transient-input explanation is an inference supported by the malformed source expansion and concurrent edits; a final header comparison alone does not establish the exact race. Preserving the seven small observed inputs costs preparation effort and avoids that live dependency without changing Linux behavior or stock analysis. Expanding this into a universal clean-checkout gate would not address the observed relative-path and mutable-input bugs more precisely. The [prototype analysis](../../experiments/proto/bootstrap-before-scheduler/README.md) explicitly leaves other native source live and makes no claim that all inputs were frozen.
 
+## Frozen reader interface recurrence, 2026-10-10
+
+The retained WK `162136` unit reader rejects the newly introduced
+`--linker-map` option before compilation. Passing current preparation options
+to every frozen compiler would break later stock/image comparisons. WK now
+records the map as an actual preparation input and sends the option only to
+current readers or snapshots that recorded it. Older snapshots keep their
+original interface; this is orchestration compatibility, not verifier
+permission. Host controls reproduce the old refusal and check old, fresh and
+new snapshot selection. [Analysis/CSV](../../experiments/v-verifier/LINKER-DATA-ALIASES-20261010.md)
+and `results/v-linker-data-aliases-20261010.tar.gz` retain that evidence.
+
 ## Related lessons
 
 [Verifier bootstrap clock dependency](bootstrap-verifier-clock-dependency.md), [measurement identity drift](measurement-identity-drift.md), [offline evidence reuse](offline-cache-validity.md), [concurrent explicit-path work](../lessons.md#process).

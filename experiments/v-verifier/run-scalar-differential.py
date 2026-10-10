@@ -80,6 +80,8 @@ def main():
                         help='same diagnostic scalar argument=index mask domain in both arms (index=mask)')
     parser.add_argument('--scalar-global-word', action='append', default=[],
                         help='same mutable scalar state input in both arms (global=input-word-index)')
+    parser.add_argument('--linker-map', type=Path,
+                        help='source linker map for exact data aliases in the native oracle')
     a = parser.parse_args()
     if not 0 < a.input_seed_stride < 1 << 64:
         parser.error('--input-seed-stride must fit a positive uint64')
@@ -94,6 +96,8 @@ def main():
         parser.error('--scalar-argument-mask requires an original source unit')
     if a.scalar_global_word and not a.bpf_unit:
         parser.error('--scalar-global-word requires an original source unit')
+    if a.linker_map and not a.bpf_unit:
+        parser.error('--linker-map requires an original source unit')
     if a.native_scalar_global_input and (not a.memory_input or not a.instruction_effects):
         parser.error('--native-scalar-global-input requires --memory-input and --instruction-effects')
     if a.percpu_scalar_storage and (not a.memory_input or not a.instruction_effects):
@@ -177,6 +181,8 @@ def main():
         if a.percpu_scalar_storage:
             memory_options += ['--percpu-scalar-storage']
         native_inputs = ['--scalar-global-input='+value for value in a.native_scalar_global_input]
+        if a.linker_map:
+            native_inputs += ['--linker-map', str(a.linker_map.resolve())]
         command('native-source', [a.build / 'driver', '--native', *memory_options, *native_inputs, '--input',
             a.canonical / 'linked-ir.bc', '--entry', a.entry, '--out', a.build / 'native.bc'])
         command('bpf-source', [a.build / 'driver', *memory_options, '--input', source, '--entry', a.entry,
@@ -346,6 +352,8 @@ while true; do /bin/busybox sleep 60; done
         'first_argument_range': [a.first_min, a.first_max], 'vcpus': 4,
         'input_seed_stride': a.input_seed_stride,
         'scalar_global_words': a.scalar_global_word,
+        'linker_map': str(a.linker_map.resolve()) if a.linker_map else None,
+        'linker_map_sha256': hashlib.sha256(a.linker_map.read_bytes()).hexdigest() if a.linker_map else None,
         'native_source': str(a.control_source or (a.canonical / 'linked-ir.bc')),
         'native_control_bitcode': str(a.native_control_bitcode) if a.native_control_bitcode else None,
         'native_scalar_global_inputs': [dict(global_name=value.split('=',1)[0],
