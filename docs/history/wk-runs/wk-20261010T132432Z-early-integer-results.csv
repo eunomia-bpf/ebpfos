@@ -1,0 +1,95 @@
+scope,metric,function,value,detail
+selected control,inventory,,21309,"two actual source-graph leaves from the active frozen compiler; early selected stock feedback, entries never executed"
+selected control,selected,,2,"two actual source-graph leaves from the active frozen compiler; early selected stock feedback, entries never executed"
+selected control,compiled,,2,"two actual source-graph leaves from the active frozen compiler; early selected stock feedback, entries never executed"
+selected control,admitted,,2,"two actual source-graph leaves from the active frozen compiler; early selected stock feedback, entries never executed"
+selected control,closure_complete,,2,"two actual source-graph leaves from the active frozen compiler; early selected stock feedback, entries never executed"
+selected control,setup_seconds,,0.5120517546311021,"two actual source-graph leaves from the active frozen compiler; early selected stock feedback, entries never executed"
+selected control,preparation_seconds,,0.5277351820841432,"two actual source-graph leaves from the active frozen compiler; early selected stock feedback, entries never executed"
+selected control,stock_seconds,,13.855758369900286,"two actual source-graph leaves from the active frozen compiler; early selected stock feedback, entries never executed"
+selected control,control_seconds,,40.45224307756871,"two actual source-graph leaves from the active frozen compiler; early selected stock feedback, entries never executed"
+function timing,compilation_cached,ns_to_timespec64,True,
+function timing,compile_seconds,ns_to_timespec64,0.11313644330948591,
+function timing,extraction_seconds,ns_to_timespec64,13.066869815811515,
+function timing,id,ns_to_timespec64,6211,
+function timing,compilation_cached,tnum_const,False,
+function timing,compile_seconds,tnum_const,0.5560334706678987,
+function timing,extraction_seconds,tnum_const,11.787136720493436,
+function timing,id,tnum_const,9029,
+operations,function_result_executed,,1,
+operations,function_result_reused,,1,
+operations,link/codegen_executed,,2,
+operations,link/driver_executed,,2,
+operations,lower/assembly-requirements_executed,,1,
+operations,lower/assembly_executed,,1,
+operations,lower/codegen_executed,,1,
+operations,lower/idioms_executed,,1,
+operations,lower/optimize_executed,,1,
+operations,lower/types_executed,,1,
+operations,preparation_result_executed,,2,
+operations,stock_load_executed,,2,
+function verdict,id,ns_to_timespec64,6211,
+function verdict,instructions,ns_to_timespec64,22,
+function verdict,compiled,ns_to_timespec64,True,
+function verdict,own_body_verdict,ns_to_timespec64,admitted,
+function verdict,closure_complete,ns_to_timespec64,True,
+function verdict,input_ir_hash,ns_to_timespec64,73a3df3fbdfbca09d786e4003554658dc71f7aaa2fcc15fecc7d2f00d05df777,
+function verdict,verdict_cache_key,ns_to_timespec64,13be27456293555d9c82b488a9e7f0c0390c3ed078f7e479c8922e01ccc21c38,
+subprogram verdicts,named body,ns_to_timespec64,admitted,"[{""function"": ""ns_to_timespec64"", ""raw_function"": ""__wk_btf_6e735f746f5f74696d65737065633634"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+function verdict,id,tnum_const,9029,
+function verdict,instructions,tnum_const,4,
+function verdict,compiled,tnum_const,True,
+function verdict,own_body_verdict,tnum_const,admitted,
+function verdict,closure_complete,tnum_const,True,
+function verdict,input_ir_hash,tnum_const,08092a7dc3052a9bd8c2482b49066830b98bfd7ca5d4595d400ee57274cd5b1c,
+function verdict,verdict_cache_key,tnum_const,91560df02060800048731f9858ead131a6843c6d62859726071ceec1a2381245,
+subprogram verdicts,named body,tnum_const,admitted,"[{""function"": ""tnum_const"", ""raw_function"": ""__wk_btf_746e756d5f636f6e7374"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline comparison,previous compiler,ns_to_timespec64,codegen,"error: kernel-src/kernel/time/time.c:537:1: in function ns_to_timespec64 { i64, i64 } (i64): aggregate returns are not supported"
+independent audit,loaded ELF,ns_to_timespec64,f138c9f57250ec062a92e88a220d6c8410b1d33e80c69aefe424f3e7c3f8b013,"{""baseline_id"": 6209, ""function"": ""ns_to_timespec64"", ""id"": 6211, ""input_ir_hash"": ""73a3df3fbdfbca09d786e4003554658dc71f7aaa2fcc15fecc7d2f00d05df777"", ""object_bytes"": 7688, ""object_hash"": ""f138c9f57250ec062a92e88a220d6c8410b1d33e80c69aefe424f3e7c3f8b013"", ""own_body_verdict"": ""admitted"", ""parent_compilation_matches"": true, ""previous_compiled"": false, ""previous_message"": ""error: kernel-src/kernel/time/time.c:537:1: in function ns_to_timespec64 { i64, i64 } (i64): aggregate returns are not supported"", ""previous_stage"": ""codegen"", ""subprograms"": 1, ""verdict_cache_key"": ""13be27456293555d9c82b488a9e7f0c0390c3ed078f7e479c8922e01ccc21c38""}"
+baseline comparison,previous compiler,tnum_const,codegen,"error: kernel-src/kernel/bpf/tnum.c:19:2: in function tnum_const { i64, i64 } (i64): aggregate returns are not supported"
+independent audit,loaded ELF,tnum_const,bbdb56e00bbf7a702b76689c3615409cd788c46e18661f3ee94619d18de26b41,"{""baseline_id"": 9025, ""function"": ""tnum_const"", ""id"": 9029, ""input_ir_hash"": ""08092a7dc3052a9bd8c2482b49066830b98bfd7ca5d4595d400ee57274cd5b1c"", ""object_bytes"": 5656, ""object_hash"": ""bbdb56e00bbf7a702b76689c3615409cd788c46e18661f3ee94619d18de26b41"", ""own_body_verdict"": ""admitted"", ""parent_compilation_matches"": null, ""previous_compiled"": false, ""previous_message"": ""error: kernel-src/kernel/bpf/tnum.c:19:2: in function tnum_const { i64, i64 } (i64): aggregate returns are not supported"", ""previous_stage"": ""codegen"", ""subprograms"": 1, ""verdict_cache_key"": ""91560df02060800048731f9858ead131a6843c6d62859726071ceec1a2381245""}"
+source graph,leaf,ns_to_timespec64,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""ns_to_timespec64"", ""id"": ""6211"", ""indirect"": ""0""}"
+source graph,leaf,tnum_const,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_const"", ""id"": ""9029"", ""indirect"": ""0""}"
+independent audit,selected,,2,independent saved-output readback; zero compiler/KVM calls
+independent audit,raw_members,,6,independent saved-output readback; zero compiler/KVM calls
+independent audit,raw_triplets,,2,independent saved-output readback; zero compiler/KVM calls
+independent audit,named_admitted,,2,independent saved-output readback; zero compiler/KVM calls
+independent audit,elapsed_seconds,,0.24082654993981123,independent saved-output readback; zero compiler/KVM calls
+load inputs,image,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,actual stock verdict recipe
+load inputs,btf,,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,actual stock verdict recipe
+load inputs,loader,,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805,actual stock verdict recipe
+load inputs,protocol,,"{'verifier_log_level': 2, 'section_layout': 'ordinary BPF sections'}",actual stock verdict recipe
+frozen compiler,abi.so,,01a6bac09798b0fd421b88a6236617b04de9e577754c335e61615b33e6bb574f,same active parent artifact
+frozen compiler,arg-packets.so,,8e331149e5835d5cde7c1c5a95e2fced2f97cb3991dfc4f15165a8ea83d91d43,same active parent artifact
+frozen compiler,asm-files.so,,55d0e4623301ff949009f7b39cc68142d47134925fa9809a60e6f4d2a8f9f645,same active parent artifact
+frozen compiler,assembly.so,,b7fd4d413c92dc5097f8af263b67c9e4333441737ee005f31a897b5aae5fb6c4,same active parent artifact
+frozen compiler,bindings.so,,9ec0654d72de627fd52ba8d420a107e34a45380c2ea9ebdcafac824d8112fcc0,same active parent artifact
+frozen compiler,bounds.so,,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6,same active parent artifact
+frozen compiler,clamp.so,,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,same active parent artifact
+frozen compiler,cttz.so,,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650,same active parent artifact
+frozen compiler,driver,,846bde61bf0d71b405c78526610470f21ec8cc621ede04823be8c65eccba653f,same active parent artifact
+frozen compiler,fences.so,,b97e8f36e7e295de1fbac8809c424ff81b1f8a9e11d1413e85e7fa5cc1ae6a23,same active parent artifact
+frozen compiler,identities.so,,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,same active parent artifact
+frozen compiler,induction.so,,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f,same active parent artifact
+frozen compiler,kop-bindings.so,,43728616bcf14224736aae3f2416b2c0958fc911eff3115c5914f633a5ec0f7c,same active parent artifact
+frozen compiler,linker,,ffabe1d2a17100565608a817710747afaa97bbef8ca5d234f367526cb0da8c86,same active parent artifact
+frozen compiler,loader,,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805,same active parent artifact
+frozen compiler,loop-counts.so,,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,same active parent artifact
+frozen compiler,memory.so,,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93,same active parent artifact
+frozen compiler,offsets.so,,1f34318602601314cf2925d3e2a527ff9033feb6b19a8c468b5db94c4bdc66fa,same active parent artifact
+frozen compiler,result-codec,,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55,same active parent artifact
+frozen compiler,returns.so,,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c,same active parent artifact
+frozen compiler,rounded.so,,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47,same active parent artifact
+frozen compiler,roundtrips.so,,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c,same active parent artifact
+frozen compiler,scalar-switches.so,,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a,same active parent artifact
+frozen compiler,scaled.so,,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39,same active parent artifact
+frozen compiler,sections.so,,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,same active parent artifact
+frozen compiler,subprograms.so,,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf,same active parent artifact
+frozen compiler,tables.so,,04dfde2148a23e005f5d14f2bc6a31c6a4631ded417ebea134ea38f34525fc17,same active parent artifact
+frozen compiler,types.so,,eb91076ed1281152ca4cd5887bcbb5c0455baa97f6992785f23bba8c21809230,same active parent artifact
+frozen compiler,units,,8b68c54062ead58a3f57eac640eb8711bd82c16e7d55b918f89bf8a887daf8e6,same active parent artifact
+frozen compiler,wide-integers.so,,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,same active parent artifact
+selected normalized causes,dependency not compiled,,0,no rejected or unmeasured selected body; full ranks stay in STATUS
+selected normalized causes,inline assembly,,0,no rejected or unmeasured selected body; full ranks stay in STATUS
+selected normalized causes,codegen: unimplemented opcode,,0,no rejected or unmeasured selected body; full ranks stay in STATUS
+selected blocking callees,uncompiled blockers,,0,both actual source graphs are closed leaves

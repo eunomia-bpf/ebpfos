@@ -73,6 +73,18 @@ The checkpoints have incomplete global coverage: the October 5 snapshot lacked c
 
 ## Options and trade-offs
 
+The [132432 integer-result checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-early-integer-results.md)
+measure two actual source-graph leaves before the whole batch finishes.
+`ns_to_timespec64` and `tnum_const` receive independent stock global-body
+admissions and selected closure completion in 40.452243 seconds, including
+selected extraction, compilation/cache restore, preparation and stock load.
+One terminal result is already available from the parent; the other executes
+six frozen stages and seeds its exact key. The 0.240827-second independent
+raw-triplet/object audit is separate. These early measurements exclude the
+parent's build/image preparation and remaining 21,307 functions; they do not
+replace the 35.10-minute completed whole-image single-plugin clock. Parent
+rows remain untouched, and the full comparison stays pending.
+
 Waiting for every verdict gives the complete metric but delays useful blocker feedback. A scoped checkpoint provides earlier evidence and can reuse actual complete verdicts, at additional reporting and cache bookkeeping effort. Extrapolating its fraction or combining it with an old completed denominator is easy and unsupported. Retaining separate completed and active reports preserves [Design P9 and Measurement](../design.md), with unchanged Linux semantics and stock limits. Elapsed checkpoint time measures that recipe, not compiler-rule speed or runtime performance.
 
 ## Decision and rule location
