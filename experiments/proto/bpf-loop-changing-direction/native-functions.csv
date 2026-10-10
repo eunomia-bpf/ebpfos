@@ -1,0 +1,11 @@
+name,address,bytes,direct_calls,conditional_branches
+arith_guard_inline_entry,4224464,279,8,10
+branch_guard_inline_entry,4224176,279,8,10
+inline_rec0,4220720,425,0,7
+inline_rec1,4221152,425,0,7
+inline_rec2,4221584,425,0,7
+inline_rec3,4222016,425,0,7
+inline_rec4,4222448,425,0,7
+inline_rec5,4222880,425,0,7
+inline_rec6,4223312,425,0,7
+inline_rec7,4223744,425,0,7

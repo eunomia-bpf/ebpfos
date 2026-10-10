@@ -1,0 +1,12 @@
+entry,shape,dispatch,style,rc,errno,verifier_tail,translated_slots,jit_bytes,entry_jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+branch_guard_inline,branch,guard,inline,-7,7,"; if (selected == 0) return NAME(rec0)(n, x); @ entries.c:12
+32: (65) if r3 s> 0x3 goto pc+4       ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))
+33: (65) if r3 s> 0x1 goto pc+7 41: R1=scalar() R2=scalar() R3=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1)) R6=scalar() R7=scalar(smin=umin=smin32=umin32=246,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf)) R8=245 R9=61 R10=fp0
+; if (selected == 0) return NAME(rec0)(n, x); @ entries.c:12
+41: (15) if r3 == 0x2 goto pc+9       ; R3=3
+; switch (selected) { CALLER_CASES(ONE) default: return 0; } @ entries.c:14
+42: (85) call pc+170
+Func#3 ('inline_rec3') is global and assumed valid.
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 56 total_states 32349 peak_states 565 mark_read 0",,,,1000001,1000000,56,32349,565,0
+arith_guard_inline,arith,guard,inline,0,22,,653,3868,324,61081,1000000,37,2411,233,0
