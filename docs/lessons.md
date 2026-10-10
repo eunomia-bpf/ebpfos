@@ -66,6 +66,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [Linking entries collided on compiler-private storage names](lessons/compiler-private-storage-identity.md) — Private result maps needed distinct identity while shared source globals stayed shared.
 - [Exception-table types had different recovery semantics](lessons/exception-table-types.md) — User-copy, padded-word and MSR fixups could not share one generic recovery rule.
 - [LLVM MC silently ignored explicit .reloc](lessons/explicit-relocations.md) — Bare instruction encoding omitted source relocation meaning.
+- [MC callbacks silently discarded source bytes before instruction binding](lessons/mc-streamer-discarded-data-directives.md) — Unsupported emitted data must not disappear from an exact instruction comparison.
 - [A relocation outside a function changed its opcode](lessons/relocation-overlap-instruction.md) — Relocation write intervals could cross a decoded function boundary.
 - [Non-text section sequences looked like executable instructions](lessons/nontext-sections.md) — Section data and push/pop directives needed interpretation before MC binding.
 - [MC expressions outlived their parser context](lessons/mc-parser-lifetime.md) — Release-mode comparisons missed a real compiler use-after-free.
@@ -95,6 +96,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [Recursive type comparison revisited the same graph pairs](lessons/btf-graph-comparison-complexity.md) — Shared visited pairs repaired an abandoned exponential traversal.
 - [LLVM and BTF described the same flexible array differently](lessons/btf-flexible-array-representation.md) — Normalize equivalent zero-storage encodings without inferring tail bounds.
 - [A recovered function prototype disagreed with its parameter nodes](lessons/recovered-parameter-node-consistency.md) — Signature repair also needed retained argument variables and debug uses updated.
+- [Cloned retained debug variables still belonged to the original function](lessons/cloned-retained-debug-scopes.md) — Clone retained metadata ownership together with the instructions.
 - [Recovering a declaration type used the wrong LLVM metadata storage](lessons/declaration-debug-node-storage.md) — Declaration reconstruction must respect uniqued versus distinct metadata.
 - [Cloned debug nodes stopped a structurally matching call rewrite](lessons/cloned-debug-prototype-identity.md) — Equivalent recreated type nodes failed an in-memory pointer comparison.
 - [Loop-carried pointer type recovery](lessons/pointer-type-recovery-cycles.md) — Validate every backedge under a known anchor before publishing a descriptive fact.
@@ -123,6 +125,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [An inactive exception record made dead recovery code reachable](lessons/inert-exception-records.md) — A configured NOP or internal direct branch no longer had the original fault edge.
 - [A resolved branch erased valid register facts](lessons/mc-branch-register-facts.md) — MC’s broad unmodeled-effect flag discarded facts that the known direct CFG edge preserved.
 - [A register intrinsic’s metadata spelling crashed the backend](lessons/register-intrinsic-metadata.md) — A bare register-name string lacked the node expected by LLVM instruction selection.
+- [Narrow and wide register intrinsics were labeled as a 64-bit move](lessons/register-intrinsic-width-binding.md) — Bind the actual LLVM value width, not only a register name.
 - [Canonicalizing unselected loops broke a later field proof](lessons/unselected-loop-canonicalization.md) — LCSSA introduced pointer PHIs even when the effect pass unrolled nothing.
 - [An undefined LLVM integer argument still needed a BPF scalar](lessons/undefined-integer-call-operands.md) — Optimization left a literal undefined operand while the call prototype still required a scalar register.
 - [Nested table indices describe one modular address](lessons/nested-table-modular-addresses.md) — Preserve row-crossing and wrapped addresses; a 24-byte record stride can wrap onto another field.

@@ -1,0 +1,23 @@
+# MC callbacks silently discarded source bytes before instruction binding
+
+A parsed assembly stream is not an exact instruction binding if streamer callbacks discard data or padding. Comparing only the surviving opcode can accept extra source bytes as one KOperation.
+
+## What happened
+
+On 2026-10-05, a7d5474a reproduced seven streams incorrectly accepted as RDTSC: .zero, .space, .fill, .org, .p2align, .nops and .uleb128. Default MCStreamer callbacks had discarded them. The encoder refused unresolved directives and symbolic data; exact literal .byte/.short and ordinary instruction encodings remained supported. Nine host tests passed; canonical headers and 4,615 intrinsic rows were unchanged. A four-vCPU KVM fixture executed 64 times, matching six native sequences; a scalar-address fixture remained rejected. No canonical root gained. Raw: results/q-kop-directive-encoding-20261005/. [Dated source-directive record](https://github.com/eunomia-bpf/ebpfos/blob/a7d5474a/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7d5474a).
+
+## Root cause
+
+The source record identifies byte-discarding default callbacks before comparison. Inference: parser success was mistaken for complete byte consumption. [Dated source-directive record](https://github.com/eunomia-bpf/ebpfos/blob/a7d5474a/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7d5474a).
+
+## Options and trade-offs
+
+Rejecting unsupported data directives preserves source fidelity and stock verification with small compiler effort. Implementing every directive can expand coverage but must preserve section placement and symbolic semantics. Silently ignoring them is less work and can bind another instruction stream. The exact MC binding fits today's single-instruction KOperations; no BusyBox or performance gain was measured. [Dated source-directive record](https://github.com/eunomia-bpf/ebpfos/blob/a7d5474a/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7d5474a).
+
+## Decision and rule location
+
+The C++ encoder retained literal bindings and refused unresolved emitted data. [Design KOperations and Compilation](../design.md) owns exact instruction meaning; [explicit relocations](explicit-relocations.md) covers the separate unresolved relocation obligation. The observed acceptance bug was fixed; complete assembly data/section coverage remains **open**. [Dated source-directive record](https://github.com/eunomia-bpf/ebpfos/blob/a7d5474a/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7d5474a).
+
+## Notice it early
+
+Add source streams with padding before or after a supported opcode, symbolic byte expressions and LEB data. Require that every emitted byte or unresolved directive is accounted for before binding. [Dated source-directive record](https://github.com/eunomia-bpf/ebpfos/blob/a7d5474a/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7d5474a).

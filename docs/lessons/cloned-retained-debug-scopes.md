@@ -1,0 +1,23 @@
+# Cloned retained debug variables still belonged to the original function
+
+Cloning a function while retaining local-variable tuples from its original debug scope can crash LLVM's debug emitter. The instruction clone is valid, but its retained metadata still describes a foreign owner.
+
+## What happened
+
+On 2026-10-05, a51b063a diagnosed LLVM 18.1.3 DwarfDebug::endFunctionImpl crashes in tlb_flush_mmu and create_init_stack_vma after a boot-feature fold. Foreign retained scopes changed the scope vector while LLVM iterated it. Remapping tuples to the clone preserved local variables, labels, locations and BTF; 08be9d61 separately preserved source metadata during ABI scope repair. Both roots then emitted and failed later stock KVM checks, zero admissions. The incremental repaired census was 871/146 ordinary admissions, reusing 1,029 earlier rows; its sole new admission was probe-only and source-bearing admissions fell 79→77. Raw: results/q-feature-effect-canonical-20261004/repaired-two/. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+
+## Root cause
+
+The dated record locates retained tuple ownership, not source instruction semantics. Inference: cloning instructions without their complete metadata ownership graph deferred the defect to codegen. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+
+## Options and trade-offs
+
+Remapping retained nodes at the LLVM clone preserves source and type information with compiler effort. Deleting all metadata can diagnose the crash but does not yield the required typed object. A textual-IR retry was discarded. Correct cloning leaves the stock verifier and source operations intact and fits today's typed compiled functions. The repaired objects gained no admission, and the mixed incremental census supplies no performance claim. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+
+## Decision and rule location
+
+The entry-inline/ABI scope repairs kept source descriptions with their cloned owner. [Design Compilation](../design.md) assigns emission to LLVM; [AGENTS.md](../../AGENTS.md) requires honest build failures and measured scope. The crash was repaired; full faithful source admission remains **open**. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+
+## Notice it early
+
+Test direct and lexical-block retained scopes, labels and type nodes through actual debug/BTF emission after cloning and inlining. Distinguish a metadata-free diagnostic from a loadable typed output. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
