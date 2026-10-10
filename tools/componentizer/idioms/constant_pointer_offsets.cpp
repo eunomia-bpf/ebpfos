@@ -41,9 +41,12 @@ std::optional<BaseOffset> recover(Value *value,const DataLayout &layout,
 struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
   PreservedAnalyses run(Function &function,FunctionAnalysisManager &analyses) {
     const auto &layout=function.getParent()->getDataLayout();
-    bool changed=Triple(function.getParent()->getTargetTriple()).isBPF() &&
-        ebpfos::boundFixedGlobalArrayIndices(function,
-            analyses.getResult<ScalarEvolutionAnalysis>(function)) != 0;
+    unsigned arrays = ebpfos::boundFixedGlobalArrayIndices(function,
+        analyses.getResult<ScalarEvolutionAnalysis>(function));
+    // The first rule can change loop expressions queried by ScalarEvolution.
+    if (arrays) analyses.getResult<ScalarEvolutionAnalysis>(function).forgetAllLoops();
+    bool changed = ebpfos::boundFixedIntegerArrayRows(function,
+        analyses.getResult<ScalarEvolutionAnalysis>(function)) != 0 || arrays != 0;
     SmallVector<Instruction *> instructions;
     for (auto &inst:llvm::instructions(function)) instructions.push_back(&inst);
     auto canRecover=[&](Operator *op)->std::optional<BaseOffset> {

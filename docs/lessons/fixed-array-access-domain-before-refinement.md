@@ -88,6 +88,21 @@ admissions remain separate from WK's pending whole-image delta.
 
 ## Notice it early
 
+The [scalarized-row follow-up/CSV](../../experiments/v-verifier/SCALARIZED-ARRAY-ROWS-20261010.md)
+retains `idt_setup_from_table`'s row-typed GEP followed by six constant-offset
+integer stores. The earlier rule matched only an array-typed GEP with a
+direct field load. Checking the complete integer-only row's use graph fixes
+that lost bound; complete scalar-cell RMWs fix the subsequent bitmap bound
+without changing their operations or ordering. The final stock check still
+rejects the input pointer's second 24-byte record: two fixed offsets do not
+establish the input array's extent. Scoped Linux admissions remain zero.
+Eleven generic exports independently verify; 4,096 separate native/eBPF KVM
+pairs match all six words. Host controls retain wrapping record accesses,
+escapes, crossing/dynamic offsets and per-CPU exclusions. Raw:
+`results/v-offset-next-20261010.tar.gz`. The first generic driver selected its
+entry instead of a named global and executed zero BPF cases; the corrected
+export name and both attempts are retained. WK's containing delta is pending.
+
 Check the actual initialized allocation, cell width, every pointer use and scaling overflow before inserting a bound. Retain wrapping, escaping, partial, atomic and per-CPU negatives alongside a non-power-of-two positive. Verify emitted IR after optimization and a repeated pass, then inspect the named stock rejection separately from fixture agreement. These checks caught real control and repeat-pass failures in the cited report; wider coverage remains proposed. [Controls and failures](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md).
 
 For a record, retain the original stride, constant subfield and exact load

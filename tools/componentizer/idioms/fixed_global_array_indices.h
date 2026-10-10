@@ -13,6 +13,103 @@
 #include "llvm/TargetParser/Triple.h"
 
 namespace ebpfos {
+// Scalarized record accesses retain one row address and constant field offsets.
+// Check the complete use graph before refining that row's existing index.
+inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
+                                           llvm::ScalarEvolution &evolution) {
+  using namespace llvm;
+  const auto &layout = function.getParent()->getDataLayout();
+  if (!Triple(function.getParent()->getTargetTriple()).isBPF() ||
+      layout.getIndexSizeInBits(0) != 64 || layout.getPointerSizeInBits(0) != 64 ||
+      layout.isNonIntegralAddressSpace(0)) return 0;
+  auto integers = [&](auto &&self, Type *type) -> bool {
+    if (type->isIntegerTy()) return true;
+    if (auto *array = dyn_cast<ArrayType>(type)) return self(self, array->getElementType());
+    auto *record = dyn_cast<StructType>(type);
+    return record && !record->isOpaque() && llvm::all_of(record->elements(),
+        [&](Type *field) { return self(self, field); });
+  };
+  struct Plan { GetElementPtrInst *row; unsigned operand; uint64_t count; };
+  SmallVector<Plan, 8> plans;
+  for (Instruction &instruction : instructions(function)) {
+    auto *row = dyn_cast<GetElementPtrInst>(&instruction);
+    if (!row) continue;
+    auto *global = dyn_cast<GlobalVariable>(row->getPointerOperand());
+    auto *array = global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
+    if (!array || !array->getNumElements() || !global->hasDefinitiveInitializer() ||
+        global->isThreadLocal() || global->getAddressSpace() ||
+        global->getSection().contains("percpu")) continue;
+    Type *element = array->getElementType();
+    bool record = element->isAggregateType();
+    if ((!record && !element->isIntegerTy()) || !element->isSized() || !integers(integers, element)) continue;
+    unsigned operand = 0;
+    if (row->getSourceElementType() == element && row->getNumIndices() == 1) operand = 1;
+    if (row->getSourceElementType() == array && row->getNumIndices() == 2)
+      if (auto *zero = dyn_cast<ConstantInt>(row->getOperand(1)); zero && zero->isZero()) operand = 2;
+    if (!operand) continue;
+    Value *index = row->getOperand(operand);
+    auto *integer = dyn_cast<IntegerType>(index->getType());
+    auto allocation = layout.getTypeAllocSize(element);
+    if (!integer || isa<Constant>(index) || allocation.isScalable() || !allocation.getFixedValue()) continue;
+    uint64_t stride = allocation.getFixedValue(), count = array->getNumElements();
+    unsigned width = integer->getBitWidth();
+    if (width > 64 || APInt(width, count).getZExtValue() != count || APInt(width, count).isNegative()) continue;
+    if (computeKnownBits(index, layout, 0, nullptr, row).getMaxValue().ult(APInt(width, count))) continue;
+    if (auto *remainder = dyn_cast<BinaryOperator>(index); remainder && remainder->getOpcode() == Instruction::URem)
+      if (auto *divisor = dyn_cast<ConstantInt>(remainder->getOperand(1)); divisor && divisor->getZExtValue() <= count) continue;
+    if (!row->isInBounds()) {
+      ConstantRange range = evolution.getSignedRange(evolution.getSCEV(index));
+      bool overflow = false;
+      APInt scale(64, stride);
+      if (scale.isNegative()) continue;
+      range.getSignedMin().sextOrTrunc(64).smul_ov(scale, overflow);
+      if (overflow) continue;
+      APInt high = range.getSignedMax().sextOrTrunc(64).smul_ov(scale, overflow);
+      if (overflow) continue;
+      high.sadd_ov(APInt(64, stride - 1), overflow);
+      if (overflow) continue;
+    }
+    SmallVector<std::pair<Value *, uint64_t>, 8> pending{{row, 0}};
+    SmallPtrSet<Value *, 16> seen;
+    bool accessed = false, supported = true;
+    while (!pending.empty() && supported) {
+      auto [address, offset] = pending.pop_back_val();
+      if (!seen.insert(address).second) continue;
+      for (Use &use : address->uses()) {
+        User *user = use.getUser();
+        if (auto *field = dyn_cast<GetElementPtrInst>(user); field && &use == &field->getOperandUse(0)) {
+          APInt displacement(64, 0);
+          if (!field->accumulateConstantOffset(layout, displacement) || displacement.isNegative() ||
+              displacement.getZExtValue() >= stride - offset) { supported = false; break; }
+          pending.emplace_back(field, offset + displacement.getZExtValue());
+          continue;
+        }
+        Type *value = nullptr;
+        if (auto *load = dyn_cast<LoadInst>(user); load && !load->isAtomic() && &use == &load->getOperandUse(0))
+          value = load->getType();
+        if (auto *store = dyn_cast<StoreInst>(user); store && !store->isAtomic() && &use == &store->getOperandUse(1))
+          value = store->getValueOperand()->getType();
+        // A complete scalar-cell RMW has the same access domain. Preserve
+        // its original instruction, ordering, volatility and operand bits.
+        if (auto *atomic = dyn_cast<AtomicRMWInst>(user); atomic && !record &&
+            &use == &atomic->getOperandUse(0)) value = atomic->getValOperand()->getType();
+        if (!value || !value->isIntegerTy() || value->getIntegerBitWidth() < 8 ||
+            value->getIntegerBitWidth() > 64 || !isPowerOf2_32(value->getIntegerBitWidth()) ||
+            layout.getTypeStoreSize(value) > stride - offset ||
+            (!record && (offset || layout.getTypeStoreSize(value) != stride))) { supported = false; break; }
+        accessed = true;
+      }
+    }
+    if (supported && accessed) plans.push_back({row, operand, count});
+  }
+  for (auto [row, operand, count] : plans) {
+    Value *index = row->getOperand(operand);
+    IRBuilder<> builder(row); builder.SetCurrentDebugLocation(row->getDebugLoc());
+    row->setOperand(operand, builder.CreateURem(index, ConstantInt::get(index->getType(), count), "array.row.index"));
+    errs() << "FIXED_INTEGER_ARRAY_ROW " << function.getName() << " elements=" << count << '\n';
+  }
+  return plans.size();
+}
 // A direct access based on this allocated array is defined only inside it.
 // Refine the otherwise undefined index with an unsigned remainder of the
 // actual extent, leaving every defined access and its ordering unchanged.

@@ -1,0 +1,69 @@
+scope,measurement,value,evidence_relative_to_results/v-offset-next-20261010
+linux-before,rc,-22,stock/814-before.json
+linux-before,errno,22,stock/814-before.json
+linux-before,stage,load,stock/814-before.json
+linux-before,load_instructions,45,stock/814-before.json
+linux-before,global_functions,0,stock/814-before.json
+linux-before,independent_export_successes,0,stock/814-before.verifier
+linux-before,processed_instructions,14,stock/814-before.verifier
+linux-before,last_diagnostic,math between map_value pointer and register with unbounded min value is not allowed,stock/814-before.verifier
+linux-row-only,rc,-13,stock/814-after.json
+linux-row-only,errno,13,stock/814-after.json
+linux-row-only,stage,load,stock/814-after.json
+linux-row-only,load_instructions,44,stock/814-after.json
+linux-row-only,global_functions,0,stock/814-after.json
+linux-row-only,independent_export_successes,0,stock/814-after.verifier
+linux-row-only,processed_instructions,36,stock/814-after.verifier
+linux-row-only,last_diagnostic,"R5 unbounded memory access, make sure to bounds check any such access",stock/814-after.verifier
+linux-final,rc,-13,stock-final/814-after-final.json
+linux-final,errno,13,stock-final/814-after-final.json
+linux-final,stage,load,stock-final/814-after-final.json
+linux-final,load_instructions,44,stock-final/814-after-final.json
+linux-final,global_functions,0,stock-final/814-after-final.json
+linux-final,independent_export_successes,0,stock-final/814-after-final.verifier
+linux-final,processed_instructions,41,stock-final/814-after-final.verifier
+linux-final,last_diagnostic,"invalid access to memory, mem_size=24 off=24 size=4",stock-final/814-after-final.verifier
+generic-stock,rc,0,generic-stock/generic-after.json
+generic-stock,errno,22,generic-stock/generic-after.json
+generic-stock,stage,load,generic-stock/generic-after.json
+generic-stock,load_instructions,248,generic-stock/generic-after.json
+generic-stock,global_functions,12,generic-stock/generic-after.json
+generic-stock,independent_export_successes,11,generic-stock/generic-after.verifier
+generic-stock,processed_instructions,1214,generic-stock/generic-after.verifier
+generic-stock,last_diagnostic,none,generic-stock/generic-after.verifier
+host,positive_functions,23,host-final/summary.json
+host,bounded_geps,25,host-final/summary.json
+host,bounded_loop_counts,6,host-final/summary.json
+host,implicit_and_early_exit_counts_unchanged,true,host-final/summary.json
+host,excluded_functions,34,host-final/summary.json
+host,idempotent,true,host-final/summary.json
+host,native_no_change,true,host-final/summary.json
+host,wrapping_pointer_identity_controls,2,host-final/summary.json
+host,host_pairs,654,host-final/summary.json
+host,host_differences,0,host-final/summary.json
+differential,paired_cases,4096,generic-final/comparison.json
+differential,differences,0,generic-final/comparison.json
+differential,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,generic-final/comparison.json
+differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,generic-final/comparison.json
+differential,input_seed_stride,11400714819323198485,generic-final/comparison.json
+differential,pairs,4096,generic-final/observations.json
+differential,differences,0,generic-final/observations.json
+differential,observed_words,6,generic-final/observations.json
+differential,distinct_record_words,4096,generic-final/observations.json
+differential,distinct_bitmap_old_new,127,generic-final/observations.json
+differential,distinct_search_returns,18,generic-final/observations.json
+differential-initial,bpf_cases,0,generic/bpf-kvm.log
+differential-initial,failure,MISSING_GLOBAL_ROOT __v_scalar_driver,generic/bpf-kvm.log
+wk,containing-run admission delta,pending,WK next full run
+wk-selection,hybrid_tsx_is_visible original verdict,math between map_value pointer and register with unbounded min value is not allowed,selected-wk-rows.json
+wk-selection,idt_setup_from_table original verdict,math between map_value pointer and register with unbounded min value is not allowed,selected-wk-rows.json
+wk-selection,boot_params_data_read original verdict,math between map_value pointer and register with unbounded min value is not allowed,selected-wk-rows.json
+wk-selection,__futex_hash original verdict,math between map_value pointer and register with unbounded min value is not allowed,selected-wk-rows.json
+wk,selected Linux immediate admission gain expected,0,selected-wk-rows.json; stock-final/814-after-final.verifier
+wk-completed,total original own-body admitted,2904,../wk-20261010T132432Z/summary.json.gz
+wk-completed,admission gains,38,../wk-20261010T132432Z/function-delta.json.gz
+wk-completed,admission losses,0,../wk-20261010T132432Z/function-delta.json.gz
+archive,archive_sha256,c394dce8e69a52cadf597c265a08194473952529b5779b27ae1c99323e758c8d,results/v-offset-next-20261010.tar.gz
+archive,archive_bytes,36048515,results/v-offset-next-20261010.tar.gz
+archive,manifest_files_verified,267,results/v-offset-next-20261010.tar.gz
+compiler,offsets-current.so sha256,26897d30592fe79eccf783332e66f88dd8ad64ea01e3abef3ce085b91c4e1f4f,build-recipes.json

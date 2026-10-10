@@ -35,6 +35,9 @@ target triple = "bpf"
 @tls = internal thread_local global [10 x i64] zeroinitializer
 @floats = internal global [10 x double] zeroinitializer
 @large = internal global [10 x { i64, i64 }] zeroinitializer
+@integer_rows = internal global [17 x { i16, i16, i32 }] zeroinitializer
+@float_rows = internal global [17 x { i32, float }] zeroinitializer
+@atomic_rows = internal global [10 x i64] zeroinitializer
 @records = internal global [17 x { i64, i32, i8, ptr }] zeroinitializer
 @nested = internal global [17 x { i32, [2 x i64] }] zeroinitializer
 @sink = internal global ptr null
@@ -93,10 +96,41 @@ declare void @may_not_return()
                        '%p = getelementptr [10 x double], ptr @floats, i64 0, i64 %index\n'
                        '%value = load double, ptr %p\nret double %value', 0),
         'large_record': ('i64', 'i32 %i', narrow +
-                         '%p = getelementptr [10 x { i64, i64 }], ptr @large, i64 0, i64 %index\n' + load, 0),
+                         '%p = getelementptr [10 x { i64, i64 }], ptr @large, i64 0, i64 %index\n' + load, 1),
         'whole_array_step': ('i64', 'i32 %i', narrow +
                              gep.replace('i64 0,', 'i64 1,') + load, 0),
     }
+    row = '%p = getelementptr { i16, i16, i32 }, ptr @integer_rows, i64 %index\n'
+    field = '%q = getelementptr i8, ptr %p, i64 4\n%value = load volatile i32, ptr %q\nret i32 %value'
+    cases['row_field'] = ('i32', 'i32 %i', narrow + row + field, 1)
+    cases['row_array_form'] = ('i32', 'i32 %i', narrow + row.replace(
+        'getelementptr { i16, i16, i32 }', 'getelementptr [17 x { i16, i16, i32 }]').replace(
+            'i64 %index', 'i64 0, i64 %index') + field, 1)
+    cases['row_nested_offset'] = ('i32', 'i32 %i', narrow + row +
+        '%half = getelementptr i8, ptr %p, i64 2\n' + field.replace('ptr %p, i64 4', 'ptr %half, i64 2'), 1)
+    cases['row_store'] = ('i64', 'i32 %i, i64 %bits', narrow + row +
+        '%q = getelementptr i8, ptr %p, i64 2\n%short = trunc i64 %bits to i16\n'
+        'store volatile i16 %short, ptr %q\n%value = load i64, ptr %p\nret i64 %value', 1)
+    atomic = '%old = atomicrmw volatile or ptr %p, i64 %bits seq_cst, align 8\nret i64 %old'
+    cases['row_rmw'] = ('i64', 'i32 %i, i64 %bits', narrow +
+        '%p = getelementptr i64, ptr @atomic_rows, i64 %index\n' + atomic, 1)
+    cases['array_rmw'] = ('i64', 'i32 %i, i64 %bits', narrow + gep.replace('@a', '@atomic_rows') + atomic, 1)
+    for name, args, body in (
+        ('row_crossing', 'i32 %i', narrow + row + field.replace('i64 4', 'i64 6')),
+        ('row_negative_field', 'i32 %i', narrow + row + field.replace('i64 4', 'i64 -4')),
+        ('row_one_past', 'i32 %i', narrow + row + field.replace('i64 4', 'i64 8')),
+        ('row_variable_field', 'i32 %i, i64 %offset', narrow + row + field.replace('i64 4', 'i64 %offset')),
+        ('row_wrapping', 'i64 %index', row + field),
+        ('row_pointer_payload', 'i32 %i', narrow +
+            '%p = getelementptr { i64, i32, i8, ptr }, ptr @records, i64 %index\n' + field.replace('i64 4', 'i64 8')),
+        ('row_float_payload', 'i32 %i', narrow + row.replace('{ i16, i16, i32 }', '{ i32, float }').replace('@integer_rows', '@float_rows') + field),
+        ('row_atomic', 'i32 %i', narrow + row + field.replace('load volatile i32, ptr %q', 'load atomic i32, ptr %q monotonic, align 4')),
+        ('row_escape', 'i32 %i', narrow + row + 'store ptr %p, ptr @sink\n' + field),
+    ):
+        cases[name] = ('i32', args, body, 0)
+    for name, target in (('row_rmw_percpu', '@percpu'), ('row_rmw_weak', '@weak'), ('row_rmw_external', '@external')):
+        cases[name] = ('i64', 'i32 %i, i64 %bits', narrow +
+            '%p = getelementptr i64, ptr ' + target + ', i64 %index\n' + atomic, 0)
     field_gep = '%p = getelementptr [17 x { i64, i32, i8, ptr }], ptr @records, i64 0, i64 %index, i32 1\n'
     for name, result, args, body in (
         ('record_partial', 'i16', 'i32 %i', narrow + field_gep + '%value = load i16, ptr %p\nret i16 %value'),
@@ -176,6 +210,10 @@ ret i64 -1
     cells = ', '.join('i64 ' + str(101 + i * 37) for i in range(10))
     prefix = prefix.replace('@a = internal global [10 x i64] zeroinitializer',
                             '@a = internal global [10 x i64] [' + cells + ']')
+    integer_rows = ', '.join('{ i16, i16, i32 } { i16 ' + str(i * 11) + ', i16 ' +
+        str(i * 23) + ', i32 ' + str(i * 109) + ' }' for i in range(17))
+    prefix = prefix.replace('@integer_rows = internal global [17 x { i16, i16, i32 }] zeroinitializer',
+                            '@integer_rows = internal global [17 x { i16, i16, i32 }] [' + integer_rows + ']')
     records = ', '.join('{ i64, i32, i8, ptr } { i64 ' + str(i * 7001) +
                         ', i32 ' + str(9001 + i * 237) + ', i8 ' + str(i * 13) +
                         ', ptr null }' for i in range(17))
@@ -238,6 +276,35 @@ ret i64 -1
         assert library.wrap_returns_cell_one()
         libraries.append(library)
     pairs = 0
+    for name in ('row_field', 'row_array_form', 'row_nested_offset', 'row_store'):
+        for library in libraries:
+            function = getattr(library, name)
+            function.restype = ctypes.c_uint64 if name == 'row_store' else ctypes.c_uint32
+            function.argtypes = [ctypes.c_int32] + ([ctypes.c_uint64] if name == 'row_store' else [])
+        for index in range(17):
+            for bits in (0, 0xffff, 0x12345678abcdef01) if name == 'row_store' else (None,):
+                args = [index] if bits is None else [index, bits]
+                before, after = (getattr(library, name)(*args) for library in libraries)
+                expected = index * 109 if bits is None else index * 11 | ((bits & 0xffff) << 16) | (index * 109 << 32)
+                assert before == after == expected, (name, args, before, after, expected)
+                pairs += 1
+    for name in ('row_rmw', 'array_rmw'):
+        for library in libraries:
+            getattr(library, name).restype = ctypes.c_uint64
+            getattr(library, name).argtypes = [ctypes.c_int32, ctypes.c_uint64]
+        for index in range(10):
+            for bits in (0, 0x8000000000000000, 0x12345678):
+                before, after = (getattr(library, name)(index, bits) for library in libraries)
+                assert before == after, (name, index, bits, before, after)
+                pairs += 1
+    for library in libraries:
+        library.row_wrapping.restype = ctypes.c_uint32
+        library.row_wrapping.argtypes = [ctypes.c_int64]
+    for base in (1 << 61, 1 << 62, -(1 << 61)):
+        for index in range(17):
+            before, after = (library.row_wrapping(base + index) for library in libraries)
+            assert before == after == index * 109, (base, index, before, after)
+            pairs += 1
     for name in ('signed_narrow', 'inbounds_wide', 'wrapping_wide', 'selected', 'joined',
                  'record_field', 'record_first', 'nested_field'):
         for library in libraries:
