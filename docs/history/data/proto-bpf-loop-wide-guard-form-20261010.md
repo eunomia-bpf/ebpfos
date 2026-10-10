@@ -17,6 +17,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The available snapshot prepares paired wide-count circular-walk entries with separate zero/upper-bound tests or an equivalent unsigned decrement range test. The [CSV](proto-bpf-loop-wide-guard-form-20261010.001.csv) records the retained preparation facts. At inspection the experiment’s [report](../../../experiments/proto/bpf-loop-wide-guard-form/README.md) still marked KVM measurements pending; no admission or execution verdict was recovered. This is an incomplete preparation record, not a completed guard comparison. Raw is retained for review of the completed output when available.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 103 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
