@@ -273,6 +273,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Verification model
 
+- [CMPXCHG16B faults differ from failed comparisons](lessons/cmpxchg16b-alignment-versus-comparison.md) — A mapped word-aligned operand can fault on stronger instruction alignment and preserve different expected-register outputs.
 - [Two visits per iteration admitted a branch walk at greater code and stack cost](lessons/px2-paired-branch-visits-trade-proof-work-for-text.md) — Grouping preserved the bounded fixture's visits and admitted its next bound while increasing code, frames and some verifier work.
 - [A nullable reload did not establish a valid write destination](lessons/nullable-reload-is-not-a-valid-write-destination.md) — A load-only NULL-store/reload chain admitted a destination write despite correct value typing and field authority, stopping rollout.
 - [A typed store must preserve the verifier's read-side nonnull facts](lessons/typed-store-read-facts.md) — Source-derived views admit real LRU execution, but a nullable field reload still admits an invalid write destination; rollout stops.
@@ -894,6 +895,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [A passing end record can outlive missing case records](lessons/printk-buffer-drops-completed-cases.md) — The printk ring overwrote 64 completed case records before a valid archive exported the surviving tail.
 - [The Workspace image assumed its builder supplied an architecture](lessons/workspace-build-missing-target-architecture.md) — An amd64 default repaired absent-argument selection; the external builder invocation and startup outcome remain unreported.
 - [A clear-DF control triggered objtool's redundant-CLD diagnostic](lessons/objtool-redundant-cld-in-controls.md) — Separate assembly paths preserved both tested flag modes and cleared the build warning without changing the measured outcomes.
 - [BTF did not supply the kfunc’s executable address](lessons/btf-did-not-supply-kfunc-address-resolution.md) — The tiny diagnostic configuration needed the actual symbol resolver as well as BTF; no dedicated guest success was recorded.

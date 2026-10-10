@@ -1,5 +1,15 @@
 # CMPXCHG16B faults differ from failed comparisons
 
+A live in-bounds two-word operand can still violate CMPXCHG16B's stronger
+alignment requirement. Collapsing the resulting recovered fault into
+ordinary comparison failure loses expected-register outputs, even when
+final memory contents agree. [Native control](../../experiments/proto/cmpxchg16b-alignment-faults/README.md).
+
+## What happened
+
+On 2026-10-10, [bd33daa6](https://github.com/eunomia-bpf/ebpfos/commit/bd33daa629faec296a5b80504258803b4d5434b3)
+published the native comparison below.
+
 The [native alignment control](../../experiments/proto/cmpxchg16b-alignment-faults/README.md)
 uses two-word operands wholly inside a live, writable 64-byte allocation.
 Offset 16 is 16-byte aligned; offset 24 is naturally aligned for `u64` but
@@ -39,6 +49,8 @@ preemption count remain unchanged across every operation. This is a mapped
 instruction-alignment fault, so it demonstrates no sleeping page-fault
 resolution or general permission to recover arbitrary interrupt faults.
 
+## Root cause
+
 Compiler consequence: access width, object bounds and lifetime need the
 instruction's stronger alignment precondition as well. A KOperation's
 exceptional result must preserve the source's fixup and register behavior;
@@ -55,3 +67,42 @@ clock reads, result code and guest exception handling. They support the
 cost distinction in this guest, not physical cycle costs or end-state
 performance. Original raw, warnings and transport limitations are analyzed
 in the prototype README and remain compressed.
+
+## Options and trade-offs
+
+Treating the operation as two ordinary word accesses loses its stronger
+alignment and atomic instruction behavior. Treating all unsuccessful paths
+as compare mismatches loses the observed exceptional register state.
+Requiring known 16-byte alignment is conservative but leaves legitimate
+source fault/fixup paths unsupported. None of these shortcuts establishes
+stock admission. [Measured normal/fault outputs](../../experiments/proto/cmpxchg16b-alignment-faults/README.md).
+
+A faithful single-instruction KOperation would need the source's operand
+extent, alignment, write authority, exceptional fixup and explicit results,
+at compiler/descriptor effort. That fits [design P1/P3/P4/P7](../design.md),
+but was not implemented or verified here. A software emulation or runtime
+admission fallback would change the approved architecture. Guest-clock
+medians include result handling and exceptions; they are neither an isolated
+instruction cost nor an end-state performance claim. [Scope and timing](../../experiments/proto/cmpxchg16b-alignment-faults/README.md).
+
+## Decision and rule location
+
+No product or verifier rule was adopted. [Design Compilation and KOperations](../design.md)
+owns machine preconditions and faithful exceptional semantics; the
+[native prototype and CSV](../../experiments/proto/cmpxchg16b-alignment-faults/README.md)
+retain the bounded obligation. [AGENTS.md](../../AGENTS.md) requires honest
+stock identity and execution scope; no BPF was loaded here.
+
+## Notice it early
+
+Compare stronger instruction alignment with ordinary member alignment,
+and test both matching and mismatching input words at both addresses.
+Capture expected registers, fault status, guards and entry context as well
+as memory. Distinguish fixup-supplied success from architectural flags and
+count surviving individual cases against end records before trusting the
+table. [Actual matrix and log-loss check](../../experiments/proto/cmpxchg16b-alignment-faults/README.md).
+
+## Related lessons
+
+[Exception types](exception-table-types.md), [atomic span](initialized-array-atomic-span.md),
+[store events versus final values](store-event-versus-final-value.md), [lost printk cases](printk-buffer-drops-completed-cases.md).
