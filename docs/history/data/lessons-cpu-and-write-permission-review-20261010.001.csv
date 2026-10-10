@@ -1,0 +1,527 @@
+member,line_in_preview,record,key,value
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,.length,19
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].path,docs/history/data/lessons-word-and-record-review-20261010.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].paragraphs_total,15
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs.length,15
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[0],# lessons-word-and-record-review-20261010
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[1],Recorded 2026-10-10 from `results/lessons-word-and-record-review-20261010`. Run date 2026-10-10 (name); lane LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[2],"This LS source/history review inventories fixed source 556ebcd41a028a78e11f2925a925981f1f4deca9 relative to base 4f9da7aa70f4df8c06d217010c18c8a3d1fd2613. It includes inventory/chronology and selected changed-data paragraphs. The CSV preserves review paths, source identities, counters and text observations. These are review inputs and report checks, not a compiler/verifier experiment or guest execution; later source changes remain outside the named snapshot."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[3],No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[4],"Observed results (source statements, including failed attempts):"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[5],"- `lessons-word-and-record-review-20261010/changed-data-unique-paragraphs.json.gz`: [0].paragraphs_total=13
+- `lessons-word-and-record-review-20261010/changed-data-unique-paragraphs.json.gz`: [1].paragraphs_total=16
+- `lessons-word-and-record-review-20261010/changed-data-unique-paragraphs.json.gz`: [2].paragraphs_total=10
+- `lessons-word-and-record-review-20261010/changed-data-unique-paragraphs.json.gz`: [25].paragraphs_total=13
+- `lessons-word-and-record-review-20261010/changed-data-unique-paragraphs.json.gz`: [26].paragraphs_total=17
+- `lessons-word-and-record-review-20261010/changed-data-unique-paragraphs.json.gz`: [27].paragraphs_total=13"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[6],"The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[7],"Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[8],"Inspection listed 3 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[9],Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[10],"Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[11],Key-data format revision: 2.
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[12],Reader inspection version: 9.
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[13],Table format revision: 2.
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[14],"CSV extracts: [lessons-word-and-record-review-20261010.001.csv](lessons-word-and-record-review-20261010.001.csv).
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].path,docs/history/data/m2-call-layout-census-20261007.tar.gz.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].paragraphs_total,15
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs.length,15
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[0],# m2-call-layout-census-20261007.tar.gz
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[1],Reviewed 2026-10-10 from `results/m2-call-layout-census-20261007.tar.gz`; named run date 2026-10-07. No new execution.
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[2],## Scope
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[3],"Retained m2 call layout census 20261007 experiment output.
+Original experiment context: [m2-closure-measurement-rounds.md](../../../docs/history/m2-closure-measurement-rounds.md)."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[4],"No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[5],This historical read-only call-layout analysis and cohort join records 16 closed/admitted roots and 9 completed closure tests. It is not a new census or execution. The saved JSON and source-defined edge columns are recovered below.
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[6],## Observations
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[7],"| Raw member | Recorded field | Value |
+|---|---|---|
+| `m2-call-layout-census-20261007/summary.json` | `confirmed_closure_complete` | 16 |
+| `m2-call-layout-census-20261007/summary.json` | `load_rejected` | 805 |
+| `m2-call-layout-census-20261007/summary.json` | `configured_first_structural_barrier.closed_direct_graph_admitted` | 16 |
+| `m2-call-layout-census-20261007/IDIOMS.md` | `diagnostic` | A root counts only after its full reachable closure is compiled, linked and admitted in its execution form, with no external native implementation. A native kfunc/helper that implements a Linux callee is an external depe |
+| `m2-call-layout-census-20261007/IDIOMS.md` | `diagnostic` | The read-only C++ LLVM pass measures every linked-IR definition and returns PreservedAnalyses::all(). Calls are resolved structurally through pointer casts and aliases. Direct callees, unresolved indirect sites, inline a |
+| `m2-call-layout-census-20261007/IDIOMS.md` | `diagnostic` | Native-effect labels describe immediate callee bodies, not an independent lowering target. They are excluded from design bundles: the actual callee body and its own callees must be compiled and verified. No runtime nativ |"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[8],"[Key extract](m2-call-layout-census-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[9],"Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[10],"Images, IR/BTF and objects were not copied. Original observations retain normalized source coordinates; new extracts use streamed source lines or JSON pointers."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[11],## Saved-data review
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[12],"Adjacent [structured CSV pages](INDEX.md) retain complete JSON parses as scalar fields, small lists and larger collection aggregates; named-table distributions; and selected diagnostic statements from full text streams. The archived merge writer defines caller/callee/trace-call cells; the byte-identical call-layout table uses the same schema. Every edge cell is retained, its count sum agrees with saved trace events, and prior interpretations remain labelled `prior_reader_*`. Grouping and ftrace calls do not establish component ownership. Key data is paged within the extract limit. Graph/witness lists remain summarized and table sums may overlap; they do not establish distinct coverage or new admission. Repeated statements retain occurrence counts and first/last source coordinates. Original non-limitation observations remain in the key extract."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[13],## Retention
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[14],"Raw removed after this analysis and its CSV were pushed (commit `15d55f91`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].path,docs/history/data/m2-inline-source-round-20261007.tar.gz.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].paragraphs_total,16
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs.length,10
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[0],# m2-inline-source-round-20261007.tar.gz
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[1],Reviewed 2026-10-10 from `results/m2-inline-source-round-20261007.tar.gz`; named run date 2026-10-07. No new execution.
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[2],"Retained m2 inline source round 20261007 experiment output.
+Original experiment context: [2026-10-10-m2-busybox-set-rounds.md](../../../docs/history/2026-10-10-m2-busybox-set-rounds.md), [m2-closure-measurement-rounds.md](../../../docs/history/m2-closure-measurement-rounds.md), [INLINE-ROOT-CLOSURES.md](../../../experiments/m2-busybox-set/INLINE-ROOT-CLOSURES.md)."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[3],Recorded invocation/tool observation (`m2-inline-source-round-20261007/replay-x86-missing-table.log`):
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[4],"0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/m2-source-closure/inline-replay/x86.so -passes=p-x86-lower,verify /workspaces/repository/results/m2-inline-source-round-20261007/sections.bc -o /workspaces/repository/results/m2-inline-source-round-20261007/lifted.bc"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[5],"The original normalized/saturating by-value control covers three timespec functions: 3 admitted, 1,024 cases, zero differences. The saved map-context control compiled 3 but admitted none, with no differential result; both attempts are retained."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[6],"| Raw member | Recorded field | Value |
+|---|---|---|
+| `m2-inline-source-round-20261007/summary.json` | `confirmed_closure_complete` | 77 |
+| `m2-inline-source-round-20261007/u-recorded/summary.json` | `compiled` | 3 |
+| `m2-inline-source-round-20261007/u-recorded/summary.json` | `admitted` | 3 |
+| `m2-inline-source-round-20261007/u-recorded/summary.json` | `cases` | 1024 |
+| `m2-inline-source-round-20261007/u-recorded/summary.json` | `differences` | 0 |
+| `m2-inline-source-round-20261007/u-map-control/summary.json` | `compiled` | 3 |"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[7],"[Key extract](m2-inline-source-round-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[8],"Adjacent [structured CSV pages](INDEX.md) retain complete JSON parses as scalar fields, small lists and larger collection aggregates; named-table distributions; and selected diagnostic statements from full text streams. Paging removes the former cumulative cap. Graph/witness lists remain summarized and table sums may overlap; they do not establish distinct coverage or new admission. Repeated statements retain occurrence counts and first/last source coordinates. Original non-limitation observations remain in the key extract."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[9],"Raw removed after this analysis and its CSV were pushed (commit `fb4fb4a7`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].path,docs/history/data/m2-key-erasure-round-20261007.tar.gz.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].paragraphs_total,16
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs.length,9
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs[0],# m2-key-erasure-round-20261007.tar.gz
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs[1],Reviewed 2026-10-10 from `results/m2-key-erasure-round-20261007.tar.gz`; named run date 2026-10-07. No new execution.
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs[2],"Retained m2 key erasure round 20261007 experiment output.
+Original experiment context: [2026-10-10-m2-busybox-set-rounds.md](../../../docs/history/2026-10-10-m2-busybox-set-rounds.md), [m2-closure-measurement-rounds.md](../../../docs/history/m2-closure-measurement-rounds.md), [KEY-ERASURE-CLOSURE.md](../../../experiments/m2-busybox-set/KEY-ERASURE-CLOSURE.md)."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs[3],Recorded invocation/tool observation (`m2-key-erasure-round-20261007/keyerasure/compiler.log`):
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs[4],Ubuntu clang version 18.1.3 (1ubuntu1)
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs[5],"The original source control covers `crng_fast_key_erasure`, `chacha_block_generic`, `chacha_permute`: 3 compiled, 3 admitted, 1024 cases and 0 recorded differences. Recorded scope: private key rotation and output/state writes, including state-alias output; RNG locking/entropy/ownership unproven."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs[6],"| Raw member | Recorded field | Value |
+|---|---|---|
+| `m2-key-erasure-round-20261007/summary.json` | `confirmed_closure_complete` | 84 |
+| `m2-key-erasure-round-20261007/keyerasure/summary.json` | `compiled` | 3 |
+| `m2-key-erasure-round-20261007/keyerasure/summary.json` | `admitted` | 3 |
+| `m2-key-erasure-round-20261007/keyerasure/summary.json` | `cases` | 1024 |
+| `m2-key-erasure-round-20261007/keyerasure/summary.json` | `differences` | 0 |
+| `m2-key-erasure-round-20261007/summary.json` | `load_rejected` | 805 |"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs[7],"[Key extract](m2-key-erasure-round-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs[8],"Raw removed after this analysis and its CSV were pushed (commit `572ad81d`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].path,docs/history/data/m2-kfifo-round-20261007.tar.gz.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].paragraphs_total,16
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs.length,9
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs[0],# m2-kfifo-round-20261007.tar.gz
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs[1],Reviewed 2026-10-10 from `results/m2-kfifo-round-20261007.tar.gz`; named run date 2026-10-07. No new execution.
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs[2],"Retained m2 kfifo round 20261007 experiment output.
+Original experiment context: [2026-10-10-m2-busybox-set-rounds.md](../../../docs/history/2026-10-10-m2-busybox-set-rounds.md), [m2-closure-measurement-rounds.md](../../../docs/history/m2-closure-measurement-rounds.md), [KFIFO-REVIEW.md](../../../experiments/m2-busybox-set/KFIFO-REVIEW.md)."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs[3],Recorded invocation/tool observation (`m2-kfifo-round-20261007/first-replay-lift.log`):
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs[4],"0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/m2-kfifo-review/x86.so -passes=p-x86-lower,verify /workspaces/repository/.build/m2-kfifo-review/sections.bc -o /workspaces/repository/.build/m2-kfifo-review/lifted.bc"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs[5],"The original source control covers `__kfifo_init`, `__kfifo_in`, `__kfifo_out`, `__kfifo_out_peek`: 4 compiled, 4 admitted, 1024 cases and 0 recorded differences. Recorded scope: private caller-owned buffer constructed and consumed by source exports; allocation/ownership transfer/concurrency unproved."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs[6],"| Raw member | Recorded field | Value |
+|---|---|---|
+| `m2-kfifo-round-20261007/summary.json` | `confirmed_closure_complete` | 91 |
+| `m2-kfifo-round-20261007/u-kfifo-source-closures-20261007/summary.json` | `compiled` | 4 |
+| `m2-kfifo-round-20261007/u-kfifo-source-closures-20261007/summary.json` | `admitted` | 4 |
+| `m2-kfifo-round-20261007/u-kfifo-source-closures-20261007/summary.json` | `cases` | 1024 |
+| `m2-kfifo-round-20261007/u-kfifo-source-closures-20261007/summary.json` | `differences` | 0 |
+| `m2-kfifo-round-20261007/u-kfifo-source-closures-20261007/first-success/summary.json` | `compiled` | 4 |"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs[7],"[Key extract](m2-kfifo-round-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs[8],"Raw removed after this analysis and its CSV were pushed (commit `c46646cb`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].path,docs/history/data/m2-merge-layout-census-20261007.tar.gz.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].paragraphs_total,15
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].unique_paragraphs.length,6
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].unique_paragraphs[0],# m2-merge-layout-census-20261007.tar.gz
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].unique_paragraphs[1],Reviewed 2026-10-10 from `results/m2-merge-layout-census-20261007.tar.gz`; named run date 2026-10-07. No new execution.
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].unique_paragraphs[2],"Retained m2 merge layout census 20261007 experiment output.
+Original experiment context: [m2-closure-measurement-rounds.md](../../../docs/history/m2-closure-measurement-rounds.md)."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].unique_paragraphs[3],This is retained historical read-only merge/layout evidence and its join of 21 closed roots and 11 tests. No new census was run; the saved JSON and source-defined edge columns are recovered below.
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].unique_paragraphs[4],"| Raw member | Recorded field | Value |
+|---|---|---|
+| `m2-merge-layout-census-20261007/summary.json` | `confirmed_closure_complete` | 21 |
+| `m2-merge-layout-census-20261007/summary.json` | `load_rejected` | 805 |
+| `m2-merge-layout-census-20261007/summary.json` | `configured_first_structural_barrier.closed_direct_graph_admitted` | 21 |
+| `m2-merge-layout-census-20261007/IDIOMS.md` | `diagnostic` | A root counts only after its full reachable closure is compiled, linked and admitted in its execution form, with no external native implementation. A native kfunc/helper that implements a Linux callee is an external depe |
+| `m2-merge-layout-census-20261007/IDIOMS.md` | `diagnostic` | The read-only C++ LLVM pass measures every linked-IR definition and returns PreservedAnalyses::all(). Calls are resolved structurally through pointer casts and aliases. Direct callees, unresolved indirect sites, inline a |
+| `m2-merge-layout-census-20261007/IDIOMS.md` | `diagnostic` | Native-effect labels describe immediate callee bodies, not an independent lowering target. They are excluded from design bundles: the actual callee body and its own callees must be compiled and verified. No runtime nativ |"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].unique_paragraphs[5],"[Key extract](m2-merge-layout-census-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].path,docs/history/data/p-mc-index-20261010.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].paragraphs_total,14
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs.length,7
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs[0],# p-mc-index-20261010
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs[1],Recorded 2026-10-10 from `results/p-mc-index-20261010`. Run date 2026-10-10 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs[2],"This run was a newly created preparation directory at inspection. The CSV preserves available storage/input observations; no invocation, compiler result, stock-verifier load or guest execution outcome was available. The growing raw is retained for review of later output before retirement."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs[3],"No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p mc index 20261010. The commands, tables and diagnostics below define the recoverable scope."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs[4],No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs[5],"Inspection listed 1 regular files and read 2 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs[6],"CSV extracts: [p-mc-index-20261010.001.csv](p-mc-index-20261010.001.csv).
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].path,docs/history/data/p-rep-word-20261010.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].paragraphs_total,15
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].unique_paragraphs.length,6
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].unique_paragraphs[0],# p-rep-word-20261010
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].unique_paragraphs[1],Recorded 2026-10-10 from `results/p-rep-word-20261010`. Run date 2026-10-10 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].unique_paragraphs[2],"No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p rep word 20261010. The commands, tables and diagnostics below define the recoverable scope."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].unique_paragraphs[3],"This snapshot contains preparation for the repeated word-operation compiler diagnostic. The [p-rep-word-20261010.001.csv](p-rep-word-20261010.001.csv) preserves available input/storage facts. No load or execution verdict was retained at inspection. Raw remains available for analysis of completed output; this partial record supplies no successful compilation, admission, timing or execution claim."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].unique_paragraphs[4],CSV extracts: [p-rep-word-20261010.001.csv](p-rep-word-20261010.001.csv).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].unique_paragraphs[5],"The later [completed archive record](p-rep-word-20261010.tar.gz.md) analyzes the subsequently published compiler/guest observations. This initial preparation snapshot supplies no such execution evidence.
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].path,docs/history/data/p-rep-word-20261010.tar.gz.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].paragraphs_total,21
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs.length,12
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[0],# p-rep-word-20261010.tar.gz
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[1],Recorded 2026-10-10 from `results/p-rep-word-20261010.tar.gz`. Run date 2026-10-10 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[2],"This frozen-compiler diagnostic adds lifting of protected REP MOVSQ with the recorded Linux exception-table forms. Original source stages reach code generation but reject the aggregate return ABI, so no original Linux body is admitted. The separate native/BPF KVM fixture preserves word-count progress, byte-index advancement, overlap/unaligned buffers, guard bytes and arithmetic flags; stock null/range negatives reject. Initial caller-range host controls refuse unsupported proofs, and actual page faults and machine-check recovery remain untested. The CSV distinguishes this fixture result from pending WK acceptance. Copied migration/operation-input table meanings remain a separate extraction hold."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[3],The existing committed document records experiment context and inputs:
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[4],From [experiments/p-asm-files/BATCH.md](../../../experiments/p-asm-files/BATCH.md):
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[5],"> Protected REP MOVSQ/CSV cites
+> `results/p-rep-word-20261010.tar.gz`
+> (expanded run `results/p-rep-word-20261010/`): LLVM 18.1.3, frozen compiler,
+> matching L1 `070ca0e24`/BTF with 77 descriptors. Same-input old/new all-120
+> MC runs add `rep_movs_alternative`: **35 definitions/47 aliases/38 unavailable
+> plus one variant**, 79 inline bindings, zero lost definitions. Scoped WK
+> `073245` stages reach codegen, which rejects its `{i64,ptr,ptr}` return ABI (V);
+> zero original admissions. WK must use the matching image/BTF and fresh binding
+> plugin; full-run acceptance pending. Initial caller-bound host controls refused:
+> helper formals retain no arbitrary caller range; decoded shifts prove the bound.
+> Actual page faults and MCE remain untested. No separate whole-image compile/load."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[6],"- `p-rep-word-20261010/all-120.json`: failure_clusters.call requires a linked scalar C register ABI=1
+- `p-rep-word-20261010/all-120.json`: failure_clusters.exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196=1
+- `p-rep-word-20261010/all-120.json`: failure_clusters.function reads incoming state not bound by its caller ABI: unbound.register.2=1
+- `p-rep-word-20261010/summary.json`: scoped_original[0].admitted=false
+- `p-rep-word-20261010/summary.json`: scoped_original[0].own_body_verdict=not_checked
+- `p-rep-word-20261010/wk-stages.json`: compiler.loop-counts.so=fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[7],"Inspection listed 823 regular files and read 109 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[8],Extraction limitations (current raw availability is recorded in the inventory):
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[9],"- p-rep-word-20261010/compiler-source/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- p-rep-word-20261010/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[10],"CSV extracts: [p-rep-word-20261010.tar.gz.001.csv](p-rep-word-20261010.tar.gz.001.csv), [p-rep-word-20261010.tar.gz.002.csv](p-rep-word-20261010.tar.gz.002.csv), [p-rep-word-20261010.tar.gz.003.csv](p-rep-word-20261010.tar.gz.003.csv)."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[11],"Published [experiment analysis](../../../experiments/p-asm-files/BATCH.md) and [experiment CSV](../../../experiments/p-asm-files/rep-words-20261010.csv) retain the measured scope and earlier failures.
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].path,docs/history/data/p-xadd32-kop-kvm-20261009.tar.gz.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].paragraphs_total,6
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].unique_paragraphs.length,6
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].unique_paragraphs[0],# XADD32 descriptor guest control — 2026-10-09
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].unique_paragraphs[1],Saved run: `results/p-xadd32-kop-kvm-20261009.tar.gz`. This review ran no compiler or guest. The recorded differential runs native Linux and eBPF separately; saved admission uses the canonical stock image/BTF.
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].unique_paragraphs[2],"| Rule / control | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Descriptor-mode LOCK XADD32/64 without IR alignment facts; preserve requested clobbers | Whole-image attribution belongs to WK; saved control stock-loads | 1,024 paired cases, zero differences; old words, wrapping sums and neighboring fields match. |
+| Deliberately misaligned 32/64-bit words | Both rejected | `write_closure_driver` fails admission with `-EACCES`; these are rejection controls, not successful execution. |"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].unique_paragraphs[3],"The [CSV extract](p-xadd32-kop-kvm-20261009.tar.gz.001.csv) shows guest observations, stock-load verdicts, summaries and misalignment failures. LOCK accesses include forms with and without compiler memory clobbers; descriptor mode omits IR alignment facts for both widths. The saved `late_memory` and `following_alignment` options are false. This sequential comparison does not prove interruption or concurrency behavior, whole-kernel boot or universal equivalence."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].unique_paragraphs[4],"Explicit invocations and tool identities are only those preserved in the extract; missing evidence remains missing. Success tokens and artifact/ELF classifications retain their original scope. Streamed log repetitions retain occurrence counts and first/last source coordinates, without repetition ordering. CSV observations are unchanged by condensation; prior reader revisions remain in Git history. No canonical images, IR/BTF or objects were copied.
+## Retention"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].unique_paragraphs[5],"Raw removed after this analysis and its CSV were pushed (commit `fef6511e`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].path,docs/history/data/proto-bpf-loop-paired-odd-placement-20261010.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].paragraphs_total,15
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].unique_paragraphs.length,6
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].unique_paragraphs[0],# proto-bpf-loop-paired-odd-placement-20261010
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].unique_paragraphs[1],Recorded 2026-10-10 from `results/proto-bpf-loop-paired-odd-placement-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].unique_paragraphs[2],"This completed KVM fixture compares an odd initial visit with an odd final visit around a two-visit countdown loop, using captured wide counts and guarded bounds 31/32/33. All recorded loads admit and the admitted native/BPF outputs match the independent bounded oracle. Moving the odd visit first raises processed verifier work in these compiled forms; emitted branch, register and address details also change, so this does not isolate a single pruning cause. The CSV preserves parameters, stock statistics, code/stack observations and oracle scope. It supplies no Linux work cap, full-image gain or general transformation proof."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].unique_paragraphs[3],"- `proto-bpf-loop-paired-odd-placement-20261010/parameters.json.gz`: count_widths[0]=64
+- `proto-bpf-loop-paired-odd-placement-20261010/parameters.json.gz`: count_widths[1]=64
+- `proto-bpf-loop-paired-odd-placement-20261010/parameters.json.gz`: count_widths[2]=64
+- `proto-bpf-loop-paired-odd-placement-20261010/results.json.gz`: verification.f31_guard_inline.statistics[0].total_states=17185
+- `proto-bpf-loop-paired-odd-placement-20261010/results.json.gz`: verification.f32_guard_inline.statistics[0].total_states=20675
+- `proto-bpf-loop-paired-odd-placement-20261010/results.json.gz`: verification.f33_guard_inline.statistics[0].total_states=20675"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].unique_paragraphs[4],"Inspection listed 211 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].unique_paragraphs[5],"CSV extracts: [proto-bpf-loop-paired-odd-placement-20261010.001.csv](proto-bpf-loop-paired-odd-placement-20261010.001.csv).
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].path,docs/history/data/px3-cmpxchg-readonly-mismatch-20261010-01.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].paragraphs_total,16
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].unique_paragraphs.length,8
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].unique_paragraphs[0],# px3-cmpxchg-readonly-mismatch-20261010-01
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].unique_paragraphs[1],Recorded 2026-10-10 from `results/px3-cmpxchg-readonly-mismatch-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].unique_paragraphs[2],"This native KVM control compares 8-byte and aligned 16-byte compare/exchange on writable and read-only aliases of live mapped storage, with matching and mismatching expected words, in task and actual hard-timer contexts. Ordinary reads work through the read-only alias, but both matching and mismatching exchanges fault there and recover through the exception path. Writable mismatch controls return old memory words; faulted comparisons preserve the input expected words. Memory contents alone therefore do not identify a normal comparison failure. The CSV retains alias/memory/register words, recovered fault/error fields, context, guards and timings. The guest reports no expected-outcome failures. This supplies no BPF admission, concurrent atomicity or general user-copy/exception proof; timings include wrapper and fault recovery."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].unique_paragraphs[3],Recorded command/input/tool observations:
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].unique_paragraphs[4],"- `px3-cmpxchg-readonly-mismatch-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+- `px3-cmpxchg-readonly-mismatch-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].unique_paragraphs[5],"- `px3-cmpxchg-readonly-mismatch-20261010-01/probe-disassembly.log.gz`: /workspaces/repository/results/px3-cmpxchg-readonly-mismatch-20261010-01/build-6rb9fvu3/module/probe.o:     file format elf64-x86-64
+- `px3-cmpxchg-readonly-mismatch-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
+- `px3-cmpxchg-readonly-mismatch-20261010-01/guest-logs.tar.gz:kernel.log`: [    3.344942] PX3_CXRO_CASE context=1 width=16 mode=3 trial=31 readonly=1 alignment=0 task_cpu=1 task_pc=1 cpu=1 pc=65537 hard=65536 irq_disabled=1 pf_disabled=0 cpu_after=1 pc_after=65537 hard_after=65536 irq_after=1 pf_after=0 read_lo=7277816997830721567 read_hi=7349874591868649503 old_lo=7277816997830721567 old_hi=7349874591868649503 input_lo=7277816997830721566 input_hi=7349874591868649502 output_lo=7277816997830721566 output_hi=7349874591868649502 new_lo=8430738502437568543 new_hi=8502796096475496479 memory_lo=7277816997830721567 memory_hi=7349874591868649503 alias_lo=7277816997830721567 alias_hi=7349874591868649503 fault=1 su
+- `px3-cmpxchg-readonly-mismatch-20261010-01/guest-logs.tar.gz:kernel.log`: [    3.344948] PX3_CXRO_RESULT cases=512 interrupts=256 faults=256 exchanges=128 mismatches=128 failures=0
+- `px3-cmpxchg-readonly-mismatch-20261010-01/guest-logs.tar.gz:kernel.log`: [    3.404068] busybox (76) used greatest stack depth: 13800 bytes left"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].unique_paragraphs[6],"Inspection listed 13 regular files and read 9 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].unique_paragraphs[7],"CSV extracts: [px3-cmpxchg-readonly-mismatch-20261010-01.001.csv](px3-cmpxchg-readonly-mismatch-20261010-01.001.csv), [px3-cmpxchg-readonly-mismatch-20261010-01.002.csv](px3-cmpxchg-readonly-mismatch-20261010-01.002.csv), [px3-cmpxchg-readonly-mismatch-20261010-01.003.csv](px3-cmpxchg-readonly-mismatch-20261010-01.003.csv).
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].path,docs/history/data/px3-cmpxchg16b-alignment-faults-20261010-01.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].paragraphs_total,17
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs.length,7
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs[0],# px3-cmpxchg16b-alignment-faults-20261010-01
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs[1],Recorded 2026-10-10 from `results/px3-cmpxchg16b-alignment-faults-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs[2],"This native KVM control compares locked 16-byte exchanges in task and actual hard-timer contexts on live, writable aligned/misaligned buffers. Its printk buffer overwrote the setup and task-context aligned-match records before dmesg was saved; the remaining records support only their named cases, while the aggregate result reports completed work. Missing cases were not reconstructed. Aligned mismatches return old memory words; misaligned faults retain input expected-register words even on mismatches. Fault-path success is assigned by exception fixup, not observed architectural ZF. This supplies no BPF admission, concurrent atomicity or general exception proof."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs[3],"- `px3-cmpxchg16b-alignment-faults-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs[4],"- `px3-cmpxchg16b-alignment-faults-20261010-01/guest-logs.tar.gz:kernel.log`: [    3.930630] PX3_CX16_RESULT cases=512 interrupts=256 faults=256 exchanges=128 mismatches=128 failures=0
+- `px3-cmpxchg16b-alignment-faults-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
+- `px3-cmpxchg16b-alignment-faults-20261010-01/guest-logs.tar.gz:kernel.log`: [    3.665369] PX3_CX16_CASE context=0 mode=1 trial=0 offset=16 alignment=0 task_cpu=1 task_pc=1 cpu=1 pc=1 hard=0 irq_disabled=0 pf_disabled=0 cpu_after=1 pc_after=1 hard_after=0 irq_after=0 pf_after=0 old_lo=7277816997830721536 old_hi=7349874591868649472 input_lo=7277816997830721537 input_hi=7349874591868649473 output_lo=7277816997830721536 output_hi=7349874591868649472 new_lo=8430738502437568512 new_hi=8502796096475496448 memory_lo=7277816997830721536 memory_hi=7349874591868649472 fault=0 success=0 guards=0 elapsed_ns=40 wait_ns=0 context_errors=0 timeout=0
+- `px3-cmpxchg16b-alignment-faults-20261010-01/guest-logs.tar.gz:kernel.log`: [    3.930626] PX3_CX16_CASE context=1 mode=3 trial=63 offset=24 alignment=8 task_cpu=1 task_pc=1 cpu=1 pc=65537 hard=65536 irq_disabled=1 pf_disabled=0 cpu_after=1 pc_after=65537 hard_after=65536 irq_after=1 pf_after=0 old_lo=7277816997830721599 old_hi=7349874591868649535 input_lo=7277816997830721598 input_hi=7349874591868649534 output_lo=7277816997830721598 output_hi=7349874591868649534 new_lo=8430738502437568575 new_hi=8502796096475496511 memory_lo=7277816997830721599 memory_hi=7349874591868649535 fault=1 success=0 guards=0 elapsed_ns=4270 wait_ns=531540 context_errors=0 timeout=0
+- `px3-cmpxchg16b-alignment-faults-20261010-01/guest-logs.tar.gz:kernel.log`: [    3.947513] busybox (75) used greatest stack depth: 13800 bytes left"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs[5],"CSV extracts: [px3-cmpxchg16b-alignment-faults-20261010-01.001.csv](px3-cmpxchg16b-alignment-faults-20261010-01.001.csv), [px3-cmpxchg16b-alignment-faults-20261010-01.002.csv](px3-cmpxchg16b-alignment-faults-20261010-01.002.csv)."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs[6],"Published [experiment analysis](../../../experiments/proto/cmpxchg16b-alignment-faults/README.md) and [experiment CSV](../../../experiments/proto/cmpxchg16b-alignment-faults/measurements.csv) retain the measured scope and earlier failures.
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].path,docs/history/data/px3-cmpxchg16b-alignment-faults-20261010-02.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].paragraphs_total,7
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].unique_paragraphs.length,6
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].unique_paragraphs[0],# px3-cmpxchg16b-alignment-faults-20261010-02
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].unique_paragraphs[1],Reviewed 2026-10-10. Raw: `results/px3-cmpxchg16b-alignment-faults-20261010-02/`. Storage and availability are in the [index](INDEX.md).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].unique_paragraphs[2],"This native four-vCPU KVM control executes locked 16-byte compare/exchange on aligned and misaligned kernel buffers, with matching and mismatching comparison values, in task and actual hard-timer contexts. It records compare operands, returned register values, memory contents, faults, guard bytes and context state. The saved guest exits zero and its result marker reports no expected-outcome failures. No BPF compiler, admission or compiled component execution is demonstrated."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].unique_paragraphs[3],"The [supplemental CSV](px3-cmpxchg16b-alignment-faults-20261010-02.diagnostics.csv) preserves the complete retained kernel member's setup, cases and result fields with source lines, plus the archive error and guest exit. Structured cases are unique by context/mode/trial; their fault and exchange totals reproduce the result marker. The aligned controls distinguish comparison failure from successful replacement; misaligned controls report recoverable instruction faults even when the comparison value mismatches. Buffers and code remain allocated, so this supplies no user-copy, replacement or general memory-lifetime proof. Instruction timing includes the measured wrapper/recovery path; hard-timer waiting also includes the requested delay."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].unique_paragraphs[4],"The nested tar stream supplies complete declared CPU and kernel log members, then fails with `ReadError: unexpected end of data`. The first whole-run reader discarded these already-readable observations when enumeration failed; its original [error extract](px3-cmpxchg16b-alignment-faults-20261010-02.001.csv) remains intact. This targeted read recovers selected structured observations without asserting full archive integrity or reconstructing missing bytes. The compressed console also retains an interleaved shutdown notice; its causal role is unestablished here. Raw remains held pending complete archive review/recovery. No guest was rerun and no raw member was installed on disk."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].unique_paragraphs[5],"Later publication reviewed: the owner retained the corrupt original archive, removed only its exact shutdown insertion from the serial parsing view, and published a separate recovered archive. This review read that archive through its full gzip checksum and tar enumeration. The CPU member and every structured workload line agree with the readable original; the complete kernel member differs in trailing non-workload text. The [recovery CSV](px3-cmpxchg16b-alignment-faults-20261010-02.recovery.csv) retains the original CRC failure, owner recovery metadata and these comparisons. The earlier integrity limit is now resolved for the published key data; young raw remains retained under the age rule. No guest was rerun."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].path,docs/history/data/sc-cpu-read-effects-20261010.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].paragraphs_total,16
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].unique_paragraphs.length,7
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].unique_paragraphs[0],# sc-cpu-read-effects-20261010
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].unique_paragraphs[1],Recorded 2026-10-10 from `results/sc-cpu-read-effects-20261010`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].unique_paragraphs[2],"This host-only paired C++ source-effect query reads canonical IR/BTF in place for setup_arch, scheduler/switch paths, clock readers/watchdog/setup and folio_mark_dirty. Its controls check CPU-instruction memory footprints and per-CPU operands while refusing changed/indexed forms; existing callback discovery/lowering controls also pass. The first baseline build failed because orchestration rewrote an LLVM include path; corrected paired outputs and the original failure remain in the CSV. No discover(), full image compiler batch, stock verifier run or KVM execution is claimed, so these source-effect results establish no admission gain."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].unique_paragraphs[3],- `sc-cpu-read-effects-20261010/compiler.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].unique_paragraphs[4],"- `sc-cpu-read-effects-20261010/probe-build-before-first.log`: /workspaces/repository/results/sc-cpu-read-effects-20261010/baseline-control.h:5:10: fatal error: '/workspaces/repository/tools/componentizer/indirect_calls/llvm/MC/MCSectionELF.h' file not found
+- `sc-cpu-read-effects-20261010/probe-build-before-first.log`: In file included from /workspaces/repository/results/sc-cpu-read-effects-20261010/baseline-pass.cpp:6:
+- `sc-cpu-read-effects-20261010/probe-build-before-first.log`: 1 error generated.
+- `sc-cpu-read-effects-20261010/controls.log`: MC callback memory effects: scalar and bit-string footprints, per-CPU operands, changed/indexed refusals and existing controls pass
+- `sc-cpu-read-effects-20261010/plugin-build.log`: In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].unique_paragraphs[5],"Inspection listed 27 regular files and read 16 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].unique_paragraphs[6],"CSV extracts: [sc-cpu-read-effects-20261010.001.csv](sc-cpu-read-effects-20261010.001.csv).
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].path,docs/history/data/sc-cpu-read-effects-20261010.tar.gz.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].paragraphs_total,18
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs.length,8
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs[0],# sc-cpu-read-effects-20261010.tar.gz
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs[1],Recorded 2026-10-10 from `results/sc-cpu-read-effects-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs[2],"This completed host source-effect archive preserves paired canonical queries for CPU register reads and descriptor-table loads. The C++ rule removes false memory-writer summaries from control-register reads while retaining descriptor source reads, CPU table-address publication obligations, adjacent writes and unresolved changed-address forms. Other assembly/call observations remain unchanged. WK admission and a KVM differential remain pending; no callback target set is closed. The published [analysis](../../../experiments/sc-static-calls/cpu-read-effects.md) and [CSV](../../../experiments/sc-static-calls/cpu-read-effects-20261010.csv) name the explicit key-table fields and agree with archived key.csv. That resolves the earlier heading-recognition hold; positional observations and the failed initial include-path build remain intact."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs[3],"- `sc-cpu-read-effects-20261010/probe-build-before-first.log`: /workspaces/repository/results/sc-cpu-read-effects-20261010/baseline-control.h:5:10: fatal error: '/workspaces/repository/tools/componentizer/indirect_calls/llvm/MC/MCSectionELF.h' file not found
+- `sc-cpu-read-effects-20261010/controls.log`: MC callback memory effects: scalar and bit-string footprints, per-CPU operands, changed/indexed refusals and existing controls pass
+- `sc-cpu-read-effects-20261010/plugin-build.log`: In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:
+- `sc-cpu-read-effects-20261010/probe-build-before-first.log`: In file included from /workspaces/repository/results/sc-cpu-read-effects-20261010/baseline-pass.cpp:6:
+- `sc-cpu-read-effects-20261010/probe-build-before-first.log`: 1 error generated."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs[4],"Inspection listed 36 regular files and read 20 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs[5],Earlier reader classification (resolved by the named experiment CSV):
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs[6],"- sc-cpu-read-effects-20261010/key.csv: no unambiguous named header; cells retained by position, column meanings need review"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs[7],"CSV extracts: [sc-cpu-read-effects-20261010.tar.gz.001.csv](sc-cpu-read-effects-20261010.tar.gz.001.csv).
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].path,docs/history/data/v-integer-observations-20261010.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].paragraphs_total,13
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs.length,5
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[0],# v-integer-observations-20261010
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[1],Recorded 2026-10-10 from `results/v-integer-observations-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[2],This growing run currently captures baseline address/numeric-observation headers and baseline/candidate build commands. The adjacent CSV records preparation and stored input facts; no stock-verifier or KVM execution outcome was present at inspection. Raw remains held for review of subsequent compiler and guest output before retirement.
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[3],"Inspection listed 6 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[4],"CSV extracts: [v-integer-observations-20261010.001.csv](v-integer-observations-20261010.001.csv).
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[17].path,docs/history/data/v-record-array-20261010.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[17].paragraphs_total,14
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[17].unique_paragraphs.length,6
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[17].unique_paragraphs[0],# v-record-array-20261010
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[17].unique_paragraphs[1],Recorded 2026-10-10 from `results/v-record-array-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[17].unique_paragraphs[2],"The captured results currently cover host controls for bounded private record-array indexing: positive/excluded function accounting, repeated-pass behavior, unchanged native IR and bounded native/host comparisons. These are host diagnostics only; no stock-verifier or KVM execution result was present at this inspection. This growing run remains retained for review of subsequent outputs before raw retirement."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[17].unique_paragraphs[3],"Inspection listed 19 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[17].unique_paragraphs[4],CSV extracts: [v-record-array-20261010.001.csv](v-record-array-20261010.001.csv).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[17].unique_paragraphs[5],"The later [completed archive record](v-record-array-20261010.tar.gz.md) analyzes the subsequently published compiler/guest observations. This initial preparation snapshot supplies no such execution evidence.
+"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[18].path,docs/history/data/v-record-array-20261010.tar.gz.md
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[18].paragraphs_total,19
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[18].unique_paragraphs.length,9
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[18].unique_paragraphs[0],# v-record-array-20261010.tar.gz
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[18].unique_paragraphs[1],Recorded 2026-10-10 from `results/v-record-array-20261010.tar.gz`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[18].unique_paragraphs[2],"This completed archive follows the earlier host-only preparation record. Scoped stock KVM loads repair the two canonical record-array readers mpc_ioapic_id and mpc_ioapic_addr, whose old objects reproduce negative-offset rejections. Their diagnostic entries were never executed. Separate native/eBPF KVM fixture pairs match the record fields/state through independently safe compiled exports. Host controls preserve excluded pointer/store/partial/dynamic cases, repeat behavior and unchanged native lowering. Earlier wrong prepared-function selections and a loaded fixture with zero BPF executions remain visible; only the corrected emitted-name run supplies the differential observations. Full WK attribution remains pending."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[18].unique_paragraphs[3],From [experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.md](../../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.md):
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[18].unique_paragraphs[4],"> CSV. Raw `results/v-record-array-20261010/`, retained as `results/v-record-array-20261010.tar.gz`: `stock/` has both readers' before/after logs, `generic-final/` the separate guest comparison, and `derived/` the scoped inputs, executed artifacts and frozen compilers. Canonical IR/BTF/images were read in place. Only these two Linux readers were loaded, and their diagnostic entries were never executed; WK alone measures the whole image."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[18].unique_paragraphs[5],"- `v-record-array-20261010/generic-run.log`: RuntimeError: bpf KVM did not complete; see raw serial
+- `v-record-array-20261010/wk-selected-rows.json`: [0].own_body_verdict=rejected
+- `v-record-array-20261010/baseline-2185-types.log`: {""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+- `v-record-array-20261010/baseline-2186-types.log`: {""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+- `v-record-array-20261010/candidate-2185-types.log`: {""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+- `v-record-array-20261010/wk-selected-rows.json`: [6].admitted=false
+- `v-record-array-20261010/wk-selected-rows.json`: [7].own_body_verdict=rejected
+- `v-record-array-20261010/wk-selected-rows.json`: [7].admitted=false"
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[18].unique_paragraphs[6],"Inspection listed 257 regular files and read 107 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[18].unique_paragraphs[7],CSV extracts: [v-record-array-20261010.tar.gz.001.csv](v-record-array-20261010.tar.gz.001.csv).
+lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[18].unique_paragraphs[8],"Published [experiment analysis](../../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.md) and [experiment CSV](../../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.csv) retain the measured scope and earlier failures.
+"
+lessons-cpu-and-write-permission-review-20261010/delta-commit-bodies.txt.gz,83,observation,text,docs: checkpoint countdown contracts and stage verdict origins
+lessons-cpu-and-write-permission-review-20261010/delta-commit-bodies.txt.gz,139,observation,text,proto: measure compare-exchange write faults on mismatch
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,summary.source,346111ebd1bcf1ab2672e8061e10661522f135a7
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,summary.base,556ebcd41a028a78e11f2925a925981f1f4deca9
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,44
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,6852
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,3794
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,summary.history_files,12526
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3342
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6139209581
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,67
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,records.length,12558
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,chronology.length,6852
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,44
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],76d8a5f671a7ac0b01460f91f3939f50fd840f1c 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],1b036ada764b33642fb1e6f30b29df9a8763ddd5 2026-10-10 docs(history): audit six further October 2 recovery analyses
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],cf85caef2383ec8d659d9a6088a035de94e7493d 2026-10-10 docs(data): preserve readable compare-exchange cases despite nested archive failure
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],dd86dda0c19cb4616cd0f262117a44c9985ed575 2026-10-10 docs: finish M2 aged-data status update
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],bd33daa629faec296a5b80504258803b4d5434b3 2026-10-10 proto: measure cmpxchg16b alignment fault results
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],bb1350da779042d45886406641775a1550eaff9c 2026-10-10 docs: link named WK diagnostic gains and loss from M2 status
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],51828521936a47c9e35bf7752f12f2cd8e1e5dfc 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],eaf9e338aceaf5d620294627d1a927a5f4b4a9c6 2026-10-10 docs: condense saved XADD32 descriptor guest control
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],8679cedb89baabd2243d41657651a6c90735d594 2026-10-10 docs: separate REP byte extents and native record projection traps
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],7389b82e4109c0b0996ee5e26ec2c7c94e828970 2026-10-10 docs: separate inlining eligibility from unchanged call records
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],572ad81d98378728ac7dc2e415b64ba8c0c3be84 2026-10-10 docs: recover complete saved key-erasure data
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],15d4d44c28373d756519462c297cc4e6d86d2c08 2026-10-10 docs: record retirement of recovered key-erasure raw
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],bdd51915f5977e2b1037512f915a093b5d361dd8 2026-10-10 docs: index all saved key-erasure data pages
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],fef6511ee71bd5a6694c1850c45295dd7c294e3c 2026-10-10 docs: link distinct lifting traps and complete record field trade-offs
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],002049fecd441ee74ec590d1b6ae38fbaf62237e 2026-10-10 docs: record retirement of published XADD32 guest raw
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],095c6066ab983c82bf2b27ee17d129d155694394 2026-10-10 docs: index retired XADD32 guest evidence
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],81a64e0121a00aef9377a6c8ce89de80042922bf 2026-10-10 docs: recover the August origin of stage-only business verdicts
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],0b8daaaff096a84c5054dd5c436377eec747c1fe 2026-10-10 docs: complete generated progress and visit grouping trade-offs
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],ce60364fb55ad7a95703e9f6a8bc7a09e6b4713f 2026-10-10 docs: record M2 key-erasure and XADD32 data retirement
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],71907eab41dcc9c6b8c72a1dc2c394dd0e9c96ac 2026-10-10 docs: complete second fault rebinding and owner trade-offs
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],77875610a2ddcef2c4f0288bc32ad9c82955307f 2026-10-10 docs: checkpoint countdown contracts and stage verdict origins
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],2aeabc7c0bb7d56341201782e0e41e81c95616f3 2026-10-10 docs(data): link completed measurements and validate compare-exchange archive recovery
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],c46646cbea22c8abfa2f7c70beb5177c09c675fe 2026-10-10 docs: recover complete saved byte-FIFO data
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],2bf17d7f8b80bb3d4dfd0ac2624cb59137724ea1 2026-10-10 docs: record retirement of recovered byte-FIFO raw
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],d600b2b1c309352fcc081e2e31b696032e849bdc 2026-10-10 docs: complete instruction alignment and overwritten guest log lessons
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],524c10cc9c615b6778f2dca230c9a40962b658cf 2026-10-10 docs(data): record next paired-loop and read-only compare-exchange runs
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],60b3619e108f4a086554dce9c80a4c6cca6e9d3e 2026-10-10 proto: measure odd visit placement around paired branch walks
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],252bec4f374a5c71d8d28067f9996cb5d234a642 2026-10-10 docs: recover complete saved inline-source data
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],fb4fb4a70e605a7542b904c3b4f7a35346a1cdd4 2026-10-10 docs: index all recovered byte-FIFO data pages
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],2e470343991d2ed9519135f9706671ea8bdea571 2026-10-10 docs: record retirement of recovered inline-source raw
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],1a406654f21a81fec96b41725a4e2cd7d9e0926e 2026-10-10 docs(data): record current scopes and oldest-first archive retirements
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],e9143de22d96e57e0747b39eb46532a73345c1bd 2026-10-10 docs: index all recovered inline-source data pages
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],1dc0f48360f070885455e7f37774fb739d0b451a 2026-10-10 componentizer: distinguish CPU reads from callback-storage writes
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],76d0e79d7ca09b4a43f5dc8def77cf995f6d74d3 2026-10-10 docs(data): record CPU-read archive and next integer-observation snapshot
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],ee865e2c1fbd2b87c675b2d8a0a26c53cb0b1c67 2026-10-10 proto: measure compare-exchange write faults on mismatch
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],5090b59d06773e31e115dc64c7a531b035ce80f4 2026-10-10 docs(data): name published CPU-read outcomes and retain growing integer-observation raw
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],daefb4d8196cab3b2d3e6ea7d1bfc70b9aef9158 2026-10-10 docs: publish machine extent and record field review evidence
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],a8054b9d4fa035437e4ec85be5aacf30b2c1f458 2026-10-10 docs: advance manual lessons index and lane review boundary
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],a9fc26e115cc8974abd62aec1be3d647c305b45d 2026-10-10 docs: distinguish callx operand decoding from substituted calls
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],4248f986182822db8c562d4a49d355a59127c0fa 2026-10-10 docs: recover saved call and merge layout records
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],632ecca8a96829af006d1311127ade9eca91b688 2026-10-10 docs: retain the exact cross-version LLVM PHI fixture and limits
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],15d55f91735aaceca06b8bf799a5df9e0f208e49 2026-10-10 docs(data): record next MC preparation and reconcile archived CPU-read raw
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],a49a84d8b822a8af46ecab0cd34f592061a25d43 2026-10-10 docs: retire published call and merge layout raw
+lessons-cpu-and-write-permission-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],346111ebd1bcf1ab2672e8061e10661522f135a7 2026-10-10 docs: index all recovered call and merge data pages
+lessons-cpu-and-write-permission-review-20261010:artifact-counts,0,json,regular_files,3
+lessons-cpu-and-write-permission-review-20261010:artifact-counts,0,json,member_bytes,765254
+lessons-cpu-and-write-permission-review-20261010:artifact-counts,0,json,extensions..gz,3
