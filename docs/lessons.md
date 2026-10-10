@@ -391,7 +391,6 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 - [Copying matching fields did not preserve their state meaning](lessons/state-layout-versus-meaning.md) — Equal-layout counter reversal passed copying and loading but failed the FIFO invariant.
 - [A migration parser silently omitted the object's pointer member](lessons/migration-parser-omitted-members.md) — Recognizing some fields cannot establish a complete migration layout; unsupported members must remain visible.
 - [Rollback from a stale snapshot lost completed work](lessons/switching-rollback-state.md) — Abort must preserve post-drain state and new arrivals.
-- [The rollback witness completed an old call but could not start a new one](lessons/rollback-witness-without-fresh-acquisition.md) — A reopened gate still had a phase guard blocking fresh calls; a pre-acquired completion witness missed it.
 - [Clearing drain state suppressed the final reader’s wakeup](lessons/gate-abort-final-wakeup.md) — An aborted drain retained a sleeping waiter after its admission flag cleared.
 - [Unregistering callbacks did not retire every code reference](lessons/effect-ledger-retirement.md) — Queued, executing and rearming effects needed separate holders and inverses.
 - [Opaque pointers hid incompatible source layouts](lessons/stale-pointee-layouts.md) — Equal entry ABIs and equal record sizes did not make linked callers compatible.
