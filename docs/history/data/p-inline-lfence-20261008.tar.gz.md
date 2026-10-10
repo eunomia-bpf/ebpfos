@@ -20,4 +20,4 @@ This maintenance ran no compiler, verifier, guest, image round or fixture and co
 
 ## Retention
 
-The old extract truncation and table-schema holds are resolved. No current executable consumer was found. Raw remains until analysis and every linked CSV are pushed/indexed; retirement checks actual age and open readers.
+Raw removed after this analysis and every linked CSV were pushed (commit `5036beb0`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
