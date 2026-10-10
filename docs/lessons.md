@@ -262,6 +262,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Reader failure after writer commit could invite a duplicate append](lessons/committed-writer-reader-recovery.md) — When one provider has committed an append, returning an ordinary retryable failure or replaying that writer can duplicate completed work.
 - [Separate route updates exposed a mixed provider graph](lessons/graph-publication-atomicity.md) — Local compatibility of two replacements does not preserve a coupled Linux object if a caller can observe one new role and one old role during publication.
 - [Failed quiesce left a partially acquired gate closed](lessons/failed-quiesce-partial-gates.md) — Cleanup had to account for acquisitions made before a callback failed.
+- [Cleaning a partially admitted package did not make its program grant reusable](lessons/partial-admission-one-shot-retry.md) — Partial cleanup and one-shot program reuse are separate lifetime questions.
 - [Resume failed after publication had committed](lessons/publication-success-resume-failure.md) — Report the reopening error while preserving the actual new epoch and live resources.
 - [Matching roles did not identify the publisher owning live FDs](lessons/role-identity-not-publisher-ownership.md) — A role number or equal program bytes identifies what can be called, not who holds the live resources.
 - [Enabling interrupts exposed inherited timer state](lessons/inherited-interrupt-handoff.md) — A new root can publish successfully while its interrupt handlers and inherited hardware state are not ready.
@@ -281,6 +282,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Native entries and argument slots solved the wrong ABI](lessons/native-caller-bridges.md) — Native marshalling machinery did not establish compiled component callers.
 - [Publication selected the root instead of the implementation](lessons/program-root-versus-typed-export.md) — Successful load and interface checks did not prove the runtime called its typed export.
 - [Tracing and ops-table hooks were not a general replacement runtime](lessons/substitution-hooks.md) — ftrace, fentry, freplace and struct_ops had distinct context and lifetime limits.
+- [jit_subprogs did not link separately verified programs into one kernel image](lessons/jit-subprograms-versus-whole-image-linking.md) — Within-load JIT relocation is not a generic cross-load component linker.
 - [Redirecting methods did not transfer a live object](lessons/live-object-ownership.md) — Bounded live-file results and hook demos needed honest ownership limits.
 - [Absent file-operation bindings changed poll readiness and skipped release](lessons/missing-binding-lifecycle.md) — Read/write coverage cannot substitute for poll and final release.
 - [Per-call staging changed shared-object semantics](lessons/copy-in-staging.md) — Copy-in and delayed writeback obscured aliasing, partial effects and concurrent visibility.
@@ -493,6 +495,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Path filtering counted foreign architecture and GPU assembly as x86](lessons/assembly-inventory-architecture-scope.md) — Architecture scope must follow actual paths and configured source selection.
 - [Interrupted or interleaved serial output changed verdict accounting](lessons/guest-output-attribution.md) — Missing records and printk fragments were not compiler rejections.
 - [Quoted guest initialization suppressed the requested setup](lessons/guest-setup-heredoc.md) — Host setup commands remained unexpanded in the guest script.
+- [Startup invoked cat before BusyBox installed its applet links](lessons/guest-applet-installation-order.md) — Minimal guest tools must exist at the startup stage that uses them.
 - [A runtime query used the admission descriptor](lessons/diagnostic-file-descriptor-role.md) — A valid fd did not support the control device’s counter operation.
 - [Verifier log endpoints](lessons/verifier-log-endpoints.md) — A final printed store is not a proved missing exit or an identified denial branch.
 - [Queued guest deadlines](lessons/queued-guest-deadlines.md) — Start the VM execution budget after resource waiting; retain child cleanup.
