@@ -1,0 +1,41 @@
+# BEXTR clips extraction instead of wrapping its start, and clears carry
+
+The native [start/length prototype](../../experiments/proto/bextr-start-length-domain/README.md)
+compares BEXTR with actual SHRX→BZHI at 32/64 bits. Each of two real
+four-vCPU KVM guests completes 896 pairs, including 448 hard timers.
+The README analyzes `results/px3-bextr-start-length-domain-20261010-01/`
+and `results/px3-bextr-start-length-domain-20261010-02/`; its adjacent
+[CSV](../../experiments/proto/bextr-start-length-domain/measurements.csv)
+retains both runs. Initial case records lose suffixes; the corrected final
+records retain all register, flag, context, error and timing fields.
+
+BEXTR takes the start from control bits 7:0 and length from bits 15:8.
+All 384 at/above-width starts return zero through BEXTR; the expanded
+sequence returns a nonzero value in 144 because SHRX wraps the start.
+All 256 valid-start cases whose length exceeds the remaining source bits
+extract only the available bits and agree in value with the expansion.
+All 192 zero-length controls return zero, including invalid starts.
+The 448 matched pairs with different upper control bits retain identical
+results and each control's defined flags.
+
+Across each run, 144 values and 432 common defined flag sets differ;
+288 pairs have equal values but different flags. With an all-ones 32-bit
+source, `(start,length)=(32,1)` gives BEXTR zero versus expanded one.
+`(0,32)` returns all ones in both but BEXTR clears CF while BZHI sets it.
+BEXTR clears CF/OF and derives ZF from its result. Its AF/SF/PF are
+undefined and supply no compiler fact. BZHI also defines SF, which the
+audit checks separately and excludes from their common comparison.
+
+The final run passes all native and independent register/defined-flag
+checks, context and timeout checks, and all 1,794 split-record/CSV matches.
+All 896 narrow destination writes zero-extend. The guest reports AMD EPYC
+7R12 with BMI1/BMI2; no compiled replacement or BPF admission was exercised.
+
+The [BEXTR instruction contract](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2a-manual.pdf#page=182)
+specifies byte-sized controls and extraction from a zero-extended source.
+A faithful compiler must retain that control interpretation, the invalid-start
+zero result, clipping, the full 32-bit write footprint and cleared CF/OF.
+The two-instruction expansion needs additional semantics even where values
+agree. These are requirements for future lowering, not an observed compiler
+defect. Memory and aliased operands, other processors and compiled replacements
+remain unmeasured; elapsed timings are not instruction-cycle measurements.
