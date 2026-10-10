@@ -4,9 +4,9 @@ Removing an object's virtual mapping and removing an address-keyed wait
 registration are separate operations. A queued old waiter can survive unmap,
 then consume a new object's wake after that address is reused.
 
-## Evidence and cause
+## What happened
 
-The native KVM [unmapped-waiter prototype](../../experiments/proto/futex-unmapped-waiter/README.md)
+In [48b5b01e](https://github.com/eunomia-bpf/ebpfos/commit/48b5b01e), the native KVM [unmapped-waiter prototype](../../experiments/proto/futex-unmapped-waiter/README.md)
 on 2026-10-10 ran 32 cases with 96 old/new/reference threads. Raw evidence:
 `results/px1-futex-unmapped-waiter-20261010a/console.log.gz`; all case fields and
 timings are checked in that directory's `analysis.json`.
@@ -26,6 +26,8 @@ drain-before-reuse controls delivered the new object's first wake to its new
 waiter. All threads joined without errors/timeouts and final wakes found no
 remaining registrations. Draining before reuse measured 52.38–97.53 us for
 wake/join, excluding prior held time; this is not a general retirement bound.
+
+## Root cause
 
 In [futex/core.c](../../kernel/kernel/futex/core.c), `get_futex_key` uses the
 address space and virtual word address for private keys, without looking up
@@ -48,7 +50,7 @@ as in the [late-waker prototype](px1-futex-address-reuse.md), but cannot rescue
 a task that stays asleep after its notification went to another registration.
 Unmapping alone is not a wait-effect inverse.
 
-## Rule location and limits
+## Decision and rule location
 
 [Design Safety](../design.md) owns quiescence, effect rebinding and state
 preservation. This adds a measured queued-registration lifetime fact, not a
@@ -61,3 +63,11 @@ Four exact printk notices split three serial records. Analysis reconstructs
 only its parsing view and records every removed notice, including shutdown
 messages; compressed raw remains unchanged. Timing includes guest clocks and
 scheduling, and every outlier is retained.
+
+## Notice it early
+
+Check for an already queued waiter separately from a live mapping or a captured late waker. Observe the recipient of the first bounded wake after reuse, retain the old caller until it joins, and account for which registration consumed the notification.
+
+## Related lessons
+
+[Late old waker](px1-futex-address-reuse.md), [word versus registration](futex-word-copy-registration.md), [restart address](px1-futex-restart-address-deadline.md), [effect retirement](effect-ledger-retirement.md), [wait rebind wakeup gap](px1-wait-rebind-wakeup-gap.md).
