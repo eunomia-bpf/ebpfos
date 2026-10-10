@@ -1894,8 +1894,8 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-gs-clobber-kvm-20261009.tar.gz | 81,920 | 2026-10-09 | P: p-gs-clobber-kvm-20261009 |  |  | retained archive |
 | p-incdec-kop-20261009.tar.gz | 2,887,680 | 2026-10-09 | P: p-incdec-kop-20261009 |  |  | retained archive |
 | p-incdec-kop-kvm-20261009.tar.gz | 106,496 | 2026-10-09 | P: p-incdec-kop-kvm-20261009 |  |  | retained archive |
-| p-indexed-gs-20261009.tar.gz | 2,494,464 | 2026-10-09 | P: p-indexed-gs-20261009 |  |  | retained archive |
-| p-indexed-gs-kvm-20261009.tar.gz | 81,920 | 2026-10-09 | P: p-indexed-gs-kvm-20261009 |  |  | retained archive |
+| p-indexed-gs-20261009.tar.gz | 2,494,464 | 2026-10-09 | P: p-indexed-gs-20261009 | [analysis](p-indexed-gs-20261009.tar.gz.md) | [CSV](p-indexed-gs-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-indexed-gs-kvm-20261009.tar.gz | 81,920 | 2026-10-09 | P: p-indexed-gs-kvm-20261009 | [analysis](p-indexed-gs-kvm-20261009.tar.gz.md) | [CSV](p-indexed-gs-kvm-20261009.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-late-arithmetic-kvm-20261009.tar.gz | 94,208 | 2026-10-09 | P: p-late-arithmetic-kvm-20261009 |  |  | retained archive |
 | p-late-byte-kvm-20261009.tar.gz | 151,552 | 2026-10-09 | P: p-late-byte-kvm-20261009 |  |  | retained archive |
 | p-late-compare-kvm-20261009.tar.gz | 163,840 | 2026-10-09 | P: p-late-compare-kvm-20261009 |  |  | retained archive |

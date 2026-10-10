@@ -1885,8 +1885,8 @@ p-gs-clobber-20261009.tar.gz,4523482,4530176,2026-10-09,name,P,,,retained archiv
 p-gs-clobber-kvm-20261009.tar.gz,81133,81920,2026-10-09,name,P,,,retained archive,,2026-10-09T10:49:01.654471+00:00,0,
 p-incdec-kop-20261009.tar.gz,2886768,2887680,2026-10-09,name,P,,,retained archive,,2026-10-09T12:20:55.785722+00:00,0,
 p-incdec-kop-kvm-20261009.tar.gz,105718,106496,2026-10-09,name,P,,,retained archive,,2026-10-09T12:15:28.173957+00:00,0,
-p-indexed-gs-20261009.tar.gz,2487922,2494464,2026-10-09,name,P,,,retained archive,,2026-10-09T05:10:52.504845+00:00,0,
-p-indexed-gs-kvm-20261009.tar.gz,81617,81920,2026-10-09,name,P,,,retained archive,,2026-10-09T05:10:52.543846+00:00,0,
+p-indexed-gs-20261009.tar.gz,2487922,2494464,2026-10-09,name,P,docs/history/data/p-indexed-gs-20261009.tar.gz.md,docs/history/data/p-indexed-gs-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T05:10:52.504845+00:00,0,2026-10-09T05:10:38+00:00
+p-indexed-gs-kvm-20261009.tar.gz,81617,81920,2026-10-09,name,P,docs/history/data/p-indexed-gs-kvm-20261009.tar.gz.md,docs/history/data/p-indexed-gs-kvm-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T05:10:52.543846+00:00,0,2026-10-09T05:10:38+00:00
 p-late-arithmetic-kvm-20261009.tar.gz,91396,94208,2026-10-09,name,P,,,retained archive,,2026-10-09T07:53:49.081008+00:00,0,
 p-late-byte-kvm-20261009.tar.gz,149088,151552,2026-10-09,name,P,,,retained archive,,2026-10-09T07:57:37.106846+00:00,0,
 p-late-compare-kvm-20261009.tar.gz,161192,163840,2026-10-09,name,P,,,retained archive,,2026-10-09T07:57:37.276850+00:00,0,
