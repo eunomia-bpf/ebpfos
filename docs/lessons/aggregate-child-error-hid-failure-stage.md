@@ -10,6 +10,8 @@ The July 29 [source-task attempt 2 review](https://github.com/eunomia-bpf/ebpfos
 
 The August 2 [mdtest attempt-1 record](https://github.com/eunomia-bpf/ebpfos/blob/08c4f6b4/docs/tmp/2026-08-02-rq2-mdtest-reconsideration-preflight-attempt-1.md) supplies a later compound case: launcher/QEMU returned 255 and the affinity verifier returned 1, but run.json named only vcpu-affinity-verification. Separate raw statuses preserved the root-mount panic; the repair added a combined launcher-and-verifier classification without changing the failed root. Treating the verifier as the sole cause would have hidden the actual earlier boot failure.
 
+The July 31 [mdtest attempt 3](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-31-rq2-mdtest-cold-metadata-preflight-attempt-3.md) establishes a distinct lost-status limit: controller and verifier both confirmed the eight singleton vCPU masks, but the launcher exited before the guest barrier with empty logs and no preserved numeric exit status. The root cannot distinguish QEMU startup from immediate guest-command failure. Raw: results/experiments/mdtest-cold-metadata-rq2-preflight/20260731T002221Z-mdtest-preflight03/. Its cause remains unresolved; later source pinning fixes do not retroactively diagnose this raw failure.
+
 ## Root cause
 
 The parent’s error interface discarded the child exit and specific failed predicate. Both attempt reviews identify this evidence limitation.
