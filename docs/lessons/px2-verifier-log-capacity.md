@@ -19,6 +19,8 @@ WK subsequently executed 512 already prepared originals with the frozen canonica
 
 On 2026-09-20 [120d3fd1](https://github.com/eunomia-bpf/ebpfos/commit/120d3fd1) already identified ENOSPC from a fixed four-megabyte verifier log while loading a 142,473-instruction request. Log capacity is separate from program/state proof budgets. This historical diagnostic supports growing or reducing diagnostic output as needed; it does not justify raising verifier admission budgets or claiming the original Linux request was accepted.
 
+On 2026-09-21 [cdd75815](https://github.com/eunomia-bpf/ebpfos/commit/cdd7581535213823761bf57713342c06424bc99e) repaired a related attribution error in the old JIT compiler loader. It first loaded without a log and retried a failure with logging; the second syscall could replace the original `errno`. The patch saved `silent_load_errno` and `diagnostic_load_errno` separately, reset `log_true_size` for the retry, reported both errors with buffer/true sizes, and restored the original error before its terminal failure report. The source establishes the repair, but this commit gives no named error-pair control, raw run or new passing KVM result. Inference: diagnostic-buffer failure can mask the primary load failure, so preserving both is stronger than choosing one unexplained errno. No verifier proof budget was changed. A retry that actually loads still has its own admission outcome; the recorded error-preservation branch applies when both loads fail.
+
 The later [private-stack entry prototype](../../experiments/proto/private-stack-entry/README.md)
 reproduced this at much smaller proof work: a 99-instruction entry finished
 1,181 processed instructions but returned `ENOSPC` with a 1-MiB level-2
