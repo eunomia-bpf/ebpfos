@@ -1,0 +1,20 @@
+scope,metric,value
+host source-graph diagnostic,roots,21322
+host source-graph diagnostic,compiled_roots,14101
+host source-graph diagnostic,equal_roots,21322
+host source-graph diagnostic,construction_seconds,0.3440688867121935
+host source-graph diagnostic,old_seconds,205.0632040919736
+host source-graph diagnostic,new_seconds,3.5704216100275517
+host source-graph diagnostic,optimized_seconds_with_construction,3.914490496739745
+host source-graph diagnostic,compiled_old_seconds,126.157300372608
+host source-graph diagnostic,compiled_new_seconds,2.3053606236353517
+host source-graph diagnostic,compiled_optimized_seconds_with_construction,2.649429510347545
+host source-graph diagnostic,cached_component_members,1602
+host source-graph diagnostic,members,29208248
+host source-graph diagnostic,external,1519224
+host source-graph diagnostic,indirect_roots,15592
+host source-graph diagnostic,recursive_components,24
+host source-graph diagnostic,largest_recursive_component,1501
+host source-graph diagnostic,compiler_calls,0
+host source-graph diagnostic,KVM_calls,0
+host tests,passed,92

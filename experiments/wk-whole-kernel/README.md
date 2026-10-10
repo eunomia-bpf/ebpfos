@@ -47,6 +47,11 @@ pass/binary/settings prefix; an early failure can survive an unrelated later
 pass change. Missing/damaged outputs and transient failures fall back to the
 ordinary stage caches. This is offline experiment reuse, not a runtime cache.
 
+Load preparation shares immutable source closures among mutually recursive
+functions. It retains every source member, unavailable callee and indirect
+edge, while avoiding repeated walks through the same recursive group. It
+does not change the independently compiled bodies or stock-load keys.
+
 The queued single-pass replay records total elapsed time including reporting
 and audit in `results/wk-cache/single-pass-timing.json.gz`. Its phase times
 separate per-function compilation, load preparation, stock verdict reuse/KVM,

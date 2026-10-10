@@ -393,12 +393,14 @@ def reachable(root, graph):
 
 def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retry_resources=True):
     graph = {r['function']: r for r in inventory}; ids = {r['function']: int(r['id']) for r in inventory}
+    from reachability import Reachability
+    reach = Reachability(graph)
     out = build/'loads'; out.mkdir(exist_ok=True)
     def assemble(index):
         row = rows[index]
         if not row['compiled']:
             row['verification'] = 'not_compiled'; return
-        members, externals, indirect = reachable(row['function'], graph)
+        members, externals, indirect = reach(row['function'])
         missing = sorted(n for n in members if not rows[ids[n]]['compiled'])
         row['blocking_callees'] = missing + sorted(externals)
         if missing or externals or indirect:
