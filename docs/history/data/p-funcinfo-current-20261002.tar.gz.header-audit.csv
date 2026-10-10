@@ -1,0 +1,2 @@
+member,old_count_excluding_first,corrected_records,first_data_record,duplicate_inferred_keys,recovery_limit,raw_status
+p-funcinfo-current-20261002/kop-ids.tsv,8,9,"[""xadd64"", ""67341""]",0,first record restored; later cells retain inferred-key coordinates,retained

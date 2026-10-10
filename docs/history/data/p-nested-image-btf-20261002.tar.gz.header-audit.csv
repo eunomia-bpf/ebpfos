@@ -1,0 +1,3 @@
+member,old_count_excluding_first,corrected_records,first_data_record,duplicate_inferred_keys,recovery_limit,raw_status
+p-nested-image-btf-20261002/raw/import-types/layouts/counts.tsv,7,8,"[""pairs"", ""9""]",0,first record restored; later cells retain inferred-key coordinates,retained
+p-nested-image-btf-20261002/raw/import-types/counts.tsv,2,3,"[""pairs"", ""9""]",0,first record restored; later cells retain inferred-key coordinates,retained

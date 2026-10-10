@@ -1,0 +1,3 @@
+member,old_count_excluding_first,corrected_records,first_data_record,duplicate_inferred_keys,recovery_limit,raw_status
+p-call-abi-20261002/audit/counts.tsv,3,4,"[""codegen_components"", ""26""]",0,first record restored; later cells retain inferred-key coordinates,retained
+p-call-abi-20261002/audit-strict/counts.tsv,3,4,"[""codegen_components"", ""26""]",0,first record restored; later cells retain inferred-key coordinates,retained

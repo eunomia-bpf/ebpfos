@@ -1,0 +1,4 @@
+member,old_count_excluding_first,corrected_records,first_data_record,duplicate_inferred_keys,recovery_limit,raw_status
+p-output-slots-20261002/raw/import-types/layouts/second-hop/counts.tsv,3,4,"[""one_hop_matched_roots"", ""48""]",0,first record restored; later cells retain inferred-key coordinates,retained
+p-output-slots-20261002/raw/import-types/layouts/counts.tsv,7,8,"[""pairs"", ""9""]",0,first record restored; later cells retain inferred-key coordinates,retained
+p-output-slots-20261002/raw/import-types/counts.tsv,2,3,"[""pairs"", ""9""]",0,first record restored; later cells retain inferred-key coordinates,retained
