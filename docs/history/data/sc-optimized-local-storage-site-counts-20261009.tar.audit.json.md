@@ -1,30 +1,17 @@
-# sc-optimized-local-storage-site-counts-20261009.tar.audit.json
+# Distinct-site archive integrity diagnostic
 
-Recorded 2026-10-10 from `results/sc-optimized-local-storage-site-counts-20261009.tar.audit.json`. Run date 2026-10-09 (name); lane SC; stored allocation 4,096 bytes.
+Raw: `results/sc-optimized-local-storage-site-counts-20261009.tar.audit.json`. [Saved key data](sc-optimized-local-storage-site-counts-20261009.tar.audit.json.001.csv) preserves the complete JSON and former report. [Distinct-site analysis/source CSVs](sc-optimized-local-storage-site-counts-20261009.tar.gz.md) explains the associated counting correction.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc optimized local storage site counts 20261009.tar.audit.json. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Preserve saved archive integrity diagnostics | 0 credited | Saved member hashes and CRC; no execution |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+## Current result and open problems
 
-Observed results (source statements, including failed attempts):
+The saved audit records the archive digest, individual member hashes and gzip CRC success. Its key data remains in the CSV. These archive checks do not establish compiler verification, admission or differential execution.
 
-- `sc-optimized-local-storage-site-counts-20261009.tar.audit.json`: gzip_crc_pass=true
-- `sc-optimized-local-storage-site-counts-20261009.tar.audit.json`: member_hashes.count.py=26e2f0fe2643bf1be4e6d2781ff213f062f13d044561d74b91354f7f435a07b9
-- `sc-optimized-local-storage-site-counts-20261009.tar.audit.json:artifact-counts`: regular_files=1
-- `sc-optimized-local-storage-site-counts-20261009.tar.audit.json:artifact-counts`: member_bytes=692
+The correction separates existing write-site descriptions from resolved or new sites. It supplies no stock KVM admission, native/BPF differential, boot or BusyBox result. Reading the saved metadata launches no compiler, verifier or guest.
 
-The extract contains 13 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+## Retention
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 1 regular files and read 2 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-optimized-local-storage-site-counts-20261009.tar.audit.json.001.csv](sc-optimized-local-storage-site-counts-20261009.tar.audit.json.001.csv).
+Raw remains until this report and its CSV are pushed and the actual timestamp is older than a day. [INDEX](INDEX.md) records retirement; historical raw paths identify the original evidence.
