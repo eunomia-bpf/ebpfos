@@ -53,10 +53,13 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-01:** [A booted guest was not ready to run the workload](../lessons/guest-boot-versus-service-readiness.md) — Later compat readiness passed; earlier connection-reset diagnosis remains open.
 - **07-01:** [A live network dependency changed or prevented the oracle](../lessons/live-network-workload-oracle.md) — Two live-network tasks remain unclosed in the recorded environment.
 - **07-01:** [The upstream reference solution failed its own workload tests](../lessons/reference-solution-versus-tested-outcome.md) — Reference password-recovery task remains unresolved historically.
+- **07-01:** [Reported task accuracy omitted an unfinished attempt](../lessons/requested-versus-reported-task-denominator.md) — Missing task summaries retained as incomplete attempts.
 - **07-02:** [A zero container exit concealed a failed evaluator result](../lessons/evaluator-failure-not-propagated-to-process-exit.md) — C++ row correctly retained as negative despite zero launcher status.
 - **07-02:** [A published evaluation script contained a test-patch placeholder](../lessons/trajectory-placeholder-test-patch.md) — Declared smoke passed; original fail-to-pass oracle remained unavailable.
 - **07-02:** [A source wildcard compiled generated module files](../lessons/generated-module-source-wildcard.md) — Generated-input pollution repaired; an upstream source-list fix is unestablished.
 - **07-02:** [Several documents appeared to own the current claims](../lessons/competing-current-claim-documents.md) — Historical routing consolidated; current rule ownership lives in AGENTS.md.
+- **07-02:** [The evaluator passed a subset while the full test command failed](../lessons/expected-test-subset-versus-whole-run.md) — Subset successes retain full-command failures; clean rows were preferred.
+- **07-02:** [A benchmark oracle contained an unnamed test placeholder](../lessons/placeholder-test-name-oracle.md) — Unnamed expected marker and actual Maven failure remain unresolved historically.
 - **07-10:** [Writing refinement silently narrowed the research goal](../lessons/silent-goal-narrowing.md) — Historical framing corrected; full compiler and runtime obligations remain open.
 - **07-13:** [A Make dry-run executed recursive recipes](../lessons/recursive-make-dry-run.md) — Dry-run execution behavior recorded; the diagnostic supplied no guest result.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.

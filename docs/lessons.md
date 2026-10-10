@@ -250,6 +250,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [A benchmark oracle contained an unnamed test placeholder](lessons/placeholder-test-name-oracle.md) — An expected-test list containing a placeholder cannot reliably name the behavior it intends to check.
+- [The evaluator passed a subset while the full test command failed](lessons/expected-test-subset-versus-whole-run.md) — Passing the declared fail-to-pass and pass-to-pass sets can coexist with failures elsewhere in the same test command.
+- [Reported task accuracy omitted an unfinished attempt](lessons/requested-versus-reported-task-denominator.md) — A harness summary can cover fewer tasks than the command requested.
 - [An old failure row predicted a gain the current baseline already had](lessons/current-baseline-before-candidate.md) — A table-view candidate targeted a function already admitted by the existing scalar-extension repair.
 - [The upstream reference solution failed its own workload tests](lessons/reference-solution-versus-tested-outcome.md) — A supplied reference solution is an input to a correctness experiment, not evidence that the experiment passed.
 - [A live network dependency changed or prevented the oracle](lessons/live-network-workload-oracle.md) — A workload whose setup or correctness assertion depends on live external services can fail independently of the candidate implementation, making the result unstable across hosts and dates.
