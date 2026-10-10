@@ -1,0 +1,7 @@
+source,cohort,table_cases,intact_case_return_observations,table_admitted,load_and_case_admitted,visible_program_pass_messages,driver_summary
+baseline-full/coverage.tsv,baseline-full,855,855,138,138,138,compiled=855 verified=138
+registered-full/coverage.tsv,registered-full,855,854,140,140,140,compiled=855 verified=140
+current-final-full/coverage.tsv,current-final-full,855,855,140,140,140,compiled=855 verified=140
+final-cut-full/coverage.tsv,final-cut-full,855,855,127,127,127,compiled=855 verified=127
+f696-full/coverage.tsv,f696-full,855,855,142,142,142,compiled=855 verified=142
+f696-provider-full/coverage.tsv,f696-provider-full,867,867,171,171,170,compiled=867 verified=170

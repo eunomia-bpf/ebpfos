@@ -1,0 +1,20 @@
+source,source_line,case,load_result,case_rc,denial
+guest-scalar-denied/guest.log,364,1316__unit__closure,-13,1,calling kernel function get_random_u16 is not allowed
+guest-scalar-denied/guest.log,513,11435__unit__closure,-13,1,calling kernel function get_random_u64 is not allowed
+guest-scalar-probe/guest.log,379,1316__unit__closure,0,0,
+guest-scalar-probe/guest.log,534,11435__unit__closure,0,0,
+bounded-final-focused/guest.log,380,1316__unit__closure,0,0,
+bounded-final-focused/guest.log,539,11435__unit__closure,0,0,
+bounded-final-focused/guest.log,648,2080__unit__closure,0,0,
+bounded-final-focused/guest.log,728,2081__unit__closure,0,0,
+bounded-final-focused/guest.log,806,5893__unit__closure,1,1,
+bounded-focused/guest.log,379,1316__unit__closure,0,0,
+bounded-focused/guest.log,537,11435__unit__closure,0,0,
+bounded-focused/guest.log,646,2080__unit__closure,0,0,
+bounded-focused/guest.log,726,2081__unit__closure,0,0,
+bounded-focused/guest.log,804,5893__unit__closure,1,1,
+f696-focused-18/guest.log,380,1316__unit__closure,0,0,
+f696-focused-18/guest.log,534,11435__unit__closure,0,0,
+f696-focused-18/guest.log,643,2080__unit__closure,0,0,
+f696-focused-18/guest.log,724,2081__unit__closure,0,0,
+f696-focused-18/guest.log,802,5893__unit__closure,1,1,
