@@ -153,6 +153,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [The oracle parser required a JUnit attribute pytest did not emit](lessons/optional-junit-file-attribute.md) — Exact expected test outcomes were rejected because their optional file field was absent.
 - [Root reads did not test ConfigMap’s permission behavior](lessons/configmap-consumer-credentials.md) — Mapped ownership and retained supplementary groups invalidated the initial permission oracle.
 - [A missing preload library did not identify the plugin doing translation](lessons/dmtcp-internal-plugin-activation.md) — DMTCP’s internal PathTranslator worked while an obsolete launcher option tried to preload absent code.
+- [An unused post-destroy lookup had disabled the baseline’s normal cache](lessons/sandboxfs-baseline-cache-ttl.md) — Immediate disappearance was outside the Bazel workload but forced sandboxfs metadata caching off.
 
 
 ## Infrastructure
@@ -191,6 +192,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [BTF did not imply an fexit attachment site existed](lessons/tracing-btf-without-ftrace-site.md) — The retirement probe loaded but could not install a trampoline in the configured kernel.
 - [DMTCP private state could not use the host-shared result filesystem](lessons/dmtcp-shared-result-mapping.md) — MAP_SHARED failed before checkpoint when runtime backing files lived beside retained logs.
 - [A remaining process-group member did not establish a live Spindle process](lessons/process-group-zombie-completion.md) — The source command finished but a process-group existence check rejected cleanup.
+- [A fresh ext4 filesystem was not an empty directory](lessons/ext4-lost-found-cleanup.md) — The cleanup predicate rejected mkfs’s expected lost+found after all workload files were removed.
+- [Unmount success was rejected by the wrong mountpoint exit code](lessons/mountpoint-exit-status-contract.md) — The harness expected 1 where util-linux reports 32 for an existing non-mountpoint.
 
 
 ## Process
