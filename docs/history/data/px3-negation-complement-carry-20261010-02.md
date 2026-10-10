@@ -1,53 +1,13 @@
-# px3-negation-complement-carry-20261010-02
+# Equal negated integers with opposite carry consumers
 
-Recorded 2026-10-10 from `results/px3-negation-complement-carry-20261010-02`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-negation-complement-carry-20261010-02/`. Corrected GCC 13.3.0 native code runs NEG beside NOT/ADD 1 at 8/16/32/64 bits in four-vCPU KVM, Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 with QEMU 8.2.2. Fresh arithmetic flags and complete-register inputs feed actual ADC carry consumers. Pinned task cases pair with hard-timer counterparts; short CASE/STATE/TAIL messages retain full observations.
 
-The existing committed document records experiment context and inputs:
+The [case extract](px3-negation-complement-carry-20261010-02.cases.csv) preserves identical complete negated registers but opposite carry and auxiliary-carry flags. Actual following ADC receivers differ accordingly, including zero inputs reversing which sequence sets carry. Other arithmetic flags agree; narrow writes retain or clear upper bits according to operand width. The [terminal verdict](px3-negation-complement-carry-20261010-02.verdict.csv) reports passing independent value, flag, receiver and context checks. Timings include clocks, dispatch, flag capture and ADC, not instruction-cycle comparisons.
 
-From [experiments/proto/negation-complement-carry/README.md](../../../experiments/proto/negation-complement-carry/README.md):
+The [extraction notice](px3-negation-complement-carry-20261010-02.extraction-notice.csv) preserves a later CSV schema failure omitting literal setup fields. Corrected extraction uses the original archive without another guest. The [schema lesson](../../lessons/extract-schema-omitted-setup-fields.md) and owner [instruction lesson](../../lessons/negation-expansion-complements-carry-flags.md) distinguish that reporting repair from the measured semantic requirement. The [first build](px3-negation-complement-carry-20261010-01.md) remains failed.
 
-> **Evidence.** This README analyzes both retained runs:
-> `results/px3-negation-complement-carry-20261010-01/` is a host build diagnostic:
-> my source edit retained an obsolete macro body and GCC rejected it before
-> KVM. Its CSV contains 18 compiler notices and one build error; compressed
-> original source, runner, build inputs/log and audit remain available.
-> `results/px3-negation-complement-carry-20261010-02/` contains the completed
-> KVM execution. Initial CSV extraction omitted four literal setup fields
-> from its schema and failed after the guest passed. The corrected runner
-> re-extracted the original archive without another guest. Its original
-> runner and exact extraction notice are compressed, and the notice is in
-> the CSV. Module/disassembly, console/archive, commands, configuration,
-> compiler facts and independent audit are retained as compressed raw.
+Current assessment: integer equality alone does not justify negation expansion when flags reach later code. A faithful lowering needs NEG's subtraction flags or justified dead-flag use. Memory/LOCK forms, other processors and compiled replacements remain unmeasured; no BPF admission or WK gain follows. The producer [report](../../../experiments/proto/negation-complement-carry/README.md) preserves full scope.
 
-Recorded command/input/tool observations:
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-- `px3-negation-complement-carry-20261010-02/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-negation-complement-carry-20261010-02/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-
-Observed results (source statements, including failed attempts):
-
-- `px3-negation-complement-carry-20261010-02/extract-notice.txt.gz`: CSV extraction initially failed: ValueError: dict contains fields not in fieldnames: 'modes', 'trials', 'forms', 'widths'
-- `px3-negation-complement-carry-20261010-02/audit-summary.json.gz`: totals.failures=0
-- `px3-negation-complement-carry-20261010-02/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-negation-complement-carry-20261010-02/audit-summary.json.gz`: totals.cases=128
-- `px3-negation-complement-carry-20261010-02/guest-logs.tar.gz:kernel.log`: [    2.289452] PX3_NEG_TAIL context=1 width=64 mode=7 trial=1 value_errors=0 flag_errors=0 receiver_errors=0 elapsed_ns=40 ordinary_elapsed_ns=40 wait_ns=529310 context_errors=0 timeout=0
-- `px3-negation-complement-carry-20261010-02/guest-logs.tar.gz:kernel.log`: [    2.289454] PX3_NEG_RESULT cases=128 interrupts=64 values_equal=128 cf_differences=128 af_differences=128 receiver_differences=128 failures=0
-- `px3-negation-complement-carry-20261010-02/guest-logs.tar.gz:kernel.log`: [    2.290058] busybox (73) used greatest stack depth: 13800 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 16 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px3-negation-complement-carry-20261010-02.001.csv](px3-negation-complement-carry-20261010-02.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
