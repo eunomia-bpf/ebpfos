@@ -186,6 +186,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 - [Inherited protection does not own a local unlock](lessons/inherited-protection-and-local-unlock.md).
 
+- [Rebinding a one-shot watch changed its delivered state](lessons/px1-epoll-oneshot-rearm.md).
+
 ## Measurement
 
 - [An oracle required initial values after the protocol had advanced](lessons/protocol-oracle-phase-state.md) — A valid staged or retained protocol state can be mistaken for corruption when a test assumes every auxiliary field is still zero or every local operation starts the global sequence.
