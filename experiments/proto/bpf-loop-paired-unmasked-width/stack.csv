@@ -1,0 +1,15 @@
+name,bytes
+inline_rec0,0
+inline_rec1,0
+inline_rec2,0
+inline_rec3,0
+inline_rec4,0
+inline_rec5,0
+inline_rec6,0
+inline_rec7,0
+w31_guard_inline_entry,16
+w32_guard_inline_entry,16
+w33_guard_inline_entry,16
+n31_guard_inline_entry,16
+n32_guard_inline_entry,16
+n33_guard_inline_entry,16
