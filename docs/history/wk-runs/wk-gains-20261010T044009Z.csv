@@ -41,3 +41,5 @@ blocking callee (overlapping sets),__alloc_frozen_pages_noprof,18,functions,chec
 blocking callee (overlapping sets),__alloc_pages_slowpath,18,functions,checkpoint-summary.json.gz
 blocking callee (overlapping sets),__bpf_trace_sys_enter,18,functions,checkpoint-summary.json.gz
 blocking callee (overlapping sets),__bpf_trace_sys_exit,18,functions,checkpoint-summary.json.gz
+after pushed analysis/CSV,generated_load_objects_removed,21,objects,cleanup.json.gz
+after pushed analysis/CSV,compressed_object_bytes_removed,125090,bytes,cleanup.json.gz
