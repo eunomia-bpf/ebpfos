@@ -1,0 +1,1104 @@
+member,line_in_preview,record,key,value
+r-composed-wide-20261003/entry-failures/do_output_char.log,21,observation,text,/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s:291:2: error: invalid register/token name
+r-composed-wide-20261003/entry-failures/do_output_char.log,24,observation,text,/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s:407:2: error: invalid register/token name
+r-composed-wide-20261003/entry-failures/do_output_char.log,27,observation,text,/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s:733:2: error: invalid register/token name
+r-composed-wide-20261003/entry-failures/do_output_char.log,30,observation,text,/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s:761:2: error: invalid register/token name
+r-composed-wide-20261003/entry-failures/do_output_char.log,42,observation,text,"subprocess.CalledProcessError: Command '('llvm-mc', '-triple=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s', '-o', '/workspaces/repository/.build/r-composed-wide/all-objects/do_output_char.o')' returned non-zero exit status 1."
+r-composed-wide-20261003/entry-failures/do_output_char.log,42,field,triple,"bpf',"
+r-composed-wide-20261003/entry-failures/do_output_char.log,42,field,mcpu,"v3',"
+r-composed-wide-20261003/entry-failures/do_output_char.log,42,field,filetype,"obj',"
+r-composed-wide-20261003/entry-failures/__zone_watermark_ok.log,21,observation,text,error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr): 0x5914b55d7380: i64 = GlobalAddress<ptr @__zone_watermark_ok> 0 too many arguments
+r-composed-wide-20261003/entry-failures/__zone_watermark_ok.log,32,observation,text,"subprocess.CalledProcessError: Command '('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=asm', '/workspaces/repository/.build/r-composed-wide/all-objects/function-trimmed.bc', '-o', '/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s')' returned non-zero exit status 1."
+r-composed-wide-20261003/entry-failures/__zone_watermark_ok.log,32,field,mtriple,"bpf',"
+r-composed-wide-20261003/entry-failures/__zone_watermark_ok.log,32,field,mcpu,"v3',"
+r-composed-wide-20261003/entry-failures/__zone_watermark_ok.log,32,field,filetype,"asm',"
+r-composed-wide-20261003/entry-failures/__uart_start.log,21,observation,text,/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s:267:2: error: invalid register/token name
+r-composed-wide-20261003/entry-failures/__uart_start.log,33,observation,text,"subprocess.CalledProcessError: Command '('llvm-mc', '-triple=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s', '-o', '/workspaces/repository/.build/r-composed-wide/all-objects/__uart_start.o')' returned non-zero exit status 1."
+r-composed-wide-20261003/entry-failures/__uart_start.log,33,field,triple,"bpf',"
+r-composed-wide-20261003/entry-failures/__uart_start.log,33,field,mcpu,"v3',"
+r-composed-wide-20261003/entry-failures/__uart_start.log,33,field,filetype,"obj',"
+r-composed-wide-20261003/entry-failures/notifier_call_chain.log,21,repeated_observation,occurrences,2
+r-composed-wide-20261003/entry-failures/notifier_call_chain.log,21,repeated_observation,last_source_line,25
+r-composed-wide-20261003/entry-failures/notifier_call_chain.log,21,observation,text,<inline asm>:1:2: error: invalid register/token name
+r-composed-wide-20261003/entry-failures/notifier_call_chain.log,38,observation,text,"subprocess.CalledProcessError: Command '('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=asm', '/workspaces/repository/.build/r-composed-wide/all-objects/function-trimmed.bc', '-o', '/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s')' returned non-zero exit status 1."
+r-composed-wide-20261003/entry-failures/notifier_call_chain.log,38,field,mtriple,"bpf',"
+r-composed-wide-20261003/entry-failures/notifier_call_chain.log,38,field,mcpu,"v3',"
+r-composed-wide-20261003/entry-failures/notifier_call_chain.log,38,field,filetype,"asm',"
+r-composed-wide-20261003/admitted11/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+r-composed-wide-20261003/admitted11/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/admitted11/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/admitted11/console.log,274,observation,text,COMPOSED_RESULT selected=11 substituted=11 compiled_calls=699 trace_calls=43534 native_trace_calls=39385 share=0.016056 first_divergence=-1
+r-composed-wide-20261003/admitted11/console.log,274,field,selected,11
+r-composed-wide-20261003/admitted11/console.log,274,field,substituted,11
+r-composed-wide-20261003/admitted11/console.log,274,field,compiled_calls,699
+r-composed-wide-20261003/admitted11/console.log,274,field,trace_calls,43534
+r-composed-wide-20261003/admitted11/console.log,274,field,native_trace_calls,39385
+r-composed-wide-20261003/admitted11/console.log,274,field,share,0.016056
+r-composed-wide-20261003/admitted11/console.log,274,field,first_divergence,-1
+r-composed-wide-20261003/admitted11/guest-result.txt,1,observation,text,done_second=9
+r-composed-wide-20261003/admitted11/guest-result.txt,1,field,done_second,9
+r-composed-wide-20261003/signatures.json,0,json,irq_fpu_usable.length,2
+r-composed-wide-20261003/signatures.json,0,json,irq_fpu_usable[0],u8
+r-composed-wide-20261003/signatures.json,0,json,irq_fpu_usable[1].length,0
+r-composed-wide-20261003/signatures.json,0,json,fpstate_reset.length,2
+r-composed-wide-20261003/signatures.json,0,json,fpstate_reset[0],void
+r-composed-wide-20261003/signatures.json,0,json,fpstate_reset[1].length,1
+r-composed-wide-20261003/signatures.json,0,json,fpstate_reset[1][0],struct fpu *
+r-composed-wide-20261003/signatures.json,0,json,sighand_ctor.length,2
+r-composed-wide-20261003/signatures.json,0,json,sighand_ctor[0],void
+r-composed-wide-20261003/signatures.json,0,json,sighand_ctor[1].length,1
+r-composed-wide-20261003/signatures.json,0,json,sighand_ctor[1][0],void *
+r-composed-wide-20261003/signatures.json,0,json,ksoftirqd_should_run.length,2
+r-composed-wide-20261003/signatures.json,0,json,ksoftirqd_should_run[0],s32
+r-composed-wide-20261003/signatures.json,0,json,ksoftirqd_should_run[1].length,1
+r-composed-wide-20261003/signatures.json,0,json,ksoftirqd_should_run[1][0],u32
+r-composed-wide-20261003/signatures.json,0,json,sigaction_compat_abi.length,2
+r-composed-wide-20261003/signatures.json,0,json,sigaction_compat_abi[0],void
+r-composed-wide-20261003/signatures.json,0,json,sigaction_compat_abi[1].length,2
+r-composed-wide-20261003/signatures.json,0,json,sigaction_compat_abi[1][0],struct k_sigaction *
+r-composed-wide-20261003/signatures.json,0,json,sigaction_compat_abi[1][1],struct k_sigaction *
+r-composed-wide-20261003/signatures.json,0,json,pid_vnr.length,2
+r-composed-wide-20261003/signatures.json,0,json,pid_vnr[0],s32
+r-composed-wide-20261003/signatures.json,0,json,pid_vnr[1].length,1
+r-composed-wide-20261003/signatures.json,0,json,pid_vnr[1][0],struct pid *
+r-composed-wide-20261003/signatures.json,0,json,get_pid_task.length,2
+r-composed-wide-20261003/signatures.json,0,json,get_pid_task[0],struct task_struct *
+r-composed-wide-20261003/signatures.json,0,json,get_pid_task[1].length,2
+r-composed-wide-20261003/signatures.json,0,json,get_pid_task[1][0],struct pid *
+r-composed-wide-20261003/signatures.json,0,json,get_pid_task[1][1],s32
+r-composed-wide-20261003/signatures.json,0,json,__x64_sys_rseq.length,2
+r-composed-wide-20261003/signatures.json,0,json,__x64_sys_rseq[0],s64
+r-composed-wide-20261003/signatures.json,0,json,__x64_sys_rseq[1].length,1
+r-composed-wide-20261003/signatures.json,0,json,__x64_sys_rseq[1][0],struct pt_regs *
+r-composed-wide-20261003/signatures.json,0,json,notifier_call_chain.length,2
+r-composed-wide-20261003/signatures.json,0,json,notifier_call_chain[0],s32
+r-composed-wide-20261003/signatures.json,0,json,notifier_call_chain[1].length,5
+r-composed-wide-20261003/signatures.json,0,json,notifier_call_chain[1][0],struct notifier_block * *
+r-composed-wide-20261003/signatures.json,0,json,notifier_call_chain[1][1],u64
+r-composed-wide-20261003/signatures.json,0,json,notifier_call_chain[1][2],void *
+r-composed-wide-20261003/signatures.json,0,json,notifier_call_chain[1][3],s32
+r-composed-wide-20261003/signatures.json,0,json,notifier_call_chain[1][4],s32 *
+r-composed-wide-20261003/signatures.json,0,json,sched_use_asym_prio.length,2
+r-composed-wide-20261003/signatures.json,0,json,sched_use_asym_prio[0],u8
+r-composed-wide-20261003/signatures.json,0,json,sched_use_asym_prio[1].length,2
+r-composed-wide-20261003/signatures.json,0,json,sched_use_asym_prio[1][0],struct sched_domain *
+r-composed-wide-20261003/signatures.json,0,json,sched_use_asym_prio[1][1],s32
+r-composed-wide-20261003/signatures.json,0,json,arch_cpu_idle_exit.length,2
+r-composed-wide-20261003/signatures.json,0,json,arch_cpu_idle_exit[0],void
+r-composed-wide-20261003/signatures.json,0,json,arch_cpu_idle_exit[1].length,0
+r-composed-wide-20261003/signatures.json,0,json,__accumulate_pelt_segments.length,2
+r-composed-wide-20261003/signatures.json,0,json,__accumulate_pelt_segments[0],u32
+r-composed-wide-20261003/signatures.json,0,json,__accumulate_pelt_segments[1].length,3
+r-composed-wide-20261003/signatures.json,0,json,__accumulate_pelt_segments[1][0],u64
+r-composed-wide-20261003/signatures.json,0,json,__accumulate_pelt_segments[1][1],u32
+r-composed-wide-20261003/signatures.json,0,json,__accumulate_pelt_segments[1][2],u32
+r-composed-wide-20261003/signatures.json,0,json,calc_global_load.length,2
+r-composed-wide-20261003/signatures.json,0,json,calc_global_load[0],void
+r-composed-wide-20261003/signatures.json,0,json,calc_global_load[1].length,0
+r-composed-wide-20261003/signatures.json,0,json,calc_global_load_tick.length,2
+r-composed-wide-20261003/signatures.json,0,json,calc_global_load_tick[0],void
+r-composed-wide-20261003/signatures.json,0,json,calc_global_load_tick[1].length,1
+r-composed-wide-20261003/signatures.json,0,json,calc_global_load_tick[1][0],struct rq *
+r-composed-wide-20261003/signatures.json,0,json,rcu_is_cpu_rrupt_from_idle.length,2
+r-composed-wide-20261003/signatures.json,0,json,rcu_is_cpu_rrupt_from_idle[0],s32
+r-composed-wide-20261003/signatures.json,0,json,rcu_is_cpu_rrupt_from_idle[1].length,0
+r-composed-wide-20261003/signatures.json,0,json,rcu_gpnum_ovf.length,2
+r-composed-wide-20261003/signatures.json,0,json,rcu_gpnum_ovf[0],void
+r-composed-wide-20261003/signatures.json,0,json,rcu_gpnum_ovf[1].length,2
+r-composed-wide-20261003/signatures.json,0,json,rcu_gpnum_ovf[1][0],struct rcu_node *
+r-composed-wide-20261003/signatures.json,0,json,rcu_gpnum_ovf[1][1],struct rcu_data *
+r-composed-wide-20261003/signatures.json,0,json,set_normalized_timespec64.length,2
+r-composed-wide-20261003/signatures.json,0,json,set_normalized_timespec64[0],void
+r-composed-wide-20261003/signatures.json,0,json,set_normalized_timespec64[1].length,3
+r-composed-wide-20261003/signatures.json,0,json,set_normalized_timespec64[1][0],struct timespec64 *
+r-composed-wide-20261003/signatures.json,0,json,set_normalized_timespec64[1][1],s64
+r-composed-wide-20261003/signatures.json,0,json,set_normalized_timespec64[1][2],s64
+r-composed-wide-20261003/signatures.json,0,json,calc_wheel_index.length,2
+r-composed-wide-20261003/signatures.json,0,json,calc_wheel_index[0],s32
+r-composed-wide-20261003/signatures.json,0,json,calc_wheel_index[1].length,3
+r-composed-wide-20261003/signatures.json,0,json,calc_wheel_index[1][0],u64
+r-composed-wide-20261003/signatures.json,0,json,calc_wheel_index[1][1],u64
+r-composed-wide-20261003/signatures.json,0,json,calc_wheel_index[1][2],u64 *
+r-composed-wide-20261003/signatures.json,0,json,__hrtimer_get_next_event.length,2
+r-composed-wide-20261003/signatures.json,0,json,__hrtimer_get_next_event[0],s64
+r-composed-wide-20261003/signatures.json,0,json,__hrtimer_get_next_event[1].length,2
+r-composed-wide-20261003/signatures.json,0,json,__hrtimer_get_next_event[1][0],struct hrtimer_cpu_base *
+r-composed-wide-20261003/signatures.json,0,json,__hrtimer_get_next_event[1][1],u32
+r-composed-wide-20261003/signatures.json,0,json,shmem_file_open.length,2
+r-composed-wide-20261003/signatures.json,0,json,shmem_file_open[0],s32
+r-composed-wide-20261003/signatures.json,0,json,shmem_file_open[1].length,2
+r-composed-wide-20261003/signatures.json,0,json,shmem_file_open[1][0],struct inode *
+r-composed-wide-20261003/signatures.json,0,json,shmem_file_open[1][1],struct file *
+r-composed-wide-20261003/signatures.json,0,json,shmem_init_inode.length,2
+r-composed-wide-20261003/signatures.json,0,json,shmem_init_inode[0],void
+r-composed-wide-20261003/signatures.json,0,json,shmem_init_inode[1].length,1
+r-composed-wide-20261003/signatures.json,0,json,shmem_init_inode[1][0],void *
+r-composed-wide-20261003/signatures.json,0,json,pcpu_block_update.length,2
+r-composed-wide-20261003/signatures.json,0,json,pcpu_block_update[0],void
+r-composed-wide-20261003/signatures.json,0,json,pcpu_block_update[1].length,3
+r-composed-wide-20261003/signatures.json,0,json,pcpu_block_update[1][0],struct pcpu_block_md *
+r-composed-wide-20261003/signatures.json,0,json,pcpu_block_update[1][1],s32
+r-composed-wide-20261003/signatures.json,0,json,pcpu_block_update[1][2],s32
+r-composed-wide-20261003/signatures.json,0,json,workingset_activation.length,2
+r-composed-wide-20261003/signatures.json,0,json,workingset_activation[0],void
+r-composed-wide-20261003/signatures.json,0,json,workingset_activation[1].length,1
+r-composed-wide-20261003/signatures.json,0,json,workingset_activation[1][0],struct folio *
+r-composed-wide-20261003/signatures.json,0,json,is_valid_gup_args.length,2
+r-composed-wide-20261003/signatures.json,0,json,is_valid_gup_args[0],u8
+r-composed-wide-20261003/signatures.json,0,json,is_valid_gup_args[1].length,4
+r-composed-wide-20261003/signatures.json,0,json,is_valid_gup_args[1][0],struct page * *
+r-composed-wide-20261003/signatures.json,0,json,is_valid_gup_args[1][1],s32 *
+r-composed-wide-20261003/signatures.json,0,json,is_valid_gup_args[1][2],u32 *
+r-composed-wide-20261003/signatures.json,0,json,is_valid_gup_args[1][3],u32
+r-composed-wide-20261003/signatures.json,0,json,vm_stat_account.length,2
+r-composed-wide-20261003/signatures.json,0,json,vm_stat_account[0],void
+r-composed-wide-20261003/signatures.json,0,json,vm_stat_account[1].length,3
+r-composed-wide-20261003/signatures.json,0,json,vm_stat_account[1][0],struct mm_struct *
+r-composed-wide-20261003/signatures.json,0,json,vm_stat_account[1][1],u64
+r-composed-wide-20261003/signatures.json,0,json,vm_stat_account[1][2],s64
+r-composed-wide-20261003/signatures.json,0,json,__zone_watermark_ok.length,2
+r-composed-wide-20261003/signatures.json,0,json,__zone_watermark_ok[0],u8
+r-composed-wide-20261003/signatures.json,0,json,__zone_watermark_ok[1].length,6
+r-composed-wide-20261003/signatures.json,0,json,__zone_watermark_ok[1][0],struct zone *
+r-composed-wide-20261003/signatures.json,0,json,__zone_watermark_ok[1][1],u32
+r-composed-wide-20261003/signatures.json,0,json,__zone_watermark_ok[1][2],u64
+r-composed-wide-20261003/signatures.json,0,json,__zone_watermark_ok[1][3],s32
+r-composed-wide-20261003/signatures.json,0,json,__zone_watermark_ok[1][4],u32
+r-composed-wide-20261003/signatures.json,0,json,__zone_watermark_ok[1][5],s64
+r-composed-wide-20261003/signatures.json,0,json,kernel_init_pages.length,2
+r-composed-wide-20261003/signatures.json,0,json,kernel_init_pages[0],void
+r-composed-wide-20261003/signatures.json,0,json,kernel_init_pages[1].length,2
+r-composed-wide-20261003/signatures.json,0,json,kernel_init_pages[1][0],struct page *
+r-composed-wide-20261003/signatures.json,0,json,kernel_init_pages[1][1],s32
+r-composed-wide-20261003/signatures.json,0,json,prep_compound_page.length,2
+r-composed-wide-20261003/signatures.json,0,json,prep_compound_page[0],void
+r-composed-wide-20261003/signatures.json,0,json,prep_compound_page[1].length,2
+r-composed-wide-20261003/signatures.json,0,json,prep_compound_page[1][0],struct page *
+r-composed-wide-20261003/signatures.json,0,json,prep_compound_page[1][1],u32
+r-composed-wide-20261003/signatures.json,0,json,memfd_check_seals_mmap.length,2
+r-composed-wide-20261003/signatures.json,0,json,memfd_check_seals_mmap[0],s32
+r-composed-wide-20261003/signatures.json,0,json,memfd_check_seals_mmap[1].length,2
+r-composed-wide-20261003/signatures.json,0,json,memfd_check_seals_mmap[1][0],struct file *
+r-composed-wide-20261003/signatures.json,0,json,memfd_check_seals_mmap[1][1],u64 *
+r-composed-wide-20261003/signatures.json,0,json,rw_verify_area.length,2
+r-composed-wide-20261003/signatures.json,0,json,rw_verify_area[0],s32
+r-composed-wide-20261003/signatures.json,0,json,rw_verify_area[1].length,4
+r-composed-wide-20261003/signatures.json,0,json,rw_verify_area[1][0],s32
+r-composed-wide-20261003/signatures.json,0,json,rw_verify_area[1][1],struct file *
+r-composed-wide-20261003/signatures.json,0,json,rw_verify_area[1][2],s64 *
+r-composed-wide-20261003/signatures.json,0,json,rw_verify_area[1][3],u64
+r-composed-wide-20261003/signatures.json,0,json,init_file.length,2
+r-composed-wide-20261003/signatures.json,0,json,init_file[0],s32
+r-composed-wide-20261003/signatures.json,0,json,init_file[1].length,3
+r-composed-wide-20261003/signatures.json,0,json,init_file[1][0],struct file *
+r-composed-wide-20261003/signatures.json,0,json,init_file[1][1],s32
+r-composed-wide-20261003/signatures.json,0,json,init_file[1][2],struct cred *
+r-composed-wide-20261003/signatures.json,0,json,exact_match.length,2
+r-composed-wide-20261003/signatures.json,0,json,exact_match[0],struct kobject *
+r-composed-wide-20261003/signatures.json,0,json,exact_match[1].length,3
+r-composed-wide-20261003/signatures.json,0,json,exact_match[1][0],u32
+r-composed-wide-20261003/signatures.json,0,json,exact_match[1][1],s32 *
+r-composed-wide-20261003/signatures.json,0,json,exact_match[1][2],void *
+r-composed-wide-20261003/signatures.json,0,json,exact_lock.length,2
+r-composed-wide-20261003/signatures.json,0,json,exact_lock[0],s32
+r-composed-wide-20261003/signatures.json,0,json,exact_lock[1].length,2
+r-composed-wide-20261003/signatures.json,0,json,exact_lock[1][0],u32
+r-composed-wide-20261003/signatures.json,0,json,exact_lock[1][1],void *
+r-composed-wide-20261003/signatures.json,0,json,bprm_stack_limits.length,2
+r-composed-wide-20261003/signatures.json,0,json,bprm_stack_limits[0],s32
+r-composed-wide-20261003/signatures.json,0,json,bprm_stack_limits[1].length,1
+r-composed-wide-20261003/signatures.json,0,json,bprm_stack_limits[1][0],struct linux_binprm *
+r-composed-wide-20261003/signatures.json,0,json,d_op_flags.length,2
+r-composed-wide-20261003/signatures.json,0,json,d_op_flags[0],u32
+r-composed-wide-20261003/signatures.json,0,json,d_op_flags[1].length,1
+r-composed-wide-20261003/signatures.json,0,json,d_op_flags[1][0],struct dentry_operations *
+r-composed-wide-20261003/signatures.json,0,json,d_flags_for_inode.length,2
+r-composed-wide-20261003/signatures.json,0,json,d_flags_for_inode[0],u32
+r-composed-wide-20261003/signatures.json,0,json,d_flags_for_inode[1].length,1
+r-composed-wide-20261003/signatures.json,0,json,d_flags_for_inode[1][0],struct inode *
+r-composed-wide-20261003/signatures.json,0,json,find_submount.length,2
+r-composed-wide-20261003/signatures.json,0,json,find_submount[0],s32
+r-composed-wide-20261003/signatures.json,0,json,find_submount[1].length,2
+r-composed-wide-20261003/signatures.json,0,json,find_submount[1][0],void *
+r-composed-wide-20261003/signatures.json,0,json,find_submount[1][1],struct dentry *
+r-composed-wide-20261003/signatures.json,0,json,inode_just_drop.length,2
+r-composed-wide-20261003/signatures.json,0,json,inode_just_drop[0],s32
+r-composed-wide-20261003/signatures.json,0,json,inode_just_drop[1].length,1
+r-composed-wide-20261003/signatures.json,0,json,inode_just_drop[1][0],struct inode *
+r-composed-wide-20261003/signatures.json,0,json,inode_init_owner.length,2
+r-composed-wide-20261003/signatures.json,0,json,inode_init_owner[0],void
+r-composed-wide-20261003/signatures.json,0,json,inode_init_owner[1].length,4
+r-composed-wide-20261003/signatures.json,0,json,inode_init_owner[1][0],struct mnt_idmap *
+r-composed-wide-20261003/signatures.json,0,json,inode_init_owner[1][1],struct inode *
+r-composed-wide-20261003/signatures.json,0,json,inode_init_owner[1][2],struct inode *
+r-composed-wide-20261003/signatures.json,0,json,inode_init_owner[1][3],u16
+r-composed-wide-20261003/signatures.json,0,json,__file_ref_put.length,2
+r-composed-wide-20261003/signatures.json,0,json,__file_ref_put[0],u8
+r-composed-wide-20261003/signatures.json,0,json,__file_ref_put[1].length,2
+r-composed-wide-20261003/signatures.json,0,json,__file_ref_put[1][0],void *
+r-composed-wide-20261003/signatures.json,0,json,__file_ref_put[1][1],u64
+r-composed-wide-20261003/signatures.json,0,json,count_mounts.length,2
+r-composed-wide-20261003/signatures.json,0,json,count_mounts[0],s32
+r-composed-wide-20261003/signatures.json,0,json,count_mounts[1].length,2
+r-composed-wide-20261003/signatures.json,0,json,count_mounts[1][0],struct mnt_namespace *
+r-composed-wide-20261003/signatures.json,0,json,count_mounts[1][1],struct mount *
+r-composed-wide-20261003/signatures.json,0,json,kernfs_active.length,2
+r-composed-wide-20261003/signatures.json,0,json,kernfs_active[0],u8
+r-composed-wide-20261003/signatures.json,0,json,kernfs_active[1].length,1
+r-composed-wide-20261003/signatures.json,0,json,kernfs_active[1][0],struct kernfs_node *
+r-composed-wide-20261003/signatures.json,0,json,chacha_permute.length,2
+r-composed-wide-20261003/signatures.json,0,json,chacha_permute[0],void
+r-composed-wide-20261003/signatures.json,0,json,chacha_permute[1].length,2
+r-composed-wide-20261003/signatures.json,0,json,chacha_permute[1][0],struct chacha_state *
+r-composed-wide-20261003/signatures.json,0,json,chacha_permute[1][1],s32
+r-composed-wide-20261003/signatures.json,0,json,chacha_block_generic.length,2
+r-composed-wide-20261003/signatures.json,0,json,chacha_block_generic[0],void
+r-composed-wide-20261003/signatures.json,0,json,chacha_block_generic[1].length,3
+r-composed-wide-20261003/signatures.json,0,json,chacha_block_generic[1][0],struct chacha_state *
+r-composed-wide-20261003/signatures.json,0,json,chacha_block_generic[1][1],u8 *
+r-composed-wide-20261003/signatures.json,0,json,chacha_block_generic[1][2],s32
+r-composed-wide-20261003/signatures.json,0,json,do_output_char.length,2
+r-composed-wide-20261003/signatures.json,0,json,do_output_char[0],s32
+r-composed-wide-20261003/signatures.json,0,json,do_output_char[1].length,3
+r-composed-wide-20261003/signatures.json,0,json,do_output_char[1][0],u8
+r-composed-wide-20261003/signatures.json,0,json,do_output_char[1][1],struct tty_struct *
+r-composed-wide-20261003/signatures.json,0,json,do_output_char[1][2],s32
+r-composed-wide-20261003/signatures.json,0,json,__uart_start.length,2
+r-composed-wide-20261003/signatures.json,0,json,__uart_start[0],void
+r-composed-wide-20261003/signatures.json,0,json,__uart_start[1].length,1
+r-composed-wide-20261003/signatures.json,0,json,__uart_start[1][0],struct uart_state *
+r-composed-wide-20261003/signatures.json,0,json,fast_mix.length,2
+r-composed-wide-20261003/signatures.json,0,json,fast_mix[0],void
+r-composed-wide-20261003/signatures.json,0,json,fast_mix[1].length,3
+r-composed-wide-20261003/signatures.json,0,json,fast_mix[1][0],u64 *
+r-composed-wide-20261003/signatures.json,0,json,fast_mix[1][1],u64
+r-composed-wide-20261003/signatures.json,0,json,fast_mix[1][2],u64
+r-composed-wide-20261003/llvm-seven-stubs/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT Sat Oct  3 18:55:33 UTC 2026"
+r-composed-wide-20261003/llvm-seven-stubs/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/llvm-seven-stubs/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/llvm-seven-stubs/console.log,200,observation,text,libbpf: failed to find BTF for extern '__hrtimer_get_next_event': -2
+r-composed-wide-20261003/llvm-seven-stubs/console.log,229,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-composed-wide-20261003/llvm-seven-stubs/console.log,230,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-composed-wide-20261003/llvm-seven-stubs/console.log,231,observation,text,libbpf: failed to load object '/opt/rw_verify_area.o'
+r-composed-wide-20261003/llvm-seven-stubs/console.log,378,observation,text,R3 invalid mem access 'scalar'
+r-composed-wide-20261003/llvm-seven-stubs/console.log,379,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/llvm-seven-stubs/console.log,396,observation,text,COMPOSED_RESULT selected=7 substituted=5 compiled_calls=396 trace_calls=40785 native_trace_calls=39175 share=0.009709 first_divergence=-1
+r-composed-wide-20261003/llvm-seven-stubs/console.log,396,field,selected,7
+r-composed-wide-20261003/llvm-seven-stubs/console.log,396,field,substituted,5
+r-composed-wide-20261003/llvm-seven-stubs/console.log,396,field,compiled_calls,396
+r-composed-wide-20261003/llvm-seven-stubs/console.log,396,field,trace_calls,40785
+r-composed-wide-20261003/llvm-seven-stubs/console.log,396,field,native_trace_calls,39175
+r-composed-wide-20261003/llvm-seven-stubs/console.log,396,field,share,0.009709
+r-composed-wide-20261003/llvm-seven-stubs/console.log,396,field,first_divergence,-1
+r-composed-wide-20261003/llvm-seven-stubs/guest-result.txt,1,observation,text,done_second=6
+r-composed-wide-20261003/llvm-seven-stubs/guest-result.txt,1,field,done_second,6
+r-composed-wide-20261003/debug/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #6 SMP PREEMPT Sat Oct  3 18:44:43 UTC 2026"
+r-composed-wide-20261003/debug/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/debug/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/exercised-counter/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+r-composed-wide-20261003/exercised-counter/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/exercised-counter/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/exercised-counter/console.log,231,observation,text,COMPOSED_RESULT selected=4 substituted=4 exercised=3 compiled_calls=125 trace_calls=39785 native_trace_calls=38580 share=0.003142 first_divergence=-1
+r-composed-wide-20261003/exercised-counter/console.log,231,field,selected,4
+r-composed-wide-20261003/exercised-counter/console.log,231,field,substituted,4
+r-composed-wide-20261003/exercised-counter/console.log,231,field,exercised,3
+r-composed-wide-20261003/exercised-counter/console.log,231,field,compiled_calls,125
+r-composed-wide-20261003/exercised-counter/console.log,231,field,trace_calls,39785
+r-composed-wide-20261003/exercised-counter/console.log,231,field,native_trace_calls,38580
+r-composed-wide-20261003/exercised-counter/console.log,231,field,share,0.003142
+r-composed-wide-20261003/exercised-counter/console.log,231,field,first_divergence,-1
+r-composed-wide-20261003/exercised-counter/guest-result.txt,1,observation,text,done_second=4
+r-composed-wide-20261003/exercised-counter/guest-result.txt,1,field,done_second,4
+r-composed-wide-20261003/llvm-four/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT Sat Oct  3 18:52:23 UTC 2026"
+r-composed-wide-20261003/llvm-four/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/llvm-four/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/llvm-four/console.log,232,observation,text,COMPOSED_RESULT selected=4 substituted=4 compiled_calls=139 trace_calls=39753 native_trace_calls=38305 share=0.003497 first_divergence=-1
+r-composed-wide-20261003/llvm-four/console.log,232,field,selected,4
+r-composed-wide-20261003/llvm-four/console.log,232,field,substituted,4
+r-composed-wide-20261003/llvm-four/console.log,232,field,compiled_calls,139
+r-composed-wide-20261003/llvm-four/console.log,232,field,trace_calls,39753
+r-composed-wide-20261003/llvm-four/console.log,232,field,native_trace_calls,38305
+r-composed-wide-20261003/llvm-four/console.log,232,field,share,0.003497
+r-composed-wide-20261003/llvm-four/console.log,232,field,first_divergence,-1
+r-composed-wide-20261003/llvm-four/guest-result.txt,1,observation,text,done_second=4
+r-composed-wide-20261003/llvm-four/guest-result.txt,1,field,done_second,4
+r-composed-wide-20261003/all-build.tsv,0,json,rows,47
+r-composed-wide-20261003/all-build.tsv,0,json,columns.length,4
+r-composed-wide-20261003/all-build.tsv,0,json,columns[0],symbol
+r-composed-wide-20261003/all-build.tsv,0,json,columns[1],compile
+r-composed-wide-20261003/all-build.tsv,0,json,columns[2],entry
+r-composed-wide-20261003/all-build.tsv,0,json,columns[3],detail
+r-composed-wide-20261003/all-build.tsv,0,json,malformed_rows,0
+r-composed-wide-20261003/all-build.tsv,0,json,header_recognized,true
+r-composed-wide-20261003/all-build.tsv,0,json,schema_known,true
+r-composed-wide-20261003/all-build.tsv,0,json,schema_source,named header
+r-composed-wide-20261003/all-build.tsv,0,json,outcomes.length,0
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows.length,47
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[0].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[0][0],irq_fpu_usable
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[0][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[0][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[0][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[1].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[1][0],fpstate_reset
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[1][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[1][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[1][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[2].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[2][0],sighand_ctor
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[2][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[2][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[2][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[3].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[3][0],ksoftirqd_should_run
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[3][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[3][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[3][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[4].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[4][0],sigaction_compat_abi
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[4][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[4][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[4][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[5].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[5][0],pid_vnr
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[5][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[5][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[5][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[6].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[6][0],get_pid_task
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[6][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[6][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[6][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[7].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[7][0],__x64_sys_rseq
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[7][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[7][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[7][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[8].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[8][0],notifier_call_chain
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[8][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[8][2],fail
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[8][3],"llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=asm', '/workspaces/repository/.build/r-composed-wide/all-objects/function-trimmed.bc', '-o', '/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s')' returned non-zero exit status 1. "
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[9].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[9][0],sched_use_asym_prio
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[9][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[9][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[9][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[10].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[10][0],arch_cpu_idle_exit
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[10][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[10][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[10][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[11].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[11][0],__accumulate_pelt_segments
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[11][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[11][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[11][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[12].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[12][0],calc_global_load
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[12][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[12][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[12][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[13].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[13][0],calc_global_load_tick
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[13][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[13][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[13][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[14].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[14][0],rcu_is_cpu_rrupt_from_idle
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[14][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[14][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[14][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[15].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[15][0],rcu_gpnum_ovf
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[15][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[15][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[15][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[16].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[16][0],set_normalized_timespec64
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[16][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[16][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[16][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[17].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[17][0],calc_wheel_index
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[17][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[17][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[17][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[18].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[18][0],__hrtimer_get_next_event
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[18][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[18][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[18][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[19].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[19][0],shmem_file_open
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[19][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[19][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[19][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[20].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[20][0],shmem_init_inode
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[20][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[20][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[20][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[21].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[21][0],pcpu_block_update
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[21][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[21][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[21][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[22].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[22][0],workingset_activation
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[22][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[22][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[22][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[23].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[23][0],is_valid_gup_args
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[23][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[23][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[23][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[24].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[24][0],vm_stat_account
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[24][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[24][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[24][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[25].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[25][0],__zone_watermark_ok
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[25][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[25][2],fail
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[25][3],"llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=asm', '/workspaces/repository/.build/r-composed-wide/all-objects/function-trimmed.bc', '-o', '/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s')' returned non-zero exit status 1. "
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[26].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[26][0],kernel_init_pages
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[26][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[26][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[26][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[27].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[27][0],prep_compound_page
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[27][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[27][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[27][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[28].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[28][0],memfd_check_seals_mmap
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[28][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[28][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[28][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[29].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[29][0],rw_verify_area
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[29][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[29][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[29][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[30].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[30][0],init_file
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[30][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[30][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[30][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[31].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[31][0],exact_match
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[31][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[31][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[31][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[32].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[32][0],exact_lock
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[32][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[32][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[32][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[33].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[33][0],bprm_stack_limits
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[33][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[33][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[33][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[34].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[34][0],d_op_flags
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[34][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[34][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[34][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[35].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[35][0],d_flags_for_inode
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[35][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[35][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[35][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[36].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[36][0],find_submount
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[36][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[36][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[36][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[37].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[37][0],inode_just_drop
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[37][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[37][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[37][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[38].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[38][0],inode_init_owner
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[38][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[38][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[38][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[39].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[39][0],__file_ref_put
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[39][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[39][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[39][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[40].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[40][0],count_mounts
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[40][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[40][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[40][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[41].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[41][0],kernfs_active
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[41][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[41][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[41][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[42].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[42][0],chacha_permute
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[42][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[42][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[42][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[43].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[43][0],chacha_block_generic
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[43][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[43][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[43][3],
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[44].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[44][0],do_output_char
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[44][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[44][2],fail
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[44][3],"llvm-mc', '-triple=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s', '-o', '/workspaces/repository/.build/r-composed-wide/all-objects/do_output_char.o')' returned non-zero exit status 1. "
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[45].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[45][0],__uart_start
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[45][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[45][2],fail
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[45][3],"('llvm-mc', '-triple=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s', '-o', '/workspaces/repository/.build/r-composed-wide/all-objects/__uart_start.o')' returned non-zero exit status 1. "
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[46].length,4
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[46][0],fast_mix
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[46][1],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[46][2],pass
+r-composed-wide-20261003/all-build.tsv,0,json,small_rows[46][3],
+r-composed-wide-20261003/all43-pointer-result/console.log,209,repeated_observation,occurrences,25
+r-composed-wide-20261003/all43-pointer-result/console.log,209,repeated_observation,last_source_line,13349
+r-composed-wide-20261003/all43-pointer-result/console.log,210,repeated_observation,occurrences,25
+r-composed-wide-20261003/all43-pointer-result/console.log,210,repeated_observation,last_source_line,13350
+r-composed-wide-20261003/all43-pointer-result/console.log,1609,repeated_observation,occurrences,7
+r-composed-wide-20261003/all43-pointer-result/console.log,1609,repeated_observation,last_source_line,13544
+r-composed-wide-20261003/all43-pointer-result/console.log,1610,repeated_observation,occurrences,7
+r-composed-wide-20261003/all43-pointer-result/console.log,1610,repeated_observation,last_source_line,13545
+r-composed-wide-20261003/all43-pointer-result/console.log,1981,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-pointer-result/console.log,1981,repeated_observation,last_source_line,12604
+r-composed-wide-20261003/all43-pointer-result/console.log,2375,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-pointer-result/console.log,2375,repeated_observation,last_source_line,13708
+r-composed-wide-20261003/all43-pointer-result/console.log,6103,repeated_observation,occurrences,3
+r-composed-wide-20261003/all43-pointer-result/console.log,6103,repeated_observation,last_source_line,12415
+r-composed-wide-20261003/all43-pointer-result/console.log,6105,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-pointer-result/console.log,6105,repeated_observation,last_source_line,12009
+r-composed-wide-20261003/all43-pointer-result/console.log,6337,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-pointer-result/console.log,6337,repeated_observation,last_source_line,8151
+r-composed-wide-20261003/all43-pointer-result/console.log,6587,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-pointer-result/console.log,6587,repeated_observation,last_source_line,12795
+r-composed-wide-20261003/all43-pointer-result/console.log,7168,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-pointer-result/console.log,7168,repeated_observation,last_source_line,10567
+r-composed-wide-20261003/all43-pointer-result/console.log,13198,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-pointer-result/console.log,13198,repeated_observation,last_source_line,13340
+r-composed-wide-20261003/all43-pointer-result/console.log,13199,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-pointer-result/console.log,13199,repeated_observation,last_source_line,13341
+r-composed-wide-20261003/all43-pointer-result/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+r-composed-wide-20261003/all43-pointer-result/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/all43-pointer-result/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/all43-pointer-result/console.log,209,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-composed-wide-20261003/all43-pointer-result/console.log,210,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-composed-wide-20261003/all43-pointer-result/console.log,211,observation,text,libbpf: failed to load object '/opt/__file_ref_put.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,392,observation,text,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+r-composed-wide-20261003/all43-pointer-result/console.log,393,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,403,observation,text,libbpf: failed to load object '/opt/__hrtimer_get_next_event.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,1388,observation,text,processed 70 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,1408,observation,text,libbpf: failed to load object '/opt/bprm_stack_limits.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,1601,observation,text,processed 28 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,1609,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-composed-wide-20261003/all43-pointer-result/console.log,1610,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-composed-wide-20261003/all43-pointer-result/console.log,1611,observation,text,libbpf: failed to load object '/opt/calc_global_load.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,1794,observation,text,3: <invalid BPF map reference>
+r-composed-wide-20261003/all43-pointer-result/console.log,1795,observation,text,BPF map 'calc_glo.bss' is referenced but wasn't created
+r-composed-wide-20261003/all43-pointer-result/console.log,1796,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,1806,observation,text,libbpf: failed to load object '/opt/calc_global_load_tick.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,1981,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,1991,observation,text,libbpf: failed to load object '/opt/calc_wheel_index.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,2375,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,2385,observation,text,libbpf: failed to load object '/opt/chacha_block_generic.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,4340,observation,text,processed 432 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,4350,observation,text,libbpf: failed to load object '/opt/chacha_permute.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,5852,observation,text,processed 339 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,5862,observation,text,libbpf: failed to load object '/opt/count_mounts.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,6103,observation,text,23: <invalid BPF map reference>
+r-composed-wide-20261003/all43-pointer-result/console.log,6104,observation,text,BPF map '.data..read_mos' is referenced but wasn't created
+r-composed-wide-20261003/all43-pointer-result/console.log,6105,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,6115,observation,text,libbpf: failed to load object '/opt/d_flags_for_inode.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,6337,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,6352,observation,text,libbpf: failed to load object '/opt/exact_lock.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,6586,observation,text,"R1 pointer arithmetic on scalar_or_null prohibited, null-check it first"
+r-composed-wide-20261003/all43-pointer-result/console.log,6587,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,6597,observation,text,libbpf: failed to load object '/opt/exact_match.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,6708,observation,text,26: .12....... (85) call bpf_ebpfos_function_result_80c5e504032c#28154
+r-composed-wide-20261003/all43-pointer-result/console.log,6773,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,6783,observation,text,libbpf: failed to load object '/opt/fast_mix.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,7166,observation,text,"invalid access to memory, mem_size=8 off=8 size=8"
+r-composed-wide-20261003/all43-pointer-result/console.log,7166,field,mem_size,8
+r-composed-wide-20261003/all43-pointer-result/console.log,7166,field,off,8
+r-composed-wide-20261003/all43-pointer-result/console.log,7166,field,size,8
+r-composed-wide-20261003/all43-pointer-result/console.log,7168,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,7178,observation,text,libbpf: failed to load object '/opt/find_submount.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,7360,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,7370,observation,text,libbpf: failed to load object '/opt/fpstate_reset.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,7615,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,7625,observation,text,libbpf: failed to load object '/opt/get_pid_task.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,7803,observation,text,50: .12....... (85) call bpf_ebpfos_function_result_c1a7e6823178#28155
+r-composed-wide-20261003/all43-pointer-result/console.log,7857,observation,text,"R7 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)"
+r-composed-wide-20261003/all43-pointer-result/console.log,7857,field,off,"48,"
+r-composed-wide-20261003/all43-pointer-result/console.log,7857,field,var_off,(0x0;
+r-composed-wide-20261003/all43-pointer-result/console.log,7858,observation,text,processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,7868,observation,text,libbpf: failed to load object '/opt/init_file.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,8161,observation,text,libbpf: failed to load object '/opt/inode_init_owner.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,8500,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
+r-composed-wide-20261003/all43-pointer-result/console.log,8501,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,8521,observation,text,libbpf: failed to load object '/opt/is_valid_gup_args.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,8856,observation,text,processed 53 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,8866,observation,text,libbpf: failed to load object '/opt/kernel_init_pages.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,10566,observation,text,R1 pointer arithmetic with <<= operator prohibited
+r-composed-wide-20261003/all43-pointer-result/console.log,10587,observation,text,libbpf: failed to load object '/opt/memfd_check_seals_mmap.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,10814,observation,text,27: <invalid BPF map reference>
+r-composed-wide-20261003/all43-pointer-result/console.log,10815,observation,text,BPF map 'memfd_ch.rodata' is referenced but wasn't created
+r-composed-wide-20261003/all43-pointer-result/console.log,10816,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,10826,observation,text,libbpf: failed to load object '/opt/pcpu_block_update.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,11334,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,11344,observation,text,libbpf: failed to load object '/opt/pid_vnr.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,11522,observation,text,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+r-composed-wide-20261003/all43-pointer-result/console.log,11522,field,off,"136,"
+r-composed-wide-20261003/all43-pointer-result/console.log,11522,field,var_off,(0x0;
+r-composed-wide-20261003/all43-pointer-result/console.log,11523,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,11533,observation,text,libbpf: failed to load object '/opt/prep_compound_page.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,11786,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,11796,observation,text,libbpf: failed to load object '/opt/rcu_gpnum_ovf.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,12008,observation,text,BPF map 'rcu_gpnu.data' is referenced but wasn't created
+r-composed-wide-20261003/all43-pointer-result/console.log,12029,observation,text,libbpf: failed to load object '/opt/sched_use_asym_prio.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,12416,observation,text,BPF map 'sched_us.bss' is referenced but wasn't created
+r-composed-wide-20261003/all43-pointer-result/console.log,12417,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 1 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,12427,observation,text,libbpf: failed to load object '/opt/set_normalized_timespec64.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,12614,observation,text,libbpf: failed to load object '/opt/shmem_file_open.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,12805,observation,text,libbpf: failed to load object '/opt/shmem_init_inode.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,13198,observation,text,R1 invalid mem access 'scalar_or_null'
+r-composed-wide-20261003/all43-pointer-result/console.log,13199,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,13214,observation,text,libbpf: failed to load object '/opt/sighand_ctor.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,13351,observation,text,libbpf: failed to load object '/opt/vm_stat_account.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,13536,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-pointer-result/console.log,13546,observation,text,libbpf: failed to load object '/opt/workingset_activation.o'
+r-composed-wide-20261003/all43-pointer-result/console.log,13706,observation,text,24: <invalid BPF map reference>
+r-composed-wide-20261003/all43-pointer-result/console.log,13707,observation,text,BPF map 'workings.data' is referenced but wasn't created
+r-composed-wide-20261003/all43-pointer-result/console.log,13731,observation,text,COMPOSED_RESULT selected=43 substituted=11 compiled_calls=1841 trace_calls=44052 native_trace_calls=41020 share=0.041792 first_divergence=-1
+r-composed-wide-20261003/all43-pointer-result/console.log,13731,field,selected,43
+r-composed-wide-20261003/all43-pointer-result/console.log,13731,field,substituted,11
+r-composed-wide-20261003/all43-pointer-result/console.log,13731,field,compiled_calls,1841
+r-composed-wide-20261003/all43-pointer-result/console.log,13731,field,trace_calls,44052
+r-composed-wide-20261003/all43-pointer-result/console.log,13731,field,native_trace_calls,41020
+r-composed-wide-20261003/all43-pointer-result/console.log,13731,field,share,0.041792
+r-composed-wide-20261003/all43-pointer-result/console.log,13731,field,first_divergence,-1
+r-composed-wide-20261003/all43-pointer-result/guest-result.txt,1,observation,text,done_second=26
+r-composed-wide-20261003/all43-pointer-result/guest-result.txt,1,field,done_second,26
+r-composed-wide-20261003/four/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #5 SMP PREEMPT Sat Oct  3 18:42:45 UTC 2026"
+r-composed-wide-20261003/four/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/four/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/four/console.log,261,observation,text,Kernel panic - not syncing: Fatal exception in interrupt
+r-composed-wide-20261003/typed-wide-rebound/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #12 SMP PREEMPT Sat Oct  3 19:06:18 UTC 2026"
+r-composed-wide-20261003/typed-wide-rebound/console.log,161,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/typed-wide-rebound/console.log,163,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/typed-wide-rebound/console.log,209,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: No such file or directory
+r-composed-wide-20261003/typed-wide-rebound/console.log,210,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -2
+r-composed-wide-20261003/typed-wide-rebound/console.log,211,observation,text,libbpf: failed to load object '/opt/__hrtimer_get_next_event.o'
+r-composed-wide-20261003/typed-wide-rebound/console.log,215,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-composed-wide-20261003/typed-wide-rebound/console.log,258,observation,text,COMPOSED_RESULT selected=7 substituted=6 compiled_calls=364 trace_calls=47846 native_trace_calls=41571 share=0.007608 first_divergence=-1
+r-composed-wide-20261003/typed-wide-rebound/console.log,258,field,selected,7
+r-composed-wide-20261003/typed-wide-rebound/console.log,258,field,substituted,6
+r-composed-wide-20261003/typed-wide-rebound/console.log,258,field,compiled_calls,364
+r-composed-wide-20261003/typed-wide-rebound/console.log,258,field,trace_calls,47846
+r-composed-wide-20261003/typed-wide-rebound/console.log,258,field,native_trace_calls,41571
+r-composed-wide-20261003/typed-wide-rebound/console.log,258,field,share,0.007608
+r-composed-wide-20261003/typed-wide-rebound/console.log,258,field,first_divergence,-1
+r-composed-wide-20261003/typed-wide-rebound/guest-result.txt,1,observation,text,done_second=12
+r-composed-wide-20261003/typed-wide-rebound/guest-result.txt,1,field,done_second,12
+r-composed-wide-20261003/all43-strict/console.log,202,repeated_observation,occurrences,25
+r-composed-wide-20261003/all43-strict/console.log,202,repeated_observation,last_source_line,13352
+r-composed-wide-20261003/all43-strict/console.log,203,repeated_observation,occurrences,25
+r-composed-wide-20261003/all43-strict/console.log,203,repeated_observation,last_source_line,13353
+r-composed-wide-20261003/all43-strict/console.log,1607,repeated_observation,occurrences,7
+r-composed-wide-20261003/all43-strict/console.log,1607,repeated_observation,last_source_line,13548
+r-composed-wide-20261003/all43-strict/console.log,1978,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-strict/console.log,1978,repeated_observation,last_source_line,12607
+r-composed-wide-20261003/all43-strict/console.log,2372,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-strict/console.log,2372,repeated_observation,last_source_line,13711
+r-composed-wide-20261003/all43-strict/console.log,5857,repeated_observation,occurrences,6
+r-composed-wide-20261003/all43-strict/console.log,5857,repeated_observation,last_source_line,13547
+r-composed-wide-20261003/all43-strict/console.log,6100,repeated_observation,occurrences,3
+r-composed-wide-20261003/all43-strict/console.log,6100,repeated_observation,last_source_line,12418
+r-composed-wide-20261003/all43-strict/console.log,6102,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-strict/console.log,6102,repeated_observation,last_source_line,12012
+r-composed-wide-20261003/all43-strict/console.log,6334,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-strict/console.log,6334,repeated_observation,last_source_line,8148
+r-composed-wide-20261003/all43-strict/console.log,6584,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-strict/console.log,6584,repeated_observation,last_source_line,12798
+r-composed-wide-20261003/all43-strict/console.log,7165,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-strict/console.log,7165,repeated_observation,last_source_line,10564
+r-composed-wide-20261003/all43-strict/console.log,13201,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-strict/console.log,13201,repeated_observation,last_source_line,13343
+r-composed-wide-20261003/all43-strict/console.log,13202,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43-strict/console.log,13202,repeated_observation,last_source_line,13344
+r-composed-wide-20261003/all43-strict/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+r-composed-wide-20261003/all43-strict/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/all43-strict/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/all43-strict/console.log,202,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-composed-wide-20261003/all43-strict/console.log,203,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-composed-wide-20261003/all43-strict/console.log,204,observation,text,libbpf: failed to load object '/opt/__file_ref_put.o'
+r-composed-wide-20261003/all43-strict/console.log,385,observation,text,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+r-composed-wide-20261003/all43-strict/console.log,386,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,396,observation,text,libbpf: failed to load object '/opt/__hrtimer_get_next_event.o'
+r-composed-wide-20261003/all43-strict/console.log,1382,observation,text,processed 70 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,1402,observation,text,libbpf: failed to load object '/opt/bprm_stack_limits.o'
+r-composed-wide-20261003/all43-strict/console.log,1595,observation,text,processed 28 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,1605,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argumentclocksource: Switched to clocksource tsc
+r-composed-wide-20261003/all43-strict/console.log,1607,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-composed-wide-20261003/all43-strict/console.log,1608,observation,text,libbpf: failed to load object '/opt/calc_global_load.o'
+r-composed-wide-20261003/all43-strict/console.log,1791,observation,text,3: <invalid BPF map reference>
+r-composed-wide-20261003/all43-strict/console.log,1792,observation,text,BPF map 'calc_glo.bss' is referenced but wasn't created
+r-composed-wide-20261003/all43-strict/console.log,1793,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,1803,observation,text,libbpf: failed to load object '/opt/calc_global_load_tick.o'
+r-composed-wide-20261003/all43-strict/console.log,1978,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,1988,observation,text,libbpf: failed to load object '/opt/calc_wheel_index.o'
+r-composed-wide-20261003/all43-strict/console.log,2372,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,2382,observation,text,libbpf: failed to load object '/opt/chacha_block_generic.o'
+r-composed-wide-20261003/all43-strict/console.log,4337,observation,text,processed 432 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,4347,observation,text,libbpf: failed to load object '/opt/chacha_permute.o'
+r-composed-wide-20261003/all43-strict/console.log,5849,observation,text,processed 339 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,5857,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-composed-wide-20261003/all43-strict/console.log,5859,observation,text,libbpf: failed to load object '/opt/count_mounts.o'
+r-composed-wide-20261003/all43-strict/console.log,6100,observation,text,23: <invalid BPF map reference>
+r-composed-wide-20261003/all43-strict/console.log,6101,observation,text,BPF map '.data..read_mos' is referenced but wasn't created
+r-composed-wide-20261003/all43-strict/console.log,6102,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,6112,observation,text,libbpf: failed to load object '/opt/d_flags_for_inode.o'
+r-composed-wide-20261003/all43-strict/console.log,6334,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,6349,observation,text,libbpf: failed to load object '/opt/exact_lock.o'
+r-composed-wide-20261003/all43-strict/console.log,6583,observation,text,"R1 pointer arithmetic on scalar_or_null prohibited, null-check it first"
+r-composed-wide-20261003/all43-strict/console.log,6584,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,6594,observation,text,libbpf: failed to load object '/opt/exact_match.o'
+r-composed-wide-20261003/all43-strict/console.log,6705,observation,text,26: .12....... (85) call bpf_ebpfos_function_result_80c5e504032c#28154
+r-composed-wide-20261003/all43-strict/console.log,6770,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,6780,observation,text,libbpf: failed to load object '/opt/fast_mix.o'
+r-composed-wide-20261003/all43-strict/console.log,7163,observation,text,"invalid access to memory, mem_size=8 off=8 size=8"
+r-composed-wide-20261003/all43-strict/console.log,7163,field,mem_size,8
+r-composed-wide-20261003/all43-strict/console.log,7163,field,off,8
+r-composed-wide-20261003/all43-strict/console.log,7163,field,size,8
+r-composed-wide-20261003/all43-strict/console.log,7165,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,7175,observation,text,libbpf: failed to load object '/opt/find_submount.o'
+r-composed-wide-20261003/all43-strict/console.log,7357,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,7367,observation,text,libbpf: failed to load object '/opt/fpstate_reset.o'
+r-composed-wide-20261003/all43-strict/console.log,7612,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,7622,observation,text,libbpf: failed to load object '/opt/get_pid_task.o'
+r-composed-wide-20261003/all43-strict/console.log,7800,observation,text,50: .12....... (85) call bpf_ebpfos_function_result_c1a7e6823178#28155
+r-composed-wide-20261003/all43-strict/console.log,7854,observation,text,"R7 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)"
+r-composed-wide-20261003/all43-strict/console.log,7854,field,off,"48,"
+r-composed-wide-20261003/all43-strict/console.log,7854,field,var_off,(0x0;
+r-composed-wide-20261003/all43-strict/console.log,7855,observation,text,processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,7865,observation,text,libbpf: failed to load object '/opt/init_file.o'
+r-composed-wide-20261003/all43-strict/console.log,8158,observation,text,libbpf: failed to load object '/opt/inode_init_owner.o'
+r-composed-wide-20261003/all43-strict/console.log,8497,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
+r-composed-wide-20261003/all43-strict/console.log,8498,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,8518,observation,text,libbpf: failed to load object '/opt/is_valid_gup_args.o'
+r-composed-wide-20261003/all43-strict/console.log,8853,observation,text,processed 53 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,8863,observation,text,libbpf: failed to load object '/opt/kernel_init_pages.o'
+r-composed-wide-20261003/all43-strict/console.log,10563,observation,text,R1 pointer arithmetic with <<= operator prohibited
+r-composed-wide-20261003/all43-strict/console.log,10584,observation,text,libbpf: failed to load object '/opt/memfd_check_seals_mmap.o'
+r-composed-wide-20261003/all43-strict/console.log,10811,observation,text,27: <invalid BPF map reference>
+r-composed-wide-20261003/all43-strict/console.log,10812,observation,text,BPF map 'memfd_ch.rodata' is referenced but wasn't created
+r-composed-wide-20261003/all43-strict/console.log,10813,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,10823,observation,text,libbpf: failed to load object '/opt/pcpu_block_update.o'
+r-composed-wide-20261003/all43-strict/console.log,11337,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,11347,observation,text,libbpf: failed to load object '/opt/pid_vnr.o'
+r-composed-wide-20261003/all43-strict/console.log,11525,observation,text,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+r-composed-wide-20261003/all43-strict/console.log,11525,field,off,"136,"
+r-composed-wide-20261003/all43-strict/console.log,11525,field,var_off,(0x0;
+r-composed-wide-20261003/all43-strict/console.log,11526,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,11536,observation,text,libbpf: failed to load object '/opt/prep_compound_page.o'
+r-composed-wide-20261003/all43-strict/console.log,11789,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,11799,observation,text,libbpf: failed to load object '/opt/rcu_gpnum_ovf.o'
+r-composed-wide-20261003/all43-strict/console.log,12011,observation,text,BPF map 'rcu_gpnu.data' is referenced but wasn't created
+r-composed-wide-20261003/all43-strict/console.log,12032,observation,text,libbpf: failed to load object '/opt/sched_use_asym_prio.o'
+r-composed-wide-20261003/all43-strict/console.log,12419,observation,text,BPF map 'sched_us.bss' is referenced but wasn't created
+r-composed-wide-20261003/all43-strict/console.log,12420,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 1 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,12430,observation,text,libbpf: failed to load object '/opt/set_normalized_timespec64.o'
+r-composed-wide-20261003/all43-strict/console.log,12617,observation,text,libbpf: failed to load object '/opt/shmem_file_open.o'
+r-composed-wide-20261003/all43-strict/console.log,12808,observation,text,libbpf: failed to load object '/opt/shmem_init_inode.o'
+r-composed-wide-20261003/all43-strict/console.log,13201,observation,text,R1 invalid mem access 'scalar_or_null'
+r-composed-wide-20261003/all43-strict/console.log,13202,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,13217,observation,text,libbpf: failed to load object '/opt/sighand_ctor.o'
+r-composed-wide-20261003/all43-strict/console.log,13354,observation,text,libbpf: failed to load object '/opt/vm_stat_account.o'
+r-composed-wide-20261003/all43-strict/console.log,13539,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43-strict/console.log,13549,observation,text,libbpf: failed to load object '/opt/workingset_activation.o'
+r-composed-wide-20261003/all43-strict/console.log,13709,observation,text,24: <invalid BPF map reference>
+r-composed-wide-20261003/all43-strict/console.log,13710,observation,text,BPF map 'workings.data' is referenced but wasn't created
+r-composed-wide-20261003/all43-strict/console.log,13734,observation,text,COMPOSED_RESULT selected=43 substituted=11 compiled_calls=716 trace_calls=45168 native_trace_calls=39351 share=0.015852 first_divergence=-1
+r-composed-wide-20261003/all43-strict/console.log,13734,field,selected,43
+r-composed-wide-20261003/all43-strict/console.log,13734,field,substituted,11
+r-composed-wide-20261003/all43-strict/console.log,13734,field,compiled_calls,716
+r-composed-wide-20261003/all43-strict/console.log,13734,field,trace_calls,45168
+r-composed-wide-20261003/all43-strict/console.log,13734,field,native_trace_calls,39351
+r-composed-wide-20261003/all43-strict/console.log,13734,field,share,0.015852
+r-composed-wide-20261003/all43-strict/console.log,13734,field,first_divergence,-1
+r-composed-wide-20261003/all43-strict/console.log,13735,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-composed-wide-20261003/all43/console.log,205,repeated_observation,occurrences,25
+r-composed-wide-20261003/all43/console.log,205,repeated_observation,last_source_line,13350
+r-composed-wide-20261003/all43/console.log,206,repeated_observation,occurrences,25
+r-composed-wide-20261003/all43/console.log,206,repeated_observation,last_source_line,13351
+r-composed-wide-20261003/all43/console.log,1610,repeated_observation,occurrences,7
+r-composed-wide-20261003/all43/console.log,1610,repeated_observation,last_source_line,13545
+r-composed-wide-20261003/all43/console.log,1611,repeated_observation,occurrences,7
+r-composed-wide-20261003/all43/console.log,1611,repeated_observation,last_source_line,13546
+r-composed-wide-20261003/all43/console.log,1982,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43/console.log,1982,repeated_observation,last_source_line,12605
+r-composed-wide-20261003/all43/console.log,2376,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43/console.log,2376,repeated_observation,last_source_line,13709
+r-composed-wide-20261003/all43/console.log,6104,repeated_observation,occurrences,3
+r-composed-wide-20261003/all43/console.log,6104,repeated_observation,last_source_line,12416
+r-composed-wide-20261003/all43/console.log,6106,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43/console.log,6106,repeated_observation,last_source_line,12010
+r-composed-wide-20261003/all43/console.log,6338,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43/console.log,6338,repeated_observation,last_source_line,8152
+r-composed-wide-20261003/all43/console.log,6588,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43/console.log,6588,repeated_observation,last_source_line,12796
+r-composed-wide-20261003/all43/console.log,7169,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43/console.log,7169,repeated_observation,last_source_line,10568
+r-composed-wide-20261003/all43/console.log,13199,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43/console.log,13199,repeated_observation,last_source_line,13341
+r-composed-wide-20261003/all43/console.log,13200,repeated_observation,occurrences,2
+r-composed-wide-20261003/all43/console.log,13200,repeated_observation,last_source_line,13342
+r-composed-wide-20261003/all43/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #14 SMP PREEMPT Sat Oct  3 19:15:18 UTC 2026"
+r-composed-wide-20261003/all43/console.log,163,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/all43/console.log,165,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/all43/console.log,205,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-composed-wide-20261003/all43/console.log,206,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-composed-wide-20261003/all43/console.log,207,observation,text,libbpf: failed to load object '/opt/__file_ref_put.o'
+r-composed-wide-20261003/all43/console.log,389,observation,text,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+r-composed-wide-20261003/all43/console.log,390,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43/console.log,400,observation,text,libbpf: failed to load object '/opt/__hrtimer_get_next_event.o'
+r-composed-wide-20261003/all43/console.log,1389,observation,text,processed 70 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+r-composed-wide-20261003/all43/console.log,1409,observation,text,libbpf: failed to load object '/opt/bprm_stack_limits.o'
+r-composed-wide-20261003/all43/console.log,1602,observation,text,processed 28 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+r-composed-wide-20261003/all43/console.log,1610,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-composed-wide-20261003/all43/console.log,1611,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-composed-wide-20261003/all43/console.log,1612,observation,text,libbpf: failed to load object '/opt/calc_global_load.o'
+r-composed-wide-20261003/all43/console.log,1795,observation,text,3: <invalid BPF map reference>
+r-composed-wide-20261003/all43/console.log,1796,observation,text,BPF map 'calc_glo.bss' is referenced but wasn't created
+r-composed-wide-20261003/all43/console.log,1797,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-composed-wide-20261003/all43/console.log,1807,observation,text,libbpf: failed to load object '/opt/calc_global_load_tick.o'
+r-composed-wide-20261003/all43/console.log,1982,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43/console.log,1992,observation,text,libbpf: failed to load object '/opt/calc_wheel_index.o'
+r-composed-wide-20261003/all43/console.log,2376,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43/console.log,2386,observation,text,libbpf: failed to load object '/opt/chacha_block_generic.o'
+r-composed-wide-20261003/all43/console.log,4341,observation,text,processed 432 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-composed-wide-20261003/all43/console.log,4351,observation,text,libbpf: failed to load object '/opt/chacha_permute.o'
+r-composed-wide-20261003/all43/console.log,5853,observation,text,processed 339 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-composed-wide-20261003/all43/console.log,5863,observation,text,libbpf: failed to load object '/opt/count_mounts.o'
+r-composed-wide-20261003/all43/console.log,6104,observation,text,23: <invalid BPF map reference>
+r-composed-wide-20261003/all43/console.log,6105,observation,text,BPF map '.data..read_mos' is referenced but wasn't created
+r-composed-wide-20261003/all43/console.log,6106,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43/console.log,6116,observation,text,libbpf: failed to load object '/opt/d_flags_for_inode.o'
+r-composed-wide-20261003/all43/console.log,6338,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43/console.log,6353,observation,text,libbpf: failed to load object '/opt/exact_lock.o'
+r-composed-wide-20261003/all43/console.log,6587,observation,text,"R1 pointer arithmetic on scalar_or_null prohibited, null-check it first"
+r-composed-wide-20261003/all43/console.log,6588,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43/console.log,6598,observation,text,libbpf: failed to load object '/opt/exact_match.o'
+r-composed-wide-20261003/all43/console.log,6774,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43/console.log,6784,observation,text,libbpf: failed to load object '/opt/fast_mix.o'
+r-composed-wide-20261003/all43/console.log,7167,observation,text,"invalid access to memory, mem_size=8 off=8 size=8"
+r-composed-wide-20261003/all43/console.log,7167,field,mem_size,8
+r-composed-wide-20261003/all43/console.log,7167,field,off,8
+r-composed-wide-20261003/all43/console.log,7167,field,size,8
+r-composed-wide-20261003/all43/console.log,7169,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43/console.log,7179,observation,text,libbpf: failed to load object '/opt/find_submount.o'
+r-composed-wide-20261003/all43/console.log,7361,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43/console.log,7371,observation,text,libbpf: failed to load object '/opt/fpstate_reset.o'
+r-composed-wide-20261003/all43/console.log,7616,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43/console.log,7626,observation,text,libbpf: failed to load object '/opt/get_pid_task.o'
+r-composed-wide-20261003/all43/console.log,7858,observation,text,"R7 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)"
+r-composed-wide-20261003/all43/console.log,7858,field,off,"48,"
+r-composed-wide-20261003/all43/console.log,7858,field,var_off,(0x0;
+r-composed-wide-20261003/all43/console.log,7859,observation,text,processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43/console.log,7869,observation,text,libbpf: failed to load object '/opt/init_file.o'
+r-composed-wide-20261003/all43/console.log,8162,observation,text,libbpf: failed to load object '/opt/inode_init_owner.o'
+r-composed-wide-20261003/all43/console.log,8501,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
+r-composed-wide-20261003/all43/console.log,8502,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-composed-wide-20261003/all43/console.log,8522,observation,text,libbpf: failed to load object '/opt/is_valid_gup_args.o'
+r-composed-wide-20261003/all43/console.log,8857,observation,text,processed 53 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+r-composed-wide-20261003/all43/console.log,8867,observation,text,libbpf: failed to load object '/opt/kernel_init_pages.o'
+r-composed-wide-20261003/all43/console.log,10567,observation,text,R1 pointer arithmetic with <<= operator prohibited
+r-composed-wide-20261003/all43/console.log,10588,observation,text,libbpf: failed to load object '/opt/memfd_check_seals_mmap.o'
+r-composed-wide-20261003/all43/console.log,10815,observation,text,27: <invalid BPF map reference>
+r-composed-wide-20261003/all43/console.log,10816,observation,text,BPF map 'memfd_ch.rodata' is referenced but wasn't created
+r-composed-wide-20261003/all43/console.log,10817,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-composed-wide-20261003/all43/console.log,10827,observation,text,libbpf: failed to load object '/opt/pcpu_block_update.o'
+r-composed-wide-20261003/all43/console.log,11335,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43/console.log,11345,observation,text,libbpf: failed to load object '/opt/pid_vnr.o'
+r-composed-wide-20261003/all43/console.log,11523,observation,text,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+r-composed-wide-20261003/all43/console.log,11523,field,off,"136,"
+r-composed-wide-20261003/all43/console.log,11523,field,var_off,(0x0;
+r-composed-wide-20261003/all43/console.log,11524,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43/console.log,11534,observation,text,libbpf: failed to load object '/opt/prep_compound_page.o'
+r-composed-wide-20261003/all43/console.log,11787,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43/console.log,11797,observation,text,libbpf: failed to load object '/opt/rcu_gpnum_ovf.o'
+r-composed-wide-20261003/all43/console.log,12009,observation,text,BPF map 'rcu_gpnu.data' is referenced but wasn't created
+r-composed-wide-20261003/all43/console.log,12030,observation,text,libbpf: failed to load object '/opt/sched_use_asym_prio.o'
+r-composed-wide-20261003/all43/console.log,12417,observation,text,BPF map 'sched_us.bss' is referenced but wasn't created
+r-composed-wide-20261003/all43/console.log,12418,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 1 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43/console.log,12428,observation,text,libbpf: failed to load object '/opt/set_normalized_timespec64.o'
+r-composed-wide-20261003/all43/console.log,12615,observation,text,libbpf: failed to load object '/opt/shmem_file_open.o'
+r-composed-wide-20261003/all43/console.log,12806,observation,text,libbpf: failed to load object '/opt/shmem_init_inode.o'
+r-composed-wide-20261003/all43/console.log,13199,observation,text,R1 invalid mem access 'scalar_or_null'
+r-composed-wide-20261003/all43/console.log,13200,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43/console.log,13215,observation,text,libbpf: failed to load object '/opt/sighand_ctor.o'
+r-composed-wide-20261003/all43/console.log,13352,observation,text,libbpf: failed to load object '/opt/vm_stat_account.o'
+r-composed-wide-20261003/all43/console.log,13537,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/all43/console.log,13547,observation,text,libbpf: failed to load object '/opt/workingset_activation.o'
+r-composed-wide-20261003/all43/console.log,13707,observation,text,24: <invalid BPF map reference>
+r-composed-wide-20261003/all43/console.log,13708,observation,text,BPF map 'workings.data' is referenced but wasn't created
+r-composed-wide-20261003/all43/console.log,13732,observation,text,COMPOSED_RESULT selected=43 substituted=11 compiled_calls=327 trace_calls=41983 native_trace_calls=39154 share=0.007789 first_divergence=-1
+r-composed-wide-20261003/all43/console.log,13732,field,selected,43
+r-composed-wide-20261003/all43/console.log,13732,field,substituted,11
+r-composed-wide-20261003/all43/console.log,13732,field,compiled_calls,327
+r-composed-wide-20261003/all43/console.log,13732,field,trace_calls,41983
+r-composed-wide-20261003/all43/console.log,13732,field,native_trace_calls,39154
+r-composed-wide-20261003/all43/console.log,13732,field,share,0.007789
+r-composed-wide-20261003/all43/console.log,13732,field,first_divergence,-1
+r-composed-wide-20261003/all43/guest-result.txt,1,observation,text,done_second=26
+r-composed-wide-20261003/all43/guest-result.txt,1,field,done_second,26
+r-composed-wide-20261003/llvm-seven/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT Sat Oct  3 18:52:23 UTC 2026"
+r-composed-wide-20261003/llvm-seven/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/llvm-seven/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/llvm-seven/console.log,198,observation,text,libbpf: failed to find BTF for extern '__hrtimer_get_next_event': -2
+r-composed-wide-20261003/llvm-seven/console.log,226,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-composed-wide-20261003/llvm-seven/console.log,227,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-composed-wide-20261003/llvm-seven/console.log,228,observation,text,libbpf: failed to load object '/opt/rw_verify_area.o'
+r-composed-wide-20261003/llvm-seven/console.log,375,observation,text,R3 invalid mem access 'scalar'
+r-composed-wide-20261003/llvm-seven/console.log,376,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-composed-wide-20261003/llvm-seven/console.log,395,observation,text,COMPOSED_RESULT selected=7 substituted=4 compiled_calls=326 trace_calls=39295 native_trace_calls=41112 share=0.008296 first_divergence=-1
+r-composed-wide-20261003/llvm-seven/console.log,395,field,selected,7
+r-composed-wide-20261003/llvm-seven/console.log,395,field,substituted,4
+r-composed-wide-20261003/llvm-seven/console.log,395,field,compiled_calls,326
+r-composed-wide-20261003/llvm-seven/console.log,395,field,trace_calls,39295
+r-composed-wide-20261003/llvm-seven/console.log,395,field,native_trace_calls,41112
+r-composed-wide-20261003/llvm-seven/console.log,395,field,share,0.008296
+r-composed-wide-20261003/llvm-seven/console.log,395,field,first_divergence,-1
+r-composed-wide-20261003/llvm-seven/guest-result.txt,1,observation,text,done_second=4
+r-composed-wide-20261003/llvm-seven/guest-result.txt,1,field,done_second,4
+r-composed-wide-20261003/first/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT Sat Oct  3 18:35:41 UTC 2026"
+r-composed-wide-20261003/first/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/first/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/first/console.log,258,observation,text,h_Kferrnameel  fpoarn isce c-t not syncing: Fatal exception in interrupt
+r-composed-wide-20261003/typed-wide-kop/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #13 SMP PREEMPT Sat Oct  3 19:13:18 UTC 2026"
+r-composed-wide-20261003/typed-wide-kop/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/typed-wide-kop/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/typed-wide-kop/console.log,203,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-composed-wide-20261003/typed-wide-kop/console.log,204,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-composed-wide-20261003/typed-wide-kop/console.log,205,observation,text,libbpf: failed to load object '/opt/__hrtimer_get_next_event.o'
+r-composed-wide-20261003/typed-wide-kop/console.log,1191,observation,text,processed 70 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+r-composed-wide-20261003/typed-wide-kop/console.log,1237,observation,text,COMPOSED_RESULT selected=7 substituted=6 compiled_calls=246 trace_calls=41383 native_trace_calls=42918 share=0.005944 first_divergence=-1
+r-composed-wide-20261003/typed-wide-kop/console.log,1237,field,selected,7
+r-composed-wide-20261003/typed-wide-kop/console.log,1237,field,substituted,6
+r-composed-wide-20261003/typed-wide-kop/console.log,1237,field,compiled_calls,246
+r-composed-wide-20261003/typed-wide-kop/console.log,1237,field,trace_calls,41383
+r-composed-wide-20261003/typed-wide-kop/console.log,1237,field,native_trace_calls,42918
+r-composed-wide-20261003/typed-wide-kop/console.log,1237,field,share,0.005944
+r-composed-wide-20261003/typed-wide-kop/console.log,1237,field,first_divergence,-1
+r-composed-wide-20261003/typed-wide-kop/guest-result.txt,1,observation,text,done_second=6
+r-composed-wide-20261003/typed-wide-kop/guest-result.txt,1,field,done_second,6
+r-composed-wide-20261003/typed-rw/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #10 SMP PREEMPT Sat Oct  3 18:59:16 UTC 2026"
+r-composed-wide-20261003/typed-rw/console.log,161,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/typed-rw/console.log,163,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/typed-rw/console.log,206,observation,text,libbpf: failed to find BTF for extern '__hrtimer_get_next_event': -2
+r-composed-wide-20261003/typed-rw/console.log,231,observation,text,libbpf: failed to load object '/opt/rw_verify_area.o'
+r-composed-wide-20261003/typed-rw/console.log,250,observation,text,COMPOSED_RESULT selected=7 substituted=5 compiled_calls=325 trace_calls=43686 native_trace_calls=42293 share=0.007439 first_divergence=-1
+r-composed-wide-20261003/typed-rw/console.log,250,field,selected,7
+r-composed-wide-20261003/typed-rw/console.log,250,field,substituted,5
+r-composed-wide-20261003/typed-rw/console.log,250,field,compiled_calls,325
+r-composed-wide-20261003/typed-rw/console.log,250,field,trace_calls,43686
+r-composed-wide-20261003/typed-rw/console.log,250,field,native_trace_calls,42293
+r-composed-wide-20261003/typed-rw/console.log,250,field,share,0.007439
+r-composed-wide-20261003/typed-rw/console.log,250,field,first_divergence,-1
+r-composed-wide-20261003/typed-rw/guest-result.txt,1,observation,text,done_second=13
+r-composed-wide-20261003/typed-rw/guest-result.txt,1,field,done_second,13
+r-composed-wide-20261003/typed-wide/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #11 SMP PREEMPT Sat Oct  3 19:02:50 UTC 2026"
+r-composed-wide-20261003/typed-wide/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/typed-wide/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/typed-wide/console.log,207,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: No such file or directory
+r-composed-wide-20261003/typed-wide/console.log,208,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -2
+r-composed-wide-20261003/typed-wide/console.log,209,observation,text,libbpf: failed to load object '/opt/__hrtimer_get_next_event.o'
+r-composed-wide-20261003/typed-wide/console.log,213,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-composed-wide-20261003/typed-wide/console.log,256,observation,text,COMPOSED_RESULT selected=7 substituted=6 compiled_calls=640 trace_calls=41408 native_trace_calls=42135 share=0.015456 first_divergence=-1
+r-composed-wide-20261003/typed-wide/console.log,256,field,selected,7
+r-composed-wide-20261003/typed-wide/console.log,256,field,substituted,6
+r-composed-wide-20261003/typed-wide/console.log,256,field,compiled_calls,640
+r-composed-wide-20261003/typed-wide/console.log,256,field,trace_calls,41408
+r-composed-wide-20261003/typed-wide/console.log,256,field,native_trace_calls,42135
+r-composed-wide-20261003/typed-wide/console.log,256,field,share,0.015456
+r-composed-wide-20261003/typed-wide/console.log,256,field,first_divergence,-1
+r-composed-wide-20261003/typed-wide/guest-result.txt,1,observation,text,done_second=7
+r-composed-wide-20261003/typed-wide/guest-result.txt,1,field,done_second,7
+r-composed-wide-20261003/typed-rw-fullbtf/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #10 SMP PREEMPT Sat Oct  3 18:59:16 UTC 2026"
+r-composed-wide-20261003/typed-rw-fullbtf/console.log,163,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/typed-rw-fullbtf/console.log,165,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003/typed-rw-fullbtf/console.log,209,observation,text,libbpf: failed to find BTF for extern '__hrtimer_get_next_event': -2
+r-composed-wide-20261003/typed-rw-fullbtf/console.log,256,observation,text,COMPOSED_RESULT selected=7 substituted=6 compiled_calls=540 trace_calls=41580 native_trace_calls=39934 share=0.012987 first_divergence=-1
+r-composed-wide-20261003/typed-rw-fullbtf/console.log,256,field,selected,7
+r-composed-wide-20261003/typed-rw-fullbtf/console.log,256,field,substituted,6
+r-composed-wide-20261003/typed-rw-fullbtf/console.log,256,field,compiled_calls,540
+r-composed-wide-20261003/typed-rw-fullbtf/console.log,256,field,trace_calls,41580
+r-composed-wide-20261003/typed-rw-fullbtf/console.log,256,field,native_trace_calls,39934
+r-composed-wide-20261003/typed-rw-fullbtf/console.log,256,field,share,0.012987
+r-composed-wide-20261003/typed-rw-fullbtf/console.log,256,field,first_divergence,-1
+r-composed-wide-20261003/typed-rw-fullbtf/guest-result.txt,1,observation,text,done_second=9
+r-composed-wide-20261003/typed-rw-fullbtf/guest-result.txt,1,field,done_second,9
+r-composed-wide-20261003/kop-current.tsv,0,json,rows,9
+r-composed-wide-20261003/kop-current.tsv,0,json,columns.length,2
+r-composed-wide-20261003/kop-current.tsv,0,json,columns[0],column_1
+r-composed-wide-20261003/kop-current.tsv,0,json,columns[1],column_2
+r-composed-wide-20261003/kop-current.tsv,0,json,malformed_rows,0
+r-composed-wide-20261003/kop-current.tsv,0,json,header_recognized,false
+r-composed-wide-20261003/kop-current.tsv,0,json,schema_known,false
+r-composed-wide-20261003/kop-current.tsv,0,json,schema_source,unknown
+r-composed-wide-20261003/kop-current.tsv,0,json,outcomes.length,0
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows.length,9
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[0].length,2
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[0][0],xadd64
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[0][1],28166
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[1].length,2
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[1][0],atomic64
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[1][1],28159
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[2].length,2
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[2][0],atomic32
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[2][1],28158
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[3].length,2
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[3][0],bit64
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[3][1],28160
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[4].length,2
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[4][0],compiler_barrier
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[4][1],28162
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[5].length,2
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[5][0],tzcnt64
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[5][1],28165
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[6].length,2
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[6][0],load32
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[6][1],28164
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[7].length,2
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[7][0],current_task
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[7][1],28163
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[8].length,2
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[8][0],cmp_mask
+r-composed-wide-20261003/kop-current.tsv,0,json,small_rows[8][1],28161
+r-composed-wide-20261003/control/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #7 SMP PREEMPT Sat Oct  3 18:46:30 UTC 2026"
+r-composed-wide-20261003/control/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-wide-20261003/control/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-wide-20261003.tar.gz:artifact-counts,0,json,regular_files,55
+r-composed-wide-20261003.tar.gz:artifact-counts,0,json,member_bytes,2102927
+r-composed-wide-20261003.tar.gz:artifact-counts,0,json,extensions..log,21
+r-composed-wide-20261003.tar.gz:artifact-counts,0,json,extensions..txt,13
+r-composed-wide-20261003.tar.gz:artifact-counts,0,json,extensions..sha256,18
+r-composed-wide-20261003.tar.gz:artifact-counts,0,json,extensions..json,1
+r-composed-wide-20261003.tar.gz:artifact-counts,0,json,extensions..tsv,2

@@ -1,16 +1,18 @@
 member,line_in_preview,record,key,value
 r-percpu-read-20261003/extra12/guests/0/qemu-exit-code.txt,1,observation,text,0
-r-percpu-read-20261003/extra12/guests/0/guest.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026"
-r-percpu-read-20261003/extra12/guests/0/guest.log,336,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
-r-percpu-read-20261003/extra12/guests/0/guest.log,340,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-r-percpu-read-20261003/extra12/guests/0/guest.log,464,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_lru_activate': -2
-r-percpu-read-20261003/extra12/guests/0/guest.log,466,observation,text,OPEN_FAIL -2
-r-percpu-read-20261003/extra12/guests/0/guest.log,468,observation,text,LOAD_RESULT 1
-r-percpu-read-20261003/extra12/guests/0/guest.log,546,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_lru_insertion': -2
-r-percpu-read-20261003/extra12/guests/0/guest.log,548,observation,text,OPEN_FAIL -2
-r-percpu-read-20261003/extra12/guests/0/guest.log,550,observation,text,LOAD_RESULT 1
-r-percpu-read-20261003/extra12/guests/0/guest.log,570,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
-r-percpu-read-20261003/extra12/guests/0/guest.log,570,field,exitcode,0x00000100
+r-percpu-read-20261003/extra12/guests/0/guest.log,235,repeated_observation,occurrences,2
+r-percpu-read-20261003/extra12/guests/0/guest.log,235,repeated_observation,last_source_line,276
+r-percpu-read-20261003/extra12/guests/0/guest.log,236,repeated_observation,occurrences,2
+r-percpu-read-20261003/extra12/guests/0/guest.log,236,repeated_observation,last_source_line,277
+r-percpu-read-20261003/extra12/guests/0/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026"
+r-percpu-read-20261003/extra12/guests/0/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-percpu-read-20261003/extra12/guests/0/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-percpu-read-20261003/extra12/guests/0/guest.log,234,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_lru_activate': -2
+r-percpu-read-20261003/extra12/guests/0/guest.log,235,observation,text,OPEN_FAIL -2
+r-percpu-read-20261003/extra12/guests/0/guest.log,236,observation,text,LOAD_RESULT 1
+r-percpu-read-20261003/extra12/guests/0/guest.log,275,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_lru_insertion': -2
+r-percpu-read-20261003/extra12/guests/0/guest.log,287,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+r-percpu-read-20261003/extra12/guests/0/guest.log,287,field,exitcode,0x00000100
 r-percpu-read-20261003/extra12/guests/0/cases.json,0,json,.length,2
 r-percpu-read-20261003/extra12/guests/0/cases.json,0,json,[0].unit,11016
 r-percpu-read-20261003/extra12/guests/0/cases.json,0,json,[0].function,unit
@@ -46,7 +48,43 @@ r-percpu-read-20261003/extra12/coverage.tsv,0,json,counts.first_failure.llvm_err
 r-percpu-read-20261003/extra12/coverage.tsv,0,json,counts.first_failure.unmapped_inline_asm,6
 r-percpu-read-20261003/extra12/coverage.tsv,0,json,counts.first_failure.unresolved_external_btf,2
 r-percpu-read-20261003/extra12/coverage.tsv,0,json,counts.first_failure.builtin_memcpy,1
-r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes.length,0
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes.length,12
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[0].id,4304
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[0].function,wakeup_preempt
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[0].first_failure,llvm_error
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[1].id,4345
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[1].function,kick_process
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[1].first_failure,llvm_error
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[2].id,4490
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[2].function,attach_entity_load_avg
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[2].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[3].id,4745
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[3].function,wakeup_preempt_idle
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[3].first_failure,llvm_error
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[4].id,6430
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[4].function,timekeeping_update_from_shadow
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[4].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[5].id,11016
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[5].function,lru_activate
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[5].first_failure,unresolved_external_btf
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[6].id,11019
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[6].function,lru_add
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[6].first_failure,unresolved_external_btf
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[7].id,12524
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[7].function,kmem_cache_alloc_from_sheaf_noprof
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[7].first_failure,builtin_memcpy
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[8].id,12838
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[8].function,vfs_getattr_nosec
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[8].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[9].id,12854
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[9].function,vfs_statx_path
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[9].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[10].id,13284
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[10].function,inode_update_time
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[10].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[11].id,13286
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[11].function,inode_set_ctime_current
+r-percpu-read-20261003/extra12/coverage.tsv,0,json,outcomes[11].first_failure,unmapped_inline_asm
 r-percpu-read-20261003/extra12/coverage.tsv,0,json,numeric.internal_calls.count,12
 r-percpu-read-20261003/extra12/coverage.tsv,0,json,numeric.internal_calls.min,1.0
 r-percpu-read-20261003/extra12/coverage.tsv,0,json,numeric.internal_calls.max,7.0
@@ -265,17 +303,20 @@ r-percpu-read-20261003/extra12/coverage.tsv,0,json,small_rows[11][13],unmapped_i
 r-percpu-read-20261003/extra12/coverage.tsv,0,json,small_rows[11][14],"atomic_cmpxchg32:ready,atomic_cmpxchg64:ready,memory_barrier:memory_order_proof_needed,pause:ready,percpu_access:typed_pointer_proof_needed"
 r-percpu-read-20261003/extra12/coverage.tsv,0,json,small_rows[11][15],/workspaces/repository/.build/r-percpu-read/extra/work/13286
 r-percpu-read-20261003/first17/guests/0/qemu-exit-code.txt,1,observation,text,0
-r-percpu-read-20261003/first17/guests/0/guest.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026"
-r-percpu-read-20261003/first17/guests/0/guest.log,336,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
-r-percpu-read-20261003/first17/guests/0/guest.log,340,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-r-percpu-read-20261003/first17/guests/0/guest.log,470,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-r-percpu-read-20261003/first17/guests/0/guest.log,472,observation,text,OPEN_FAIL -2
-r-percpu-read-20261003/first17/guests/0/guest.log,474,observation,text,LOAD_RESULT 1
-r-percpu-read-20261003/first17/guests/0/guest.log,572,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-r-percpu-read-20261003/first17/guests/0/guest.log,574,observation,text,OPEN_FAIL -2
-r-percpu-read-20261003/first17/guests/0/guest.log,576,observation,text,LOAD_RESULT 1
-r-percpu-read-20261003/first17/guests/0/guest.log,608,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
-r-percpu-read-20261003/first17/guests/0/guest.log,608,field,exitcode,0x00000100
+r-percpu-read-20261003/first17/guests/0/guest.log,237,repeated_observation,occurrences,2
+r-percpu-read-20261003/first17/guests/0/guest.log,237,repeated_observation,last_source_line,288
+r-percpu-read-20261003/first17/guests/0/guest.log,238,repeated_observation,occurrences,2
+r-percpu-read-20261003/first17/guests/0/guest.log,238,repeated_observation,last_source_line,289
+r-percpu-read-20261003/first17/guests/0/guest.log,239,repeated_observation,occurrences,2
+r-percpu-read-20261003/first17/guests/0/guest.log,239,repeated_observation,last_source_line,290
+r-percpu-read-20261003/first17/guests/0/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026"
+r-percpu-read-20261003/first17/guests/0/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-percpu-read-20261003/first17/guests/0/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-percpu-read-20261003/first17/guests/0/guest.log,237,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
+r-percpu-read-20261003/first17/guests/0/guest.log,238,observation,text,OPEN_FAIL -2
+r-percpu-read-20261003/first17/guests/0/guest.log,239,observation,text,LOAD_RESULT 1
+r-percpu-read-20261003/first17/guests/0/guest.log,306,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+r-percpu-read-20261003/first17/guests/0/guest.log,306,field,exitcode,0x00000100
 r-percpu-read-20261003/first17/guests/0/cases.json,0,json,.length,2
 r-percpu-read-20261003/first17/guests/0/cases.json,0,json,[0].unit,4302
 r-percpu-read-20261003/first17/guests/0/cases.json,0,json,[0].function,unit
@@ -310,7 +351,58 @@ r-percpu-read-20261003/first17/coverage.tsv,0,json,schema_source,named header
 r-percpu-read-20261003/first17/coverage.tsv,0,json,counts.first_failure.unresolved_external_btf,2
 r-percpu-read-20261003/first17/coverage.tsv,0,json,counts.first_failure.unmapped_inline_asm,14
 r-percpu-read-20261003/first17/coverage.tsv,0,json,counts.first_failure.backend_select,1
-r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes.length,0
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes.length,17
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[0].id,4302
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[0].function,___task_rq_lock
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[0].first_failure,unresolved_external_btf
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[1].id,4465
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[1].function,set_next_task_fair
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[1].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[2].id,4466
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[2].function,select_task_rq_fair
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[2].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[3].id,4502
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[3].function,__sched_balance_update_blocked_averages
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[3].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[4].id,12474
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[4].function,free_to_pcs
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[4].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[5].id,12482
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[5].function,alloc_from_pcs
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[5].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[6].id,12971
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[6].function,complete_walk
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[6].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[7].id,12974
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[7].function,try_to_unlazy
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[7].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[8].id,12975
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[8].function,legitimize_links
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[8].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[9].id,12976
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[9].function,__legitimize_path
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[9].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[10].id,12977
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[10].function,legitimize_root
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[10].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[11].id,12990
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[11].function,set_root.14172
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[11].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[12].id,12991
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[12].function,path_get
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[12].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[13].id,13242
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[13].function,dput_to_list
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[13].first_failure,backend_select
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[14].id,13454
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[14].function,get_fs_type
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[14].first_failure,unresolved_external_btf
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[15].id,13523
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[15].function,__legitimize_mnt
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[15].first_failure,unmapped_inline_asm
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[16].id,18096
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[16].function,serial8250_interrupt
+r-percpu-read-20261003/first17/coverage.tsv,0,json,outcomes[16].first_failure,unmapped_inline_asm
 r-percpu-read-20261003/first17/coverage.tsv,0,json,numeric.internal_calls.count,17
 r-percpu-read-20261003/first17/coverage.tsv,0,json,numeric.internal_calls.min,0.0
 r-percpu-read-20261003/first17/coverage.tsv,0,json,numeric.internal_calls.max,14.0
@@ -613,3 +705,11 @@ r-percpu-read-20261003/first17/coverage.tsv,0,json,small_rows[16][12],not_run
 r-percpu-read-20261003/first17/coverage.tsv,0,json,small_rows[16][13],unmapped_inline_asm
 r-percpu-read-20261003/first17/coverage.tsv,0,json,small_rows[16][14],"atomic_cmpxchg32:ready,pause:ready,percpu_access:typed_pointer_proof_needed"
 r-percpu-read-20261003/first17/coverage.tsv,0,json,small_rows[16][15],/workspaces/repository/.build/r-percpu-read/candidate/work/18096
+r-percpu-read-20261003.tar.gz:artifact-counts,0,json,regular_files,14
+r-percpu-read-20261003.tar.gz:artifact-counts,0,json,member_bytes,50836
+r-percpu-read-20261003.tar.gz:artifact-counts,0,json,extensions..txt,4
+r-percpu-read-20261003.tar.gz:artifact-counts,0,json,extensions..log,2
+r-percpu-read-20261003.tar.gz:artifact-counts,0,json,extensions..sha256,2
+r-percpu-read-20261003.tar.gz:artifact-counts,0,json,extensions..json,2
+r-percpu-read-20261003.tar.gz:artifact-counts,0,json,extensions..tsv,2
+r-percpu-read-20261003.tar.gz:artifact-counts,0,json,extensions..py,2

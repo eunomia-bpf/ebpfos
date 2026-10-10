@@ -1,83 +1,83 @@
 member,line_in_preview,record,key,value
-r-pointer-identity-20261003/thirteen/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #20 SMP PREEMPT Sat Oct  3 21:12:36 UTC 2026"
-r-pointer-identity-20261003/thirteen/console.log,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
-r-pointer-identity-20261003/thirteen/console.log,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-r-pointer-identity-20261003/thirteen/console.log,411,observation,text,libbpf: BTF loading error: -22
-r-pointer-identity-20261003/thirteen/console.log,449,observation,text,[8] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-pointer-identity-20261003/thirteen/console.log,449,field,type_id,0
-r-pointer-identity-20261003/thirteen/console.log,449,field,linkage,1
-r-pointer-identity-20261003/thirteen/console.log,455,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
-r-pointer-identity-20261003/thirteen/console.log,507,observation,text,libbpf: BTF loading error: -22
-r-pointer-identity-20261003/thirteen/console.log,545,observation,text,[8] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-pointer-identity-20261003/thirteen/console.log,545,field,type_id,0
-r-pointer-identity-20261003/thirteen/console.log,545,field,linkage,1
-r-pointer-identity-20261003/thirteen/console.log,551,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
-r-pointer-identity-20261003/thirteen/console.log,603,observation,text,libbpf: BTF loading error: -22
-r-pointer-identity-20261003/thirteen/console.log,665,observation,text,[18] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-pointer-identity-20261003/thirteen/console.log,665,field,type_id,0
-r-pointer-identity-20261003/thirteen/console.log,665,field,linkage,1
-r-pointer-identity-20261003/thirteen/console.log,671,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
-r-pointer-identity-20261003/thirteen/console.log,683,observation,text,libbpf: BTF loading error: -22
-r-pointer-identity-20261003/thirteen/console.log,721,observation,text,[8] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-pointer-identity-20261003/thirteen/console.log,721,field,type_id,0
-r-pointer-identity-20261003/thirteen/console.log,721,field,linkage,1
-r-pointer-identity-20261003/thirteen/console.log,727,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
-r-pointer-identity-20261003/thirteen/console.log,777,observation,text,COMPOSED_RESULT selected=13 substituted=13 exercised=12 compiled_calls=1167 trace_calls=76914 native_trace_calls=73134 share=0.015173 first_divergence=-1
-r-pointer-identity-20261003/thirteen/console.log,777,field,selected,13
-r-pointer-identity-20261003/thirteen/console.log,777,field,substituted,13
-r-pointer-identity-20261003/thirteen/console.log,777,field,exercised,12
-r-pointer-identity-20261003/thirteen/console.log,777,field,compiled_calls,1167
-r-pointer-identity-20261003/thirteen/console.log,777,field,trace_calls,76914
-r-pointer-identity-20261003/thirteen/console.log,777,field,native_trace_calls,73134
-r-pointer-identity-20261003/thirteen/console.log,777,field,share,0.015173
-r-pointer-identity-20261003/thirteen/console.log,777,field,first_divergence,-1
+r-pointer-identity-20261003/thirteen/console.log,207,repeated_observation,occurrences,4
+r-pointer-identity-20261003/thirteen/console.log,207,repeated_observation,last_source_line,343
+r-pointer-identity-20261003/thirteen/console.log,226,repeated_observation,occurrences,3
+r-pointer-identity-20261003/thirteen/console.log,226,repeated_observation,last_source_line,362
+r-pointer-identity-20261003/thirteen/console.log,229,repeated_observation,occurrences,4
+r-pointer-identity-20261003/thirteen/console.log,229,repeated_observation,last_source_line,365
+r-pointer-identity-20261003/thirteen/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #20 SMP PREEMPT Sat Oct  3 21:12:36 UTC 2026"
+r-pointer-identity-20261003/thirteen/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-pointer-identity-20261003/thirteen/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-pointer-identity-20261003/thirteen/console.log,207,observation,text,libbpf: BTF loading error: -22
+r-pointer-identity-20261003/thirteen/console.log,226,observation,text,[8] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-pointer-identity-20261003/thirteen/console.log,226,field,type_id,0
+r-pointer-identity-20261003/thirteen/console.log,226,field,linkage,1
+r-pointer-identity-20261003/thirteen/console.log,229,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-pointer-identity-20261003/thirteen/console.log,334,observation,text,[18] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-pointer-identity-20261003/thirteen/console.log,334,field,type_id,0
+r-pointer-identity-20261003/thirteen/console.log,334,field,linkage,1
+r-pointer-identity-20261003/thirteen/console.log,390,observation,text,COMPOSED_RESULT selected=13 substituted=13 exercised=12 compiled_calls=1167 trace_calls=76914 native_trace_calls=73134 share=0.015173 first_divergence=-1
+r-pointer-identity-20261003/thirteen/console.log,390,field,selected,13
+r-pointer-identity-20261003/thirteen/console.log,390,field,substituted,13
+r-pointer-identity-20261003/thirteen/console.log,390,field,exercised,12
+r-pointer-identity-20261003/thirteen/console.log,390,field,compiled_calls,1167
+r-pointer-identity-20261003/thirteen/console.log,390,field,trace_calls,76914
+r-pointer-identity-20261003/thirteen/console.log,390,field,native_trace_calls,73134
+r-pointer-identity-20261003/thirteen/console.log,390,field,share,0.015173
+r-pointer-identity-20261003/thirteen/console.log,390,field,first_divergence,-1
 r-pointer-identity-20261003/thirteen/guest-result.txt,1,observation,text,done_second=11
 r-pointer-identity-20261003/thirteen/guest-result.txt,1,field,done_second,11
-r-pointer-identity-20261003/ignored-pointer/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #20 SMP PREEMPT Sat Oct  3 21:12:36 UTC 2026"
-r-pointer-identity-20261003/ignored-pointer/console.log,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
-r-pointer-identity-20261003/ignored-pointer/console.log,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-r-pointer-identity-20261003/ignored-pointer/console.log,417,observation,text,COMPOSED_RESULT selected=1 substituted=1 exercised=0 compiled_calls=0 trace_calls=38660 native_trace_calls=38999 share=0.000000 first_divergence=-1
-r-pointer-identity-20261003/ignored-pointer/console.log,417,field,selected,1
-r-pointer-identity-20261003/ignored-pointer/console.log,417,field,substituted,1
-r-pointer-identity-20261003/ignored-pointer/console.log,417,field,exercised,0
-r-pointer-identity-20261003/ignored-pointer/console.log,417,field,compiled_calls,0
-r-pointer-identity-20261003/ignored-pointer/console.log,417,field,trace_calls,38660
-r-pointer-identity-20261003/ignored-pointer/console.log,417,field,native_trace_calls,38999
-r-pointer-identity-20261003/ignored-pointer/console.log,417,field,share,0.000000
-r-pointer-identity-20261003/ignored-pointer/console.log,417,field,first_divergence,-1
-r-pointer-identity-20261003/ignored-pointer/console.log,419,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
-r-pointer-identity-20261003/one/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #19 SMP PREEMPT Sat Oct  3 21:10:22 UTC 2026"
-r-pointer-identity-20261003/one/console.log,316,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
-r-pointer-identity-20261003/one/console.log,320,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-r-pointer-identity-20261003/one/console.log,400,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
-r-pointer-identity-20261003/one/console.log,402,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
-r-pointer-identity-20261003/one/console.log,404,observation,text,libbpf: failed to load object '/opt/exact_match.o'
-r-pointer-identity-20261003/one/console.log,656,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-pointer-identity-20261003/one/console.log,684,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
-r-pointer-identity-20261003/dev-null/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #20 SMP PREEMPT Sat Oct  3 21:12:36 UTC 2026"
-r-pointer-identity-20261003/dev-null/console.log,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
-r-pointer-identity-20261003/dev-null/console.log,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-r-pointer-identity-20261003/dev-null/console.log,419,observation,text,COMPOSED_RESULT selected=1 substituted=1 exercised=0 compiled_calls=0 trace_calls=48956 native_trace_calls=50187 share=0.000000 first_divergence=-1
-r-pointer-identity-20261003/dev-null/console.log,419,field,selected,1
-r-pointer-identity-20261003/dev-null/console.log,419,field,substituted,1
-r-pointer-identity-20261003/dev-null/console.log,419,field,exercised,0
-r-pointer-identity-20261003/dev-null/console.log,419,field,compiled_calls,0
-r-pointer-identity-20261003/dev-null/console.log,419,field,trace_calls,48956
-r-pointer-identity-20261003/dev-null/console.log,419,field,native_trace_calls,50187
-r-pointer-identity-20261003/dev-null/console.log,419,field,share,0.000000
-r-pointer-identity-20261003/dev-null/console.log,419,field,first_divergence,-1
-r-pointer-identity-20261003/dev-null/console.log,421,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
-r-pointer-identity-20261003/fresh-char/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #20 SMP PREEMPT Sat Oct  3 21:12:36 UTC 2026"
-r-pointer-identity-20261003/fresh-char/console.log,317,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
-r-pointer-identity-20261003/fresh-char/console.log,321,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-r-pointer-identity-20261003/fresh-char/console.log,413,observation,text,COMPOSED_RESULT selected=1 substituted=1 exercised=1 compiled_calls=1 trace_calls=70129 native_trace_calls=71283 share=0.000014 first_divergence=-1
-r-pointer-identity-20261003/fresh-char/console.log,413,field,selected,1
-r-pointer-identity-20261003/fresh-char/console.log,413,field,substituted,1
-r-pointer-identity-20261003/fresh-char/console.log,413,field,exercised,1
-r-pointer-identity-20261003/fresh-char/console.log,413,field,compiled_calls,1
-r-pointer-identity-20261003/fresh-char/console.log,413,field,trace_calls,70129
-r-pointer-identity-20261003/fresh-char/console.log,413,field,native_trace_calls,71283
-r-pointer-identity-20261003/fresh-char/console.log,413,field,share,0.000014
-r-pointer-identity-20261003/fresh-char/console.log,413,field,first_divergence,-1
+r-pointer-identity-20261003/ignored-pointer/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #20 SMP PREEMPT Sat Oct  3 21:12:36 UTC 2026"
+r-pointer-identity-20261003/ignored-pointer/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-pointer-identity-20261003/ignored-pointer/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-pointer-identity-20261003/ignored-pointer/console.log,210,observation,text,COMPOSED_RESULT selected=1 substituted=1 exercised=0 compiled_calls=0 trace_calls=38660 native_trace_calls=38999 share=0.000000 first_divergence=-1
+r-pointer-identity-20261003/ignored-pointer/console.log,210,field,selected,1
+r-pointer-identity-20261003/ignored-pointer/console.log,210,field,substituted,1
+r-pointer-identity-20261003/ignored-pointer/console.log,210,field,exercised,0
+r-pointer-identity-20261003/ignored-pointer/console.log,210,field,compiled_calls,0
+r-pointer-identity-20261003/ignored-pointer/console.log,210,field,trace_calls,38660
+r-pointer-identity-20261003/ignored-pointer/console.log,210,field,native_trace_calls,38999
+r-pointer-identity-20261003/ignored-pointer/console.log,210,field,share,0.000000
+r-pointer-identity-20261003/ignored-pointer/console.log,210,field,first_divergence,-1
+r-pointer-identity-20261003/ignored-pointer/console.log,211,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-pointer-identity-20261003/one/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #19 SMP PREEMPT Sat Oct  3 21:10:22 UTC 2026"
+r-pointer-identity-20261003/one/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-pointer-identity-20261003/one/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-pointer-identity-20261003/one/console.log,202,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-pointer-identity-20261003/one/console.log,203,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-pointer-identity-20261003/one/console.log,204,observation,text,libbpf: failed to load object '/opt/exact_match.o'
+r-pointer-identity-20261003/one/console.log,283,observation,text,17: .12....... (85) call bpf_ebpfos_function_result_80c5e504032c#28161
+r-pointer-identity-20261003/one/console.log,330,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-identity-20261003/one/console.log,344,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-pointer-identity-20261003/dev-null/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #20 SMP PREEMPT Sat Oct  3 21:12:36 UTC 2026"
+r-pointer-identity-20261003/dev-null/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-pointer-identity-20261003/dev-null/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-pointer-identity-20261003/dev-null/console.log,211,observation,text,COMPOSED_RESULT selected=1 substituted=1 exercised=0 compiled_calls=0 trace_calls=48956 native_trace_calls=50187 share=0.000000 first_divergence=-1
+r-pointer-identity-20261003/dev-null/console.log,211,field,selected,1
+r-pointer-identity-20261003/dev-null/console.log,211,field,substituted,1
+r-pointer-identity-20261003/dev-null/console.log,211,field,exercised,0
+r-pointer-identity-20261003/dev-null/console.log,211,field,compiled_calls,0
+r-pointer-identity-20261003/dev-null/console.log,211,field,trace_calls,48956
+r-pointer-identity-20261003/dev-null/console.log,211,field,native_trace_calls,50187
+r-pointer-identity-20261003/dev-null/console.log,211,field,share,0.000000
+r-pointer-identity-20261003/dev-null/console.log,211,field,first_divergence,-1
+r-pointer-identity-20261003/dev-null/console.log,212,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-pointer-identity-20261003/fresh-char/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #20 SMP PREEMPT Sat Oct  3 21:12:36 UTC 2026"
+r-pointer-identity-20261003/fresh-char/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-pointer-identity-20261003/fresh-char/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-pointer-identity-20261003/fresh-char/console.log,208,observation,text,COMPOSED_RESULT selected=1 substituted=1 exercised=1 compiled_calls=1 trace_calls=70129 native_trace_calls=71283 share=0.000014 first_divergence=-1
+r-pointer-identity-20261003/fresh-char/console.log,208,field,selected,1
+r-pointer-identity-20261003/fresh-char/console.log,208,field,substituted,1
+r-pointer-identity-20261003/fresh-char/console.log,208,field,exercised,1
+r-pointer-identity-20261003/fresh-char/console.log,208,field,compiled_calls,1
+r-pointer-identity-20261003/fresh-char/console.log,208,field,trace_calls,70129
+r-pointer-identity-20261003/fresh-char/console.log,208,field,native_trace_calls,71283
+r-pointer-identity-20261003/fresh-char/console.log,208,field,share,0.000014
+r-pointer-identity-20261003/fresh-char/console.log,208,field,first_divergence,-1
 r-pointer-identity-20261003/fresh-char/guest-result.txt,1,observation,text,done_second=5
 r-pointer-identity-20261003/fresh-char/guest-result.txt,1,field,done_second,5
+r-pointer-identity-20261003.tar.gz:artifact-counts,0,json,regular_files,12
+r-pointer-identity-20261003.tar.gz:artifact-counts,0,json,member_bytes,75179
+r-pointer-identity-20261003.tar.gz:artifact-counts,0,json,extensions..log,5
+r-pointer-identity-20261003.tar.gz:artifact-counts,0,json,extensions..txt,2
+r-pointer-identity-20261003.tar.gz:artifact-counts,0,json,extensions..sha256,5

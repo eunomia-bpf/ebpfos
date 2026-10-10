@@ -1,7 +1,5 @@
 # r-composed-unused-pointer-20261003.tar.gz
 
-Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
-
 Recorded 2026-10-10 from `results/r-composed-unused-pointer-20261003.tar.gz`. Run date 2026-10-03 (name); lane R; stored allocation 8,192 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -13,28 +11,30 @@ From [docs/history/runtime-before-end-state/composed-unused-pointer.md](../../..
 Recorded command/input/tool observations:
 
 - `r-composed-unused-pointer-20261003/five/console.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026
-- `r-composed-unused-pointer-20261003/five-gpl/console.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026
+- `r-composed-unused-pointer-20261003/five-gpl/console.log`: Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026
 
 Observed results (source statements, including failed attempts):
 
+- `r-composed-unused-pointer-20261003/five/console.log`: libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+- `r-composed-unused-pointer-20261003/five/console.log`: libbpf: prog 'ebpfos_function_entry': failed to load: -22
 - `r-composed-unused-pointer-20261003/five/console.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
 - `r-composed-unused-pointer-20261003/five/console.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-- `r-composed-unused-pointer-20261003/five/console.log`: COMPOSED_RESULT selected=5 substituted=4 exercised=3 compiled_calls=169 trace_calls=39325 native_trace_calls=42594 share=0.004298 first_divergence=-1
-- `r-composed-unused-pointer-20261003/five/console.log`: COMPOSED_FAIL divergence, incomplete admission, or no compiled calls
-- `r-composed-unused-pointer-20261003/five/console.log`: Command line: console=ttyS0 panic=-1 init=/init
-- `r-composed-unused-pointer-20261003/five/console.log`: Kernel command line: console=ttyS0 panic=-1 init=/init
-- `r-composed-unused-pointer-20261003/five/console.log`: processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-- `r-composed-unused-pointer-20261003/five-gpl/console.log`: Command line: console=ttyS0 panic=-1 init=/init
-- `r-composed-unused-pointer-20261003/five-gpl/console.log`: Kernel command line: console=ttyS0 panic=-1 init=/init
-- `r-composed-unused-pointer-20261003/five-gpl/console.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
-- `r-composed-unused-pointer-20261003/five-gpl/console.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-- `r-composed-unused-pointer-20261003/five-gpl/console.log`: COMPOSED_RESULT selected=5 substituted=5 exercised=4 compiled_calls=204 trace_calls=40374 native_trace_calls=39021 share=0.005053 first_divergence=-1
 - `r-composed-unused-pointer-20261003/five-gpl/guest-result.txt`: done_second=6
+- `r-composed-unused-pointer-20261003.tar.gz:artifact-counts`: regular_files=5
+- `r-composed-unused-pointer-20261003.tar.gz:artifact-counts`: member_bytes=29250
 
-The extract contains 28 observation/field/table rows from 0 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 36 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 5 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
+Inspection listed 5 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-CSV extracts: [r-composed-unused-pointer-20261003.tar.gz.key-001.csv](r-composed-unused-pointer-20261003.tar.gz.key-001.csv).
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [r-composed-unused-pointer-20261003.tar.gz.001.csv](r-composed-unused-pointer-20261003.tar.gz.001.csv).

@@ -1,7 +1,5 @@
 # r-entry-inline-20261003.tar.gz
 
-Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
-
 Recorded 2026-10-10 from `results/r-entry-inline-20261003.tar.gz`. Run date 2026-10-03 (name); lane R; stored allocation 1,617,920 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -14,36 +12,34 @@ From [docs/history/runtime-before-end-state/entry-inline-metric.md](../../../doc
 > and exact source/plugin hashes in `manifest.json`). This result measures
 > standalone admission of the exact set, not composed BusyBox execution.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Recorded command/input/tool observations:
+
+- `r-entry-inline-20261003/merged/control-shared/guest-1.log.gz`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026
+- `r-entry-inline-20261003/merged/control-shared/guest-0.log.gz`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026
+- `r-entry-inline-20261003/merged/control-shared/guest-2.log.gz`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026
 
 Observed results (source statements, including failed attempts):
 
-- `r-entry-inline-20261003/merged/control-shared/coverage.tsv`: counts.first_failure.unmapped_x86_operation=724
-- `r-entry-inline-20261003/merged/control-shared/coverage.tsv`: counts.first_failure.unresolved_external_btf=65
-- `r-entry-inline-20261003/merged/control-shared/coverage.tsv`: counts.first_failure.verifier_pointer_type=41
-- `r-entry-inline-20261003/merged/control-shared/coverage.tsv`: counts.first_failure.=75
-- `r-entry-inline-20261003/merged/control-shared/coverage.tsv`: counts.first_failure.verifier_invalid_access=33
-- `r-entry-inline-20261003/merged/control-shared/coverage.tsv`: counts.first_failure.unmapped_inline_asm=38
-- `r-entry-inline-20261003/merged/candidate-shared/coverage.tsv`: counts.first_failure.builtin_memcpy=1
-- `r-entry-inline-20261003/merged/candidate-shared/coverage.tsv`: counts.first_failure.backend_select=1
-- `r-entry-inline-20261003/merged/candidate-shared/coverage.tsv`: counts.first_failure.bpf_call_abi=2
-- `r-entry-inline-20261003/merged/candidate-shared/coverage.tsv`: numeric.internal_calls.count=993
-- `r-entry-inline-20261003/merged/candidate-shared/coverage.tsv`: numeric.donor_calls.count=993
-- `r-entry-inline-20261003/merged/candidate-shared/coverage.tsv`: numeric.indirect_calls.count=993
+- `r-entry-inline-20261003/merged/control-shared/guest-1.log.gz`: libbpf: object '11358__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step...
+- `r-entry-inline-20261003/merged/control-shared/guest-1.log.gz`: libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
+- `r-entry-inline-20261003/merged/control-shared/guest-1.log.gz`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
+- `r-entry-inline-20261003/merged/control-shared/guest-1.log.gz`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+- `r-entry-inline-20261003/merged/candidate-shared/guest-2.log.gz`: Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+- `r-entry-inline-20261003.tar.gz:artifact-counts`: regular_files=18
+- `r-entry-inline-20261003.tar.gz:artifact-counts`: member_bytes=2248417
 
-The extract contains 33,953 observation/field/table rows from 5 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 41,305 observation/field/table rows from 6 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 18 regular files and read 18 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
+Inspection listed 18 regular files and read 19 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-Extraction limitations; raw is retained for further review:
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-- r-entry-inline-20261003/merged/control-shared/guest-1.log.gz: decompressed text exceeds 2000000 bytes bytes of text not read
-- r-entry-inline-20261003/merged/control-shared/guest-0.log.gz: decompressed text exceeds 2000000 bytes bytes of text not read
-- r-entry-inline-20261003/merged/control-shared/guest-2.log.gz: decompressed text exceeds 2000000 bytes bytes of text not read
-- r-entry-inline-20261003/merged/candidate-shared/guest-1.log.gz: decompressed text exceeds 2000000 bytes bytes of text not read
-- r-entry-inline-20261003/merged/candidate-shared/guest-0.log.gz: decompressed text exceeds 2000000 bytes bytes of text not read
-- r-entry-inline-20261003/merged/candidate-shared/guest-2.log.gz: decompressed text exceeds 2000000 bytes bytes of text not read
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
-CSV extracts: [r-entry-inline-20261003.tar.gz.key-001.csv](r-entry-inline-20261003.tar.gz.key-001.csv), [r-entry-inline-20261003.tar.gz.key-002.csv](r-entry-inline-20261003.tar.gz.key-002.csv), [r-entry-inline-20261003.tar.gz.key-003.csv](r-entry-inline-20261003.tar.gz.key-003.csv), [r-entry-inline-20261003.tar.gz.key-004.csv](r-entry-inline-20261003.tar.gz.key-004.csv).
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [r-entry-inline-20261003.tar.gz.001.csv](r-entry-inline-20261003.tar.gz.001.csv), [r-entry-inline-20261003.tar.gz.002.csv](r-entry-inline-20261003.tar.gz.002.csv), [r-entry-inline-20261003.tar.gz.003.csv](r-entry-inline-20261003.tar.gz.003.csv), [r-entry-inline-20261003.tar.gz.004.csv](r-entry-inline-20261003.tar.gz.004.csv), [r-entry-inline-20261003.tar.gz.005.csv](r-entry-inline-20261003.tar.gz.005.csv).

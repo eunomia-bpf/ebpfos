@@ -1,7 +1,5 @@
 # q-kop-post-pushf64-20261003.tar.gz
 
-Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
-
 Recorded 2026-10-10 from `results/q-kop-post-pushf64-20261003.tar.gz`. Run date 2026-10-03 (name); lane Q; stored allocation 4,268,032 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -31,50 +29,32 @@ From [docs/history/2026-10-10-p-planner-kop-opcodes-rounds.md](../../../docs/his
 Recorded command/input/tool observations:
 
 - `q-kop-post-pushf64-20261003/guests/0/guest.log`: Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026
+- `q-kop-post-pushf64-20261003/guests/1/guest.log`: Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026
 - `q-kop-post-pushf64-20261003/guests/2/guest.log`: Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026
-- `q-kop-post-pushf64-20261003/work/12314/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/q-kop-post-pushf64-20261003/work/12314/optimized.bc -o /workspaces/repository/results/q-kop-post-pushf64-20261003/objects/12314.o
-- `q-kop-post-pushf64-20261003/work/12314/codegen-unoptimized.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/q-kop-post-pushf64-20261003/work/12314/inline.bc -o /workspaces/repository/results/q-kop-post-pushf64-20261003/objects/12314.o
-- `q-kop-post-pushf64-20261003/work/3551/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/q-kop-post-pushf64-20261003/work/3551/optimized.bc -o /workspaces/repository/results/q-kop-post-pushf64-20261003/objects/3551.o
-- `q-kop-post-pushf64-20261003/work/6345/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/q-kop-post-pushf64-20261003/work/6345/optimized.bc -o /workspaces/repository/results/q-kop-post-pushf64-20261003/objects/6345.o
-- `q-kop-post-pushf64-20261003/work/3162/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/q-kop-post-pushf64-20261003/work/3162/optimized.bc -o /workspaces/repository/results/q-kop-post-pushf64-20261003/objects/3162.o
-- `q-kop-post-pushf64-20261003/work/13470/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/q-kop-post-pushf64-20261003/work/13470/optimized.bc -o /workspaces/repository/results/q-kop-post-pushf64-20261003/objects/13470.o
 
 Observed results (source statements, including failed attempts):
 
-- `q-kop-post-pushf64-20261003/guests/0/guest.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
-- `q-kop-post-pushf64-20261003/guests/0/guest.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+- `q-kop-post-pushf64-20261003/guests/0/guest.log`: libbpf: failed to find BTF for extern 'phys_base': -2
 - `q-kop-post-pushf64-20261003/guests/0/guest.log`: OPEN_FAIL -2
-- `q-kop-post-pushf64-20261003/guests/0/guest.log`: libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-- `q-kop-post-pushf64-20261003/inventory/functions.tsv`: numeric.internal_calls.count=20802
-- `q-kop-post-pushf64-20261003/inventory/functions.tsv`: numeric.donor_calls.count=20802
-- `q-kop-post-pushf64-20261003/inventory/functions.tsv`: numeric.indirect_calls.count=20802
-- `q-kop-post-pushf64-20261003/guests/0/qemu-exit-code.txt`: 0
-- `q-kop-post-pushf64-20261003/guests/0/guest.log`: Command line: console=ttyS0 init=/init panic=-1
-- `q-kop-post-pushf64-20261003/guests/0/guest.log`: Kernel command line: console=ttyS0 init=/init panic=-1
-- `q-kop-post-pushf64-20261003/machine-table.tsv`: counts.kind.asm=572
-- `q-kop-post-pushf64-20261003/machine-table.tsv`: counts.kind.intrinsic=2
-- `q-kop-post-pushf64-20261003/machine-table.tsv`: counts.kind.module_asm=384
-- `q-kop-post-pushf64-20261003/machine-table.tsv`: counts.call_kind.call=563
-- `q-kop-post-pushf64-20261003/machine-table.tsv`: counts.call_kind.callbr=11
-- `q-kop-post-pushf64-20261003/machine-table.tsv`: counts.call_kind.module=384
+- `q-kop-post-pushf64-20261003/whole-forms.tsv`: rows=52656
+- `q-kop-post-pushf64-20261003/whole-forms.tsv`: counts.kind.module_asm=15527
+- `q-kop-post-pushf64-20261003/whole-forms.tsv`: counts.kind.asm=32516
+- `q-kop-post-pushf64-20261003.tar.gz:artifact-counts`: regular_files=5471
+- `q-kop-post-pushf64-20261003.tar.gz:artifact-counts`: member_bytes=31124615
+- `q-kop-post-pushf64-20261003.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=9
 
-The extract contains 34,651 observation/field/table rows from 74 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 38,546 observation/field/table rows from 75 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 5,471 regular files and read 5,443 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
+Inspection listed 5,471 regular files and read 5,444 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-Extraction limitations; raw is retained for further review:
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-- q-kop-post-pushf64-20261003/whole-forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-post-pushf64-20261003/preflight.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-post-pushf64-20261003/guests/1/guest.log: 3703117 bytes of text not read
-- q-kop-post-pushf64-20261003/work/12314/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-post-pushf64-20261003/work/4792/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-post-pushf64-20261003/work/4795/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-post-pushf64-20261003/work/2512/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-post-pushf64-20261003/work/4761/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
-67 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+Reader inspection version: 9.
 
-CSV extracts: [q-kop-post-pushf64-20261003.tar.gz.key-001.csv](q-kop-post-pushf64-20261003.tar.gz.key-001.csv), [q-kop-post-pushf64-20261003.tar.gz.key-002.csv](q-kop-post-pushf64-20261003.tar.gz.key-002.csv), [q-kop-post-pushf64-20261003.tar.gz.key-003.csv](q-kop-post-pushf64-20261003.tar.gz.key-003.csv), [q-kop-post-pushf64-20261003.tar.gz.key-004.csv](q-kop-post-pushf64-20261003.tar.gz.key-004.csv).
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [q-kop-post-pushf64-20261003.tar.gz.001.csv](q-kop-post-pushf64-20261003.tar.gz.001.csv), [q-kop-post-pushf64-20261003.tar.gz.002.csv](q-kop-post-pushf64-20261003.tar.gz.002.csv), [q-kop-post-pushf64-20261003.tar.gz.003.csv](q-kop-post-pushf64-20261003.tar.gz.003.csv), [q-kop-post-pushf64-20261003.tar.gz.004.csv](q-kop-post-pushf64-20261003.tar.gz.004.csv).

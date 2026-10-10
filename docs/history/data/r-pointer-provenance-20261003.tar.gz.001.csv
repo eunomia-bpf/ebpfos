@@ -31,7 +31,873 @@ r-pointer-provenance-20261003/stream/functions.tsv,0,json,numeric.indirect_calls
 r-pointer-provenance-20261003/stream/functions.tsv,0,json,numeric.indirect_calls.sum,3427.0
 r-pointer-provenance-20261003/stream/functions.tsv,0,json,small_rows.length,0
 r-pointer-provenance-20261003/candidate/guests/0/qemu-exit-code.txt,1,observation,text,0
-r-pointer-provenance-20261003/candidate/guests/0/guest.log,0,limitation,unread_bytes,6400654
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,240,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,240,repeated_observation,last_source_line,405
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,243,repeated_observation,occurrences,90
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,243,repeated_observation,last_source_line,146881
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,244,repeated_observation,occurrences,90
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,244,repeated_observation,last_source_line,146882
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,249,repeated_observation,occurrences,17
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,249,repeated_observation,last_source_line,137832
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,250,repeated_observation,occurrences,17
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,250,repeated_observation,last_source_line,137833
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,251,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,251,repeated_observation,last_source_line,415
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,359,repeated_observation,occurrences,4
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,359,repeated_observation,last_source_line,75410
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,362,repeated_observation,occurrences,90
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,362,repeated_observation,last_source_line,147047
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,363,repeated_observation,occurrences,26
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,363,repeated_observation,last_source_line,138096
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,413,repeated_observation,occurrences,50
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,413,repeated_observation,last_source_line,147092
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,414,repeated_observation,occurrences,50
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,414,repeated_observation,last_source_line,147093
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,526,repeated_observation,occurrences,87
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,526,repeated_observation,last_source_line,147209
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,527,repeated_observation,occurrences,123
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,527,repeated_observation,last_source_line,147210
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,528,repeated_observation,occurrences,50
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,528,repeated_observation,last_source_line,147211
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,581,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,581,repeated_observation,last_source_line,812
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,592,repeated_observation,occurrences,73
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,592,repeated_observation,last_source_line,146887
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,593,repeated_observation,occurrences,73
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,593,repeated_observation,last_source_line,146888
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,594,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,594,repeated_observation,last_source_line,824
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,760,repeated_observation,occurrences,4
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,760,repeated_observation,last_source_line,21116
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1040,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1040,repeated_observation,last_source_line,1416
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1049,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1049,repeated_observation,last_source_line,1425
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1370,repeated_observation,occurrences,10
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1370,repeated_observation,last_source_line,142164
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1702,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1702,repeated_observation,last_source_line,1839
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1714,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1714,repeated_observation,last_source_line,1850
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1790,repeated_observation,occurrences,7
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1790,repeated_observation,last_source_line,144312
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1981,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1981,repeated_observation,last_source_line,2213
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1995,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1995,repeated_observation,last_source_line,2226
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2164,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2164,repeated_observation,last_source_line,2395
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2394,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2394,repeated_observation,last_source_line,2785
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2447,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2447,repeated_observation,last_source_line,2656
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2458,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2458,repeated_observation,last_source_line,2666
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2610,repeated_observation,occurrences,4
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2610,repeated_observation,last_source_line,27178
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2786,repeated_observation,occurrences,5
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2786,repeated_observation,last_source_line,73290
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2845,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2845,repeated_observation,last_source_line,3147
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2859,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2859,repeated_observation,last_source_line,3161
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3093,repeated_observation,occurrences,3
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3093,repeated_observation,last_source_line,3926
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3094,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3094,repeated_observation,last_source_line,139905
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3159,repeated_observation,occurrences,4
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3159,repeated_observation,last_source_line,132996
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3160,repeated_observation,occurrences,4
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3160,repeated_observation,last_source_line,132997
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3167,repeated_observation,occurrences,4
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3167,repeated_observation,last_source_line,133004
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3168,repeated_observation,occurrences,4
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3168,repeated_observation,last_source_line,133005
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3216,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3216,repeated_observation,last_source_line,3418
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3228,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3228,repeated_observation,last_source_line,3429
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3370,repeated_observation,occurrences,7
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3370,repeated_observation,last_source_line,141944
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3371,repeated_observation,occurrences,3
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3371,repeated_observation,last_source_line,141945
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3427,repeated_observation,occurrences,24
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3427,repeated_observation,last_source_line,139971
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3428,repeated_observation,occurrences,24
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3428,repeated_observation,last_source_line,139972
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3433,repeated_observation,occurrences,24
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3433,repeated_observation,last_source_line,139977
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3437,repeated_observation,occurrences,24
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3437,repeated_observation,last_source_line,139981
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3438,repeated_observation,occurrences,24
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3438,repeated_observation,last_source_line,139982
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3486,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3486,repeated_observation,last_source_line,3732
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3498,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3498,repeated_observation,last_source_line,3743
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3685,repeated_observation,occurrences,3
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3685,repeated_observation,last_source_line,65540
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3927,repeated_observation,occurrences,4
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3927,repeated_observation,last_source_line,132937
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3978,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3978,repeated_observation,last_source_line,4370
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3989,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3989,repeated_observation,last_source_line,4381
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4324,repeated_observation,occurrences,3
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4324,repeated_observation,last_source_line,140437
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4379,repeated_observation,occurrences,9
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4379,repeated_observation,last_source_line,106693
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4380,repeated_observation,occurrences,9
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4380,repeated_observation,last_source_line,106694
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4789,repeated_observation,occurrences,9
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4789,repeated_observation,last_source_line,107085
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4829,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4829,repeated_observation,last_source_line,5047
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4838,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4838,repeated_observation,last_source_line,5056
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5261,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5261,repeated_observation,last_source_line,5467
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5277,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5277,repeated_observation,last_source_line,5482
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5403,repeated_observation,occurrences,17
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5403,repeated_observation,last_source_line,145827
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5404,repeated_observation,occurrences,6
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5404,repeated_observation,last_source_line,29966
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5667,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5667,repeated_observation,last_source_line,6100
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5679,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5679,repeated_observation,last_source_line,6112
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,6049,repeated_observation,occurrences,14
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,6049,repeated_observation,last_source_line,146444
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,6492,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,6492,repeated_observation,last_source_line,9023
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,6510,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,6510,repeated_observation,last_source_line,9041
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,8975,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,8975,repeated_observation,last_source_line,104221
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,10553,repeated_observation,occurrences,3
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,10553,repeated_observation,last_source_line,69272
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,10556,repeated_observation,occurrences,4
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,10556,repeated_observation,last_source_line,138911
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,10608,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,10608,repeated_observation,last_source_line,11567
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,10624,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,10624,repeated_observation,last_source_line,11583
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,11520,repeated_observation,occurrences,4
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,11520,repeated_observation,last_source_line,102535
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12455,repeated_observation,occurrences,4
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12455,repeated_observation,last_source_line,73829
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12524,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12524,repeated_observation,last_source_line,12755
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12538,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12538,repeated_observation,last_source_line,12768
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12879,repeated_observation,occurrences,4
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12879,repeated_observation,last_source_line,137474
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12938,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12938,repeated_observation,last_source_line,13191
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12949,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12949,repeated_observation,last_source_line,13202
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13137,repeated_observation,occurrences,6
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13137,repeated_observation,last_source_line,49709
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13343,repeated_observation,occurrences,4
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13343,repeated_observation,last_source_line,145045
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13418,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13418,repeated_observation,last_source_line,13918
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13431,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13431,repeated_observation,last_source_line,13932
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13849,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13849,repeated_observation,last_source_line,64200
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13997,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13997,repeated_observation,last_source_line,14907
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,14010,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,14010,repeated_observation,last_source_line,14920
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,15632,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,15632,repeated_observation,last_source_line,16033
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,15646,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,15646,repeated_observation,last_source_line,16046
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,16323,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,16323,repeated_observation,last_source_line,20793
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,16399,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,16399,repeated_observation,last_source_line,16979
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,16416,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,16416,repeated_observation,last_source_line,16995
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,17464,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,17464,repeated_observation,last_source_line,18010
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,17483,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,17483,repeated_observation,last_source_line,18028
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18079,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18079,repeated_observation,last_source_line,18324
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18088,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18088,repeated_observation,last_source_line,18333
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18389,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18389,repeated_observation,last_source_line,18544
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18400,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18400,repeated_observation,last_source_line,18554
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18608,repeated_observation,occurrences,5
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18608,repeated_observation,last_source_line,146833
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18663,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18663,repeated_observation,last_source_line,18894
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18675,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18675,repeated_observation,last_source_line,18905
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18961,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18961,repeated_observation,last_source_line,19122
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18972,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18972,repeated_observation,last_source_line,19132
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,19202,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,19202,repeated_observation,last_source_line,19502
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,19216,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,19216,repeated_observation,last_source_line,19516
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,19748,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,19748,repeated_observation,last_source_line,19982
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,19757,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,19757,repeated_observation,last_source_line,19991
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,20183,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,20183,repeated_observation,last_source_line,20513
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,20192,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,20192,repeated_observation,last_source_line,20522
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,20840,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,20840,repeated_observation,last_source_line,21157
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,20849,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,20849,repeated_observation,last_source_line,21166
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,21546,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,21546,repeated_observation,last_source_line,21943
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,21555,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,21555,repeated_observation,last_source_line,21952
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,22020,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,22020,repeated_observation,last_source_line,24016
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,22042,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,22042,repeated_observation,last_source_line,24038
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,24116,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,24116,repeated_observation,last_source_line,26590
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,26648,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,26648,repeated_observation,last_source_line,27015
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,26659,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,26659,repeated_observation,last_source_line,27025
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,26967,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,26967,repeated_observation,last_source_line,68022
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27232,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27232,repeated_observation,last_source_line,27639
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27242,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27242,repeated_observation,last_source_line,27649
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27588,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27588,repeated_observation,last_source_line,138089
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27591,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27591,repeated_observation,last_source_line,77696
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27712,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27712,repeated_observation,last_source_line,28120
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27723,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27723,repeated_observation,last_source_line,28131
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,28067,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,28067,repeated_observation,last_source_line,107080
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,28198,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,28198,repeated_observation,last_source_line,29128
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,28209,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,28209,repeated_observation,last_source_line,29139
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,29610,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,29610,repeated_observation,last_source_line,29812
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,29622,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,29622,repeated_observation,last_source_line,29823
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,30023,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,30023,repeated_observation,last_source_line,32144
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,30040,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,30040,repeated_observation,last_source_line,32161
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,32092,repeated_observation,occurrences,3
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,32092,repeated_observation,last_source_line,105978
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34232,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34232,repeated_observation,last_source_line,34621
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34244,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34244,repeated_observation,last_source_line,34632
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34692,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34692,repeated_observation,last_source_line,36124
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34708,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34708,repeated_observation,last_source_line,36140
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,36252,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,36252,repeated_observation,last_source_line,44558
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,36294,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,36294,repeated_observation,last_source_line,44600
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,44668,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,44668,repeated_observation,last_source_line,45425
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,44678,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,44678,repeated_observation,last_source_line,45435
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,45366,repeated_observation,occurrences,3
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,45366,repeated_observation,last_source_line,147043
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,45535,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,45535,repeated_observation,last_source_line,49800
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,45565,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,45565,repeated_observation,last_source_line,49830
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,49888,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,49888,repeated_observation,last_source_line,50960
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,49902,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,49902,repeated_observation,last_source_line,50974
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,51027,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,51027,repeated_observation,last_source_line,51364
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,51036,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,51036,repeated_observation,last_source_line,51373
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,51654,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,51654,repeated_observation,last_source_line,55595
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,51682,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,51682,repeated_observation,last_source_line,55623
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,55682,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,55682,repeated_observation,last_source_line,56893
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,55697,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,55697,repeated_observation,last_source_line,56909
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,56960,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,56960,repeated_observation,last_source_line,57426
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,56969,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,56969,repeated_observation,last_source_line,57435
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,57820,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,57820,repeated_observation,last_source_line,58499
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,57836,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,57836,repeated_observation,last_source_line,58515
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,59146,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,59146,repeated_observation,last_source_line,59347
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,59155,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,59155,repeated_observation,last_source_line,59356
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,59306,repeated_observation,occurrences,4
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,59306,repeated_observation,last_source_line,147044
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,59527,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,59527,repeated_observation,last_source_line,61712
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,59545,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,59545,repeated_observation,last_source_line,61730
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,62958,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,62958,repeated_observation,last_source_line,63619
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,62974,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,62974,repeated_observation,last_source_line,63635
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,63573,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,63573,repeated_observation,last_source_line,141469
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,64252,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,64252,repeated_observation,last_source_line,64930
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,64268,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,64268,repeated_observation,last_source_line,64946
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,65587,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,65587,repeated_observation,last_source_line,65791
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,65596,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,65596,repeated_observation,last_source_line,65800
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,65974,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,65974,repeated_observation,last_source_line,68072
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,65992,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,65992,repeated_observation,last_source_line,68090
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,69351,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,69351,repeated_observation,last_source_line,69952
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,69367,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,69367,repeated_observation,last_source_line,69968
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,70760,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,70760,repeated_observation,last_source_line,71187
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,70771,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,70771,repeated_observation,last_source_line,71197
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,71273,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,71273,repeated_observation,last_source_line,71924
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,71290,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,71290,repeated_observation,last_source_line,71940
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,71989,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,71989,repeated_observation,last_source_line,72194
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,71998,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,71998,repeated_observation,last_source_line,72203
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,72155,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,72155,repeated_observation,last_source_line,72354
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,72401,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,72401,repeated_observation,last_source_line,72590
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,72410,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,72410,repeated_observation,last_source_line,72599
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,72753,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,72753,repeated_observation,last_source_line,73335
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,72764,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,72764,repeated_observation,last_source_line,73346
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,73828,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,73828,repeated_observation,last_source_line,75409
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,73899,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,73899,repeated_observation,last_source_line,74714
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,73917,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,73917,repeated_observation,last_source_line,74732
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,75465,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,75465,repeated_observation,last_source_line,76121
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76071,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76071,repeated_observation,last_source_line,77695
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76925,repeated_observation,occurrences,3
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76925,repeated_observation,last_source_line,82026
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76926,repeated_observation,occurrences,3
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76926,repeated_observation,last_source_line,82027
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76927,repeated_observation,occurrences,3
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76927,repeated_observation,last_source_line,82028
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76979,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76979,repeated_observation,last_source_line,77747
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,78715,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,78715,repeated_observation,last_source_line,80075
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,78735,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,78735,repeated_observation,last_source_line,80095
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,80028,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,80028,repeated_observation,last_source_line,80884
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,80152,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,80152,repeated_observation,last_source_line,80931
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,80170,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,80170,repeated_observation,last_source_line,80949
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,81006,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,81006,repeated_observation,last_source_line,81613
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,81566,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,81566,repeated_observation,last_source_line,92784
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,82103,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,82103,repeated_observation,last_source_line,92858
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,82139,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,82139,repeated_observation,last_source_line,92894
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,102585,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,102585,repeated_observation,last_source_line,104264
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,102594,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,102594,repeated_observation,last_source_line,104273
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,106047,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,106047,repeated_observation,last_source_line,106681
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,106061,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,106061,repeated_observation,last_source_line,106695
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,107181,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,107181,repeated_observation,last_source_line,120029
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,107232,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,107232,repeated_observation,last_source_line,120080
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,119933,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,119933,repeated_observation,last_source_line,132690
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,132746,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,132746,repeated_observation,last_source_line,132986
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,132758,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,132758,repeated_observation,last_source_line,132998
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,133067,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,133067,repeated_observation,last_source_line,135209
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,133082,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,133082,repeated_observation,last_source_line,135224
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,137175,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,137175,repeated_observation,last_source_line,137515
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,137184,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,137184,repeated_observation,last_source_line,137524
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,137825,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,137825,repeated_observation,last_source_line,138133
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,137834,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,137834,repeated_observation,last_source_line,138142
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,138200,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,138200,repeated_observation,last_source_line,138606
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,138213,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,138213,repeated_observation,last_source_line,138618
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,138983,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,138983,repeated_observation,last_source_line,139676
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,138996,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,138996,repeated_observation,last_source_line,139688
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,139753,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,139753,repeated_observation,last_source_line,139960
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,139767,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,139767,repeated_observation,last_source_line,139973
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,140026,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,140026,repeated_observation,last_source_line,140481
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,140035,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,140035,repeated_observation,last_source_line,140490
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,140734,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,140734,repeated_observation,last_source_line,141189
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,140745,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,140745,repeated_observation,last_source_line,141200
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,141523,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,141523,repeated_observation,last_source_line,141756
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,141535,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,141535,repeated_observation,last_source_line,141768
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,142001,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,142001,repeated_observation,last_source_line,142215
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,142011,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,142011,repeated_observation,last_source_line,142225
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,142415,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,142415,repeated_observation,last_source_line,143378
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,142426,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,142426,repeated_observation,last_source_line,143389
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,143934,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,143934,repeated_observation,last_source_line,144230
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,143946,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,143946,repeated_observation,last_source_line,144241
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,144374,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,144374,repeated_observation,last_source_line,144873
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,144384,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,144384,repeated_observation,last_source_line,144883
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,145103,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,145103,repeated_observation,last_source_line,145568
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,145113,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,145113,repeated_observation,last_source_line,145578
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,145881,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,145881,repeated_observation,last_source_line,146273
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,145892,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,145892,repeated_observation,last_source_line,146284
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146494,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146494,repeated_observation,last_source_line,146761
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146503,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146503,repeated_observation,last_source_line,146770
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146880,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146880,repeated_observation,last_source_line,147085
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146889,repeated_observation,occurrences,2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146889,repeated_observation,last_source_line,147094
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026"
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,240,observation,text,"libbpf: object '747__unit__clos': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,243,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,244,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,249,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,250,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,251,observation,text,libbpf: failed to load object '/objects/747__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,358,observation,text,kernel function bpf_ebpfos_effect_atomic_and8 args#0 pointer type UNKNOWN  is not supported
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,359,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,362,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,362,field,fd,-2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,363,observation,text,ATTEMPT_RESULT -22
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,413,observation,text,libbpf: prog 'f_probe_fent': BPF program load failed: -EACCES
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,414,observation,text,libbpf: prog 'f_probe_fent': failed to load: -EACCES
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,522,observation,text,calling kernel function bpf_ebpfos_effect_atomic_and8 is not allowed
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,526,observation,text,PROGRAM f_probe_fent FAIL fd=-2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,526,field,fd,-2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,527,observation,text,ATTEMPT_RESULT -13
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,528,observation,text,LOAD_RESULT -13
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,581,observation,text,"libbpf: object '2722__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,592,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,593,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,594,observation,text,libbpf: failed to load object '/objects/2722__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,760,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1040,observation,text,"libbpf: object '2936__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1049,observation,text,libbpf: failed to load object '/objects/2936__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1370,observation,text,R3 invalid mem access 'scalar'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1371,observation,text,processed 52 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1646,observation,text,"R3 is ptr_signal_struct invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1646,field,off,"0,"
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1646,field,var_off,(0x0;
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1647,observation,text,processed 41 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1702,observation,text,"libbpf: object '3003__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1714,observation,text,libbpf: failed to load object '/objects/3003__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1790,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1981,observation,text,"libbpf: object '3162__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,1995,observation,text,libbpf: failed to load object '/objects/3162__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2163,observation,text,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2164,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2394,observation,text,calling kernel function bpf_ebpfos_effect_atomic_or8 is not allowed
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2447,observation,text,"libbpf: object '3163__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2458,observation,text,libbpf: failed to load object '/objects/3163__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2610,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2786,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2845,observation,text,"libbpf: object '3297__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,2859,observation,text,libbpf: failed to load object '/objects/3297__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3093,observation,text,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3093,field,off,"136,"
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3093,field,var_off,(0x0;
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3094,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3158,observation,text,libbpf: prog 'f_probe_fent': failed to find kernel BTF type ID of '__x64_sys_getppid': -ESRCH
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3159,observation,text,libbpf: prog 'f_probe_fent': failed to prepare load attributes: -ESRCH
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3160,observation,text,libbpf: prog 'f_probe_fent': failed to load: -ESRCH
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3167,observation,text,ATTEMPT_RESULT -3
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3168,observation,text,LOAD_RESULT -3
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3216,observation,text,"libbpf: object '3545__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3228,observation,text,libbpf: failed to load object '/objects/3545__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3370,observation,text,R6 invalid mem access 'scalar'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3371,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3427,observation,text,libbpf: prog 'f_probe_fent': BPF program load failed: -ENOENT
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3428,observation,text,libbpf: prog 'f_probe_fent': failed to load: -ENOENT
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3433,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3437,observation,text,ATTEMPT_RESULT -2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3438,observation,text,LOAD_RESULT -2
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3486,observation,text,"libbpf: object '3551__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3498,observation,text,libbpf: failed to load object '/objects/3551__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3685,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3927,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3978,observation,text,"libbpf: object '3570__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,3989,observation,text,libbpf: failed to load object '/objects/3570__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4324,observation,text,R0 invalid mem access 'scalar'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4325,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4379,observation,text,libbpf: prog 'f_probe_fent': BPF program load failed: -EINVAL
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4380,observation,text,libbpf: prog 'f_probe_fent': failed to load: -EINVAL
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4781,observation,text,infinite loop detected at insn 40
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4784,observation,text,processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4789,observation,text,LOAD_RESULT -22
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4829,observation,text,"libbpf: object '4104__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,4838,observation,text,libbpf: failed to load object '/objects/4104__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5007,observation,text,"R0 is ptr_group_info invalid variable offset: off=8, var_off=(0x0; 0x1fffffffc)"
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5007,field,off,"8,"
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5007,field,var_off,(0x0;
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5008,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5191,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5261,observation,text,"libbpf: object '4472__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5277,observation,text,libbpf: failed to load object '/objects/4472__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5403,observation,text,R2 invalid mem access 'scalar'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5404,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5667,observation,text,"libbpf: object '4483__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,5679,observation,text,libbpf: failed to load object '/objects/4483__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,6049,observation,text,R1 invalid mem access 'scalar'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,6050,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,6492,observation,text,"libbpf: object '4486__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,6510,observation,text,libbpf: failed to load object '/objects/4486__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,8975,observation,text,processed 46 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,10553,observation,text,infinite loop detected at insn 16
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,10556,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,10608,observation,text,"libbpf: object '4487__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,10624,observation,text,libbpf: failed to load object '/objects/4487__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,11520,observation,text,R4 invalid mem access 'scalar'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12455,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12524,observation,text,"libbpf: object '4491__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12538,observation,text,libbpf: failed to load object '/objects/4491__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12879,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12938,observation,text,"libbpf: object '4499__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,12949,observation,text,libbpf: failed to load object '/objects/4499__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13137,observation,text,math between map_value pointer and register with unbounded min value is not allowed
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13343,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13418,observation,text,"libbpf: object '4501__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13431,observation,text,libbpf: failed to load object '/objects/4501__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13849,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13929,observation,text,libbpf: prog 'f_probe_fent': failed to find kernel BTF type ID of 'cpu_util': -ESRCH
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,13997,observation,text,"libbpf: object '4516__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,14010,observation,text,libbpf: failed to load object '/objects/4516__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,14850,observation,text,processed 100 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,15567,observation,text,processed 57 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,15632,observation,text,"libbpf: object '4681__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,15646,observation,text,libbpf: failed to load object '/objects/4681__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,15974,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,16323,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,16399,observation,text,"libbpf: object '4685__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,16416,observation,text,libbpf: failed to load object '/objects/4685__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,16909,observation,text,processed 54 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,17464,observation,text,"libbpf: object '4748__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,17483,observation,text,libbpf: failed to load object '/objects/4748__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18079,observation,text,"libbpf: object '4957__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18088,observation,text,libbpf: failed to load object '/objects/4957__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18282,observation,text,R2 bitwise operator |= on pointer prohibited
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18283,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18389,observation,text,"libbpf: object '5041__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18400,observation,text,libbpf: failed to load object '/objects/5041__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18608,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18663,observation,text,"libbpf: object '5043__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18675,observation,text,libbpf: failed to load object '/objects/5043__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18845,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18961,observation,text,"libbpf: object '5051__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,18972,observation,text,libbpf: failed to load object '/objects/5051__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,19202,observation,text,"libbpf: object '5887__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,19216,observation,text,libbpf: failed to load object '/objects/5887__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,19748,observation,text,"libbpf: object '5944__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,19757,observation,text,libbpf: failed to load object '/objects/5944__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,20183,observation,text,"libbpf: object '5949__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,20192,observation,text,libbpf: failed to load object '/objects/5949__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,20840,observation,text,"libbpf: object '5950__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,20849,observation,text,libbpf: failed to load object '/objects/5950__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,21497,observation,text,processed 46 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,21546,observation,text,"libbpf: object '6341__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,21555,observation,text,libbpf: failed to load object '/objects/6341__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,21897,observation,text,infinite loop detected at insn 61
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,21900,observation,text,processed 79 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,22020,observation,text,"libbpf: object '6343__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,22042,observation,text,libbpf: failed to load object '/objects/6343__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,23957,observation,text,R9 invalid mem access 'scalar'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,23958,observation,text,processed 44 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,24100,observation,text,"libbpf: object '6345__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,24116,observation,text,libbpf: failed to load object '/objects/6345__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,26515,observation,text,invalid read from stack R0 off=256 size=8
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,26515,field,off,256
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,26515,field,size,8
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,26516,observation,text,processed 143 insns (limit 1000000) max_states_per_insn 1 total_states 13 peak_states 13 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,26571,observation,text,"libbpf: object '6345__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping oTSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,26571,field,tsc,unstable'.
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,26648,observation,text,"libbpf: object '6355__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,26659,observation,text,libbpf: failed to load object '/objects/6355__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,26967,observation,text,processed 48 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27232,observation,text,"libbpf: object '6439__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27242,observation,text,libbpf: failed to load object '/objects/6439__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27588,observation,text,infinite loop detected at insn 26
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27591,observation,text,processed 87 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27712,observation,text,"libbpf: object '6452__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,27723,observation,text,libbpf: failed to load object '/objects/6452__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,28064,observation,text,infinite loop detected at insn 24
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,28067,observation,text,processed 70 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,28198,observation,text,"libbpf: object '6624__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,28209,observation,text,libbpf: failed to load object '/objects/6624__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,29071,observation,text,processed 107 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,29610,observation,text,"libbpf: object '10638__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,29622,observation,text,libbpf: failed to load object '/objects/10638__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,30023,observation,text,"libbpf: object '11311__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,30040,observation,text,libbpf: failed to load object '/objects/11311__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,32092,observation,text,math between fp pointer and register with unbounded min value is not allowed
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,32093,observation,text,processed 87 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 5 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34175,observation,text,processed 80 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34232,observation,text,"libbpf: object '11358__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34244,observation,text,libbpf: failed to load object '/objects/11358__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34568,observation,text,"invalid access to map value, value_size=4096 off=4160 size=8"
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34568,field,value_size,4096
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34568,field,off,4160
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34568,field,size,8
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34692,observation,text,"libbpf: object '11522__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,34708,observation,text,libbpf: failed to load object '/objects/11522__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,36074,observation,text,processed 77 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,36252,observation,text,"libbpf: object '11523__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,36294,observation,text,libbpf: failed to load object '/objects/11523__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,44453,observation,text,infinite loop detected at insn 452
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,44456,observation,text,processed 693 insns (limit 1000000) max_states_per_insn 1 total_states 54 peak_states 54 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,44668,observation,text,"libbpf: object '11524__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,44678,observation,text,libbpf: failed to load object '/objects/11524__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,45366,observation,text,R5 invalid mem access 'scalar'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,45367,observation,text,processed 88 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,45535,observation,text,"libbpf: object '11528__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,45565,observation,text,libbpf: failed to load object '/objects/11528__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,49710,observation,text,processed 243 insns (limit 1000000) max_states_per_insn 0 total_states 16 peak_states 16 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,49888,observation,text,"libbpf: object '11532__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,49902,observation,text,libbpf: failed to load object '/objects/11532__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,50912,observation,text,processed 53 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,51027,observation,text,"libbpf: object '11533__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,51036,observation,text,libbpf: failed to load object '/objects/11533__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,51321,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,51654,observation,text,"libbpf: object '11545__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,51682,observation,text,libbpf: failed to load object '/objects/11545__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,55518,observation,text,infinite loop detected at insn 334
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,55521,observation,text,processed 375 insns (limit 1000000) max_states_per_insn 1 total_states 29 peak_states 29 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,55682,observation,text,"libbpf: object '11546__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,55697,observation,text,libbpf: failed to load object '/objects/11546__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,56844,observation,text,processed 54 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,56906,observation,text,libbpf: prog 'f_probe_fent': failed to find kernel BTF type ID of 'pcpu_block_refresh_hint': -ESRCH
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,56960,observation,text,"libbpf: object '11547__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,56969,observation,text,libbpf: failed to load object '/objects/11547__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,57383,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,57768,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,57820,observation,text,"libbpf: object '11673__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,57836,observation,text,libbpf: failed to load object '/objects/11673__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,59146,observation,text,"libbpf: object '11674__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,59155,observation,text,libbpf: failed to load object '/objects/11674__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,59306,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,59527,observation,text,"libbpf: object '11675__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,59545,observation,text,libbpf: failed to load object '/objects/11675__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,61662,observation,text,processed 74 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,62958,observation,text,"libbpf: object '11679__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,62974,observation,text,libbpf: failed to load object '/objects/11679__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,63573,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,64252,observation,text,"libbpf: object '11680__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,64268,observation,text,libbpf: failed to load object '/objects/11680__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,65587,observation,text,"libbpf: object '11681__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,65596,observation,text,libbpf: failed to load object '/objects/11681__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,65974,observation,text,"libbpf: object '11682__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,65992,observation,text,libbpf: failed to load object '/objects/11682__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,69351,observation,text,"libbpf: object '11920__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,69367,observation,text,libbpf: failed to load object '/objects/11920__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,69882,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,70706,observation,text,processed 116 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,70760,observation,text,"libbpf: object '11972__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,70771,observation,text,libbpf: failed to load object '/objects/11972__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,71139,observation,text,processed 49 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,71273,observation,text,"libbpf: object '12082__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,71290,observation,text,libbpf: failed to load object '/objects/12082__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,71989,observation,text,"libbpf: object '12123__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,71998,observation,text,libbpf: failed to load object '/objects/12123__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,72155,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,72401,observation,text,"libbpf: object '12139__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,72410,observation,text,libbpf: failed to load object '/objects/12139__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,72753,observation,text,"libbpf: object '12143__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,72764,observation,text,libbpf: failed to load object '/objects/12143__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,73828,observation,text,R1 is ptr_rb_node invalid negative access: off=-16
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,73828,field,off,-16
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,73899,observation,text,"libbpf: object '12156__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,73917,observation,text,libbpf: failed to load object '/objects/12156__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,74650,observation,text,processed 20 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,75465,observation,text,"libbpf: object '12217__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,75476,observation,text,libbpf: failed to load object '/objects/12217__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76071,observation,text,invalid read from stack R1 off=0 size=8
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76071,field,off,0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76071,field,size,8
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76072,observation,text,processed 74 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76922,observation,text,processed 166 insns (limit 1000000) max_states_per_insn 1 total_states 15 peak_states 15 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76925,observation,text,PROGRAM f_probe_fent PASS fd=6
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76925,field,fd,6
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76926,observation,text,ATTEMPT_RESULT 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76927,observation,text,LOAD_RESULT 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76979,observation,text,"libbpf: object '12218__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,76990,observation,text,libbpf: failed to load object '/objects/12218__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,78662,observation,text,processed 187 insns (limit 1000000) max_states_per_insn 2 total_states 20 peak_states 20 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,78715,observation,text,"libbpf: object '12223__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,78735,observation,text,libbpf: failed to load object '/objects/12223__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,80028,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,80152,observation,text,"libbpf: object '12224__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,80170,observation,text,libbpf: failed to load object '/objects/12224__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,81006,observation,text,"libbpf: object '12225__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,81015,observation,text,libbpf: failed to load object '/objects/12225__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,81566,observation,text,processed 78 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,82023,observation,text,processed 102 insns (limit 1000000) max_states_per_insn 1 total_states 10 peak_states 10 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,82103,observation,text,"libbpf: object '12247__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,82139,observation,text,libbpf: failed to load object '/objects/12247__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,102536,observation,text,processed 168 insns (limit 1000000) max_states_per_insn 1 total_states 12 peak_states 12 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,102585,observation,text,"libbpf: object '12248__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,102594,observation,text,libbpf: failed to load object '/objects/12248__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,105979,observation,text,processed 69 insns (limit 1000000) max_states_per_insn 1 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,106047,observation,text,"libbpf: object '12251__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,106061,observation,text,libbpf: failed to load object '/objects/12251__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,106618,observation,text,invalid read from stack R1 off=8 size=8
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,106618,field,off,8
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,106618,field,size,8
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,106619,observation,text,processed 92 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 5 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,107181,observation,text,"libbpf: object '12258__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,107232,observation,text,libbpf: failed to load object '/objects/12258__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,119933,observation,text,R2 32-bit pointer arithmetic prohibited
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,119934,observation,text,processed 96 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,132691,observation,text,processed 89 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,132746,observation,text,"libbpf: object '12290__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,132758,observation,text,libbpf: failed to load object '/objects/12290__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,132995,observation,text,libbpf: prog 'f_probe_fent': failed to find kernel BTF type ID of '__get_pfnblock_flags_mask': -ESRCH
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,133067,observation,text,"libbpf: object '12298__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,133082,observation,text,libbpf: failed to load object '/objects/12298__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,135147,observation,text,R1 pointer arithmetic with <<= operator prohibited
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,135148,observation,text,processed 45 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,137128,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,137175,observation,text,"libbpf: object '12741__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,137184,observation,text,libbpf: failed to load object '/objects/12741__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,137778,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,137825,observation,text,"libbpf: object '12889__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,137834,observation,text,libbpf: failed to load object '/objects/12889__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,138092,observation,text,processed 73 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,138200,observation,text,"libbpf: object '13194__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,138213,observation,text,libbpf: failed to load object '/objects/13194__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,138558,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,138983,observation,text,"libbpf: object '13201__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,138996,observation,text,libbpf: failed to load object '/objects/13201__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,139609,observation,text,R2 pointer arithmetic with >>= operator prohibited
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,139610,observation,text,processed 98 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,139753,observation,text,"libbpf: object '13343__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,139767,observation,text,libbpf: failed to load object '/objects/13343__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,140026,observation,text,"libbpf: object '13407__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,140035,observation,text,libbpf: failed to load object '/objects/13407__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,140438,observation,text,processed 67 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,140681,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,140734,observation,text,"libbpf: object '13424__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,140745,observation,text,libbpf: failed to load object '/objects/13424__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,141142,observation,text,processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,141523,observation,text,"libbpf: object '13453__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,141535,observation,text,libbpf: failed to load object '/objects/13453__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,141708,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,142001,observation,text,"libbpf: object '13471__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,142011,observation,text,libbpf: failed to load object '/objects/13471__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,142165,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,142361,observation,text,R3 pointer arithmetic with >>= operator prohibited
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,142415,observation,text,"libbpf: object '13475__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,142426,observation,text,libbpf: failed to load object '/objects/13475__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,143331,observation,text,processed 94 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,143934,observation,text,"libbpf: object '13503__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,143946,observation,text,libbpf: failed to load object '/objects/13503__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,144178,observation,text,"R1 type=map_value expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,144178,field,type,map_value
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,144178,field,expected,"percpu_ptr_,"
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,144179,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,144374,observation,text,"libbpf: object '13528__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,144384,observation,text,libbpf: failed to load object '/objects/13528__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,144816,observation,text,R4 pointer arithmetic with >>= operator prohibited
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,144817,observation,text,processed 69 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,145103,observation,text,"libbpf: object '13661__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,145113,observation,text,libbpf: failed to load object '/objects/13661__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,145516,observation,text,processed 55 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,145828,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,145881,observation,text,"libbpf: object '14137__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,145892,observation,text,libbpf: failed to load object '/objects/14137__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146226,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146445,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146494,observation,text,"libbpf: object '14383__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146503,observation,text,libbpf: failed to load object '/objects/14383__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146716,observation,text,"invalid access to map value, value_size=4096 off=-72 size=8"
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146716,field,value_size,4096
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146716,field,off,-72
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146716,field,size,8
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146718,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146832,observation,text,R1 is ptr_inode invalid negative access: off=-72
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146832,field,off,-72
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146880,observation,text,"libbpf: object '14856__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,146889,observation,text,libbpf: failed to load object '/objects/14856__unit__closure.o'
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,147206,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,147216,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+r-pointer-provenance-20261003/candidate/guests/0/guest.log,147216,field,exitcode,0x00000100
 r-pointer-provenance-20261003/candidate/guests/0/kernel-head.txt,1,observation,text,612ea4ea0cb47ffdc184701e9cb94e87f0fbd958
 r-pointer-provenance-20261003/candidate/guests/0/cases.json,0,json,.length,90
 r-pointer-provenance-20261003/candidate/guests/0/cases.json,0,json,[0].unit,747
@@ -1049,7 +1915,277 @@ r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,schema_source,named 
 r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,counts.first_failure.verifier_pointer_type,36
 r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,counts.first_failure.verifier_invalid_access,51
 r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,counts.first_failure.,3
-r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes.length,0
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes.length,90
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[0].id,747
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[0].function,set_personality_64bit
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[0].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[1].id,2722
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[1].function,try_release_thread_stack_to_cache
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[1].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[2].id,2936
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[2].function,pid_child_should_wake
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[2].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[3].id,3003
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[3].function,irq_enter_rcu
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[3].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[4].id,3162
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[4].function,recalc_sigpending
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[4].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[5].id,3163
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[5].function,recalc_sigpending_tsk
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[5].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[6].id,3297
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[6].function,__x64_sys_getppid
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[6].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[7].id,3545
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[7].function,get_task_pid
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[7].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[8].id,3551
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[8].function,__task_pid_nr_ns
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[8].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[9].id,3570
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[9].function,find_task_by_pid_ns
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[9].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[10].id,4104
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[10].function,in_group_p
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[10].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[11].id,4472
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[11].function,task_fork_fair
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[11].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[12].id,4483
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[12].function,update_deadline
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[12].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[13].id,4486
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[13].function,__dequeue_entity
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[13].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[14].id,4487
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[14].function,__enqueue_entity
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[14].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[15].id,4491
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[15].function,set_task_max_allowed_capacity
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[15].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[16].id,4499
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[16].function,choose_idle_cpu
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[16].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[17].id,4501
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[17].function,cpu_util
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[17].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[18].id,4516
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[18].function,place_entity
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[18].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[19].id,4681
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[19].function,account_system_time
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[19].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[20].id,4685
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[20].function,account_process_tick
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[20].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[21].id,4748
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[21].function,set_next_task_idle
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[21].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[22].id,4957
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[22].function,mutex_trylock
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[22].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[23].id,5041
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[23].function,_raw_spin_unlock
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[23].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[24].id,5043
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[24].function,_raw_spin_trylock
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[24].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[25].id,5051
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[25].function,_raw_read_unlock
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[25].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[26].id,5887
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[26].function,rcu_watching_snap_save
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[26].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[27].id,5944
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[27].function,rcu_segcblist_extract_done_cbs
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[27].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[28].id,5949
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[28].function,rcu_segcblist_advance
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[28].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[29].id,5950
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[29].function,rcu_segcblist_accelerate
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[29].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[30].id,6341
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[30].function,hrtimer_active
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[30].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[31].id,6343
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[31].function,__remove_hrtimer
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[31].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[32].id,6345
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[32].function,hrtimer_update_next_event
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[32].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[33].id,6355
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[33].function,hrtimer_reprogram
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[33].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[34].id,6439
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[34].function,ktime_expiry_to_cycles
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[34].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[35].id,6452
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[35].function,ktime_get_coarse_real_ts64_mg
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[35].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[36].id,6624
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[36].function,update_vsyscall
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[36].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[37].id,10638
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[37].function,uprobe_deny_signal
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[37].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[38].id,11311
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[38].function,mmap_action_prepare
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[38].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[39].id,11358
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[39].function,mod_node_page_state
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[39].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[40].id,11522
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[40].function,pcpu_find_block_fit
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[40].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[41].id,11523
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[41].function,pcpu_alloc_area
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[41].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[42].id,11524
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[42].function,pcpu_chunk_relocate
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[42].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[43].id,11528
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[43].function,pcpu_free_area
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[43].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[44].id,11532
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[44].function,pcpu_chunk_refresh_hint
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[44].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[45].id,11533
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[45].function,pcpu_next_md_free_region
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[45].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[46].id,11545
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[46].function,pcpu_block_update_hint_alloc
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[46].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[47].id,11546
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[47].function,pcpu_block_refresh_hint
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[47].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[48].id,11547
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[48].function,pcpu_next_fit_region
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[48].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[49].id,11673
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[49].function,vma_interval_tree_insert
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[49].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[50].id,11674
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[50].function,vma_interval_tree_augment_rotate
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[50].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[51].id,11675
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[51].function,vma_interval_tree_remove
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[51].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[52].id,11679
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[52].function,vma_interval_tree_insert_after
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[52].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[53].id,11680
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[53].function,anon_vma_interval_tree_insert
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[53].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[54].id,11681
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[54].function,__anon_vma_interval_tree_augment_rotate
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[54].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[55].id,11682
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[55].function,anon_vma_interval_tree_remove
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[55].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[56].id,11920
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[56].function,vma_set_page_prot
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[56].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[57].id,11972
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[57].function,__tlb_gather_mmu
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[57].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[58].id,12082
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[58].function,folio_add_new_anon_rmap
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[58].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[59].id,12123
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[59].function,memalloc_apply_gfp_scope
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[59].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[60].id,12139
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[60].function,free_vmap_area_rb_augment_cb_rotate
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[60].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[61].id,12143
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[61].function,insert_vmap_area
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[61].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[62].id,12156
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[62].function,insert_vmap_area_augment
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[62].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[63].id,12217
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[63].function,can_vma_merge_left
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[63].first_failure,
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[64].id,12218
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[64].function,can_vma_merge_right
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[64].first_failure,
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[65].id,12223
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[65].function,__remove_shared_vm_struct
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[65].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[66].id,12224
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[66].function,__vma_link_file
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[66].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[67].id,12225
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[67].function,is_mergeable_anon_vma
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[67].first_failure,
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[68].id,12247
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[68].function,find_mergeable_anon_vma
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[68].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[69].id,12248
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[69].function,reusable_anon_vma
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[69].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[70].id,12251
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[70].function,vma_wants_writenotify
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[70].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[71].id,12258
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[71].function,unmapped_area_topdown
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[71].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[72].id,12290
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[72].function,__get_pfnblock_flags_mask
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[72].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[73].id,12298
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[73].function,prep_new_page
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[73].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[74].id,12741
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[74].function,file_init_path
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[74].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[75].id,12889
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[75].function,set_dumpable
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[75].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[76].id,13194
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[76].function,__d_instantiate
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[76].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[77].id,13201
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[77].function,__d_lookup_unhash
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[77].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[78].id,13343
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[78].function,get_next_ino
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[78].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[79].id,13407
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[79].function,__put_unused_fd
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[79].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[80].id,13424
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[80].function,file_close_fd_locked
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[80].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[81].id,13453
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[81].function,find_filesystem
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[81].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[82].id,13471
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[82].function,__lookup_mnt
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[82].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[83].id,13475
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[83].function,mnt_add_to_ns
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[83].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[84].id,13503
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[84].function,mnt_put_write_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[84].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[85].id,13528
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[85].function,make_visible
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[85].first_failure,verifier_pointer_type
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[86].id,13661
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[86].function,xattr_resolve_name
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[86].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[87].id,14137
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[87].function,lookup_constant
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[87].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[88].id,14383
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[88].function,pid_delete_dentry
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[88].first_failure,verifier_invalid_access
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[89].id,14856
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[89].function,set_tracefs_inode_owner
+r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,outcomes[89].first_failure,verifier_invalid_access
 r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,numeric.internal_calls.count,90
 r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,numeric.internal_calls.min,0.0
 r-pointer-provenance-20261003/candidate/coverage.tsv,0,json,numeric.internal_calls.max,9.0
@@ -2620,3 +3756,14 @@ r-pointer-provenance-20261003/candidate/inputs.json,0,json,typed_retry_classes.l
 r-pointer-provenance-20261003/candidate/inputs.json,0,json,typed_retry_classes[0],verifier_invalid_access
 r-pointer-provenance-20261003/candidate/inputs.json,0,json,typed_retry_classes[1],verifier_pointer_type
 r-pointer-provenance-20261003/candidate/inputs.json,0,json,dual_entry,true
+r-pointer-provenance-20261003.tar.gz:artifact-counts,0,json,regular_files,1291
+r-pointer-provenance-20261003.tar.gz:artifact-counts,0,json,member_bytes,9579635
+r-pointer-provenance-20261003.tar.gz:artifact-counts,0,json,extensions..so,2
+r-pointer-provenance-20261003.tar.gz:artifact-counts,0,json,extensions..log,1186
+r-pointer-provenance-20261003.tar.gz:artifact-counts,0,json,extensions..txt,95
+r-pointer-provenance-20261003.tar.gz:artifact-counts,0,json,extensions..py,2
+r-pointer-provenance-20261003.tar.gz:artifact-counts,0,json,extensions..pyc,1
+r-pointer-provenance-20261003.tar.gz:artifact-counts,0,json,extensions..tsv,2
+r-pointer-provenance-20261003.tar.gz:artifact-counts,0,json,extensions..sha256,1
+r-pointer-provenance-20261003.tar.gz:artifact-counts,0,json,extensions..json,2
+r-pointer-provenance-20261003.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,2

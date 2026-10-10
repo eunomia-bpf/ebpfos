@@ -1,0 +1,51 @@
+member,line_in_preview,record,key,value
+r-function-route-20261003/kernel-build.log,66,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#2)
+r-function-route-20261003/live/qemu-exit-code.txt,1,observation,text,host stopped halted guest after result marker
+r-function-route-20261003/live/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sat Oct  3 07:36:31 UTC 2026"
+r-function-route-20261003/live/console.log,25,observation,text,tsc: Fast TSC calibration failed
+r-function-route-20261003/live/console.log,83,observation,text,"Unknown kernel command line parameters ""full"", will be passed to user space."
+r-function-route-20261003/live/console.log,161,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-function-route-20261003/live/console.log,163,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-function-route-20261003/live/console.log,194,observation,text,FUNCTION_ROUTE_PASS compiled=43 native_fallback=42
+r-function-route-20261003/live/console.log,194,field,compiled,43
+r-function-route-20261003/live/console.log,194,field,native_fallback,42
+r-function-route-20261003/live/guest-result.txt,1,observation,text,marker=FUNCTION_ROUTE_PASS second=4
+r-function-route-20261003/live/guest-result.txt,1,field,marker,FUNCTION_ROUTE_PASS
+r-function-route-20261003/live/guest-result.txt,1,field,second,4
+r-function-route-20261003/admit-only/qemu-exit-code.txt,1,observation,text,host stopped halted guest after result marker
+r-function-route-20261003/admit-only/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Oct  2 19:40:21 UTC 2026"
+r-function-route-20261003/admit-only/console.log,83,observation,text,"Unknown kernel command line parameters ""admit-only"", will be passed to user space."
+r-function-route-20261003/admit-only/console.log,161,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-function-route-20261003/admit-only/console.log,163,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-function-route-20261003/admit-only/guest-result.txt,1,observation,text,marker=EBPFOS_ISA_DEBUG_EXIT status=0 second=4
+r-function-route-20261003/admit-only/guest-result.txt,1,field,marker,EBPFOS_ISA_DEBUG_EXIT
+r-function-route-20261003/admit-only/guest-result.txt,1,field,status,0
+r-function-route-20261003/admit-only/guest-result.txt,1,field,second,4
+r-function-route-20261003/kvm-test.log,174,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#57)
+r-function-route-20261003/kvm-test.log,179,observation,text,PASS runtime-control raw=/workspaces/repository/results/kvm-test-20261003T073848Z/runtime-control.log
+r-function-route-20261003/kvm-test.log,179,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/runtime-control.log
+r-function-route-20261003/kvm-test.log,180,observation,text,PASS component-call raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-call.log
+r-function-route-20261003/kvm-test.log,180,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-call.log
+r-function-route-20261003/kvm-test.log,181,observation,text,PASS component-call-nontail raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-call-nontail.log
+r-function-route-20261003/kvm-test.log,181,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-call-nontail.log
+r-function-route-20261003/kvm-test.log,182,observation,text,PASS component-call-noop raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-call-noop.log
+r-function-route-20261003/kvm-test.log,182,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-call-noop.log
+r-function-route-20261003/kvm-test.log,183,observation,text,PASS component-two-role raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-two-role.log
+r-function-route-20261003/kvm-test.log,183,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-two-role.log
+r-function-route-20261003/kvm-test.log,184,observation,text,PASS component-two-role-runtime raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-two-role-runtime.log
+r-function-route-20261003/kvm-test.log,184,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-two-role-runtime.log
+r-function-route-20261003/kvm-test.log,185,observation,text,PASS component-replace raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-replace.log
+r-function-route-20261003/kvm-test.log,185,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-replace.log
+r-function-route-20261003/kvm-test.log,186,observation,text,PASS component-multimap-lease raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-multimap-lease.log
+r-function-route-20261003/kvm-test.log,186,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-multimap-lease.log
+r-function-route-20261003/kvm-test.log,187,observation,text,PASS component-irq-admission raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-irq-admission.log
+r-function-route-20261003/kvm-test.log,187,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-irq-admission.log
+r-function-route-20261003/kvm-test.log,188,observation,text,PASS component-native-drain raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-native-drain.log
+r-function-route-20261003/kvm-test.log,188,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-native-drain.log
+r-function-route-20261003.tar.gz:artifact-counts,0,json,regular_files,11
+r-function-route-20261003.tar.gz:artifact-counts,0,json,member_bytes,378567
+r-function-route-20261003.tar.gz:artifact-counts,0,json,extensions..log,4
+r-function-route-20261003.tar.gz:artifact-counts,0,json,extensions..o,1
+r-function-route-20261003.tar.gz:artifact-counts,0,json,extensions..txt,4
+r-function-route-20261003.tar.gz:artifact-counts,0,json,extensions..sha256,2
+r-function-route-20261003.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1
