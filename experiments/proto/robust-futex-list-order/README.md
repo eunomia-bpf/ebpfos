@@ -1,21 +1,10 @@
 # List order at the robust owner-death traversal limit
 
-**Question:** can retaining every word and list member while reordering nodes
-change owner-death cleanup beyond Linux's traversal limit?
-
 **Setup:** native C++17 in four-vCPU KVM Linux
 `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC 13.3.0, QEMU 8.2.2.
-A child registers an explicit robust list of 2,048 or 2,049 held nodes and
-blocks in a pipe read. All words contain its TID plus `FUTEX_WAITERS`; all
-nodes stay writable and at the same addresses. Proc confirms owner sleep;
-`get_robust_list` confirms the registered head. Two parent waiters sleep on
-the original last two words with shared-key `FUTEX_WAIT_BITSET`, match-any
-mask and a one-second absolute monotonic deadline. Proc confirms actual sleep.
+Child registers 2,048/2,049 held nodes, blocks in pipe read. Words: TID plus FUTEX_WAITERS; writable nodes/addresses unchanged. Proc/get_robust_list confirm sleep/head. Two parent waiters sleep on original last words: shared-key FUTEX_WAIT_BITSET, match-any, absolute monotonic one-second deadline, proc-confirmed.
 
-Swap the last two list positions using three pointer assignments, optionally
-restore them before owner exit, or retain the order. Check every live word
-unchanged and every link in the final order before exit; check every word's
-cleanup state after reaping the owner. Pending cases keep the original last
+Retain order, swap last positions with three pointer assignments, or restore before exit. Check all words unchanged/final links before exit; all cleanup states after reap. Pending cases keep the original last
 node B as `list_op_pending`. Each case has a separate untouched owner/list and
 two reference waiters with the same initial count and pending state. Six
 sequential repetitions per policy; both forks precede all four threads.
@@ -49,10 +38,7 @@ from the timestamp just before owner exit, median 0.834 ms; references
 34.63–155.45 us. The guest selected `kvm-clock`; all outliers are retained.
 These costs do not establish complete migration pauses or latency bounds.
 
-**What it teaches:** bounded traversal makes list order observable. A pending
-node still consumes a traversal slot when its regular cleanup is skipped;
-handling it afterward cannot recover the displaced node. Exact counts and
-retained values alone miss the change in lock identity and wake delivery.
+**Open:** bounded traversal observes order. Pending nodes consume regular traversal slots even when cleanup is skipped; later handling cannot recover displaced nodes. Counts/values miss lock/wake identity changes.
 [Lesson](../../../docs/lessons/px1-robust-futex-bounded-order.md).
 
 **Raw:** [compressed console/build/version logs, commands and checked analysis](../../../results/px1-robust-futex-list-order-20261010a/).
@@ -61,12 +47,5 @@ Results untracked; image read in place; temporary executable/initramfs removed.
 No whole-image batch, BTF migration, PI lock, compiled component, concurrent
 owner mutation or memory reclamation.
 
-```sh
-python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/robust-futex-list-order \
-  --out results/px1-robust-futex-list-order-REPEAT
-```
 
-**Next question:** when a component owns a POSIX timer, can deleting that timer
-remove a signal notification already pending, or must that notification keep
-its original data and lifetime through retirement?
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-robust-futex-list-order-rounds.md). [Cleanup audit](../../../results/docs-cleanup-robust-futex-list-order-20261010.tar.gz); [CSV](cleanup-robust-futex-list-order.csv).

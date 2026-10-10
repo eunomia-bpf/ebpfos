@@ -70,6 +70,7 @@ Prototype diagnostics follow lane records.
 | Loop counter direction | [Record](2026-10-10-proto-loop-counter-direction-rounds.md) |
 | Robust futex broken chain | [Record](2026-10-10-proto-robust-futex-broken-chain-rounds.md) |
 | Loop pairing | [Record](2026-10-10-proto-loop-pairing-rounds.md) |
+| Robust futex list order | [Record](2026-10-10-proto-robust-futex-list-order-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
