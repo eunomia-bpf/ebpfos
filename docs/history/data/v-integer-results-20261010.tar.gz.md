@@ -13,3 +13,9 @@ Current assessment: this supplies scoped stock Linux admission and a separate bo
 Earlier observation extracts: [v-integer-results-20261010.tar.gz.001.csv](v-integer-results-20261010.tar.gz.001.csv).
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+
+Published related evidence: [INTEGER-RESULT-ABI-20261010.md](../../../experiments/v-verifier/INTEGER-RESULT-ABI-20261010.md).
+
+Published related evidence: [INTEGER-RESULT-ABI-20261010.csv](../../../experiments/v-verifier/INTEGER-RESULT-ABI-20261010.csv).
+
+Published related evidence: [llvm-debug-arrays-need-iterator-copy.md](../../lessons/llvm-debug-arrays-need-iterator-copy.md).
