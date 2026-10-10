@@ -8,7 +8,7 @@ The 2026-10-05 a7184ead import-recovery report retains an initial annotation ite
 
 ## Root cause
 
-The unused-argument ABI extension reproduced this assertion in LLVM 18.1.3
+The 2026-10-10 [6f97305a](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a) unused-argument ABI extension reproduced this assertion in LLVM 18.1.3
 on an actual tagged tracepoint prototype. Its tag filter now traverses
 `getAnnotations().get()->operands()`, validating the raw two-string tuple.
 The [analysis/CSV](../../experiments/v-verifier/UNUSED-PROTOTYPES-20261010.md)
@@ -28,3 +28,7 @@ The C++ pass used raw metadata traversal and retained the tagged repeat test. [D
 ## Notice it early
 
 Exercise real compiler-produced annotations and repeat the pass on its own output. Verify the module before codegen and retain malformed/unsupported metadata diagnostics separately from stock-load failures. [Whole native-import recovery record](https://github.com/eunomia-bpf/ebpfos/blob/a7184ead/experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7184ead).
+
+## Related lessons
+
+[Unused pointer prototypes](unused-pointer-prototype-checks.md), [complete debug graphs](recursive-debug-graph-construction.md), [retained scope ownership](cloned-retained-debug-scopes.md), [physical result prototypes](physical-void-result-btf.md).

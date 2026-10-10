@@ -25,13 +25,7 @@ The October 4 LK initial `pinned-compact` diagnostic accepted an int-versus-u64 
 
 ## Root cause
 
-The [unused-pointer record](../../experiments/v-verifier/UNUSED-PROTOTYPES-20261010.md)
-adds a smaller-arity case: an unused tagged `void *` still makes stock global
-prototype checking request an unknowable reference size. Applying the existing
-zero-word ABI at every arity, with BTF type tags retained in the logical source
-signature, admits two focused tracepoint bodies. The separate native/eBPF
-control preserves both argument-producing calls and shared-state effects in
-4,096 pairs; WK's full-run gain remains pending.
+The distinct [unused-pointer prototype lesson](unused-pointer-prototype-checks.md) records [6f97305a](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a)'s 2026-10-10 smaller-arity case. It preserves argument-producing effects and logical BTF types without requiring an unobserved physical pointer's size; it supplies no whole-image gain.
 
 BPF calls pass at most five register arguments on the studied backend; Linux’s native calling convention can use more and return aggregates. Inference: representing the IR prototype as if native ABI support transferred directly to BPF created the mismatch.
 
