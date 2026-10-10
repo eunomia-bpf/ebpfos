@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+root=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 image=$(realpath "${1:?kernel image}")
 btf=$(realpath "${2:?BTF data}")
 result=${3:?raw result directory}

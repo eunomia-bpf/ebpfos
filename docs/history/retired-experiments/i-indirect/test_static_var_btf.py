@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import unittest
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file())
 
 
 class StaticStorage(unittest.TestCase):

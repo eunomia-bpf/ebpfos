@@ -2,7 +2,7 @@
 
 The native dispatch, counted-call fixtures, frozen compiler driver and ELF
 repair recipes are removed. Old measurements and the native-entry interface
-are [history](../../docs/history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md).
+are [history](../../toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md).
 
 The retained global-variable fixtures, read-only C/libbpf BTF diagnostic and
 host tests exercise compiler debug records and source symbol identities.
@@ -19,5 +19,5 @@ Neither limitation grants object bounds or source-function admission.
 Current compilation is through the C++ LLVM toolchain; native Linux runs
 separately as the differential oracle.
 
-See [current closure measurement](../m2-busybox-set/STATUS.md) and
-[idiom designs](../../docs/idioms/README.md).
+See [current closure measurement](../../../../experiments/m2-busybox-set/STATUS.md) and
+[idiom designs](../../../idioms/README.md).
