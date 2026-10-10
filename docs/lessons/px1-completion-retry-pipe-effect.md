@@ -5,9 +5,10 @@ OS effect. A notification redirected from an old producer does not establish
 that the selected request's copied “in progress” status describes the actual
 progress of that producer.
 
-## Measured evidence
+## What happened
 
-The [native prototype](../../experiments/proto/completion-retry-pipe-effect/README.md)
+On 2026-10-10, [0021234d](https://github.com/eunomia-bpf/ebpfos/commit/0021234d8c9955b31cc07bc953d62e3d81c6021a)
+published the [native prototype](../../experiments/proto/completion-retry-pipe-effect/README.md), which
 lets an admitted producer write one or seven bytes to a real Linux pipe,
 then report success through its saved old request while signaling the selected
 replacement completion. A consumer explicitly retries the same native pipe
@@ -25,7 +26,7 @@ retain complete received histories, matched unchanged histories and two exact
 serial-message reassemblies: 53 records, 15,852 bytes. Locked copy/publication
 measured 80–540 ns, without an ordinary-call or general switching-cost claim.
 
-## Why final-state repair was insufficient
+## Root cause
 
 The [previous result-owner lesson](px1-completion-result-owner.md) exposed stale
 selected payload after delivered notification. Here the consumer acts on that
@@ -50,7 +51,27 @@ keeping stores and signaling on the same selected object. It changes producer
 addressing explicitly; it is not an arbitrary old-frame repair, cancellation
 proof or deduplication mechanism. No product policy or forwarding path was added.
 
-## Scope and discriminating control
+## Options and trade-offs
+
+Retrying stale status can repair local final fields cheaply while repeating an
+already committed OS effect. Keeping producer stores, signal and consumer reads
+on one selected request preserves these controls but requires explicit stable
+addressing and does not redirect arbitrary old frames. Draining the old operation
+before migration avoids split progress at a possible waiting cost. Deduplication,
+compensation or cancellation would require source-specific effect and ordering
+arguments, extra state and failure handling; none is tested here. P4/P5 in
+[design](../design.md) requires preserved effect history and whole-call epochs,
+not just a successful final field snapshot. Instrumented intervals do not choose
+a performance winner, and no stock-verifier or compiled protocol gain follows.
+
+## Decision and rule location
+
+[Design Safety](../design.md) owns faithful effects, migration and rollback.
+This diagnostic records completed-effect replay separately from partial-write
+restart and stale payload. It adds no retry, forwarding or deduplication policy
+to the product.
+
+## Notice it early
 
 No partial I/O, cancellation, rollback, BTF migration, concurrent publication,
 reclamation, weak-architecture proof or compiled eBPF was tested. Both requests
@@ -62,3 +83,10 @@ messages recorded separately in CSV.
 Commit the old effect before signaling, then record the consumer's first status,
 its retry decision, final fields and complete external output through EOF.
 Successful final fields cannot establish a single execution of the effect.
+
+## Related lessons
+
+[Stale result owner](px1-completion-result-owner.md),
+[partial-effect entry restart](px1-entry-restart-partial-effects.md),
+[store events versus final values](store-event-versus-final-value.md),
+[serial interleaving](interleaved-serial-records.md).
