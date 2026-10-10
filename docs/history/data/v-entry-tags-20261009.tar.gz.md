@@ -1,37 +1,40 @@
-# v-entry-tags-20261009.tar.gz
+# Retained writer entry/layout contracts: historical evidence
 
-Reviewed 2026-10-10 from `results/v-entry-tags-20261009.tar.gz`; named run date 2026-10-09. No new execution.
+Raw: `results/v-entry-tags-20261009.tar.gz`. Original key data: [v-entry-tags-20261009.tar.gz.key.csv](v-entry-tags-20261009.tar.gz.key.csv).
+[Source/schema extract](v-entry-tags-20261009.tar.gz.schema.csv) preserves both snapshots' four original tables,
+actual saved writers/consumers, small saved JSON and the previous analysis's
+technical observations. This review ran no compiler, verifier or guest.
 
-## Scope
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Retained writer entry/layout contracts | Unmeasured; no Linux-function/WK credit | Saved KVM `v_retained_writer`: 4096 paired cases, zero differences; first arguments 256–271. |
 
-Retained v entry tags 20261009 experiment output.
-Original experiment context: [2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md).
+## Current result and open problems
 
-Recorded invocation/tool observation (`v-entry-tags-20261009/diagnostics/host/source-ir.log`):
+The host cohort records writer/layout inclusion and exclusion contracts, unchanged source NULL handling, idempotence, both module orders and extracted-body rechecking. The saved CORE byte comparison leaves executable bytes unchanged and explicitly reports source execution false and WK pending. The guest control tests the representative root, not the Linux CORE writer. Original WK rows remain compiled but unadmitted.
 
-!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !28, splitDebugInlining: false, nameTableKind: None)
+Saved guest comparisons use LLVM 18.1.3 and historical image SHA-256
+`7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`;
+plugin and source identities, commands and failed attempts remain in CSV.
+Host replay, source inventories and artifact/ELF classifications are build
+diagnostics, with no boot/BusyBox or concurrency proof. Original large lists
+retain their selected counts/distributions; repeated log lines retain
+occurrence/first-last information rather than full repetition order.
 
-Host type/ABI controls explicitly decline stock admission claims. The CSV keeps their included/excluded shapes, linker/type checks and instruction-preservation observations as separate cohorts. No KVM execution or source-export admission is established.
+## Table meaning
 
-## Observations
-
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `v-entry-tags-20261009/wk-row.json` | `admitted` | False |
-| `v-entry-tags-20261009/wk-row.json` | `compiled` | True |
-| `v-entry-tags-20261009/observations.json` | `differences` | 0 |
-| `v-entry-tags-20261009/wk-latest-row.json` | `compiled` | True |
-| `v-entry-tags-20261009/wk-latest-row.json` | `admitted` | False |
-| `v-entry-tags-20261009/differential-complete/comparison.json` | `differences` | 0 |
-
-
-[Key extract](v-entry-tags-20261009.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
-
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
-
-Inspection streamed 1,362 regular members; 195 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+The ownership declarations and decimal expected IDs match historical
+`e3a8a9736` and `1f8543dc9`: owned pointer/count declarations and `zero owner
+field` are distinct directives; IDs belong to the historical fixture image.
+The other two tables already have explicit distinct named headers. Their
+saved C++ writer and image-ID consumer confirm recipe/opcode/encoding,
+operation, descriptor, service and ABI fields. Recipe proof/hash labels
+record historical catalog data; they establish no new proof, admission or
+current-image identity. Exact fixture-table comparison also matches
+`1f8543dc9`. The removed migration route is not restored.
 
 ## Retention
 
-Raw retained: 8 extraction limitations. v-entry-tags-20261009/artifacts/before/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: column meanings unknown; row count includes the first positional record. v-entry-tags-20261009/artifacts/before/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv: column meanings unknown; row count includes the first positional record. v-entry-tags-20261009/artifacts/before/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+All eight table-schema holds are resolved. Raw remains until this analysis
+and every companion CSV are pushed. Earlier positional observations remain
+alongside the named recovery.
