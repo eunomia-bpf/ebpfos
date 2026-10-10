@@ -221,6 +221,15 @@ int main(int argc,char **argv) {
       if(a.getType()->isPointerTy()) {
         if(mode=="percpu") {args.push_back(ConstantPointerNull::get(ptr));continue;}
         unsigned offset=name=="device_is_bound"?0:name=="__bpf_lru_node_move_to_free"?32+8*a.getArgNo():8;
+        if(mode=="core-load") {
+          // Context producers describe original canonical types; no pointer
+          // checks are inserted in the actual core body.
+          if(name=="rb_insert_color" || name=="rb_erase")offset=64+8*a.getArgNo();
+          else if(name=="del_named_trigger")offset=80;
+          else if(name=="save_named_trigger")offset=a.getArgNo()?80:8;
+          else if(name=="__add_hash_entry" || name=="free_hash_entry")offset=88+8*a.getArgNo();
+          else return 2;
+        }
         args.push_back(b.CreateLoad(ptr,b.CreateGEP(b.getInt8Ty(),entry->getArg(0),b.getInt64(offset))));
       }else args.push_back(ConstantInt::get(a.getType(),name=="__bpf_lru_node_move_to_free"?2:0));
     }
@@ -254,7 +263,7 @@ int main(int argc,char **argv) {
     if(f->getReturnType()->isVoidTy())b.CreateRet(b.getInt64(0));
     else if(f->getReturnType()->isPointerTy())b.CreateRet(b.CreatePtrToInt(call,u64));
     else b.CreateRet(b.CreateZExtOrTrunc(call,u64));
-    if(mode=="trusted" || mode=="trusted-views" || mode=="current" || mode=="current-kop" || mode=="current-kop-inline" || mode=="walk-global" || mode=="invalid-global")tag(*f,"arg:trusted");
+    if(mode=="trusted" || mode=="trusted-views" || mode=="core-load" || mode=="current" || mode=="current-kop" || mode=="current-kop-inline" || mode=="walk-global" || mode=="invalid-global")tag(*f,"arg:trusted");
     else tag(*f,"arg:untrusted");
     f->setLinkage(GlobalValue::ExternalLinkage);f->addFnAttr(Attribute::NoInline);
     ebpfos::normalizeDebugLinkage(*f);

@@ -20,9 +20,26 @@ An ordinary BTF-walked pointer supplied protected-read typing without retaining 
 - **Rely explicitly on preserved Linux source validity for ordinary destinations:** could keep faithful source code without proving every destination from arbitrary bytecode. It narrows the memory-safety claim and requires an operator decision; the existing ordinary-lifetime assumption does not authorize this additional assumption. [Decision boundary](../../experiments/u-imports/typed-store-source-views-20261010.md).
 - **Forbid every nullable store or waive destination checks:** the former loses valid nullable Linux fields; the latter cannot support the observed safety property. Blanket representation changes add compiler/runtime effort and alter layouts. Neither fits the current [design verification model](../design.md#verification) or [AGENTS.md](../../AGENTS.md) authorization.
 
+## Corrective control, 2026-10-10
+
+The [strict retry](../../experiments/u-imports/typed-store-nullable-destination-20261010.md)
+on L1 base `070ca0e24` preserves `PTR_MAYBE_NULL` on unestablished component
+field reads. The former NULL-reload destination now rejects at eight
+instructions; an explicit source check admits at thirteen. Required wrong-value,
+authority and expired-reference negatives still reject. Source-checked insertion
+matches 64/64 topology/effect snapshots in separate KVM guests. Canonical LRU
+now rejects at its unchecked nullable destination, so the previous admission
+cannot be carried forward. Rbtree integer parent addresses and hlist storage
+remain separate reported gaps. The temporary private fixture is diagnostic;
+whole-image facts and construction/publication tracking are still required.
+
 ## Decision and rule location
 
-Rollout is stopped; no kernel gitlink, compiler rule or WK gain landed. [Memory-model.md](../idioms/memory-model.md) owns the unresolved model decision and [implementation U](../implementation.md#lanes) records the hold. The admitted real LRU positive does not override the subsequent negative control or establish arbitrary object lifetime.
+The operator selected strict destination facts and directed work to continue
+without waiting. No product kernel gitlink, compiler rollout or WK gain is
+claimed by the diagnostic. [Memory-model.md](../idioms/memory-model.md) owns the
+current rule; the earlier admitted real LRU does not establish arbitrary
+object lifetime or current strict admission.
 
 ## Notice it early
 

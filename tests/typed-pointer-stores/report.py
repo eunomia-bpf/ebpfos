@@ -26,9 +26,9 @@ for line in summary['cases']:
  processed=re.findall(r'processed (\d+) insns',log)
  if admitted:message='processed '+(processed[-1] if processed else '?')+' insns (limit 1000000)'
  globals=re.findall(r'Validating (.*?)\(\) func#(\d+)',log)
- verdict='not tested' if 'prerequisite_missing' in fields or 'BTF_LOAD_FAILED' in line else ('admitted' if admitted else 'rejected')
- if verdict=='not tested':message='prerequisite missing; no verifier verdict'
- rows.append({'kind':kind,'case':name,'verdict':verdict,'admitted':int(admitted),'btf_fd':fields.get('btf_fd',''),'globals_validated':';'.join(n+'#'+i for n,i in globals),'processed':processed[-1] if processed else '', 'verifier_message':message,'executed':int(fields.get('executed','64' if name=='chain-untrusted.o' and admitted else '0')),'raw_log':next((n for n,v in logs.items() if v is log),'')})
+ verdict='not tested' if 'prerequisite_missing' in fields or 'BTF_LOAD_FAILED' in line or (kind=='CASE' and not admitted and not processed) else ('admitted' if admitted else 'rejected')
+ if verdict=='not tested':message='prerequisite or object binding missing; no verifier verdict'
+ rows.append({'kind':kind,'case':name,'verdict':verdict,'admitted':int(admitted),'btf_fd':fields.get('btf_fd',''),'globals_validated':';'.join(n+'#'+i for n,i in globals),'processed':processed[-1] if processed else '', 'verifier_message':message,'executed':int(fields.get('executed','64' if name=='chain-untrusted.o' and admitted else '0')),'raw_log':next((n for n,v in logs.items() if n==name+'.verifier' or n=='matrix-'+name+'.verifier' or n==name+'.verifier'),'')})
 keys=list(rows[0]);a.csv.parent.mkdir(parents=True,exist_ok=True)
 with a.csv.open('w',newline='') as f:
  w=csv.DictWriter(f,keys,lineterminator='\n');w.writeheader();w.writerows(rows)

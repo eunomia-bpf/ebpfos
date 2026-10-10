@@ -20,6 +20,13 @@ The API correction is confined to the archived [test patch](../../tests/typed-po
 
 ## Notice it early
 
+The [nullable-destination retry](../../experiments/u-imports/typed-store-nullable-destination-20261010.md)
+repeated the guessed `value->off` addition against pin `070ca0e24`. Host build
+rejected it; reading the pinned definition confirmed offsets are carried in
+`var_off`. The code was corrected before KVM, retaining the constant/interior
+offset checks. Raw `kernel-build.log` records the failure; the later guest
+verdicts are distinct evidence.
+
 Compile against the actual pin first, then read definitions and consumers of the internal fields used. Keep missing-member diagnostics separate from boot failures, program rejection and wrong-value admission. [Retained host/KVM records](../../experiments/u-imports/typed-pointer-stores-20261010.md).
 
 ## Related lessons

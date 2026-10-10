@@ -171,7 +171,7 @@ static void matrix(const btf *kernel) {
   btf__add_decl_tag(types,"arg:ctx",writer,0);
   if(btf__load_into_kernel(types)<0){printf("MATRIX BTF_LOAD_FAILED\n");return;}
   bpf_func_info info[]={{0,static_cast<__u32>(entry)},{2,static_cast<__u32>(writer)}};
-  for(auto *name:{"list-live","null","scalar7","immediate7","atomic-add7","incompatible","missing","other-global","invalid-global-arg","partial-pointer","percpu-address","nullable-null-chain"}) {
+  for(auto *name:{"list-live","list-live-checked","null","scalar7","immediate7","atomic-add7","incompatible","missing","other-global","invalid-global-arg","partial-pointer","percpu-address","nullable-null-chain","nullable-null-chain-checked"}) {
     std::string mode=name;
     std::vector<bpf_insn> code;
     if(mode=="invalid-global-arg") {
@@ -183,7 +183,7 @@ static void matrix(const btf *kernel) {
       info[1].insn_off=2;
     }
     code.push_back(op(BPF_LDX|BPF_DW|BPF_MEM,2,1,16,0));
-    if(mode=="list-live")code.push_back(op(BPF_LDX|BPF_DW|BPF_MEM,3,2,0,0));
+    if(mode=="list-live" || mode=="list-live-checked")code.push_back(op(BPF_LDX|BPF_DW|BPF_MEM,3,2,0,0));
     else code.push_back(op(BPF_ALU64|BPF_MOV|BPF_X,3,2,0,0));
     if(mode=="scalar7" || mode=="null")code.push_back(op(BPF_ALU64|BPF_MOV|BPF_K,2,0,0,mode=="null"?0:7));
     if(mode=="incompatible")code.push_back(op(BPF_LDX|BPF_DW|BPF_MEM,2,1,0,0));
@@ -192,11 +192,15 @@ static void matrix(const btf *kernel) {
       if(variable<=0){printf("MATRIX case=%s prerequisite_missing=1\n",name);continue;}
       code.push_back(op(BPF_LD|BPF_DW|BPF_IMM,2,BPF_PSEUDO_BTF_ID,0,variable));code.push_back(op(0,0,0,0,0));
     }
-    if(mode=="nullable-null-chain") {
+    if(mode=="nullable-null-chain" || mode=="nullable-null-chain-checked") {
       code.push_back(op(BPF_ALU64|BPF_MOV|BPF_K,4,0,0,0));
       code.push_back(op(BPF_STX|BPF_DW|BPF_MEM,2,4,8,0));
       code.push_back(op(BPF_LDX|BPF_DW|BPF_MEM,3,2,8,0));
     }
+    // This is an explicit source condition in the positive control. The
+    // original canonical bodies below receive no inserted condition.
+    if(mode=="list-live-checked" || mode=="nullable-null-chain-checked")
+      code.push_back(op(BPF_JMP|BPF_JEQ|BPF_K,3,0,1,0));
     if(mode=="immediate7")code.push_back(op(BPF_ST|BPF_DW|BPF_MEM,3,0,8,7));
     else if(mode=="atomic-add7") {
       code.push_back(op(BPF_ALU64|BPF_MOV|BPF_K,2,0,0,7));
@@ -213,11 +217,12 @@ static void matrix(const btf *kernel) {
     memset(logbuf.data(),0,logbuf.size());int fd=syscall_bpf(BPF_PROG_LOAD,a);int error=errno;
     printf("MATRIX case=%s admitted=%d errno=%d btf_fd=%d executed=0\n",name,fd>=0,fd<0?error:0,btf__fd(types));
     log("matrix-"+mode);if(fd>=0)close(fd);
-    if(fd>=0 && mode!="null" && mode!="list-live")std::exit(3);
+    if(fd>=0 && mode!="null" && mode!="list-live" &&
+       mode!="list-live-checked" && mode!="nullable-null-chain-checked")std::exit(3);
   }
   btf__free(types);
 }
-static int insertion(const btf *kernel) {
+static int insertion(const btf *kernel, bool checked=false) {
   int list=btf__find_by_name_kind(kernel,"list_head",BTF_KIND_STRUCT);
   auto *types=btf__new_empty();int integer=btf__add_int(types,"int",4,BTF_INT_SIGNED);
   int pointer=btf__add_ptr(types,0),proto=btf__add_func_proto(types,integer);
@@ -233,6 +238,9 @@ static int insertion(const btf *kernel) {
     op(BPF_STX|BPF_DW|BPF_MEM,4,3,0,0),op(BPF_STX|BPF_DW|BPF_MEM,4,2,8,0),
     op(BPF_STX|BPF_DW|BPF_MEM,2,4,0,0),op(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,0),
     op(BPF_JMP|BPF_EXIT,0,0,0,0)};
+  // Separate positive source control: an explicit condition around the
+  // insertion expression, never a guard inserted into canonical Linux IR.
+  if(checked)code.insert(code.begin()+4,op(BPF_JMP|BPF_JEQ|BPF_K,3,0,5,0));
   bpf_ebpfos_field_access fields[]={{static_cast<__u32>(list),0,8,1},{static_cast<__u32>(list),8,8,1}};
   bpf_prog_load_opts options={};options.sz=sizeof(options);options.log_level=2;
   options.log_size=logbuf.size();options.log_buf=logbuf.data();options.prog_btf_fd=btf__fd(types);
@@ -240,8 +248,8 @@ static int insertion(const btf *kernel) {
   options.prog_flags=BPF_F_EBPFOS_COMPONENT;options.ebpfos_field_accesses=fields;options.ebpfos_field_access_cnt=2;
   memset(logbuf.data(),0,logbuf.size());
   int fd=bpf_prog_load(static_cast<bpf_prog_type>(BPF_PROG_TYPE_NETFILTER+1),"insertion","GPL",code.data(),code.size(),&options);
-  printf("MATRIX case=insertion admitted=%d errno=%d btf_fd=%d executed=%u\n",fd>=0,fd<0?errno:0,btf__fd(types),fd>=0?64:0);
-  log("matrix-insertion");
+  printf("MATRIX case=%s admitted=%d errno=%d btf_fd=%d executed=%u\n",checked?"insertion-checked":"insertion",fd>=0,fd<0?errno:0,btf__fd(types),fd>=0?64:0);
+  log(checked?"matrix-insertion-checked":"matrix-insertion");
   if(fd>=0)for(unsigned n=0;n<64;n++) {
     __u64 value=n,state[24]={};
     LIBBPF_OPTS(bpf_test_run_opts,opts,.ctx_in=&value,.ctx_out=state,
@@ -373,6 +381,10 @@ int main(int argc,char **argv) {
   if(argc==2 && std::string(argv[1])=="insertion") {
     auto *kernel=btf__load_vmlinux_btf();if(libbpf_get_error(kernel))return 2;
     int rc=insertion(kernel);btf__free(kernel);return rc;
+  }
+  if(argc==2 && std::string(argv[1])=="insertion-checked") {
+    auto *kernel=btf__load_vmlinux_btf();if(libbpf_get_error(kernel))return 2;
+    int rc=insertion(kernel,true);btf__free(kernel);return rc;
   }
   if(argc==2 && std::string(argv[1])=="calibrate") {
     auto *kernel=btf__load_vmlinux_btf();if(libbpf_get_error(kernel))return 2;

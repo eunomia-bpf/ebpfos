@@ -67,6 +67,10 @@ def main():
         ('invalid-global-typed-arg', 'task_prio', 'invalid-global'),
         ('list-write', '__bpf_lru_node_move_to_free', 'trusted'),
         ('list-untrusted', '__bpf_lru_node_move_to_free', 'untrusted'),
+        ('core-hlist-add', '__add_hash_entry', 'core-load'),
+        ('core-hlist-del', 'free_hash_entry', 'core-load'),
+        ('core-rbtree-insert', 'rb_insert_color', 'core-load'),
+        ('core-rbtree-erase', 'rb_erase', 'core-load'),
     ]
     import os
     env = dict(os.environ, EBPFOS_TYPE_BTF=str(a.btf))
@@ -81,7 +85,19 @@ def main():
     compilation_failures = []
     compiled_cases = []
     for label, name, mode in cases:
-        command(label + '-fields', [a.build / 'prepare', typed, name, 'fields', a.build / (label + '.fields')], env)
+        field_source = typed
+        if label == 'list-write':
+            # Authority describes all source elements of the same fixed array,
+            # including stores reached through a dynamic source array index.
+            # This analysis does not insert a destination NULL check.
+            array_source = a.build / 'field-source-array.bc'
+            field_source = a.build / 'field-source-described.bc'
+            command('field-array-describe', [a.build / 'prepare', typed, name,
+                                           'array-fields', array_source])
+            command('field-array-types', ['opt-18', '-load-pass-plugin', a.types_plugin,
+                                         '-passes=ebpfos-btf-types', array_source,
+                                         '-o', field_source], env)
+        command(label + '-fields', [a.build / 'prepare', field_source, name, 'fields', a.build / (label + '.fields')], env)
         if a.prepared:
             compiled_cases.append((label,name,mode))
             continue
@@ -137,7 +153,7 @@ def main():
                 lines += [f'/control {name}.o {name}.fields ' + ('run' if name == 'chain-untrusted' else 'load')]
             if not a.nullability_only:
                 shutil.copy2(a.build / 'list-write.o', fs / 'list-write-missing.o')
-            lines += (['/control nullability'] if a.nullability_only else ['/control list-write-missing.o empty.fields load', 'if /control matrix; then /control calibrate; /control list-write.o list-write.fields effects; /control insertion; else echo UNSAFE_ADMISSION_STOP; fi']) + [
+            lines += (['/control nullability'] if a.nullability_only else ['/control list-write-missing.o empty.fields load', 'if /control matrix; then /control calibrate; /control list-write.o list-write.fields effects; /control insertion; /control insertion-checked; else echo UNSAFE_ADMISSION_STOP; fi']) + [
                       'echo VERIFIER_LOGS_BEGIN',
                       '/bin/busybox tar -cf - *.verifier | /bin/busybox gzip -c | /bin/busybox base64',
                       'echo VERIFIER_LOGS_END']
@@ -191,7 +207,7 @@ def main():
                'candidate_sha256': hashlib.sha256(a.image.read_bytes()).hexdigest(),
                'native_image_sha256': hashlib.sha256((a.canonical / 'image.bzImage').read_bytes()).hexdigest(),
                'vcpus': 4, 'verifier_rules_changed': True, 'limits_changed': False,
-               'scope': 'generic typed-store diagnostic; independent source globals; reads and insertion effects; real LRU rejected'}
+               'scope': 'generic typed-store diagnostic; independent source globals; execution only for admitted valid controls; individual verdicts determine writer coverage'}
     (a.out / 'commands.json').write_text(json.dumps(commands, indent=2))
     summary['writer_native'] = [s for s in native.splitlines() if s.startswith('NATIVE_EFFECT ')]
     summary['writer_bpf'] = [s for s in bpf.splitlines() if s.startswith('BPF_EFFECT ')]

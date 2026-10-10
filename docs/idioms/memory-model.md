@@ -4,8 +4,9 @@ Option **(b)** is approved (operator, 2026-10-10): generic typed pointer stores,
 L1 per-function field authority, unchanged budgets and Linux addresses/layouts.
 The real LRU writer now admits and matches native Linux, but a load-only
 **NULL destination also admits**. The rule is being extended with destination
-nullability (below) and the control re-run; work continues without waiting. The temporary kernel patch is removed; no product
-kernel rule, compiler rollout or WK admission increase is claimed.
+nullability (below); the corrected control rejects it. Work continues without
+waiting. The temporary diagnostic is not a product kernel rule; no compiler
+rollout or WK admission increase is claimed.
 
 ## Requirement and approved boundary
 
@@ -27,6 +28,26 @@ borrowed-object publication, rejects explicitly untrusted/expired values,
 requires read-side trusted fields to receive trusted values, checks live RCU
 scope, and rejects acquired-reference escape without modeled transfer.
 No read analysis or budget is weakened.
+
+### Strict destination rule
+
+Every pointer field has an image-wide nullability fact. A field is non-null
+only when every writer, including initialization and bulk/assembly writes,
+stores a pointer verified non-null; unresolved aliases or unverified writers
+make the field nullable. Compiler proofs are candidates until all reached
+writers pass the generic check. The L1 image table is shared by readers and
+writers and stays consistent across linking, replacement and migration.
+NULL or a maybe-NULL value cannot enter a published non-null field. A load
+from a nullable or unknown field retains `PTR_MAYBE_NULL`; using it as a
+write destination requires the original source's NULL check. The compiler
+inserts no check, mask or substitute representation.
+
+Fresh, exclusively owned and unpublished objects have a construction phase:
+their fields may be NULL before initialization. Non-null facts cannot be
+used for reads during construction, and publication requires initialization
+of all non-null fields. Reference/RCU/ownership checks remain independent
+obligations; construction does not waive them. Epoch replacement must retain
+the same facts or reverify all readers and writers with the migrated state.
 
 ## Initial decisive matrix, 2026-10-10
 
@@ -120,3 +141,28 @@ resolve that semantic difference. WK `001808Z` screened **4,216/20,965 (20.1%)**
 potentially relevant first failures, not predicted admissions. WK alone measures
 a landed rule. [Earlier options](../history/2026-10-10-memory-model-before-store-control.md)
 retain why arena confinement and kptr layouts were not selected.
+
+## Strict destination retry, 2026-10-10
+
+The diagnostic conservatively retains `PTR_MAYBE_NULL` on component field
+reloads without an established whole-image non-null fact. Four-vCPU KVM on
+current L1 base `070ca0e24`, unchanged limits: **12 admit, 36 reject**, two
+prerequisites unmeasured. NULL publication/reload/unchecked write now rejects
+(8): `R3 invalid mem access 'ptr_or_null_'`; the explicitly source-checked
+version admits (13). Wrong values, unrelated authority and expired-reference
+negatives still reject. Complete explicitly checked insertion admits (13),
+64/64 topology/effect snapshots match separate original native Linux; canonical
+two-level reads match 64/64. No source checks are inserted into canonical IR.
+
+Canonical LRU (list add/del) rejects (29), `R1 invalid mem access 'ptr_or_null_'`;
+hlist add rejects (21), `reference type('UNKNOWN ') size cannot be determined`;
+hlist delete has unresolved `kfree`, **no verifier verdict**. Rbtree insert/erase
+reject (9/16), `R3/R4 invalid mem access 'scalar'` from integer parent addresses.
+Per-CPU struct read/write admit (4/5); actual current-task slot still loads a
+scalar. Trusted loaded-global argument now rejects; the untrusted chain admits.
+[All verifier messages, identities and remaining general obligations](../../experiments/u-imports/typed-store-nullable-destination-20261010.md),
+[CSV](../../experiments/u-imports/typed-store-nullable-destination-20261010.csv).
+The corrective choice is checked image-wide facts and construction/publication
+state, rather than assuming non-null list links or inserting guards. The generic
+kernel rule and compiler rollout continue; this conservative retry alone does
+not complete either, and the private fixture must not land in L1.

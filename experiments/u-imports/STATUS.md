@@ -1,5 +1,14 @@
 # U — effect compiler rules, 2026-10-10
 
+Strict memory-model retry: NULL publication/reload/unchecked destination now
+rejects; explicit source condition admits. **12 admit / 36 reject**, two missing
+prerequisites; canonical reads and checked insertion each match **64/64** in
+separate KVM guests. Canonical LRU/list, hlist and rbtree remaining failures
+are reported; no guards inserted into their IR. Continuing general image-wide
+field facts and construction/publication state, no operator wait.
+[Control, every verdict and paired data](typed-store-nullable-destination-20261010.md).
+Diagnostic private fixture is not a landed kernel rule or WK gain.
+
 [WK](../wk-whole-kernel/STATUS.md) is the sole whole-image run. Last completed default-compiler run:
 `132432Z`: **13,932 compiled / 2,904 own-body admitted / 2,696 closure-complete**
 of 20,965. Compared with `110731Z`: +36 compiled, +38 admitted (38 gained,
