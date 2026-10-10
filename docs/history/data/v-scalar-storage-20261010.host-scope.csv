@@ -1,0 +1,34 @@
+source,content
+inputs.json,"{
+  ""wk_run"": ""20261010T162136Z"",
+  ""compiler_snapshot"": ""20261010T181917Z"",
+  ""canonical"": ""/workspaces/canonical/20261006-2d3e88d9f"",
+  ""functions"": {
+    ""2793"": ""test_taint"",
+    ""4878"": ""dirty_sched_domain_sysctl"",
+    ""20243"": ""cpuidle_governor_latency_req""
+  }
+}
+"
+host-corrected/summary.json,"{
+  ""pairs"": 11,
+  ""supported"": 4,
+  ""exclusions"": 12,
+  ""repeat_stable"": true,
+  ""native_unchanged"": true
+}
+"
+host-final/lower.log,"FIXED_INTEGER_ARRAY_ROW word_read elements=1
+FIXED_INTEGER_ARRAY_ROW bitmap_read elements=2
+FIXED_INTEGER_ARRAY_ROW packed_read elements=3
+FIXED_INTEGER_ARRAY_ROW rmw elements=1
+"
+build.log,"In file included from tools/componentizer/idioms/constant_pointer_offsets.cpp:3:
+tools/componentizer/idioms/fixed_global_array_indices.h:107:7: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+  107 |       range.getSignedMin().sextOrTrunc(64).smul_ov(scale, overflow);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~
+tools/componentizer/idioms/fixed_global_array_indices.h:111:7: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+  111 |       high.sadd_ov(APInt(64, stride - 1), overflow);
+      |       ^~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+"

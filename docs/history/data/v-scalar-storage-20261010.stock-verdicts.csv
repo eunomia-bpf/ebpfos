@@ -1,0 +1,31 @@
+variant,source_id,function,rc,errno,stage,load_instructions,global_functions,processed_instructions,instruction_limit,failure_tail
+before,2793,test_taint,-13,13,load,17,0,11,1000000,"scalars precise
+12: R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x1ffffff8,var_off=(0x0; 0x1ffffff8)) R3=map_value(ks=4,vs=12,smin=smin32=0,smax=umax=smax32=umax32=0x1ffffff8,var_off=(0x0; 0x1ffffff8))
+12: (79) r0 = *(u64 *)(r3 +0)
+invalid access to map value, value_size=12 off=536870904 size=8
+R3 max value is outside of the allowed memory range
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+before,4878,dirty_sched_domain_sysctl,-13,13,load,17,0,22,1000000,"        ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=63,var_off=(0x0; 0x3f))
+22: (6f) r0 <<= r4                    ; R0=scalar() R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=63,var_off=(0x0; 0x3f))
+23: (79) r4 = *(u64 *)(r3 +0)
+invalid access to map value, value_size=12 off=536870904 size=8
+R3 max value is outside of the allowed memory range
+processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+before,20243,cpuidle_governor_latency_req,-13,13,load,22,0,12,1000000,"scalars precise
+14: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x1ffffff8,var_off=(0x0; 0x1ffffff8)) R2=map_value(ks=4,vs=12,smin=smin32=0,smax=umax=smax32=umax32=0x1ffffff8,var_off=(0x0; 0x1ffffff8))
+14: (79) r1 = *(u64 *)(r2 +0)
+invalid access to map value, value_size=12 off=536870904 size=8
+R2 max value is outside of the allowed memory range
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+after,2793,test_taint,0,22,load,12,2,10,1000000,
+after,4878,dirty_sched_domain_sysctl,-13,13,load,17,0,22,1000000,"        ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=63,var_off=(0x0; 0x3f))
+22: (6f) r0 <<= r4                    ; R0=scalar() R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=63,var_off=(0x0; 0x3f))
+23: (79) r4 = *(u64 *)(r3 +0)
+invalid access to map value, value_size=12 off=536870904 size=8
+R3 max value is outside of the allowed memory range
+processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+after,20243,cpuidle_governor_latency_req,0,22,load,19,2,16,1000000,
