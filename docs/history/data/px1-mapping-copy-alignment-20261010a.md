@@ -19,6 +19,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The [CSV](px1-mapping-copy-alignment-20261010a.001.csv) records a native KVM mapping-retry copy control across destination alignments, copied-prefix lengths and prefault choices. Its per-case fields retain the old and new mapping identities, copied-byte observations and checks outside the copy range. The client reports success with no live objects in final accounting. The saved ERMS and FSRM fields constrain this CPU/image result; these observations establish no compiled eBPF behavior or result for every copy implementation.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 4 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
