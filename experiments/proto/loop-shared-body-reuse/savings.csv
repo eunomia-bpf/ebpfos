@@ -1,0 +1,5 @@
+callers,jit_bytes_saved,translated_slots_saved,processed_saved,total_states_saved,entry_jit_bytes_saved
+1,-41,-5,257,0,0
+2,273,42,579,-1,0
+4,901,136,1226,-1,0
+8,2157,324,2427,-1,0
