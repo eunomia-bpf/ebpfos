@@ -20,6 +20,8 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 
 The [effects and context review](history/2026-10-10-lessons-effects-and-context-followup.md) extends the source review through `83659f1e`: scalar frame pressure, loop effects, mapping and callback contexts, exact failed inputs and diagnostic reuse, with its adjacent CSV and retained compressed checks.
 
+The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-followup.md) extends the source review through `09e303f2`: immutable record predicates, port-storage effects, warmed translations, work identity and join scope, outlining costs and extraction traps, with its adjacent CSV and retained compressed checks.
+
 ## Compilation and lifting
 
 - [ELF section names were used as relocation identities](lessons/elf-section-name-versus-index.md) — Preserve actual indexed targets when section names repeat.
@@ -199,6 +201,8 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 
 - [Masked pointer words retained a pointer kind before narrow spills](lessons/masked-pointer-narrow-stack-spill.md) — Source numeric bits and stack width did not remove the verifier pointer kind.
 - [A memory fence left a warmed translation active after the PTE changed](lessons/pte-fence-versus-tlb-invalidation.md) — Native warmed accesses retained old permissions and physical destinations until explicit invalidation, despite an intervening fence.
+- [A remote invalidation request and its queue lock do not establish completion](lessons/remote-tlb-request-completion.md) — A cleared dispatch lock and fresh access preceded the remote invalidation acknowledgment in native controls.
+- [NMI entry can inherit the other mapped GS owner at kernel privilege](lessons/nmi-interrupted-gs-owner.md) — Saved privilege and disabled IRQs did not identify the mapped GS owner inherited by a real NMI.
 - [Catch-up reported success without replaying work](lessons/catchup-success-without-progress.md) — A successful catch-up call can mean either completed work or an empty queue.
 - [An untrusted task supplied its own authorization label](lessons/self-assigned-label-versus-trusted-authorization.md) — A policy cannot obtain a trusted authorization fact merely by accepting a label supplied by the task it is supposed to constrain.
 - [A complexity concern became an untested verifier impossibility claim](lessons/unexecuted-verifier-impossibility-claim.md) — Knowing that the stock BPF verifier has limits does not establish that a whole class of OS operations is impossible.
@@ -417,6 +421,8 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 - [Callback rebinding changed which execution cancellation could find](lessons/px1-work-callback-identity.md) — Changing the callback while an old body ran permitted overlap and made item cancellation miss that execution.
 - [An unchanged work callback can overlap after its queue changes](lessons/px1-workqueue-identity.md) — Moving work between distinct pools hid old execution even with a stable callback identity.
 - [A synchronous item join can leave an older queue's execution alive](lessons/px1-workqueue-join-scope.md) — Item cancellation joined a held destination execution while the older source-pool body remained alive.
+- [A sleeping inherited reader retains its object, operations and writer lifetime](lessons/px1-sleeping-pipe-views.md) — Changing a creation selector left inherited readers bound to old object layouts and wait queues until endpoint lifetimes ended.
+- [Signal restart re-enters a method; it does not preserve the abandoned wait frame](lessons/px1-pipe-signal-restart.md) — Native interrupted waits unwound before retry while inherited descriptors retained their original object operations.
 - [A timer-dependent release helper delayed an in-flight timer test](lessons/px1-timer-release-progress.md) — A switching test’s release mechanism depended on another timer wakeup.
 - [JIT return thunks belong to the emitted dependency closure](lessons/jit-return-thunk-closure.md) — Mitigation-selected return code introduced dependencies absent from the source BPF graph.
 - [Queued callbacks retain code and captured state layout](lessons/px1-queued-callback-state.md) — An RCU grace period completed while queued jobs still held old code and old-layout payloads.
