@@ -2,7 +2,7 @@
 
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
-The [continuation and rollback review](history/2026-10-10-lessons-reentry-and-rollback-followup.md) extends fixed source coverage through `fcf7e2104`: seven completed lessons, three related updates and two separately documented traps, with duplicate CMPXCHG evidence consolidated. Seven publication omissions are restored by hand; two later producer publications are included only for indexing. Its adjacent CSV and compressed checks retain source and publication boundaries. The [preceding split-global and effect-history review](history/2026-10-10-lessons-fragments-and-effects-followup.md) keeps its `4a8490921` scope.
+The [saved-continuation and source-results review](history/2026-10-10-lessons-continuation-and-results-followup.md) extends fixed source coverage through `a727222b5`: four new traps, four completed lessons and four related updates. Eight publication omissions are restored by hand; two later producer publications are included only for indexing. Its adjacent CSV and compressed checks retain source and publication boundaries. The [preceding reentry and rollback review](history/2026-10-10-lessons-reentry-and-rollback-followup.md) keeps its `fcf7e2104` scope.
 
 The [linked-entry, notifier and instruction-state review](history/2026-10-10-lessons-linked-and-notifier-followup.md) retains fixed source coverage through `c808525f`: two new traps, thirteen completed records and one related update. Seven publication omissions were restored by hand, with four later owner publications included only for indexing. Its adjacent CSV and compressed checks retain source and publication boundaries.
 
@@ -96,10 +96,14 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [NEG and complement/addition produce different carry flags](lessons/negation-expansion-complements-carry-flags.md) — Equal negated integers hid opposite CF/AF and different following ADC results in every measured pair.
 - [Failed register CMPXCHG retains separate destination upper bits](lessons/cmpxchg-register-failure-retains-destination-upper-bits.md) — A same-value assignment in pseudocode did not predict a physical narrow destination write on the measured AMD register form.
 - [Aliased XADD outputs need the sum write last](lessons/xadd-sum-write-wins-over-old-value-output.md) — An executed native expansion preserved addition flags but restored the old value over the sum when the operand fields aliased.
+- [Partial flags saves lose overflow history and write AH](lessons/lahf-sahf-saves-five-flags-and-clobbers-ah.md) — A native LAHF/SAHF round trip preserved five flags while changing a live overflow consumer and the accumulator's high byte.
+- [Byte conversion must follow a successful faulting load](lessons/byte-conversion-must-follow-successful-faulting-load.md) — An executed MOV/BSWAP expansion changed the old destination when its failed load continued through byte conversion.
+- [A void LLVM return still carries native SRet](lessons/native-sret-is-still-an-aggregate-result.md) — Hidden caller-owned result storage needed an explicit BPF ABI while preserving the logical source result and every output byte.
 - [BTF union members start at zero](lessons/btf-union-members-start-at-zero.md) — A nested struct retains the callback offset after libbpf rejects a nonzero union member.
 - [A negative control used a proven-dead select arm](lessons/negative-control-used-a-proven-dead-arm.md) — An independent input keeps the oversized length feasible; the proven-small path is checked separately.
 - [A control used an unavailable ElementType constructor](lessons/llvm-elementtype-attribute-construction.md) — The LLVM 18 typed-attribute API repaired a failed host control without removing its assembly operand contract.
 - [LLVM debug arrays need an iterator copy into SmallVector](lessons/llvm-debug-arrays-need-iterator-copy.md) — The retained-node wrapper rejected a direct constructor; copying its iterator range kept existing parameter facts. Large records also need an explicit SmallVector inline capacity.
+- [A debug tuple iterator did not support addition](lessons/llvm-debug-tuple-iterator-not-random-access.md) — Indexed tuple access repaired an LLVM 18 build failure without dropping the source parameter types.
 - [Named-metadata iteration yields pointer values](lessons/named-metadata-iterator-yields-pointer-values.md) — Binding a mutable reference to a temporary node pointer failed compilation, separately from counting debug intrinsics as dispatch calls.
 - [Debug intrinsics inflated callable-target counts](lessons/debug-intrinsics-are-callbase.md) — A host dispatcher assertion counted debug intrinsics as targets until its intended callable population was made explicit.
 - [Dispatcher publication depended on host allocation order](lessons/dispatcher-publication-order-used-host-addresses.md) — Sorting generated function entries by name kept report allocations from changing dispatcher-array and metadata order.
@@ -353,6 +357,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Verification model
 
+- [Reloaded continuation needs a command-cursor domain](lessons/px2-bpf-continuation-needs-cursor-domain.md) — A finite step quantum did not bound a fresh saved cursor; the prototype's explicit checked domain remains distinct from a Linux compiler rule.
 - [A blanket program-load restriction excluded normal function BTF](lessons/function-btf-versus-blanket-load-restrictions.md) — The custom invariant flag rejected function metadata before normal BTF checks; a source-only repair is distinct from layout or body admission.
 - [Component metadata checks rejected ordinary KOperation loads](lessons/component-metadata-check-broke-unsealed-koperations.md) — Nonzero component-authority metadata was imposed on unsealed descriptors; the requirement was restricted to the component mode that needed it.
 - [A descriptor family did not describe each KOperation payload](lessons/koperation-descriptor-versus-call-payload.md) — Descriptor-table aggregation missed per-call requirements and repeated instances; exact payload requirements were retained before proof expansion.
@@ -581,6 +586,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 - [Local rollback cannot retract consumed pipe output](lessons/px1-rollback-consumed-pipe.md) — Restored request fields and successful retries still repeated bytes already observed by another process.
 - [Draining a shared pipe is not one producer's inverse](lessons/px1-rollback-shared-pipe-drain.md) — Full and count-limited drains lost another producer's completed output despite correct restored fields or remaining lengths.
+- [Packet reads can remove more bytes than they return](lessons/px1-packet-pipe-read-removes-more-than-return.md) — Packet boundaries neither identified the failed producer nor made the read count describe discarded queue bytes.
 - [Primary page permissions did not cover direct-map aliases](lessons/primary-page-permissions-versus-direct-map-aliases.md) — Alternate views need the same backing and permissions; August checks cover selected aliases, not every possible mapping.
 - [Component identity was mistaken for entry-method identity](lessons/component-identity-collapsed-entry-methods.md) — Historical set/edge reader permits distinct methods in one component; duplicate methods still refuse; compiled typed-entry linking remains open.
 - [Checking a call table once depended on unchanged bindings](lessons/cached-call-target-checks-versus-immutable-bindings.md) — Reverted private-executor cache tested renewed admission, while unchanged-epoch binding lifetime and the withdrawal diagnostic were unestablished.
@@ -1055,6 +1061,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 ## Infrastructure
 
 - [A sequential tar reader stopped at concatenated gzip members](lessons/concatenated-gzip-tar-stream-reader.md) — Separate gzip decoding and sequential tar interpretation recovered complete cached verdicts after the first audit reader failed.
+- [A saved-verdict audit retained entire decoded archives](lessons/archive-audit-retained-whole-decoded-inputs.md) — Streaming complete records reduced full-audit memory while preserving every saved verdict and gzip footer check, without a measured speedup.
+- [A tar file object lost the input name used by its recorder](lessons/tar-file-object-lost-input-name.md) — An empty name produced zero captured members until instrumentation retained the actual archive input.
 - [A history-buffer bound must precede its indexed read](lessons/px1-reader-history-buffer-bound.md) — A fortified host diagnostic rejected unchecked remaining-length arithmetic before any guest ran.
 - [An IRQ stub used a header-local trap marker after it was undefined](lessons/irq-entry-header-local-trap-marker.md) — A post-include IRQ macro used an undefined private marker; the same literal repaired source scope, without a retained build or IRQ result.
 - [Claiming an I/O resource did not reserve boot RAM](lessons/io-resource-claim-versus-boot-ram-reservation.md) — Early allocator reservation and later staging ownership are separate; old memmap control already excluded the RAM.
