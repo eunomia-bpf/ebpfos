@@ -6078,6 +6078,8 @@ p-private-bit-flags-20261009/configured-input-identity.json,0,json,lowering_stag
 p-private-bit-flags-20261009/configured-input-identity.json,0,json,lowering_stages[3][1][4],fences
 p-private-bit-flags-20261009/configured-input-identity.json,0,json,lowering_stages[3][1][5],wide-integers
 p-private-bit-flags-20261009/configured-input-identity.json,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-private-bit-flags-20261009/constraint-controls.log,3,observation,text,Ran 40 tests in 39.970s
+p-private-bit-flags-20261009/constraint-controls.log,5,observation,text,OK
 p-private-bit-flags-20261009/delta.json,0,json,functions_leaving_nonempty_asm.length,1
 p-private-bit-flags-20261009/delta.json,0,json,functions_leaving_nonempty_asm[0],vms_gather_munmap_vmas
 p-private-bit-flags-20261009/delta.json,0,json,functions_entering_nonempty_asm.length,9
@@ -8744,5 +8746,3 @@ p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,families[10].funct
 p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,families[10].function_names[465],tty_port_free_xmit_buf
 p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,families[10].function_names[466],tty_port_shutdown
 p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,families[10].function_names[467],tty_throttle_safe
-p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,families[10].function_names[468],tty_unlock
-p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,families[10].function_names[469],tty_unthrottle_safe

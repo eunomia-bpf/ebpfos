@@ -176,6 +176,10 @@ p-mov-cfg-20261009/precheck/commands.json,0,json,[5].argv[11],-lzstd
 p-mov-cfg-20261009/precheck/commands.json,0,json,[5].argv[12],-o
 p-mov-cfg-20261009/precheck/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/p-mov-cfg-20261009/precheck/runner
 p-mov-cfg-20261009/precheck/commands.json,0,json,[5].cwd,/workspaces/repository/.build/p-mov-kernel-20261009
+p-mov-cfg-20261009/host-mov.log,3,observation,text,Ran 2 tests in 1.192s
+p-mov-cfg-20261009/host-mov.log,5,observation,text,OK
+p-mov-cfg-20261009/host-file.log,3,observation,text,Ran 13 tests in 2.586s
+p-mov-cfg-20261009/host-file.log,5,observation,text,OK
 p-mov-cfg-20261009/identity.json,0,json,parent_head,8ff305c52feb71354608f1bd3110179b084deb0a
 p-mov-cfg-20261009/identity.json,0,json,kernel_head,8c48f60448a3bcc47e3b27f3b60c6435a18047e3
 p-mov-cfg-20261009/identity.json,0,json,llvm.length,2
@@ -1822,6 +1826,8 @@ p-mov-cfg-20261009/copy_to_nontemporal/report.json,0,json,functions[0].function,
 p-mov-cfg-20261009/copy_to_nontemporal/report.json,0,json,functions[0].lifted,false
 p-mov-cfg-20261009/copy_to_nontemporal/report.json,0,json,functions[0].rebound_single_call_sites,0
 p-mov-cfg-20261009/copy_to_nontemporal/report.json,0,json,schema,1
+p-mov-cfg-20261009/host-inline.log,3,observation,text,Ran 65 tests in 74.642s
+p-mov-cfg-20261009/host-inline.log,5,observation,text,OK
 p-mov-cfg-20261009/kernel-build.log,4640,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#26)
 p-mov-cfg-20261009/core-correct-check.log,11,observation,text,FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/.build/p-mov-cfg-20261009/core-correct/functions-0.tsv'
 p-mov-cfg-20261009/bindings-build.log,2,observation,text,tools/componentizer/idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
@@ -3610,3 +3616,15 @@ p-mov-cfg-20261009/native-command.json,0,json,[116],-c
 p-mov-cfg-20261009/native-command.json,0,json,[117],-o
 p-mov-cfg-20261009/native-command.json,0,json,[118],/workspaces/repository/.build/p-mov-cfg-20261009/native-oracle.o
 p-mov-cfg-20261009/native-command.json,0,json,[119],/workspaces/repository/experiments/p-inline-asm/fault_store_driver.c
+p-mov-cfg-20261009.tar.gz:artifact-counts,0,json,regular_files,209
+p-mov-cfg-20261009.tar.gz:artifact-counts,0,json,member_bytes,6883904
+p-mov-cfg-20261009.tar.gz:artifact-counts,0,json,extensions..json,14
+p-mov-cfg-20261009.tar.gz:artifact-counts,0,json,extensions..log,145
+p-mov-cfg-20261009.tar.gz:artifact-counts,0,json,extensions..ll,3
+p-mov-cfg-20261009.tar.gz:artifact-counts,0,json,extensions..c,16
+p-mov-cfg-20261009.tar.gz:artifact-counts,0,json,extensions..tsv,1
+p-mov-cfg-20261009.tar.gz:artifact-counts,0,json,extensions..gz,25
+p-mov-cfg-20261009.tar.gz:artifact-counts,0,json,extensions..py,1
+p-mov-cfg-20261009.tar.gz:artifact-counts,0,json,extensions..bc,3
+p-mov-cfg-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-mov-cfg-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

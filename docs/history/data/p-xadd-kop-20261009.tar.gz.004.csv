@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,families[39].function_names[208],proc_pid_readlink
+p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,families[39].function_names[209],process_fetch_insn
 p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,families[39].function_names[210],procfs_procmap_ioctl
 p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,families[39].function_names[211],ptrace_readdata
 p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,families[39].function_names[212],ptrace_request
@@ -8848,5 +8850,3 @@ p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[124].function_
 p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[124].function_names[33],fpu__restore_sig
 p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[124].function_names[34],fpu__resume_cpu
 p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[124].function_names[35],get_xsave_compacted_size
-p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[124].function_names[36],icl_set_topdown_event_period
-p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[124].function_names[37],icl_update_topdown_event

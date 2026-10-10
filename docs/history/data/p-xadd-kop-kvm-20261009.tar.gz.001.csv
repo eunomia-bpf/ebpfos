@@ -201,3 +201,10 @@ p-xadd-kop-kvm-20261009/summary.json,0,json,admission_image,/workspaces/canonica
 p-xadd-kop-kvm-20261009/summary.json,0,json,xadd_descriptor,true
 p-xadd-kop-kvm-20261009/summary.json,0,json,misaligned_word_rejected,true
 p-xadd-kop-kvm-20261009/summary.json,0,json,observables,"32/64-bit old words, wrapping sums and unchanged neighboring fields; LOCK accesses with and without compiler memory clobbers; qword descriptor mode omits IR alignment facts; sequential differential, not an interruption or concurrency proof"
+p-xadd-kop-kvm-20261009.tar.gz:artifact-counts,0,json,regular_files,31
+p-xadd-kop-kvm-20261009.tar.gz:artifact-counts,0,json,member_bytes,331386
+p-xadd-kop-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..log,21
+p-xadd-kop-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,3
+p-xadd-kop-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,2
+p-xadd-kop-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,5
+p-xadd-kop-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3

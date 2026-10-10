@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,opcodes[104].function_names[1],__apply_microcode_amd
+p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,opcodes[104].function_names[2],__rdmsr_on_cpu
 p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,opcodes[104].function_names[3],__rdmsr_safe_on_cpu
 p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,opcodes[104].function_names[4],__show_regs
 p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,opcodes[104].function_names[5],__switch_to_xtra
@@ -1665,6 +1667,7 @@ p-private-bit-flags-20261009/initial-candidate-mc.log,592,observation,text,P_MEM
 p-private-bit-flags-20261009/initial-candidate-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
 p-private-bit-flags-20261009/initial-constraint-controls.log,3,observation,text,FAIL: test_private_bit_updates_return_carry_within_the_same_allocation (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_private_bit_updates_return_carry_within_the_same_allocation)
 p-private-bit-flags-20261009/initial-constraint-controls.log,8,observation,text,"AssertionError: ' asm sideeffect ""bts' unexpectedly found in '; ModuleID = \'/tmp/tmpvuuypti9/input.ll\'\nsource_filename = ""/tmp/tmpvuuypti9/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @private_0(i32 %input) local_unnamed_addr {\n  %words = alloca [3 x i32], align 4\n  %p = getelementptr inbounds [3 x i32], ptr %words, i64 0, i64 1\n  %index = or i32 %input, -32\n  %flag = call i8 asm sideeffect ""btsl $2,$0"", ""=*m,={@ccc},r,*m,~{memory},~{flags}""(ptr nonnull elementtype(i32) %p, i32 %index, ptr nonnull elementtype(i32) %p) #0\n  ret i8 %flag\n}\n\nattributes #0 = { nounwind }\n'"
+p-private-bit-flags-20261009/initial-constraint-controls.log,11,observation,text,Ran 40 tests in 34.413s
 p-private-bit-flags-20261009/initial-constraint-controls.log,13,observation,text,FAILED (failures=1)
 p-private-bit-flags-20261009/initial-constraint-controls.log,13,field,failures,1)
 p-private-bit-flags-20261009/initial-family-codegen/codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{@ccc}' at line 2147503830
@@ -1724,6 +1727,7 @@ p-private-bit-flags-20261009/initial-family-command.log,8,field,mcpu,"v3',"
 p-private-bit-flags-20261009/initial-family-command.log,8,field,filetype,"obj',"
 p-private-bit-flags-20261009/initial-private-controls.log,3,observation,text,FAIL: test_private_bit_updates_return_carry_within_the_same_allocation (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_private_bit_updates_return_carry_within_the_same_allocation)
 p-private-bit-flags-20261009/initial-private-controls.log,8,observation,text,"AssertionError: ' asm sideeffect ""bts' unexpectedly found in '; ModuleID = \'/tmp/tmpq_vf3ftv/input.ll\'\nsource_filename = ""/tmp/tmpq_vf3ftv/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @private_0(i32 %input) local_unnamed_addr {\n  %words = alloca [3 x i32], align 4\n  %p = getelementptr inbounds [3 x i32], ptr %words, i64 0, i64 1\n  %index = or i32 %input, -32\n  %flag = call i8 asm sideeffect ""btsl $2,$0"", ""=*m,={@ccc},r,*m,~{memory},~{flags}""(ptr nonnull elementtype(i32) %p, i32 %index, ptr nonnull elementtype(i32) %p) #0\n  ret i8 %flag\n}\n\nattributes #0 = { nounwind }\n'"
+p-private-bit-flags-20261009/initial-private-controls.log,11,observation,text,Ran 1 test in 0.034s
 p-private-bit-flags-20261009/initial-private-controls.log,13,observation,text,FAILED (failures=1)
 p-private-bit-flags-20261009/initial-private-controls.log,13,field,failures,1)
 p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,bound_koperations,5008
@@ -7881,7 +7885,3 @@ p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,opcode
 p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,opcodes[14].function_names[64],rht_deferred_worker
 p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,opcodes[14].function_names[65],rht_lock
 p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,opcodes[14].function_names[66],serport_ldisc_read
-p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,opcodes[14].function_names[67],set_personality_64bit
-p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,opcodes[14].function_names[68],shmem_get_folio_gfp
-p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,opcodes[14].function_names[69],shmem_get_partial_folio
-p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,opcodes[14].function_names[70],shmem_undo_range

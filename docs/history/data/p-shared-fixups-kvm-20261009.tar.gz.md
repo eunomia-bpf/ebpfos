@@ -11,18 +11,22 @@ Observed results (source statements, including failed attempts):
 - `p-shared-fixups-kvm-20261009/assembly-report.json`: functions[0].abi_failure=
 - `p-shared-fixups-kvm-20261009/assembly-report.json`: functions[0].decode_failure=
 - `p-shared-fixups-kvm-20261009/admission-verifier.log`: processed 5859 insns (limit 1000000) max_states_per_insn 20 total_states 164 peak_states 56 mark_read 0
-- `p-shared-fixups-kvm-20261009/bpf-verifier.log`: processed 5859 insns (limit 1000000) max_states_per_insn 20 total_states 164 peak_states 56 mark_read 0
-- `p-shared-fixups-kvm-20261009/initial-native-boot-failure.log`: Kernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.
-- `p-shared-fixups-kvm-20261009/summary.json`: initial_native_boot_failure=IO-APIC timer panic before oracle; retry succeeded; initial-native-boot-failure.log
+- `p-shared-fixups-kvm-20261009.tar.gz:artifact-counts`: regular_files=23
+- `p-shared-fixups-kvm-20261009.tar.gz:artifact-counts`: member_bytes=295636
+- `p-shared-fixups-kvm-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=1
 
-The extract contains 254 observation/field/table rows from 3 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 261 observation/field/table rows from 4 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 23 regular files and read 19 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 23 regular files and read 20 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [p-shared-fixups-kvm-20261009.tar.gz.001.csv](p-shared-fixups-kvm-20261009.tar.gz.001.csv).

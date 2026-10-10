@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[26],inc_zone_page_state
+p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[27],l1d_flush_evaluate
+p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[28],mod_node_page_state
+p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[29],mod_zone_page_state
+p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[30],rcu_all_qs
+p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[31],rcu_cpu_kthread_should_run
+p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[32],rcu_exp_handler
 p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[33],rcu_note_context_switch
 p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[34],rcu_qs
 p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[35],refresh_cpu_vm_stats
@@ -2284,6 +2291,8 @@ p-private-bit-flags-20261009/range-only-candidate-mc.log,147,repeated_observatio
 p-private-bit-flags-20261009/range-only-candidate-mc.log,147,observation,text,P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2
 p-private-bit-flags-20261009/range-only-candidate-mc.log,592,observation,text,P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed
 p-private-bit-flags-20261009/range-only-candidate-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
+p-private-bit-flags-20261009/range-only-constraint-controls.log,3,observation,text,Ran 40 tests in 40.242s
+p-private-bit-flags-20261009/range-only-constraint-controls.log,5,observation,text,OK
 p-private-bit-flags-20261009/range-only-family-kvm/admission-verifier.log,1,observation,text,processed 792 insns (limit 1000000) max_states_per_insn 2 total_states 35 peak_states 35 mark_read 0
 p-private-bit-flags-20261009/range-only-family-kvm/bpf-verifier.log,1,observation,text,processed 792 insns (limit 1000000) max_states_per_insn 2 total_states 35 peak_states 35 mark_read 0
 p-private-bit-flags-20261009/range-only-family-kvm/commands.json,0,json,.length,8
@@ -2418,3 +2427,16 @@ p-private-bit-flags-20261009/range-only-family-kvm/summary.json,0,json,stock_loa
 p-private-bit-flags-20261009/range-only-family-kvm/summary.json,0,json,admission_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
 p-private-bit-flags-20261009/range-only-family-kvm/summary.json,0,json,admission_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
 p-private-bit-flags-20261009/range-only-family-kvm/summary.json,0,json,observables,"CF/NC, signed neighboring-word indices within a private allocation, immediate index wrapping, full words and unchanged neighbors; no concurrency stress proof"
+p-private-bit-flags-20261009.tar.gz:artifact-counts,0,json,regular_files,85
+p-private-bit-flags-20261009.tar.gz:artifact-counts,0,json,member_bytes,5786276
+p-private-bit-flags-20261009.tar.gz:artifact-counts,0,json,extensions..json,20
+p-private-bit-flags-20261009.tar.gz:artifact-counts,0,json,extensions..log,47
+p-private-bit-flags-20261009.tar.gz:artifact-counts,0,json,extensions..h,2
+p-private-bit-flags-20261009.tar.gz:artifact-counts,0,json,extensions..ll,3
+p-private-bit-flags-20261009.tar.gz:artifact-counts,0,json,extensions..gz,1
+p-private-bit-flags-20261009.tar.gz:artifact-counts,0,json,extensions..txt,1
+p-private-bit-flags-20261009.tar.gz:artifact-counts,0,json,extensions..o,2
+p-private-bit-flags-20261009.tar.gz:artifact-counts,0,json,extensions..bc,4
+p-private-bit-flags-20261009.tar.gz:artifact-counts,0,json,extensions..c,2
+p-private-bit-flags-20261009.tar.gz:artifact-counts,0,json,extensions..py,3
+p-private-bit-flags-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2

@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+p-stores-20261009/host-inline-verified.log,3,observation,text,Ran 65 tests in 74.617s
+p-stores-20261009/host-inline-verified.log,5,observation,text,OK
+p-stores-20261009/host-file.log,3,observation,text,Ran 13 tests in 2.756s
+p-stores-20261009/host-file.log,5,observation,text,OK
 p-stores-20261009/identity.json,0,json,parent_head,eb7b7e94223efd826086bdb4e3ec85375f82ce60
 p-stores-20261009/identity.json,0,json,kernel_head,8c48f60448a3bcc47e3b27f3b60c6435a18047e3
 p-stores-20261009/identity.json,0,json,llvm.length,2
@@ -914,6 +918,8 @@ p-stores-20261009/differential/short-destination-16-verifier.log,16,observation,
 p-stores-20261009/differential/native-kvm.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #26 SMP PREEMPT Fri Oct  9 18:56:00 UTC 2026"
 p-stores-20261009/differential/native-kvm.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 p-stores-20261009/differential/native-kvm.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-stores-20261009/host-file-verified.log,3,observation,text,Ran 13 tests in 2.630s
+p-stores-20261009/host-file-verified.log,5,observation,text,OK
 p-stores-20261009/native-oracle-command.json,0,json,.length,120
 p-stores-20261009/native-oracle-command.json,0,json,[0],clang-18
 p-stores-20261009/native-oracle-command.json,0,json,[1],-DNATIVE_ORACLE
@@ -1188,6 +1194,12 @@ p-stores-20261009/diagnostics.json,0,json,initial_harness,NULL rejected with a d
 p-stores-20261009/diagnostics.json,0,json,metadata_refactor,one host-only cast assertion fixed before final verification; initial two-argument emitter change removed to preserve other-lane edits
 p-stores-20261009/diagnostics.json,0,json,initial_kernel_archive_build,single-build override failed; normal archive target succeeded
 p-stores-20261009/diagnostics.json,0,json,final_evidence,final/summary.json; core/summary.json; host-store-footprint.log; host-file-verified.log; host-inline-verified.log
+p-stores-20261009/host-inline.log,3,observation,text,Ran 65 tests in 84.720s
+p-stores-20261009/host-inline.log,5,observation,text,OK
+p-stores-20261009/host-store-verified.log,3,observation,text,Ran 1 test in 0.841s
+p-stores-20261009/host-store-verified.log,5,observation,text,OK
+p-stores-20261009/host-rep.log,3,observation,text,Ran 2 tests in 0.400s
+p-stores-20261009/host-rep.log,5,observation,text,OK
 p-stores-20261009/kernel-archive-build.log,58,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
 p-stores-20261009/kernel-archive-build.log,59,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
 p-stores-20261009/kernel-archive-build.log,61,observation,text,make: *** [Makefile:248: __sub-make] Error 2
@@ -1207,6 +1219,8 @@ p-stores-20261009/core/summary.json,0,json,[1].stage,assembly-requirements
 p-stores-20261009/core/summary.json,0,json,[1].compiled,false
 p-stores-20261009/core/summary.json,0,json,[1].message,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_to_kernel_nofault at line 2149175997
 "
+p-stores-20261009/host-file-final.log,3,observation,text,Ran 13 tests in 2.699s
+p-stores-20261009/host-file-final.log,5,observation,text,OK
 p-stores-20261009/host-store-final.log,7,repeated_observation,occurrences,8
 p-stores-20261009/host-store-final.log,7,repeated_observation,last_source_line,231
 p-stores-20261009/host-store-final.log,8,repeated_observation,occurrences,8
@@ -1277,8 +1291,11 @@ p-stores-20261009/host-store-final.log,235,field,load-pass-plugin,/workspaces/re
 p-stores-20261009/host-store-final.log,235,field,passes,"p-x86-lower,verify"
 p-stores-20261009/host-store-final.log,248,observation,text,"#12 0x00007e7337b6b81e (anonymous namespace)::Lower::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) x86_ir_pass.cpp:0:0"
 p-stores-20261009/host-store-final.log,249,observation,text,"#13 0x00007e7337b6416f llvm::detail::PassModel<llvm::Module, (anonymous namespace)::Lower, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) x86_ir_pass.cpp:0:0"
+p-stores-20261009/host-store-final.log,259,observation,text,Ran 1 test in 1.748s
 p-stores-20261009/host-store-final.log,261,observation,text,FAILED (failures=8)
 p-stores-20261009/host-store-final.log,261,field,failures,8)
+p-stores-20261009/host-store-footprint.log,3,observation,text,Ran 1 test in 0.870s
+p-stores-20261009/host-store-footprint.log,5,observation,text,OK
 p-stores-20261009/core-check.log,1,observation,text,"{""function"": ""copy_to_kernel_nofault"", ""stage"": ""assembly-requirements"", ""compiled"": false, ""message"": ""error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_to_kernel_nofault\nunlowered x86 assembly: exception opcode=MOV64mr type=3 data=3 fixup=.text:4; recovery successor and register result require binding in copy_to_kernel_nofault\nunlowered x86 assembly: exception opcode=MOV32mr type=3 data=3 fixup=.text:4; recovery successor and register result require binding in copy_to_kernel_nofault\nunlowered x86 assembly: exception opcode=MOV16mr type=3 data=3 fixup=.text:5; recovery successor and register result require binding in copy_to_kernel_nofault\nunlowered x86 assembly: exception opcode=MOV8mr type=3 data=3 fixup=.text:4; recovery successor and register result require binding in copy_to_kernel_nofault at line 2149175997\n""}"
 p-stores-20261009/core-check.log,1,field,opcode,MOV64rm;
 p-stores-20261009/core-check.log,1,field,opcode,MOV64mr
@@ -1299,6 +1316,8 @@ p-stores-20261009/core-check.log,1,field,data,3
 p-stores-20261009/core-check.log,1,field,fixup,.text:4;
 p-stores-20261009/core-check.log,2,observation,text,"{""function"": ""copy_to_kernel_nofault"", ""stage"": ""assembly-requirements"", ""compiled"": false, ""message"": ""error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_to_kernel_nofault at line 2149175997\n""}"
 p-stores-20261009/core-check.log,2,field,opcode,MOV64rm;
+p-stores-20261009/host-store.log,3,observation,text,Ran 1 test in 1.032s
+p-stores-20261009/host-store.log,5,observation,text,OK
 p-stores-20261009/final/bpf-kvm.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #26 SMP PREEMPT Fri Oct  9 18:56:00 UTC 2026"
 p-stores-20261009/final/bpf-kvm.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 p-stores-20261009/final/bpf-kvm.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
@@ -2207,3 +2226,14 @@ p-stores-20261009/final/short-destination-16-verifier.log,16,observation,text,pr
 p-stores-20261009/final/native-kvm.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #26 SMP PREEMPT Fri Oct  9 18:56:00 UTC 2026"
 p-stores-20261009/final/native-kvm.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 p-stores-20261009/final/native-kvm.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-stores-20261009.tar.gz:artifact-counts,0,json,regular_files,136
+p-stores-20261009.tar.gz:artifact-counts,0,json,member_bytes,4893018
+p-stores-20261009.tar.gz:artifact-counts,0,json,extensions..log,99
+p-stores-20261009.tar.gz:artifact-counts,0,json,extensions..json,9
+p-stores-20261009.tar.gz:artifact-counts,0,json,extensions..c,8
+p-stores-20261009.tar.gz:artifact-counts,0,json,extensions..ll,2
+p-stores-20261009.tar.gz:artifact-counts,0,json,extensions..gz,13
+p-stores-20261009.tar.gz:artifact-counts,0,json,extensions..py,1
+p-stores-20261009.tar.gz:artifact-counts,0,json,extensions..bc,3
+p-stores-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-stores-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

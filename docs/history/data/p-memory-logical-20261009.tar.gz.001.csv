@@ -5932,6 +5932,12 @@ p-memory-logical-20261009/family-validated/summary.json,0,json,bounds_rejections
 p-memory-logical-20261009/family-validated/summary.json,0,json,bounds_rejections[0],null byte destination
 p-memory-logical-20261009/family-validated/summary.json,0,json,bounds_rejections[1],eight-byte destination starting at final byte of map
 p-memory-logical-20261009/family-validated/summary.json,0,json,observables,"unlocked AND/OR8/16/32/64, register and sign-extended immediate masks, multiple instructions, constant and CF/OF flag outputs, aligned/unaligned addresses and every neighboring byte; sequential differential, not a concurrency proof"
+p-memory-logical-20261009/file-tests-final.log,3,observation,text,Ran 18 tests in 3.734s
+p-memory-logical-20261009/file-tests-final.log,5,observation,text,OK
+p-memory-logical-20261009/file-tests.log,3,observation,text,Ran 17 tests in 3.549s
+p-memory-logical-20261009/file-tests.log,5,observation,text,OK
+p-memory-logical-20261009/frame-tests.log,3,observation,text,Ran 30 tests in 19.130s
+p-memory-logical-20261009/frame-tests.log,5,observation,text,OK
 p-memory-logical-20261009/identity.json,0,json,parent,55159e65eb647e06c42a6e02454e0940c4b9a881
 p-memory-logical-20261009/identity.json,0,json,kernel,c8e93c9427d18c9a283c5636e78977d870860470
 p-memory-logical-20261009/identity.json,0,json,compiler,Ubuntu clang version 18.1.3 (1ubuntu1)
@@ -5939,9 +5945,14 @@ p-memory-logical-20261009/identity.json,0,json,input_ir,/workspaces/canonical/20
 p-memory-logical-20261009/identity.json,0,json,reference_wk,wk-20261009T212020Z
 p-memory-logical-20261009/identity.json,0,json,assembly_plugin_sha256,e4518ca653d21cbc61eb190d6e1ffe15e1a5591c497830d513bc23a1259ba8ff
 p-memory-logical-20261009/identity.json,0,json,image_sha256,579477198e1b310892a828baef868ec05c3516412a792459642323b40e53b0cd
+p-memory-logical-20261009/inline-tests.log,3,observation,text,Ran 67 tests in 75.369s
+p-memory-logical-20261009/inline-tests.log,5,observation,text,OK
+p-memory-logical-20261009/logical-tests-final.log,3,observation,text,Ran 3 tests in 1.234s
+p-memory-logical-20261009/logical-tests-final.log,5,observation,text,OK
 p-memory-logical-20261009/logical-tests.log,3,observation,text,FAIL: test_observed_flags_need_the_instruction_result (__main__.MemoryLogical.test_observed_flags_need_the_instruction_result)
 p-memory-logical-20261009/logical-tests.log,6,observation,text,"File ""/workspaces/repository/tools/componentizer/plan/test_asm_memory_logical.py"", line 53, in test_observed_flags_need_the_instruction_result"
 p-memory-logical-20261009/logical-tests.log,8,observation,text,"AssertionError: '""orb' not found in '; ModuleID = \'/tmp/tmp9iws4me5/input.ll\'\nsource_filename = ""/tmp/tmp9iws4me5/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine noundef i8 @probe(ptr %p) local_unnamed_addr {\n  %1 = tail call { i32, ptr, i32 } asm sideeffect "".byte 0xb7,0x35,0x06,0x00,0x00,0x00,0x00,0x00\\0A.byte 0x85,0x40,0x00,0x00,0x65,0x00,0x00,0x00\\0A# $1 $2"", ""={r0},={r1},={r2},1,2,~{r3},~{r4},~{r5},~{memory}""(ptr %p, i32 1) #0, !ebpfos.koperation.func !1, !ebpfos.koperation.memory !2, !ebpfos.asm.preserves-df !3\n  ret i8 0\n}\n\nattributes #0 = { nounwind }\n\n!ebpfos.koperation.bindings = !{!0}\n\n!0 = !{!""local_or8"", i32 101}\n!1 = !{i32 101}\n!2 = !{i32 0, i32 1, i1 true}\n!3 = !{}\n'"
+p-memory-logical-20261009/logical-tests.log,11,observation,text,Ran 3 tests in 1.186s
 p-memory-logical-20261009/logical-tests.log,13,observation,text,FAILED (failures=1)
 p-memory-logical-20261009/logical-tests.log,13,field,failures,1)
 p-memory-logical-20261009/scope-check.log,1,observation,text,"{""id"": 801, ""function"": ""clear_ti_thread_flag"", ""compiled"": false, ""compiler_stage"": ""assembly-requirements"", ""compiler_message"": ""error: unlowered x86 assembly: opcode=AND8mi; instruction or operand lowering required in clear_ti_thread_flag at line 2148926734"", ""instructions"": null, ""admitted"": false, ""verification"": ""pending"", ""shared_state_external"": true}"
@@ -7672,3 +7683,19 @@ p-memory-logical-20261009/scope-summary.json,0,json,real_assembly.aliases,47
 p-memory-logical-20261009/scope-summary.json,0,json,real_assembly.unavailable,42
 p-memory-logical-20261009/scope-summary.json,0,json,real_assembly.gains,0
 p-memory-logical-20261009/scope-summary.json,0,json,real_assembly.losses,0
+p-memory-logical-20261009/selection-tests-final.log,3,observation,text,Ran 1 test in 0.077s
+p-memory-logical-20261009/selection-tests-final.log,5,observation,text,OK
+p-memory-logical-20261009/selection-tests.log,15,observation,text,Ran 1 test in 0.094s
+p-memory-logical-20261009/selection-tests.log,17,observation,text,OK
+p-memory-logical-20261009.tar.gz:artifact-counts,0,json,regular_files,1469
+p-memory-logical-20261009.tar.gz:artifact-counts,0,json,member_bytes,3518094
+p-memory-logical-20261009.tar.gz:artifact-counts,0,json,extensions..json,15
+p-memory-logical-20261009.tar.gz:artifact-counts,0,json,extensions..bc,5
+p-memory-logical-20261009.tar.gz:artifact-counts,0,json,extensions..gz,1343
+p-memory-logical-20261009.tar.gz:artifact-counts,0,json,extensions..log,95
+p-memory-logical-20261009.tar.gz:artifact-counts,0,json,extensions..py,5
+p-memory-logical-20261009.tar.gz:artifact-counts,0,json,extensions..o,2
+p-memory-logical-20261009.tar.gz:artifact-counts,0,json,extensions..md,1
+p-memory-logical-20261009.tar.gz:artifact-counts,0,json,extensions..c,1
+p-memory-logical-20261009.tar.gz:artifact-counts,0,json,extensions..h,2
+p-memory-logical-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2

@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+p-rdmsr-20261009/file-tests-final.log,3,observation,text,Ran 17 tests in 3.819s
+p-rdmsr-20261009/file-tests-final.log,5,observation,text,OK
+p-rdmsr-20261009/file-rdmsr-final.log,3,observation,text,Ran 1 test in 0.181s
+p-rdmsr-20261009/file-rdmsr-final.log,5,observation,text,OK
 p-rdmsr-20261009/scope-load-retry.log,1,observation,text,"1648 slv_set_max_freq_ratio ready {""rc"": -2, ""errno"": 2, ""stage"": ""open"", ""load_instructions"": 0, ""global_functions"": 0, ""verifier_log"": """", ""libbpf_log"": ""libbpf: elf: skipping relo section(7) .rel.data for section(6) .data\nlibbpf: elf: skipping unrecognized data section(27) .eh_frame\nlibbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame\nlibbpf: failed to find BTF for extern '__do_trace_read_msr' [16] section: -2\n""}"
 p-rdmsr-20261009/scope-load-retry.log,2,observation,text,"1649 skx_set_max_freq_ratio ready {""rc"": -2, ""errno"": 2, ""stage"": ""open"", ""load_instructions"": 0, ""global_functions"": 0, ""verifier_log"": """", ""libbpf_log"": ""libbpf: elf: skipping relo section(7) .rel.data for section(6) .data\nlibbpf: elf: skipping unrecognized data section(27) .eh_frame\nlibbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame\nlibbpf: failed to find BTF for extern '__do_trace_read_msr' [16] section: -2\n""}"
 p-rdmsr-20261009/scope-load-retry.log,3,observation,text,"1650 knl_set_max_freq_ratio ready {""rc"": -2, ""errno"": 2, ""stage"": ""open"", ""load_instructions"": 0, ""global_functions"": 0, ""verifier_log"": """", ""libbpf_log"": ""libbpf: elf: skipping relo section(7) .rel.data for section(6) .data\nlibbpf: elf: skipping unrecognized data section(27) .eh_frame\nlibbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame\nlibbpf: failed to find BTF for extern '__do_trace_read_msr' [16] section: -2\n""}"
@@ -392,6 +396,8 @@ p-rdmsr-20261009/scope-compile.json,0,json,[12].instructions,73
 p-rdmsr-20261009/scope-compile.json,0,json,[12].admitted,false
 p-rdmsr-20261009/scope-compile.json,0,json,[12].verification,pending
 p-rdmsr-20261009/scope-compile.json,0,json,[12].shared_state_external,true
+p-rdmsr-20261009/rdmsr-tests.log,3,observation,text,Ran 2 tests in 0.542s
+p-rdmsr-20261009/rdmsr-tests.log,5,observation,text,OK
 p-rdmsr-20261009/bindings-build-retry.log,2,observation,text,/usr/bin/ld: failed to set dynamic section sizes: bad value
 p-rdmsr-20261009/bindings-build-retry.log,3,observation,text,clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
 p-rdmsr-20261009/family-run.log,1,observation,text,"{""native_cases"": 1024, ""bpf_cases"": 1024, ""differences"": 0, ""scope"": ""safe RDMSR success/fault, full result/error registers and preserved source flags; stable MSRs only"", ""controls"": ""MC controls for handler data, register overlap and missing image descriptor"", ""image_admission_delta"": ""unmeasured""}"
@@ -658,6 +664,7 @@ p-rdmsr-20261009/frame-tests.log,1523,field,stride,4)
 p-rdmsr-20261009/frame-tests.log,1542,observation,text,"ERROR: test_vector_table_induction_requires_aligned_start_and_stride (__main__.PrivateFrames.test_vector_table_induction_requires_aligned_start_and_stride) (aligned=False, stride=16)"
 p-rdmsr-20261009/frame-tests.log,1542,field,aligned,"False,"
 p-rdmsr-20261009/frame-tests.log,1542,field,stride,16)
+p-rdmsr-20261009/frame-tests.log,1561,observation,text,Ran 30 tests in 1.776s
 p-rdmsr-20261009/frame-tests.log,1563,observation,text,FAILED (errors=82)
 p-rdmsr-20261009/frame-tests.log,1563,field,errors,82)
 p-rdmsr-20261009/kernel-build.log,931259,repeated_observation,occurrences,32
@@ -732,6 +739,8 @@ p-rdmsr-20261009/native-command-initial.txt,1,field,DKBUILD_MODFILE,"""kernel/eb
 p-rdmsr-20261009/native-command-initial.txt,1,field,DKBUILD_BASENAME,"""fault_stores"""
 p-rdmsr-20261009/native-command-initial.txt,1,field,DKBUILD_MODNAME,"""fault_stores"""
 p-rdmsr-20261009/native-command-initial.txt,1,field,D__KBUILD_MODNAME,fault_stores
+p-rdmsr-20261009/batch-tests.log,3,observation,text,Ran 10 tests in 1.405s
+p-rdmsr-20261009/batch-tests.log,5,observation,text,OK
 p-rdmsr-20261009/scope-load-name-join.log,1,observation,text,"1648 slv_set_max_freq_ratio ready {""rc"": -2, ""errno"": 2, ""stage"": ""open"", ""load_instructions"": 0, ""global_functions"": 0, ""verifier_log"": """", ""libbpf_log"": ""libbpf: elf: skipping relo section(7) .rel.data for section(6) .data\nlibbpf: elf: skipping unrecognized data section(27) .eh_frame\nlibbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame\nlibbpf: failed to find BTF for extern '__do_trace_read_msr' [16] section: -2\n""}"
 p-rdmsr-20261009/scope-load-name-join.log,2,observation,text,"1649 skx_set_max_freq_ratio ready {""rc"": -2, ""errno"": 2, ""stage"": ""open"", ""load_instructions"": 0, ""global_functions"": 0, ""verifier_log"": """", ""libbpf_log"": ""libbpf: elf: skipping relo section(7) .rel.data for section(6) .data\nlibbpf: elf: skipping unrecognized data section(27) .eh_frame\nlibbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame\nlibbpf: failed to find BTF for extern '__do_trace_read_msr' [16] section: -2\n""}"
 p-rdmsr-20261009/scope-load-name-join.log,3,observation,text,"1650 knl_set_max_freq_ratio ready {""rc"": -2, ""errno"": 2, ""stage"": ""open"", ""load_instructions"": 0, ""global_functions"": 0, ""verifier_log"": """", ""libbpf_log"": ""libbpf: elf: skipping relo section(7) .rel.data for section(6) .data\nlibbpf: elf: skipping unrecognized data section(27) .eh_frame\nlibbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame\nlibbpf: failed to find BTF for extern '__do_trace_read_msr' [16] section: -2\n""}"
@@ -745,6 +754,8 @@ p-rdmsr-20261009/scope-check.log,9,observation,text,ImportError: dynamic module 
 p-rdmsr-20261009/bindings-build.log,2,observation,text,tools/componentizer/idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
 p-rdmsr-20261009/bindings-build.log,5,observation,text,1 error generated.
 p-rdmsr-20261009/scope-load.log,7,observation,text,KeyError: 'function'
+p-rdmsr-20261009/file-tests.log,3,observation,text,Ran 16 tests in 3.532s
+p-rdmsr-20261009/file-tests.log,5,observation,text,OK
 p-rdmsr-20261009/scope-load-final.log,5,observation,text,f.result()
 p-rdmsr-20261009/scope-load-final.log,6,observation,text,"File ""/usr/lib/python3.12/concurrent/futures/_base.py"", line 449, in result"
 p-rdmsr-20261009/scope-load-final.log,7,observation,text,return self.__get_result()
@@ -780,6 +791,10 @@ p-rdmsr-20261009/scope-compile-final.log,12,field,type,10
 p-rdmsr-20261009/scope-compile-final.log,12,field,data,10
 p-rdmsr-20261009/scope-compile-final.log,12,field,fixup,.text:4;
 p-rdmsr-20261009/scope-compile-final.log,13,observation,text,"{""id"": 16437, ""function"": ""lpit_read_residency_counter_us"", ""compiled"": true, ""compiler_stage"": ""compiled"", ""compiler_message"": """", ""instructions"": 73, ""admitted"": false, ""verification"": ""pending"", ""shared_state_external"": true}"
+p-rdmsr-20261009/rdmsr-tests-final.log,3,observation,text,Ran 2 tests in 0.720s
+p-rdmsr-20261009/rdmsr-tests-final.log,5,observation,text,OK
+p-rdmsr-20261009/frame-tests-final.log,3,observation,text,Ran 30 tests in 19.372s
+p-rdmsr-20261009/frame-tests-final.log,5,observation,text,OK
 p-rdmsr-20261009/assembly-report.json,0,json,admission_measured,false
 p-rdmsr-20261009/assembly-report.json,0,json,assembly_aliases,47
 p-rdmsr-20261009/assembly-report.json,0,json,auxiliary_definitions.length,1
@@ -3649,6 +3664,8 @@ libbpf: elf: skipping unrecognized data section(27) .eh_frame
 libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
 libbpf: failed to find BTF for extern 'acpi_os_read_iomem' [19] section: -2
 "
+p-rdmsr-20261009/inline-tests.log,3,observation,text,Ran 67 tests in 75.888s
+p-rdmsr-20261009/inline-tests.log,5,observation,text,OK
 p-rdmsr-20261009/build-commands.txt,1,observation,text,make -C kernel O=/workspaces/repository/.build/p-rdmsr-image-20261009 LLVM=-18 -j4 olddefconfig bzImage
 p-rdmsr-20261009/build-commands.txt,1,field,O,/workspaces/repository/.build/p-rdmsr-image-20261009
 p-rdmsr-20261009/build-commands.txt,1,field,LLVM,-18
@@ -3658,3 +3675,19 @@ p-rdmsr-20261009/build-commands.txt,4,observation,text,llvm-ar-18 r .build/p-rdm
 p-rdmsr-20261009/build-commands.txt,5,observation,text,make -C kernel O=/workspaces/repository/.build/p-rdmsr-image-20261009 LLVM=-18 -j4 bzImage
 p-rdmsr-20261009/build-commands.txt,5,field,O,/workspaces/repository/.build/p-rdmsr-image-20261009
 p-rdmsr-20261009/build-commands.txt,5,field,LLVM,-18
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,regular_files,221
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,member_bytes,122403567
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,extensions..log,66
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,extensions..json,10
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,extensions..bc,4
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,extensions..ll,2
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,extensions..config,1
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,extensions..py,5
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,extensions..gz,121
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,extensions..txt,2
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,1
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,extensions..h,5
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,extensions..c,2
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+p-rdmsr-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

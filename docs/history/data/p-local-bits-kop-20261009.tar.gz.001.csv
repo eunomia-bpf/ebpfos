@@ -27,6 +27,7 @@ p-local-bits-kop-20261009/baseline-build-command.json,0,json,[23],-o
 p-local-bits-kop-20261009/baseline-build-command.json,0,json,[24],.build/p-local-bits-kop/baseline.so
 p-local-bits-kop-20261009/baseline-control.log,3,observation,text,FAIL: test_shared_void_bit64_uses_unlocked_recipes_only (__main__.InlineConstraints.test_shared_void_bit64_uses_unlocked_recipes_only)
 p-local-bits-kop-20261009/baseline-control.log,8,observation,text,"AssertionError: 'asm sideeffect ""btsq' unexpectedly found in '; ModuleID = \'/tmp/tmproohto9n/input.ll\'\nsource_filename = ""/tmp/tmproohto9n/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @update(ptr %memory, i64 %index) local_unnamed_addr {\n  tail call void asm sideeffect ""btsq $1,$0"", ""=*m,r,*m,~{memory},~{flags}""(ptr elementtype(i64) %memory, i64 %index, ptr elementtype(i64) %memory) #0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!ebpfos.koperation.bindings = !{!0}\n\n!0 = !{!""bit64"", i32 101}\n'"
+p-local-bits-kop-20261009/baseline-control.log,11,observation,text,Ran 1 test in 0.032s
 p-local-bits-kop-20261009/baseline-control.log,13,observation,text,FAILED (failures=1)
 p-local-bits-kop-20261009/baseline-control.log,13,field,failures,1)
 p-local-bits-kop-20261009/baseline-family-codegen.log,1,repeated_observation,occurrences,5
@@ -9542,4 +9543,3 @@ p-local-bits-kop-20261009/baseline-mc.json,0,json,opcodes[112].function_names[86
 p-local-bits-kop-20261009/baseline-mc.json,0,json,opcodes[112].function_names[87],bpf_ebpfos_effect_fatal_bug
 p-local-bits-kop-20261009/baseline-mc.json,0,json,opcodes[112].function_names[88],bpf_int_jit_compile
 p-local-bits-kop-20261009/baseline-mc.json,0,json,opcodes[112].function_names[89],bpf_patch_insn_single
-p-local-bits-kop-20261009/baseline-mc.json,0,json,opcodes[112].function_names[90],branch_post_xol_op

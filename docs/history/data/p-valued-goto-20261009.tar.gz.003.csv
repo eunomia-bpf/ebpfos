@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-valued-goto-20261009/candidate-inventory.json,0,json,opcodes[17].function_names[69],intel_pmu_snapshot_arch_branch_stack
 p-valued-goto-20261009/candidate-inventory.json,0,json,opcodes[17].function_names[70],intel_pmu_snapshot_branch_stack
 p-valued-goto-20261009/candidate-inventory.json,0,json,opcodes[17].function_names[71],intel_pstate_update_util
 p-valued-goto-20261009/candidate-inventory.json,0,json,opcodes[17].function_names[72],irq_exit
@@ -4560,6 +4561,8 @@ p-valued-goto-20261009/fixed-family-run.log,8,observation,text,"subprocess.Calle
 p-valued-goto-20261009/fixed-family-run.log,8,field,mtriple,"bpf',"
 p-valued-goto-20261009/fixed-family-run.log,8,field,mcpu,"v3',"
 p-valued-goto-20261009/fixed-family-run.log,8,field,filetype,"obj',"
+p-valued-goto-20261009/host-controls.log,3,observation,text,Ran 63 tests in 73.640s
+p-valued-goto-20261009/host-controls.log,5,observation,text,OK
 p-valued-goto-20261009/hub-replay.json,0,json,.length,3
 p-valued-goto-20261009/hub-replay.json,0,json,[0].function,sized_strscpy
 p-valued-goto-20261009/hub-replay.json,0,json,[0].stage,assembly-requirements
@@ -4647,6 +4650,8 @@ p-valued-goto-20261009/initial-native-flag-output-mismatch.json,0,json,cause,nat
 p-valued-goto-20261009/input-reference.json,0,json,input,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/prepared/linked.bc
 p-valued-goto-20261009/input-reference.json,0,json,sha256,6e3bb2b03386ccf8693b908a4d62a931584193e82578e0a70218a5b3834c7b01
 p-valued-goto-20261009/input-reference.json,0,json,canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+p-valued-goto-20261009/new-control.log,3,observation,text,Ran 1 test in 0.199s
+p-valued-goto-20261009/new-control.log,5,observation,text,OK
 p-valued-goto-20261009/references.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
 p-valued-goto-20261009/references.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
 p-valued-goto-20261009/references.json,0,json,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
@@ -4689,6 +4694,8 @@ p-valued-goto-20261009/setcc-build-command.json,0,json,[23],-lz
 p-valued-goto-20261009/setcc-build-command.json,0,json,[24],-lzstd
 p-valued-goto-20261009/setcc-build-command.json,0,json,[25],-o
 p-valued-goto-20261009/setcc-build-command.json,0,json,[26],.build/p-valued-goto/assembly-setcc.so
+p-valued-goto-20261009/setcc-host-controls.log,3,observation,text,Ran 64 tests in 73.555s
+p-valued-goto-20261009/setcc-host-controls.log,5,observation,text,OK
 p-valued-goto-20261009/setcc-inventory.json,0,json,bound_koperations,2145
 p-valued-goto-20261009/setcc-inventory.json,0,json,decoded_sites,35178
 p-valued-goto-20261009/setcc-inventory.json,0,json,failure_forms.length,3
@@ -9303,11 +9310,3 @@ p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[6].function_names[8],
 p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[6].function_names[9],sysvec_reschedule_ipi
 p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[6].functions,10
 p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[6].instructions,10
-p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[6].opcode,AND32mi
-p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[6].sites,10
-p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[7].function_names.length,1
-p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[7].function_names[0],futex_wake_op
-p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[7].functions,1
-p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[7].instructions,1
-p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[7].opcode,AND32rr
-p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[7].sites,1

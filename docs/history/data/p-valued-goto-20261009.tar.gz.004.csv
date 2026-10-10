@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[6].opcode,AND32mi
+p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[6].sites,10
+p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[7].function_names.length,1
+p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[7].function_names[0],futex_wake_op
+p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[7].functions,1
+p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[7].instructions,1
+p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[7].opcode,AND32rr
+p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[7].sites,1
 p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[8].function_names.length,1
 p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[8].function_names[0],unwind_deferred_cancel
 p-valued-goto-20261009/setcc-inventory.json,0,json,opcodes[8].functions,1
@@ -5732,3 +5740,19 @@ p-valued-goto-20261009/summary.json,0,json,image_replay_site_delta,0
 p-valued-goto-20261009/summary.json,0,json,image_replay_functions_leaving,0
 p-valued-goto-20261009/summary.json,0,json,core_hubs_fixed,0
 p-valued-goto-20261009/summary.json,0,json,wk_admission_delta,pending; no claimed gain
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,regular_files,860
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,member_bytes,14242688
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,extensions..md,9
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,extensions..gz,18
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,extensions..json,19
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,extensions..log,16
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,extensions..so,4
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,extensions..h,186
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,157
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,extensions..ll,47
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,extensions..sh,8
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,extensions..c,98
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,extensions..lds,2
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,extensions..py,280
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,extensions..S,16
+p-valued-goto-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,4

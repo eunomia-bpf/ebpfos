@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,families[10].function_names[468],tty_unlock
+p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,families[10].function_names[469],tty_unthrottle_safe
 p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,families[10].function_names[470],tty_write_lock
 p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,families[10].function_names[471],tty_write_unlock
 p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,families[10].function_names[472],uart_break_ctl
@@ -8526,5 +8528,3 @@ p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,opcodes[103].opcod
 p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,opcodes[103].sites,1
 p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,opcodes[104].function_names.length,144
 p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,opcodes[104].function_names[0],__apply_microcode
-p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,opcodes[104].function_names[1],__apply_microcode_amd
-p-private-bit-flags-20261009/initial-candidate-mc.json,0,json,opcodes[104].function_names[2],__rdmsr_on_cpu

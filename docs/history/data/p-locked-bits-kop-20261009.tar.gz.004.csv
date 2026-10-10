@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+p-locked-bits-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[20].function_names[39],bpf_trace_run7
+p-locked-bits-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[20].function_names[40],bpf_trace_run8
 p-locked-bits-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[20].function_names[41],bpf_trace_run9
 p-locked-bits-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[20].function_names[42],cpus_read_unlock
 p-locked-bits-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[20].function_names[43],direct_splice_actor
@@ -8250,5 +8252,3 @@ p-locked-bits-kop-20261009/initial-probe/candidate-mc.json,0,json,families[70].f
 p-locked-bits-kop-20261009/initial-probe/candidate-mc.json,0,json,families[70].function_names[262],mpparse_get_smp_config
 p-locked-bits-kop-20261009/initial-probe/candidate-mc.json,0,json,families[70].function_names[263],nanosleep_copyout
 p-locked-bits-kop-20261009/initial-probe/candidate-mc.json,0,json,families[70].function_names[264],native_set_fixmap
-p-locked-bits-kop-20261009/initial-probe/candidate-mc.json,0,json,families[70].function_names[265],notify_change
-p-locked-bits-kop-20261009/initial-probe/candidate-mc.json,0,json,families[70].function_names[266],ns_capable_common

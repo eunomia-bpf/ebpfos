@@ -3143,6 +3143,7 @@ p-merged-align-20261009/candidate-selected-mc.log,592,observation,text,P_MEMCPY_
 p-merged-align-20261009/candidate-selected-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
 p-merged-align-20261009/controls.log,3,observation,text,FAIL: test_locked_alignment_requires_every_incoming_path (__main__.InlineConstraints.test_locked_alignment_requires_every_incoming_path)
 p-merged-align-20261009/controls.log,8,observation,text,"AssertionError: 'xchgl' unexpectedly found in '; ModuleID = \'/tmp/tmp4a9ulq61/input.ll\'\nsource_filename = ""/tmp/tmp4a9ulq61/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i32 @merge(ptr %p, ptr nocapture readnone %other, i32 %value, i1 %condition) local_unnamed_addr {\nentry:\n  %field.sink.idx = select i1 %condition, i64 0, i64 16\n  %field.sink = getelementptr inbounds i8, ptr %p, i64 %field.sink.idx\n  %b = load volatile i32, ptr %field.sink, align 4\n  br label %header\n\nheader:                                           ; preds = %header, %entry\n  %old = tail call i32 asm sideeffect ""xchgl $0,$1"", ""=r,=*m,0,*m,~{memory},~{flags}""(ptr elementtype(i32) %p, i32 %value, ptr elementtype(i32) %p) #0\n  br i1 %condition, label %header, label %exit\n\nexit:                                             ; preds = %header\n  ret i32 %old\n}\n\nattributes #0 = { nounwind }\n'"
+p-merged-align-20261009/controls.log,11,observation,text,Ran 44 tests in 47.101s
 p-merged-align-20261009/controls.log,13,observation,text,FAILED (failures=1)
 p-merged-align-20261009/controls.log,13,field,failures,1)
 p-merged-align-20261009/delta.json,0,json,left.length,0
@@ -3165,6 +3166,8 @@ p-merged-align-20261009/final-baseline-family.log,8,observation,text,"subprocess
 p-merged-align-20261009/final-baseline-family.log,8,field,mtriple,"bpf',"
 p-merged-align-20261009/final-baseline-family.log,8,field,mcpu,"v3',"
 p-merged-align-20261009/final-baseline-family.log,8,field,filetype,"obj',"
+p-merged-align-20261009/final-controls.log,3,observation,text,Ran 44 tests in 47.751s
+p-merged-align-20261009/final-controls.log,5,observation,text,OK
 p-merged-align-20261009/identity.json,0,json,paths./workspaces/repository/.build/p-merged-align/baseline.so,222a2b0b54c4610ce0699ed8eb9a9e775703c48d8de33ad5fd6580333d96ca3f
 p-merged-align-20261009/identity.json,0,json,paths./workspaces/repository/.build/p-merged-align/candidate-selected-final.so,ac09bc9fef0f0581fa15f79aebe87c2c40d07eac1196a782a7c69881aeeef2cd
 p-merged-align-20261009/identity.json,0,json,paths./workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
@@ -3188,10 +3191,14 @@ p-merged-align-20261009/indexed-baseline-family.log,8,observation,text,"subproce
 p-merged-align-20261009/indexed-baseline-family.log,8,field,mtriple,"bpf',"
 p-merged-align-20261009/indexed-baseline-family.log,8,field,mcpu,"v3',"
 p-merged-align-20261009/indexed-baseline-family.log,8,field,filetype,"obj',"
+p-merged-align-20261009/indexed-controls.log,3,observation,text,Ran 45 tests in 48.087s
+p-merged-align-20261009/indexed-controls.log,5,observation,text,OK
 p-merged-align-20261009/indexed-family.log,8,observation,text,"subprocess.CalledProcessError: Command '['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/.build/p-merged-align-indexed-kvm/lifted.bc', '-o', '/workspaces/repository/.build/p-merged-align-indexed-kvm/closure.o']' returned non-zero exit status 1."
 p-merged-align-20261009/indexed-family.log,8,field,mtriple,"bpf',"
 p-merged-align-20261009/indexed-family.log,8,field,mcpu,"v3',"
 p-merged-align-20261009/indexed-family.log,8,field,filetype,"obj',"
+p-merged-align-20261009/merged-final-control.log,3,observation,text,Ran 1 test in 0.435s
+p-merged-align-20261009/merged-final-control.log,5,observation,text,OK
 p-merged-align-20261009/prepared-input-assembly-report.json.gz,0,json,admission_measured,false
 p-merged-align-20261009/prepared-input-assembly-report.json.gz,0,json,assembly_aliases,47
 p-merged-align-20261009/prepared-input-assembly-report.json.gz,0,json,auxiliary_definitions.length,1
@@ -5510,6 +5517,8 @@ p-merged-align-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3
 p-merged-align-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][1][4],fences
 p-merged-align-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][1][5],wide-integers
 p-merged-align-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-merged-align-20261009/selected-controls.log,3,observation,text,Ran 45 tests in 47.941s
+p-merged-align-20261009/selected-controls.log,5,observation,text,OK
 p-merged-align-20261009/selected-delta.json,0,json,left.length,0
 p-merged-align-20261009/selected-delta.json,0,json,reentered.length,0
 p-merged-align-20261009/selected-delta.json,0,json,core_left.length,0
@@ -5523,3 +5532,10 @@ p-merged-align-20261009/selected-delta.json,0,json,changes[1].opcode,INC32m
 p-merged-align-20261009/selected-delta.json,0,json,changes[1].before,220
 p-merged-align-20261009/selected-delta.json,0,json,changes[1].after,219
 p-merged-align-20261009/selected-delta.json,0,json,changes[1].delta,-1
+p-merged-align-20261009.tar.gz:artifact-counts,0,json,regular_files,54
+p-merged-align-20261009.tar.gz:artifact-counts,0,json,member_bytes,6955943
+p-merged-align-20261009.tar.gz:artifact-counts,0,json,extensions..gz,6
+p-merged-align-20261009.tar.gz:artifact-counts,0,json,extensions..log,24
+p-merged-align-20261009.tar.gz:artifact-counts,0,json,extensions..json,20
+p-merged-align-20261009.tar.gz:artifact-counts,0,json,extensions..ll,1
+p-merged-align-20261009.tar.gz:artifact-counts,0,json,extensions..h,3

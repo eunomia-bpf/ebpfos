@@ -140,3 +140,10 @@ p-rmw-conditions-kvm-20261009/reference-images.json,0,json,reference_images./wor
 p-rmw-conditions-kvm-20261009/reference-images.json,0,json,reference_images./workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
 p-rmw-conditions-kvm-20261009/reference-images.json,0,json,reference_images./workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
 p-rmw-conditions-kvm-20261009/reference-images.json,0,json,trial_removed,true
+p-rmw-conditions-kvm-20261009.tar.gz:artifact-counts,0,json,regular_files,19
+p-rmw-conditions-kvm-20261009.tar.gz:artifact-counts,0,json,member_bytes,336096
+p-rmw-conditions-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..log,13
+p-rmw-conditions-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-rmw-conditions-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,3
+p-rmw-conditions-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,2
+p-rmw-conditions-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

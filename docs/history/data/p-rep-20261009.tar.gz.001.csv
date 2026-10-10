@@ -819,6 +819,12 @@ p-rep-20261009/differential/summary.json,0,json,differences,0
 p-rep-20261009/differential/summary.json,0,json,scope,valid typed sources/destinations; partial fault and MCE recovery untested
 p-rep-20261009/differential/summary.json,0,json,controls,stock source and destination bounds rejection
 p-rep-20261009/differential/summary.json,0,json,image_admission_delta,unmeasured
+p-rep-20261009/host-files.log,3,observation,text,Ran 13 tests in 2.753s
+p-rep-20261009/host-files.log,5,observation,text,OK
+p-rep-20261009/host-inline.log,3,observation,text,Ran 65 tests in 73.026s
+p-rep-20261009/host-inline.log,5,observation,text,OK
+p-rep-20261009/host-rep.log,3,observation,text,Ran 2 tests in 0.302s
+p-rep-20261009/host-rep.log,5,observation,text,OK
 p-rep-20261009/identities.json,0,json,admission_btf.path,/workspaces/repository/.build/p-rep-image-20261009/vmlinux
 p-rep-20261009/identities.json,0,json,admission_btf.sha256,350244ebf9413640d166c6cd6cad66f2a43bf97c57c7efb8df4314fe0813b1be
 p-rep-20261009/identities.json,0,json,admission_image.path,/workspaces/repository/.build/p-rep-image-20261009/arch/x86/boot/bzImage
@@ -1909,3 +1915,18 @@ p-rep-20261009/tested-product-sources.json,0,json,plan/fault_rep_data.h.current,
 p-rep-20261009/tested-product-sources.json,0,json,plan/fault_rep_data.h.frozen,6713f20fcff461028caea0b096dec95116495c300851f5e8245709eba0c5e0f7
 p-rep-20261009/tested-product-sources.json,0,json,idioms/koperation_bindings.cpp.current,5e101bddf2fc3ce0d25760ac020338b82a3607bd5edeab7ce4081281a961d41d
 p-rep-20261009/tested-product-sources.json,0,json,idioms/koperation_bindings.cpp.frozen,5e101bddf2fc3ce0d25760ac020338b82a3607bd5edeab7ce4081281a961d41d
+p-rep-20261009.tar.gz:artifact-counts,0,json,regular_files,141
+p-rep-20261009.tar.gz:artifact-counts,0,json,member_bytes,4484425
+p-rep-20261009.tar.gz:artifact-counts,0,json,extensions..log,89
+p-rep-20261009.tar.gz:artifact-counts,0,json,extensions..json,22
+p-rep-20261009.tar.gz:artifact-counts,0,json,extensions..config,1
+p-rep-20261009.tar.gz:artifact-counts,0,json,extensions..rc,2
+p-rep-20261009.tar.gz:artifact-counts,0,json,extensions..gz,4
+p-rep-20261009.tar.gz:artifact-counts,0,json,extensions..o,4
+p-rep-20261009.tar.gz:artifact-counts,0,json,extensions..bc,9
+p-rep-20261009.tar.gz:artifact-counts,0,json,extensions..ll,3
+p-rep-20261009.tar.gz:artifact-counts,0,json,extensions..c,5
+p-rep-20261009.tar.gz:artifact-counts,0,json,extensions..txt,1
+p-rep-20261009.tar.gz:artifact-counts,0,json,extensions..py,1
+p-rep-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,1
+p-rep-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3

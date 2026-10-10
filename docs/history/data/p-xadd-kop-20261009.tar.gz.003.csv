@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-xadd-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[10],__x64_sys_copy_file_range
 p-xadd-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[11],__x64_sys_fcntl
 p-xadd-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[12],__x64_sys_file_getattr
 p-xadd-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[13],__x64_sys_file_setattr
@@ -5958,6 +5959,8 @@ p-xadd-kop-20261009/clang++-18-version.txt,1,observation,text,Ubuntu clang versi
 p-xadd-kop-20261009/clang++-18-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 p-xadd-kop-20261009/clang++-18-version.txt,3,observation,text,Thread model: posix
 p-xadd-kop-20261009/clang++-18-version.txt,4,observation,text,InstalledDir: /usr/bin
+p-xadd-kop-20261009/controls.log,3,observation,text,Ran 53 tests in 56.142s
+p-xadd-kop-20261009/controls.log,5,observation,text,OK
 p-xadd-kop-20261009/core-delta.json,0,json,leave.length,46
 p-xadd-kop-20261009/core-delta.json,0,json,leave[0],__compat_vma_mmap
 p-xadd-kop-20261009/core-delta.json,0,json,leave[1],__fput_sync
@@ -9532,5 +9535,3 @@ p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,families[39].function_
 p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,families[39].function_names[205],prctl_get_auxv
 p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,families[39].function_names[206],prctl_set_mm
 p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,families[39].function_names[207],proc_pid_cmdline_read
-p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,families[39].function_names[208],proc_pid_readlink
-p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,families[39].function_names[209],process_fetch_insn

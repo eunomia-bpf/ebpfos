@@ -7277,6 +7277,8 @@ p-xchg-proof-20261009/candidate-mc.log,147,repeated_observation,last_source_line
 p-xchg-proof-20261009/candidate-mc.log,147,observation,text,P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2
 p-xchg-proof-20261009/candidate-mc.log,592,observation,text,P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed
 p-xchg-proof-20261009/candidate-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
+p-xchg-proof-20261009/constraint-controls.log,3,observation,text,Ran 42 tests in 46.202s
+p-xchg-proof-20261009/constraint-controls.log,5,observation,text,OK
 p-xchg-proof-20261009/control-summary.json,0,json,baseline.alignment.atomic_rmw,1
 p-xchg-proof-20261009/control-summary.json,0,json,baseline.alignment.unrelated_observations,0
 p-xchg-proof-20261009/control-summary.json,0,json,baseline.alignment.source_memory_barriers,0
@@ -9572,4 +9574,3 @@ p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,compiler.rounded.so
 p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
 p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,compiler.assembly.so,022732a746f3aeac2a40026c50515f45f2608116de40eb49cf2bf91c1c52cf1b
 p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
-p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f

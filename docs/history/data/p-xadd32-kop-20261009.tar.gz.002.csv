@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-xadd32-kop-20261009/baseline-mc.json,0,json,opcodes[59].function_names[714],tick_check_new_device
 p-xadd32-kop-20261009/baseline-mc.json,0,json,opcodes[59].function_names[715],tick_check_replacement
 p-xadd32-kop-20261009/baseline-mc.json,0,json,opcodes[59].function_names[716],tick_handle_periodic
 p-xadd32-kop-20261009/baseline-mc.json,0,json,opcodes[59].function_names[717],tick_handle_periodic_broadcast
@@ -9917,4 +9918,3 @@ p-xadd32-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[173],f
 p-xadd32-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[174],futex_wait_setup
 p-xadd32-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[175],futex_wake_op
 p-xadd32-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[176],generic_map_delete_batch
-p-xadd32-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[177],generic_map_lookup_batch

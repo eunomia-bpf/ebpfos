@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-xchg-kop-20261009/baseline-mc.json,0,json,opcodes[106].function_names[49],__x64_sys_sendfile64
 p-xchg-kop-20261009/baseline-mc.json,0,json,opcodes[106].function_names[50],__x64_sys_setdomainname
 p-xchg-kop-20261009/baseline-mc.json,0,json,opcodes[106].function_names[51],__x64_sys_sethostname
 p-xchg-kop-20261009/baseline-mc.json,0,json,opcodes[106].function_names[52],__x64_sys_setrlimit
@@ -10047,4 +10048,3 @@ p-xchg-kop-20261009/candidate-mc.json,0,json,opcodes[59].function_names[619],per
 p-xchg-kop-20261009/candidate-mc.json,0,json,opcodes[59].function_names[620],perf_trace_xdp_cpumap_kthread
 p-xchg-kop-20261009/candidate-mc.json,0,json,opcodes[59].function_names[621],poison_endbr
 p-xchg-kop-20261009/candidate-mc.json,0,json,opcodes[59].function_names[622],poll_spurious_irqs
-p-xchg-kop-20261009/candidate-mc.json,0,json,opcodes[59].function_names[623],prepare_uprobe_buffer

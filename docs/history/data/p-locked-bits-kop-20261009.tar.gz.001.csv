@@ -27,6 +27,7 @@ p-locked-bits-kop-20261009/baseline-build-command.json,0,json,[23],-o
 p-locked-bits-kop-20261009/baseline-build-command.json,0,json,[24],.build/p-locked-bits-kop/baseline.so
 p-locked-bits-kop-20261009/baseline-control.log,3,observation,text,FAIL: test_unproved_locked_bit64_uses_existing_carry_recipes (__main__.InlineConstraints.test_unproved_locked_bit64_uses_existing_carry_recipes)
 p-locked-bits-kop-20261009/baseline-control.log,8,observation,text,"AssertionError: 'lock;' unexpectedly found in '; ModuleID = \'/tmp/tmppba0e7co/input.ll\'\nsource_filename = ""/tmp/tmppba0e7co/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %memory, i64 %index) local_unnamed_addr {\n  %r = tail call i8 asm sideeffect ""lock; btsq $2,$0"", ""=*m,={@ccc},r,*m,~{memory},~{flags}""(ptr elementtype(i64) %memory, i64 %index, ptr elementtype(i64) %memory) #0\n  ret i8 %r\n}\n\nattributes #0 = { nounwind }\n\n!ebpfos.koperation.bindings = !{!0}\n\n!0 = !{!""bit64"", i32 101}\n'"
+p-locked-bits-kop-20261009/baseline-control.log,11,observation,text,Ran 1 test in 0.045s
 p-locked-bits-kop-20261009/baseline-control.log,13,observation,text,FAILED (failures=1)
 p-locked-bits-kop-20261009/baseline-control.log,13,field,failures,1)
 p-locked-bits-kop-20261009/baseline-family-codegen.log,5,repeated_observation,occurrences,4

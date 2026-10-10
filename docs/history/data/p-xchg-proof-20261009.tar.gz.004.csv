@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
 p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
 p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,kernel_build,/workspaces/repository/.build/u-endstate-kernel
 p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,git,ab5318e97fa4bee16a4e93f6c7cb193658e97f2e
@@ -96,3 +97,9 @@ p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][
 p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][1][4],fences
 p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][1][5],wide-integers
 p-xchg-proof-20261009/prepared-input-identity.json.gz,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-xchg-proof-20261009.tar.gz:artifact-counts,0,json,regular_files,38
+p-xchg-proof-20261009.tar.gz:artifact-counts,0,json,member_bytes,3907803
+p-xchg-proof-20261009.tar.gz:artifact-counts,0,json,extensions..ll,7
+p-xchg-proof-20261009.tar.gz:artifact-counts,0,json,extensions..json,14
+p-xchg-proof-20261009.tar.gz:artifact-counts,0,json,extensions..log,13
+p-xchg-proof-20261009.tar.gz:artifact-counts,0,json,extensions..gz,4

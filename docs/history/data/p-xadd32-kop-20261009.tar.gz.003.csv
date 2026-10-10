@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-xadd32-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[177],generic_map_lookup_batch
 p-xadd32-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[178],generic_map_update_batch
 p-xadd32-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[179],get_futex_key
 p-xadd32-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[180],get_timespec64
@@ -5466,6 +5467,8 @@ p-xadd32-kop-20261009/candidate-mc.log,147,repeated_observation,last_source_line
 p-xadd32-kop-20261009/candidate-mc.log,147,observation,text,P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2
 p-xadd32-kop-20261009/candidate-mc.log,592,observation,text,P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed
 p-xadd32-kop-20261009/candidate-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
+p-xadd32-kop-20261009/controls.log,3,observation,text,Ran 54 tests in 55.895s
+p-xadd32-kop-20261009/controls.log,5,observation,text,OK
 p-xadd32-kop-20261009/core-delta.json,0,json,leave.length,172
 p-xadd32-kop-20261009/core-delta.json,0,json,leave[0],__anon_inode_getfile
 p-xadd32-kop-20261009/core-delta.json,0,json,leave[1],__bpf_obj_drop_impl
@@ -6256,3 +6259,21 @@ p-xadd32-kop-20261009/versions.txt,53,observation,text,xcore       - XCore
 p-xadd32-kop-20261009/versions.txt,54,observation,text,xtensa      - Xtensa 32
 p-xadd32-kop-20261009/versions.txt,55,observation,text,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
 p-xadd32-kop-20261009/versions.txt,56,observation,text,Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,regular_files,996
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,member_bytes,12560629
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,extensions..json,11
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,extensions..log,10
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,extensions..bc,1
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,extensions..so,2
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,extensions..txt,2
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,extensions..h,182
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,extensions..md,9
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,extensions..pyc,174
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,154
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,extensions..ll,46
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,extensions..sh,8
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,extensions..c,99
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,extensions..lds,2
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,extensions..py,280
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,extensions..S,16
+p-xadd32-kop-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,2

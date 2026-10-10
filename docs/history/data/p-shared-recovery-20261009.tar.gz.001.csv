@@ -5454,3 +5454,20 @@ p-shared-recovery-20261009/previous-shared-report.json,0,json,rebound_callers.le
 p-shared-recovery-20261009/previous-shared-report.json,0,json,schema,1
 p-shared-recovery-20261009/previous-shared-report.json,0,json,selected,4
 p-shared-recovery-20261009/previous-shared-report.json,0,json,unavailable,4
+p-shared-recovery-20261009/test-files.log,3,observation,text,Ran 14 tests in 6.202s
+p-shared-recovery-20261009/test-files.log,5,observation,text,OK
+p-shared-recovery-20261009/test-frames.log,3,observation,text,Ran 29 tests in 46.000s
+p-shared-recovery-20261009/test-frames.log,5,observation,text,OK
+p-shared-recovery-20261009/test-inline.log,3,observation,text,Ran 65 tests in 258.924s
+p-shared-recovery-20261009/test-inline.log,5,observation,text,OK
+p-shared-recovery-20261009.tar.gz:artifact-counts,0,json,regular_files,63
+p-shared-recovery-20261009.tar.gz:artifact-counts,0,json,member_bytes,1312709
+p-shared-recovery-20261009.tar.gz:artifact-counts,0,json,extensions..json,4
+p-shared-recovery-20261009.tar.gz:artifact-counts,0,json,extensions..bc,1
+p-shared-recovery-20261009.tar.gz:artifact-counts,0,json,extensions..log,12
+p-shared-recovery-20261009.tar.gz:artifact-counts,0,json,extensions..txt,1
+p-shared-recovery-20261009.tar.gz:artifact-counts,0,json,extensions..py,4
+p-shared-recovery-20261009.tar.gz:artifact-counts,0,json,extensions..c,1
+p-shared-recovery-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,4
+p-shared-recovery-20261009.tar.gz:artifact-counts,0,json,extensions..h,35
+p-shared-recovery-20261009.tar.gz:artifact-counts,0,json,extensions..S,1

@@ -27,6 +27,7 @@ p-xchg-kop-20261009/baseline-build-command.json,0,json,[23],-o
 p-xchg-kop-20261009/baseline-build-command.json,0,json,[24],.build/p-xchg-kop/baseline.so
 p-xchg-kop-20261009/baseline-control.log,3,observation,text,FAIL: test_unproved_scalar_xchg_uses_the_implicit_lock_descriptor (__main__.InlineConstraints.test_unproved_scalar_xchg_uses_the_implicit_lock_descriptor)
 p-xchg-kop-20261009/baseline-control.log,8,observation,text,"AssertionError: 'xchgl' unexpectedly found in '; ModuleID = \'/tmp/tmp1simjkbl/input.ll\'\nsource_filename = ""/tmp/tmp1simjkbl/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i32 @exchange(ptr %p, i32 %replacement) local_unnamed_addr {\n  %r = tail call i32 asm sideeffect ""xchgl ${0:k},$1"", ""=r,=*m,0,*m,~{memory},~{flags}""(ptr elementtype(i32) %p, i32 %replacement, ptr elementtype(i32) %p) #0\n  ret i32 %r\n}\n\nattributes #0 = { nounwind }\n\n!ebpfos.koperation.bindings = !{!0}\n\n!0 = !{!""atomic32"", i32 101}\n'"
+p-xchg-kop-20261009/baseline-control.log,11,observation,text,Ran 1 test in 0.030s
 p-xchg-kop-20261009/baseline-control.log,13,observation,text,FAILED (failures=1)
 p-xchg-kop-20261009/baseline-control.log,13,field,failures,1)
 p-xchg-kop-20261009/baseline-family-codegen.log,1,repeated_observation,occurrences,2
@@ -10153,4 +10154,3 @@ p-xchg-kop-20261009/baseline-mc.json,0,json,opcodes[106].function_names[45],__x6
 p-xchg-kop-20261009/baseline-mc.json,0,json,opcodes[106].function_names[46],__x64_sys_sched_setaffinity
 p-xchg-kop-20261009/baseline-mc.json,0,json,opcodes[106].function_names[47],__x64_sys_sched_setattr
 p-xchg-kop-20261009/baseline-mc.json,0,json,opcodes[106].function_names[48],__x64_sys_select
-p-xchg-kop-20261009/baseline-mc.json,0,json,opcodes[106].function_names[49],__x64_sys_sendfile64

@@ -438,3 +438,10 @@ p-prefetch-kvm-20261009/summary.json,0,json,stock_load,true
 p-prefetch-kvm-20261009/summary.json,0,json,admission_btf,/workspaces/repository/.build/p-prefetch-image-20261009/vmlinux
 p-prefetch-kvm-20261009/summary.json,0,json,admission_image,/workspaces/repository/.build/p-prefetch-image-20261009/arch/x86/boot/bzImage
 p-prefetch-kvm-20261009/summary.json,0,json,observables,"protected PREFETCHT0, valid and intentionally out-of-object/null/low unmapped addresses, CF/ZF/OF through CMOV/ADC, unchanged buffer; actual exception occurrence and cache timing unmeasured"
+p-prefetch-kvm-20261009.tar.gz:artifact-counts,0,json,regular_files,44
+p-prefetch-kvm-20261009.tar.gz:artifact-counts,0,json,member_bytes,429184
+p-prefetch-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..log,29
+p-prefetch-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,5
+p-prefetch-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,3
+p-prefetch-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,7
+p-prefetch-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3

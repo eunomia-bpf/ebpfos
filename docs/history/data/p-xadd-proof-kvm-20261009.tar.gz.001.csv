@@ -184,3 +184,10 @@ p-xadd-proof-kvm-20261009/summary.json,0,json,stock_load,true
 p-xadd-proof-kvm-20261009/summary.json,0,json,admission_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
 p-xadd-proof-kvm-20261009/summary.json,0,json,admission_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
 p-xadd-proof-kvm-20261009/summary.json,0,json,observables,"32/64-bit old words, wrapping sums and unchanged neighboring fields; source-aligned LOCK accesses with and without compiler memory clobbers; sequential differential, not an interruption or concurrency proof"
+p-xadd-proof-kvm-20261009.tar.gz:artifact-counts,0,json,regular_files,19
+p-xadd-proof-kvm-20261009.tar.gz:artifact-counts,0,json,member_bytes,282070
+p-xadd-proof-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..log,13
+p-xadd-proof-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-xadd-proof-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,3
+p-xadd-proof-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,2
+p-xadd-proof-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

@@ -543,3 +543,18 @@ p-narrow-proof-20261009/summary.json,0,json,all_assembly.unavailable,42
 p-narrow-proof-20261009/summary.json,0,json,whole_image_delta,WK pending
 p-narrow-proof-20261009/units-build.log,5,observation,text,tools/componentizer/whole_kernel/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
 p-narrow-proof-20261009/units-build.log,8,observation,text,1 error generated.
+p-narrow-proof-20261009/word-tests-final.log,3,observation,text,Ran 5 tests in 0.597s
+p-narrow-proof-20261009/word-tests-final.log,5,observation,text,OK
+p-narrow-proof-20261009.tar.gz:artifact-counts,0,json,regular_files,3055
+p-narrow-proof-20261009.tar.gz:artifact-counts,0,json,member_bytes,7640089
+p-narrow-proof-20261009.tar.gz:artifact-counts,0,json,extensions..json,16
+p-narrow-proof-20261009.tar.gz:artifact-counts,0,json,extensions..log,58
+p-narrow-proof-20261009.tar.gz:artifact-counts,0,json,extensions..bc,6
+p-narrow-proof-20261009.tar.gz:artifact-counts,0,json,extensions..py,4
+p-narrow-proof-20261009.tar.gz:artifact-counts,0,json,extensions..gz,2965
+p-narrow-proof-20261009.tar.gz:artifact-counts,0,json,extensions..o,2
+p-narrow-proof-20261009.tar.gz:artifact-counts,0,json,extensions..md,1
+p-narrow-proof-20261009.tar.gz:artifact-counts,0,json,extensions..c,1
+p-narrow-proof-20261009.tar.gz:artifact-counts,0,json,extensions..h,1
+p-narrow-proof-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,1
+p-narrow-proof-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2

@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-valued-goto-20261009/baseline-inventory.json,0,json,opcodes[61].function_names[197],__do_trace_sched_kthread_work_queue_work
 p-valued-goto-20261009/baseline-inventory.json,0,json,opcodes[61].function_names[198],__do_trace_sched_migrate_task
 p-valued-goto-20261009/baseline-inventory.json,0,json,opcodes[61].function_names[199],__do_trace_sched_pi_setprio
 p-valued-goto-20261009/baseline-inventory.json,0,json,opcodes[61].function_names[200],__do_trace_sched_prepare_exec
@@ -9204,4 +9205,3 @@ p-valued-goto-20261009/candidate-inventory.json,0,json,opcodes[17].function_name
 p-valued-goto-20261009/candidate-inventory.json,0,json,opcodes[17].function_names[66],handle_bug
 p-valued-goto-20261009/candidate-inventory.json,0,json,opcodes[17].function_names[67],handle_softirqs
 p-valued-goto-20261009/candidate-inventory.json,0,json,opcodes[17].function_names[68],intel_cpufreq_trace
-p-valued-goto-20261009/candidate-inventory.json,0,json,opcodes[17].function_names[69],intel_pmu_snapshot_arch_branch_stack

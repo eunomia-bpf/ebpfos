@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+p-locked-bits-kop-20261009/initial-probe/candidate-mc.json,0,json,families[70].function_names[265],notify_change
+p-locked-bits-kop-20261009/initial-probe/candidate-mc.json,0,json,families[70].function_names[266],ns_capable_common
 p-locked-bits-kop-20261009/initial-probe/candidate-mc.json,0,json,families[70].function_names[267],once_deferred
 p-locked-bits-kop-20261009/initial-probe/candidate-mc.json,0,json,families[70].function_names[268],page_fault_oops
 p-locked-bits-kop-20261009/initial-probe/candidate-mc.json,0,json,families[70].function_names[269],page_writeback_init
@@ -6652,5 +6654,26 @@ p-locked-bits-kop-20261009/wk-handoff.json,0,json,bit64_control,fails: active pl
 p-locked-bits-kop-20261009/wk-handoff.json,0,json,watch_log,.build/wk-whole-kernel/verified-recovery-7.log
 p-locked-bits-kop-20261009/wk-plugin-control.log,3,observation,text,FAIL: test_unproved_locked_bit64_uses_existing_carry_recipes (__main__.InlineConstraints.test_unproved_locked_bit64_uses_existing_carry_recipes)
 p-locked-bits-kop-20261009/wk-plugin-control.log,8,observation,text,"AssertionError: 'lock;' unexpectedly found in '; ModuleID = \'/tmp/tmphgpp8k18/input.ll\'\nsource_filename = ""/tmp/tmphgpp8k18/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %memory, i64 %index) local_unnamed_addr {\n  %r = tail call i8 asm sideeffect ""lock; btsq $2,$0"", ""=*m,={@ccc},r,*m,~{memory},~{flags}""(ptr elementtype(i64) %memory, i64 %index, ptr elementtype(i64) %memory) #0\n  ret i8 %r\n}\n\nattributes #0 = { nounwind }\n\n!ebpfos.koperation.bindings = !{!0}\n\n!0 = !{!""bit64"", i32 101}\n'"
+p-locked-bits-kop-20261009/wk-plugin-control.log,11,observation,text,Ran 1 test in 0.031s
 p-locked-bits-kop-20261009/wk-plugin-control.log,13,observation,text,FAILED (failures=1)
 p-locked-bits-kop-20261009/wk-plugin-control.log,13,field,failures,1)
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,regular_files,853
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,member_bytes,12660848
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..json,21
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..log,19
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..bc,2
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..so,3
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..btf,1
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..txt,2
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..ll,48
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..h,183
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..md,9
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,156
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..sh,8
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..c,99
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..lds,2
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..py,282
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..S,16
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..gz,1
+p-locked-bits-kop-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,3

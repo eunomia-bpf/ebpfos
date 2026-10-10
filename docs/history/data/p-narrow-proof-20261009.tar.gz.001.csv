@@ -5334,6 +5334,7 @@ p-narrow-proof-20261009/atomic-word-tests-final.log,59,field,bits,"64,"
 p-narrow-proof-20261009/atomic-word-tests-final.log,59,field,following,"True,"
 p-narrow-proof-20261009/atomic-word-tests-final.log,59,field,access,'%old=cmpxchg
 p-narrow-proof-20261009/atomic-word-tests-final.log,64,observation,text,"AssertionError: '""lock orb' unexpectedly found in '; ModuleID = \'/tmp/tmpymbt15zg/input.ll\'\nsource_filename = ""/tmp/tmpymbt15zg/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p, ptr %other) {\n  %byte = getelementptr i8, ptr %p, i64 7\n  call void asm sideeffect ""lock orb ${1:b},$0"", ""=*m,iq,*m,~{flags}""(ptr elementtype(i8) %byte, i32 1, ptr elementtype(i8) %byte)\n  %old = cmpxchg ptr %p, i64 0, i64 17 seq_cst seq_cst, align 8\n  ret void\n}\n'"
+p-narrow-proof-20261009/atomic-word-tests-final.log,67,observation,text,Ran 3 tests in 0.314s
 p-narrow-proof-20261009/atomic-word-tests-final.log,69,observation,text,FAILED (failures=8)
 p-narrow-proof-20261009/atomic-word-tests-final.log,69,field,failures,8)
 p-narrow-proof-20261009/atomic-word-tests.log,3,observation,text,"FAIL: test_atomic_reads_before_and_guaranteed_after (__main__.AtomicWords.test_atomic_reads_before_and_guaranteed_after) (bits=32, following=False, access='%old=atomicrmw xor ptr %p,i32 17 seq_cst,align 4')"
@@ -5376,6 +5377,7 @@ p-narrow-proof-20261009/atomic-word-tests.log,59,field,bits,"64,"
 p-narrow-proof-20261009/atomic-word-tests.log,59,field,following,"True,"
 p-narrow-proof-20261009/atomic-word-tests.log,59,field,access,'%old=cmpxchg
 p-narrow-proof-20261009/atomic-word-tests.log,64,observation,text,"AssertionError: '""lock orb' unexpectedly found in '; ModuleID = \'/tmp/tmpm43kvw99/input.ll\'\nsource_filename = ""/tmp/tmpm43kvw99/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @probe(ptr %p, ptr %other) {\n  %byte = getelementptr i8, ptr %p, i64 7\n  call void asm sideeffect ""lock orb $$1,$0"", ""=*m,*m,~{flags}""(ptr elementtype(i8) %byte, ptr elementtype(i8) %byte)\n  %old = cmpxchg ptr %p, i64 0, i64 17 seq_cst seq_cst, align 8\n  ret void\n}\n'"
+p-narrow-proof-20261009/atomic-word-tests.log,67,observation,text,Ran 3 tests in 0.342s
 p-narrow-proof-20261009/atomic-word-tests.log,69,observation,text,FAILED (failures=8)
 p-narrow-proof-20261009/atomic-word-tests.log,69,field,failures,8)
 p-narrow-proof-20261009/baseline-compile.json,0,json,.length,145
@@ -7460,6 +7462,8 @@ p-narrow-proof-20261009/identity.json,0,json,execution_guests[2].argv[14],-nogra
 p-narrow-proof-20261009/identity.json,0,json,execution_guests[2].argv[15],-no-reboot
 p-narrow-proof-20261009/identity.json,0,json,execution_image_sha256,579477198e1b310892a828baef868ec05c3516412a792459642323b40e53b0cd
 p-narrow-proof-20261009/identity.json,0,json,assembly_plugin_sha256,983f62ffb6c94751a45b7104651a69790fa104c7bd3394c943c9a84512f89916
+p-narrow-proof-20261009/inline-tests.log,3,observation,text,Ran 67 tests in 75.859s
+p-narrow-proof-20261009/inline-tests.log,5,observation,text,OK
 p-narrow-proof-20261009/new-compile.json,0,json,.length,145
 p-narrow-proof-20261009/new-compile.json,0,json,[0].id,801
 p-narrow-proof-20261009/new-compile.json,0,json,[0].function,clear_ti_thread_flag

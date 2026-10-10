@@ -497,8 +497,14 @@ p-wrmsr-20261009/baseline-compile.json,0,json,[9].instructions,null
 p-wrmsr-20261009/baseline-compile.json,0,json,[9].admitted,false
 p-wrmsr-20261009/baseline-compile.json,0,json,[9].verification,pending
 p-wrmsr-20261009/baseline-compile.json,0,json,[9].shared_state_external,true
+p-wrmsr-20261009/rdmsr-controls.log,3,observation,text,Ran 2 tests in 0.733s
+p-wrmsr-20261009/rdmsr-controls.log,5,observation,text,OK
+p-wrmsr-20261009/wrmsr-controls.log,3,observation,text,Ran 3 tests in 0.283s
+p-wrmsr-20261009/wrmsr-controls.log,5,observation,text,OK
 p-wrmsr-20261009/build-bindings.log,2,observation,text,tools/componentizer/idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
 p-wrmsr-20261009/build-bindings.log,5,observation,text,1 error generated.
+p-wrmsr-20261009/inline-controls.log,3,observation,text,Ran 68 tests in 76.103s
+p-wrmsr-20261009/inline-controls.log,5,observation,text,OK
 p-wrmsr-20261009/admission.log,3,observation,text,"[('knc_pmu_enable_event', 'libbpf_failure', ""libbpf: failed to find BTF for extern '__do_trace_write_msr' [11] section: -2""), ('knc_pmu_disable_event', 'libbpf_failure', ""libbpf: failed to find BTF for extern '__do_trace_write_msr' [11] section: -2""), ('p4_pmu_disable_event', 'libbpf_failure', ""libbpf: failed to find BTF for extern '__do_trace_write_msr' [11] section: -2""), ('__p4_pmu_enable_event', 'libbpf_failure', ""libbpf: failed to find BTF for extern '__do_trace_write_msr' [11] section: -2""), ('p6_pmu_enable_event', 'libbpf_failure', ""libbpf: failed to find BTF for extern '__do_trace_write_msr' [11] section: -2""), ('p6_pmu_disable_event', 'libbpf_failure', ""libbpf: failed to find BTF for extern '__do_trace_write_msr' [11] section: -2""), ('__wrmsr_safe_on_cpu', 'libbpf_failure', ""libbpf: failed to find BTF for extern '__do_trace_write_msr' [14] section: -2""), ('msr_set_bit', 'libbpf_failure', ""libbpf: failed to find BTF for extern '__do_trace_read_msr' [14] section: -2""), ('msr_clear_bit', 'libbpf_failure', ""libbpf: failed to find BTF for extern '__do_trace_read_msr' [14] section: -2"")]"
 p-wrmsr-20261009/scope-admission.json,0,json,.length,9
 p-wrmsr-20261009/scope-admission.json,0,json,[0].id,571
@@ -3508,3 +3514,18 @@ p-wrmsr-20261009/build-commands.txt,2,field,LLVM,-18
 p-wrmsr-20261009/build-commands.txt,3,observation,text,Admission image and BTF retained in .build/p-wrmsr-measured-20261009 before adding the separate native oracle.
 p-wrmsr-20261009/build-commands.txt,4,observation,text,"Native oracle compiled with native-command.json into native-test.o, added with llvm-ar-18 r to kernel/ebpfos/built-in.a, then make -j4 bzImage."
 p-wrmsr-20261009/build-commands.txt,5,observation,text,"No canonical IR/BTF/image copied; canonical IR is read by reference. Only the ten selected source units are compiled, plus the 120-row MC overlay. WK owns the full-image run."
+p-wrmsr-20261009.tar.gz:artifact-counts,0,json,regular_files,222
+p-wrmsr-20261009.tar.gz:artifact-counts,0,json,member_bytes,11733640
+p-wrmsr-20261009.tar.gz:artifact-counts,0,json,extensions..h,6
+p-wrmsr-20261009.tar.gz:artifact-counts,0,json,extensions..json,12
+p-wrmsr-20261009.tar.gz:artifact-counts,0,json,extensions..bc,4
+p-wrmsr-20261009.tar.gz:artifact-counts,0,json,extensions..log,28
+p-wrmsr-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-wrmsr-20261009.tar.gz:artifact-counts,0,json,extensions..ll,4
+p-wrmsr-20261009.tar.gz:artifact-counts,0,json,extensions..gz,157
+p-wrmsr-20261009.tar.gz:artifact-counts,0,json,extensions..py,4
+p-wrmsr-20261009.tar.gz:artifact-counts,0,json,extensions..txt,2
+p-wrmsr-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,1
+p-wrmsr-20261009.tar.gz:artifact-counts,0,json,extensions..c,2
+p-wrmsr-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+p-wrmsr-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

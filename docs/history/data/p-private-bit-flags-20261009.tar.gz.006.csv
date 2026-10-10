@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,opcodes[14].function_names[67],set_personality_64bit
+p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,opcodes[14].function_names[68],shmem_get_folio_gfp
+p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,opcodes[14].function_names[69],shmem_get_partial_folio
+p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,opcodes[14].function_names[70],shmem_undo_range
 p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,opcodes[14].function_names[71],shrink_folio_list
 p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,opcodes[14].function_names[72],simple_xattr_add
 p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.json,0,json,opcodes[14].function_names[73],simple_xattr_set
@@ -6053,6 +6057,8 @@ p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.log,147,repeated_o
 p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.log,147,observation,text,P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2
 p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.log,592,observation,text,P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed
 p-private-bit-flags-20261009/pre-directive-guard/candidate-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
+p-private-bit-flags-20261009/pre-directive-guard/constraint-controls.log,3,observation,text,Ran 40 tests in 42.502s
+p-private-bit-flags-20261009/pre-directive-guard/constraint-controls.log,5,observation,text,OK
 p-private-bit-flags-20261009/pre-directive-guard-family-kvm/admission-verifier.log,1,observation,text,processed 1664 insns (limit 1000000) max_states_per_insn 4 total_states 79 peak_states 71 mark_read 0
 p-private-bit-flags-20261009/pre-directive-guard-family-kvm/bpf-verifier.log,1,observation,text,processed 1664 insns (limit 1000000) max_states_per_insn 4 total_states 79 peak_states 71 mark_read 0
 p-private-bit-flags-20261009/pre-directive-guard-family-kvm/commands.json,0,json,.length,8
@@ -7842,9 +7848,3 @@ p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].fu
 p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[92],acpi_ec_transaction
 p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[93],acpi_get_first_physical_node
 p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[94],acpi_power_get_inferred_state
-p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[95],acpi_power_off.17496
-p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[96],acpi_power_on
-p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[97],acpi_power_resource_remove_dependent
-p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[98],acpi_power_wakeup_list_init
-p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[99],acpi_scan_is_offline
-p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[100],acpi_thermal_check_fn

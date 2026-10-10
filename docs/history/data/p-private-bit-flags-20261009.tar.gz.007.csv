@@ -1,4 +1,10 @@
 member,line_in_preview,record,key,value
+p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[95],acpi_power_off.17496
+p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[96],acpi_power_on
+p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[97],acpi_power_resource_remove_dependent
+p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[98],acpi_power_wakeup_list_init
+p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[99],acpi_scan_is_offline
+p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[100],acpi_thermal_check_fn
 p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[101],acpi_turn_off_unused_power_resources
 p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[102],acpi_unbind_one
 p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,families[10].function_names[103],add_page_to_zone_llist
@@ -8268,10 +8274,3 @@ p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].fun
 p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[23],fault_in_readable
 p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[24],hlt_play_dead
 p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[25],inc_node_page_state
-p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[26],inc_zone_page_state
-p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[27],l1d_flush_evaluate
-p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[28],mod_node_page_state
-p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[29],mod_zone_page_state
-p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[30],rcu_all_qs
-p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[31],rcu_cpu_kthread_should_run
-p-private-bit-flags-20261009/range-only-candidate-mc.json,0,json,opcodes[81].function_names[32],rcu_exp_handler

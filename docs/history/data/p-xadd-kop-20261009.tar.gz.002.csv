@@ -3058,6 +3058,7 @@ p-xadd-kop-20261009/baseline-mc.log,592,observation,text,P_MEMCPY_LOOP	trace_eve
 p-xadd-kop-20261009/baseline-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
 p-xadd-kop-20261009/baseline-modifier-control.log,3,observation,text,FAIL: test_xadd_width_modifiers_preserve_the_constraint_register (__main__.InlineConstraints.test_xadd_width_modifiers_preserve_the_constraint_register)
 p-xadd-kop-20261009/baseline-modifier-control.log,8,observation,text,"AssertionError: 'xaddl' unexpectedly found in '; ModuleID = \'/tmp/tmp9rkfylp5/input.ll\'\nsource_filename = ""/tmp/tmp9rkfylp5/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i32 @exchange(ptr align 4 %p, i32 %delta) local_unnamed_addr {\n  %old = tail call i32 asm sideeffect ""lock; xaddl ${0:k},$1"", ""=r,=*m,0,*m,~{memory},~{flags}""(ptr elementtype(i32) %p, i32 %delta, ptr elementtype(i32) %p) #0\n  ret i32 %old\n}\n\nattributes #0 = { nounwind }\n'"
+p-xadd-kop-20261009/baseline-modifier-control.log,11,observation,text,Ran 1 test in 0.037s
 p-xadd-kop-20261009/baseline-modifier-control.log,13,observation,text,FAILED (failures=1)
 p-xadd-kop-20261009/baseline-modifier-control.log,13,field,failures,1)
 p-xadd-kop-20261009/baseline-tools/componentizer/idioms/README.md,21,observation,text,Aggregate result-buffer checks retain their stricter structural agreement.
@@ -10085,4 +10086,3 @@ p-xadd-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[6],__x64
 p-xadd-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[7],__x64_sys_capset
 p-xadd-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[8],__x64_sys_clock_nanosleep
 p-xadd-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[9],__x64_sys_clock_settime
-p-xadd-kop-20261009/candidate-mc.json,0,json,opcodes[15].function_names[10],__x64_sys_copy_file_range

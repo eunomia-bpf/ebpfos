@@ -20,18 +20,22 @@ Observed results (source statements, including failed attempts):
 - `p-prefetch-kvm-20261009/admission-plain-null-control-execution.log`: libbpf: prog 'write_closure_driver': BPF program load failed: -EACCES
 - `p-prefetch-kvm-20261009/admission-plain-null-control-execution.log`: libbpf: prog 'write_closure_driver': failed to load: -EACCES
 - `p-prefetch-kvm-20261009/admission-plain-null-control-execution.log`: libbpf: failed to load object '/closure.o'
-- `p-prefetch-kvm-20261009/read-control-assembly-report.json`: functions[1].decode_failure=
-- `p-prefetch-kvm-20261009/read-control-assembly-report.json`: functions[1].failure=
-- `p-prefetch-kvm-20261009/read-control-assembly-report.json`: functions[1].status=lifted
+- `p-prefetch-kvm-20261009.tar.gz:artifact-counts`: regular_files=44
+- `p-prefetch-kvm-20261009.tar.gz:artifact-counts`: member_bytes=429184
+- `p-prefetch-kvm-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=3
 
-The extract contains 439 observation/field/table rows from 5 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 446 observation/field/table rows from 6 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 44 regular files and read 34 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 44 regular files and read 35 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [p-prefetch-kvm-20261009.tar.gz.001.csv](p-prefetch-kvm-20261009.tar.gz.001.csv).

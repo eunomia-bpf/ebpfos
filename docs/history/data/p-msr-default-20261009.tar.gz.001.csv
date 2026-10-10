@@ -57,6 +57,8 @@ p-msr-default-20261009/identity.json,0,json,files..build/p-msr-default-oracle-20
 p-msr-default-20261009/identity.json,0,json,files..build/p-mc-rmw-state-20261009/assembly-new.so,1f72162c6c78318442d674ef688946fc8cd644f1f6cda77ac01b92529836bb22
 p-msr-default-20261009/identity.json,0,json,files..build/p-mc-rmw-state-20261009/asm-files-new.so,7831f483d50834e89572d7c3ccff183be50c079e54ad98f01a0190f6ff13b4ff
 p-msr-default-20261009/identity.json,0,json,files..build/p-mc-rmw-state-20261009/kop-bindings-new.so,430431309743e2e13950d73db47c76e31be52109ca7640e6e87f1b417921a8ae
+p-msr-default-20261009/msr-default-host.log,3,observation,text,Ran 3 tests in 0.245s
+p-msr-default-20261009/msr-default-host.log,5,observation,text,OK
 p-msr-default-20261009/family/bpf-kvm.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Oct  9 23:17:10 UTC 2026"
 p-msr-default-20261009/family/bpf-kvm.log,158,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 p-msr-default-20261009/family/bpf-kvm.log,160,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
@@ -324,6 +326,7 @@ p-msr-default-20261009/inline-baseline-host.log,75,field,value,'-2147483649')
 p-msr-default-20261009/inline-baseline-host.log,80,observation,text,"AssertionError: 'movq $1' unexpectedly found in '; ModuleID = \'/tmp/tmp26o65xxc/input.ll\'\nsource_filename = ""/tmp/tmp26o65xxc/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\n@__per_cpu_offset = local_unnamed_addr constant [4 x i64] zeroinitializer\n@word = global i64 0, section "".data..percpu"", align 8, !ebpfos.percpu.gs-only !0\n\ndefine void @write(i64 %x) local_unnamed_addr {\n  tail call void asm sideeffect ""movq $1,%gs:$0"", ""=*m,er,~{memory},~{flags}""(ptr nonnull elementtype(i64) @word, i64 -2147483649) #0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{}\n'"
 p-msr-default-20261009/inline-baseline-host.log,83,observation,text,FAIL: test_indexed_gs_loads_keep_the_original_bounded_address (__main__.InlineConstraints.test_indexed_gs_loads_keep_the_original_bounded_address)
 p-msr-default-20261009/inline-baseline-host.log,88,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpmelwjw7k/input.ll\'\nsource_filename = ""/tmp/tmpmelwjw7k/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\n@table = global [2 x i32] zeroinitializer, section "".data..percpu"", align 8, !ebpfos.percpu.gs-only !0\n@__per_cpu_offset = local_unnamed_addr global [4 x i64] zeroinitializer\n\ndefine i32 @read(i64 %input) local_unnamed_addr {\n  %index = and i64 %input, 1\n  %memory = getelementptr [2 x i32], ptr @table, i64 0, i64 %index\n  %value = tail call i32 asm sideeffect ""movl %gs:$1,$0"", ""=r,*m,~{flags}""(ptr elementtype(i32) %memory) #0\n  ret i32 %value\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{}\n'"
+p-msr-default-20261009/inline-baseline-host.log,91,observation,text,Ran 68 tests in 76.033s
 p-msr-default-20261009/inline-baseline-host.log,93,observation,text,FAILED (failures=11)
 p-msr-default-20261009/inline-baseline-host.log,93,field,failures,11)
 p-msr-default-20261009/native-oracle-command.json,0,json,argv.length,120
@@ -449,6 +452,8 @@ p-msr-default-20261009/native-oracle-command.json,0,json,argv[118],/workspaces/r
 p-msr-default-20261009/native-oracle-command.json,0,json,argv[119],/workspaces/repository/experiments/p-inline-asm/msr_default_driver.c
 p-msr-default-20261009/native-oracle-command.json,0,json,cwd,/workspaces/repository/.build/p-msr-default-native-20261009
 p-msr-default-20261009/family-run.log,1,observation,text,"{""native_cases"": 1024, ""bpf_cases"": 1024, ""differences"": 0, ""scope"": ""RDMSR/WRMSR default recovery, full AX/DX preserved on fault, original 32-bit error fixup and flags; TSC_AUX restored, stable reads and invalid MSR faults, one guest CPU"", ""controls"": ""MC controls for handler data, register overlap and missing image descriptor"", ""image_admission_delta"": ""unmeasured""}"
+p-msr-default-20261009/wrmsr-host.log,3,observation,text,Ran 3 tests in 0.320s
+p-msr-default-20261009/wrmsr-host.log,5,observation,text,OK
 p-msr-default-20261009/baseline-compile.json,0,json,.length,5
 p-msr-default-20261009/baseline-compile.json,0,json,[0].id,443
 p-msr-default-20261009/baseline-compile.json,0,json,[0].function,__icl_update_topdown_event
@@ -3159,6 +3164,8 @@ p-msr-default-20261009/native-kernel-build.log,1581305,observation,text,14 | # d
 p-msr-default-20261009/native-kernel-build.log,1582860,observation,text,"120 | DEFINE_LOCK_GUARD_1(local_trylock_init, local_trylock_t, local_trylock_init(_TIn file included from -/workspaces/repository/kernel/arch/x86/boot/compressed/error.c>:l7o:"
 p-msr-default-20261009/native-kernel-build.log,1583361,observation,text,500 | static __always_inline class_In file included from /workspaces/repository/kernel/arch/x86/boot/compressed/error.c:7:
 p-msr-default-20261009/native-kernel-build.log,1585702,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+p-msr-default-20261009/rdmsr-host.log,3,observation,text,Ran 2 tests in 0.862s
+p-msr-default-20261009/rdmsr-host.log,5,observation,text,OK
 p-msr-default-20261009/assembly-delta.json,0,json,gained.length,2
 p-msr-default-20261009/assembly-delta.json,0,json,gained[0],rdmsr_safe_regs
 p-msr-default-20261009/assembly-delta.json,0,json,gained[1],wrmsr_safe_regs
@@ -3203,6 +3210,7 @@ p-msr-default-20261009/inline-host.log,75,field,value,'-2147483649')
 p-msr-default-20261009/inline-host.log,80,observation,text,"AssertionError: 'movq $1' unexpectedly found in '; ModuleID = \'/tmp/tmp47ef80yc/input.ll\'\nsource_filename = ""/tmp/tmp47ef80yc/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\n@__per_cpu_offset = local_unnamed_addr constant [4 x i64] zeroinitializer\n@word = global i64 0, section "".data..percpu"", align 8, !ebpfos.percpu.gs-only !0\n\ndefine void @write(i64 %x) local_unnamed_addr {\n  tail call void asm sideeffect ""movq $1,%gs:$0"", ""=*m,er,~{memory},~{flags}""(ptr nonnull elementtype(i64) @word, i64 -2147483649) #0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{}\n'"
 p-msr-default-20261009/inline-host.log,83,observation,text,FAIL: test_indexed_gs_loads_keep_the_original_bounded_address (__main__.InlineConstraints.test_indexed_gs_loads_keep_the_original_bounded_address)
 p-msr-default-20261009/inline-host.log,88,observation,text,"AssertionError: ' asm ' unexpectedly found in '; ModuleID = \'/tmp/tmpc8ybby4r/input.ll\'\nsource_filename = ""/tmp/tmpc8ybby4r/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\n@table = global [2 x i32] zeroinitializer, section "".data..percpu"", align 8, !ebpfos.percpu.gs-only !0\n@__per_cpu_offset = local_unnamed_addr global [4 x i64] zeroinitializer\n\ndefine i32 @read(i64 %input) local_unnamed_addr {\n  %index = and i64 %input, 1\n  %memory = getelementptr [2 x i32], ptr @table, i64 0, i64 %index\n  %value = tail call i32 asm sideeffect ""movl %gs:$1,$0"", ""=r,*m,~{flags}""(ptr elementtype(i32) %memory) #0\n  ret i32 %value\n}\n\nattributes #0 = { nounwind }\n\n!0 = !{}\n'"
+p-msr-default-20261009/inline-host.log,91,observation,text,Ran 68 tests in 78.215s
 p-msr-default-20261009/inline-host.log,93,observation,text,FAILED (failures=11)
 p-msr-default-20261009/inline-host.log,93,field,failures,11)
 p-msr-default-20261009/host-control-comparison.json,0,json,tests_per_compiler,68
@@ -3233,3 +3241,15 @@ p-msr-default-20261009/host-control-comparison.json,0,json,new_failures[9],"test
 p-msr-default-20261009/host-control-comparison.json,0,json,new_failures[10],test_indexed_gs_loads_keep_the_original_bounded_address (__main__.InlineConstraints.test_indexed_gs_loads_keep_the_original_bounded_address)
 p-msr-default-20261009/host-control-comparison.json,0,json,new_failures_only.length,0
 p-msr-default-20261009/host-control-comparison.json,0,json,same_failures,true
+p-msr-default-20261009.tar.gz:artifact-counts,0,json,regular_files,144
+p-msr-default-20261009.tar.gz:artifact-counts,0,json,member_bytes,122903483
+p-msr-default-20261009.tar.gz:artifact-counts,0,json,extensions..json,13
+p-msr-default-20261009.tar.gz:artifact-counts,0,json,extensions..log,25
+p-msr-default-20261009.tar.gz:artifact-counts,0,json,extensions..bc,4
+p-msr-default-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-msr-default-20261009.tar.gz:artifact-counts,0,json,extensions..ll,1
+p-msr-default-20261009.tar.gz:artifact-counts,0,json,extensions..py,4
+p-msr-default-20261009.tar.gz:artifact-counts,0,json,extensions..gz,94
+p-msr-default-20261009.tar.gz:artifact-counts,0,json,extensions..h,1
+p-msr-default-20261009.tar.gz:artifact-counts,0,json,extensions..c,1
+p-msr-default-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

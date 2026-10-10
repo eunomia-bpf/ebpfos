@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-local-bits-kop-20261009/candidate-mc.json,0,json,opcodes[105].function_names[160],filldir
 p-local-bits-kop-20261009/candidate-mc.json,0,json,opcodes[105].function_names[161],filldir64
 p-local-bits-kop-20261009/candidate-mc.json,0,json,opcodes[105].function_names[162],fillonedir
 p-local-bits-kop-20261009/candidate-mc.json,0,json,opcodes[105].function_names[163],finalize_log
@@ -1209,6 +1210,8 @@ p-local-bits-kop-20261009/control-command.json,0,json,argv[0],python3
 p-local-bits-kop-20261009/control-command.json,0,json,argv[1],tools/componentizer/plan/test_asm_inline_constraints.py
 p-local-bits-kop-20261009/control-command.json,0,json,env.ASM_INLINE_PLUGIN,.build/p-local-bits-kop/candidate.so
 p-local-bits-kop-20261009/control-command.json,0,json,log,controls.log
+p-local-bits-kop-20261009/controls.log,3,observation,text,Ran 60 tests in 73.985s
+p-local-bits-kop-20261009/controls.log,5,observation,text,OK
 p-local-bits-kop-20261009/core-delta.json,0,json,leave.length,14
 p-local-bits-kop-20261009/core-delta.json,0,json,leave[0],___d_drop
 p-local-bits-kop-20261009/core-delta.json,0,json,leave[1],__free_pages_ok
@@ -1541,5 +1544,24 @@ p-local-bits-kop-20261009/wk-handoff.json,0,json,local_bit64_control,fails: acti
 p-local-bits-kop-20261009/wk-handoff.json,0,json,watch_log,.build/wk-whole-kernel/verified-recovery-7.log
 p-local-bits-kop-20261009/wk-plugin-control.log,3,observation,text,FAIL: test_shared_void_bit64_uses_unlocked_recipes_only (__main__.InlineConstraints.test_shared_void_bit64_uses_unlocked_recipes_only)
 p-local-bits-kop-20261009/wk-plugin-control.log,8,observation,text,"AssertionError: 'asm sideeffect ""btsq' unexpectedly found in '; ModuleID = \'/tmp/tmpktr7i1ku/input.ll\'\nsource_filename = ""/tmp/tmpktr7i1ku/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @update(ptr %memory, i64 %index) local_unnamed_addr {\n  tail call void asm sideeffect ""btsq $1,$0"", ""=*m,r,*m,~{memory},~{flags}""(ptr elementtype(i64) %memory, i64 %index, ptr elementtype(i64) %memory) #0\n  ret void\n}\n\nattributes #0 = { nounwind }\n\n!ebpfos.koperation.bindings = !{!0}\n\n!0 = !{!""bit64"", i32 101}\n'"
+p-local-bits-kop-20261009/wk-plugin-control.log,11,observation,text,Ran 1 test in 0.030s
 p-local-bits-kop-20261009/wk-plugin-control.log,13,observation,text,FAILED (failures=1)
 p-local-bits-kop-20261009/wk-plugin-control.log,13,field,failures,1)
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,regular_files,836
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,member_bytes,10893243
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..json,15
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..log,13
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..bc,1
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..so,3
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..txt,2
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..h,183
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..md,9
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,156
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..ll,46
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..sh,8
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..c,99
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..lds,2
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..py,282
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..S,16
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,extensions..gz,1
+p-local-bits-kop-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,3

@@ -2391,6 +2391,8 @@ p-prefetch-20261009/assembly-report.json,0,json,rebound_callers.length,1250
 p-prefetch-20261009/assembly-report.json,0,json,schema,1
 p-prefetch-20261009/assembly-report.json,0,json,selected,120
 p-prefetch-20261009/assembly-report.json,0,json,unavailable,42
+p-prefetch-20261009/batch-tests.log,3,observation,text,Ran 10 tests in 3.037s
+p-prefetch-20261009/batch-tests.log,5,observation,text,OK
 p-prefetch-20261009/checksum.json,0,json,id,0
 p-prefetch-20261009/checksum.json,0,json,function,csum_partial_copy_generic
 p-prefetch-20261009/checksum.json,0,json,compiled,true
@@ -2419,6 +2421,8 @@ p-prefetch-20261009/delta.json,0,json,newly_lifted.length,1
 p-prefetch-20261009/delta.json,0,json,newly_lifted[0],csum_partial_copy_generic
 p-prefetch-20261009/delta.json,0,json,lost.length,0
 p-prefetch-20261009/delta.json,0,json,admission_measured,false
+p-prefetch-20261009/file-tests.log,3,observation,text,Ran 16 tests in 3.224s
+p-prefetch-20261009/file-tests.log,5,observation,text,OK
 p-prefetch-20261009/identity.json,0,json,parent_head,92b3aba4b06b806b573b6f4145f550b85b7f9947
 p-prefetch-20261009/identity.json,0,json,kernel_commit,c944c124ad93e0c080da378fb29d0f074db408c4
 p-prefetch-20261009/identity.json,0,json,image_sha256,fa6c6b3db00522b8a31bff5125747ba74b61ffab09ba4464b6ede08d75a80aa8
@@ -2444,6 +2448,8 @@ p-prefetch-20261009/identity.json,0,json,sources.kernel/kernel/ebpfos/fault_pref
 p-prefetch-20261009/identity.json,0,json,sources.kernel/kernel/ebpfos/Makefile,d851224fa40b5906e91e1067599f513f55acc14b51160613a88aa2e137714f2b
 p-prefetch-20261009/identity.json,0,json,sources.kernel/kernel/ebpfos/koperation.c,99eb74a48fd7e910583eb76a022af771436e10a94a4ea6ff17b190b3a2571858
 p-prefetch-20261009/identity.json,0,json,sources.kernel/kernel/ebpfos/koperation_fault_prefetch.generated.h,5ca9aa28ef73cb1f80d2d548f401ec7b10504190c85b7c14e113eb9e18b1620e
+p-prefetch-20261009/inline-tests.log,3,observation,text,Ran 67 tests in 87.394s
+p-prefetch-20261009/inline-tests.log,5,observation,text,OK
 p-prefetch-20261009/kernel-build.log,162836,repeated_observation,occurrences,2
 p-prefetch-20261009/kernel-build.log,162836,repeated_observation,last_source_line,894913
 p-prefetch-20261009/kernel-build.log,827657,repeated_observation,occurrences,2
@@ -2476,3 +2482,15 @@ p-prefetch-20261009/kernel-final-build.log,515125,observation,text,CC      arch/
 p-prefetch-20261009/kernel-final-build.log,516429,observation,text,In file included from /workspaces/repository/kernel/arch/x86/boot/compressed/error.c:7:
 p-prefetch-20261009/kernel-final-build.log,519694,observation,text,631 | DEFINE_In file included from L/workspaces/repository/kernel/arch/x86/boot/compressed/error.cO:C7:
 p-prefetch-20261009/kernel-final-build.log,525570,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+p-prefetch-20261009.tar.gz:artifact-counts,0,json,regular_files,49
+p-prefetch-20261009.tar.gz:artifact-counts,0,json,member_bytes,120582263
+p-prefetch-20261009.tar.gz:artifact-counts,0,json,extensions..json,4
+p-prefetch-20261009.tar.gz:artifact-counts,0,json,extensions..bc,1
+p-prefetch-20261009.tar.gz:artifact-counts,0,json,extensions..log,18
+p-prefetch-20261009.tar.gz:artifact-counts,0,json,extensions..gz,13
+p-prefetch-20261009.tar.gz:artifact-counts,0,json,extensions..config,1
+p-prefetch-20261009.tar.gz:artifact-counts,0,json,extensions..c,3
+p-prefetch-20261009.tar.gz:artifact-counts,0,json,extensions..py,3
+p-prefetch-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+p-prefetch-20261009.tar.gz:artifact-counts,0,json,extensions..h,4
+p-prefetch-20261009.tar.gz:artifact-counts,0,json,extensions..S,1

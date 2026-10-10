@@ -253,3 +253,10 @@ p-shared-fixups-kvm-20261009/summary.json,0,json,observables,"original shared re
 p-shared-fixups-kvm-20261009/summary.json,0,json,initial_native_boot_failure,IO-APIC timer panic before oracle; retry succeeded; initial-native-boot-failure.log
 p-shared-fixups-kvm-20261009/summary.json,0,json,kernel_commit,8ec9354cba0c4ec78bf081b4c80c0ee149445c34
 p-shared-fixups-kvm-20261009/summary.json,0,json,execution_image_sha256,d0c7ef3e857df58d18dcac413bae23d69e0746da78f99db86d7d84428bdeeaa5
+p-shared-fixups-kvm-20261009.tar.gz:artifact-counts,0,json,regular_files,23
+p-shared-fixups-kvm-20261009.tar.gz:artifact-counts,0,json,member_bytes,295636
+p-shared-fixups-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..log,16
+p-shared-fixups-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,3
+p-shared-fixups-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-shared-fixups-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,3
+p-shared-fixups-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

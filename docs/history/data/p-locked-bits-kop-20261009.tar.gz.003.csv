@@ -2093,6 +2093,8 @@ p-locked-bits-kop-20261009/candidate-mc.log,147,repeated_observation,last_source
 p-locked-bits-kop-20261009/candidate-mc.log,147,observation,text,P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2
 p-locked-bits-kop-20261009/candidate-mc.log,592,observation,text,P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed
 p-locked-bits-kop-20261009/candidate-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
+p-locked-bits-kop-20261009/controls.log,3,observation,text,Ran 59 tests in 83.607s
+p-locked-bits-kop-20261009/controls.log,5,observation,text,OK
 p-locked-bits-kop-20261009/core-delta.json,0,json,leave.length,5
 p-locked-bits-kop-20261009/core-delta.json,0,json,leave[0],__do_fault
 p-locked-bits-kop-20261009/core-delta.json,0,json,leave[1],cpupri_set
@@ -8554,5 +8556,3 @@ p-locked-bits-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[20].fun
 p-locked-bits-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[20].function_names[36],bpf_trace_run4
 p-locked-bits-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[20].function_names[37],bpf_trace_run5
 p-locked-bits-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[20].function_names[38],bpf_trace_run6
-p-locked-bits-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[20].function_names[39],bpf_trace_run7
-p-locked-bits-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[20].function_names[40],bpf_trace_run8

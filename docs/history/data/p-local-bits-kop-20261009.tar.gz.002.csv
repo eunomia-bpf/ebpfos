@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-local-bits-kop-20261009/baseline-mc.json,0,json,opcodes[112].function_names[90],branch_post_xol_op
 p-local-bits-kop-20261009/baseline-mc.json,0,json,opcodes[112].function_names[91],call_usermodehelper_exec_async
 p-local-bits-kop-20261009/baseline-mc.json,0,json,opcodes[112].function_names[92],cblist_init_generic
 p-local-bits-kop-20261009/baseline-mc.json,0,json,opcodes[112].function_names[93],change_page_attr_set_clr
@@ -9477,4 +9478,3 @@ p-local-bits-kop-20261009/candidate-mc.json,0,json,opcodes[105].function_names[1
 p-local-bits-kop-20261009/candidate-mc.json,0,json,opcodes[105].function_names[157],fault_in_readable
 p-local-bits-kop-20261009/candidate-mc.json,0,json,opcodes[105].function_names[158],fault_in_writeable
 p-local-bits-kop-20261009/candidate-mc.json,0,json,opcodes[105].function_names[159],fiemap_fill_next_extent
-p-local-bits-kop-20261009/candidate-mc.json,0,json,opcodes[105].function_names[160],filldir

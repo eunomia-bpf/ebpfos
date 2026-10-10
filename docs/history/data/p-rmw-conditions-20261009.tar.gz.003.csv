@@ -7943,9 +7943,18 @@ p-rmw-conditions-20261009/candidate-mc.log,147,repeated_observation,last_source_
 p-rmw-conditions-20261009/candidate-mc.log,147,observation,text,P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2
 p-rmw-conditions-20261009/candidate-mc.log,592,observation,text,P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed
 p-rmw-conditions-20261009/candidate-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
+p-rmw-conditions-20261009/controls.log,3,observation,text,Ran 48 tests in 124.846s
+p-rmw-conditions-20261009/controls.log,5,observation,text,OK
 p-rmw-conditions-20261009/delta.json,0,json,leave.length,0
 p-rmw-conditions-20261009/delta.json,0,json,enter.length,0
 p-rmw-conditions-20261009/reference-images.json,0,json,reference_images./workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
 p-rmw-conditions-20261009/reference-images.json,0,json,reference_images./workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
 p-rmw-conditions-20261009/reference-images.json,0,json,reference_images./workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
 p-rmw-conditions-20261009/reference-images.json,0,json,trial_removed,true
+p-rmw-conditions-20261009.tar.gz:artifact-counts,0,json,regular_files,21
+p-rmw-conditions-20261009.tar.gz:artifact-counts,0,json,member_bytes,4055955
+p-rmw-conditions-20261009.tar.gz:artifact-counts,0,json,extensions..gz,3
+p-rmw-conditions-20261009.tar.gz:artifact-counts,0,json,extensions..log,7
+p-rmw-conditions-20261009.tar.gz:artifact-counts,0,json,extensions..json,8
+p-rmw-conditions-20261009.tar.gz:artifact-counts,0,json,extensions..c,1
+p-rmw-conditions-20261009.tar.gz:artifact-counts,0,json,extensions..py,2

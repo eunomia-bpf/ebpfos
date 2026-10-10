@@ -205,3 +205,10 @@ p-local-bits-kop-kvm-20261009/summary.json,0,json,admission_image,/workspaces/ca
 p-local-bits-kop-kvm-20261009/summary.json,0,json,out_of_bounds_bit_offset_rejected,256
 p-local-bits-kop-kvm-20261009/summary.json,0,json,actual_unaligned_inputs,true
 p-local-bits-kop-kvm-20261009/summary.json,0,json,observables,"void unlocked BTS/BTR64 on shared words, signed register offsets -256 through 255, immediate wrapping, with and without compiler clobbers; all nine aligned or actually unaligned words checked against scalar expectations, untouched arrays and neighboring bytes; no helper alignment facts; sequential differential, not a concurrency proof"
+p-local-bits-kop-kvm-20261009.tar.gz:artifact-counts,0,json,regular_files,31
+p-local-bits-kop-kvm-20261009.tar.gz:artifact-counts,0,json,member_bytes,395682
+p-local-bits-kop-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..log,21
+p-local-bits-kop-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,5
+p-local-bits-kop-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,3
+p-local-bits-kop-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,2
+p-local-bits-kop-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3

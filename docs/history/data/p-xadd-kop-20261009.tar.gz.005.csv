@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[124].function_names[36],icl_set_topdown_event_period
+p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[124].function_names[37],icl_update_topdown_event
 p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[124].function_names[38],identify_cpu
 p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[124].function_names[39],init_amd
 p-xadd-kop-20261009/initial-probe/baseline-mc.json,0,json,opcodes[124].function_names[40],init_centaur
@@ -8749,6 +8751,3 @@ p-xadd-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[19].function_
 p-xadd-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[19].function_names[330],tty_unlock
 p-xadd-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[19].function_names[331],tty_unthrottle_safe
 p-xadd-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[19].function_names[332],tty_write_lock
-p-xadd-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[19].function_names[333],tty_write_unlock
-p-xadd-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[19].function_names[334],uart_break_ctl
-p-xadd-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[19].function_names[335],uart_get_info

@@ -3024,6 +3024,14 @@ p-stream-20261009/file/summary.json,0,json,stock_load.load_instructions,593
 p-stream-20261009/file/summary.json,0,json,stock_load.global_functions,0
 p-stream-20261009/file/verifier.log,2031,observation,text,Caller passes invalid args into func#1 ('__wk_btf_636f70795f746f5f6e6f6e74656d706f72616c')
 p-stream-20261009/file/verifier.log,2032,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-stream-20261009/host-file-final.log,3,observation,text,Ran 13 tests in 2.512s
+p-stream-20261009/host-file-final.log,5,observation,text,OK
+p-stream-20261009/host-file.log,3,observation,text,Ran 13 tests in 2.759s
+p-stream-20261009/host-file.log,5,observation,text,OK
+p-stream-20261009/host-inline.log,3,observation,text,Ran 65 tests in 73.908s
+p-stream-20261009/host-inline.log,5,observation,text,OK
+p-stream-20261009/host-stream-final.log,3,observation,text,Ran 3 tests in 1.902s
+p-stream-20261009/host-stream-final.log,5,observation,text,OK
 p-stream-20261009/host-stream.log,3,observation,text,"FAIL: test_streaming_store_fence_bindings_and_footprints (__main__.FaultStore.test_streaming_store_fence_bindings_and_footprints) (width=32, kind=1)"
 p-stream-20261009/host-stream.log,3,field,width,"32,"
 p-stream-20261009/host-stream.log,3,field,kind,1)
@@ -3040,6 +3048,7 @@ p-stream-20261009/host-stream.log,27,observation,text,"FAIL: test_streaming_stor
 p-stream-20261009/host-stream.log,27,field,width,"64,"
 p-stream-20261009/host-stream.log,27,field,kind,3)
 p-stream-20261009/host-stream.log,32,observation,text,"AssertionError: 'callbr' unexpectedly found in '; ModuleID = \'/tmp/tmpad5cr4ax/input.ll\'\nsource_filename = ""/tmp/tmpad5cr4ax/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @stream(ptr %dest, i64 %value) {\n  %carry = callbr i8 asm sideeffect ""stc;1:movnti ${2:q},$1;sfence\\0A.pushsection __ex_table, \\22a\\22\\0A.balign 4\\0A.long 1b-.\\0A.long ${3:l}-.\\0A.long 3\\0A.popsection"", ""={@ccc},=*m,r,!i,~{memory},~{flags}""(ptr elementtype(i64) %dest, i64 %value)\n          to label %ok [label %bad]\n\nok:                                               ; preds = %0\n  ret i8 %carry\n\nbad:                                              ; preds = %0\n  ret i8 %carry\n}\n\n!ebpfos.koperation.bindings = !{!0, !1}\n\n!0 = !{!""fault_ntstore64"", i32 101}\n!1 = !{!""sfence"", i32 102}\n'"
+p-stream-20261009/host-stream.log,35,observation,text,Ran 3 tests in 1.292s
 p-stream-20261009/host-stream.log,37,observation,text,FAILED (failures=4)
 p-stream-20261009/host-stream.log,37,field,failures,4)
 p-stream-20261009/identity.json,0,json,parent_head,0345cc2953394e2c1783c326695dd4ff8f23cd43
@@ -3180,3 +3189,14 @@ p-stream-20261009/native-command.json,0,json,[117],-c
 p-stream-20261009/native-command.json,0,json,[118],-o
 p-stream-20261009/native-command.json,0,json,[119],/workspaces/repository/.build/p-stream-20261009/native-oracle.o
 p-stream-20261009/native-command.json,0,json,[120],/workspaces/repository/experiments/p-inline-asm/fault_store_driver.c
+p-stream-20261009.tar.gz:artifact-counts,0,json,regular_files,87
+p-stream-20261009.tar.gz:artifact-counts,0,json,member_bytes,3195894
+p-stream-20261009.tar.gz:artifact-counts,0,json,extensions..json,12
+p-stream-20261009.tar.gz:artifact-counts,0,json,extensions..bc,4
+p-stream-20261009.tar.gz:artifact-counts,0,json,extensions..log,50
+p-stream-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-stream-20261009.tar.gz:artifact-counts,0,json,extensions..ll,1
+p-stream-20261009.tar.gz:artifact-counts,0,json,extensions..c,3
+p-stream-20261009.tar.gz:artifact-counts,0,json,extensions..gz,15
+p-stream-20261009.tar.gz:artifact-counts,0,json,extensions..py,1
+p-stream-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1
