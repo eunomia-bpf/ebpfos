@@ -105,6 +105,17 @@ passing. The README and 167-row CSV retain every case, expected negative
 outcome and exact notice. No original decoded archive existed, no guest
 was rerun and this recurrence adds no broader filtering rule.
 
+The [direction-flag entry control](../../experiments/proto/interrupt-direction-flag/README.md)
+completed three 128-case hard-interrupt runs with zero guest exits. Exact
+`[    1.504325] reboot: Power down` and `[    1.794415] reboot: Power down`
+insertions broke first/second archive decoding with `Incorrect padding`.
+Raw `results/px3-interrupt-direction-flag-20261010-01/` and
+`results/px3-interrupt-direction-flag-20261010-02/` retain unchanged consoles,
+original errors and separate recovered archives with full passing gzip
+checksums. The third original archive passes without recovery. Its README
+and 404-row CSV retain all cases, exact notices and earlier objtool warnings;
+recovery itself reran no guest, while subsequent boots tested source changes.
+
 ## Related lessons
 
 [Guest output attribution](guest-output-attribution.md), [report field quoting](report-field-quoting.md), [late futex waker](px1-futex-address-reuse.md), [unmapped futex waiter](px1-futex-unmap-registration.md), [early clock resolution](early-boot-timing-resolution.md).
