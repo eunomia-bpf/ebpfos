@@ -5,6 +5,13 @@ instructions. A generated entry's second target selection therefore lost
 `ebpfos.binding`; another selection would skip that entry and source prototype
 lookup would lose its contract.
 
+## What happened
+
+On 2026-10-10 [e04638c33](https://github.com/eunomia-bpf/ebpfos/commit/e04638c33)
+published SC's repair and controls in a mixed LS commit. The producing lane's
+[analysis and CSV](../../experiments/sc-static-calls/BINDING-VALUES-20261010.md)
+retain the failed intermediate and completed host tests; LS did not run them.
+
 The retained intermediate `rebound-missing-metadata.ll` has the selected entry
 body and attributes but lacks its binding metadata. Saving and restoring all
 function metadata around body deletion fixes the loss. The existing static
@@ -18,3 +25,55 @@ Evidence: [analysis/CSV](../../experiments/sc-static-calls/BINDING-VALUES-202610
 `static-controls-final/{bound,rebound,republished}.ll`, `static-tests-final.log`,
 `codegen-counts.json`. Product rule:
 [binding.h](../../tools/componentizer/static_calls/binding.h).
+
+## Root cause
+
+Replacing instructions used `deleteBody()`, whose reference cleanup also
+removed function metadata. The binding record carries permitted targets and
+source BTF prototype; attributes and an executable forwarding body do not
+reconstruct that record. Thus a successful second selection did not imply a
+third could recognize the same binding. [Repair and three-selection test](https://github.com/eunomia-bpf/ebpfos/commit/e04638c33).
+
+## Options and trade-offs
+
+The following alternatives are inferred. Recreating the function would
+require updating every address-bearing reference and preserving distinct
+binding identities, with greater effort and risk to Linux function-value
+semantics. Mutating only instructions could retain metadata but needs careful
+reference cleanup. Reconstructing only the binding record after deletion is
+narrower, yet could silently lose another compiler contract. Saving all
+function metadata around deletion retains existing contracts with little
+host work; generated debug information must still describe the new body.
+The implemented helper restores metadata and creates the forwarding body's
+debug scope. [C++ helper](../../tools/componentizer/static_calls/binding.h).
+
+No option itself establishes stock admission or safe runtime publication.
+The selected approach fits [Design Components and Safety](../design.md):
+preserve binding identity/prototype while compiling direct calls; publish
+verified targets and quiesce old calls through a separately required runtime
+protocol. Emitting one direct call in each host object measures code shape,
+not runtime overhead or a completed switch.
+
+## Decision and rule location
+
+`defineBindingEntry` preserves metadata across body deletion; the C++ binding
+pass retains permitted-target and calling-convention checks. The
+[host test](../../tools/componentizer/static_calls/test.py) selects xor/add/xor,
+checks callers and entry bodies, and keeps two bindings distinct even when
+they select the same target. Incomplete/unpermitted selections still refuse.
+Runtime publication, stock admission and KVM differential remain pending in
+the [producer report](../../experiments/sc-static-calls/BINDING-VALUES-20261010.md).
+
+## Notice it early
+
+Exercise at least three target selections rather than only creating and
+replacing a body once. Inspect the retained contract and address-bearing
+uses after each replacement, and include distinct bindings selecting one
+target. Preserve the failed intermediate IR so a valid final body does not
+hide the missing metadata. [Control evidence](../../experiments/sc-static-calls/BINDING-VALUES-20261010.md).
+
+## Related lessons
+
+[Read-only metadata lookup](binding-lookup-interned-metadata-kind.md),
+[component call contracts](component-call-contract-loss.md),
+[static-call trampolines](static-call-trampolines.md).

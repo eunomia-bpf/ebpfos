@@ -4,6 +4,14 @@
 LLVMContext. Calling it during source prototype lookup changed serialized
 bitcode even though printed IR and source instructions were identical.
 
+## What happened
+
+On 2026-10-10 [e04638c33](https://github.com/eunomia-bpf/ebpfos/commit/e04638c33)
+published the SC repair and host controls in LS's mixed staged-file commit;
+that publication is not LS execution of those tests. The producing lane's
+[analysis and CSV](../../experiments/sc-static-calls/BINDING-VALUES-20261010.md)
+retain the original discovery failure and subsequent successful controls.
+
 The static-call control first failed its byte-identical discovery assertion.
 `llvm-bcanalyzer` shows a new `ebpfos.binding` kind (41), enlarging the metadata
 kind block from 198 to 204 words. `llvm-dis --preserve-ll-uselistorder` shows
@@ -17,3 +25,51 @@ Evidence: [analysis/CSV](../../experiments/sc-static-calls/BINDING-VALUES-202610
 `static-tests-final.log`, `reference-query-final.json`. Product rule:
 [binding.h](../../tools/componentizer/static_calls/binding.h). This is a host
 serialization fact, not a verifier or execution result.
+
+## Root cause
+
+The string overload asks LLVMContext for a kind ID, creating it when absent;
+that changes the serialized module's kind table without changing executable
+IR. The C++ lookup was therefore not observationally read-only. The numeric
+lookup after enumeration avoids creation. [Actual repair](https://github.com/eunomia-bpf/ebpfos/commit/e04638c33).
+
+## Options and trade-offs
+
+The following alternatives are inferred from the observed patch. Ignoring
+byte changes when printed IR matches would preserve Linux instructions but
+conceal this observed mutation and make compiler-input reuse harder to assess.
+Pre-registering every possible kind would make the mutation intentional but
+add preparation conventions and bytes to all modules. Enumerating existing
+kinds before lookup costs a small host scan and preserves absent-metadata
+behavior without changing source instructions or the module. Caching the
+numeric kind could reduce repeated scans, but must respect each LLVMContext
+and requires more implementation work. No runtime cost was measured.
+
+These options change compiler discovery, not stock verifier permissions.
+Preserving the module fits [Design Compilation and Measurement](../design.md):
+generic C++ analysis and honest reuse of unchanged compiler inputs, with no
+per-function exceptions or product identity gate.
+
+## Decision and rule location
+
+The lookup in [binding.h](../../tools/componentizer/static_calls/binding.h)
+enumerates existing kind names and uses the numeric overload only when found.
+The [static-call controls](../../tools/componentizer/static_calls/test.py)
+retain byte-identical discovery and later target-selection behavior. The
+scoped eight-body canonical lookup is host evidence; it neither closes a
+mutable target set nor admits or executes a Linux closure. Product compilation
+requirements remain in [the design](../design.md).
+
+## Notice it early
+
+For an analysis advertised as read-only, compare serialized input/output as
+well as executable IR, then inspect a small kind-table difference before
+calling it a source transformation. Test the lookup with the kind absent
+and present. Retain the original failure beside the successful control.
+[Retained diagnostics](../../experiments/sc-static-calls/BINDING-VALUES-20261010.md).
+
+## Related lessons
+
+[Binding contract loss](delete-body-clears-binding-metadata.md),
+[unchanged instruction counts do not establish unchanged IR](noop-bitcode-roundtrip.md),
+[shared publication](shared-checkout-commits.md).
