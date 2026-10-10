@@ -1,0 +1,991 @@
+source,source_line,function,first_failure_stage,first_failure,detail,compiler_emitted
+i-module-asm-20261005/composed/composed-outcomes.tsv,2,____fput,load,native_kfunc_permission,calling kernel function __fput is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,3,___d_drop,codegen,"error: invalid operand in inline asm: 'shrl $$12,${0:k}","error: invalid operand in inline asm: 'shrl $$12,${0:k}",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,4,___free_pages,load,instruction_at_verifier_log_end,"18: (c3) r2 = atomic_fetch_add((u32 *)(r9 +52), r2)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,5,___slab_alloc,entry,native_argument_count,native_argument_count,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,6,___task_rq_lock,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,7,__accumulate_pelt_segments,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,8,__alloc_frozen_pages_noprof,load,native_readonly_access,R1 cannot write into rdonly_mem,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,9,__anon_vma_interval_tree_augment_rotate,load,typed_container_offset,access beyond struct rb_node at off 24 size 8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,10,__anon_vma_prepare,load,native_kfunc_permission,calling kernel function kmem_cache_alloc_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,11,__cleanup_sighand,load,typed_container_offset,access beyond struct spinlock at off 0 size 2080,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,12,__common_interrupt,extract,unavailable_native_import,unavailable_native_import,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,13,__d_alloc,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,14,__d_instantiate,load,native_kfunc_permission,calling kernel function d_flags_for_inode is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,15,__d_lookup,codegen,"error: invalid operand in inline asm: 'shrl $$12,${0:k}","error: invalid operand in inline asm: 'shrl $$12,${0:k}",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,16,__d_lookup_rcu,codegen,"error: invalid operand in inline asm: 'shrl $$12,${0:k}","error: invalid operand in inline asm: 'shrl $$12,${0:k}",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,17,__d_lookup_unhash,load,pointer_integer_operation,R2 pointer arithmetic with >>= operator prohibited,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,18,__d_rehash,codegen,"error: invalid operand in inline asm: 'shrl $$12,${0:k}","error: invalid operand in inline asm: 'shrl $$12,${0:k}",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,19,__default_send_IPI_dest_field,load,koperation_permission,kfunc btf_id 33781 is not registered as a KOperation,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,20,__dentry_kill,load,instruction_at_verifier_log_end,38: (63) *(u32 *)(r7 +132) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,21,__dequeue_entity,load,bounds_or_loop,infinite loop detected at insn 21,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,22,__dequeue_signal,entry,native_parameter_type,native_parameter_type,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,23,__do_fault,load,native_kfunc_permission,calling kernel function pte_alloc_one is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,24,__do_pipe_flags,load,scalar_for_pointer_argument,R1 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,25,__do_wait,load,typed_container_offset,access beyond the end of member wo_type (mend:4) in struct wait_opts with off 0 size 88,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,26,__enqueue_entity,load,instruction_at_verifier_log_end,164: (7b) *(u64 *)(r3 +0) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,27,__file_ref_put,load,instruction_at_verifier_log_end,"23: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +0), r0, r1)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,28,__filename_parentat,load,other_verifier_or_interleaved,invalid size of register spill,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,29,__flush_smp_call_function_queue,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'acpi_thermal_zone_device_hot': func_proto [801] incompatible with vmlinux [15615],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,30,__folio_batch_add_and_move,lower,opt: /workspaces/repository/.build/i-module-asm/unified/units/units/11178.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),opt: /workspaces/repository/.build/i-module-asm/unified/units/units/11178.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),0
+i-module-asm-20261005/composed/composed-outcomes.tsv,31,__follow_mount_rcu,load,recursive_bpf_call,recursive call from __SCT__tp_func_sched_exit_tp() to __SCT__tp_func_sched_exit_tp(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,32,__fput,load,other_verifier_or_interleaved,R2 must be referenced or trusted,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,33,__fput_deferred,load,native_kfunc_permission,calling kernel function file_free is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,34,__free_frozen_pages,codegen,"error: kernel-src/mm/page_alloc.c:2965:8: in function __free_frozen_pages void (ptr, i32, i32, ptr): 0x637028b3e720: i64 = GlobalAddress<ptr @free_frozen_page_commit> 0, kernel-src/mm/page_alloc.c:2965:8 too many arguments","error: kernel-src/mm/page_alloc.c:2965:8: in function __free_frozen_pages void (ptr, i32, i32, ptr): 0x637028b3e720: i64 = GlobalAddress<ptr @free_frozen_page_commit> 0, kernel-src/mm/page_alloc.c:2965:8 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,35,__free_slab,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,36,__fs_parse,load,unsupported_call_abi,The function logfc with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,37,__get_file_rcu,load,scalar_dereference,R8 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,38,__get_pfnblock_flags_mask,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,39,__get_unmapped_area,codegen,"error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x55ef7f5734f0: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments","error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x55ef7f5734f0: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,40,__get_user_pages,load,native_kfunc_permission,calling kernel function mtree_load is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,41,__get_vm_area_node,codegen,"error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5949c9ffe580: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments","error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5949c9ffe580: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,42,__handle_irq_event_percpu,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,43,__hrtimer_get_next_event,load,native_kfunc_permission,calling kernel function hrtimer_bases_first is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,44,__hrtimer_run_queues,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/pid.c:0:0: in function __SCT__tp_func_percpu_destroy_chunk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/pid.c:0:0: in function __SCT__tp_func_percpu_destroy_chunk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,45,__hrtimer_setup,load,btf_argument_type_incomplete,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,46,__kernel_read,load,native_kfunc_permission,calling kernel function warn_unsupported is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,47,__kmalloc_cache_node_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,48,__kmalloc_cache_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,49,__kmalloc_node_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,50,__kmalloc_node_track_caller_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,51,__kmalloc_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,52,__kmem_cache_free_bulk,load,scalar_for_pointer_argument,R3 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,53,__kvmalloc_node_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,54,__legitimize_mnt,load,typed_container_offset,access beyond struct vfsmount at off 56 size 8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,55,__legitimize_path,load,native_kfunc_permission,calling kernel function __legitimize_mnt is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,56,__local_bh_enable_ip,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2158858397,error: couldn't allocate output register for constraint '{rsp}' at line 2158858397,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,57,__lookup_mnt,load,pointer_integer_operation,R3 pointer arithmetic with >>= operator prohibited,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,58,__lookup_slow,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'bad_inode_set_acl': func_proto [648] incompatible with vmlinux [16171],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,59,__mark_inode_dirty,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'acpi_thermal_zone_device_hot': func_proto [1110] incompatible with vmlinux [15615],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,60,__mmap_complete,load,native_kfunc_permission,calling kernel function perf_event_mmap is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,61,__mmdrop,codegen,"error: kernel-src/kernel/fork.c:635:4: in function __mmdrop void (ptr, ptr): 0x64be2aabf6b0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/fork.c:635:4 @[ kernel-src/kernel/fork.c:733:2 ] too many arguments","error: kernel-src/kernel/fork.c:635:4: in function __mmdrop void (ptr, ptr): 0x64be2aabf6b0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/fork.c:635:4 @[ kernel-src/kernel/fork.c:733:2 ] too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,62,__mod_zone_page_state,load,other_verifier_or_interleaved,"R1 type=untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,63,__note_gp_changes,load,native_kfunc_permission,calling kernel function rcu_advance_cbs is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,64,__ns_ref_active_get,load,instruction_at_verifier_log_end,"14: (c3) r1 = atomic_fetch_add((u32 *)(r7 +104), r1)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,65,__ns_ref_active_put,load,instruction_at_verifier_log_end,"16: (c3) r1 = atomic_fetch_add((u32 *)(r7 +104), r1)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,66,__page_cache_release,load,scalar_dereference,R9 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,67,__pmd_alloc,load,native_kfunc_permission,calling kernel function __alloc_frozen_pages_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,68,__pte_alloc,load,native_kfunc_permission,calling kernel function pte_alloc_one is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,69,__pte_offset_map,load,instruction_at_verifier_log_end,42: (7b) *(u64 *)(r9 +0) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,70,__ptrace_may_access,load,scalar_dereference,R1 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,71,__pud_alloc,load,native_kfunc_permission,calling kernel function __alloc_frozen_pages_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,72,__put_anon_vma,load,typed_container_offset,cannot access ptr member root with moff 0 in struct anon_vma with off 0 size 88,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,73,__put_cred,load,scalar_dereference,R2 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,74,__put_unused_fd,load,native_readonly_access,R0 cannot write into rdonly_untrusted_mem,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,75,__remove_hrtimer,load,instruction_at_verifier_log_end,22: (73) *(u8 *)(r8 +56) = r3,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,76,__remove_shared_vm_struct,load,instruction_at_verifier_log_end,28: (c3) lock *(u32 *)(r7 +60) += r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,77,__resched_curr,load,recursive_bpf_call,recursive call from __SCT__tp_func_ipi_send_cpu() to __SCT__tp_func_ipi_send_cpu(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,78,__sched_balance_update_blocked_averages,load,native_kfunc_permission,calling kernel function update_other_load_avgs is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,79,__sched_fork,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,80,__send_signal_locked,load,native_kfunc_permission,calling kernel function __do_trace_signal_generate is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,81,__set_current_blocked,load,scalar_dereference,R8 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,82,__set_task_blocked,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,83,__set_task_comm,load,native_kfunc_permission,calling kernel function strnlen is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,84,__sigqueue_free,load,native_kfunc_permission,calling kernel function do_dec_rlimit_put_ucounts is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,85,__smp_call_single_queue,load,recursive_bpf_call,recursive call from __SCT__tp_func_ipi_send_cpu() to __SCT__tp_func_ipi_send_cpu(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,86,__split_vma,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'acpi_thermal_zone_device_hot': func_proto [1174] incompatible with vmlinux [15615],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,87,__start_dirop,load,native_kfunc_permission,calling kernel function down_write_killable is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,88,__sysvec_apic_timer_interrupt,extract,unavailable_native_import,unavailable_native_import,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,89,__sysvec_call_function_single,extract,unavailable_native_import,unavailable_native_import,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,90,__task_pid_nr_ns,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,91,__timekeeping_advance,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,92,__tlb_gather_mmu,entry,native_argument_count,native_argument_count,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,93,__tlb_remove_folio_pages_size,entry,native_argument_count,native_argument_count,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,94,__traverse_mounts,load,recursive_bpf_call,recursive call from __SCT__tp_func_sched_exit_tp() to __SCT__tp_func_sched_exit_tp(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,95,__try_to_del_timer_sync,load,native_kfunc_permission,calling kernel function lock_timer_base is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,96,__uart_start,load,pointer_integer_operation,math between untrusted_ptr_ pointer and 1073741824 is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,97,__unlock_mount,load,native_kfunc_permission,calling kernel function up_write is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,98,__update_load_avg_blocked_se,load,typed_container_offset,access beyond struct load_weight at off 0 size 256,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,99,__update_load_avg_cfs_rq,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/sched/build_policy.c:0:0: in function __SCT__tp_func_x86_fpu_regs_activated void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/sched/build_policy.c:0:0: in function __SCT__tp_func_x86_fpu_regs_activated void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,100,__update_load_avg_se,load,typed_container_offset,access beyond struct load_weight at off 0 size 256,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,101,__vfs_getxattr,codegen,"error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x56c33d014c00: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments","error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x56c33d014c00: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,102,__vm_enough_memory,load,unsupported_call_abi,The function _printk with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,103,__vm_munmap,codegen,"error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5e21f6651400: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments","error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5e21f6651400: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,104,__vma_link_file,load,instruction_at_verifier_log_end,27: (c3) lock *(u32 *)(r7 +60) += r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,105,__vma_start_exclude_readers,load,instruction_at_verifier_log_end,"25: (c3) r0 = atomic_cmpxchg((u32 *)(r6 +128), r0, r3)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,106,__vma_start_write,load,native_kfunc_permission,calling kernel function __vma_start_exclude_readers is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,107,__vmalloc_node_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,108,__vmalloc_node_range_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,109,__vmap_pages_range_noflush,load,global_argument_type_unsupported,Arg#2 type STRUCT in ebpfos_function_entry() is not supported yet.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,110,__vmf_anon_prepare,load,native_kfunc_permission,calling kernel function mmap_read_trylock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,111,__wake_up_bit,load,scalar_for_pointer_argument,R2 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,112,__wake_up_common,load,recursive_bpf_call,recursive call from __SCT__tp_func_mm_vmscan_direct_reclaim_begin() to __SCT__tp_func_mm_vmscan_direct_reclaim_begin(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,113,__wake_up_common_lock,load,btf_argument_type_incomplete,arg#4 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,114,__x64_sys_arch_prctl,load,typed_container_offset,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,115,__x64_sys_brk,codegen,"error: kernel-src/mm/mmap.c:174:7: in function __x64_sys_brk void (ptr, ptr): 0x61eb06b7be10: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/mmap.c:174:7 @[ kernel-src/mm/mmap.c:116:1 @[ kernel-src/mm/mmap.c:116:1 ] ] too many arguments","error: kernel-src/mm/mmap.c:174:7: in function __x64_sys_brk void (ptr, ptr): 0x61eb06b7be10: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/mmap.c:174:7 @[ kernel-src/mm/mmap.c:116:1 @[ kernel-src/mm/mmap.c:116:1 ] ] too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,116,__x64_sys_clone,load,typed_container_offset,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,117,__x64_sys_close,load,typed_container_offset,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,118,__x64_sys_dup2,load,typed_container_offset,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,119,__x64_sys_execve,load,typed_container_offset,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,120,__x64_sys_exit_group,load,typed_container_offset,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,121,__x64_sys_fcntl,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,error: couldn't allocate output register for constraint '{cx}' at line 5089020,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,122,__x64_sys_getppid,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,123,__x64_sys_getrandom,load,typed_container_offset,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,124,__x64_sys_mmap,codegen,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:89:9: in function __x64_sys_mmap void (ptr, ptr): 0x5e550aebdd80: i64 = GlobalAddress<ptr @ksys_mmap_pgoff> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:89:9 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 ] ] too many arguments","error: kernel-src/arch/x86/kernel/sys_x86_64.c:89:9: in function __x64_sys_mmap void (ptr, ptr): 0x5e550aebdd80: i64 = GlobalAddress<ptr @ksys_mmap_pgoff> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:89:9 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 ] ] too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,125,__x64_sys_mount,load,typed_container_offset,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,126,__x64_sys_newfstatat,load,typed_container_offset,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,127,__x64_sys_newuname,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,error: couldn't allocate output register for constraint '{cx}' at line 5089020,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,128,__x64_sys_openat,load,typed_container_offset,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,129,__x64_sys_prctl,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,error: couldn't allocate output register for constraint '{cx}' at line 5089020,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,130,__x64_sys_prlimit64,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,error: couldn't allocate output register for constraint '{cx}' at line 5089020,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,131,__x64_sys_rseq,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,132,__x64_sys_rt_sigaction,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,error: couldn't allocate output register for constraint '{cx}' at line 5089020,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,133,__x64_sys_rt_sigreturn,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,134,__x64_sys_sendfile64,load,typed_container_offset,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,135,__x64_sys_symlink,load,typed_container_offset,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,136,__x64_sys_wait4,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,error: couldn't allocate output register for constraint '{cx}' at line 5089020,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,137,__zap_vma_range,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'bad_inode_permission': func_proto [588] incompatible with vmlinux [16167],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,138,__zone_watermark_ok,load,bounds_or_loop,math between ptr_ pointer and register with unbounded min value is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,139,_get_random_bytes,load,btf_argument_type_incomplete,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,140,_install_special_mapping,load,native_kfunc_permission,calling kernel function vm_area_alloc is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,141,_raw_read_lock,load,typed_container_offset,access beyond struct (anon) at off 0 size 8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,142,_raw_read_unlock,load,instruction_at_verifier_log_end,7: (c3) lock *(u32 *)(r1 +0) += r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,143,_raw_spin_lock,load,nullable_pointer_access,R7 invalid mem access 'mem_or_null',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,144,_raw_spin_lock_irq,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,145,_raw_spin_lock_irqsave,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,146,_raw_spin_trylock,load,instruction_at_verifier_log_end,"12: (c3) r0 = atomic_cmpxchg((u32 *)(r6 +0), r0, r1)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,147,_raw_spin_unlock,load,instruction_at_verifier_log_end,7: (73) *(u8 *)(r1 +0) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,148,_raw_spin_unlock_irq,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,149,_raw_spin_unlock_irqrestore,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,150,_raw_write_lock_irq,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,151,_raw_write_unlock_irq,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,152,account_process_tick,load,instruction_at_verifier_log_end,15: (7b) *(u64 *)(r7 +1320) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,153,account_system_time,load,native_kfunc_permission,calling kernel function account_guest_time is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,154,acct_arg_size,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,155,activate_task,load,native_kfunc_permission,calling kernel function update_rq_clock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,156,add_device_randomness,load,btf_argument_type_incomplete,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,157,add_interrupt_randomness,load,scalar_dereference,R1 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,158,add_wait_queue,load,typed_container_offset,access beyond struct spinlock at off 0 size 24,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,159,alloc_bprm,load,unsupported_call_abi,The function kasprintf with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,160,alloc_empty_file,load,unsupported_call_abi,The function _printk with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,161,alloc_fd,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,162,alloc_file,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,163,alloc_file_clone,load,native_kfunc_permission,calling kernel function alloc_file is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,164,alloc_file_pseudo,load,native_kfunc_permission,calling kernel function strlen is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,165,alloc_from_pcs,entry,native_argument_count,native_argument_count,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,166,alloc_fs_context,load,native_kfunc_permission,calling kernel function __kmalloc_cache_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,167,alloc_inode,load,native_kfunc_permission,calling kernel function proc_alloc_inode is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,168,alloc_new_pud,load,other_verifier_or_interleaved,"R9 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,169,alloc_pid,lower,opt: /workspaces/repository/.build/i-module-asm/unified/units/units/3564.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),opt: /workspaces/repository/.build/i-module-asm/unified/units/units/3564.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),0
+i-module-asm-20261005/composed/composed-outcomes.tsv,170,alloc_pipe_info,load,scalar_dereference,R6 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,171,alloc_vfsmnt,resolve,missing_extern_variable_btf,libbpf: extern (var ksym) '__end_rodata': not found in kernel BTF,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,172,alloc_vmap_area,codegen,"error: kernel-src/include/trace/events/vmalloc.h:23:1: in function alloc_vmap_area void (ptr): 0x5c08a8e9ed40: i64 = GlobalAddress<ptr @__do_trace_alloc_vmap_area> 0, kernel-src/include/trace/events/vmalloc.h:23:1 @[ kernel-src/mm/vmalloc.c:2085:2 ] too many arguments","error: kernel-src/include/trace/events/vmalloc.h:23:1: in function alloc_vmap_area void (ptr): 0x5c08a8e9ed40: i64 = GlobalAddress<ptr @__do_trace_alloc_vmap_area> 0, kernel-src/include/trace/events/vmalloc.h:23:1 @[ kernel-src/mm/vmalloc.c:2085:2 ] too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,173,anon_pipe_buf_release,load,native_kfunc_permission,calling kernel function anon_pipe_put_page is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,174,anon_pipe_put_page,load,pointer_integer_operation,R4 bitwise operator &= on pointer prohibited,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,175,anon_pipe_read,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/cpu/proc.c:0:0: in function __SCT__tp_func_oom_score_adj_update void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/cpu/proc.c:0:0: in function __SCT__tp_func_oom_score_adj_update void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,176,anon_pipe_write,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_sb_clear_inode_writeback void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_sb_clear_inode_writeback void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,177,anon_vma_clone,load,native_kfunc_permission,calling kernel function kmem_cache_alloc_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,178,anon_vma_fork,load,instruction_at_verifier_log_end,23: (7b) *(u64 *)(r9 +64) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,179,anon_vma_interval_tree_insert,load,typed_container_offset,cannot access ptr member vma with moff 0 in struct anon_vma_chain with off 0 size 64,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,180,anon_vma_interval_tree_remove,load,typed_container_offset,cannot access ptr member vma with moff 0 in struct anon_vma_chain with off 0 size 64,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,181,apic_ack_edge,load,typed_container_offset,access beyond the end of member mask (mend:4) in struct irq_data with off 0 size 56,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,182,apic_ack_irq,extract,unavailable_native_import,unavailable_native_import,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,183,arch_align_stack,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,184,arch_cpu_idle_exit,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,185,arch_do_signal_or_restart,load,typed_container_offset,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,186,arch_get_unmapped_area_topdown,codegen,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:239:9: in function arch_get_unmapped_area_topdown void (ptr): 0x5927a1d0b5c0: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:239:9 too many arguments","error: kernel-src/arch/x86/kernel/sys_x86_64.c:239:9: in function arch_get_unmapped_area_topdown void (ptr): 0x5927a1d0b5c0: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:239:9 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,187,arch_pick_mmap_layout,load,scalar_dereference,R9 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,188,arch_scale_freq_tick,load,nullable_pointer_access,R6 invalid mem access 'mem_or_null',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,189,arch_setup_new_exec,load,scalar_dereference,R8 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,190,arch_uprobe_clear_state,load,native_readonly_access,R1 cannot write into rdonly_untrusted_mem,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,191,atime_needs_update,codegen,"error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported","error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,192,attach_entity_load_avg,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/sched/fair.c:0:0: in function __SCT__tp_func_writeback_wake_background void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/sched/fair.c:0:0: in function __SCT__tp_func_writeback_wake_background void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,193,attach_recursive_mnt,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,194,autoremove_wake_function,load,btf_argument_type_incomplete,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,195,avg_vruntime,load,instruction_at_verifier_log_end,57: (7b) *(u64 *)(r1 +32) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,196,begin_new_exec,load,typed_container_offset,cannot access ptr member vma with moff 0 in struct linux_binprm with off 0 size 408,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,197,blake2s_compress,extract,unavailable_native_import,unavailable_native_import,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,198,blake2s_update,load,scalar_for_pointer_argument,R2 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,199,bprm_execve,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,200,bprm_stack_limits,load,instruction_at_verifier_log_end,26: (7b) *(u64 *)(r1 +16) = r3,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,201,calc_global_load,load,native_readonly_access,R4 cannot write into rdonly_mem,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,202,calc_global_load_tick,load,instruction_at_verifier_log_end,18: (7b) *(u64 *)(r6 +2856) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,203,calc_wheel_index,load,scalar_for_pointer_argument,R3 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,204,calculate_sigpending,load,scalar_dereference,R7 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,205,call_function_single_prep_ipi,load,nullable_pointer_access,R6 invalid mem access 'mem_or_null',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,206,call_proc_get_link,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'anon_inode_setattr': func_proto [898] incompatible with vmlinux [15936],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,207,call_rcu,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,208,call_timer_fn,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'acpi_thermal_zone_device_hot': func_proto [1210] incompatible with vmlinux [15615],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,209,can_vma_merge_left,load,native_kfunc_permission,calling kernel function is_mergeable_anon_vma is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,210,can_vma_merge_right,load,native_kfunc_permission,calling kernel function is_mergeable_anon_vma is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,211,cap_bprm_creds_from_file,load,unsupported_call_abi,The function _printk with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,212,cap_capable,load,native_kfunc_permission,calling kernel function __do_trace_cap_capable is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,213,cap_mmap_addr,load,scalar_dereference,R9 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,214,cap_task_prctl,load,nullable_pointer_access,R1 invalid mem access 'mem_or_null',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,215,chacha_block_generic,load,scalar_for_pointer_argument,R2 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,216,chacha_permute,load,instruction_at_verifier_log_end,408: (63) *(u32 *)(r1 +48) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,217,change_protection,load,instruction_at_verifier_log_end,58: (6b) *(u16 *)(r7 +32) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,218,check_brk_limits,codegen,"error: kernel-src/include/linux/mm.h:4153:9: in function check_brk_limits void (i64, i64, ptr): 0x5bff3e340ba0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/mm/mmap.c:107:16 ] too many arguments","error: kernel-src/include/linux/mm.h:4153:9: in function check_brk_limits void (i64, i64, ptr): 0x5bff3e340ba0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/mm/mmap.c:107:16 ] too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,219,check_vma_flags,load,native_kfunc_permission,calling kernel function vma_needs_dirty_tracking is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,220,child_wait_callback,load,btf_argument_type_incomplete,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,221,choose_idle_cpu,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,222,choose_new_asid,load,unsupported_call_abi,The function choose_new_asid return type STRUCT is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,223,chrdev_open,load,recursive_bpf_call,recursive call from chrdev_open() to chrdev_open(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,224,clear_inode,load,native_kfunc_permission,calling kernel function _raw_spin_lock_irq is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,225,clockevents_program_event,codegen,error: couldn't allocate input reg for constraint '{cx}' at line 1746616,error: couldn't allocate input reg for constraint '{cx}' at line 1746616,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,226,commit_creds,load,scalar_dereference,R6 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,227,commit_merge,load,instruction_at_verifier_log_end,36: (7b) *(u64 *)(r1 +8) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,228,complete_walk,load,recursive_bpf_call,recursive call from __SCT__tp_func_x86_platform_ipi_exit() to __SCT__tp_func_x86_platform_ipi_exit(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,229,copy_creds,load,instruction_at_verifier_log_end,25: (63) *(u32 *)(r8 +120) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,230,copy_files,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,231,copy_fpstate_to_sigframe,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/signal.c:0:0: in function __SCT__tp_func_sched_process_free void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/signal.c:0:0: in function __SCT__tp_func_sched_process_free void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,232,copy_from_kernel_nofault,load,btf_argument_type_incomplete,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,233,copy_from_kernel_nofault_allowed,load,btf_argument_type_incomplete,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,234,copy_fs,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,235,copy_fs_struct,load,native_kfunc_permission,calling kernel function kmem_cache_alloc_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,236,copy_mm,load,instruction_at_verifier_log_end,30: (7b) *(u64 *)(r8 +984) = r7,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,237,copy_namespaces,load,instruction_at_verifier_log_end,"35: (c3) r1 = atomic_fetch_add((u32 *)(r6 +0), r1)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,238,copy_oom_score_adj,load,instruction_at_verifier_log_end,"44: (db) r0 = atomic64_cmpxchg((u64 *)(r1 +0), r0, r8)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,239,copy_page_range,extract,unavailable_native_import,unavailable_native_import,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,240,copy_process,load,scalar_dereference,R9 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,241,copy_sighand,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,242,copy_signal,load,native_kfunc_permission,calling kernel function kmem_cache_alloc_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,243,copy_string_kernel,load,scalar_for_pointer_argument,R1 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,244,copy_strings,load,global_argument_type_unsupported,Arg#1 type STRUCT in ebpfos_function_entry() is not supported yet.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,245,copy_thread,codegen,"error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537","error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,246,count,entry,native_argument_count,native_argument_count,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,247,count_mounts,load,instruction_at_verifier_log_end,36: (63) *(u32 *)(r1 +348) = r5,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,248,cp_new_stat,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,error: couldn't allocate output register for constraint '{cx}' at line 5089020,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,249,cpu_util,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,250,cputime_adjust,load,scalar_for_pointer_argument,R3 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,251,create_elf_tables,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,error: couldn't allocate output register for constraint '{cx}' at line 5089020,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,252,create_init_stack_vma,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,253,create_pipe_files,codegen,"error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported","error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,254,crng_make_state,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,255,current_save_fsgs,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,256,current_time,entry,LLVM ERROR: publish_entry_context_result_abi,LLVM ERROR: publish_entry_context_result_abi,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,257,d_add,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,258,d_alloc,load,native_kfunc_permission,calling kernel function __d_alloc is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,259,d_alloc_parallel,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,260,d_find_any_alias,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,261,d_flags_for_inode,load,instruction_at_verifier_log_end,22: (6b) *(u16 *)(r1 +2) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,262,d_instantiate,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,263,d_invalidate,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,264,d_lookup,load,native_kfunc_permission,calling kernel function __d_lookup is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,265,d_lru_add,load,instruction_at_verifier_log_end,13: (63) *(u32 *)(r7 +0) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,266,d_lru_del,load,instruction_at_verifier_log_end,13: (63) *(u32 *)(r7 +0) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,267,d_make_persistent,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,268,d_op_flags,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,269,d_path,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,270,d_same_name,load,native_kfunc_permission,calling kernel function proc_sys_compare is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,271,d_set_mounted,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,272,d_splice_alias_ops,load,unsupported_call_abi,The function _printk with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,273,d_walk,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_oom_score_adj_update void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_oom_score_adj_update void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,274,deactivate_super,load,instruction_at_verifier_log_end,"36: (c3) r0 = atomic_cmpxchg((u32 *)(r2 +0), r0, r4)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,275,default_send_IPI_single_phys,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,276,delayed_uprobe_remove,load,other_verifier_or_interleaved,R1 pointer |= pointer prohibited,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,277,dentry_free,load,native_readonly_access,R1 cannot write into rdonly_untrusted_mem,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,278,dentry_needs_remove_privs,load,native_kfunc_permission,calling kernel function setattr_should_drop_suidgid is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,279,dentry_unlink_inode,load,kernel_call_limit,too many different kernel function calls,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,280,dequeue_entities,load,typed_container_offset,access beyond struct sched_entity at off 640 size 4,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,281,dequeue_signal,load,scalar_dereference,R7 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,282,dequeue_task_fair,load,instruction_at_verifier_log_end,39: (63) *(u32 *)(r9 +312) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,283,destroy_inode,load,instruction_at_verifier_log_end,23: (db) lock *(u64 *)(r1 +1024) += r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,284,detach_if_pending,load,typed_container_offset,"R3 is ptr_timer_base invalid variable offset: off=40, var_off=(0x0; 0x78)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,285,detach_task_ctx_data,load,instruction_at_verifier_log_end,"15: (c3) r1 = atomic_fetch_add((u32 *)(r7 +16), r1)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,286,devtmpfs_get_tree,load,scalar_dereference,R1 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,287,devtmpfs_init_fs_context,load,native_kfunc_permission,calling kernel function shmem_init_fs_context is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,288,direct_file_splice_eof,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'acpi_thermal_zone_device_hot': func_proto [981] incompatible with vmlinux [15615],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,289,direct_splice_actor,load,scalar_dereference,R1 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,290,disassociate_ctty,load,scalar_dereference,R9 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,291,dl_server_start,load,instruction_at_verifier_log_end,14: (6b) *(u16 *)(r7 +84) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,292,dl_server_update_idle,load,native_kfunc_permission,calling kernel function update_curr_dl_se is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,293,do_add_mount,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,294,do_arch_prctl_64,extract,unavailable_native_import,unavailable_native_import,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,295,do_brk_flags,load,scalar_dereference,R6 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,296,do_close_on_exec,load,typed_container_offset,access beyond struct (anon) at off 0 size 704,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,297,do_dec_rlimit_put_ucounts,load,typed_container_offset,"R1 is ptr_ucounts invalid variable offset: off=120, var_off=(0x0; 0x7fffffff8)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,298,do_dentry_open,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_exit_mmap void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_exit_mmap void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,299,do_dup2,load,instruction_at_verifier_log_end,46: (db) lock *(u64 *)(r2 +152) += r8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,300,do_execveat_common,load,unsupported_call_abi,The function _printk with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,301,do_exit,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,302,do_file_open,load,scalar_dereference,R1 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,303,do_getname,entry,native_argument_count,native_argument_count,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,304,do_group_exit,load,scalar_dereference,R9 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,305,do_idle,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,306,do_lock_mount,load,instruction_at_verifier_log_end,22: (7b) *(u64 *)(r2 +24) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,307,do_mmap,codegen,"error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x63ac53ef41f0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments","error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x63ac53ef41f0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,308,do_mount,load,btf_argument_type_incomplete,arg#4 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,309,do_mprotect_pkey,codegen,"error: kernel-src/mm/mprotect.c:967:11: in function do_mprotect_pkey void (i64, i64, i64, i32, ptr): 0x65451cec9970: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/mm/mprotect.c:967:11 too many arguments","error: kernel-src/mm/mprotect.c:967:11: in function do_mprotect_pkey void (i64, i64, i64, i32, ptr): 0x65451cec9970: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/mm/mprotect.c:967:11 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,310,do_new_mount,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_mem_disconnect void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_mem_disconnect void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,311,do_notify_parent,load,native_kfunc_permission,calling kernel function __wake_up_common_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,312,do_open_execat,load,native_kfunc_permission,calling kernel function do_file_open is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,313,do_output_char,load,bounds_or_loop,"R3 unbounded memory access, make sure to bounds check any such access",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,314,do_pipe2,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,error: couldn't allocate output register for constraint '{cx}' at line 5089020,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,315,do_prlimit,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,316,do_readlinkat,load,scalar_for_pointer_argument,R2 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,317,do_sendfile,codegen,"error: kernel-src/fs/splice.c:1228:9: in function do_sendfile void (ptr): 0x5e9498f8a750: i64 = GlobalAddress<ptr @do_splice_direct_actor> 0, kernel-src/fs/splice.c:1228:9 @[ kernel-src/fs/read_write.c:1372:12 ] too many arguments","error: kernel-src/fs/splice.c:1228:9: in function do_sendfile void (ptr): 0x5e9498f8a750: i64 = GlobalAddress<ptr @do_splice_direct_actor> 0, kernel-src/fs/splice.c:1228:9 @[ kernel-src/fs/read_write.c:1372:12 ] too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,318,do_sigaction,load,typed_container_offset,cannot access ptr member sa_handler with moff 0 in struct sigaction with off 0 size 32,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,319,do_sigaltstack,entry,native_argument_count,native_argument_count,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,320,do_softirq,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2158883489,error: couldn't allocate output register for constraint '{rsp}' at line 2158883489,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,321,do_splice_direct_actor,load,scalar_dereference,R0 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,322,do_splice_read,load,native_kfunc_permission,calling kernel function copy_splice_read is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,323,do_sys_open,load,scalar_for_pointer_argument,R2 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,324,do_sys_openat2,load,scalar_for_pointer_argument,R2 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,325,do_task_dead,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'bad_inode_permission': func_proto [613] incompatible with vmlinux [16167],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,326,do_truncate,load,native_kfunc_permission,calling kernel function dentry_needs_remove_privs is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,327,do_vmi_align_munmap,load,native_kfunc_permission,calling kernel function vms_gather_munmap_vmas is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,328,do_vmi_munmap,codegen,"error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x5adc41f6b870: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments","error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x5adc41f6b870: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,329,do_wait,load,native_kfunc_permission,calling kernel function __do_trace_sched_process_wait is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,330,down_read,load,instruction_at_verifier_log_end,"32: (db) r9 = atomic64_fetch_add((u64 *)(r7 +0), r9)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,331,down_read_killable,load,instruction_at_verifier_log_end,"36: (db) r9 = atomic64_fetch_add((u64 *)(r7 +0), r9)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,332,down_read_trylock,load,instruction_at_verifier_log_end,"39: (db) r0 = atomic64_cmpxchg((u64 *)(r6 +0), r0, r4)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,333,down_write,load,typed_container_offset,access beyond struct (anon) at off 0 size 32,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,334,down_write_killable,load,typed_container_offset,access beyond struct (anon) at off 0 size 32,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,335,downgrade_write,load,typed_container_offset,access beyond struct (anon) at off 0 size 32,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,336,dput,load,native_kfunc_permission,calling kernel function fast_dput is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,337,dput_to_list,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,338,dup_fd,load,native_kfunc_permission,calling kernel function kmem_cache_alloc_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,339,dup_mm_exe_file,load,unsupported_call_abi,The function _printk with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,340,dup_mmap,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'acpi_thermal_zone_device_hot': func_proto [1271] incompatible with vmlinux [15615],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,341,dup_task_struct,codegen,error: couldn't allocate output register for constraint '{cx}' at line 2149273749,error: couldn't allocate output register for constraint '{cx}' at line 2149273749,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,342,dup_user_cpus_ptr,load,instruction_at_verifier_log_end,20: (7b) *(u64 *)(r8 +800) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,343,elf_load,codegen,"error: kernel-src/mm/util.c:617:9: in function elf_load void (ptr): 0x5c521b618b70: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/util.c:617:9 @[ kernel-src/fs/binfmt_elf.c:396:14 @[ kernel-src/fs/binfmt_elf.c:423:14 ] ] too many arguments","error: kernel-src/mm/util.c:617:9: in function elf_load void (ptr): 0x5c521b618b70: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/util.c:617:9 @[ kernel-src/fs/binfmt_elf.c:396:14 @[ kernel-src/fs/binfmt_elf.c:423:14 ] ] too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,344,end_creating_path,load,native_kfunc_permission,calling kernel function end_dirop is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,345,end_dirop,load,native_kfunc_permission,calling kernel function up_write is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,346,enqueue_task_fair,load,instruction_at_verifier_log_end,35: (63) *(u32 *)(r0 +312) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,347,enqueue_timer,load,typed_container_offset,"R2 is ptr_timer_base invalid variable offset: off=112, var_off=(0x0; 0x7fffffff8)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,348,entity_lag,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,349,evict,load,native_kfunc_permission,calling kernel function inode_io_list_del is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,350,exact_lock,load,btf_argument_type_incomplete,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,351,exact_match,load,other_verifier_or_interleaved,"invalid kptr access, R0 type=scalar expected=ptr_kobject or untrusted_ptr_kobject",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,352,exec_mmap,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,353,exec_task_namespaces,load,scalar_dereference,R7 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,354,exit_files,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,355,exit_fs,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,356,exit_mmap,load,native_kfunc_permission,calling kernel function __do_trace_mmap_lock_start_locking is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,357,exit_robust_list,load,native_kfunc_permission,calling kernel function handle_futex_death is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,358,exit_signals,load,instruction_at_verifier_log_end,25: (63) *(u32 *)(r7 +44) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,359,exit_tasks_rcu_finish,load,scalar_dereference,R9 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,360,exit_tasks_rcu_start,load,scalar_dereference,R9 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,361,expand_downwards,load,native_kfunc_permission,calling kernel function mas_prev is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,362,expand_files,load,native_kfunc_permission,calling kernel function _raw_spin_unlock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,363,f_dupfd,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,364,fast_mix,load,scalar_for_pointer_argument,R1 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,365,fault_in_kernel_space,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,366,fc_mount,load,native_kfunc_permission,calling kernel function vfs_get_tree is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,367,fd_install,load,scalar_dereference,R2 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,368,fdget,load,unsupported_call_abi,The function fdget return type STRUCT is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,369,fdget_pos,load,unsupported_call_abi,The function fdget return type STRUCT is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,370,fdget_raw,load,unsupported_call_abi,The function fdget_raw return type STRUCT is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,371,file_close_fd,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,372,file_close_fd_locked,load,native_readonly_access,R2 cannot write into rdonly_untrusted_mem,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,373,file_f_owner_release,load,native_kfunc_permission,calling kernel function put_pid is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,374,file_init_path,load,instruction_at_verifier_log_end,7: (7b) *(u64 *)(r1 +72) = r4,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,375,file_tty_write,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,376,filemap_get_entry,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,377,filemap_map_pages,load,native_kfunc_permission,calling kernel function next_uptodate_folio is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,378,filename_create,codegen,"error: kernel-src/fs/namei.c:2898:9: in function filename_create void (i32, ptr, ptr, i32, ptr): 0x5841b1b32280: i64 = GlobalAddress<ptr @__filename_parentat> 0, kernel-src/fs/namei.c:2898:9 @[ kernel-src/fs/namei.c:4935:10 ] too many arguments","error: kernel-src/fs/namei.c:2898:9: in function filename_create void (i32, ptr, ptr, i32, ptr): 0x5841b1b32280: i64 = GlobalAddress<ptr @__filename_parentat> 0, kernel-src/fs/namei.c:2898:9 @[ kernel-src/fs/namei.c:4935:10 ] too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,379,filename_lookup,load,other_verifier_or_interleaved,invalid size of register spill,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,380,filename_symlinkat,load,typed_container_offset,access beyond struct __filename_head at off 0 size 192,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,381,filp_flush,load,native_kfunc_permission,calling kernel function mem_dump_obj is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,382,finalize_exec,load,typed_container_offset,cannot access ptr member vma with moff 0 in struct linux_binprm with off 0 size 408,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,383,find_extend_vma_locked,load,native_kfunc_permission,calling kernel function mt_find is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,384,find_filesystem,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,385,find_mergeable_anon_vma,load,native_kfunc_permission,calling kernel function mas_walk is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,386,find_submount,load,instruction_at_verifier_log_end,14: (63) *(u32 *)(r2 +132) = r3,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,387,find_task_by_pid_ns,load,native_kfunc_permission,calling kernel function __radix_tree_lookup is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,388,find_vmap_area,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,389,finish_dput,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,390,finish_fault,load,pointer_integer_operation,R3 bitwise operator &= on pointer prohibited,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,391,finish_rcuwait,load,instruction_at_verifier_log_end,11: (7b) *(u64 *)(r1 +0) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,392,finish_swait,load,typed_container_offset,access beyond struct raw_spinlock at off 0 size 24,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,393,finish_task_switch,entry,native_return_type,native_return_type,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,394,finish_wait,load,typed_container_offset,access beyond struct spinlock at off 0 size 24,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,395,flush_sigqueue,load,typed_container_offset,access beyond struct list_head at off 0 size 24,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,396,flush_sigqueue_mask,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,397,flush_smp_call_function_queue,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,398,flush_thread,load,scalar_dereference,R8 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,399,flush_tlb_batched_pending,load,native_kfunc_permission,calling kernel function flush_tlb_mm_range is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,400,flush_tlb_func,load,koperation_permission,kfunc btf_id 33786 is not registered as a KOperation,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,401,flush_tlb_mm_range,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,402,flush_tlb_one_user,load,koperation_permission,kfunc btf_id 33780 is not registered as a KOperation,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,403,folio_activate,load,native_kfunc_permission,calling kernel function __folio_batch_add_and_move is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,404,folio_add_file_rmap_ptes,load,instruction_at_verifier_log_end,"39: (c3) r3 = atomic_fetch_add((u32 *)(r6 +48), r3)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,405,folio_add_lru_vma,load,native_kfunc_permission,calling kernel function mlock_new_folio is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,406,folio_add_new_anon_rmap,load,instruction_at_verifier_log_end,25: (7b) *(u64 *)(r7 +0) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,407,folio_batch_move_lru,load,kernel_call_limit,too many different kernel function calls,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,408,folio_mark_accessed,load,unknown_effect_pointer,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,409,folio_remove_rmap_ptes,load,instruction_at_verifier_log_end,"29: (c3) r0 = atomic_fetch_add((u32 *)(r1 +0), r0)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,410,folios_put_refs,load,scalar_dereference,R2 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,411,fpregs_mark_activate,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_x86_fpu_before_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_x86_fpu_before_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,412,fpstate_reset,load,instruction_at_verifier_log_end,8: (7b) *(u64 *)(r1 +16) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,413,fpu__clear_user_states,codegen,error: couldn't allocate input reg for constraint '{ax}' at line 2158939125,error: couldn't allocate input reg for constraint '{ax}' at line 2158939125,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,414,fpu__drop,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_x86_fpu_copy_dst void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_x86_fpu_copy_dst void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,415,fpu__restore_sig,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5861942,error: couldn't allocate output register for constraint '{cx}' at line 5861942,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,416,fpu_clone,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_sched_util_est_cfs_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_sched_util_est_cfs_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,417,fpu_flush_thread,load,native_kfunc_permission,calling kernel function fpstate_reset is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,418,fput,load,instruction_at_verifier_log_end,"14: (db) r8 = atomic64_fetch_add((u64 *)(r7 +152), r8)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,419,fput_close,load,instruction_at_verifier_log_end,"18: (db) r0 = atomic64_cmpxchg((u64 *)(r8 +0), r0, r1)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,420,fput_close_sync,load,instruction_at_verifier_log_end,"18: (db) r0 = atomic64_cmpxchg((u64 *)(r8 +0), r0, r1)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,421,free_bprm,load,native_kfunc_permission,calling kernel function acct_arg_size is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,422,free_frozen_page_commit,load,instruction_at_verifier_log_end,46: (73) *(u8 *)(r7 +25) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,423,free_fs_struct,load,typed_container_offset,access beyond the end of member users (mend:4) in struct fs_struct with off 0 size 56,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,424,free_inode_nonrcu,load,native_kfunc_permission,calling kernel function kmem_cache_free is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,425,free_pages,load,native_kfunc_permission,calling kernel function ___free_pages is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,426,free_percpu,resolve,missing_extern_variable_btf,libbpf: extern (var ksym) '__per_cpu_start': not found in kernel BTF,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,427,free_pgd_range,load,unsupported_call_abi,The function _printk with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,428,free_pgtables,load,typed_container_offset,cannot access ptr member mm with moff 0 in struct mmu_gather with off 0 size 128,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,429,free_pid,load,typed_container_offset,"R2 is ptr_pid invalid variable offset: off=8, var_off=(0x0; 0x1ffffffff0)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,430,free_pipe_info,load,kernel_call_limit,too many different kernel function calls,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,431,free_slab,entry,native_parameter_type,native_parameter_type,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,432,free_tail_page_prepare,load,typed_container_offset,access beyond struct page at off 80 size 4,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,433,free_to_partial_list,entry,native_argument_count,native_argument_count,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,434,free_to_pcs,entry,native_argument_count,native_argument_count,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,435,free_uid,load,typed_container_offset,access beyond struct refcount_struct at off 0 size 88,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,436,free_unref_folios,codegen,"error: kernel-src/mm/page_alloc.c:3067:8: in function free_unref_folios void (ptr, ptr): 0x5ff62952ce60: i64 = GlobalAddress<ptr @free_frozen_page_commit> 0, kernel-src/mm/page_alloc.c:3067:8 too many arguments","error: kernel-src/mm/page_alloc.c:3067:8: in function free_unref_folios void (ptr, ptr): 0x5ff62952ce60: i64 = GlobalAddress<ptr @free_frozen_page_commit> 0, kernel-src/mm/page_alloc.c:3067:8 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,437,free_vmap_area_rb_augment_cb_rotate,load,typed_container_offset,access beyond struct rb_node at off 40 size 8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,438,futex_cleanup,load,native_kfunc_permission,calling kernel function exit_robust_list is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,439,futex_cleanup_begin,load,instruction_at_verifier_log_end,"37: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +1784), r0, r4)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,440,futex_exec_release,load,native_kfunc_permission,calling kernel function futex_cleanup_begin is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,441,futex_exit_release,load,native_kfunc_permission,calling kernel function futex_cleanup_begin is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,442,futex_hash_free,load,native_kfunc_permission,calling kernel function free_percpu is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,443,generic_fillattr,load,instruction_at_verifier_log_end,34: (63) *(u32 *)(r7 +40) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,444,generic_permission,load,scalar_dereference,R2 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,445,generic_update_time,load,native_kfunc_permission,calling kernel function inode_update_time is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,446,get_arg_page,codegen,"error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x643880be8f10: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments","error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x643880be8f10: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,447,get_free_pages_noprof,load,native_kfunc_permission,calling kernel function __alloc_frozen_pages_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,448,get_fs_type,load,native_kfunc_permission,calling kernel function strchr is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,449,get_mm_exe_file,load,native_kfunc_permission,calling kernel function __get_file_rcu is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,450,get_mountpoint,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,451,get_next_ino,load,instruction_at_verifier_log_end,"16: (c3) r6 = atomic_fetch_add((u32 *)(r1 +0), r6)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,452,get_old_pud,load,typed_container_offset,"R7 is ptr_mm_struct invalid variable offset: off=0, var_off=(0x0; 0xff8)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,453,get_page_from_freelist,codegen,"error: kernel-src/mm/page_alloc.c:3691:6: in function get_page_from_freelist void (i32, i32, i32, ptr, ptr): 0x61e4291ab690: i64 = GlobalAddress<ptr @__zone_watermark_ok> 0, kernel-src/mm/page_alloc.c:3691:6 @[ kernel-src/mm/page_alloc.c:3885:7 ] too many arguments","error: kernel-src/mm/page_alloc.c:3691:6: in function get_page_from_freelist void (i32, i32, i32, ptr, ptr): 0x61e4291ab690: i64 = GlobalAddress<ptr @__zone_watermark_ok> 0, kernel-src/mm/page_alloc.c:3691:6 @[ kernel-src/mm/page_alloc.c:3885:7 ] too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,454,get_pid_task,load,typed_container_offset,"R7 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,455,get_random_bytes_user,load,native_kfunc_permission,calling kernel function crng_make_state is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,456,get_random_u16,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,457,get_random_u32,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,458,get_random_u64,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,459,get_sigframe,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,460,get_signal,load,unsupported_call_abi,The function _printk with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,461,get_task_exe_file,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,462,get_task_pid,load,instruction_at_verifier_log_end,"41: (c3) r1 = atomic_fetch_add((u32 *)(r6 +0), r1)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,463,get_user_pages_remote,codegen,"error: kernel-src/mm/gup.c:1692:9: in function get_user_pages_remote void (ptr): 0x5d44912c0f30: i64 = GlobalAddress<ptr @__get_user_pages> 0, kernel-src/mm/gup.c:1692:9 @[ kernel-src/mm/gup.c:2614:9 ] too many arguments","error: kernel-src/mm/gup.c:1692:9: in function get_user_pages_remote void (ptr): 0x5d44912c0f30: i64 = GlobalAddress<ptr @__get_user_pages> 0, kernel-src/mm/gup.c:1692:9 @[ kernel-src/mm/gup.c:2614:9 ] too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,464,get_vfs_caps_from_disk,load,instruction_at_verifier_log_end,22: (7b) *(u64 *)(r7 +16) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,465,graft_tree,load,native_kfunc_permission,calling kernel function attach_recursive_mnt is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,466,gup_vma_lookup,codegen,"error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x6156510c2cd0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments","error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x6156510c2cd0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,467,handle_dots,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,468,handle_edge_irq,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'acpi_thermal_zone_device_hot': func_proto [1399] incompatible with vmlinux [15615],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,469,handle_irq_event,load,typed_container_offset,access beyond struct irq_common_data at off 0 size 448,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,470,handle_irq_event_percpu,load,typed_container_offset,access beyond struct irq_common_data at off 0 size 448,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,471,handle_mm_fault,extract,unavailable_native_import,unavailable_native_import,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,472,handle_softirqs,extract,unavailable_native_import,unavailable_native_import,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,473,has_pid_permissions,load,native_kfunc_permission,calling kernel function in_group_p is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,474,hrtimer_active,load,bounds_or_loop,infinite loop detected at insn 7,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,475,hrtimer_reprogram,entry,native_argument_count,native_argument_count,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,476,hrtimer_run_queues,load,native_kfunc_permission,calling kernel function _raw_spin_lock_irqsave is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,477,hrtimer_setup,load,btf_argument_type_incomplete,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,478,hrtimer_start_range_ns,load,typed_container_offset,access beyond struct timerqueue_linked_node at off 0 size 80,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,479,hrtimer_try_to_cancel,load,typed_container_offset,access beyond struct timerqueue_linked_node at off 0 size 80,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,480,hrtimer_update_next_event,load,native_kfunc_permission,calling kernel function __hrtimer_get_next_event is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,481,igrab,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,482,in_group_p,load,global_argument_type_unsupported,Arg#0 type STRUCT in ebpfos_function_entry() is not supported yet.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,483,inc_rlimit_get_ucounts,load,typed_container_offset,"R9 is ptr_ucounts invalid variable offset: off=120, var_off=(0x0; 0x7fffffff8)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,484,init_dl_entity,load,instruction_at_verifier_log_end,11: (7b) *(u64 *)(r7 +0) = r7,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,485,init_file,entry,native_return_type,native_return_type,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,486,init_once.15496,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,487,inode_init_always_gfp,load,instruction_at_verifier_log_end,10: (7b) *(u64 *)(r6 +24) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,488,inode_init_owner,load,scalar_dereference,R1 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,489,inode_io_list_del,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,490,inode_just_drop,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,491,inode_newsize_ok,load,scalar_dereference,R9 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,492,inode_permission,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'bad_inode_permission': func_proto [130] incompatible with vmlinux [16167],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,493,inode_set_ctime_current,entry,LLVM ERROR: publish_entry_context_result_abi,LLVM ERROR: publish_entry_context_result_abi,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,494,inode_set_ctime_to_ts,entry,LLVM ERROR: publish_entry_context_result_abi,LLVM ERROR: publish_entry_context_result_abi,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,495,inode_update_time,codegen,"error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported","error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,496,inode_wait_for_writeback,load,pointer_integer_operation,math between ptr_ pointer and 7046029254386353131 is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,497,insert_vm_struct,load,native_kfunc_permission,calling kernel function mt_find is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,498,insert_vmap_area,load,typed_container_offset,R2 is ptr_rb_node invalid negative access: off=-16,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,499,insert_vmap_area_augment,entry,native_argument_count,native_argument_count,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,500,internal_add_timer,load,native_kfunc_permission,calling kernel function calc_wheel_index is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,501,invoke_rcu_core,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,502,io_serial_in,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,503,io_serial_out,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,504,iput,load,instruction_at_verifier_log_end,"20: (c3) r0 = atomic_cmpxchg((u32 *)(r8 +288), r0, r2)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,505,irq_can_handle_pm,load,native_kfunc_permission,calling kernel function _raw_spin_unlock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,506,irq_chip_ack_parent,load,recursive_bpf_call,recursive call from irq_chip_ack_parent() to irq_chip_ack_parent(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,507,irq_enter_rcu,load,native_readonly_access,R0 cannot write into rdonly_mem,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,508,irq_exit_rcu,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,509,irq_fpu_usable,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,510,is_mergeable_anon_vma,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,511,is_valid_gup_args,load,scalar_for_pointer_argument,R1 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,512,iter_file_splice_write,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/cpu/proc.c:0:0: in function __SCT__tp_func_x86_fpu_before_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/cpu/proc.c:0:0: in function __SCT__tp_func_x86_fpu_before_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,513,kernel_clone,load,typed_container_offset,access beyond the end of member flags (mend:8) in struct kernel_clone_args with off 0 size 136,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,514,kernel_fpu_begin_mask,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,515,kernel_fpu_end,load,koperation_permission,kfunc btf_id 33786 is not registered as a KOperation,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,516,kernel_init_pages,load,bounds_or_loop,math between ptr_ pointer and register with unbounded min value is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,517,kernel_read,load,native_kfunc_permission,calling kernel function rw_verify_area is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,518,kernel_wait4,load,scalar_for_pointer_argument,R2 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,519,kernfs_active,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,520,kernfs_dop_revalidate,load,native_kfunc_permission,calling kernel function down_read is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,521,kernfs_iop_permission,load,scalar_dereference,R1 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,522,kernfs_refresh_inode,codegen,"error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported","error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,523,kfree,load,btf_argument_type_incomplete,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,524,kfree_link,load,btf_argument_type_incomplete,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,525,kick_process,load,recursive_bpf_call,recursive call from __SCT__tp_func_ipi_send_cpu() to __SCT__tp_func_ipi_send_cpu(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,526,kill_fasync,load,unsupported_call_abi,The function _printk with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,527,kill_orphaned_pgrp,load,native_kfunc_permission,calling kernel function will_become_orphaned_pgrp is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,528,kmem_cache_alloc_from_sheaf_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,529,kmem_cache_alloc_lru_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,530,kmem_cache_alloc_node_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,531,kmem_cache_alloc_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,532,kmem_cache_free,load,btf_argument_type_incomplete,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,533,kmem_cache_free_bulk,load,scalar_for_pointer_argument,R3 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,534,kmem_cache_prefill_sheaf,load,native_kfunc_permission,calling kernel function __kmalloc_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,535,kmem_cache_return_sheaf,load,typed_container_offset,cannot access ptr member cpu_sheaves with moff 0 in struct kmem_cache with off 0 size 192,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,536,kobj_lookup,load,instruction_at_verifier_log_end,"82: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +0), r0, r2)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,537,ksoftirqd_should_run,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,538,kstrdup,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,539,ksys_dup3,load,scalar_dereference,R2 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,540,ksys_mmap_pgoff,codegen,"error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x6323ea6f7870: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments","error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x6323ea6f7870: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,541,ksys_read,load,unsupported_call_abi,The function fdget_pos return type STRUCT is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,542,ksys_write,load,unsupported_call_abi,The function fdget_pos return type STRUCT is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,543,ktime_expiry_to_cycles,load,scalar_for_pointer_argument,R3 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,544,ktime_get,load,scalar_dereference,R2 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,545,ktime_get_coarse_real_ts64_mg,load,unknown_effect_pointer,kernel function bpf_ebpfos_effect_time_real_ts64 args#0 pointer type UNKNOWN  is not supported,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,546,ktime_get_update_offsets_now,load,scalar_for_pointer_argument,R1 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,547,ktime_get_with_offset,load,bounds_or_loop,"R2 unbounded memory access, make sure to bounds check any such access",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,548,kvfree,load,btf_argument_type_incomplete,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,549,kvfree_call_rcu,load,btf_argument_type_incomplete,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,550,kvfree_rcu_cb,load,typed_container_offset,cannot access ptr member next with moff 0 in struct callback_head with off 0 size 16,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,551,lapic_next_deadline,codegen,error: couldn't allocate input reg for constraint '{cx}' at line 3823699,error: couldn't allocate input reg for constraint '{cx}' at line 3823699,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,552,ldsem_down_read,load,typed_container_offset,access beyond struct (anon) at off 0 size 48,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,553,legitimize_links,load,native_kfunc_permission,calling kernel function __legitimize_path is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,554,legitimize_root,load,instruction_at_verifier_log_end,25: (63) *(u32 *)(r7 +60) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,555,link_path_walk,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_hrtimer_cancel void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_hrtimer_cancel void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,556,list_lru_add,load,btf_argument_type_incomplete,arg#3 reference type('FWD mem_cgroup') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,557,list_lru_del,load,btf_argument_type_incomplete,arg#3 reference type('FWD mem_cgroup') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,558,load_elf_binary,codegen,"error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x57f00bb165a0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments","error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x57f00bb165a0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,559,load_elf_phdrs,load,native_kfunc_permission,calling kernel function __kmalloc_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,560,load_script,load,native_kfunc_permission,calling kernel function strnchr is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,561,lock_for_kill,load,native_kfunc_permission,calling kernel function _raw_spin_trylock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,562,lock_hrtimer_base,load,native_kfunc_permission,calling kernel function _raw_spin_lock_irqsave is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,563,lock_mm_and_find_vma,load,native_kfunc_permission,calling kernel function __do_trace_mmap_lock_start_locking is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,564,lock_timer_base,load,native_kfunc_permission,calling kernel function _raw_spin_lock_irqsave is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,565,lock_vma_under_rcu,load,native_kfunc_permission,calling kernel function mas_walk is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,566,lookup_constant,load,scalar_for_pointer_argument,R2 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,567,lookup_dcache,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'bad_inode_set_acl': func_proto [539] incompatible with vmlinux [16171],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,568,lookup_fast,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'bad_inode_set_acl': func_proto [718] incompatible with vmlinux [16171],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,569,lookup_mnt,load,native_kfunc_permission,calling kernel function __lookup_mnt is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,570,lookup_one_qstr_excl,load,native_kfunc_permission,calling kernel function lookup_dcache is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,571,lookup_open,entry,native_parameter_type,native_parameter_type,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,572,lookup_slow,load,native_kfunc_permission,calling kernel function down_read is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,573,lru_activate,load,instruction_at_verifier_log_end,28: (7b) *(u64 *)(r3 +8) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,574,lru_add,load,instruction_at_verifier_log_end,14: (db) lock *(u64 *)(r7 +0) &= r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,575,lru_add_drain,lower,opt: /workspaces/repository/.build/i-module-asm/unified/units/units/11186.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),opt: /workspaces/repository/.build/i-module-asm/unified/units/units/11186.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),0
+i-module-asm-20261005/composed/composed-outcomes.tsv,576,lru_add_drain_cpu,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,577,make_visible,load,instruction_at_verifier_log_end,12: (7b) *(u64 *)(r2 +304) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,578,map_anon_folio_pte_nopf,load,bounds_or_loop,math between ptr_ pointer and register with unbounded min value is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,579,map_anon_folio_pte_pf,entry,native_argument_count,native_argument_count,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,580,map_vdso,codegen,"error: kernel-src/include/linux/mm.h:4153:9: in function map_vdso void (ptr, i64, ptr): 0x571a2a509ff0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/arch/x86/entry/vdso/vma.c:139:9 ] too many arguments","error: kernel-src/include/linux/mm.h:4153:9: in function map_vdso void (ptr, i64, ptr): 0x571a2a509ff0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/arch/x86/entry/vdso/vma.c:139:9 ] too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,581,may_create_dentry,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,582,may_expand_vm,codegen,"error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x5b7aec850520: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments","error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x5b7aec850520: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,583,may_open,load,native_kfunc_permission,calling kernel function inode_permission is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,584,may_setattr,load,native_kfunc_permission,calling kernel function inode_owner_or_capable is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,585,maybe_free_mountpoint,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,586,memalloc_apply_gfp_scope,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,587,memdup_user,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,588,memfd_check_seals_mmap,load,typed_container_offset,R1 is ptr_inode invalid negative access: off=-108,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,589,memory_open,load,recursive_bpf_call,recursive call from memory_open() to memory_open(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,590,mlock_drain_local,load,native_kfunc_permission,calling kernel function mlock_folio_batch is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,591,mlock_future_ok,load,scalar_dereference,R7 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,592,mm_alloc,load,native_kfunc_permission,calling kernel function kmem_cache_alloc_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,593,mm_free_global_asid,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,594,mm_get_unmapped_area_vmflags,codegen,"error: kernel-src/mm/mmap.c:807:10: in function mm_get_unmapped_area_vmflags void (ptr): 0x5b41f594b510: i64 = GlobalAddress<ptr @arch_get_unmapped_area_topdown> 0, kernel-src/mm/mmap.c:807:10 too many arguments","error: kernel-src/mm/mmap.c:807:10: in function mm_get_unmapped_area_vmflags void (ptr): 0x5b41f594b510: i64 = GlobalAddress<ptr @arch_get_unmapped_area_topdown> 0, kernel-src/mm/mmap.c:807:10 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,595,mm_init,entry,native_argument_count,native_argument_count,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,596,mm_release,extract,unavailable_native_import,unavailable_native_import,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,597,mmap_action_complete,codegen,"error: kernel-src/mm/mmap.c:1067:9: in function mmap_action_complete void (ptr, ptr, i1, ptr): 0x5adad9f9b320: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1067:9 @[ kernel-src/mm/util.c:1417:2 @[ kernel-src/mm/util.c:1488:9 ] ] too many arguments","error: kernel-src/mm/mmap.c:1067:9: in function mmap_action_complete void (ptr, ptr, i1, ptr): 0x5adad9f9b320: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1067:9 @[ kernel-src/mm/util.c:1417:2 @[ kernel-src/mm/util.c:1488:9 ] ] too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,598,mmap_action_prepare,load,native_kfunc_permission,calling kernel function remap_pfn_range_prepare is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,599,mmap_read_lock_maybe_expand,load,native_kfunc_permission,calling kernel function __do_trace_mmap_lock_start_locking is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,600,mmap_region,codegen,"error: kernel-src/mm/vma.c:0:0: in function mmap_region void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: kernel-src/mm/vma.c:0:0: in function mmap_region void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,601,mnt_add_to_ns,load,instruction_at_verifier_log_end,13: (7b) *(u64 *)(r2 +232) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,602,mnt_drop_write,load,native_kfunc_permission,calling kernel function mnt_put_write_access is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,603,mnt_get_write_access,load,typed_container_offset,access beyond struct vfsmount at off 56 size 8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,604,mnt_put_write_access,load,typed_container_offset,access beyond struct vfsmount at off 56 size 8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,605,mnt_want_write,load,native_readonly_access,"R1 type=rdonly_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,606,mnt_warn_timestamp_expiry,codegen,"error: kernel-src/fs/namespace.c:3317:3: in function mnt_warn_timestamp_expiry void (ptr, ptr, ptr): 0x59f956b048b0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/fs/namespace.c:3317:3 too many arguments","error: kernel-src/fs/namespace.c:3317:3: in function mnt_warn_timestamp_expiry void (ptr, ptr, ptr): 0x59f956b048b0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/fs/namespace.c:3317:3 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,607,mntput_no_expire,load,other_verifier_or_interleaved,"R1 type=untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,608,mod_node_page_state,load,other_verifier_or_interleaved,"R1 type=untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,609,mount_capable,load,typed_container_offset,cannot access ptr member ops with moff 0 in struct fs_context with off 0 size 144,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,610,mount_too_revealing,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,611,move_page_tables,load,typed_container_offset,cannot access ptr member old with moff 0 in struct pagetable_move_control with off 0 size 56,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,612,mprotect_fixup,codegen,"error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x63bd29f1c820: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments","error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x63bd29f1c820: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,613,mprotect_folio_pte_batch,load,bounds_or_loop,math between ptr_ pointer and register with unbounded min value is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,614,mutex_trylock,load,instruction_at_verifier_log_end,"67: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +0), r0, r2)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,615,n_tty_write,load,native_kfunc_permission,calling kernel function __tty_check_change is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,616,name_to_int,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,617,namespace_unlock,load,instruction_at_verifier_log_end,25: (7b) *(u64 *)(r1 +8) = r3,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,618,native_send_call_func_single_ipi,load,recursive_bpf_call,recursive call from __SCT__apic_call_write() to __SCT__apic_call_write(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,619,native_smp_send_reschedule,load,recursive_bpf_call,recursive call from __SCT__apic_call_write() to __SCT__apic_call_write(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,620,nd_jump_link,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,621,nd_jump_root,load,scalar_dereference,R3 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,622,new_inode,load,native_kfunc_permission,calling kernel function alloc_inode is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,623,new_slab,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'acpi_thermal_zone_device_hot': func_proto [1164] incompatible with vmlinux [15615],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,624,next_uptodate_folio,load,pointer_integer_operation,R1 bitwise operator &= on pointer prohibited,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,625,note_gp_changes,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,626,note_interrupt,load,unsupported_call_abi,The function _printk with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,627,notifier_call_chain,load,recursive_bpf_call,recursive call from __SCT__tp_func_vm_unmapped_area() to __SCT__tp_func_vm_unmapped_area(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,628,notify_change,codegen,"error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported","error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,629,override_release,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,error: couldn't allocate output register for constraint '{cx}' at line 5089020,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,630,page_cache_pipe_buf_confirm,load,pointer_integer_operation,R2 bitwise operator &= on pointer prohibited,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,631,page_cache_pipe_buf_release,load,pointer_integer_operation,R2 bitwise operator &= on pointer prohibited,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,632,path_get,load,typed_container_offset,access beyond struct vfsmount at off 56 size 8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,633,path_init,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,634,path_lookupat,load,native_kfunc_permission,calling kernel function path_init is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,635,path_mount,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_pelt_se_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_pelt_se_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,636,path_openat,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'acpi_thermal_zone_device_hot': func_proto [1387] incompatible with vmlinux [15615],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,637,path_parentat,load,native_kfunc_permission,calling kernel function path_init is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,638,path_put,load,native_kfunc_permission,calling kernel function dput is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,639,pcpu_alloc_area,load,native_kfunc_permission,calling kernel function _find_next_zero_bit is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,640,pcpu_alloc_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,641,pcpu_block_refresh_hint,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,642,pcpu_block_update,load,instruction_at_verifier_log_end,11: (63) *(u32 *)(r1 +24) = r4,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,643,pcpu_block_update_hint_alloc,load,bounds_or_loop,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,644,pcpu_chunk_refresh_hint,load,instruction_at_verifier_log_end,23: (63) *(u32 *)(r7 +28) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,645,pcpu_chunk_relocate,load,instruction_at_verifier_log_end,74: (7b) *(u64 *)(r5 +8) = r0,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,646,pcpu_find_block_fit,load,native_kfunc_permission,calling kernel function pcpu_next_fit_region is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,647,pcpu_free_area,load,native_kfunc_permission,calling kernel function _find_next_bit is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,648,pcpu_next_fit_region,load,scalar_for_pointer_argument,R4 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,649,pcpu_next_md_free_region,load,scalar_for_pointer_argument,R2 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,650,perf_adjust_freq_unthr_context,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,651,perf_event_comm,load,native_kfunc_permission,calling kernel function sized_strscpy is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,652,perf_event_exec,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,653,perf_event_exit_task,load,instruction_at_verifier_log_end,"37: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +1824), r0, r9)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,654,perf_event_exit_task_context,load,native_kfunc_permission,calling kernel function perf_pin_task_context is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,655,perf_event_fork,load,native_kfunc_permission,calling kernel function perf_event_task is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,656,perf_event_init_task,codegen,"error: kernel-src/kernel/events/core.c:14775:16: in function inherit_event void (ptr, ptr, ptr, ptr, ptr): 0x62f13fe7cc90: i64 = GlobalAddress<ptr @perf_event_alloc> 0, kernel-src/kernel/events/core.c:14775:16 too many arguments","error: kernel-src/kernel/events/core.c:14775:16: in function inherit_event void (ptr, ptr, ptr, ptr, ptr): 0x62f13fe7cc90: i64 = GlobalAddress<ptr @perf_event_alloc> 0, kernel-src/kernel/events/core.c:14775:16 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,657,perf_event_mmap,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,658,perf_event_namespaces,load,native_kfunc_permission,calling kernel function mntns_get is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,659,perf_event_task,load,native_kfunc_permission,calling kernel function perf_iterate_sb is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,660,perf_event_task_tick,load,native_readonly_access,R0 cannot write into rdonly_mem,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,661,perf_lock_task_context,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,662,perf_pin_task_context,load,native_kfunc_permission,calling kernel function perf_lock_task_context is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,663,pgd_alloc,load,native_kfunc_permission,calling kernel function __alloc_frozen_pages_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,664,pgd_free,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,665,pick_link,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,666,pick_next_entity,load,typed_container_offset,access beyond struct rb_node at off 73 size 1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,667,pick_next_task_fair,load,native_kfunc_permission,calling kernel function pick_task_fair is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,668,pick_task_fair,load,native_kfunc_permission,calling kernel function update_curr is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,669,pid_child_should_wake,load,typed_container_offset,"R3 is ptr_signal_struct invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,670,pid_delete_dentry,load,typed_container_offset,R1 is ptr_inode invalid negative access: off=-72,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,671,pid_revalidate,load,typed_container_offset,R9 is ptr_inode invalid negative access: off=-72,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,672,pid_vnr,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,673,pidfs_add_pid,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,674,pidfs_exit,load,native_kfunc_permission,calling kernel function _raw_spin_lock_irq is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,675,pidfs_remove_pid,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,676,pipe_lock,load,typed_container_offset,access beyond struct mutex at off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,677,pipe_release,load,native_readonly_access,R7 cannot write into rdonly_untrusted_mem,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,678,pipe_unlock,load,typed_container_offset,access beyond struct mutex at off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,679,place_entity,load,native_kfunc_permission,calling kernel function avg_vruntime is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,680,pmd_install,load,pointer_integer_operation,R9 bitwise operator &= on pointer prohibited,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,681,post_init_entity_util_avg,load,native_readonly_access,math between rdonly_mem pointer and register with unbounded min value is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,682,prep_compound_page,load,instruction_at_verifier_log_end,8: (7b) *(u64 *)(r6 +0) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,683,prep_new_page,load,instruction_at_verifier_log_end,22: (7b) *(u64 *)(r8 +40) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,684,prepare_creds,load,native_kfunc_permission,calling kernel function kmem_cache_alloc_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,685,prepare_to_swait_event,load,typed_container_offset,access beyond struct raw_spinlock at off 0 size 24,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,686,prepare_to_wait_event,load,typed_container_offset,access beyond struct spinlock at off 0 size 24,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,687,prepend,load,scalar_for_pointer_argument,R2 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,688,prepend_name,load,native_kfunc_permission,calling kernel function prepend is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,689,prepend_path,load,typed_container_offset,access beyond the end of member len (mend:12) in struct prepend_buffer with off 8 size 8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,690,proc_alloc_inode,load,native_kfunc_permission,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,691,proc_evict_inode,load,native_kfunc_permission,calling kernel function truncate_inode_pages_final is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,692,proc_exe_link,load,native_kfunc_permission,calling kernel function get_task_exe_file is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,693,proc_invalidate_siblings_dcache,load,nullable_pointer_access,R8 invalid mem access 'mem_or_null',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,694,proc_pid_evict_inode,load,typed_container_offset,cannot access ptr member pid with moff 0 in struct proc_inode with off 0 size 576,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,695,proc_pid_get_link,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,696,proc_pid_instantiate,load,native_kfunc_permission,calling kernel function proc_pid_make_base_inode is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,697,proc_pid_lookup,load,other_verifier_or_interleaved,R1 must be referenced or trusted,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,698,proc_pid_make_base_inode,entry,native_argument_count,native_argument_count,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,699,proc_pid_make_inode,codegen,"error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported","error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,700,proc_pid_permission,load,typed_container_offset,R8 is ptr_inode invalid negative access: off=-72,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,701,proc_pid_readlink,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,error: couldn't allocate output register for constraint '{cx}' at line 5089020,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,702,proc_pident_instantiate,load,scalar_dereference,R3 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,703,proc_pident_lookup,load,native_kfunc_permission,calling kernel function get_pid_task is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,704,proc_root_lookup,load,native_kfunc_permission,calling kernel function proc_pid_lookup is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,705,proc_self_get_link,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,706,proc_tgid_base_lookup,load,typed_container_offset,R1 is ptr_inode invalid negative access: off=-72,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,707,process_echoes,load,native_readonly_access,R8 cannot write into rdonly_untrusted_mem,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,708,process_timeout,load,typed_container_offset,access beyond struct timer_list at off 40 size 8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,709,pte_alloc_one,load,native_kfunc_permission,calling kernel function __alloc_frozen_pages_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,710,pte_offset_map_lock,load,native_kfunc_permission,calling kernel function __pte_offset_map is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,711,pte_offset_map_rw_nolock,load,native_kfunc_permission,calling kernel function __pte_offset_map is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,712,ptep_clear_flush,load,unsupported_call_abi,The function ptep_clear_flush return type STRUCT is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,713,ptrace_may_access,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,714,put_arg_page,load,pointer_integer_operation,R2 bitwise operator &= on pointer prohibited,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,715,put_cred_rcu,load,unsupported_call_abi,The function panic with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,716,put_files_struct,load,typed_container_offset,access beyond struct (anon) at off 0 size 704,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,717,put_fs_context,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'acpi_thermal_zone_device_hot': func_proto [1114] incompatible with vmlinux [15615],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,718,put_pid,load,typed_container_offset,"R2 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,719,put_pipe_info,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,720,put_prev_task_fair,load,native_kfunc_permission,calling kernel function update_curr is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,721,put_prev_task_idle,load,instruction_at_verifier_log_end,19: (7b) *(u64 *)(r2 +224) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,722,put_task_stack,load,instruction_at_verifier_log_end,"12: (c3) r1 = atomic_fetch_add((u32 *)(r7 +2088), r1)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,723,put_task_struct_rcu_user,load,instruction_at_verifier_log_end,"12: (c3) r1 = atomic_fetch_add((u32 *)(r7 +2024), r1)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,724,put_ucounts,load,instruction_at_verifier_log_end,"13: (c3) r1 = atomic_fetch_add((u32 *)(r7 +48), r1)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,725,putname,load,typed_container_offset,access beyond struct __filename_head at off 0 size 192,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,726,queued_spin_lock_slowpath,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'bad_inode_permission': func_proto [605] incompatible with vmlinux [16167],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,727,raise_softirq,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,728,randomize_page,load,native_kfunc_permission,calling kernel function get_random_u64 is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,729,randomize_stack_top,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,730,raw_irqentry_exit_cond_resched,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,731,rcu_accelerate_cbs,load,native_kfunc_permission,calling kernel function rcu_segcblist_accelerate is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,732,rcu_accelerate_cbs_unlocked,load,native_kfunc_permission,calling kernel function rcu_segcblist_accelerate is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,733,rcu_advance_cbs,load,native_kfunc_permission,calling kernel function rcu_segcblist_advance is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,734,rcu_core,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,735,rcu_core_si,load,native_kfunc_permission,calling kernel function rcu_core is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,736,rcu_free_slab,load,typed_container_offset,R7 is ptr_callback_head invalid negative access: off=-16,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,737,rcu_gp_cleanup,load,instruction_at_verifier_log_end,16: (7b) *(u64 *)(r6 +1016) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,738,rcu_gp_fqs_loop,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,739,rcu_gp_init,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,740,rcu_gp_kthread_wake,load,instruction_at_verifier_log_end,54: (7b) *(u64 *)(r7 +760) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,741,rcu_gp_slow,load,scalar_dereference,R2 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,742,rcu_gpnum_ovf,load,instruction_at_verifier_log_end,16: (73) *(u8 *)(r2 +20) = r3,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,743,rcu_is_cpu_rrupt_from_idle,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,744,rcu_note_context_switch,load,native_kfunc_permission,calling kernel function __do_trace_rcu_utilization is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,745,rcu_qs,load,instruction_at_verifier_log_end,23: (73) *(u8 *)(r0 +16) = r9,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,746,rcu_report_qs_rdp,load,native_kfunc_permission,calling kernel function _raw_spin_lock_irqsave is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,747,rcu_report_qs_rnp,load,native_kfunc_permission,calling kernel function _raw_spin_unlock_irqrestore is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,748,rcu_sched_clock_irq,load,native_kfunc_permission,calling kernel function __do_trace_rcu_utilization is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,749,rcu_segcblist_accelerate,load,instruction_at_verifier_log_end,59: (7b) *(u64 *)(r9 +0) = r4,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,750,rcu_segcblist_advance,load,instruction_at_verifier_log_end,34: (7b) *(u64 *)(r6 +8) = r8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,751,rcu_segcblist_extract_done_cbs,load,instruction_at_verifier_log_end,14: (7b) *(u64 *)(r2 +16) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,752,rcu_stall_kick_kthreads,load,instruction_at_verifier_log_end,"38: (c3) r2 = atomic_xchg((u32 *)(r1 +0), r2)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,753,rcu_start_this_gp,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,754,rcu_watching_snap_save,load,instruction_at_verifier_log_end,27: (63) *(u32 *)(r7 +280) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,755,recalc_sigpending,load,native_kfunc_permission,calling kernel function recalc_sigpending_tsk is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,756,recalc_sigpending_tsk,load,unknown_effect_pointer,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,757,redirected_tty_write,load,unsupported_call_abi,The function _printk with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,758,release_pages,load,global_argument_type_unsupported,Arg#0 type UNION in ebpfos_function_entry() is not supported yet.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,759,release_task,load,instruction_at_verifier_log_end,23: (db) lock *(u64 *)(r6 +120) += r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,760,relocate_vma_down,load,native_kfunc_permission,calling kernel function mas_find is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,761,remove_entity_load_avg,load,typed_container_offset,R7 is ptr_sched_entity invalid negative access: off=-108,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,762,remove_vma,load,native_kfunc_permission,calling kernel function arena_vm_close is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,763,restore_altstack,load,typed_container_offset,cannot access ptr member ss_sp with moff 0 in struct sigaltstack with off 0 size 24,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,764,restore_fpregs_from_fpstate,codegen,error: couldn't allocate input reg for constraint '{cx}' at line 3376852,error: couldn't allocate input reg for constraint '{cx}' at line 3376852,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,765,restore_nameidata,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,766,ret_from_fork,codegen,error: couldn't allocate input reg for constraint '{ax}' at line 2149592721,error: couldn't allocate input reg for constraint '{ax}' at line 2149592721,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,767,reusable_anon_vma,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,768,run_timer_softirq,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/time/timer.c:0:0: in function __SCT__tp_func_timer_init void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/time/timer.c:0:0: in function __SCT__tp_func_timer_init void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,769,rw_verify_area,load,scalar_dereference,R3 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,770,sane_fdtable_size,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,771,save_fpregs_to_fpstate,codegen,error: couldn't allocate input reg for constraint '{ax}' at line 2158924297,error: couldn't allocate input reg for constraint '{ax}' at line 2158924297,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,772,sched_balance_rq,codegen,error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,773,sched_balance_softirq,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2151017354,error: couldn't allocate output register for constraint '{rsp}' at line 2151017354,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,774,sched_balance_trigger,load,typed_container_offset,access beyond the end of member nr_running (mend:4) in struct rq with off 0 size 2944,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,775,sched_cgroup_fork,load,native_kfunc_permission,calling kernel function _raw_spin_lock_irqsave is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,776,sched_exec,load,native_kfunc_permission,calling kernel function _raw_spin_lock_irqsave is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,777,sched_fork,load,instruction_at_verifier_log_end,152: (73) *(u8 *)(r7 +216) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,778,sched_tick,load,nullable_pointer_access,R9 invalid mem access 'mem_or_null',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,779,sched_ttwu_pending,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,780,sched_use_asym_prio,entry,native_parameter_type,native_parameter_type,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,781,schedule,load,scalar_dereference,R7 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,782,schedule_tail,load,native_kfunc_permission,calling kernel function finish_task_switch is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,783,schedule_timeout,load,unsupported_call_abi,The function _printk with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,784,select_collect,load,scalar_dereference,R7 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,785,select_task_rq_fair,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,786,serial8250_default_handle_irq,load,recursive_bpf_call,recursive call from __SCT__tp_func_x86_platform_ipi_exit() to __SCT__tp_func_x86_platform_ipi_exit(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,787,serial8250_handle_irq,load,typed_container_offset,access beyond struct spinlock at off 0 size 528,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,788,serial8250_handle_irq_locked,load,recursive_bpf_call,recursive call from __SCT__tp_func_x86_platform_ipi_exit() to __SCT__tp_func_x86_platform_ipi_exit(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,789,serial8250_interrupt,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,790,serial8250_modem_status,load,recursive_bpf_call,recursive call from __SCT__tp_func_x86_platform_ipi_exit() to __SCT__tp_func_x86_platform_ipi_exit(),1
+i-module-asm-20261005/composed/composed-outcomes.tsv,791,serial8250_start_tx,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,792,serial8250_tx_chars,codegen,"error: kernel-src/include/linux/serial_core.h:811:2: in function serial8250_tx_chars void (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: kernel-src/include/linux/serial_core.h:811:2: in function serial8250_tx_chars void (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,793,set_cred_ucounts,load,native_kfunc_permission,calling kernel function alloc_ucounts is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,794,set_dumpable,load,instruction_at_verifier_log_end,"29: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +1136), r0, r1)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,795,set_mm_exe_file,load,instruction_at_verifier_log_end,"25: (c3) r0 = atomic_cmpxchg((u32 *)(r4 +296), r0, r5)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,796,set_next_task_fair,load,instruction_at_verifier_log_end,39: (7b) *(u64 *)(r0 +216) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,797,set_next_task_idle,load,native_kfunc_permission,calling kernel function __update_idle_core is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,798,set_normalized_timespec64,load,instruction_at_verifier_log_end,19: (7b) *(u64 *)(r1 +8) = r3,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,799,set_personality_64bit,load,bounds_or_loop,"arg#0 arg#1 memory, len pair leads to invalid memory access",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,800,set_pte_range,load,bounds_or_loop,math between ptr_ pointer and register with unbounded min value is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,801,set_root.14225,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,802,set_task_max_allowed_capacity,load,typed_container_offset,access beyond struct list_head at off 40 size 8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,803,set_tracefs_inode_owner,load,typed_container_offset,access beyond struct inode at off 528 size 8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,804,setattr_copy,codegen,"error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported","error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,805,setattr_prepare,load,native_kfunc_permission,calling kernel function inode_newsize_ok is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,806,setattr_should_drop_sgid,load,native_kfunc_permission,calling kernel function in_group_p is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,807,setattr_should_drop_suidgid,load,native_kfunc_permission,calling kernel function setattr_should_drop_sgid is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,808,setup_arg_pages,codegen,"error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x598d2823da10: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments","error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x598d2823da10: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,809,setup_mnt,load,instruction_at_verifier_log_end,15: (c3) lock *(u32 *)(r9 +148) += r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,810,setup_new_exec,load,typed_container_offset,cannot access ptr member vma with moff 0 in struct linux_binprm with off 0 size 408,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,811,shmem_alloc_inode,load,native_kfunc_permission,calling kernel function kmem_cache_alloc_lru_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,812,shmem_fault,load,native_kfunc_permission,calling kernel function shmem_falloc_wait is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,813,shmem_file_open,load,instruction_at_verifier_log_end,10: (63) *(u32 *)(r2 +4) = r3,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,814,shmem_file_read_iter,load,native_kfunc_permission,calling kernel function filemap_get_entry is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,815,shmem_file_splice_read,load,scalar_dereference,R5 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,816,shmem_free_fc,load,native_kfunc_permission,calling kernel function kfree is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,817,shmem_get_folio_gfp,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,818,shmem_get_inode,codegen,error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,819,shmem_get_unmapped_area,codegen,"error: kernel-src/mm/mmap.c:871:9: in function shmem_get_unmapped_area void (ptr): 0x5f833b983080: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:871:9 @[ kernel-src/mm/shmem.c:2788:9 ] too many arguments","error: kernel-src/mm/mmap.c:871:9: in function shmem_get_unmapped_area void (ptr): 0x5f833b983080: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:871:9 @[ kernel-src/mm/shmem.c:2788:9 ] too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,820,shmem_getattr,load,typed_container_offset,R6 is ptr_inode invalid negative access: off=-88,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,821,shmem_init_fs_context,load,typed_container_offset,cannot access ptr member ops with moff 0 in struct fs_context with off 0 size 144,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,822,shmem_init_inode,load,btf_argument_type_incomplete,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,823,shmem_mmap_prepare,load,native_kfunc_permission,calling kernel function touch_atime is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,824,shmem_parse_monolithic,load,btf_argument_type_incomplete,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,825,shmem_parse_one,load,unsupported_call_abi,The function logfc with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,826,shmem_reserve_inode,load,unsupported_call_abi,The function _printk with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,827,shmem_symlink,codegen,"error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation","error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,828,shrink_dcache_tree,load,native_kfunc_permission,calling kernel function d_walk is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,829,shrink_dentry_list,load,typed_container_offset,cannot access ptr member next with moff 0 in struct list_head with off 0 size 16,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,830,sigaction_compat_abi,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,831,sighand_ctor,load,btf_argument_type_incomplete,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,832,signal_setup_done,load,typed_container_offset,access beyond struct k_sigaction at off 0 size 88,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,833,signal_wake_up_state,load,unknown_effect_pointer,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,834,simple_lookup,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,835,simple_offset_add,codegen,"error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x5bca0b727240: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments","error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x5bca0b727240: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,836,simple_read_from_buffer,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,error: couldn't allocate output register for constraint '{cx}' at line 5089020,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,837,simple_setattr,load,native_kfunc_permission,calling kernel function setattr_prepare is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,838,slab_alloc_node,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,839,slab_free,entry,native_argument_count,native_argument_count,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,840,special_mapping_close,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,841,special_mapping_fault,load,native_kfunc_permission,calling kernel function vdso_fault is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,842,splice_direct_to_actor,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/cpu/proc.c:0:0: in function __SCT__tp_func_exit_mmap void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/cpu/proc.c:0:0: in function __SCT__tp_func_exit_mmap void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,843,splice_file_to_pipe,load,native_kfunc_permission,calling kernel function pipe_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,844,splice_folio_into_pipe,load,typed_container_offset,"R8 is ptr_pipe_buffer invalid variable offset: off=24, var_off=(0x0; 0x3ffffffff8)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,845,splice_from_pipe_next,load,kernel_call_limit,too many different kernel function calls,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,846,start_dl_timer,load,typed_container_offset,R7 is ptr_sched_dl_entity invalid negative access: off=-412,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,847,start_thread,extract,unavailable_native_import,unavailable_native_import,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,848,step_into_slowpath,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,849,strndup_user,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,LLVM ERROR: publish_entry_nonstruct_pointer_result,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,850,swake_up_locked,load,typed_container_offset,access beyond struct raw_spinlock at off 0 size 24,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,851,swake_up_one,load,typed_container_offset,access beyond struct raw_spinlock at off 0 size 24,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,852,switch_fpu_return,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_mm_filemap_delete_from_page_cache void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_mm_filemap_delete_from_page_cache void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,853,switch_mm_irqs_off,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2149121590,error: couldn't allocate output register for constraint '{rsp}' at line 2149121590,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,854,switch_task_namespaces,load,native_kfunc_permission,calling kernel function nsproxy_ns_active_get is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,855,sync_lazytime,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'acpi_thermal_zone_device_hot': func_proto [1113] incompatible with vmlinux [15615],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,856,task_clear_jobctl_pending,load,instruction_at_verifier_log_end,24: (7b) *(u64 *)(r7 +1016) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,857,task_dead_fair,load,native_kfunc_permission,calling kernel function _task_rq_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,858,task_dump_owner,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,859,task_fork_fair,load,native_kfunc_permission,calling kernel function set_task_max_allowed_capacity is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,860,task_tick_fair,load,native_kfunc_permission,calling kernel function update_curr is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,861,task_tick_idle,load,instruction_at_verifier_log_end,19: (7b) *(u64 *)(r2 +224) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,862,task_work_add,load,instruction_at_verifier_log_end,54: (7b) *(u64 *)(r9 +0) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,863,task_work_run,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'acpi_thermal_zone_device_hot': func_proto [800] incompatible with vmlinux [15615],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,864,tear_down_vmas,load,instruction_at_verifier_log_end,24: (63) *(u32 *)(r8 +72) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,865,terminate_walk,load,native_kfunc_permission,calling kernel function drop_links is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,866,thread_group_cputime,load,scalar_dereference,R8 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,867,tick_handle_periodic,load,instruction_at_verifier_log_end,36: (63) *(u32 *)(r8 +76) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,868,tick_periodic,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,869,timekeeping_update_from_shadow,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,870,timestamp_truncate,entry,LLVM ERROR: publish_entry_context_result_abi,LLVM ERROR: publish_entry_context_result_abi,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,871,tlb_finish_mmu,load,typed_container_offset,cannot access ptr member mm with moff 0 in struct mmu_gather with off 0 size 128,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,872,tlb_flush_mmu,load,typed_container_offset,cannot access ptr member mm with moff 0 in struct mmu_gather with off 0 size 128,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,873,tlb_remove_table,load,btf_argument_type_incomplete,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,874,tlb_remove_table_rcu,load,typed_container_offset,access beyond struct callback_head at off 16 size 4,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,875,tlb_table_flush,load,native_kfunc_permission,calling kernel function flush_tlb_mm_range is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,876,to_shrink_list,load,native_kfunc_permission,calling kernel function d_lru_del is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,877,touch_atime,load,native_kfunc_permission,calling kernel function atime_needs_update is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,878,tracefs_d_revalidate,workload,not_exercised,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,879,tracefs_permission,load,native_kfunc_permission,calling kernel function set_tracefs_inode_owner is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,880,tracefs_setattr,load,typed_container_offset,access beyond struct inode at off 520 size 8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,881,truncate_inode_pages_final,load,unknown_effect_pointer,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,882,truncate_inode_pages_range,codegen,"error: kernel-src/mm/truncate.c:0:0: in function truncate_inode_pages_range void (ptr, i64, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: kernel-src/mm/truncate.c:0:0: in function truncate_inode_pages_range void (ptr, i64, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,883,truncate_pagecache,load,native_kfunc_permission,calling kernel function unmap_mapping_pages is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,884,truncate_setsize,load,instruction_at_verifier_log_end,14: (7b) *(u64 *)(r8 +56) = r7,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,885,try_grab_folio,load,instruction_at_verifier_log_end,"30: (c3) r0 = atomic_fetch_add((u32 *)(r1 +0), r0)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,886,try_release_thread_stack_to_cache,load,native_readonly_access,R1 cannot write into rdonly_mem,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,887,try_to_unlazy,load,native_kfunc_permission,calling kernel function drop_links is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,888,try_to_wake_up,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2149604675,error: couldn't allocate output register for constraint '{rsp}' at line 2149604675,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,889,tsc_verify_tsc_adjust,codegen,error: couldn't allocate output register for constraint '{ax}' at line 2386096,error: couldn't allocate output register for constraint '{ax}' at line 2386096,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,890,ttwu_do_activate,load,kernel_call_limit,too many different kernel function calls,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,891,ttwu_queue_wakelist,load,typed_container_offset,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,892,tty_kref_put,load,typed_container_offset,access beyond struct kref at off 0 size 616,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,893,tty_ldisc_ref_wait,load,native_kfunc_permission,calling kernel function ldsem_down_read is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,894,tty_port_default_wakeup,load,native_kfunc_permission,calling kernel function tty_port_tty_get is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,895,tty_port_tty_get,load,native_kfunc_permission,calling kernel function _raw_spin_lock_irqsave is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,896,tty_update_time,load,native_kfunc_permission,calling kernel function _raw_spin_lock is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,897,tty_wakeup,load,typed_container_offset,access beyond struct kref at off 0 size 616,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,898,tty_write_lock,load,typed_container_offset,access beyond struct kref at off 0 size 616,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,899,uart_flush_chars,load,native_kfunc_permission,calling kernel function uart_start is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,900,uart_start,load,native_readonly_access,R8 cannot write into rdonly_untrusted_mem,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,901,uart_write,load,scalar_for_pointer_argument,R2 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,902,uart_write_room,load,native_readonly_access,R6 cannot write into rdonly_untrusted_mem,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,903,unlink_anon_vmas,load,native_kfunc_permission,calling kernel function down_write is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,904,unlink_file_vma_batch_add,load,native_kfunc_permission,calling kernel function unlink_file_vma_batch_process is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,905,unlink_file_vma_batch_process,load,native_kfunc_permission,calling kernel function down_write is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,906,unlock_page,load,pointer_integer_operation,R2 bitwise operator &= on pointer prohibited,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,907,unmap_mapping_pages,load,native_kfunc_permission,calling kernel function down_read is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,908,unmap_region,load,typed_container_offset,cannot access ptr member mas with moff 0 in struct unmap_desc with off 0 size 72,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,909,unmap_vmas,load,typed_container_offset,cannot access ptr member mm with moff 0 in struct mmu_gather with off 0 size 128,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,910,unmapped_area_topdown,load,typed_container_offset,access beyond the end of member flags (mend:8) in struct vm_unmapped_area_info with off 0 size 56,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,911,unshare_fd,load,scalar_for_pointer_argument,R2 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,912,unshare_files,load,native_kfunc_permission,calling kernel function unshare_fd is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,913,unshare_sighand,load,native_kfunc_permission,calling kernel function kmem_cache_alloc_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,914,unwind_deferred_task_exit,load,scalar_dereference,R8 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,915,up_read,load,typed_container_offset,access beyond struct (anon) at off 0 size 32,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,916,up_write,load,typed_container_offset,access beyond struct (anon) at off 0 size 32,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,917,update_curr,load,native_kfunc_permission,calling kernel function update_se is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,918,update_curr_dl_se,load,native_kfunc_permission,calling kernel function __do_trace_sched_dl_throttle_tp is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,919,update_deadline,load,instruction_at_verifier_log_end,36: (7b) *(u64 *)(r2 +40) = r3,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,920,update_dl_rq_load_avg,load,typed_container_offset,access beyond the end of member nr_running (mend:4) in struct rq with off 0 size 2944,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,921,update_group_capacity,load,typed_container_offset,cannot access ptr member parent with moff 0 in struct sched_domain with off 0 size 168,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,922,update_other_load_avgs,load,typed_container_offset,access beyond the end of member nr_running (mend:4) in struct rq with off 0 size 2944,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,923,update_process_times,load,native_kfunc_permission,calling kernel function account_process_tick is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,924,update_rq_clock,load,typed_container_offset,access beyond the end of member nr_running (mend:4) in struct rq with off 0 size 2944,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,925,update_rt_rq_load_avg,load,typed_container_offset,access beyond the end of member nr_running (mend:4) in struct rq with off 0 size 2944,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,926,update_se,load,instruction_at_verifier_log_end,21: (7b) *(u64 *)(r2 +96) = r3,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,927,update_vsyscall,load,scalar_dereference,R2 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,928,update_wall_time,load,unsupported_call_abi,The function _printk with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,929,uprobe_clear_state,load,instruction_at_verifier_log_end,"40: (db) r0 = atomic64_cmpxchg((u64 *)(r1 +0), r0, r9)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,930,uprobe_copy_process,load,unsupported_call_abi,The function _printk with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,931,uprobe_deny_signal,load,scalar_dereference,R6 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,932,uprobe_end_dup_mmap,load,native_readonly_access,"R1 type=rdonly_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,933,uprobe_free_utask,load,instruction_at_verifier_log_end,13: (7b) *(u64 *)(r1 +2000) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,934,uprobe_mmap,codegen,"error: kernel-src/kernel/events/uprobes.c:347:2: in function uprobe_mmap void (ptr, ptr): 0x5c3ed46c7380: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/events/uprobes.c:347:2 @[ kernel-src/kernel/events/uprobes.c:1581:4 @[ kernel-src/kernel/events/uprobes.c:1609:3 ] ] too many arguments","error: kernel-src/kernel/events/uprobes.c:347:2: in function uprobe_mmap void (ptr, ptr): 0x5c3ed46c7380: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/events/uprobes.c:347:2 @[ kernel-src/kernel/events/uprobes.c:1581:4 @[ kernel-src/kernel/events/uprobes.c:1609:3 ] ] too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,935,uprobe_munmap,load,native_kfunc_permission,calling kernel function vma_has_uprobes is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,936,uprobe_start_dup_mmap,load,native_readonly_access,"R1 type=rdonly_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,937,user_disable_single_step,load,native_kfunc_permission,calling kernel function set_task_blockstep is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,938,user_path_at,load,native_kfunc_permission,calling kernel function do_getname is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,939,va_alloc,entry,native_btf_function_count_0,native_btf_function_count_0,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,940,vdso_fault,load,instruction_at_verifier_log_end,42: (7b) *(u64 *)(r3 +80) = r2,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,941,vfs_create_mount,load,native_kfunc_permission,calling kernel function alloc_vfsmnt is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,942,vfs_fstatat,load,scalar_for_pointer_argument,R2 type=scalar expected=fp,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,943,vfs_get_tree,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,944,vfs_getattr_nosec,resolve,extern_btf_type_mismatch,libbpf: extern (func ksym) 'bad_inode_getattr': func_proto [183] incompatible with vmlinux [16161],1
+i-module-asm-20261005/composed/composed-outcomes.tsv,945,vfs_parse_fs_param,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_oom_score_adj_update void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_oom_score_adj_update void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,946,vfs_parse_fs_param_source,load,unsupported_call_abi,The function logfc with variable args is unsupported.,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,947,vfs_parse_fs_qstr,codegen,"error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation","error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,948,vfs_parse_monolithic_sep,load,btf_argument_type_incomplete,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,949,vfs_read,load,native_kfunc_permission,calling kernel function rw_verify_area is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,950,vfs_readlink,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,error: couldn't allocate output register for constraint '{cx}' at line 5089020,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,951,vfs_statx,load,native_kfunc_permission,calling kernel function filename_lookup is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,952,vfs_statx_path,load,native_kfunc_permission,calling kernel function vfs_getattr_nosec is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,953,vfs_write,load,native_kfunc_permission,calling kernel function rw_verify_area is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,954,vm_area_alloc,load,native_kfunc_permission,calling kernel function kmem_cache_alloc_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,955,vm_area_dup,load,native_kfunc_permission,calling kernel function kmem_cache_alloc_noprof is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,956,vm_area_free,load,native_kfunc_permission,calling kernel function kref_put is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,957,vm_brk_flags,codegen,"error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5d07751f44b0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments","error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5d07751f44b0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,958,vm_mmap_pgoff,codegen,"error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x651f5834aac0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments","error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x651f5834aac0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",0
+i-module-asm-20261005/composed/composed-outcomes.tsv,959,vm_normal_page,load,other_verifier_or_interleaved,"invalid kptr access, R1 type=scalar expected=ptr_page or untrusted_ptr_page",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,960,vm_stat_account,load,instruction_at_verifier_log_end,8: (7b) *(u64 *)(r1 +296) = r4,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,961,vm_unmapped_area,load,typed_container_offset,access beyond the end of member flags (mend:8) in struct vm_unmapped_area_info with off 0 size 56,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,962,vma_complete,load,native_kfunc_permission,calling kernel function vma_interval_tree_insert is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,963,vma_expand,load,typed_container_offset,cannot access ptr member mm with moff 0 in struct vma_merge_struct with off 0 size 136,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,964,vma_interval_tree_augment_rotate,load,typed_container_offset,access beyond struct rb_node at off 24 size 8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,965,vma_interval_tree_insert,load,typed_container_offset,access beyond struct rb_node at off 24 size 8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,966,vma_interval_tree_insert_after,load,typed_container_offset,access beyond struct rb_node at off 24 size 8,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,967,vma_interval_tree_remove,load,bounds_or_loop,infinite loop detected at insn 23,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,968,vma_link,load,native_kfunc_permission,calling kernel function mas_preallocate is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,969,vma_link_file,load,native_kfunc_permission,calling kernel function down_write is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,970,vma_merge_new_range,load,instruction_at_verifier_log_end,46: (63) *(u32 *)(r7 +112) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,971,vma_modify,load,instruction_at_verifier_log_end,62: (63) *(u32 *)(r9 +112) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,972,vma_modify_flags,load,native_kfunc_permission,calling kernel function vma_modify is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,973,vma_prepare,load,native_kfunc_permission,calling kernel function uprobe_munmap is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,974,vma_set_page_prot,load,native_kfunc_permission,calling kernel function vma_wants_writenotify is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,975,vma_shrink,load,instruction_at_verifier_log_end,40: (7b) *(u64 *)(r6 +8) = r3,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,976,vma_wants_writenotify,load,native_kfunc_permission,calling kernel function vma_fs_can_writeback is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,977,vms_complete_munmap_vmas,load,scalar_dereference,R4 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,978,vms_gather_munmap_vmas,load,native_kfunc_permission,calling kernel function __split_vma is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,979,vruntime_eligible,,,,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,980,wait_consider_task,load,instruction_at_verifier_log_end,74: (63) *(u32 *)(r7 +80) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,981,wait_for_space,load,scalar_dereference,R2 invalid mem access 'scalar',1
+i-module-asm-20261005/composed/composed-outcomes.tsv,982,wake_up_new_task,load,native_kfunc_permission,calling kernel function _raw_spin_lock_irqsave is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,983,wakeup_preempt,load,native_kfunc_permission,calling kernel function wakeup_preempt_dl is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,984,wakeup_preempt_fair,load,instruction_at_verifier_log_end,178: (7b) *(u64 *)(r6 +264) = r1,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,985,wakeup_preempt_idle,load,native_kfunc_permission,calling kernel function __resched_curr is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,986,woken_wake_function,load,btf_argument_type_incomplete,arg#3 reference type('UNKNOWN ') size cannot be determined: -22,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,987,workingset_activation,load,instruction_at_verifier_log_end,"18: (db) r0 = atomic64_fetch_add((u64 *)(r1 +0), r0)",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,988,would_dump,load,native_kfunc_permission,calling kernel function inode_permission is not allowed,1
+i-module-asm-20261005/composed/composed-outcomes.tsv,989,x64_setup_rt_frame,codegen,<inline asm>:1:2: error: invalid register/token name,<inline asm>:1:2: error: invalid register/token name,0
+i-module-asm-20261005/composed/composed-outcomes.tsv,990,xattr_resolve_name,load,other_verifier_or_interleaved,"invalid kptr access, R0 type=scalar expected=ptr_xattr_handler or untrusted_ptr_xattr_handler",1
+i-module-asm-20261005/composed/composed-outcomes.tsv,991,zap_other_threads,load,instruction_at_verifier_log_end,18: (63) *(u32 *)(r1 +112) = r9,1

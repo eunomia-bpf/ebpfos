@@ -1,55 +1,15 @@
-# i-module-asm-20261005.tar.gz
+# Module assembly return effects and unchanged paired composition
 
-Recorded 2026-10-10 from `results/i-module-asm-20261005.tar.gz`. Run date 2026-10-05 (name); lane I; stored allocation 19,701,760 bytes.
+Recorded from `results/i-module-asm-20261005.tar.gz`. Historical lane I assembles module-level x86 text with LLVM MC and materializes only sized executable `void(void)` functions beginning with RET64 and followed solely by unreachable INT3 padding. Mutable trampolines, overlapping/unknown relocations and unsupported ABIs remain declarations. The frozen compiler uses Clang/LLVM 18.1.3 on canonical `636e0e8a3` inputs; four-vCPU KVM uses the matching Linux 7.1.8 #1 Clang/LLD 18.1.3 image. Canonical IR, BTF and image are referenced in place.
 
-The existing committed analysis describes the experiment and its inputs:
+The [candidate-site pairs](i-module-asm-20261005.tar.gz.candidate-sites.csv) are byte-identical. Their headerless schema is the literal record tag, caller, whole-module site ordinal, target count and narrowing description, as emitted by archived `compiler/indirect.cpp`; these are inventories, not executed targets. The [extraction differences](i-module-asm-20261005.tar.gz.extraction-delta.csv) show formerly unavailable `__static_call_return` becoming internally compiled, followed by `asm_exc_alignment_check` as the next unavailable import. No root gains a completed extraction.
 
-From [docs/history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md](../../../docs/history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md):
+The [measured scope](i-module-asm-20261005.tar.gz.measured-scope.csv), [compiled outcomes](i-module-asm-20261005.tar.gz.compiled-outcomes.csv), [stock verdicts](i-module-asm-20261005.tar.gz.stock-loads.csv) and [composition outcomes](i-module-asm-20261005.tar.gz.composed-outcomes.csv) retain unchanged paired built/admitted/bound/exercised results. Stock load alone does not execute the body. The later [provider records](i-module-asm-20261005.tar.gz.composition.csv) retain counted compiled calls, zero fallback calls and the unexercised provider; BusyBox output agrees with the native control. Call totals differ between workload windows and are not a speed comparison. [Diagnostic differences](i-module-asm-20261005.tar.gz.diagnostic-delta.csv) change raw strings without changing first failing stages.
 
-> The canonical whole-IR diagnostic exposes `__static_call_return` (two bytes).
-> This is a host extraction result, not stock admission or composed execution.
-> A paired full 990-root build/load/substitute round follows using M2's exact
-> matching native image and otherwise frozen compiler recipe. Raw diagnostics:
-> `results/i-module-asm-20261005/`. The completed prior own round remains
-> 791 compiled /19 admitted /19 bound /16 clean running on its 1,062-root
-> cohort; this host-only step changes measured counts by zero.
+The [host controls](i-module-asm-20261005.tar.gz.host-controls.csv) and [attempts](i-module-asm-20261005.tar.gz.attempts.csv) retain a relocation beginning before but crossing into a return instruction, and a materialized definition with invalid declaration debug metadata. The [relocation lesson](../../lessons/relocation-overlap-instruction.md) and expanded [debug-node lesson](../../lessons/declaration-debug-node-storage.md) explain the repairs. Canonical standalone loads followed by test-run -524, and a separate image's -22 repeat-option failure, are unexecuted attempts. An empty fixed-driver log supplies no success. Successful standalone debug-definition execution belongs to the separate validation archive; the producer report does not turn it into another full-cohort result. See [test-run versus execution](../../lessons/test-run-not-execution.md).
 
-Recorded command/input/tool observations:
+The [guest identities](i-module-asm-20261005.tar.gz.guest-scope.csv) describe the actual saved cohort guests. The [native identities](i-module-asm-20261005.tar.gz.native-identities-01.csv) and layout pages remain indexed as historical address/type inputs; they confer no current memory authority. Current assessment: [I Steps 41–42](../toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md#step-42--completed-paired-composition-and-real-assembly-debug-definitions) accurately show a compiler repair clearing one barrier with no paired gain. Native fallback, typed leases and coexistence are retired; this archive establishes no current closure admission, eBPF BusyBox boot or WK gain.
 
-- `i-module-asm-20261005/12282-entry-0.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/i-module-asm/compiler/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/i-module-asm/unified/functions/12282/entry.bc -o /workspaces/repository/.build/i-module-asm/unified/functions/12282/entry-0.bc
-- `i-module-asm-20261005/13349-codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/i-module-asm/unified/functions/13349/11.bc -o /workspaces/repository/.build/i-module-asm/unified/objects/13349.o
-- `i-module-asm-20261005/12281-entry-0.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/i-module-asm/compiler/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/i-module-asm/unified/functions/12281/entry.bc -o /workspaces/repository/.build/i-module-asm/unified/functions/12281/entry-0.bc
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `i-module-asm-20261005/12282-entry-0.log`: LLVM ERROR: publish_entry_nonstruct_pointer_result
-- `i-module-asm-20261005/1378-5.log`: indirect_target	fpu__restore_sig	__do_trace_x86_fpu_xstate_check_failed	native_import
-- `i-module-asm-20261005/12282-entry-0.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/i-module-asm/compiler/route_publish.so -passes=ebpfos-route-publish-entry,verify /workspaces/repository/.build/i-module-asm/unified/functions/12282/entry.bc -o /workspaces/repository/.build/i-module-asm/unified/functions/12282/entry-0.bc
-- `i-module-asm-20261005.tar.gz:artifact-counts`: regular_files=33142
-- `i-module-asm-20261005.tar.gz:artifact-counts`: member_bytes=54232163
-- `i-module-asm-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=17
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 33,142 regular files and read 17,468 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- i-module-asm-20261005/base-candidate-sites.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- i-module-asm-20261005/candidate_host-candidate-sites.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [i-module-asm-20261005.tar.gz.001.csv](i-module-asm-20261005.tar.gz.001.csv), [i-module-asm-20261005.tar.gz.002.csv](i-module-asm-20261005.tar.gz.002.csv), [i-module-asm-20261005.tar.gz.003.csv](i-module-asm-20261005.tar.gz.003.csv), [i-module-asm-20261005.tar.gz.004.csv](i-module-asm-20261005.tar.gz.004.csv), [i-module-asm-20261005.tar.gz.005.csv](i-module-asm-20261005.tar.gz.005.csv), [i-module-asm-20261005.tar.gz.006.csv](i-module-asm-20261005.tar.gz.006.csv), [i-module-asm-20261005.tar.gz.007.csv](i-module-asm-20261005.tar.gz.007.csv), [i-module-asm-20261005.tar.gz.008.csv](i-module-asm-20261005.tar.gz.008.csv), [i-module-asm-20261005.tar.gz.009.csv](i-module-asm-20261005.tar.gz.009.csv), [i-module-asm-20261005.tar.gz.010.csv](i-module-asm-20261005.tar.gz.010.csv), [i-module-asm-20261005.tar.gz.011.csv](i-module-asm-20261005.tar.gz.011.csv), [i-module-asm-20261005.tar.gz.012.csv](i-module-asm-20261005.tar.gz.012.csv), [i-module-asm-20261005.tar.gz.013.csv](i-module-asm-20261005.tar.gz.013.csv), [i-module-asm-20261005.tar.gz.014.csv](i-module-asm-20261005.tar.gz.014.csv), [i-module-asm-20261005.tar.gz.015.csv](i-module-asm-20261005.tar.gz.015.csv), [i-module-asm-20261005.tar.gz.016.csv](i-module-asm-20261005.tar.gz.016.csv), [i-module-asm-20261005.tar.gz.017.csv](i-module-asm-20261005.tar.gz.017.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

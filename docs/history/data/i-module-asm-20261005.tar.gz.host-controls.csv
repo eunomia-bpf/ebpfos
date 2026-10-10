@@ -1,0 +1,14 @@
+source,scope,observation
+i-module-asm-20261005/host-test.log,saved host diagnostic,"module_asm_return	asm_return_only	1
+module_asm_return	asm_return	2
+2 return effects lifted; 16 unsupported/mutable cases retained
+module_asm_return	asm_return_leaf	2
+real C declaration becomes a distinct void BTF definition
+LLVM AST exclusions and native return execution passed (host diagnostic)
+"
+i-module-asm-20261005/recipe-tests.log,saved host diagnostic,"..
+----------------------------------------------------------------------
+Ran 2 tests in 0.756s
+
+OK
+"

@@ -1,0 +1,991 @@
+source,source_line,id,function,stage,reason,entry,object
+i-module-asm-20261005/build.tsv,2,12893,____fput,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12893.o
+i-module-asm-20261005/build.tsv,3,13329,___d_drop,codegen,"error: invalid operand in inline asm: 'shrl $$12,${0:k}",ebpfos_program,
+i-module-asm-20261005/build.tsv,4,12464,___free_pages,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12464.o
+i-module-asm-20261005/build.tsv,5,12644,___slab_alloc,entry,native_argument_count,,
+i-module-asm-20261005/build.tsv,6,4304,___task_rq_lock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4304.o
+i-module-asm-20261005/build.tsv,7,4611,__accumulate_pelt_segments,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4611.o
+i-module-asm-20261005/build.tsv,8,12436,__alloc_frozen_pages_noprof,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12436.o
+i-module-asm-20261005/build.tsv,9,11842,__anon_vma_interval_tree_augment_rotate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11842.o
+i-module-asm-20261005/build.tsv,10,12222,__anon_vma_prepare,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12222.o
+i-module-asm-20261005/build.tsv,11,2742,__cleanup_sighand,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2742.o
+i-module-asm-20261005/build.tsv,12,927,__common_interrupt,extract,unavailable_native_import,,
+i-module-asm-20261005/build.tsv,13,13372,__d_alloc,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,14,13355,__d_instantiate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13355.o
+i-module-asm-20261005/build.tsv,15,13381,__d_lookup,codegen,"error: invalid operand in inline asm: 'shrl $$12,${0:k}",ebpfos_program,
+i-module-asm-20261005/build.tsv,16,13390,__d_lookup_rcu,codegen,"error: invalid operand in inline asm: 'shrl $$12,${0:k}",ebpfos_program,
+i-module-asm-20261005/build.tsv,17,13362,__d_lookup_unhash,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13362.o
+i-module-asm-20261005/build.tsv,18,13363,__d_rehash,codegen,"error: invalid operand in inline asm: 'shrl $$12,${0:k}",ebpfos_program,
+i-module-asm-20261005/build.tsv,19,2087,__default_send_IPI_dest_field,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2087.o
+i-module-asm-20261005/build.tsv,20,13327,__dentry_kill,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13327.o
+i-module-asm-20261005/build.tsv,21,4488,__dequeue_entity,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4488.o
+i-module-asm-20261005/build.tsv,22,3195,__dequeue_signal,entry,native_parameter_type,,
+i-module-asm-20261005/build.tsv,23,11995,__do_fault,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11995.o
+i-module-asm-20261005/build.tsv,24,13103,__do_pipe_flags,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13103.o
+i-module-asm-20261005/build.tsv,25,2940,__do_wait,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2940.o
+i-module-asm-20261005/build.tsv,26,4489,__enqueue_entity,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4489.o
+i-module-asm-20261005/build.tsv,27,13586,__file_ref_put,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13586.o
+i-module-asm-20261005/build.tsv,28,13127,__filename_parentat,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13127.o
+i-module-asm-20261005/build.tsv,29,6736,__flush_smp_call_function_queue,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6736.o
+i-module-asm-20261005/build.tsv,30,11178,__folio_batch_add_and_move,lower,opt: /workspaces/repository/.build/i-module-asm/unified/units/units/11178.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),,
+i-module-asm-20261005/build.tsv,31,13144,__follow_mount_rcu,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13144.o
+i-module-asm-20261005/build.tsv,32,12895,__fput,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12895.o
+i-module-asm-20261005/build.tsv,33,12891,__fput_deferred,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12891.o
+i-module-asm-20261005/build.tsv,34,12468,__free_frozen_pages,codegen,"error: kernel-src/mm/page_alloc.c:2965:8: in function __free_frozen_pages void (ptr, i32, i32, ptr): 0x637028b3e720: i64 = GlobalAddress<ptr @free_frozen_page_commit> 0, kernel-src/mm/page_alloc.c:2965:8 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,35,12639,__free_slab,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,36,14311,__fs_parse,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14311.o
+i-module-asm-20261005/build.tsv,37,13577,__get_file_rcu,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13577.o
+i-module-asm-20261005/build.tsv,38,12451,__get_pfnblock_flags_mask,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,39,12085,__get_unmapped_area,codegen,"error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x55ef7f5734f0: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,40,11882,__get_user_pages,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11882.o
+i-module-asm-20261005/build.tsv,41,12283,__get_vm_area_node,codegen,"error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5949c9ffe580: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,42,5358,__handle_irq_event_percpu,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,43,6348,__hrtimer_get_next_event,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6348.o
+i-module-asm-20261005/build.tsv,44,6375,__hrtimer_run_queues,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/pid.c:0:0: in function __SCT__tp_func_percpu_destroy_chunk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,45,6362,__hrtimer_setup,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6362.o
+i-module-asm-20261005/build.tsv,46,12852,__kernel_read,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12852.o
+i-module-asm-20261005/build.tsv,47,12670,__kmalloc_cache_node_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,48,12669,__kmalloc_cache_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,49,12667,__kmalloc_node_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,50,12647,__kmalloc_node_track_caller_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,51,12666,__kmalloc_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,52,12661,__kmem_cache_free_bulk,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12661.o
+i-module-asm-20261005/build.tsv,53,12629,__kvmalloc_node_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,54,13684,__legitimize_mnt,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13684.o
+i-module-asm-20261005/build.tsv,55,13137,__legitimize_path,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13137.o
+i-module-asm-20261005/build.tsv,56,2993,__local_bh_enable_ip,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2158858397,ebpfos_program,
+i-module-asm-20261005/build.tsv,57,13632,__lookup_mnt,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13632.o
+i-module-asm-20261005/build.tsv,58,13153,__lookup_slow,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13153.o
+i-module-asm-20261005/build.tsv,59,14109,__mark_inode_dirty,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14109.o
+i-module-asm-20261005/build.tsv,60,12416,__mmap_complete,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12416.o
+i-module-asm-20261005/build.tsv,61,2712,__mmdrop,codegen,"error: kernel-src/kernel/fork.c:635:4: in function __mmdrop void (ptr, ptr): 0x64be2aabf6b0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/fork.c:635:4 @[ kernel-src/kernel/fork.c:733:2 ] too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,62,11524,__mod_zone_page_state,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11524.o
+i-module-asm-20261005/build.tsv,63,5826,__note_gp_changes,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5826.o
+i-module-asm-20261005/build.tsv,64,3934,__ns_ref_active_get,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3934.o
+i-module-asm-20261005/build.tsv,65,3933,__ns_ref_active_put,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3933.o
+i-module-asm-20261005/build.tsv,66,11174,__page_cache_release,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11174.o
+i-module-asm-20261005/build.tsv,67,11967,__pmd_alloc,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11967.o
+i-module-asm-20261005/build.tsv,68,11963,__pte_alloc,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11963.o
+i-module-asm-20261005/build.tsv,69,12188,__pte_offset_map,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12188.o
+i-module-asm-20261005/build.tsv,70,3128,__ptrace_may_access,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3128.o
+i-module-asm-20261005/build.tsv,71,11966,__pud_alloc,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11966.o
+i-module-asm-20261005/build.tsv,72,12223,__put_anon_vma,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12223.o
+i-module-asm-20261005/build.tsv,73,3988,__put_cred,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3988.o
+i-module-asm-20261005/build.tsv,74,13568,__put_unused_fd,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13568.o
+i-module-asm-20261005/build.tsv,75,6345,__remove_hrtimer,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6345.o
+i-module-asm-20261005/build.tsv,76,12384,__remove_shared_vm_struct,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12384.o
+i-module-asm-20261005/build.tsv,77,4317,__resched_curr,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4317.o
+i-module-asm-20261005/build.tsv,78,4504,__sched_balance_update_blocked_averages,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4504.o
+i-module-asm-20261005/build.tsv,79,4394,__sched_fork,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,80,3172,__send_signal_locked,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3172.o
+i-module-asm-20261005/build.tsv,81,3161,__set_current_blocked,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3161.o
+i-module-asm-20261005/build.tsv,82,3162,__set_task_blocked,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3162.o
+i-module-asm-20261005/build.tsv,83,13051,__set_task_comm,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13051.o
+i-module-asm-20261005/build.tsv,84,3179,__sigqueue_free,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3179.o
+i-module-asm-20261005/build.tsv,85,6733,__smp_call_single_queue,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6733.o
+i-module-asm-20261005/build.tsv,86,12392,__split_vma,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12392.o
+i-module-asm-20261005/build.tsv,87,13187,__start_dirop,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13187.o
+i-module-asm-20261005/build.tsv,88,2018,__sysvec_apic_timer_interrupt,extract,unavailable_native_import,,
+i-module-asm-20261005/build.tsv,89,1906,__sysvec_call_function_single,extract,unavailable_native_import,,
+i-module-asm-20261005/build.tsv,90,3553,__task_pid_nr_ns,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3553.o
+i-module-asm-20261005/build.tsv,91,6453,__timekeeping_advance,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,92,12133,__tlb_gather_mmu,entry,native_argument_count,,
+i-module-asm-20261005/build.tsv,93,12122,__tlb_remove_folio_pages_size,entry,native_argument_count,,
+i-module-asm-20261005/build.tsv,94,13146,__traverse_mounts,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13146.o
+i-module-asm-20261005/build.tsv,95,6303,__try_to_del_timer_sync,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6303.o
+i-module-asm-20261005/build.tsv,96,18137,__uart_start,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18137.o
+i-module-asm-20261005/build.tsv,97,13714,__unlock_mount,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13714.o
+i-module-asm-20261005/build.tsv,98,4627,__update_load_avg_blocked_se,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4627.o
+i-module-asm-20261005/build.tsv,99,4630,__update_load_avg_cfs_rq,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/sched/build_policy.c:0:0: in function __SCT__tp_func_x86_fpu_regs_activated void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,100,4629,__update_load_avg_se,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4629.o
+i-module-asm-20261005/build.tsv,101,13829,__vfs_getxattr,codegen,"error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x56c33d014c00: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,102,11505,__vm_enough_memory,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11505.o
+i-module-asm-20261005/build.tsv,103,12422,__vm_munmap,codegen,"error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5e21f6651400: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,104,12385,__vma_link_file,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12385.o
+i-module-asm-20261005/build.tsv,105,11928,__vma_start_exclude_readers,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11928.o
+i-module-asm-20261005/build.tsv,106,11927,__vma_start_write,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11927.o
+i-module-asm-20261005/build.tsv,107,12281,__vmalloc_node_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,108,12282,__vmalloc_node_range_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,109,12285,__vmap_pages_range_noflush,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12285.o
+i-module-asm-20261005/build.tsv,110,11992,__vmf_anon_prepare,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11992.o
+i-module-asm-20261005/build.tsv,111,4763,__wake_up_bit,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4763.o
+i-module-asm-20261005/build.tsv,112,4765,__wake_up_common,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4765.o
+i-module-asm-20261005/build.tsv,113,4764,__wake_up_common_lock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4764.o
+i-module-asm-20261005/build.tsv,114,1320,__x64_sys_arch_prctl,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/1320.o
+i-module-asm-20261005/build.tsv,115,12082,__x64_sys_brk,codegen,"error: kernel-src/mm/mmap.c:174:7: in function __x64_sys_brk void (ptr, ptr): 0x61eb06b7be10: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/mmap.c:174:7 @[ kernel-src/mm/mmap.c:116:1 @[ kernel-src/mm/mmap.c:116:1 ] ] too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,116,2766,__x64_sys_clone,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2766.o
+i-module-asm-20261005/build.tsv,117,12830,__x64_sys_close,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12830.o
+i-module-asm-20261005/build.tsv,118,13608,__x64_sys_dup2,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13608.o
+i-module-asm-20261005/build.tsv,119,13066,__x64_sys_execve,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13066.o
+i-module-asm-20261005/build.tsv,120,2937,__x64_sys_exit_group,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2937.o
+i-module-asm-20261005/build.tsv,121,13284,__x64_sys_fcntl,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,ebpfos_program,
+i-module-asm-20261005/build.tsv,122,3299,__x64_sys_getppid,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,123,18427,__x64_sys_getrandom,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18427.o
+i-module-asm-20261005/build.tsv,124,1070,__x64_sys_mmap,codegen,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:89:9: in function __x64_sys_mmap void (ptr, ptr): 0x5e550aebdd80: i64 = GlobalAddress<ptr @ksys_mmap_pgoff> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:89:9 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 ] ] too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,125,13737,__x64_sys_mount,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13737.o
+i-module-asm-20261005/build.tsv,126,13023,__x64_sys_newfstatat,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13023.o
+i-module-asm-20261005/build.tsv,127,3312,__x64_sys_newuname,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,ebpfos_program,
+i-module-asm-20261005/build.tsv,128,12827,__x64_sys_openat,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12827.o
+i-module-asm-20261005/build.tsv,129,3333,__x64_sys_prctl,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,ebpfos_program,
+i-module-asm-20261005/build.tsv,130,3322,__x64_sys_prlimit64,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,ebpfos_program,
+i-module-asm-20261005/build.tsv,131,3901,__x64_sys_rseq,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3901.o
+i-module-asm-20261005/build.tsv,132,3267,__x64_sys_rt_sigaction,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,ebpfos_program,
+i-module-asm-20261005/build.tsv,133,758,__x64_sys_rt_sigreturn,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,134,12887,__x64_sys_sendfile64,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12887.o
+i-module-asm-20261005/build.tsv,135,13262,__x64_sys_symlink,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13262.o
+i-module-asm-20261005/build.tsv,136,2950,__x64_sys_wait4,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,ebpfos_program,
+i-module-asm-20261005/build.tsv,137,11956,__zap_vma_range,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11956.o
+i-module-asm-20261005/build.tsv,138,12442,__zone_watermark_ok,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12442.o
+i-module-asm-20261005/build.tsv,139,18405,_get_random_bytes,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18405.o
+i-module-asm-20261005/build.tsv,140,12115,_install_special_mapping,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12115.o
+i-module-asm-20261005/build.tsv,141,5058,_raw_read_lock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5058.o
+i-module-asm-20261005/build.tsv,142,5053,_raw_read_unlock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5053.o
+i-module-asm-20261005/build.tsv,143,5049,_raw_spin_lock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5049.o
+i-module-asm-20261005/build.tsv,144,5047,_raw_spin_lock_irq,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,145,5046,_raw_spin_lock_irqsave,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,146,5045,_raw_spin_trylock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5045.o
+i-module-asm-20261005/build.tsv,147,5043,_raw_spin_unlock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5043.o
+i-module-asm-20261005/build.tsv,148,5041,_raw_spin_unlock_irq,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,149,5040,_raw_spin_unlock_irqrestore,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,150,5037,_raw_write_lock_irq,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,151,5031,_raw_write_unlock_irq,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,152,4687,account_process_tick,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4687.o
+i-module-asm-20261005/build.tsv,153,4683,account_system_time,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4683.o
+i-module-asm-20261005/build.tsv,154,13040,acct_arg_size,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13040.o
+i-module-asm-20261005/build.tsv,155,4311,activate_task,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4311.o
+i-module-asm-20261005/build.tsv,156,18416,add_device_randomness,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18416.o
+i-module-asm-20261005/build.tsv,157,18411,add_interrupt_randomness,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18411.o
+i-module-asm-20261005/build.tsv,158,4828,add_wait_queue,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4828.o
+i-module-asm-20261005/build.tsv,159,13059,alloc_bprm,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13059.o
+i-module-asm-20261005/build.tsv,160,12906,alloc_empty_file,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12906.o
+i-module-asm-20261005/build.tsv,161,13565,alloc_fd,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13565.o
+i-module-asm-20261005/build.tsv,162,12905,alloc_file,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12905.o
+i-module-asm-20261005/build.tsv,163,12911,alloc_file_clone,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12911.o
+i-module-asm-20261005/build.tsv,164,12904,alloc_file_pseudo,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12904.o
+i-module-asm-20261005/build.tsv,165,12643,alloc_from_pcs,entry,native_argument_count,,
+i-module-asm-20261005/build.tsv,166,14291,alloc_fs_context,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14291.o
+i-module-asm-20261005/build.tsv,167,13455,alloc_inode,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13455.o
+i-module-asm-20261005/build.tsv,168,12152,alloc_new_pud,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12152.o
+i-module-asm-20261005/build.tsv,169,3564,alloc_pid,lower,opt: /workspaces/repository/.build/i-module-asm/unified/units/units/3564.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),,
+i-module-asm-20261005/build.tsv,170,13087,alloc_pipe_info,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13087.o
+i-module-asm-20261005/build.tsv,171,13628,alloc_vfsmnt,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13628.o
+i-module-asm-20261005/build.tsv,172,12311,alloc_vmap_area,codegen,"error: kernel-src/include/trace/events/vmalloc.h:23:1: in function alloc_vmap_area void (ptr): 0x5c08a8e9ed40: i64 = GlobalAddress<ptr @__do_trace_alloc_vmap_area> 0, kernel-src/include/trace/events/vmalloc.h:23:1 @[ kernel-src/mm/vmalloc.c:2085:2 ] too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,173,13100,anon_pipe_buf_release,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13100.o
+i-module-asm-20261005/build.tsv,174,13099,anon_pipe_put_page,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13099.o
+i-module-asm-20261005/build.tsv,175,13091,anon_pipe_read,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/cpu/proc.c:0:0: in function __SCT__tp_func_oom_score_adj_update void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,176,13092,anon_pipe_write,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_sb_clear_inode_writeback void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,177,12224,anon_vma_clone,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12224.o
+i-module-asm-20261005/build.tsv,178,12225,anon_vma_fork,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12225.o
+i-module-asm-20261005/build.tsv,179,11841,anon_vma_interval_tree_insert,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11841.o
+i-module-asm-20261005/build.tsv,180,11843,anon_vma_interval_tree_remove,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11843.o
+i-module-asm-20261005/build.tsv,181,2140,apic_ack_edge,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2140.o
+i-module-asm-20261005/build.tsv,182,2148,apic_ack_irq,extract,unavailable_native_import,,
+i-module-asm-20261005/build.tsv,183,1317,arch_align_stack,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/1317.o
+i-module-asm-20261005/build.tsv,184,4558,arch_cpu_idle_exit,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4558.o
+i-module-asm-20261005/build.tsv,185,754,arch_do_signal_or_restart,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/754.o
+i-module-asm-20261005/build.tsv,186,1072,arch_get_unmapped_area_topdown,codegen,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:239:9: in function arch_get_unmapped_area_topdown void (ptr): 0x5927a1d0b5c0: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:239:9 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,187,2471,arch_pick_mmap_layout,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2471.o
+i-module-asm-20261005/build.tsv,188,1654,arch_scale_freq_tick,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/1654.o
+i-module-asm-20261005/build.tsv,189,1299,arch_setup_new_exec,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/1299.o
+i-module-asm-20261005/build.tsv,190,2298,arch_uprobe_clear_state,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2298.o
+i-module-asm-20261005/build.tsv,191,13443,atime_needs_update,codegen,"error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",ebpfos_program,
+i-module-asm-20261005/build.tsv,192,4492,attach_entity_load_avg,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/sched/fair.c:0:0: in function __SCT__tp_func_writeback_wake_background void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,193,13719,attach_recursive_mnt,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13719.o
+i-module-asm-20261005/build.tsv,194,4806,autoremove_wake_function,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4806.o
+i-module-asm-20261005/build.tsv,195,4450,avg_vruntime,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4450.o
+i-module-asm-20261005/build.tsv,196,13046,begin_new_exec,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13046.o
+i-module-asm-20261005/build.tsv,197,15445,blake2s_compress,extract,unavailable_native_import,,
+i-module-asm-20261005/build.tsv,198,15444,blake2s_update,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/15444.o
+i-module-asm-20261005/build.tsv,199,13063,bprm_execve,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,200,13061,bprm_stack_limits,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13061.o
+i-module-asm-20261005/build.tsv,201,4885,calc_global_load,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4885.o
+i-module-asm-20261005/build.tsv,202,4886,calc_global_load_tick,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4886.o
+i-module-asm-20261005/build.tsv,203,6311,calc_wheel_index,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6311.o
+i-module-asm-20261005/build.tsv,204,3198,calculate_sigpending,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3198.o
+i-module-asm-20261005/build.tsv,205,4385,call_function_single_prep_ipi,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4385.o
+i-module-asm-20261005/build.tsv,206,14572,call_proc_get_link,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14572.o
+i-module-asm-20261005/build.tsv,207,5819,call_rcu,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,208,6338,call_timer_fn,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6338.o
+i-module-asm-20261005/build.tsv,209,12378,can_vma_merge_left,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12378.o
+i-module-asm-20261005/build.tsv,210,12379,can_vma_merge_right,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12379.o
+i-module-asm-20261005/build.tsv,211,15079,cap_bprm_creds_from_file,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/15079.o
+i-module-asm-20261005/build.tsv,212,15067,cap_capable,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/15067.o
+i-module-asm-20261005/build.tsv,213,15089,cap_mmap_addr,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/15089.o
+i-module-asm-20261005/build.tsv,214,15087,cap_task_prctl,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/15087.o
+i-module-asm-20261005/build.tsv,215,15451,chacha_block_generic,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/15451.o
+i-module-asm-20261005/build.tsv,216,15450,chacha_permute,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/15450.o
+i-module-asm-20261005/build.tsv,217,12138,change_protection,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12138.o
+i-module-asm-20261005/build.tsv,218,12083,check_brk_limits,codegen,"error: kernel-src/include/linux/mm.h:4153:9: in function check_brk_limits void (i64, i64, ptr): 0x5bff3e340ba0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/mm/mmap.c:107:16 ] too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,219,11884,check_vma_flags,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11884.o
+i-module-asm-20261005/build.tsv,220,2947,child_wait_callback,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2947.o
+i-module-asm-20261005/build.tsv,221,4501,choose_idle_cpu,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4501.o
+i-module-asm-20261005/build.tsv,222,2508,choose_new_asid,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2508.o
+i-module-asm-20261005/build.tsv,223,12998,chrdev_open,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12998.o
+i-module-asm-20261005/build.tsv,224,13470,clear_inode,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13470.o
+i-module-asm-20261005/build.tsv,225,6580,clockevents_program_event,codegen,error: couldn't allocate input reg for constraint '{cx}' at line 1746616,ebpfos_program,
+i-module-asm-20261005/build.tsv,226,3993,commit_creds,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3993.o
+i-module-asm-20261005/build.tsv,227,12381,commit_merge,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12381.o
+i-module-asm-20261005/build.tsv,228,13132,complete_walk,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13132.o
+i-module-asm-20261005/build.tsv,229,3997,copy_creds,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3997.o
+i-module-asm-20261005/build.tsv,230,2747,copy_files,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2747.o
+i-module-asm-20261005/build.tsv,231,1376,copy_fpstate_to_sigframe,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/signal.c:0:0: in function __SCT__tp_func_sched_process_free void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,232,11049,copy_from_kernel_nofault,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11049.o
+i-module-asm-20261005/build.tsv,233,2542,copy_from_kernel_nofault_allowed,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2542.o
+i-module-asm-20261005/build.tsv,234,2748,copy_fs,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2748.o
+i-module-asm-20261005/build.tsv,235,14231,copy_fs_struct,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14231.o
+i-module-asm-20261005/build.tsv,236,2751,copy_mm,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2751.o
+i-module-asm-20261005/build.tsv,237,3904,copy_namespaces,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3904.o
+i-module-asm-20261005/build.tsv,238,2754,copy_oom_score_adj,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2754.o
+i-module-asm-20261005/build.tsv,239,12020,copy_page_range,extract,unavailable_native_import,,
+i-module-asm-20261005/build.tsv,240,2745,copy_process,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2745.o
+i-module-asm-20261005/build.tsv,241,2749,copy_sighand,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2749.o
+i-module-asm-20261005/build.tsv,242,2750,copy_signal,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2750.o
+i-module-asm-20261005/build.tsv,243,13044,copy_string_kernel,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13044.o
+i-module-asm-20261005/build.tsv,244,13069,copy_strings,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13069.o
+i-module-asm-20261005/build.tsv,245,1294,copy_thread,codegen,"error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537",ebpfos_program,
+i-module-asm-20261005/build.tsv,246,13068,count,entry,native_argument_count,,
+i-module-asm-20261005/build.tsv,247,13707,count_mounts,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13707.o
+i-module-asm-20261005/build.tsv,248,13021,cp_new_stat,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,ebpfos_program,
+i-module-asm-20261005/build.tsv,249,4503,cpu_util,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,250,4538,cputime_adjust,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4538.o
+i-module-asm-20261005/build.tsv,251,14450,create_elf_tables,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,ebpfos_program,
+i-module-asm-20261005/build.tsv,252,12426,create_init_stack_vma,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12426.o
+i-module-asm-20261005/build.tsv,253,13089,create_pipe_files,codegen,"error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",ebpfos_program,
+i-module-asm-20261005/build.tsv,254,18404,crng_make_state,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,255,734,current_save_fsgs,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,256,13446,current_time,entry,LLVM ERROR: publish_entry_context_result_abi,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,257,13398,d_add,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13398.o
+i-module-asm-20261005/build.tsv,258,13393,d_alloc,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13393.o
+i-module-asm-20261005/build.tsv,259,13389,d_alloc_parallel,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,ebpfos_program,
+i-module-asm-20261005/build.tsv,260,13371,d_find_any_alias,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13371.o
+i-module-asm-20261005/build.tsv,261,13356,d_flags_for_inode,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13356.o
+i-module-asm-20261005/build.tsv,262,13354,d_instantiate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13354.o
+i-module-asm-20261005/build.tsv,263,13382,d_invalidate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13382.o
+i-module-asm-20261005/build.tsv,264,13380,d_lookup,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13380.o
+i-module-asm-20261005/build.tsv,265,13350,d_lru_add,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13350.o
+i-module-asm-20261005/build.tsv,266,13328,d_lru_del,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13328.o
+i-module-asm-20261005/build.tsv,267,13378,d_make_persistent,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13378.o
+i-module-asm-20261005/build.tsv,268,13343,d_op_flags,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13343.o
+i-module-asm-20261005/build.tsv,269,14220,d_path,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,270,13364,d_same_name,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13364.o
+i-module-asm-20261005/build.tsv,271,13407,d_set_mounted,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13407.o
+i-module-asm-20261005/build.tsv,272,13358,d_splice_alias_ops,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13358.o
+i-module-asm-20261005/build.tsv,273,13339,d_walk,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_oom_score_adj_update void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,274,12957,deactivate_super,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12957.o
+i-module-asm-20261005/build.tsv,275,2088,default_send_IPI_single_phys,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,276,10758,delayed_uprobe_remove,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10758.o
+i-module-asm-20261005/build.tsv,277,13326,dentry_free,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13326.o
+i-module-asm-20261005/build.tsv,278,13464,dentry_needs_remove_privs,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13464.o
+i-module-asm-20261005/build.tsv,279,13330,dentry_unlink_inode,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13330.o
+i-module-asm-20261005/build.tsv,280,4498,dequeue_entities,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4498.o
+i-module-asm-20261005/build.tsv,281,3194,dequeue_signal,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3194.o
+i-module-asm-20261005/build.tsv,282,4460,dequeue_task_fair,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4460.o
+i-module-asm-20261005/build.tsv,283,13472,destroy_inode,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13472.o
+i-module-asm-20261005/build.tsv,284,6305,detach_if_pending,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6305.o
+i-module-asm-20261005/build.tsv,285,10441,detach_task_ctx_data,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10441.o
+i-module-asm-20261005/build.tsv,286,19135,devtmpfs_get_tree,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/19135.o
+i-module-asm-20261005/build.tsv,287,19139,devtmpfs_init_fs_context,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/19139.o
+i-module-asm-20261005/build.tsv,288,14164,direct_file_splice_eof,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14164.o
+i-module-asm-20261005/build.tsv,289,14170,direct_splice_actor,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14170.o
+i-module-asm-20261005/build.tsv,290,17825,disassociate_ctty,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/17825.o
+i-module-asm-20261005/build.tsv,291,4695,dl_server_start,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4695.o
+i-module-asm-20261005/build.tsv,292,4693,dl_server_update_idle,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4693.o
+i-module-asm-20261005/build.tsv,293,13717,do_add_mount,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13717.o
+i-module-asm-20261005/build.tsv,294,748,do_arch_prctl_64,extract,unavailable_native_import,,
+i-module-asm-20261005/build.tsv,295,12417,do_brk_flags,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12417.o
+i-module-asm-20261005/build.tsv,296,13595,do_close_on_exec,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13595.o
+i-module-asm-20261005/build.tsv,297,4096,do_dec_rlimit_put_ucounts,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4096.o
+i-module-asm-20261005/build.tsv,298,12780,do_dentry_open,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_exit_mmap void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,299,13604,do_dup2,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13604.o
+i-module-asm-20261005/build.tsv,300,13067,do_execveat_common,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13067.o
+i-module-asm-20261005/build.tsv,301,2919,do_exit,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,302,13243,do_file_open,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13243.o
+i-module-asm-20261005/build.tsv,303,13170,do_getname,entry,native_argument_count,,
+i-module-asm-20261005/build.tsv,304,2936,do_group_exit,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2936.o
+i-module-asm-20261005/build.tsv,305,4554,do_idle,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,306,13726,do_lock_mount,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13726.o
+i-module-asm-20261005/build.tsv,307,12087,do_mmap,codegen,"error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x63ac53ef41f0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,308,13735,do_mount,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13735.o
+i-module-asm-20261005/build.tsv,309,12145,do_mprotect_pkey,codegen,"error: kernel-src/mm/mprotect.c:967:11: in function do_mprotect_pkey void (i64, i64, i64, i32, ptr): 0x65451cec9970: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/mm/mprotect.c:967:11 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,310,13729,do_new_mount,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_mem_disconnect void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,311,3223,do_notify_parent,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3223.o
+i-module-asm-20261005/build.tsv,312,13042,do_open_execat,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13042.o
+i-module-asm-20261005/build.tsv,313,17681,do_output_char,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/17681.o
+i-module-asm-20261005/build.tsv,314,13105,do_pipe2,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,ebpfos_program,
+i-module-asm-20261005/build.tsv,315,3320,do_prlimit,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3320.o
+i-module-asm-20261005/build.tsv,316,13026,do_readlinkat,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13026.o
+i-module-asm-20261005/build.tsv,317,12886,do_sendfile,codegen,"error: kernel-src/fs/splice.c:1228:9: in function do_sendfile void (ptr): 0x5e9498f8a750: i64 = GlobalAddress<ptr @do_splice_direct_actor> 0, kernel-src/fs/splice.c:1228:9 @[ kernel-src/fs/read_write.c:1372:12 ] too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,318,3260,do_sigaction,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3260.o
+i-module-asm-20261005/build.tsv,319,3262,do_sigaltstack,entry,native_argument_count,,
+i-module-asm-20261005/build.tsv,320,2994,do_softirq,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2158883489,ebpfos_program,
+i-module-asm-20261005/build.tsv,321,14163,do_splice_direct_actor,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14163.o
+i-module-asm-20261005/build.tsv,322,14158,do_splice_read,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14158.o
+i-module-asm-20261005/build.tsv,323,12824,do_sys_open,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12824.o
+i-module-asm-20261005/build.tsv,324,12825,do_sys_openat2,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12825.o
+i-module-asm-20261005/build.tsv,325,4416,do_task_dead,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4416.o
+i-module-asm-20261005/build.tsv,326,12773,do_truncate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12773.o
+i-module-asm-20261005/build.tsv,327,12388,do_vmi_align_munmap,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12388.o
+i-module-asm-20261005/build.tsv,328,12393,do_vmi_munmap,codegen,"error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x5adc41f6b870: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,329,2945,do_wait,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2945.o
+i-module-asm-20261005/build.tsv,330,5015,down_read,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5015.o
+i-module-asm-20261005/build.tsv,331,5012,down_read_killable,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5012.o
+i-module-asm-20261005/build.tsv,332,5011,down_read_trylock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5011.o
+i-module-asm-20261005/build.tsv,333,5010,down_write,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5010.o
+i-module-asm-20261005/build.tsv,334,5005,down_write_killable,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5005.o
+i-module-asm-20261005/build.tsv,335,5003,downgrade_write,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5003.o
+i-module-asm-20261005/build.tsv,336,13347,dput,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13347.o
+i-module-asm-20261005/build.tsv,337,13403,dput_to_list,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,ebpfos_program,
+i-module-asm-20261005/build.tsv,338,13588,dup_fd,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13588.o
+i-module-asm-20261005/build.tsv,339,2726,dup_mm_exe_file,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2726.o
+i-module-asm-20261005/build.tsv,340,12118,dup_mmap,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12118.o
+i-module-asm-20261005/build.tsv,341,2746,dup_task_struct,codegen,error: couldn't allocate output register for constraint '{cx}' at line 2149273749,ebpfos_program,
+i-module-asm-20261005/build.tsv,342,4378,dup_user_cpus_ptr,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4378.o
+i-module-asm-20261005/build.tsv,343,14448,elf_load,codegen,"error: kernel-src/mm/util.c:617:9: in function elf_load void (ptr): 0x5c521b618b70: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/util.c:617:9 @[ kernel-src/fs/binfmt_elf.c:396:14 @[ kernel-src/fs/binfmt_elf.c:423:14 ] ] too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,344,13222,end_creating_path,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13222.o
+i-module-asm-20261005/build.tsv,345,13165,end_dirop,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13165.o
+i-module-asm-20261005/build.tsv,346,4459,enqueue_task_fair,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4459.o
+i-module-asm-20261005/build.tsv,347,6312,enqueue_timer,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6312.o
+i-module-asm-20261005/build.tsv,348,4487,entity_lag,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,349,13469,evict,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13469.o
+i-module-asm-20261005/build.tsv,350,12986,exact_lock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12986.o
+i-module-asm-20261005/build.tsv,351,12985,exact_match,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12985.o
+i-module-asm-20261005/build.tsv,352,13048,exec_mmap,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,353,3912,exec_task_namespaces,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3912.o
+i-module-asm-20261005/build.tsv,354,13591,exit_files,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13591.o
+i-module-asm-20261005/build.tsv,355,14236,exit_fs,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14236.o
+i-module-asm-20261005/build.tsv,356,12104,exit_mmap,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12104.o
+i-module-asm-20261005/build.tsv,357,6658,exit_robust_list,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6658.o
+i-module-asm-20261005/build.tsv,358,3236,exit_signals,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3236.o
+i-module-asm-20261005/build.tsv,359,5737,exit_tasks_rcu_finish,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5737.o
+i-module-asm-20261005/build.tsv,360,5736,exit_tasks_rcu_start,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5736.o
+i-module-asm-20261005/build.tsv,361,12420,expand_downwards,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12420.o
+i-module-asm-20261005/build.tsv,362,13570,expand_files,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13570.o
+i-module-asm-20261005/build.tsv,363,13611,f_dupfd,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13611.o
+i-module-asm-20261005/build.tsv,364,18412,fast_mix,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18412.o
+i-module-asm-20261005/build.tsv,365,2423,fault_in_kernel_space,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2423.o
+i-module-asm-20261005/build.tsv,366,13626,fc_mount,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13626.o
+i-module-asm-20261005/build.tsv,367,13566,fd_install,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13566.o
+i-module-asm-20261005/build.tsv,368,13583,fdget,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13583.o
+i-module-asm-20261005/build.tsv,369,13599,fdget_pos,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13599.o
+i-module-asm-20261005/build.tsv,370,13597,fdget_raw,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13597.o
+i-module-asm-20261005/build.tsv,371,13594,file_close_fd,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13594.o
+i-module-asm-20261005/build.tsv,372,13585,file_close_fd_locked,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13585.o
+i-module-asm-20261005/build.tsv,373,13281,file_f_owner_release,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13281.o
+i-module-asm-20261005/build.tsv,374,12902,file_init_path,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12902.o
+i-module-asm-20261005/build.tsv,375,17603,file_tty_write,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,376,10876,filemap_get_entry,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,377,10900,filemap_map_pages,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10900.o
+i-module-asm-20261005/build.tsv,378,13193,filename_create,codegen,"error: kernel-src/fs/namei.c:2898:9: in function filename_create void (i32, ptr, ptr, i32, ptr): 0x5841b1b32280: i64 = GlobalAddress<ptr @__filename_parentat> 0, kernel-src/fs/namei.c:2898:9 @[ kernel-src/fs/namei.c:4935:10 ] too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,379,13158,filename_lookup,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13158.o
+i-module-asm-20261005/build.tsv,380,13260,filename_symlinkat,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13260.o
+i-module-asm-20261005/build.tsv,381,12788,filp_flush,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12788.o
+i-module-asm-20261005/build.tsv,382,13043,finalize_exec,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13043.o
+i-module-asm-20261005/build.tsv,383,12096,find_extend_vma_locked,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12096.o
+i-module-asm-20261005/build.tsv,384,13614,find_filesystem,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,385,12408,find_mergeable_anon_vma,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12408.o
+i-module-asm-20261005/build.tsv,386,13383,find_submount,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13383.o
+i-module-asm-20261005/build.tsv,387,3572,find_task_by_pid_ns,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3572.o
+i-module-asm-20261005/build.tsv,388,12321,find_vmap_area,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12321.o
+i-module-asm-20261005/build.tsv,389,13349,finish_dput,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,ebpfos_program,
+i-module-asm-20261005/build.tsv,390,11996,finish_fault,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11996.o
+i-module-asm-20261005/build.tsv,391,5718,finish_rcuwait,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5718.o
+i-module-asm-20261005/build.tsv,392,4812,finish_swait,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4812.o
+i-module-asm-20261005/build.tsv,393,4337,finish_task_switch,entry,native_return_type,,
+i-module-asm-20261005/build.tsv,394,4797,finish_wait,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4797.o
+i-module-asm-20261005/build.tsv,395,3193,flush_sigqueue,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3193.o
+i-module-asm-20261005/build.tsv,396,3173,flush_sigqueue_mask,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,397,6751,flush_smp_call_function_queue,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,398,1295,flush_thread,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/1295.o
+i-module-asm-20261005/build.tsv,399,12233,flush_tlb_batched_pending,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12233.o
+i-module-asm-20261005/build.tsv,400,2520,flush_tlb_func,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2520.o
+i-module-asm-20261005/build.tsv,401,2523,flush_tlb_mm_range,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,402,2522,flush_tlb_one_user,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2522.o
+i-module-asm-20261005/build.tsv,403,11176,folio_activate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11176.o
+i-module-asm-20261005/build.tsv,404,12244,folio_add_file_rmap_ptes,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12244.o
+i-module-asm-20261005/build.tsv,405,11195,folio_add_lru_vma,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11195.o
+i-module-asm-20261005/build.tsv,406,12243,folio_add_new_anon_rmap,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12243.o
+i-module-asm-20261005/build.tsv,407,11179,folio_batch_move_lru,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11179.o
+i-module-asm-20261005/build.tsv,408,11175,folio_mark_accessed,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11175.o
+i-module-asm-20261005/build.tsv,409,12247,folio_remove_rmap_ptes,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12247.o
+i-module-asm-20261005/build.tsv,410,11173,folios_put_refs,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11173.o
+i-module-asm-20261005/build.tsv,411,1364,fpregs_mark_activate,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_x86_fpu_before_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,412,1355,fpstate_reset,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/1355.o
+i-module-asm-20261005/build.tsv,413,1363,fpu__clear_user_states,codegen,error: couldn't allocate input reg for constraint '{ax}' at line 2158939125,ebpfos_program,
+i-module-asm-20261005/build.tsv,414,1360,fpu__drop,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_x86_fpu_copy_dst void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,415,1378,fpu__restore_sig,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5861942,ebpfos_program,
+i-module-asm-20261005/build.tsv,416,1356,fpu_clone,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_sched_util_est_cfs_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,417,1365,fpu_flush_thread,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/1365.o
+i-module-asm-20261005/build.tsv,418,12890,fput,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12890.o
+i-module-asm-20261005/build.tsv,419,12913,fput_close,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12913.o
+i-module-asm-20261005/build.tsv,420,12912,fput_close_sync,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12912.o
+i-module-asm-20261005/build.tsv,421,13064,free_bprm,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13064.o
+i-module-asm-20261005/build.tsv,422,12473,free_frozen_page_commit,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12473.o
+i-module-asm-20261005/build.tsv,423,14232,free_fs_struct,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14232.o
+i-module-asm-20261005/build.tsv,424,13505,free_inode_nonrcu,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13505.o
+i-module-asm-20261005/build.tsv,425,12478,free_pages,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12478.o
+i-module-asm-20261005/build.tsv,426,11709,free_percpu,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11709.o
+i-module-asm-20261005/build.tsv,427,12017,free_pgd_range,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12017.o
+i-module-asm-20261005/build.tsv,428,12018,free_pgtables,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12018.o
+i-module-asm-20261005/build.tsv,429,3561,free_pid,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3561.o
+i-module-asm-20261005/build.tsv,430,13088,free_pipe_info,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13088.o
+i-module-asm-20261005/build.tsv,431,12637,free_slab,entry,native_parameter_type,,
+i-module-asm-20261005/build.tsv,432,12471,free_tail_page_prepare,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12471.o
+i-module-asm-20261005/build.tsv,433,12636,free_to_partial_list,entry,native_argument_count,,
+i-module-asm-20261005/build.tsv,434,12635,free_to_pcs,entry,native_argument_count,,
+i-module-asm-20261005/build.tsv,435,3141,free_uid,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3141.o
+i-module-asm-20261005/build.tsv,436,12511,free_unref_folios,codegen,"error: kernel-src/mm/page_alloc.c:3067:8: in function free_unref_folios void (ptr, ptr): 0x5ff62952ce60: i64 = GlobalAddress<ptr @free_frozen_page_commit> 0, kernel-src/mm/page_alloc.c:3067:8 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,437,12300,free_vmap_area_rb_augment_cb_rotate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12300.o
+i-module-asm-20261005/build.tsv,438,6657,futex_cleanup,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6657.o
+i-module-asm-20261005/build.tsv,439,6656,futex_cleanup_begin,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6656.o
+i-module-asm-20261005/build.tsv,440,6655,futex_exec_release,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6655.o
+i-module-asm-20261005/build.tsv,441,6661,futex_exit_release,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6661.o
+i-module-asm-20261005/build.tsv,442,6663,futex_hash_free,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6663.o
+i-module-asm-20261005/build.tsv,443,13000,generic_fillattr,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13000.o
+i-module-asm-20261005/build.tsv,444,13119,generic_permission,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13119.o
+i-module-asm-20261005/build.tsv,445,13444,generic_update_time,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13444.o
+i-module-asm-20261005/build.tsv,446,13038,get_arg_page,codegen,"error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x643880be8f10: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,447,12435,get_free_pages_noprof,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12435.o
+i-module-asm-20261005/build.tsv,448,13615,get_fs_type,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13615.o
+i-module-asm-20261005/build.tsv,449,2727,get_mm_exe_file,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2727.o
+i-module-asm-20261005/build.tsv,450,13715,get_mountpoint,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13715.o
+i-module-asm-20261005/build.tsv,451,13504,get_next_ino,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13504.o
+i-module-asm-20261005/build.tsv,452,12151,get_old_pud,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12151.o
+i-module-asm-20261005/build.tsv,453,12437,get_page_from_freelist,codegen,"error: kernel-src/mm/page_alloc.c:3691:6: in function get_page_from_freelist void (i32, i32, i32, ptr, ptr): 0x61e4291ab690: i64 = GlobalAddress<ptr @__zone_watermark_ok> 0, kernel-src/mm/page_alloc.c:3691:6 @[ kernel-src/mm/page_alloc.c:3885:7 ] too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,454,3548,get_pid_task,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3548.o
+i-module-asm-20261005/build.tsv,455,18428,get_random_bytes_user,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18428.o
+i-module-asm-20261005/build.tsv,456,18409,get_random_u16,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,457,18408,get_random_u32,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,458,18407,get_random_u64,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,459,752,get_sigframe,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,460,3229,get_signal,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3229.o
+i-module-asm-20261005/build.tsv,461,2737,get_task_exe_file,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2737.o
+i-module-asm-20261005/build.tsv,462,3547,get_task_pid,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3547.o
+i-module-asm-20261005/build.tsv,463,11899,get_user_pages_remote,codegen,"error: kernel-src/mm/gup.c:1692:9: in function get_user_pages_remote void (ptr): 0x5d44912c0f30: i64 = GlobalAddress<ptr @__get_user_pages> 0, kernel-src/mm/gup.c:1692:9 @[ kernel-src/mm/gup.c:2614:9 ] too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,464,15078,get_vfs_caps_from_disk,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/15078.o
+i-module-asm-20261005/build.tsv,465,13718,graft_tree,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13718.o
+i-module-asm-20261005/build.tsv,466,11885,gup_vma_lookup,codegen,"error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x6156510c2cd0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,467,13140,handle_dots,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,468,5482,handle_edge_irq,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5482.o
+i-module-asm-20261005/build.tsv,469,5363,handle_irq_event,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5363.o
+i-module-asm-20261005/build.tsv,470,5362,handle_irq_event_percpu,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5362.o
+i-module-asm-20261005/build.tsv,471,11991,handle_mm_fault,extract,unavailable_native_import,,
+i-module-asm-20261005/build.tsv,472,2996,handle_softirqs,extract,unavailable_native_import,,
+i-module-asm-20261005/build.tsv,473,14542,has_pid_permissions,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14542.o
+i-module-asm-20261005/build.tsv,474,6343,hrtimer_active,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6343.o
+i-module-asm-20261005/build.tsv,475,6357,hrtimer_reprogram,entry,native_argument_count,,
+i-module-asm-20261005/build.tsv,476,6374,hrtimer_run_queues,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6374.o
+i-module-asm-20261005/build.tsv,477,6365,hrtimer_setup,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6365.o
+i-module-asm-20261005/build.tsv,478,6351,hrtimer_start_range_ns,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6351.o
+i-module-asm-20261005/build.tsv,479,6342,hrtimer_try_to_cancel,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6342.o
+i-module-asm-20261005/build.tsv,480,6347,hrtimer_update_next_event,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6347.o
+i-module-asm-20261005/build.tsv,481,13500,igrab,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13500.o
+i-module-asm-20261005/build.tsv,482,4106,in_group_p,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4106.o
+i-module-asm-20261005/build.tsv,483,4097,inc_rlimit_get_ucounts,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4097.o
+i-module-asm-20261005/build.tsv,484,4707,init_dl_entity,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4707.o
+i-module-asm-20261005/build.tsv,485,12903,init_file,entry,native_return_type,,
+i-module-asm-20261005/build.tsv,486,14501,init_once.15496,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,487,13456,inode_init_always_gfp,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13456.o
+i-module-asm-20261005/build.tsv,488,13486,inode_init_owner,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13486.o
+i-module-asm-20261005/build.tsv,489,14121,inode_io_list_del,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14121.o
+i-module-asm-20261005/build.tsv,490,13485,inode_just_drop,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13485.o
+i-module-asm-20261005/build.tsv,491,13535,inode_newsize_ok,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13535.o
+i-module-asm-20261005/build.tsv,492,13117,inode_permission,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13117.o
+i-module-asm-20261005/build.tsv,493,13447,inode_set_ctime_current,entry,LLVM ERROR: publish_entry_context_result_abi,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,494,13449,inode_set_ctime_to_ts,entry,LLVM ERROR: publish_entry_context_result_abi,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,495,13445,inode_update_time,codegen,"error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",ebpfos_program,
+i-module-asm-20261005/build.tsv,496,14096,inode_wait_for_writeback,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14096.o
+i-module-asm-20261005/build.tsv,497,12423,insert_vm_struct,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12423.o
+i-module-asm-20261005/build.tsv,498,12304,insert_vmap_area,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12304.o
+i-module-asm-20261005/build.tsv,499,12317,insert_vmap_area_augment,entry,native_argument_count,,
+i-module-asm-20261005/build.tsv,500,6313,internal_add_timer,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6313.o
+i-module-asm-20261005/build.tsv,501,5821,invoke_rcu_core,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,502,18296,io_serial_in,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18296.o
+i-module-asm-20261005/build.tsv,503,18303,io_serial_out,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18303.o
+i-module-asm-20261005/build.tsv,504,13467,iput,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13467.o
+i-module-asm-20261005/build.tsv,505,5481,irq_can_handle_pm,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5481.o
+i-module-asm-20261005/build.tsv,506,5479,irq_chip_ack_parent,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5479.o
+i-module-asm-20261005/build.tsv,507,3005,irq_enter_rcu,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3005.o
+i-module-asm-20261005/build.tsv,508,3007,irq_exit_rcu,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,509,1348,irq_fpu_usable,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/1348.o
+i-module-asm-20261005/build.tsv,510,12386,is_mergeable_anon_vma,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12386.o
+i-module-asm-20261005/build.tsv,511,11890,is_valid_gup_args,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11890.o
+i-module-asm-20261005/build.tsv,512,14166,iter_file_splice_write,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/cpu/proc.c:0:0: in function __SCT__tp_func_x86_fpu_before_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,513,2759,kernel_clone,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2759.o
+i-module-asm-20261005/build.tsv,514,1346,kernel_fpu_begin_mask,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,515,1345,kernel_fpu_end,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/1345.o
+i-module-asm-20261005/build.tsv,516,12460,kernel_init_pages,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12460.o
+i-module-asm-20261005/build.tsv,517,12851,kernel_read,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12851.o
+i-module-asm-20261005/build.tsv,518,2948,kernel_wait4,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2948.o
+i-module-asm-20261005/build.tsv,519,14849,kernfs_active,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14849.o
+i-module-asm-20261005/build.tsv,520,14867,kernfs_dop_revalidate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14867.o
+i-module-asm-20261005/build.tsv,521,14817,kernfs_iop_permission,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14817.o
+i-module-asm-20261005/build.tsv,522,14815,kernfs_refresh_inode,codegen,"error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",ebpfos_program,
+i-module-asm-20261005/build.tsv,523,12631,kfree,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12631.o
+i-module-asm-20261005/build.tsv,524,13936,kfree_link,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13936.o
+i-module-asm-20261005/build.tsv,525,4347,kick_process,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4347.o
+i-module-asm-20261005/build.tsv,526,13271,kill_fasync,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13271.o
+i-module-asm-20261005/build.tsv,527,2923,kill_orphaned_pgrp,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2923.o
+i-module-asm-20261005/build.tsv,528,12685,kmem_cache_alloc_from_sheaf_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,529,12659,kmem_cache_alloc_lru_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,530,12658,kmem_cache_alloc_node_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,531,12656,kmem_cache_alloc_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,532,12653,kmem_cache_free,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12653.o
+i-module-asm-20261005/build.tsv,533,12651,kmem_cache_free_bulk,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12651.o
+i-module-asm-20261005/build.tsv,534,12678,kmem_cache_prefill_sheaf,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12678.o
+i-module-asm-20261005/build.tsv,535,12682,kmem_cache_return_sheaf,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12682.o
+i-module-asm-20261005/build.tsv,536,18861,kobj_lookup,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18861.o
+i-module-asm-20261005/build.tsv,537,3003,ksoftirqd_should_run,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3003.o
+i-module-asm-20261005/build.tsv,538,11479,kstrdup,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,539,13607,ksys_dup3,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13607.o
+i-module-asm-20261005/build.tsv,540,12088,ksys_mmap_pgoff,codegen,"error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x6323ea6f7870: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,541,12864,ksys_read,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12864.o
+i-module-asm-20261005/build.tsv,542,12866,ksys_write,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12866.o
+i-module-asm-20261005/build.tsv,543,6441,ktime_expiry_to_cycles,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6441.o
+i-module-asm-20261005/build.tsv,544,6424,ktime_get,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6424.o
+i-module-asm-20261005/build.tsv,545,6454,ktime_get_coarse_real_ts64_mg,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6454.o
+i-module-asm-20261005/build.tsv,546,6457,ktime_get_update_offsets_now,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6457.o
+i-module-asm-20261005/build.tsv,547,6404,ktime_get_with_offset,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6404.o
+i-module-asm-20261005/build.tsv,548,12649,kvfree,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12649.o
+i-module-asm-20261005/build.tsv,549,11811,kvfree_call_rcu,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11811.o
+i-module-asm-20261005/build.tsv,550,12690,kvfree_rcu_cb,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12690.o
+i-module-asm-20261005/build.tsv,551,2011,lapic_next_deadline,codegen,error: couldn't allocate input reg for constraint '{cx}' at line 3823699,ebpfos_program,
+i-module-asm-20261005/build.tsv,552,17804,ldsem_down_read,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/17804.o
+i-module-asm-20261005/build.tsv,553,13136,legitimize_links,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13136.o
+i-module-asm-20261005/build.tsv,554,13138,legitimize_root,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13138.o
+i-module-asm-20261005/build.tsv,555,13131,link_path_walk,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_hrtimer_cancel void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,556,11857,list_lru_add,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11857.o
+i-module-asm-20261005/build.tsv,557,11853,list_lru_del,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11853.o
+i-module-asm-20261005/build.tsv,558,14444,load_elf_binary,codegen,"error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x57f00bb165a0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,559,14445,load_elf_phdrs,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14445.o
+i-module-asm-20261005/build.tsv,560,14441,load_script,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14441.o
+i-module-asm-20261005/build.tsv,561,13325,lock_for_kill,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13325.o
+i-module-asm-20261005/build.tsv,562,6344,lock_hrtimer_base,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6344.o
+i-module-asm-20261005/build.tsv,563,11941,lock_mm_and_find_vma,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11941.o
+i-module-asm-20261005/build.tsv,564,6304,lock_timer_base,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6304.o
+i-module-asm-20261005/build.tsv,565,11936,lock_vma_under_rcu,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11936.o
+i-module-asm-20261005/build.tsv,566,14298,lookup_constant,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14298.o
+i-module-asm-20261005/build.tsv,567,13182,lookup_dcache,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13182.o
+i-module-asm-20261005/build.tsv,568,13141,lookup_fast,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13141.o
+i-module-asm-20261005/build.tsv,569,13685,lookup_mnt,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13685.o
+i-module-asm-20261005/build.tsv,570,13181,lookup_one_qstr_excl,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13181.o
+i-module-asm-20261005/build.tsv,571,13247,lookup_open,entry,native_parameter_type,,
+i-module-asm-20261005/build.tsv,572,13142,lookup_slow,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13142.o
+i-module-asm-20261005/build.tsv,573,11177,lru_activate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11177.o
+i-module-asm-20261005/build.tsv,574,11180,lru_add,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11180.o
+i-module-asm-20261005/build.tsv,575,11186,lru_add_drain,lower,opt: /workspaces/repository/.build/i-module-asm/unified/units/units/11186.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),,
+i-module-asm-20261005/build.tsv,576,11187,lru_add_drain_cpu,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,577,13689,make_visible,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13689.o
+i-module-asm-20261005/build.tsv,578,12003,map_anon_folio_pte_nopf,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12003.o
+i-module-asm-20261005/build.tsv,579,11994,map_anon_folio_pte_pf,entry,native_argument_count,,
+i-module-asm-20261005/build.tsv,580,127,map_vdso,codegen,"error: kernel-src/include/linux/mm.h:4153:9: in function map_vdso void (ptr, i64, ptr): 0x571a2a509ff0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/arch/x86/entry/vdso/vma.c:139:9 ] too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,581,13121,may_create_dentry,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13121.o
+i-module-asm-20261005/build.tsv,582,12107,may_expand_vm,codegen,"error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x5b7aec850520: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,583,13214,may_open,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13214.o
+i-module-asm-20261005/build.tsv,584,13538,may_setattr,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13538.o
+i-module-asm-20261005/build.tsv,585,13644,maybe_free_mountpoint,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13644.o
+i-module-asm-20261005/build.tsv,586,12284,memalloc_apply_gfp_scope,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12284.o
+i-module-asm-20261005/build.tsv,587,11469,memdup_user,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,588,12762,memfd_check_seals_mmap,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12762.o
+i-module-asm-20261005/build.tsv,589,18391,memory_open,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18391.o
+i-module-asm-20261005/build.tsv,590,12041,mlock_drain_local,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12041.o
+i-module-asm-20261005/build.tsv,591,12086,mlock_future_ok,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12086.o
+i-module-asm-20261005/build.tsv,592,2733,mm_alloc,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2733.o
+i-module-asm-20261005/build.tsv,593,2513,mm_free_global_asid,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2513.o
+i-module-asm-20261005/build.tsv,594,12075,mm_get_unmapped_area_vmflags,codegen,"error: kernel-src/mm/mmap.c:807:10: in function mm_get_unmapped_area_vmflags void (ptr): 0x5b41f594b510: i64 = GlobalAddress<ptr @arch_get_unmapped_area_topdown> 0, kernel-src/mm/mmap.c:807:10 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,595,2734,mm_init,entry,native_argument_count,,
+i-module-asm-20261005/build.tsv,596,2740,mm_release,extract,unavailable_native_import,,
+i-module-asm-20261005/build.tsv,597,11473,mmap_action_complete,codegen,"error: kernel-src/mm/mmap.c:1067:9: in function mmap_action_complete void (ptr, ptr, i1, ptr): 0x5adad9f9b320: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1067:9 @[ kernel-src/mm/util.c:1417:2 @[ kernel-src/mm/util.c:1488:9 ] ] too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,598,11472,mmap_action_prepare,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11472.o
+i-module-asm-20261005/build.tsv,599,12117,mmap_read_lock_maybe_expand,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12117.o
+i-module-asm-20261005/build.tsv,600,12415,mmap_region,codegen,"error: kernel-src/mm/vma.c:0:0: in function mmap_region void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,601,13636,mnt_add_to_ns,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13636.o
+i-module-asm-20261005/build.tsv,602,13666,mnt_drop_write,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13666.o
+i-module-asm-20261005/build.tsv,603,13661,mnt_get_write_access,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13661.o
+i-module-asm-20261005/build.tsv,604,13664,mnt_put_write_access,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13664.o
+i-module-asm-20261005/build.tsv,605,13662,mnt_want_write,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13662.o
+i-module-asm-20261005/build.tsv,606,13725,mnt_warn_timestamp_expiry,codegen,"error: kernel-src/fs/namespace.c:3317:3: in function mnt_warn_timestamp_expiry void (ptr, ptr, ptr): 0x59f956b048b0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/fs/namespace.c:3317:3 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,607,13635,mntput_no_expire,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13635.o
+i-module-asm-20261005/build.tsv,608,11519,mod_node_page_state,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11519.o
+i-module-asm-20261005/build.tsv,609,12959,mount_capable,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12959.o
+i-module-asm-20261005/build.tsv,610,13730,mount_too_revealing,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13730.o
+i-module-asm-20261005/build.tsv,611,12149,move_page_tables,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12149.o
+i-module-asm-20261005/build.tsv,612,12140,mprotect_fixup,codegen,"error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x63bd29f1c820: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,613,12139,mprotect_folio_pte_batch,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12139.o
+i-module-asm-20261005/build.tsv,614,4959,mutex_trylock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4959.o
+i-module-asm-20261005/build.tsv,615,17670,n_tty_write,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/17670.o
+i-module-asm-20261005/build.tsv,616,14718,name_to_int,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14718.o
+i-module-asm-20261005/build.tsv,617,13639,namespace_unlock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13639.o
+i-module-asm-20261005/build.tsv,618,2082,native_send_call_func_single_ipi,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2082.o
+i-module-asm-20261005/build.tsv,619,2081,native_smp_send_reschedule,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2081.o
+i-module-asm-20261005/build.tsv,620,13236,nd_jump_link,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13236.o
+i-module-asm-20261005/build.tsv,621,13150,nd_jump_root,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13150.o
+i-module-asm-20261005/build.tsv,622,13454,new_inode,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13454.o
+i-module-asm-20261005/build.tsv,623,12645,new_slab,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12645.o
+i-module-asm-20261005/build.tsv,624,10902,next_uptodate_folio,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10902.o
+i-module-asm-20261005/build.tsv,625,5822,note_gp_changes,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,626,5436,note_interrupt,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5436.o
+i-module-asm-20261005/build.tsv,627,3955,notifier_call_chain,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3955.o
+i-module-asm-20261005/build.tsv,628,13537,notify_change,codegen,"error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",ebpfos_program,
+i-module-asm-20261005/build.tsv,629,3313,override_release,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,ebpfos_program,
+i-module-asm-20261005/build.tsv,630,14190,page_cache_pipe_buf_confirm,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14190.o
+i-module-asm-20261005/build.tsv,631,14185,page_cache_pipe_buf_release,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14185.o
+i-module-asm-20261005/build.tsv,632,13152,path_get,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13152.o
+i-module-asm-20261005/build.tsv,633,13130,path_init,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,634,13160,path_lookupat,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13160.o
+i-module-asm-20261005/build.tsv,635,13722,path_mount,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_pelt_se_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,636,13244,path_openat,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13244.o
+i-module-asm-20261005/build.tsv,637,13128,path_parentat,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13128.o
+i-module-asm-20261005/build.tsv,638,13149,path_put,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13149.o
+i-module-asm-20261005/build.tsv,639,11684,pcpu_alloc_area,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11684.o
+i-module-asm-20261005/build.tsv,640,11682,pcpu_alloc_noprof,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,641,11707,pcpu_block_refresh_hint,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,642,11692,pcpu_block_update,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11692.o
+i-module-asm-20261005/build.tsv,643,11706,pcpu_block_update_hint_alloc,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11706.o
+i-module-asm-20261005/build.tsv,644,11693,pcpu_chunk_refresh_hint,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11693.o
+i-module-asm-20261005/build.tsv,645,11685,pcpu_chunk_relocate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11685.o
+i-module-asm-20261005/build.tsv,646,11683,pcpu_find_block_fit,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11683.o
+i-module-asm-20261005/build.tsv,647,11689,pcpu_free_area,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11689.o
+i-module-asm-20261005/build.tsv,648,11708,pcpu_next_fit_region,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11708.o
+i-module-asm-20261005/build.tsv,649,11694,pcpu_next_md_free_region,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11694.o
+i-module-asm-20261005/build.tsv,650,10578,perf_adjust_freq_unthr_context,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10578.o
+i-module-asm-20261005/build.tsv,651,10599,perf_event_comm,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10599.o
+i-module-asm-20261005/build.tsv,652,10592,perf_event_exec,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,653,10654,perf_event_exit_task,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10654.o
+i-module-asm-20261005/build.tsv,654,10655,perf_event_exit_task_context,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10655.o
+i-module-asm-20261005/build.tsv,655,10594,perf_event_fork,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10594.o
+i-module-asm-20261005/build.tsv,656,10661,perf_event_init_task,codegen,"error: kernel-src/kernel/events/core.c:14775:16: in function inherit_event void (ptr, ptr, ptr, ptr, ptr): 0x62f13fe7cc90: i64 = GlobalAddress<ptr @perf_event_alloc> 0, kernel-src/kernel/events/core.c:14775:16 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,657,10601,perf_event_mmap,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10601.o
+i-module-asm-20261005/build.tsv,658,10596,perf_event_namespaces,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10596.o
+i-module-asm-20261005/build.tsv,659,10595,perf_event_task,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10595.o
+i-module-asm-20261005/build.tsv,660,10577,perf_event_task_tick,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10577.o
+i-module-asm-20261005/build.tsv,661,10535,perf_lock_task_context,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,662,10593,perf_pin_task_context,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10593.o
+i-module-asm-20261005/build.tsv,663,2483,pgd_alloc,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2483.o
+i-module-asm-20261005/build.tsv,664,2484,pgd_free,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2484.o
+i-module-asm-20261005/build.tsv,665,13147,pick_link,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,666,4513,pick_next_entity,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4513.o
+i-module-asm-20261005/build.tsv,667,4465,pick_next_task_fair,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4465.o
+i-module-asm-20261005/build.tsv,668,4464,pick_task_fair,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4464.o
+i-module-asm-20261005/build.tsv,669,2938,pid_child_should_wake,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2938.o
+i-module-asm-20261005/build.tsv,670,14544,pid_delete_dentry,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14544.o
+i-module-asm-20261005/build.tsv,671,14550,pid_revalidate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14550.o
+i-module-asm-20261005/build.tsv,672,3544,pid_vnr,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3544.o
+i-module-asm-20261005/build.tsv,673,14363,pidfs_add_pid,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,674,14375,pidfs_exit,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14375.o
+i-module-asm-20261005/build.tsv,675,14365,pidfs_remove_pid,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,676,13072,pipe_lock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13072.o
+i-module-asm-20261005/build.tsv,677,13096,pipe_release,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13096.o
+i-module-asm-20261005/build.tsv,678,13071,pipe_unlock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13071.o
+i-module-asm-20261005/build.tsv,679,4518,place_entity,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4518.o
+i-module-asm-20261005/build.tsv,680,11964,pmd_install,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11964.o
+i-module-asm-20261005/build.tsv,681,4458,post_init_entity_util_avg,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4458.o
+i-module-asm-20261005/build.tsv,682,12461,prep_compound_page,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12461.o
+i-module-asm-20261005/build.tsv,683,12459,prep_new_page,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12459.o
+i-module-asm-20261005/build.tsv,684,3990,prepare_creds,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3990.o
+i-module-asm-20261005/build.tsv,685,4794,prepare_to_swait_event,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4794.o
+i-module-asm-20261005/build.tsv,686,4791,prepare_to_wait_event,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4791.o
+i-module-asm-20261005/build.tsv,687,14219,prepend,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14219.o
+i-module-asm-20261005/build.tsv,688,14218,prepend_name,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14218.o
+i-module-asm-20261005/build.tsv,689,14221,prepend_path,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14221.o
+i-module-asm-20261005/build.tsv,690,14516,proc_alloc_inode,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14516.o
+i-module-asm-20261005/build.tsv,691,14518,proc_evict_inode,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14518.o
+i-module-asm-20261005/build.tsv,692,14556,proc_exe_link,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14556.o
+i-module-asm-20261005/build.tsv,693,14502,proc_invalidate_siblings_dcache,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14502.o
+i-module-asm-20261005/build.tsv,694,14539,proc_pid_evict_inode,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14539.o
+i-module-asm-20261005/build.tsv,695,14570,proc_pid_get_link,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,696,14612,proc_pid_instantiate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14612.o
+i-module-asm-20261005/build.tsv,697,14611,proc_pid_lookup,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14611.o
+i-module-asm-20261005/build.tsv,698,14602,proc_pid_make_base_inode,entry,native_argument_count,,
+i-module-asm-20261005/build.tsv,699,14540,proc_pid_make_inode,codegen,"error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",ebpfos_program,
+i-module-asm-20261005/build.tsv,700,14608,proc_pid_permission,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14608.o
+i-module-asm-20261005/build.tsv,701,14571,proc_pid_readlink,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,ebpfos_program,
+i-module-asm-20261005/build.tsv,702,14549,proc_pident_instantiate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14549.o
+i-module-asm-20261005/build.tsv,703,14606,proc_pident_lookup,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14606.o
+i-module-asm-20261005/build.tsv,704,14532,proc_root_lookup,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14532.o
+i-module-asm-20261005/build.tsv,705,14729,proc_self_get_link,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,706,14613,proc_tgid_base_lookup,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14613.o
+i-module-asm-20261005/build.tsv,707,17679,process_echoes,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/17679.o
+i-module-asm-20261005/build.tsv,708,6390,process_timeout,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6390.o
+i-module-asm-20261005/build.tsv,709,2477,pte_alloc_one,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2477.o
+i-module-asm-20261005/build.tsv,710,12191,pte_offset_map_lock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12191.o
+i-module-asm-20261005/build.tsv,711,12190,pte_offset_map_rw_nolock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12190.o
+i-module-asm-20261005/build.tsv,712,12187,ptep_clear_flush,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12187.o
+i-module-asm-20261005/build.tsv,713,3127,ptrace_may_access,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3127.o
+i-module-asm-20261005/build.tsv,714,13039,put_arg_page,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13039.o
+i-module-asm-20261005/build.tsv,715,3989,put_cred_rcu,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3989.o
+i-module-asm-20261005/build.tsv,716,13590,put_files_struct,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13590.o
+i-module-asm-20261005/build.tsv,717,14287,put_fs_context,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14287.o
+i-module-asm-20261005/build.tsv,718,3543,put_pid,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3543.o
+i-module-asm-20261005/build.tsv,719,13090,put_pipe_info,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13090.o
+i-module-asm-20261005/build.tsv,720,4466,put_prev_task_fair,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4466.o
+i-module-asm-20261005/build.tsv,721,4749,put_prev_task_idle,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4749.o
+i-module-asm-20261005/build.tsv,722,2723,put_task_stack,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2723.o
+i-module-asm-20261005/build.tsv,723,2925,put_task_struct_rcu_user,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2925.o
+i-module-asm-20261005/build.tsv,724,4090,put_ucounts,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4090.o
+i-module-asm-20261005/build.tsv,725,13159,putname,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13159.o
+i-module-asm-20261005/build.tsv,726,5061,queued_spin_lock_slowpath,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5061.o
+i-module-asm-20261005/build.tsv,727,3011,raise_softirq,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,728,11502,randomize_page,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11502.o
+i-module-asm-20261005/build.tsv,729,11501,randomize_stack_top,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11501.o
+i-module-asm-20261005/build.tsv,730,6146,raw_irqentry_exit_cond_resched,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6146.o
+i-module-asm-20261005/build.tsv,731,5825,rcu_accelerate_cbs,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5825.o
+i-module-asm-20261005/build.tsv,732,5823,rcu_accelerate_cbs_unlocked,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5823.o
+i-module-asm-20261005/build.tsv,733,5827,rcu_advance_cbs,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5827.o
+i-module-asm-20261005/build.tsv,734,5883,rcu_core,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,735,5921,rcu_core_si,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5921.o
+i-module-asm-20261005/build.tsv,736,12638,rcu_free_slab,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12638.o
+i-module-asm-20261005/build.tsv,737,5886,rcu_gp_cleanup,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5886.o
+i-module-asm-20261005/build.tsv,738,5885,rcu_gp_fqs_loop,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,739,5884,rcu_gp_init,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,740,5818,rcu_gp_kthread_wake,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5818.o
+i-module-asm-20261005/build.tsv,741,5887,rcu_gp_slow,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5887.o
+i-module-asm-20261005/build.tsv,742,5828,rcu_gpnum_ovf,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5828.o
+i-module-asm-20261005/build.tsv,743,5814,rcu_is_cpu_rrupt_from_idle,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5814.o
+i-module-asm-20261005/build.tsv,744,5842,rcu_note_context_switch,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5842.o
+i-module-asm-20261005/build.tsv,745,5844,rcu_qs,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5844.o
+i-module-asm-20261005/build.tsv,746,5840,rcu_report_qs_rdp,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5840.o
+i-module-asm-20261005/build.tsv,747,5841,rcu_report_qs_rnp,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5841.o
+i-module-asm-20261005/build.tsv,748,5895,rcu_sched_clock_irq,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5895.o
+i-module-asm-20261005/build.tsv,749,5952,rcu_segcblist_accelerate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5952.o
+i-module-asm-20261005/build.tsv,750,5951,rcu_segcblist_advance,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5951.o
+i-module-asm-20261005/build.tsv,751,5946,rcu_segcblist_extract_done_cbs,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5946.o
+i-module-asm-20261005/build.tsv,752,5896,rcu_stall_kick_kthreads,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5896.o
+i-module-asm-20261005/build.tsv,753,5817,rcu_start_this_gp,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5817.o
+i-module-asm-20261005/build.tsv,754,5889,rcu_watching_snap_save,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5889.o
+i-module-asm-20261005/build.tsv,755,3164,recalc_sigpending,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3164.o
+i-module-asm-20261005/build.tsv,756,3165,recalc_sigpending_tsk,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3165.o
+i-module-asm-20261005/build.tsv,757,17583,redirected_tty_write,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/17583.o
+i-module-asm-20261005/build.tsv,758,11172,release_pages,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11172.o
+i-module-asm-20261005/build.tsv,759,2922,release_task,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2922.o
+i-module-asm-20261005/build.tsv,760,12425,relocate_vma_down,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12425.o
+i-module-asm-20261005/build.tsv,761,4499,remove_entity_load_avg,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4499.o
+i-module-asm-20261005/build.tsv,762,12375,remove_vma,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12375.o
+i-module-asm-20261005/build.tsv,763,3263,restore_altstack,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3263.o
+i-module-asm-20261005/build.tsv,764,1349,restore_fpregs_from_fpstate,codegen,error: couldn't allocate input reg for constraint '{cx}' at line 3376852,ebpfos_program,
+i-module-asm-20261005/build.tsv,765,13129,restore_nameidata,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13129.o
+i-module-asm-20261005/build.tsv,766,1292,ret_from_fork,codegen,error: couldn't allocate input reg for constraint '{ax}' at line 2149592721,ebpfos_program,
+i-module-asm-20261005/build.tsv,767,12409,reusable_anon_vma,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12409.o
+i-module-asm-20261005/build.tsv,768,6337,run_timer_softirq,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/time/timer.c:0:0: in function __SCT__tp_func_timer_init void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,769,12835,rw_verify_area,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12835.o
+i-module-asm-20261005/build.tsv,770,13589,sane_fdtable_size,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,771,1347,save_fpregs_to_fpstate,codegen,error: couldn't allocate input reg for constraint '{ax}' at line 2158924297,ebpfos_program,
+i-module-asm-20261005/build.tsv,772,4505,sched_balance_rq,codegen,error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,ebpfos_program,
+i-module-asm-20261005/build.tsv,773,4533,sched_balance_softirq,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2151017354,ebpfos_program,
+i-module-asm-20261005/build.tsv,774,4529,sched_balance_trigger,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4529.o
+i-module-asm-20261005/build.tsv,775,4395,sched_cgroup_fork,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4395.o
+i-module-asm-20261005/build.tsv,776,4413,sched_exec,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4413.o
+i-module-asm-20261005/build.tsv,777,4393,sched_fork,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4393.o
+i-module-asm-20261005/build.tsv,778,4415,sched_tick,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4415.o
+i-module-asm-20261005/build.tsv,779,4384,sched_ttwu_pending,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,780,4507,sched_use_asym_prio,entry,native_parameter_type,,
+i-module-asm-20261005/build.tsv,781,4330,schedule,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4330.o
+i-module-asm-20261005/build.tsv,782,4407,schedule_tail,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4407.o
+i-module-asm-20261005/build.tsv,783,6389,schedule_timeout,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6389.o
+i-module-asm-20261005/build.tsv,784,13338,select_collect,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13338.o
+i-module-asm-20261005/build.tsv,785,4468,select_task_rq_fair,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4468.o
+i-module-asm-20261005/build.tsv,786,18309,serial8250_default_handle_irq,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18309.o
+i-module-asm-20261005/build.tsv,787,18310,serial8250_handle_irq,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18310.o
+i-module-asm-20261005/build.tsv,788,18311,serial8250_handle_irq_locked,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18311.o
+i-module-asm-20261005/build.tsv,789,18257,serial8250_interrupt,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,790,18313,serial8250_modem_status,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18313.o
+i-module-asm-20261005/build.tsv,791,18321,serial8250_start_tx,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,792,18286,serial8250_tx_chars,codegen,"error: kernel-src/include/linux/serial_core.h:811:2: in function serial8250_tx_chars void (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,793,3998,set_cred_ucounts,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3998.o
+i-module-asm-20261005/build.tsv,794,13050,set_dumpable,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13050.o
+i-module-asm-20261005/build.tsv,795,2735,set_mm_exe_file,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2735.o
+i-module-asm-20261005/build.tsv,796,4467,set_next_task_fair,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4467.o
+i-module-asm-20261005/build.tsv,797,4750,set_next_task_idle,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4750.o
+i-module-asm-20261005/build.tsv,798,6200,set_normalized_timespec64,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6200.o
+i-module-asm-20261005/build.tsv,799,747,set_personality_64bit,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/747.o
+i-module-asm-20261005/build.tsv,800,12002,set_pte_range,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12002.o
+i-module-asm-20261005/build.tsv,801,13151,set_root.14225,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,802,4493,set_task_max_allowed_capacity,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4493.o
+i-module-asm-20261005/build.tsv,803,15017,set_tracefs_inode_owner,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/15017.o
+i-module-asm-20261005/build.tsv,804,13536,setattr_copy,codegen,"error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",ebpfos_program,
+i-module-asm-20261005/build.tsv,805,13534,setattr_prepare,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13534.o
+i-module-asm-20261005/build.tsv,806,13533,setattr_should_drop_sgid,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13533.o
+i-module-asm-20261005/build.tsv,807,13532,setattr_should_drop_suidgid,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13532.o
+i-module-asm-20261005/build.tsv,808,13035,setup_arg_pages,codegen,"error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x598d2823da10: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,809,13629,setup_mnt,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13629.o
+i-module-asm-20261005/build.tsv,810,13034,setup_new_exec,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13034.o
+i-module-asm-20261005/build.tsv,811,11445,shmem_alloc_inode,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11445.o
+i-module-asm-20261005/build.tsv,812,11402,shmem_fault,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11402.o
+i-module-asm-20261005/build.tsv,813,11396,shmem_file_open,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11396.o
+i-module-asm-20261005/build.tsv,814,11394,shmem_file_read_iter,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11394.o
+i-module-asm-20261005/build.tsv,815,11398,shmem_file_splice_read,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11398.o
+i-module-asm-20261005/build.tsv,816,11438,shmem_free_fc,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11438.o
+i-module-asm-20261005/build.tsv,817,11381,shmem_get_folio_gfp,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,818,11392,shmem_get_inode,codegen,error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,ebpfos_program,
+i-module-asm-20261005/build.tsv,819,11397,shmem_get_unmapped_area,codegen,"error: kernel-src/mm/mmap.c:871:9: in function shmem_get_unmapped_area void (ptr): 0x5f833b983080: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:871:9 @[ kernel-src/mm/shmem.c:2788:9 ] too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,820,11418,shmem_getattr,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11418.o
+i-module-asm-20261005/build.tsv,821,11437,shmem_init_fs_context,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11437.o
+i-module-asm-20261005/build.tsv,822,11457,shmem_init_inode,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11457.o
+i-module-asm-20261005/build.tsv,823,11401,shmem_mmap_prepare,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11401.o
+i-module-asm-20261005/build.tsv,824,11440,shmem_parse_monolithic,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11440.o
+i-module-asm-20261005/build.tsv,825,11439,shmem_parse_one,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11439.o
+i-module-asm-20261005/build.tsv,826,11408,shmem_reserve_inode,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11408.o
+i-module-asm-20261005/build.tsv,827,11413,shmem_symlink,codegen,"error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",ebpfos_program,
+i-module-asm-20261005/build.tsv,828,13336,shrink_dcache_tree,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13336.o
+i-module-asm-20261005/build.tsv,829,13324,shrink_dentry_list,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13324.o
+i-module-asm-20261005/build.tsv,830,3259,sigaction_compat_abi,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3259.o
+i-module-asm-20261005/build.tsv,831,2772,sighand_ctor,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2772.o
+i-module-asm-20261005/build.tsv,832,3235,signal_setup_done,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3235.o
+i-module-asm-20261005/build.tsv,833,3166,signal_wake_up_state,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3166.o
+i-module-asm-20261005/build.tsv,834,13910,simple_lookup,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13910.o
+i-module-asm-20261005/build.tsv,835,13952,simple_offset_add,codegen,"error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x5bca0b727240: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,836,13891,simple_read_from_buffer,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,ebpfos_program,
+i-module-asm-20261005/build.tsv,837,13896,simple_setattr,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13896.o
+i-module-asm-20261005/build.tsv,838,12642,slab_alloc_node,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,839,12634,slab_free,entry,native_argument_count,,
+i-module-asm-20261005/build.tsv,840,12110,special_mapping_close,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12110.o
+i-module-asm-20261005/build.tsv,841,12113,special_mapping_fault,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12113.o
+i-module-asm-20261005/build.tsv,842,14165,splice_direct_to_actor,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/cpu/proc.c:0:0: in function __SCT__tp_func_exit_mmap void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,843,14176,splice_file_to_pipe,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14176.o
+i-module-asm-20261005/build.tsv,844,10926,splice_folio_into_pipe,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10926.o
+i-module-asm-20261005/build.tsv,845,14167,splice_from_pipe_next,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14167.o
+i-module-asm-20261005/build.tsv,846,4660,start_dl_timer,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4660.o
+i-module-asm-20261005/build.tsv,847,730,start_thread,extract,unavailable_native_import,,
+i-module-asm-20261005/build.tsv,848,13143,step_into_slowpath,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,849,11468,strndup_user,entry,LLVM ERROR: publish_entry_nonstruct_pointer_result,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,850,4783,swake_up_locked,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4783.o
+i-module-asm-20261005/build.tsv,851,4782,swake_up_one,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4782.o
+i-module-asm-20261005/build.tsv,852,1366,switch_fpu_return,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_mm_filemap_delete_from_page_cache void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,853,2507,switch_mm_irqs_off,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2149121590,ebpfos_program,
+i-module-asm-20261005/build.tsv,854,3907,switch_task_namespaces,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3907.o
+i-module-asm-20261005/build.tsv,855,14104,sync_lazytime,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14104.o
+i-module-asm-20261005/build.tsv,856,3174,task_clear_jobctl_pending,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3174.o
+i-module-asm-20261005/build.tsv,857,4475,task_dead_fair,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4475.o
+i-module-asm-20261005/build.tsv,858,14538,task_dump_owner,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14538.o
+i-module-asm-20261005/build.tsv,859,4474,task_fork_fair,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4474.o
+i-module-asm-20261005/build.tsv,860,4473,task_tick_fair,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4473.o
+i-module-asm-20261005/build.tsv,861,4752,task_tick_idle,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4752.o
+i-module-asm-20261005/build.tsv,862,3581,task_work_add,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3581.o
+i-module-asm-20261005/build.tsv,863,3588,task_work_run,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3588.o
+i-module-asm-20261005/build.tsv,864,12105,tear_down_vmas,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12105.o
+i-module-asm-20261005/build.tsv,865,13133,terminate_walk,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13133.o
+i-module-asm-20261005/build.tsv,866,4686,thread_group_cputime,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4686.o
+i-module-asm-20261005/build.tsv,867,6592,tick_handle_periodic,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6592.o
+i-module-asm-20261005/build.tsv,868,6593,tick_periodic,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6593.o
+i-module-asm-20261005/build.tsv,869,6432,timekeeping_update_from_shadow,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,870,13448,timestamp_truncate,entry,LLVM ERROR: publish_entry_context_result_abi,ebpfos_function_entry,
+i-module-asm-20261005/build.tsv,871,12136,tlb_finish_mmu,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12136.o
+i-module-asm-20261005/build.tsv,872,12131,tlb_flush_mmu,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12131.o
+i-module-asm-20261005/build.tsv,873,12127,tlb_remove_table,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12127.o
+i-module-asm-20261005/build.tsv,874,12130,tlb_remove_table_rcu,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12130.o
+i-module-asm-20261005/build.tsv,875,12129,tlb_table_flush,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12129.o
+i-module-asm-20261005/build.tsv,876,13341,to_shrink_list,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13341.o
+i-module-asm-20261005/build.tsv,877,13442,touch_atime,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13442.o
+i-module-asm-20261005/build.tsv,878,15024,tracefs_d_revalidate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/15024.o
+i-module-asm-20261005/build.tsv,879,15014,tracefs_permission,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/15014.o
+i-module-asm-20261005/build.tsv,880,15015,tracefs_setattr,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/15015.o
+i-module-asm-20261005/build.tsv,881,11214,truncate_inode_pages_final,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11214.o
+i-module-asm-20261005/build.tsv,882,11209,truncate_inode_pages_range,codegen,"error: kernel-src/mm/truncate.c:0:0: in function truncate_inode_pages_range void (ptr, i64, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,883,11208,truncate_pagecache,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11208.o
+i-module-asm-20261005/build.tsv,884,11206,truncate_setsize,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11206.o
+i-module-asm-20261005/build.tsv,885,11886,try_grab_folio,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11886.o
+i-module-asm-20261005/build.tsv,886,2724,try_release_thread_stack_to_cache,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2724.o
+i-module-asm-20261005/build.tsv,887,13135,try_to_unlazy,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13135.o
+i-module-asm-20261005/build.tsv,888,4301,try_to_wake_up,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2149604675,ebpfos_program,
+i-module-asm-20261005/build.tsv,889,1950,tsc_verify_tsc_adjust,codegen,error: couldn't allocate output register for constraint '{ax}' at line 2386096,ebpfos_program,
+i-module-asm-20261005/build.tsv,890,4310,ttwu_do_activate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4310.o
+i-module-asm-20261005/build.tsv,891,4307,ttwu_queue_wakelist,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4307.o
+i-module-asm-20261005/build.tsv,892,17586,tty_kref_put,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/17586.o
+i-module-asm-20261005/build.tsv,893,17732,tty_ldisc_ref_wait,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/17732.o
+i-module-asm-20261005/build.tsv,894,17786,tty_port_default_wakeup,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/17786.o
+i-module-asm-20261005/build.tsv,895,17771,tty_port_tty_get,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/17771.o
+i-module-asm-20261005/build.tsv,896,17605,tty_update_time,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/17605.o
+i-module-asm-20261005/build.tsv,897,17579,tty_wakeup,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/17579.o
+i-module-asm-20261005/build.tsv,898,17604,tty_write_lock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/17604.o
+i-module-asm-20261005/build.tsv,899,18149,uart_flush_chars,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18149.o
+i-module-asm-20261005/build.tsv,900,18157,uart_start,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18157.o
+i-module-asm-20261005/build.tsv,901,18147,uart_write,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18147.o
+i-module-asm-20261005/build.tsv,902,18150,uart_write_room,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/18150.o
+i-module-asm-20261005/build.tsv,903,12226,unlink_anon_vmas,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12226.o
+i-module-asm-20261005/build.tsv,904,12402,unlink_file_vma_batch_add,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12402.o
+i-module-asm-20261005/build.tsv,905,12403,unlink_file_vma_batch_process,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12403.o
+i-module-asm-20261005/build.tsv,906,11115,unlock_page,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11115.o
+i-module-asm-20261005/build.tsv,907,11987,unmap_mapping_pages,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11987.o
+i-module-asm-20261005/build.tsv,908,12376,unmap_region,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12376.o
+i-module-asm-20261005/build.tsv,909,12022,unmap_vmas,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12022.o
+i-module-asm-20261005/build.tsv,910,12419,unmapped_area_topdown,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12419.o
+i-module-asm-20261005/build.tsv,911,2774,unshare_fd,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2774.o
+i-module-asm-20261005/build.tsv,912,2776,unshare_files,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2776.o
+i-module-asm-20261005/build.tsv,913,13049,unshare_sighand,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13049.o
+i-module-asm-20261005/build.tsv,914,6181,unwind_deferred_task_exit,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6181.o
+i-module-asm-20261005/build.tsv,915,5002,up_read,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/5002.o
+i-module-asm-20261005/build.tsv,916,4999,up_write,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4999.o
+i-module-asm-20261005/build.tsv,917,4483,update_curr,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4483.o
+i-module-asm-20261005/build.tsv,918,4657,update_curr_dl_se,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4657.o
+i-module-asm-20261005/build.tsv,919,4485,update_deadline,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4485.o
+i-module-asm-20261005/build.tsv,920,4632,update_dl_rq_load_avg,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4632.o
+i-module-asm-20261005/build.tsv,921,4506,update_group_capacity,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4506.o
+i-module-asm-20261005/build.tsv,922,4634,update_other_load_avgs,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4634.o
+i-module-asm-20261005/build.tsv,923,6332,update_process_times,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6332.o
+i-module-asm-20261005/build.tsv,924,4305,update_rq_clock,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4305.o
+i-module-asm-20261005/build.tsv,925,4609,update_rt_rq_load_avg,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4609.o
+i-module-asm-20261005/build.tsv,926,4484,update_se,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4484.o
+i-module-asm-20261005/build.tsv,927,6626,update_vsyscall,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6626.o
+i-module-asm-20261005/build.tsv,928,6452,update_wall_time,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/6452.o
+i-module-asm-20261005/build.tsv,929,10779,uprobe_clear_state,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10779.o
+i-module-asm-20261005/build.tsv,930,10790,uprobe_copy_process,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10790.o
+i-module-asm-20261005/build.tsv,931,10799,uprobe_deny_signal,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10799.o
+i-module-asm-20261005/build.tsv,932,10781,uprobe_end_dup_mmap,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10781.o
+i-module-asm-20261005/build.tsv,933,10786,uprobe_free_utask,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10786.o
+i-module-asm-20261005/build.tsv,934,10775,uprobe_mmap,codegen,"error: kernel-src/kernel/events/uprobes.c:347:2: in function uprobe_mmap void (ptr, ptr): 0x5c3ed46c7380: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/events/uprobes.c:347:2 @[ kernel-src/kernel/events/uprobes.c:1581:4 @[ kernel-src/kernel/events/uprobes.c:1609:3 ] ] too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,935,10776,uprobe_munmap,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10776.o
+i-module-asm-20261005/build.tsv,936,10780,uprobe_start_dup_mmap,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/10780.o
+i-module-asm-20261005/build.tsv,937,1444,user_disable_single_step,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/1444.o
+i-module-asm-20261005/build.tsv,938,13169,user_path_at,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13169.o
+i-module-asm-20261005/build.tsv,939,12313,va_alloc,entry,native_btf_function_count_0,,
+i-module-asm-20261005/build.tsv,940,129,vdso_fault,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/129.o
+i-module-asm-20261005/build.tsv,941,13627,vfs_create_mount,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13627.o
+i-module-asm-20261005/build.tsv,942,13013,vfs_fstatat,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13013.o
+i-module-asm-20261005/build.tsv,943,12916,vfs_get_tree,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,944,12999,vfs_getattr_nosec,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12999.o
+i-module-asm-20261005/build.tsv,945,14283,vfs_parse_fs_param,codegen,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_oom_score_adj_update void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",ebpfos_program,
+i-module-asm-20261005/build.tsv,946,14285,vfs_parse_fs_param_source,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14285.o
+i-module-asm-20261005/build.tsv,947,14282,vfs_parse_fs_qstr,codegen,"error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",ebpfos_program,
+i-module-asm-20261005/build.tsv,948,14281,vfs_parse_monolithic_sep,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14281.o
+i-module-asm-20261005/build.tsv,949,12862,vfs_read,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12862.o
+i-module-asm-20261005/build.tsv,950,13125,vfs_readlink,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089020,ebpfos_program,
+i-module-asm-20261005/build.tsv,951,13014,vfs_statx,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13014.o
+i-module-asm-20261005/build.tsv,952,13015,vfs_statx_path,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13015.o
+i-module-asm-20261005/build.tsv,953,12863,vfs_write,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12863.o
+i-module-asm-20261005/build.tsv,954,11948,vm_area_alloc,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11948.o
+i-module-asm-20261005/build.tsv,955,11949,vm_area_dup,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11949.o
+i-module-asm-20261005/build.tsv,956,11950,vm_area_free,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11950.o
+i-module-asm-20261005/build.tsv,957,12103,vm_brk_flags,codegen,"error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5d07751f44b0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,958,11465,vm_mmap_pgoff,codegen,"error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x651f5834aac0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",ebpfos_program,
+i-module-asm-20261005/build.tsv,959,11957,vm_normal_page,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11957.o
+i-module-asm-20261005/build.tsv,960,12108,vm_stat_account,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12108.o
+i-module-asm-20261005/build.tsv,961,12090,vm_unmapped_area,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12090.o
+i-module-asm-20261005/build.tsv,962,12383,vma_complete,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12383.o
+i-module-asm-20261005/build.tsv,963,12380,vma_expand,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12380.o
+i-module-asm-20261005/build.tsv,964,11835,vma_interval_tree_augment_rotate,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11835.o
+i-module-asm-20261005/build.tsv,965,11834,vma_interval_tree_insert,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11834.o
+i-module-asm-20261005/build.tsv,966,11840,vma_interval_tree_insert_after,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11840.o
+i-module-asm-20261005/build.tsv,967,11836,vma_interval_tree_remove,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11836.o
+i-module-asm-20261005/build.tsv,968,12406,vma_link,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12406.o
+i-module-asm-20261005/build.tsv,969,12407,vma_link_file,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12407.o
+i-module-asm-20261005/build.tsv,970,12377,vma_merge_new_range,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12377.o
+i-module-asm-20261005/build.tsv,971,12396,vma_modify,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12396.o
+i-module-asm-20261005/build.tsv,972,12395,vma_modify_flags,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12395.o
+i-module-asm-20261005/build.tsv,973,12382,vma_prepare,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12382.o
+i-module-asm-20261005/build.tsv,974,12081,vma_set_page_prot,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12081.o
+i-module-asm-20261005/build.tsv,975,12387,vma_shrink,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12387.o
+i-module-asm-20261005/build.tsv,976,12412,vma_wants_writenotify,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12412.o
+i-module-asm-20261005/build.tsv,977,12390,vms_complete_munmap_vmas,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12390.o
+i-module-asm-20261005/build.tsv,978,12389,vms_gather_munmap_vmas,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/12389.o
+i-module-asm-20261005/build.tsv,979,4452,vruntime_eligible,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4452.o
+i-module-asm-20261005/build.tsv,980,2941,wait_consider_task,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/2941.o
+i-module-asm-20261005/build.tsv,981,14177,wait_for_space,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/14177.o
+i-module-asm-20261005/build.tsv,982,4399,wake_up_new_task,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4399.o
+i-module-asm-20261005/build.tsv,983,4306,wakeup_preempt,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4306.o
+i-module-asm-20261005/build.tsv,984,4463,wakeup_preempt_fair,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4463.o
+i-module-asm-20261005/build.tsv,985,4747,wakeup_preempt_idle,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4747.o
+i-module-asm-20261005/build.tsv,986,4761,woken_wake_function,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/4761.o
+i-module-asm-20261005/build.tsv,987,11870,workingset_activation,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/11870.o
+i-module-asm-20261005/build.tsv,988,13032,would_dump,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13032.o
+i-module-asm-20261005/build.tsv,989,757,x64_setup_rt_frame,codegen,<inline asm>:1:2: error: invalid register/token name,ebpfos_program,
+i-module-asm-20261005/build.tsv,990,13822,xattr_resolve_name,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/13822.o
+i-module-asm-20261005/build.tsv,991,3206,zap_other_threads,built,,ebpfos_program,/workspaces/repository/.build/i-module-asm/unified/objects/3206.o

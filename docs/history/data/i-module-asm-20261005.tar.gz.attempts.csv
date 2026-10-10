@@ -1,0 +1,62 @@
+source,scope,observation
+i-module-asm-20261005/straddling-before.log,saved diagnostic attempt,"module_asm_return	asm_return_only	1
+module_asm_return	straddling_relocation	1
+module_asm_return	asm_return	2
+check: /workspaces/repository/tools/componentizer/indirect/test-module-asm.cpp:29: int main(int, char **): Assertion `module->getFunction(name)->isDeclaration()' failed.
+Traceback (most recent call last):
+  File ""/workspaces/repository/tools/componentizer/indirect/test-module-asm.py"", line 34, in <module>
+    main()
+  File ""/workspaces/repository/tools/componentizer/indirect/test-module-asm.py"", line 27, in main
+    subprocess.run([work / 'check', work / 'fixture.bc', work / 'execute.bc'], check=True)
+  File ""/usr/lib/python3.12/subprocess.py"", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '[PosixPath('/workspaces/repository/.build/i-module-asm/straddling-before/check'), PosixPath('/workspaces/repository/.build/i-module-asm/straddling-before/fixture.bc'), PosixPath('/workspaces/repository/.build/i-module-asm/straddling-before/execute.bc')]' died with <Signals.SIGABRT: 6>.
+"
+i-module-asm-20261005/return-debug-verify-before.log,saved diagnostic attempt,"module_asm_return	asm_return_leaf	2
+function definition may only have a distinct !dbg attachment
+ptr @asm_return_leaf
+LLVM ERROR: Broken module found, compilation aborted!
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt -load-pass-plugin=.build/i-module-asm/compiler/indirect.so -load-pass-plugin=.build/i-module-asm/compiler/module_asm.so -passes=ebpfos-indirect-candidates,ebpfos-module-asm-return,verify .build/i-module-asm/return-fixture/source.bc -o .build/i-module-asm/return-fixture/without-debug.bc
+ #0 0x00007253a23bd3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007253a23bb4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007253a23bdb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007253a11c7330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007253a1220b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007253a11c727e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007253a11aa8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007253a23150c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007253a2314efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007253a2572a01 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf5ba01)
+#10 0x000062f438a09896 (/usr/lib/llvm-18/bin/opt+0x26896)
+#11 0x00007253a2545261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x000062f438a02a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x000062f438a0f411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x00007253a11ac1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x00007253a11ac28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x000062f4389fc705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+i-module-asm-20261005/return-kvm-net-driver.log,saved diagnostic attempt,"RETURN_GUEST_BEGIN
+RETURN_LEAF_LOAD status=0
+RETURN_LEAF_EXECUTE status=-22 retval=0
+RETURN_GUEST_END status=1
+"
+i-module-asm-20261005/return-kvm-driver.log,saved diagnostic attempt,"RETURN_GUEST_BEGIN
+RETURN_LEAF_LOAD status=0
+RETURN_LEAF_EXECUTE status=-524 retval=0
+RETURN_GUEST_END status=1
+"
+i-module-asm-20261005/return-kvm-net-fixed-driver.log,saved diagnostic attempt,
+i-module-asm-20261005/return-debug-verify-after.log,saved diagnostic attempt,"module_asm_return	asm_return_leaf	2
+parse_seconds=6.016640e-04
+unit 0 seconds=3.511880e-04
+READY	0	.build/i-module-asm/return-fixture/cut/units/0.bc
+inventory 0/2
+functions=2 requested=1
+"
+i-module-asm-20261005/return-kvm-sleepable-driver.log,saved diagnostic attempt,"RETURN_GUEST_BEGIN
+RETURN_LEAF_LOAD status=0
+RETURN_LEAF_EXECUTE status=-524 retval=0
+RETURN_GUEST_END status=1
+"
