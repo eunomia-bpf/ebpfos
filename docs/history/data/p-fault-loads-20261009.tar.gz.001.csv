@@ -2975,3 +2975,5 @@ docs/history/data/p-fault-loads-20261009.tar.gz.md,46,prior_analysis,text,
 docs/history/data/p-fault-loads-20261009.tar.gz.md,47,prior_analysis,text,"This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here."
 docs/history/data/p-fault-loads-20261009.tar.gz.md,48,prior_analysis,text,
 docs/history/data/p-fault-loads-20261009.tar.gz.md,49,prior_analysis,text,CSV extracts: [p-fault-loads-20261009.tar.gz.001.csv](p-fault-loads-20261009.tar.gz.001.csv).
+p-fault-loads-20261009.tar.gz,0,retention,freed_allocated_bytes,17211392
+p-fault-loads-20261009.tar.gz,0,retention,deleted_after_pushed_commit,1b60c9bc
