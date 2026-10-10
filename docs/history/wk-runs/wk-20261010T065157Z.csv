@@ -62,3 +62,8 @@ cache operation,link/source_reused,1233,operations,summary.json.gz
 cache operation,stock_load_reused,13397,operations,summary.json.gz
 cache operation,stock_load_executed,631,operations,summary.json.gz
 before report/audit,elapsed,2058.359710397199,seconds,summary.json.gz
+completed single-plugin comparison,elapsed,2442.687394711189,seconds,single-pass-timing.json.gz
+single-plugin phase,compilation,682.6321880118921,seconds,single-pass-timing.json.gz
+single-plugin phase,load_preparation,382.23589328769594,seconds,single-pass-timing.json.gz
+single-plugin phase,stock_verdicts,825.0062390118837,seconds,single-pass-timing.json.gz
+single-plugin phase,audit,107.92881550919265,seconds,single-pass-timing.json.gz
