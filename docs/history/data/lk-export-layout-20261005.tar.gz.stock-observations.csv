@@ -1,0 +1,13 @@
+source,source_line,observation
+lk-export-layout-20261005/kvm/console.log,10,"[    0.000000] Linux version 7.1.8-00303-g48cdc9785170 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026"
+lk-export-layout-20261005/kvm/console.log,400,LK_COMPONENT_CPUS 4
+lk-export-layout-20261005/kvm/console.log,401,LK_COMPONENT_LIBBPF v1.8
+lk-export-layout-20261005/kvm/console.log,402,LK_COMPONENT_FLAGS 0
+lk-export-layout-20261005/kvm/console.log,407,LK_COMPONENT_VERIFIER_BEGIN object=/object-0.o program=root
+lk-export-layout-20261005/kvm/console.log,412,R1 invalid mem access 'mem_or_null'
+lk-export-layout-20261005/kvm/console.log,415,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-export-layout-20261005/kvm/console.log,417,LK_COMPONENT_VERIFIER_END
+lk-export-layout-20261005/kvm/console.log,418,LK_COMPONENT_RESULT object=/object-0.o rc=-13 object_programs=1 programs_loaded=0 admitted_functions=0 global=0 static=0 member_copies=0 verification_load_wall_ns=1444560 per_call_cost=unmeasured composed_count=0 execution=not_run comparisons=0
+lk-export-layout-20261005/kvm/console.log,419,LK_COMPONENT_TOTAL programs_loaded=0 active=0 admitted_functions=0 per_call_cost=unmeasured composed_count=0 execution=not_run comparisons=0
+lk-export-layout-20261005/kvm/console.log,420,LK_COMPONENT_DIAGNOSTIC_DONE
+lk-export-layout-20261005/kvm/console.log,421,LK_COMPONENT_GUEST_EXIT=0

@@ -30,3 +30,5 @@ obligations. Its [source-contract report and CSV](../../experiments/sc-static-ca
 retain all four host query sites with no product rule, stock gain or execution.
 [Canonical global ambiguity](canonical-global-btf-ambiguity.md) concerns a
 different independently checked boundary.
+
+The [retained-archive review](../history/data/lk-export-layout-20261005.tar.gz.md) resolves the headerless `test-returns.tsv` schema from the [historical fixture writer](https://github.com/eunomia-bpf/ebpfos/blob/f4cac25b4/tools/componentizer/component_link/test-interface-records.py). Its [expected returns](../history/data/lk-export-layout-20261005.tar.gz.expected-returns.csv) name an expected `root` return, not an executed comparison. The [stock observations](../history/data/lk-export-layout-20261005.tar.gz.stock-observations.csv) retain load rejection and a successful diagnostic-runner exit separately. Correct BTF interface checks do not provide the missing nonnull global pointer contract. Resolving this data schema does not turn the historical native coexistence route into current architecture or add a new guest result.

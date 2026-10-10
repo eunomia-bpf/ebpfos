@@ -1,67 +1,15 @@
-# lk-export-layout-20261005.tar.gz
+# Signature-specific BTF checks pass host controls; nullable pointer load still rejects
 
-Recorded 2026-10-10 from `results/lk-export-layout-20261005.tar.gz`. Run date 2026-10-05 (name); lane LK; stored allocation 192,512 bytes.
+Recorded from `results/lk-export-layout-20261005.tar.gz`. Historical LK's C++ linker follows actual BTF records referenced by export/import signatures, rather than aggregating every unrelated same-tag record in separate C units. Clang/LLVM 18.1.3, pahole and the libbpf C API provide compiler/type diagnostics. Existing records and executable objects remain unchanged; a changed referenced layout still refuses even when a compatible unrelated record remains elsewhere.
 
-The existing committed analysis describes the experiment and its inputs:
+The [host observations](lk-export-layout-20261005.tar.gz.host-observations.csv) and [interface plans](lk-export-layout-20261005.tar.gz.interface-plans.csv) retain initial false unknown-version refusals, corrected separate-unit controls, changed-width/layout/static/missing-export refusals and dependency/SCC preparation. Those checks describe actual compiled contracts and planned binding order, not loaded or executed components. The real cached `6dff` `cut:_raw_read_lock` still refuses `get_fs_type` for changed/missing `file_system_type` layout, with forward/struct differences retained. No kernel-group load follows.
 
-From [docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md](../../../docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md):
+The [scope outcomes](lk-export-layout-20261005.tar.gz.scope-outcomes.csv) and [literal stock observations](lk-export-layout-20261005.tar.gz.stock-observations.csv) retain a separate actual four-vCPU/3-GiB KVM fixture on Linux 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC, GCC 13.3.0/GNU ld 2.42. Libbpf v1.8 loads with flags zero; stock rejects an unguarded global pointer dereference as `R1 invalid mem access 'mem_or_null'`. No program admits or executes. Diagnostic guest exit zero means the designed admission diagnostic completed, not source execution success. Verification/load timing remains separate from unmeasured call costs.
 
-> **R/U/M3/I/V/S actual-record handoff (2026-10-05):** C++ object checks now
-> follow each export/import signature's actual BTF IDs. An unrelated same-tag
-> record in another C unit no longer makes the interface unknown. Published M3
-> hashes, manifest/image and shared-type checks remain; no BTF/ELF records or
-> code bodies change and no record is chosen by matching the expected hash.
-> Real separate-unit export/import controls reproduce the old refusals and now
-> pass; a changed referenced layout still refuses with the matching record
-> retained elsewhere. Existing export/collection checks pass. Complete 6dff
-> `cut:_raw_read_lock` still refuses **`get_fs_type: changed or missing layout:
-> file_system_type`**; its object has duplicate layouts and FWD-versus-STRUCT
-> pointer differences. Planned global/static 2/1, copies 5, duplication 1.67,
-> scope joins 0; no kernel-group load. Four-vCPU #108 stock KVM rejects the
-> positive-contract fixture's unguarded global pointer dereference with
-> **`R1 invalid mem access 'mem_or_null'`**, verification **197 us**.
-> **Programs loaded 0 / admitted 0 / costs unmeasured / linked composed 0 /
-> BusyBox gain 0**. R's independent original 6dff count stays 16 clean running
-> of 994. General L1 import emission/full linked publication remain open.
-> Raw `results/lk-export-layout-20261005.tar.gz`; temporary own outputs removed
-> and results archived. Deleted producers absent and unused.
+The [expected-return inputs](lk-export-layout-20261005.tar.gz.expected-returns.csv) resolve both headerless tables from the historical writer. They supply `root` and its expected decimal result; they are not observed returns because stock load fails first. The extended [signature-record lesson](../../lessons/signature-btf-records.md) preserves that distinction. The [committed producer handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) reports the host repair and remaining real/fixture refusals honestly; its separate original R cohort belongs to other evidence.
 
-Recorded command/input/tool observations:
+Current assessment: signature-specific record selection remains a valid compiler/type obligation, without establishing nullability, lifetime, field authority or current closure admission. Historical native imports/coexistence are retired. No composed Linux execution, measured call performance, BusyBox boot or WK gain follows. No compiler or guest ran for this review.
 
-- `lk-export-layout-20261005/collection-controls/commands.log`: COMMAND clang -g -O1 -c /tmp/lk-collection-jdcgotfo/image.c -o /tmp/lk-collection-jdcgotfo/image.o
-- `lk-export-layout-20261005/collection-controls/commands.log`: COMMAND pahole -J /tmp/lk-collection-jdcgotfo/image.o
-- `lk-export-layout-20261005/collection-controls/commands.log`: COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /tmp/lk-collection-jdcgotfo/image.o --out /tmp/lk-collection-jdcgotfo/types.json
+Storage, date, raw status and freed allocation are in the [index](INDEX.md). Raw retirement follows publication of this analysis and every indexed extract.
 
-Observed results (source statements, including failed attempts):
-
-- `lk-export-layout-20261005/after-contract.log`: actual linked export interface type version mismatch: get_fs_type: changed or missing layout: file_system_type
-- `lk-export-layout-20261005/after-same-object.log`: actual linked export interface type version mismatch: get_fs_type: changed or missing layout: file_system_type
-- `lk-export-layout-20261005/before/calls.tsv`: rows=22
-- `lk-export-layout-20261005.tar.gz:artifact-counts`: member_bytes=613122
-- `lk-export-layout-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=11
-- `lk-export-layout-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_1=3
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 145 regular files and read 86 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- lk-export-layout-20261005/control/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- lk-export-layout-20261005/kvm/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [lk-export-layout-20261005.tar.gz.001.csv](lk-export-layout-20261005.tar.gz.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
