@@ -343,6 +343,7 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [Reader failure after writer commit could invite a duplicate append](lessons/committed-writer-reader-recovery.md) — When one provider has committed an append, returning an ordinary retryable failure or replaying that writer can duplicate completed work.
 - [Separate route updates exposed a mixed provider graph](lessons/graph-publication-atomicity.md) — Local compatibility of two replacements does not preserve a coupled Linux object if a caller can observe one new role and one old role during publication.
 - [Failed quiesce left a partially acquired gate closed](lessons/failed-quiesce-partial-gates.md) — Cleanup had to account for acquisitions made before a callback failed.
+- [Stateless replacement required dummy state-migration hooks](lessons/stateless-replacement-migration-hooks.md) — Code-only publication can omit migration state while preserving call, effect and retirement obligations.
 - [Cleaning a partially admitted package did not make its program grant reusable](lessons/partial-admission-one-shot-retry.md) — Partial cleanup and one-shot program reuse are separate lifetime questions.
 - [Resume failed after publication had committed](lessons/publication-success-resume-failure.md) — Report the reopening error while preserving the actual new epoch and live resources.
 - [Matching roles did not identify the publisher owning live FDs](lessons/role-identity-not-publisher-ownership.md) — A role number or equal program bytes identifies what can be called, not who holds the live resources.
@@ -373,6 +374,7 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [Component grouping could not define safety authority](lessons/function-type-safety-units.md) — Functions and types replaced components as the safety and layout units.
 - [A finite model was not a compiled switching proof](lessons/switching-proof-scope.md) — Conditional models exposed obligations before any complete subsystem executed.
 - [Copying matching fields did not preserve their state meaning](lessons/state-layout-versus-meaning.md) — Equal-layout counter reversal passed copying and loading but failed the FIFO invariant.
+- [A migration parser silently omitted the object's pointer member](lessons/migration-parser-omitted-members.md) — Recognizing some fields cannot establish a complete migration layout; unsupported members must remain visible.
 - [Rollback from a stale snapshot lost completed work](lessons/switching-rollback-state.md) — Abort must preserve post-drain state and new arrivals.
 - [Clearing drain state suppressed the final reader’s wakeup](lessons/gate-abort-final-wakeup.md) — An aborted drain retained a sleeping waiter after its admission flag cleared.
 - [Unregistering callbacks did not retire every code reference](lessons/effect-ledger-retirement.md) — Queued, executing and rearming effects needed separate holders and inverses.
