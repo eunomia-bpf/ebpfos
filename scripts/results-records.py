@@ -609,7 +609,19 @@ def analyze(names, refresh=False):
                 if is_input and ("command" in base or re.search(r"Program arguments:|Linux version|clang version|kernel-head", line)):
                     inputs.append(f"`{member}`: {line}")
                 if significant or is_summary:
-                    findings.append((member, line))
+                    displayed = line
+                    if re.search(r'"rows"\s*:', line):
+                        try:
+                            metadata = json.loads(line)
+                        except json.JSONDecodeError:
+                            metadata = None
+                        if isinstance(metadata, dict) and "rows" in metadata:
+                            displayed = "Table report recorded in the linked CSV."
+                            if metadata.get("error"):
+                                displayed += " Reported error: " + str(metadata["error"])
+                            if metadata.get("status"):
+                                displayed += " Reported status: " + str(metadata["status"])
+                    findings.append((member, displayed))
                     outcome_count += 1
         if not values:
             values.append([name, 0, "scope", "outcomes", "no result observations extracted"])

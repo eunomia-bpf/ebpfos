@@ -6,7 +6,8 @@ No committed document mentioning this exact run was found. The entry was inspect
 
 Recorded command/input/tool observations:
 
-- `px1-mapping-retry-fault-20261010a/console.log.gz`: Booting from ROM...[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+- `px1-mapping-retry-fault-20261010a/console.log.gz`: Booting from ROM...
+[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
 
 Observed results (source statements, including failed attempts):
 
@@ -20,6 +21,8 @@ Observed results (source statements, including failed attempts):
 - `px1-mapping-retry-fault-20261010a/summary.txt.gz`: PX1_EXIT=0
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+The committed [experiment analysis](../../../experiments/proto/mapping-retry-fault/analysis.md) and [paired measurements](../../../experiments/proto/mapping-retry-fault/measurements.csv) distinguish the native lock-retaining control from a retry fault that pins its original file before dropping the mapping lock. In the retry cases the VMA closes while the callback is still sleeping; its original file remains valid until the callback releases the pin, and the resumed native read reports EFAULT. This measures native Linux lifetime behavior; it is not BPF admission or component replacement.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 

@@ -6,13 +6,13 @@ No committed document mentioning this exact run was found. The entry was inspect
 
 Recorded command/input/tool observations:
 
-- `px3-invlpg-completion-order-20261010-01/linux-console.log.gz`: Booting from ROM...[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+- `px3-invlpg-completion-order-20261010-01/linux-console.log.gz`: Booting from ROM...
+[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
 
 Observed results (source statements, including failed attempts):
 
 - `px3-invlpg-completion-order-20261010-01/probe-disassembly.log.gz`: 60e: R_X86_64_PLT32	__stack_chk_fail-0x4
 - `px3-invlpg-completion-order-20261010-01/probe-disassembly.log.gz`: 6c8: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-invlpg-completion-order-20261010-01/host-run.log.gz`: {"run": "px3-invlpg-completion-order-20261010-01", "rows": 68, "error": ""}
 - `px3-invlpg-completion-order-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
 - `px3-invlpg-completion-order-20261010-01/linux-summary.txt`: PX3_EXIT=0
 - `px3-invlpg-completion-order-20261010-01/build.log.gz`: 60e: R_X86_64_PLT32	__stack_chk_fail-0x4
