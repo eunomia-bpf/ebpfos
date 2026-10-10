@@ -1,0 +1,481 @@
+member,function,status,lifted,failure,abi_failure,decode_failure,object,size,decoded_instructions,closures_blocked
+p-linked-constants-20261010/withheld/candidate.json,copy_mc_enhanced_fast_string,unavailable,False,REP MOVSB exception recovery requires its image descriptor,,,linked image extent,15,7,8643
+p-linked-constants-20261010/withheld/candidate.json,__switch_to_asm,unavailable,False,function reads incoming state not bound by its caller ABI: unbound.register.4,,,linked image extent,70,16,8639
+p-linked-constants-20261010/withheld/candidate.json,blake2s_compress_avx512,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,368,71,355
+p-linked-constants-20261010/withheld/candidate.json,blake2s_compress_ssse3,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,576,119,355
+p-linked-constants-20261010/withheld/candidate.json,asm_load_gs_index,unavailable,False,"exception recovery required at offset 3: type/data 1, fixup section .text offset 5260",,"exception recovery required at offset 3: type/data 1, fixup section .text offset 5260",linked image extent,28,0,81
+p-linked-constants-20261010/withheld/candidate.json,ibt_selftest,unavailable,False,unresolved external/indirect branch: ,,,linked image extent,9,2,9
+p-linked-constants-20261010/withheld/candidate.json,int3_selftest_asm,unavailable,False,unsupported opcode (semantics or KOperation required): INT3,,,LLVM module assembly,6,6,6
+p-linked-constants-20261010/withheld/candidate.json,copy_to_nontemporal,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,327,103,3
+p-linked-constants-20261010/withheld/candidate.json,csum_partial_copy_generic,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,467,135,3
+p-linked-constants-20261010/withheld/candidate.json,asm_acpi_mp_play_dead,unavailable,False,unresolved external/indirect branch: ,,,linked image extent,18,5,2
+p-linked-constants-20261010/withheld/candidate.json,rdmsr_safe_regs,unavailable,False,safe RDMSR requires its image descriptor,,,linked image extent,78,26,2
+p-linked-constants-20261010/withheld/candidate.json,wrmsr_safe_regs,unavailable,False,safe WRMSR requires its image descriptor,,,linked image extent,78,26,2
+p-linked-constants-20261010/withheld/candidate.json,__memcpy,lifted,True,,,,linked image extent,15,2,1
+p-linked-constants-20261010/withheld/candidate.json,__pi_startup_64_load_idt,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,92,19,1
+p-linked-constants-20261010/withheld/candidate.json,copy_page,lifted,True,,,,linked image extent,15,6,1
+p-linked-constants-20261010/withheld/candidate.json,sha256_ni_finup2x,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,2391,488,1
+p-linked-constants-20261010/withheld/candidate.json,sha256_ni_transform,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,761,174,1
+p-linked-constants-20261010/withheld/candidate.json,sha256_transform_avx,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,3236,872,1
+p-linked-constants-20261010/withheld/candidate.json,sha256_transform_rorx,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,4343,1126,1
+p-linked-constants-20261010/withheld/candidate.json,sha256_transform_ssse3,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,3328,917,1
+p-linked-constants-20261010/withheld/candidate.json,write_ibpb,unavailable,False,call requires a linked scalar C register ABI,,,linked image extent,47,14,1
+p-linked-constants-20261010/withheld/candidate.json,__WARN_trap,unavailable,False,unsupported declared ABI,unsupported declared ABI,,linked image extent,6,2,0
+p-linked-constants-20261010/withheld/candidate.json,__clear_pages_unrolled,lifted,True,,,,linked image extent,58,16,0
+p-linked-constants-20261010/withheld/candidate.json,__fentry__,lifted,True,,,,linked image extent,1,1,0
+p-linked-constants-20261010/withheld/candidate.json,__get_user_1,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,29,0,0
+p-linked-constants-20261010/withheld/candidate.json,__get_user_2,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,29,0,0
+p-linked-constants-20261010/withheld/candidate.json,__get_user_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,28,0,0
+p-linked-constants-20261010/withheld/candidate.json,__get_user_8,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,29,0,0
+p-linked-constants-20261010/withheld/candidate.json,__get_user_nocheck_1,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,15,0,0
+p-linked-constants-20261010/withheld/candidate.json,__get_user_nocheck_2,unavailable,False,out-of-line recovery has no sized executable symbol,no observed caller ABI,out-of-line recovery has no sized executable symbol,linked image extent,15,0,0
+p-linked-constants-20261010/withheld/candidate.json,__get_user_nocheck_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,14,0,0
+p-linked-constants-20261010/withheld/candidate.json,__get_user_nocheck_8,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,15,0,0
+p-linked-constants-20261010/withheld/candidate.json,__memmove,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,425,114,0
+p-linked-constants-20261010/withheld/candidate.json,__memset,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,21,2,0
+p-linked-constants-20261010/withheld/candidate.json,__pi___startup_64,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,711,175,0
+p-linked-constants-20261010/withheld/candidate.json,__pi_memcpy,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,15,2,0
+p-linked-constants-20261010/withheld/candidate.json,__pi_memset,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,21,2,0
+p-linked-constants-20261010/withheld/candidate.json,__pi_startup_64_setup_gdt_idt,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,70,16,0
+p-linked-constants-20261010/withheld/candidate.json,__put_user_1,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,21,0,0
+p-linked-constants-20261010/withheld/candidate.json,__put_user_2,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,22,0,0
+p-linked-constants-20261010/withheld/candidate.json,__put_user_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,21,0,0
+p-linked-constants-20261010/withheld/candidate.json,__put_user_8,unavailable,False,out-of-line recovery has no sized executable symbol,incompatible single-call register ABIs,out-of-line recovery has no sized executable symbol,linked image extent,22,0,0
+p-linked-constants-20261010/withheld/candidate.json,__put_user_nocheck_1,unavailable,False,out-of-line recovery has no sized executable symbol,no observed caller ABI,out-of-line recovery has no sized executable symbol,linked image extent,11,0,0
+p-linked-constants-20261010/withheld/candidate.json,__put_user_nocheck_2,unavailable,False,out-of-line recovery has no sized executable symbol,no observed caller ABI,out-of-line recovery has no sized executable symbol,linked image extent,12,0,0
+p-linked-constants-20261010/withheld/candidate.json,__put_user_nocheck_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,11,0,0
+p-linked-constants-20261010/withheld/candidate.json,__put_user_nocheck_8,unavailable,False,out-of-line recovery has no sized executable symbol,incompatible single-call register ABIs,out-of-line recovery has no sized executable symbol,linked image extent,12,0,0
+p-linked-constants-20261010/withheld/candidate.json,__static_call_return,lifted,True,,,,linked image extent,2,1,0
+p-linked-constants-20261010/withheld/candidate.json,__sw_hweight32,lifted,True,,,,linked image extent,56,19,0
+p-linked-constants-20261010/withheld/candidate.json,__sw_hweight64,lifted,True,,,,linked image extent,94,24,0
+p-linked-constants-20261010/withheld/candidate.json,arch_bpf_timed_may_goto,unavailable,False,local frame call requires stack argument and escape analysis,,,linked image extent,36,20,0
+p-linked-constants-20261010/withheld/candidate.json,clear_bhb_loop,unavailable,False,call requires a linked scalar C register ABI,,,linked image extent,166,17,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_epoll_pwait,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_epoll_pwait2,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_fadvise64_64,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_fanotify_mark,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_get_robust_list,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_getitimer,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_getsockopt,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_io_pgetevents,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_io_pgetevents_time64,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_io_setup,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_io_submit,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_ipc,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_kexec_load,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_keyctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_mq_getsetattr,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_mq_notify,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_mq_open,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_msgctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_msgrcv,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_msgsnd,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_old_msgctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_old_semctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_old_shmctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_open_by_handle_at,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_ppoll_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_process_vm_readv,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_process_vm_writev,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_pselect6_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_recv,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_recvfrom,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_recvmmsg_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_recvmmsg_time64,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_recvmsg,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_rt_sigtimedwait_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_s390_ipc,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_semctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_sendmmsg,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_sendmsg,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_set_robust_list,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_setitimer,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_setsockopt,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_shmat,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_shmctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_signalfd,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_signalfd4,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_socketcall,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,compat_sys_timer_create,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/candidate.json,copy_page_regs,lifted,True,,,,linked image extent,216,53,0
+p-linked-constants-20261010/withheld/candidate.json,ftrace_caller,unavailable,False,native frame address escapes its private stack object,,,linked image extent,195,33,0
+p-linked-constants-20261010/withheld/candidate.json,ftrace_regs_caller,unavailable,False,call requires a linked scalar C register ABI,,,linked image extent,477,91,0
+p-linked-constants-20261010/withheld/candidate.json,ftrace_stub,lifted,True,,,,linked image extent,5,2,0
+p-linked-constants-20261010/withheld/candidate.json,ftrace_stub_direct_tramp,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,1,1,0
+p-linked-constants-20261010/withheld/candidate.json,ftrace_stub_graph,lifted,True,,,,linked image extent,5,2,0
+p-linked-constants-20261010/withheld/candidate.json,int3_selftest_callee,lifted,True,,,,LLVM module assembly,7,2,0
+p-linked-constants-20261010/withheld/candidate.json,memcpy,lifted,True,,,,linked image extent,15,2,0
+p-linked-constants-20261010/withheld/candidate.json,memcpy_orig,lifted,True,,,,linked image extent,271,74,0
+p-linked-constants-20261010/withheld/candidate.json,memmove,lifted,True,,,,linked image extent,425,114,0
+p-linked-constants-20261010/withheld/candidate.json,memset,lifted,True,,,,linked image extent,21,2,0
+p-linked-constants-20261010/withheld/candidate.json,memset_orig,lifted,True,,,,linked image extent,172,48,0
+p-linked-constants-20261010/withheld/candidate.json,native_save_fl,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,7,4,0
+p-linked-constants-20261010/withheld/candidate.json,nop_func,lifted,True,,,,LLVM module assembly,5,2,0
+p-linked-constants-20261010/withheld/candidate.json,preempt_schedule_notrace_thunk,lifted,True,,,,linked image extent,37,23,0
+p-linked-constants-20261010/withheld/candidate.json,preempt_schedule_thunk,lifted,True,,,,linked image extent,37,23,0
+p-linked-constants-20261010/withheld/candidate.json,rep_movs_alternative,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,113,41,0
+p-linked-constants-20261010/withheld/candidate.json,rep_stos_alternative,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,103,35,0
+p-linked-constants-20261010/withheld/candidate.json,sev_verify_cbit,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,4,2,0
+p-linked-constants-20261010/withheld/candidate.json,this_cpu_cmpxchg16b_emu,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,45,16,0
+p-linked-constants-20261010/withheld/candidate.json,verify_cpu,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,241,72,0
+p-linked-constants-20261010/withheld/candidate.json,warn_thunk_thunk,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,37,23,0
+p-linked-constants-20261010/withheld/baseline.json,copy_mc_enhanced_fast_string,unavailable,False,REP MOVSB exception recovery requires its image descriptor,,,linked image extent,15,7,8643
+p-linked-constants-20261010/withheld/baseline.json,__switch_to_asm,unavailable,False,function reads incoming state not bound by its caller ABI: unbound.register.4,,,linked image extent,70,16,8639
+p-linked-constants-20261010/withheld/baseline.json,blake2s_compress_avx512,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,368,71,355
+p-linked-constants-20261010/withheld/baseline.json,blake2s_compress_ssse3,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,576,119,355
+p-linked-constants-20261010/withheld/baseline.json,asm_load_gs_index,unavailable,False,"exception recovery required at offset 3: type/data 1, fixup section .text offset 5260",,"exception recovery required at offset 3: type/data 1, fixup section .text offset 5260",linked image extent,28,0,81
+p-linked-constants-20261010/withheld/baseline.json,ibt_selftest,unavailable,False,unresolved external/indirect branch: ,,,linked image extent,9,2,9
+p-linked-constants-20261010/withheld/baseline.json,int3_selftest_asm,unavailable,False,unsupported opcode (semantics or KOperation required): INT3,,,LLVM module assembly,6,6,6
+p-linked-constants-20261010/withheld/baseline.json,copy_to_nontemporal,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,327,103,3
+p-linked-constants-20261010/withheld/baseline.json,csum_partial_copy_generic,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,467,135,3
+p-linked-constants-20261010/withheld/baseline.json,asm_acpi_mp_play_dead,unavailable,False,unresolved external/indirect branch: ,,,linked image extent,18,5,2
+p-linked-constants-20261010/withheld/baseline.json,rdmsr_safe_regs,unavailable,False,safe RDMSR requires its image descriptor,,,linked image extent,78,26,2
+p-linked-constants-20261010/withheld/baseline.json,wrmsr_safe_regs,unavailable,False,safe WRMSR requires its image descriptor,,,linked image extent,78,26,2
+p-linked-constants-20261010/withheld/baseline.json,__memcpy,lifted,True,,,,linked image extent,15,2,1
+p-linked-constants-20261010/withheld/baseline.json,__pi_startup_64_load_idt,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,92,19,1
+p-linked-constants-20261010/withheld/baseline.json,copy_page,lifted,True,,,,linked image extent,15,6,1
+p-linked-constants-20261010/withheld/baseline.json,sha256_ni_finup2x,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,2391,488,1
+p-linked-constants-20261010/withheld/baseline.json,sha256_ni_transform,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,761,174,1
+p-linked-constants-20261010/withheld/baseline.json,sha256_transform_avx,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,3236,872,1
+p-linked-constants-20261010/withheld/baseline.json,sha256_transform_rorx,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,4343,1126,1
+p-linked-constants-20261010/withheld/baseline.json,sha256_transform_ssse3,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,3328,917,1
+p-linked-constants-20261010/withheld/baseline.json,write_ibpb,unavailable,False,call requires a linked scalar C register ABI,,,linked image extent,47,14,1
+p-linked-constants-20261010/withheld/baseline.json,__WARN_trap,unavailable,False,unsupported declared ABI,unsupported declared ABI,,linked image extent,6,2,0
+p-linked-constants-20261010/withheld/baseline.json,__clear_pages_unrolled,lifted,True,,,,linked image extent,58,16,0
+p-linked-constants-20261010/withheld/baseline.json,__fentry__,lifted,True,,,,linked image extent,1,1,0
+p-linked-constants-20261010/withheld/baseline.json,__get_user_1,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,29,0,0
+p-linked-constants-20261010/withheld/baseline.json,__get_user_2,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,29,0,0
+p-linked-constants-20261010/withheld/baseline.json,__get_user_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,28,0,0
+p-linked-constants-20261010/withheld/baseline.json,__get_user_8,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,29,0,0
+p-linked-constants-20261010/withheld/baseline.json,__get_user_nocheck_1,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,15,0,0
+p-linked-constants-20261010/withheld/baseline.json,__get_user_nocheck_2,unavailable,False,out-of-line recovery has no sized executable symbol,no observed caller ABI,out-of-line recovery has no sized executable symbol,linked image extent,15,0,0
+p-linked-constants-20261010/withheld/baseline.json,__get_user_nocheck_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,14,0,0
+p-linked-constants-20261010/withheld/baseline.json,__get_user_nocheck_8,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,15,0,0
+p-linked-constants-20261010/withheld/baseline.json,__memmove,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,425,114,0
+p-linked-constants-20261010/withheld/baseline.json,__memset,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,21,2,0
+p-linked-constants-20261010/withheld/baseline.json,__pi___startup_64,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,711,175,0
+p-linked-constants-20261010/withheld/baseline.json,__pi_memcpy,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,15,2,0
+p-linked-constants-20261010/withheld/baseline.json,__pi_memset,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,21,2,0
+p-linked-constants-20261010/withheld/baseline.json,__pi_startup_64_setup_gdt_idt,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,70,16,0
+p-linked-constants-20261010/withheld/baseline.json,__put_user_1,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,21,0,0
+p-linked-constants-20261010/withheld/baseline.json,__put_user_2,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,22,0,0
+p-linked-constants-20261010/withheld/baseline.json,__put_user_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,21,0,0
+p-linked-constants-20261010/withheld/baseline.json,__put_user_8,unavailable,False,out-of-line recovery has no sized executable symbol,incompatible single-call register ABIs,out-of-line recovery has no sized executable symbol,linked image extent,22,0,0
+p-linked-constants-20261010/withheld/baseline.json,__put_user_nocheck_1,unavailable,False,out-of-line recovery has no sized executable symbol,no observed caller ABI,out-of-line recovery has no sized executable symbol,linked image extent,11,0,0
+p-linked-constants-20261010/withheld/baseline.json,__put_user_nocheck_2,unavailable,False,out-of-line recovery has no sized executable symbol,no observed caller ABI,out-of-line recovery has no sized executable symbol,linked image extent,12,0,0
+p-linked-constants-20261010/withheld/baseline.json,__put_user_nocheck_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,11,0,0
+p-linked-constants-20261010/withheld/baseline.json,__put_user_nocheck_8,unavailable,False,out-of-line recovery has no sized executable symbol,incompatible single-call register ABIs,out-of-line recovery has no sized executable symbol,linked image extent,12,0,0
+p-linked-constants-20261010/withheld/baseline.json,__static_call_return,lifted,True,,,,linked image extent,2,1,0
+p-linked-constants-20261010/withheld/baseline.json,__sw_hweight32,lifted,True,,,,linked image extent,56,19,0
+p-linked-constants-20261010/withheld/baseline.json,__sw_hweight64,lifted,True,,,,linked image extent,94,24,0
+p-linked-constants-20261010/withheld/baseline.json,arch_bpf_timed_may_goto,unavailable,False,local frame call requires stack argument and escape analysis,,,linked image extent,36,20,0
+p-linked-constants-20261010/withheld/baseline.json,clear_bhb_loop,unavailable,False,call requires a linked scalar C register ABI,,,linked image extent,166,17,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_epoll_pwait,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_epoll_pwait2,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_fadvise64_64,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_fanotify_mark,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_get_robust_list,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_getitimer,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_getsockopt,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_io_pgetevents,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_io_pgetevents_time64,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_io_setup,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_io_submit,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_ipc,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_kexec_load,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_keyctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_mq_getsetattr,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_mq_notify,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_mq_open,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_msgctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_msgrcv,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_msgsnd,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_old_msgctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_old_semctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_old_shmctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_open_by_handle_at,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_ppoll_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_process_vm_readv,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_process_vm_writev,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_pselect6_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_recv,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_recvfrom,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_recvmmsg_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_recvmmsg_time64,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_recvmsg,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_rt_sigtimedwait_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_s390_ipc,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_semctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_sendmmsg,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_sendmsg,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_set_robust_list,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_setitimer,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_setsockopt,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_shmat,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_shmctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_signalfd,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_signalfd4,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_socketcall,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,compat_sys_timer_create,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/withheld/baseline.json,copy_page_regs,lifted,True,,,,linked image extent,216,53,0
+p-linked-constants-20261010/withheld/baseline.json,ftrace_caller,unavailable,False,native frame address escapes its private stack object,,,linked image extent,195,33,0
+p-linked-constants-20261010/withheld/baseline.json,ftrace_regs_caller,unavailable,False,call requires a linked scalar C register ABI,,,linked image extent,477,91,0
+p-linked-constants-20261010/withheld/baseline.json,ftrace_stub,lifted,True,,,,linked image extent,5,2,0
+p-linked-constants-20261010/withheld/baseline.json,ftrace_stub_direct_tramp,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,1,1,0
+p-linked-constants-20261010/withheld/baseline.json,ftrace_stub_graph,lifted,True,,,,linked image extent,5,2,0
+p-linked-constants-20261010/withheld/baseline.json,int3_selftest_callee,lifted,True,,,,LLVM module assembly,7,2,0
+p-linked-constants-20261010/withheld/baseline.json,memcpy,lifted,True,,,,linked image extent,15,2,0
+p-linked-constants-20261010/withheld/baseline.json,memcpy_orig,lifted,True,,,,linked image extent,271,74,0
+p-linked-constants-20261010/withheld/baseline.json,memmove,lifted,True,,,,linked image extent,425,114,0
+p-linked-constants-20261010/withheld/baseline.json,memset,lifted,True,,,,linked image extent,21,2,0
+p-linked-constants-20261010/withheld/baseline.json,memset_orig,lifted,True,,,,linked image extent,172,48,0
+p-linked-constants-20261010/withheld/baseline.json,native_save_fl,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,7,4,0
+p-linked-constants-20261010/withheld/baseline.json,nop_func,lifted,True,,,,LLVM module assembly,5,2,0
+p-linked-constants-20261010/withheld/baseline.json,preempt_schedule_notrace_thunk,lifted,True,,,,linked image extent,37,23,0
+p-linked-constants-20261010/withheld/baseline.json,preempt_schedule_thunk,lifted,True,,,,linked image extent,37,23,0
+p-linked-constants-20261010/withheld/baseline.json,rep_movs_alternative,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,113,41,0
+p-linked-constants-20261010/withheld/baseline.json,rep_stos_alternative,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,103,35,0
+p-linked-constants-20261010/withheld/baseline.json,sev_verify_cbit,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,4,2,0
+p-linked-constants-20261010/withheld/baseline.json,this_cpu_cmpxchg16b_emu,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,45,16,0
+p-linked-constants-20261010/withheld/baseline.json,verify_cpu,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,241,72,0
+p-linked-constants-20261010/withheld/baseline.json,warn_thunk_thunk,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,37,23,0
+p-linked-constants-20261010/candidate.json,copy_mc_enhanced_fast_string,unavailable,False,REP MOVSB exception recovery requires its image descriptor,,,linked image extent,15,7,8643
+p-linked-constants-20261010/candidate.json,__switch_to_asm,unavailable,False,function reads incoming state not bound by its caller ABI: unbound.register.4,,,linked image extent,70,16,8639
+p-linked-constants-20261010/candidate.json,blake2s_compress_avx512,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,368,71,355
+p-linked-constants-20261010/candidate.json,blake2s_compress_ssse3,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,576,119,355
+p-linked-constants-20261010/candidate.json,asm_load_gs_index,unavailable,False,"exception recovery required at offset 3: type/data 1, fixup section .text offset 5260",,"exception recovery required at offset 3: type/data 1, fixup section .text offset 5260",linked image extent,28,0,81
+p-linked-constants-20261010/candidate.json,ibt_selftest,unavailable,False,unresolved external/indirect branch: ,,,linked image extent,9,2,9
+p-linked-constants-20261010/candidate.json,int3_selftest_asm,unavailable,False,unsupported opcode (semantics or KOperation required): INT3,,,LLVM module assembly,6,6,6
+p-linked-constants-20261010/candidate.json,copy_to_nontemporal,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,327,103,3
+p-linked-constants-20261010/candidate.json,csum_partial_copy_generic,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,467,135,3
+p-linked-constants-20261010/candidate.json,asm_acpi_mp_play_dead,unavailable,False,unresolved external/indirect branch: ,,,linked image extent,18,5,2
+p-linked-constants-20261010/candidate.json,rdmsr_safe_regs,unavailable,False,safe RDMSR requires its image descriptor,,,linked image extent,78,26,2
+p-linked-constants-20261010/candidate.json,wrmsr_safe_regs,unavailable,False,safe WRMSR requires its image descriptor,,,linked image extent,78,26,2
+p-linked-constants-20261010/candidate.json,__memcpy,lifted,True,,,,linked image extent,15,2,1
+p-linked-constants-20261010/candidate.json,__pi_startup_64_load_idt,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,92,19,1
+p-linked-constants-20261010/candidate.json,copy_page,lifted,True,,,,linked image extent,15,6,1
+p-linked-constants-20261010/candidate.json,sha256_ni_finup2x,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,2391,488,1
+p-linked-constants-20261010/candidate.json,sha256_ni_transform,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,761,174,1
+p-linked-constants-20261010/candidate.json,sha256_transform_avx,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,3236,872,1
+p-linked-constants-20261010/candidate.json,sha256_transform_rorx,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,4343,1126,1
+p-linked-constants-20261010/candidate.json,sha256_transform_ssse3,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,3328,917,1
+p-linked-constants-20261010/candidate.json,write_ibpb,unavailable,False,call requires a linked scalar C register ABI,,,linked image extent,47,14,1
+p-linked-constants-20261010/candidate.json,__WARN_trap,unavailable,False,unsupported declared ABI,unsupported declared ABI,,linked image extent,6,2,0
+p-linked-constants-20261010/candidate.json,__clear_pages_unrolled,lifted,True,,,,linked image extent,58,16,0
+p-linked-constants-20261010/candidate.json,__fentry__,lifted,True,,,,linked image extent,1,1,0
+p-linked-constants-20261010/candidate.json,__get_user_1,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,29,0,0
+p-linked-constants-20261010/candidate.json,__get_user_2,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,29,0,0
+p-linked-constants-20261010/candidate.json,__get_user_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,28,0,0
+p-linked-constants-20261010/candidate.json,__get_user_8,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,29,0,0
+p-linked-constants-20261010/candidate.json,__get_user_nocheck_1,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,15,0,0
+p-linked-constants-20261010/candidate.json,__get_user_nocheck_2,unavailable,False,out-of-line recovery has no sized executable symbol,no observed caller ABI,out-of-line recovery has no sized executable symbol,linked image extent,15,0,0
+p-linked-constants-20261010/candidate.json,__get_user_nocheck_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,14,0,0
+p-linked-constants-20261010/candidate.json,__get_user_nocheck_8,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,15,0,0
+p-linked-constants-20261010/candidate.json,__memmove,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,425,114,0
+p-linked-constants-20261010/candidate.json,__memset,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,21,2,0
+p-linked-constants-20261010/candidate.json,__pi___startup_64,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,711,175,0
+p-linked-constants-20261010/candidate.json,__pi_memcpy,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,15,2,0
+p-linked-constants-20261010/candidate.json,__pi_memset,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,21,2,0
+p-linked-constants-20261010/candidate.json,__pi_startup_64_setup_gdt_idt,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,70,16,0
+p-linked-constants-20261010/candidate.json,__put_user_1,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,21,0,0
+p-linked-constants-20261010/candidate.json,__put_user_2,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,22,0,0
+p-linked-constants-20261010/candidate.json,__put_user_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,21,0,0
+p-linked-constants-20261010/candidate.json,__put_user_8,unavailable,False,out-of-line recovery has no sized executable symbol,incompatible single-call register ABIs,out-of-line recovery has no sized executable symbol,linked image extent,22,0,0
+p-linked-constants-20261010/candidate.json,__put_user_nocheck_1,unavailable,False,out-of-line recovery has no sized executable symbol,no observed caller ABI,out-of-line recovery has no sized executable symbol,linked image extent,11,0,0
+p-linked-constants-20261010/candidate.json,__put_user_nocheck_2,unavailable,False,out-of-line recovery has no sized executable symbol,no observed caller ABI,out-of-line recovery has no sized executable symbol,linked image extent,12,0,0
+p-linked-constants-20261010/candidate.json,__put_user_nocheck_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,11,0,0
+p-linked-constants-20261010/candidate.json,__put_user_nocheck_8,unavailable,False,out-of-line recovery has no sized executable symbol,incompatible single-call register ABIs,out-of-line recovery has no sized executable symbol,linked image extent,12,0,0
+p-linked-constants-20261010/candidate.json,__static_call_return,lifted,True,,,,linked image extent,2,1,0
+p-linked-constants-20261010/candidate.json,__sw_hweight32,lifted,True,,,,linked image extent,56,19,0
+p-linked-constants-20261010/candidate.json,__sw_hweight64,lifted,True,,,,linked image extent,94,24,0
+p-linked-constants-20261010/candidate.json,arch_bpf_timed_may_goto,unavailable,False,local frame call requires stack argument and escape analysis,,,linked image extent,36,20,0
+p-linked-constants-20261010/candidate.json,clear_bhb_loop,unavailable,False,call requires a linked scalar C register ABI,,,linked image extent,166,17,0
+p-linked-constants-20261010/candidate.json,compat_sys_epoll_pwait,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_epoll_pwait2,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_fadvise64_64,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_fanotify_mark,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_get_robust_list,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_getitimer,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_getsockopt,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_io_pgetevents,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_io_pgetevents_time64,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_io_setup,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_io_submit,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_ipc,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_kexec_load,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_keyctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_mq_getsetattr,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_mq_notify,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_mq_open,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_msgctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_msgrcv,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_msgsnd,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_old_msgctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_old_semctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_old_shmctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_open_by_handle_at,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_ppoll_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_process_vm_readv,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_process_vm_writev,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_pselect6_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_recv,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_recvfrom,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_recvmmsg_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_recvmmsg_time64,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_recvmsg,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_rt_sigtimedwait_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_s390_ipc,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_semctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_sendmmsg,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_sendmsg,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_set_robust_list,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_setitimer,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_setsockopt,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_shmat,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_shmctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_signalfd,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_signalfd4,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_socketcall,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,compat_sys_timer_create,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/candidate.json,copy_page_regs,lifted,True,,,,linked image extent,216,53,0
+p-linked-constants-20261010/candidate.json,ftrace_caller,unavailable,False,native frame address escapes its private stack object,,,linked image extent,195,33,0
+p-linked-constants-20261010/candidate.json,ftrace_regs_caller,unavailable,False,call requires a linked scalar C register ABI,,,linked image extent,477,91,0
+p-linked-constants-20261010/candidate.json,ftrace_stub,lifted,True,,,,linked image extent,5,2,0
+p-linked-constants-20261010/candidate.json,ftrace_stub_direct_tramp,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,1,1,0
+p-linked-constants-20261010/candidate.json,ftrace_stub_graph,lifted,True,,,,linked image extent,5,2,0
+p-linked-constants-20261010/candidate.json,int3_selftest_callee,lifted,True,,,,LLVM module assembly,7,2,0
+p-linked-constants-20261010/candidate.json,memcpy,lifted,True,,,,linked image extent,15,2,0
+p-linked-constants-20261010/candidate.json,memcpy_orig,lifted,True,,,,linked image extent,271,74,0
+p-linked-constants-20261010/candidate.json,memmove,lifted,True,,,,linked image extent,425,114,0
+p-linked-constants-20261010/candidate.json,memset,lifted,True,,,,linked image extent,21,2,0
+p-linked-constants-20261010/candidate.json,memset_orig,lifted,True,,,,linked image extent,172,48,0
+p-linked-constants-20261010/candidate.json,native_save_fl,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,7,4,0
+p-linked-constants-20261010/candidate.json,nop_func,lifted,True,,,,LLVM module assembly,5,2,0
+p-linked-constants-20261010/candidate.json,preempt_schedule_notrace_thunk,lifted,True,,,,linked image extent,37,23,0
+p-linked-constants-20261010/candidate.json,preempt_schedule_thunk,lifted,True,,,,linked image extent,37,23,0
+p-linked-constants-20261010/candidate.json,rep_movs_alternative,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,113,41,0
+p-linked-constants-20261010/candidate.json,rep_stos_alternative,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,103,35,0
+p-linked-constants-20261010/candidate.json,sev_verify_cbit,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,4,2,0
+p-linked-constants-20261010/candidate.json,this_cpu_cmpxchg16b_emu,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,45,16,0
+p-linked-constants-20261010/candidate.json,verify_cpu,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,241,72,0
+p-linked-constants-20261010/candidate.json,warn_thunk_thunk,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,37,23,0
+p-linked-constants-20261010/baseline.json,copy_mc_enhanced_fast_string,unavailable,False,REP MOVSB exception recovery requires its image descriptor,,,linked image extent,15,7,8643
+p-linked-constants-20261010/baseline.json,__switch_to_asm,unavailable,False,function reads incoming state not bound by its caller ABI: unbound.register.4,,,linked image extent,70,16,8639
+p-linked-constants-20261010/baseline.json,blake2s_compress_avx512,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,368,71,355
+p-linked-constants-20261010/baseline.json,blake2s_compress_ssse3,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,576,119,355
+p-linked-constants-20261010/baseline.json,asm_load_gs_index,unavailable,False,"exception recovery required at offset 3: type/data 1, fixup section .text offset 5260",,"exception recovery required at offset 3: type/data 1, fixup section .text offset 5260",linked image extent,28,0,81
+p-linked-constants-20261010/baseline.json,ibt_selftest,unavailable,False,unresolved external/indirect branch: ,,,linked image extent,9,2,9
+p-linked-constants-20261010/baseline.json,int3_selftest_asm,unavailable,False,unsupported opcode (semantics or KOperation required): INT3,,,LLVM module assembly,6,6,6
+p-linked-constants-20261010/baseline.json,copy_to_nontemporal,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,327,103,3
+p-linked-constants-20261010/baseline.json,csum_partial_copy_generic,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,467,135,3
+p-linked-constants-20261010/baseline.json,asm_acpi_mp_play_dead,unavailable,False,unresolved external/indirect branch: ,,,linked image extent,18,5,2
+p-linked-constants-20261010/baseline.json,rdmsr_safe_regs,unavailable,False,safe RDMSR requires its image descriptor,,,linked image extent,78,26,2
+p-linked-constants-20261010/baseline.json,wrmsr_safe_regs,unavailable,False,safe WRMSR requires its image descriptor,,,linked image extent,78,26,2
+p-linked-constants-20261010/baseline.json,__memcpy,lifted,True,,,,linked image extent,15,2,1
+p-linked-constants-20261010/baseline.json,__pi_startup_64_load_idt,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,92,19,1
+p-linked-constants-20261010/baseline.json,copy_page,lifted,True,,,,linked image extent,15,6,1
+p-linked-constants-20261010/baseline.json,sha256_ni_finup2x,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,2391,488,1
+p-linked-constants-20261010/baseline.json,sha256_ni_transform,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,761,174,1
+p-linked-constants-20261010/baseline.json,sha256_transform_avx,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,3236,872,1
+p-linked-constants-20261010/baseline.json,sha256_transform_rorx,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,4343,1126,1
+p-linked-constants-20261010/baseline.json,sha256_transform_ssse3,unavailable,False,non-general-purpose memory base requires typed data binding,,,linked image extent,3328,917,1
+p-linked-constants-20261010/baseline.json,write_ibpb,unavailable,False,call requires a linked scalar C register ABI,,,linked image extent,47,14,1
+p-linked-constants-20261010/baseline.json,__WARN_trap,unavailable,False,unsupported declared ABI,unsupported declared ABI,,linked image extent,6,2,0
+p-linked-constants-20261010/baseline.json,__clear_pages_unrolled,lifted,True,,,,linked image extent,58,16,0
+p-linked-constants-20261010/baseline.json,__fentry__,lifted,True,,,,linked image extent,1,1,0
+p-linked-constants-20261010/baseline.json,__get_user_1,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,29,0,0
+p-linked-constants-20261010/baseline.json,__get_user_2,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,29,0,0
+p-linked-constants-20261010/baseline.json,__get_user_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,28,0,0
+p-linked-constants-20261010/baseline.json,__get_user_8,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,29,0,0
+p-linked-constants-20261010/baseline.json,__get_user_nocheck_1,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,15,0,0
+p-linked-constants-20261010/baseline.json,__get_user_nocheck_2,unavailable,False,out-of-line recovery has no sized executable symbol,no observed caller ABI,out-of-line recovery has no sized executable symbol,linked image extent,15,0,0
+p-linked-constants-20261010/baseline.json,__get_user_nocheck_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,14,0,0
+p-linked-constants-20261010/baseline.json,__get_user_nocheck_8,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,15,0,0
+p-linked-constants-20261010/baseline.json,__memmove,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,425,114,0
+p-linked-constants-20261010/baseline.json,__memset,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,21,2,0
+p-linked-constants-20261010/baseline.json,__pi___startup_64,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,711,175,0
+p-linked-constants-20261010/baseline.json,__pi_memcpy,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,15,2,0
+p-linked-constants-20261010/baseline.json,__pi_memset,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,21,2,0
+p-linked-constants-20261010/baseline.json,__pi_startup_64_setup_gdt_idt,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,70,16,0
+p-linked-constants-20261010/baseline.json,__put_user_1,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,21,0,0
+p-linked-constants-20261010/baseline.json,__put_user_2,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,22,0,0
+p-linked-constants-20261010/baseline.json,__put_user_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,21,0,0
+p-linked-constants-20261010/baseline.json,__put_user_8,unavailable,False,out-of-line recovery has no sized executable symbol,incompatible single-call register ABIs,out-of-line recovery has no sized executable symbol,linked image extent,22,0,0
+p-linked-constants-20261010/baseline.json,__put_user_nocheck_1,unavailable,False,out-of-line recovery has no sized executable symbol,no observed caller ABI,out-of-line recovery has no sized executable symbol,linked image extent,11,0,0
+p-linked-constants-20261010/baseline.json,__put_user_nocheck_2,unavailable,False,out-of-line recovery has no sized executable symbol,no observed caller ABI,out-of-line recovery has no sized executable symbol,linked image extent,12,0,0
+p-linked-constants-20261010/baseline.json,__put_user_nocheck_4,unavailable,False,out-of-line recovery has no sized executable symbol,,out-of-line recovery has no sized executable symbol,linked image extent,11,0,0
+p-linked-constants-20261010/baseline.json,__put_user_nocheck_8,unavailable,False,out-of-line recovery has no sized executable symbol,incompatible single-call register ABIs,out-of-line recovery has no sized executable symbol,linked image extent,12,0,0
+p-linked-constants-20261010/baseline.json,__static_call_return,lifted,True,,,,linked image extent,2,1,0
+p-linked-constants-20261010/baseline.json,__sw_hweight32,lifted,True,,,,linked image extent,56,19,0
+p-linked-constants-20261010/baseline.json,__sw_hweight64,lifted,True,,,,linked image extent,94,24,0
+p-linked-constants-20261010/baseline.json,arch_bpf_timed_may_goto,unavailable,False,local frame call requires stack argument and escape analysis,,,linked image extent,36,20,0
+p-linked-constants-20261010/baseline.json,clear_bhb_loop,unavailable,False,call requires a linked scalar C register ABI,,,linked image extent,166,17,0
+p-linked-constants-20261010/baseline.json,compat_sys_epoll_pwait,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_epoll_pwait2,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_fadvise64_64,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_fanotify_mark,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_get_robust_list,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_getitimer,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_getsockopt,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_io_pgetevents,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_io_pgetevents_time64,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_io_setup,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_io_submit,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_ipc,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_kexec_load,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_keyctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_mq_getsetattr,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_mq_notify,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_mq_open,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_msgctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_msgrcv,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_msgsnd,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_old_msgctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_old_semctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_old_shmctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_open_by_handle_at,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_ppoll_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_process_vm_readv,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_process_vm_writev,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_pselect6_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_recv,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_recvfrom,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_recvmmsg_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_recvmmsg_time64,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_recvmsg,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_rt_sigtimedwait_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_s390_ipc,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_semctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_sendmmsg,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_sendmsg,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_set_robust_list,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_setitimer,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_setsockopt,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_shmat,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_shmctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_signalfd,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_signalfd4,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_socketcall,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,compat_sys_timer_create,assembly alias,False,alias requires prototype-compatible linking to existing IR body,,,,17,,0
+p-linked-constants-20261010/baseline.json,copy_page_regs,lifted,True,,,,linked image extent,216,53,0
+p-linked-constants-20261010/baseline.json,ftrace_caller,unavailable,False,native frame address escapes its private stack object,,,linked image extent,195,33,0
+p-linked-constants-20261010/baseline.json,ftrace_regs_caller,unavailable,False,call requires a linked scalar C register ABI,,,linked image extent,477,91,0
+p-linked-constants-20261010/baseline.json,ftrace_stub,lifted,True,,,,linked image extent,5,2,0
+p-linked-constants-20261010/baseline.json,ftrace_stub_direct_tramp,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,1,1,0
+p-linked-constants-20261010/baseline.json,ftrace_stub_graph,lifted,True,,,,linked image extent,5,2,0
+p-linked-constants-20261010/baseline.json,int3_selftest_callee,lifted,True,,,,LLVM module assembly,7,2,0
+p-linked-constants-20261010/baseline.json,memcpy,lifted,True,,,,linked image extent,15,2,0
+p-linked-constants-20261010/baseline.json,memcpy_orig,lifted,True,,,,linked image extent,271,74,0
+p-linked-constants-20261010/baseline.json,memmove,lifted,True,,,,linked image extent,425,114,0
+p-linked-constants-20261010/baseline.json,memset,lifted,True,,,,linked image extent,21,2,0
+p-linked-constants-20261010/baseline.json,memset_orig,lifted,True,,,,linked image extent,172,48,0
+p-linked-constants-20261010/baseline.json,native_save_fl,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,7,4,0
+p-linked-constants-20261010/baseline.json,nop_func,lifted,True,,,,LLVM module assembly,5,2,0
+p-linked-constants-20261010/baseline.json,preempt_schedule_notrace_thunk,lifted,True,,,,linked image extent,37,23,0
+p-linked-constants-20261010/baseline.json,preempt_schedule_thunk,lifted,True,,,,linked image extent,37,23,0
+p-linked-constants-20261010/baseline.json,rep_movs_alternative,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,113,41,0
+p-linked-constants-20261010/baseline.json,rep_stos_alternative,unavailable,False,fault MOV requires its image descriptor,,,linked image extent,103,35,0
+p-linked-constants-20261010/baseline.json,sev_verify_cbit,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,4,2,0
+p-linked-constants-20261010/baseline.json,this_cpu_cmpxchg16b_emu,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,45,16,0
+p-linked-constants-20261010/baseline.json,verify_cpu,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,241,72,0
+p-linked-constants-20261010/baseline.json,warn_thunk_thunk,unavailable,False,no observed caller ABI,no observed caller ABI,,linked image extent,37,23,0
