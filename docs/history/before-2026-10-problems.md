@@ -215,6 +215,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-31:** [A successful open was emitted with the wrong result fields](../lessons/history-event-field-order.md) — Raw field order repaired before KVM admission.
 - **07-31:** [Trace shutdown raced with a marked writer operation](../lessons/tracer-shutdown-versus-writer-operation.md) — Observer shutdown serialized; review supplies no race-freedom result.
 - **07-31:** [Broad trace markers overstated concurrent target resolution](../lessons/trace-window-wider-than-kernel-operation.md) — Exact operation boundaries repaired the reviewed attribution defects; retirement lifetime needed a separate oracle.
+- **07-31:** [Tracer arrival order did not define syscall real-time order](../lessons/tracer-arrival-versus-real-time.md) — Oracle ordering corrected in design; traced scope remained bounded.
 - **08-01:** [Recording teardown did not establish when it happened](../lessons/continuation-teardown-event-order.md) — Fixed in the recorded scope.
 - **08-01:** [Internal device numbers did not match the userspace map-key ABI](../lessons/device-number-abi-encoding.md) — Fixed in the recorded scope.
 - **08-01:** [The guest root did not provide a writable mountpoint parent](../lessons/guest-mountpoint-parent.md) — Fixed in the recorded scope.
@@ -259,7 +260,6 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-15:** [Existing component interfaces were mistaken for the research gap](../lessons/novelty-from-interface-or-execution-format.md) — Claim boundary corrected; surveys supplied no completed compiler/runtime result.
 - **08-15:** [Several writers shared one serialized open file description](../lessons/shared-ofd-false-concurrency.md) — Fixed in the recorded scope.
 - **08-15:** [Tracing and ops-table hooks were not a general replacement runtime](../lessons/substitution-hooks.md) — Native hook route retired; compiled replacement remains **open**.
-- **08-15:** [Tracer arrival order did not define syscall real-time order](../lessons/tracer-arrival-versus-real-time.md) — Oracle ordering corrected in design; traced scope remained bounded.
 - **08-16:** [Supervisor activity and retry timing did not track real work](../lessons/automation-activity-and-retry.md) — Fixed in the recorded scope.
 - **08-17:** [An oracle required initial values after the protocol had advanced](../lessons/protocol-oracle-phase-state.md) — Fixed in the recorded scope.
 - **08-18:** [Read calls advanced the call sequence without changing file state](../lessons/call-sequence-state-frontier.md) — Fixed in the recorded scope.
