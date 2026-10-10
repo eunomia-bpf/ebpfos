@@ -1,32 +1,13 @@
-# proto-bpf-private-continuation-repeated-loads-20261010
+# Repeated stock loads retain private-step agreement; final timing assessment pending
 
-Recorded 2026-10-10 from `results/proto-bpf-private-continuation-repeated-loads-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-private-continuation-repeated-loads-20261010/`. LLVM 18.1.3/BPF v3 compiles unchanged pointer-first/last private steps at four/sixteen visits and an empty control from one small ELF. A C++ libbpf harness loads each entry independently with its own data map and keeps the load groups resident. Native code/data stay fixed. One-vCPU/4-GiB KVM runs canonical Linux 7.1.8 #10 with unchanged stock verifier/JIT/budgets.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf private continuation repeated loads 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The [loads and work](proto-bpf-private-continuation-repeated-loads-20261010.admission.csv) admit all groups with paired counters. The [single-invocation checks](proto-bpf-private-continuation-repeated-loads-20261010.checks.csv) retain oracle agreement. The complete [timing samples, first part](proto-bpf-private-continuation-repeated-loads-20261010.samples-1.csv) and [second part](proto-bpf-private-continuation-repeated-loads-20261010.samples-2.csv), with [controls](proto-bpf-private-continuation-repeated-loads-20261010.baselines.csv), retain forward/reverse schedules, rotating load-group order and final snapshot agreement. Intermediate repetitions remain unobserved. Hardware cycles and TSC ticks stay separate; enabled/running equality shows no multiplexing.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Only the cheap forward hot-target workload is measured. Native empty-function and BPF empty-attached-getpid controls remain different entry paths. Loads change JIT placement and data maps together; temporal order, warming, predecessor windows and host scheduling remain confounders. Native windows labelled by load still use unchanged native code/data. Raw observations establish completion, not a general argument-order choice or isolated placement effect.
 
-Observed results (source statements, including failed attempts):
+Current assessment: measured snapshots and load outcomes are recorded, while the [producer report](../../../experiments/proto/bpf-private-continuation-repeated-loads/README.md) is completing derived contrasts/extraction. Raw remains held for that final assessment. There is no product change, Linux effect-history proof, fault/concurrency/lock/IRQ/RCU guarantee or WK gain.
 
-- `proto-bpf-private-continuation-repeated-loads-20261010/btf-functions.csv.gz`: numeric.arg_count.count=21
-- `proto-bpf-private-continuation-repeated-loads-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-private-continuation-repeated-loads-20261010/btf-functions.csv.gz`: numeric.arg_count.max=5.0
-- `proto-bpf-private-continuation-repeated-loads-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=45.0
+Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 95 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-private-continuation-repeated-loads-20261010.001.csv](proto-bpf-private-continuation-repeated-loads-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
