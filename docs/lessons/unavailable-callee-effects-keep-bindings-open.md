@@ -8,16 +8,7 @@ On 2026-10-10 [73e161aa](https://github.com/eunomia-bpf/ebpfos/commit/73e161aa) 
 
 WK already lifts assembly before target discovery, but `__switch_to_asm` remains unavailable on register 4, RSP. The report counts 8,639 blocked closures. Earlier retained discovery records the writing declaration in `__schedule`, instruction 625. Current inventories retain eight unassociated static updates and 19,377 unassociated writes; APIC has two known targets and clock read five, but both bindings remain open. The 29 lifted/44 unavailable/47 alias assembly inventory and source dependency ranks are prerequisites, not predicted admission gains. These exact scopes are in the [dated analysis](../../experiments/sc-static-calls/effect-prerequisites.md).
 
-The subsequent [SC native-write-footprint check](../../experiments/sc-static-calls/native-write-footprint.md)
-found that separating a known write address from unbound stored bits was
-still insufficient: both actual scheduler arguments retained BTF source
-identities 228, 54422 and 54423, while the native tail prototype selected
-54422. `scoped.jsonl` in `results/sc-native-write-footprint-20261010.tar.gz`
-records complete 2,368-byte domains and the refused candidate. No effects
-changed; the product edits were withdrawn. This host result teaches a
-separate obligation: an assembly tail's input mapping must preserve effects
-on every actual source storage domain, not merely its physical pointer ABI
-or one native prototype. It establishes no stock admission or execution.
+The 2026-10-10 [95b9d689 native-tail control](https://github.com/eunomia-bpf/ebpfos/commit/95b9d68906263d2aeca1001828a2e7c3c63842f0) has its own [source-domain effect lesson](native-tail-effects-source-domains.md). Even complete instruction writes did not establish effect coverage across the actual caller's multiple source identities. The candidate was withdrawn with zero changed effects or admissions. [Host analysis/CSV](../../experiments/sc-static-calls/native-write-footprint.md).
 
 ## Root cause
 
