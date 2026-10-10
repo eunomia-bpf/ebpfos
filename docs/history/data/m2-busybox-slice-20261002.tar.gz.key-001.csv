@@ -1,6 +1,4 @@
 member,line_in_preview,record,key,value
 m2-busybox-slice-20261002/console.log,14,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 m2-busybox-slice-20261002/console.log,18,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-m2-busybox-slice-20261002/console.log,174,observation,text,PrrVqTEAAA==
-m2-busybox-slice-20261002/console.log,174,field,PrrVqTEAAA,=
 m2-busybox-slice-20261002/trace.txt,3,observation,text,# CPU  DURATION                  FUNCTION CALLS

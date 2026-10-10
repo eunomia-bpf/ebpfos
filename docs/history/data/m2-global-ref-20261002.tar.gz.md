@@ -1,5 +1,7 @@
 # m2-global-ref-20261002.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/m2-global-ref-20261002.tar.gz`. Run date 2026-10-02 (name); lane M2; stored allocation 36,864 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -51,4 +53,4 @@ Current assessment: the observed outputs remain historical facts for this source
 
 Inspection listed 9 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-CSV extracts: [m2-global-ref-20261002.tar.gz.001.csv](m2-global-ref-20261002.tar.gz.001.csv).
+CSV extracts: [m2-global-ref-20261002.tar.gz.key-001.csv](m2-global-ref-20261002.tar.gz.key-001.csv).
