@@ -898,6 +898,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A zero-byte cached output interrupted a whole-image replay](lessons/damaged-generated-cache-output.md) — Retained invalid bytes triggered producer recomputation; interrupted replay time remained explicitly incomplete.
 - [One metadata lock serialized independent cache input reads](lessons/cache-global-hash-lock.md) — Moving hashing outside the digest-map lock restored independent reads without a measured whole-image speedup.
 - [A text wrapper queried an absent tar-stream method](lessons/streaming-tar-text-wrapper.md) — Decoding sequential binary member lines avoided a seekability query that stopped CSV extraction.
+- [Guest outcomes inside nested archives](lessons/nested-guest-log-archives.md) — The outer console omitted retained DMA observations until the reader streamed nested guest-log members with their source coordinates.
 - [Default CSV line endings failed the Git whitespace check](lessons/csv-writer-git-whitespace.md) — An explicit LF record terminator preserved parsed values and repaired publication formatting.
 - [A language package changed the English PDF section labels](lessons/language-package-changed-english-section-labels.md) — A document package can alter generated headings even when all authored prose is English.
 - [Successful printing masked a failed report expression](lessons/command-substitution-error-masked-by-output.md) — A shell command that prints the result of a failed command substitution can itself succeed.

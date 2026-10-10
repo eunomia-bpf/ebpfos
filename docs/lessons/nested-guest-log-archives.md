@@ -1,9 +1,60 @@
 # Guest outcomes inside nested archives
 
+Reading the outer console of a run directory can miss workload observations
+stored in a nested guest-log archive. An extract can then contain a successful
+exit and recovery metadata with no warning, yet omit the data needed to
+understand what the guest actually did.
+
+## What happened
+
+On 2026-10-10, [286ced89](https://github.com/eunomia-bpf/ebpfos/commit/286ced89)
+published the corrected DMA observations and this reader lesson.
 The [in-flight DMA reprogramming record](../history/data/px3-device-inflight-reprogram-20261010-01.md) stored its device observations, case outcomes and timings in `results/px3-device-inflight-reprogram-20261010-01/guest-logs-recovered.tar.gz`, inside a raw run directory. The first result reader selected the outer console exit and recovery metadata but skipped that archive. Its extract therefore lacked the workload observations despite having no extraction warning.
 
 On 2026-10-10 the reporting reader was corrected to stream regular members of `guest-logs*.tar.gz` / `.tar.xz` through the existing text reader. It preserves archive/member coordinates and recognizes the observed prototype device and case markers. The corrected adjacent CSV retains the DMA modes, destinations, completion outcomes and timing fields. Validation compared the extracted device, case and result lines against a separate streamed reading of `kernel.log`. No archive member was installed on disk and no guest was rerun. Compiler inputs and images remain excluded from copying.
 
+## Root cause
+
+The directory reader treated the outer console as sufficient text evidence
+and did not enter the observed nested archive. Recognizing the archive's
+successful recovery did not read its workload members. The corrected
+[analysis and CSV](../history/data/px3-device-inflight-reprogram-20261010-01.md)
+retain member/line coordinates and actual native DMA scope.
+
 The original transport error is separate: a shutdown notice interrupted the base64 archive in the serial console. The run retains the original console, decoder error and recovery metadata; the recovered gzip payload passed its checksum check. The [serial-record lesson](interleaved-serial-records.md) describes the same observed trap and the limits of repairing only an exact known insertion. A repaired transport and a zero exit do not replace the workload observations.
 
+## Options and trade-offs
+
+Keeping only outer-console fields is cheap but loses already retained
+workload evidence. Extracting all members to disk simplifies inspection but
+consumes shared storage and risks copying large compiler inputs. Streaming
+regular guest-log members through the existing reader costs decompression
+and format handling without installing them; this was chosen. Restricting
+the reader to the observed log archive families keeps scope explicit, so
+unsupported formats must still be reported unresolved. None changes Linux
+effects, stock acceptance or runtime speed. It supports
+[Design Measurement](../design.md) without claiming an independent rerun or
+promoting archive contents into a proof.
+
+## Decision and rule location
+
+The reporting reader streams the observed `guest-logs` archive formats and
+preserves member coordinates. The corrected data analysis cites its extract;
+[AGENTS.md Execution evidence](../../AGENTS.md) owns publication and raw
+retirement. No product admission check or compiler rule follows.
+
+## Notice it early
+
 When reviewing a directory, list its nested guest-log archive before deciding that the console is the complete evidence. Keep the original transport failure alongside the recovered outcomes. [Execution evidence](../../AGENTS.md) owns publication and raw retirement; this lesson adds no admission rule.
+
+Compare selected case/result lines against a separately streamed workload
+member before declaring extraction complete. Distinguish transport recovery,
+guest exit, measured device observations and missing identities.
+
+## Related lessons
+
+- [Interleaved serial records](interleaved-serial-records.md).
+- [Nested compressed tables](nested-compressed-table-extraction.md).
+- [Streaming tar text adapter](streaming-tar-text-wrapper.md).
+- [Raw retention before publication](raw-retention-before-data-publication.md).
+- [Device reprogramming](device-reprogramming-kept-original-dma.md).

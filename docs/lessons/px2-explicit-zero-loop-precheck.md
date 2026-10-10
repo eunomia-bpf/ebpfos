@@ -58,9 +58,6 @@ The precheck therefore narrows the gap without merging the predicates.
 Neither JIT byte equality nor a runtime benefit is claimed from this
 cross-run comparison.
 
-An equivalent early source check can affect ordinary compilation
-asymmetrically, as the following source-based explanation records.
-
 ## Root cause
 
 The early source check affects ordinary compilation
