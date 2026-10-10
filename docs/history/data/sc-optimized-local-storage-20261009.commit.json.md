@@ -1,28 +1,17 @@
-# sc-optimized-local-storage-20261009.commit.json
+# Local-storage historical source publication
 
-Recorded 2026-10-10 from `results/sc-optimized-local-storage-20261009.commit.json`. Run date 2026-10-09 (name); lane SC; stored allocation 4,096 bytes.
+Raw: `results/sc-optimized-local-storage-20261009.commit.json`. [Saved key data](sc-optimized-local-storage-20261009.commit.json.001.csv) preserves the complete original JSON and former report. [Local-storage analysis](sc-optimized-local-storage-20261009.tar.gz.md) explains the associated rule and host comparison.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc optimized local storage 20261009.commit.json. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Retain historical publication/source agreement | 0 credited | Saved publication metadata; no execution |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+## Current result and open problems
 
-Observed results (source statements, including failed attempts):
+The saved publication record identifies commit `4e3a2f29daaed4e48c6a5ed9b982877eb63b5218` and its explicit paths. It reports that the pushed source matches the measured source and that archive hashes/CRC were verified. The CSV preserves the exact historical record. This is not a new publication of compiler changes or an execution result.
 
-- `sc-optimized-local-storage-20261009.commit.json:artifact-counts`: regular_files=1
-- `sc-optimized-local-storage-20261009.commit.json:artifact-counts`: member_bytes=532
+The associated analysis retains failing early attempts, passing host controls, expanded effect descriptions and remaining uncertainty. This auxiliary record supplies no stock KVM admission, native/BPF differential, boot or BusyBox result. Reading its saved JSON launches no compiler, verifier or guest.
 
-The extract contains 14 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+## Retention
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 1 regular files and read 2 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-optimized-local-storage-20261009.commit.json.001.csv](sc-optimized-local-storage-20261009.commit.json.001.csv).
+Raw remains until this report and its CSV are pushed and its actual timestamp is older than a day. [INDEX](INDEX.md) records retirement; historical raw paths identify the original evidence.
