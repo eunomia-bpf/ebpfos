@@ -1,6 +1,10 @@
 # Exported loop labels changed the native branch encodings
 
-The [native loop-placement prototype](../../experiments/proto/native-loop-placement/README.md)
+A reporting symbol's linkage can change the assembler's branch encoding even when its target is nearby. Assuming a requested loop alignment implies a fixed instruction layout can invalidate the intended timing control.
+
+## What happened
+
+On 2026-10-10 [b5d4298e](https://github.com/eunomia-bpf/ebpfos/commit/b5d4298e), the [native loop-placement prototype](../../experiments/proto/native-loop-placement/README.md)
 initially branched to exported labels so the harness could report actual loop
 addresses. Clang/LLVM 18.1.3's x86 assembler emitted `R_X86_64_PLT32`
 relocations for those references. The static linked executable retained
@@ -19,6 +23,16 @@ next 64-byte boundary, with paired extra cost +5.772 cycles (middle half
 This measures a native control, not the cause of the earlier
 [resident-JIT timing spread](px2-resident-jit-timing-spread.md).
 
+## Root cause
+
+The exported branch targets required relocatable symbol references; LLVM kept the wider branch encodings through this static link. Local targets allowed the intended short encoding, while separate aliases preserved address reporting. The raw disassembly establishes the forms, not a universal linker behavior.
+
+## Options and trade-offs
+
+Branching to exported symbols conveniently shares a name with the harness but changed this fixture's code shape. Local branch targets with exported aliases require little assembly work and preserve control-flow semantics while separating reporting from encoding. A linker relaxation change would involve different toolchain work and still need final-byte checks. This native diagnostic changes no stock BPF verdict or product compiler rule. Its two guests cannot isolate branch-width cost; native placement timings cannot be subtracted from BPF timings. Inspecting source-faithful instruction forms supports [Design P4/P6](../design.md).
+
+## Decision and rule location
+
 Inspect object relocations and final instruction lengths before treating a
 source-level label or alignment request as an unchanged machine loop. Exporting
 a reporting symbol need not make it the branch operand. Shortening these
@@ -31,3 +45,11 @@ Both raw runs remain compressed under
 `results/proto-native-loop-placement-20261010/` and
 `results/proto-native-loop-placement-short-20261010/`. Separate guests and
 changed instruction lengths prevent a causal cross-run branch-width price.
+
+## Notice it early
+
+Disassemble object relocations and the final linked executable. Confirm actual loop addresses, branch widths and skipped padding before timing; keep the initial failed-shape control alongside the corrected one.
+
+## Related lessons
+
+[Explicit relocations](explicit-relocations.md), [linked MC PCs](linked-mc-pcs.md), [resident JIT timing](px2-resident-jit-timing-spread.md), [native scratch boundaries](px2-native-scratch-access-boundaries.md).
