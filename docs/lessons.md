@@ -46,6 +46,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [A descriptor store needed its complete destination span](lessons/descriptor-store-complete-destination-span.md) — Exact ten-byte writes permit data-only attribution while short, crossing and callback-overlaid destinations stay unresolved.
+- [A control used an unavailable ElementType constructor](lessons/llvm-elementtype-attribute-construction.md) — The LLVM 18 typed-attribute API repaired a failed host control without removing its assembly operand contract.
 - [Mixed plugins can select an older inline helper](lessons/mixed-plugin-inline-helper-interposition.md) — Weak helper interposition hid a scoped header change; an ABI-only terminal kept held memory analyses unchanged.
 - [A debug typedef's width comes from its underlying type](lessons/debug-typedef-width-follows-base.md) — Resolve permitted aliases before checking an exact integer field; retain const, annotation and representation exclusions.
 - [A struct's DWARF children omitted its referenced container types](lessons/dwarf-child-tree-omitted-referenced-types.md) — The slab reader needed cross-root type references; its byte decoder shared that reader and supplied no independent parser control.
@@ -279,6 +281,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Verification model
 
+- [Integer-field address observations needed value transport](lessons/integer-field-address-bits-versus-pointer-authority.md) — Exact declared integer fields permit scalar address-bit arguments while retaining destination memory and logical prototype contracts.
 - [A descriptor operand did not bound later CPU table reads](lessons/descriptor-operand-versus-later-cpu-reads.md) — Descriptor loads retain opaque reads through their published table address despite a bounded immediate operand.
 - [An interrupted SMAP access window does not become the callback's state](lessons/smap-access-window-versus-interrupt-frame.md) — Native interrupt entry cleared live AC while retaining and restoring the caller's saved access flag.
 - [CMPXCHG16B faults differ from failed comparisons](lessons/cmpxchg16b-alignment-versus-comparison.md) — A mapped word-aligned operand can fault on stronger instruction alignment and preserve different expected-register outputs.
