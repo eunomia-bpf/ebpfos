@@ -65,4 +65,34 @@ ret void
         body=self.source(64,access,True).replace(access,f'br i1 true,label %skip,label %read\nread:\n{access}\nbr label %skip\nskip:')
         self.assertIn('"lock orb',self.lower(body))
 
+    def global_source(self,type,initializer,offset,qualifiers='global',alignment=4):
+        body=self.source(64,'',offset=offset)
+        body=body.replace('%p,i64', '@bytes,i64')
+        return f'@bytes={qualifiers} {type} {initializer},align {alignment}\n'+body
+
+    def test_initialized_small_integer_arrays_supply_the_actual_span(self):
+        for type,initial in (('[8 x i8]','zeroinitializer'),
+                ('[8 x i8]',r'c"\01\02\03\04\05\06\07\08"'),
+                ('[4 x i16]','[i16 1,i16 2,i16 3,i16 4]')):
+            for offset in (0,3,4,7):
+                with self.subTest(type=type,initial=initial,offset=offset):
+                    out=self.lower(self.global_source(type,initial,offset))
+                    self.assertNotIn('"lock orb',out)
+                    self.assertIn('atomicrmw volatile or',out)
+
+    def test_array_proof_excludes_uninitialized_pointer_and_outside_bytes(self):
+        cases=(('[8 x i8]','undef',0,'global',4),
+               ('[8 x i8]','[i8 0,i8 0,i8 0,i8 0,i8 0,i8 0,i8 0,i8 poison]',0,'global',4),
+               ('[8 x i8]','zeroinitializer',0,'constant',4),
+               ('[8 x i8]','zeroinitializer',0,'thread_local global',4),
+               ('[8 x i8]','zeroinitializer,section ".data..percpu"',0,'global',4),
+               ('[8 x i8]','zeroinitializer',0,'global',1),
+               ('[8 x i8]','zeroinitializer',8,'global',4),
+               ('[3 x i8]','zeroinitializer',0,'global',4),
+               ('[6 x i8]','zeroinitializer',4,'global',4),
+               ('[1 x ptr]','zeroinitializer',0,'global',8))
+        for type,initial,offset,qualifiers,alignment in cases:
+            with self.subTest(type=type,initial=initial,offset=offset,qualifiers=qualifiers,alignment=alignment):
+                self.assertIn('"lock orb',self.lower(self.global_source(type,initial,offset,qualifiers,alignment)))
+
 if __name__=='__main__':unittest.main()

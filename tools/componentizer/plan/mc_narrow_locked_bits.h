@@ -27,7 +27,20 @@ inline std::optional<IntegerCell> initializedIntegerCell(Type *type,
       return initializedIntegerCell(record->getElementType(i),value,offset-field,layout,start+field);
     }
   } else if (auto *array=dyn_cast<ArrayType>(type)) {
-    uint64_t stride=layout.getTypeAllocSize(array->getElementType());
+    // LLVM can represent an integer union member as a byte array. An
+    // explicitly initialized array of small integers also supplies an
+    // initialized scalar span; it has no padding or pointer-valued cells.
+    // Reject undef/poison elements rather than inventing neighboring bytes.
+    Type *element=array->getElementType();
+    if ((element->isIntegerTy(8) || element->isIntegerTy(16)) &&
+        layout.getTypeAllocSize(element)==element->getIntegerBitWidth()/8 &&
+        (isa<ConstantAggregateZero>(initial) || isa<ConstantDataArray>(initial) ||
+         (isa<ConstantArray>(initial) && llvm::all_of(initial->operands(),
+           [](const Use &value) {return isa<ConstantInt>(value.get());})))) {
+      uint64_t size=layout.getTypeAllocSize(type);
+      if (offset<size) return IntegerCell{start,size};
+    }
+    uint64_t stride=layout.getTypeAllocSize(element);
     if (!stride || offset/stride>=array->getNumElements() ||
         offset/stride>std::numeric_limits<unsigned>::max()) return {};
     auto *value=initial->getAggregateElement(unsigned(offset/stride));if (!value) return {};
