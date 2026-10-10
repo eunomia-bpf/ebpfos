@@ -1,35 +1,9 @@
-# px3-pte-access-dirty-rearm-20261010-01
+# PTE probe build stopped on an integer print-format mismatch
 
-Recorded 2026-10-10 from `results/px3-pte-access-dirty-rearm-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-pte-access-dirty-rearm-20261010-01/`. GCC 13.3.0 builds native probe source against frozen x86-64 `b809cfaaf37b` headers. The [host diagnostics](px3-pte-access-dirty-rearm-20261010-01.build-attempt.csv) preserve `%llu` expecting `unsigned long long` while `pte_val(original)` supplies `pteval_t`, an `unsigned long`. Warnings-as-errors stop module compilation; no KVM invocation or PTE operation completes in this attempt.
 
-The existing committed document records experiment context and inputs:
+Current assessment: equal integer widths do not supply matching C format types. Casting only the displayed value repairs the host build without changing PTE behavior or disabling the warning; see the [format lesson](../../lessons/pte-value-print-format-type.md). The separately recorded [completed control](px3-pte-access-dirty-rearm-20261010-02.md) and [producer report](../../../experiments/proto/pte-access-dirty-rearm/README.md) supply the guest observations. This failed build must not inherit their execution results.
 
-Experiment context and CSV data: [experiments/proto/pte-access-dirty-rearm/README.md](../../../experiments/proto/pte-access-dirty-rearm/README.md).
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
-
-Observed results (source statements, including failed attempts):
-
-- `px3-pte-access-dirty-rearm-20261010-01/build.log.gz`: /workspaces/repository/results/px3-pte-access-dirty-rearm-20261010-01/build-ck2_mh8a/source/include/linux/kern_levels.h:5:25: error: format ‘%llu’ expects argument of type ‘long long unsigned int’, but argument 8 has type ‘pteval_t’ {aka ‘long unsigned int’} [-Werror=format=]
-- `px3-pte-access-dirty-rearm-20261010-01/build.log.gz`: make[3]: *** [/workspaces/repository/results/px3-pte-access-dirty-rearm-20261010-01/build-ck2_mh8a/source/scripts/Makefile.build:289: probe.o] Error 1
-- `px3-pte-access-dirty-rearm-20261010-01/build.log.gz`: make[2]: *** [/workspaces/repository/results/px3-pte-access-dirty-rearm-20261010-01/build-ck2_mh8a/source/Makefile:2165: .] Error 2
-- `px3-pte-access-dirty-rearm-20261010-01/build.log.gz`: make[1]: *** [/workspaces/repository/results/px3-pte-access-dirty-rearm-20261010-01/build-ck2_mh8a/source/Makefile:248: __sub-make] Error 2
-- `px3-pte-access-dirty-rearm-20261010-01/build.log.gz`: make: *** [Makefile:248: __sub-make] Error 2
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 6 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 10.
-
-Table format revision: 2.
-
-CSV extracts: [px3-pte-access-dirty-rearm-20261010-01.001.csv](px3-pte-access-dirty-rearm-20261010-01.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

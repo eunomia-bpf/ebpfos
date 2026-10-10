@@ -1,0 +1,7 @@
+source,source_line,scope,diagnostic
+build.log.gz,9,host build only; no KVM,"/workspaces/repository/results/px3-pte-access-dirty-rearm-20261010-01/build-ck2_mh8a/source/include/linux/kern_levels.h:5:25: error: format ‘%llu’ expects argument of type ‘long long unsigned int’, but argument 8 has type ‘pteval_t’ {aka ‘long unsigned int’} [-Werror=format=]"
+build.log.gz,27,host build only; no KVM,cc1: all warnings being treated as errors
+build.log.gz,28,host build only; no KVM,make[3]: *** [/workspaces/repository/results/px3-pte-access-dirty-rearm-20261010-01/build-ck2_mh8a/source/scripts/Makefile.build:289: probe.o] Error 1
+build.log.gz,29,host build only; no KVM,make[2]: *** [/workspaces/repository/results/px3-pte-access-dirty-rearm-20261010-01/build-ck2_mh8a/source/Makefile:2165: .] Error 2
+build.log.gz,30,host build only; no KVM,make[1]: *** [/workspaces/repository/results/px3-pte-access-dirty-rearm-20261010-01/build-ck2_mh8a/source/Makefile:248: __sub-make] Error 2
+build.log.gz,31,host build only; no KVM,make: *** [Makefile:248: __sub-make] Error 2
