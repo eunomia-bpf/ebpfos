@@ -49,6 +49,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Canonicalizing unselected loops broke a later field proof](lessons/unselected-loop-canonicalization.md) — LCSSA introduced pointer PHIs even when the effect pass unrolled nothing.
 - [An undefined LLVM integer argument still needed a BPF scalar](lessons/undefined-integer-call-operands.md) — Optimization left a literal undefined operand while the call prototype still required a scalar register.
 - [Nested table indices describe one modular address](lessons/nested-table-modular-addresses.md) — Flattening immutable arrays must preserve row-crossing and wrapped addresses, rather than bound each index separately.
+- [Source alignment and verifier storage rules are different obligations](lessons/source-alignment-versus-verifier-storage.md) — Unlocked x86 word instructions allow addresses that the stock BPF stack rules can still reject.
 
 
 ## Verification model
@@ -115,6 +116,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Rollback preserved state but lost a suppressed work invocation](lessons/px1-rollback-pending-work.md) — Enabling the drained old item did not recreate its rejected tail enqueue.
 - [A work enqueue result did not account for source requests](lessons/px1-work-enqueue-not-request.md) — False scheduling returns covered both pending and disabled work while distinct requests still needed retention.
 - [Equal BTF layouts did not establish a native call convention](lessons/btf-layout-versus-call-alignment.md) — Over-alignment changed register, hidden-return and stack placement without changing printed BTF layout.
+- [Retained requests were stranded by a stale reopening check](lessons/px1-work-reopen-empty-check.md) — Preserving a request FIFO did not resume work whose scheduling decision used an obsolete empty check.
 
 
 ## Measurement
