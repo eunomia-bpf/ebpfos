@@ -64,6 +64,15 @@ pending in the cited report. No source-object write authority follows.
 
 ## Notice it early
 
+The [scoped core follow-up/CSV](../../experiments/v-verifier/INTEGER-ABI-CORE-20261010.md)
+also checks the reader, rather than only the lowering plugin. The frozen
+reader omitted `inode_set_ctime_current`'s ordinary aggregate-result
+declaration in `bpf_get_inode`; the current reader retains it, so both
+endpoints lower to the same sixteen-byte private result layout. Four affected
+original bodies change from reproduced aggregate-return emission failures to
+BPF objects. This is compilation evidence for already pushed rules, with no
+new admission or Linux execution; the containing WK comparison is pending.
+
 Compare source extent, physical payload end and physical allocation size.
 Inspect debug expressions as well as SSA values and declarations. Keep a
 separate-unit link control and compare every record byte in KVM; emission

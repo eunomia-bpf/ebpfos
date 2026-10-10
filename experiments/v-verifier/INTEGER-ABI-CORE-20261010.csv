@@ -1,0 +1,26 @@
+kind,function,variant,value,detail
+compile,inode_set_ctime_current,before,false,"error: kernel-src/fs/inode.c:2841:3: in function inode_set_ctime_current void (ptr, ptr): only small returns supported"
+compile,inode_set_ctime_current,after,true,BPF object emitted
+object_sha256,inode_set_ctime_current,after,5c0d9989c4b7ca04b7228aa0e6fb8f1b334fcc61da2b6347039a94ec5c993f73,556856 bytes
+compile,inode_set_ctime_to_ts,before,false,"error: kernel-src/fs/inode.c:2779:2: in function inode_set_ctime_to_ts { i64, i64 } (ptr, i64, i64): aggregate returns are not supported"
+compile,inode_set_ctime_to_ts,after,true,BPF object emitted
+object_sha256,inode_set_ctime_to_ts,after,bda78a76d10b70f88b37dd646c6a8b61c7a62032d798f3f78a95cfebf91e1d9e,495944 bytes
+compile,fill_from_stack,before,false,"error: kernel-src/kernel/bpf/liveness.c:916:1: in function fill_from_stack { i64, i16 } (ptr, ptr, i32, ptr, i32): aggregate returns are not supported"
+compile,fill_from_stack,after,true,BPF object emitted
+object_sha256,fill_from_stack,after,d0fc4b0efa0a3f6e0427bf1fb15fe79981366a5c7e91b50ec29b7449a622d6e0,21840 bytes
+compile,bpf_get_inode,before,false,"error: kernel-src/fs/libfs.c:2125:25: in function bpf_get_inode ptr (ptr, ptr, i16): only small returns supported"
+compile,bpf_get_inode,after,true,BPF object emitted
+object_sha256,bpf_get_inode,after,36ced7786b3a26cc30cbadee5495bc3a199bda19711efe0c6a4e4015e14407d0,760144 bytes
+wk_baseline,bpf_get_inode,132432,false,"error: kernel-src/fs/libfs.c:2125:25: in function bpf_get_inode ptr (ptr, ptr, i16): only small returns supported"
+wk_baseline,fill_from_stack,132432,false,"error: kernel-src/kernel/bpf/liveness.c:916:1: in function fill_from_stack { i64, i16 } (ptr, ptr, i32, ptr, i32): aggregate returns are not supported"
+wk_baseline,inode_set_ctime_current,132432,false,"error: kernel-src/fs/inode.c:2841:3: in function inode_set_ctime_current void (ptr, ptr): only small returns supported"
+wk_baseline,inode_set_ctime_to_ts,132432,false,"error: kernel-src/fs/inode.c:2779:2: in function inode_set_ctime_to_ts { i64, i64 } (ptr, i64, i64): aggregate returns are not supported"
+paired_result_layout,inode_set_ctime_current,current,equal,"caller bpf_get_inode and callee: void(ptr,ptr), {i64;i64;} private output; logical metadata retained"
+prepared_input_sha256,,132432 and corrected replay,0d14a18a61cf4d31a1f698b51e84cb9f5353c50494ff01e1290b5f1634c1f265,referenced in place
+new_scoped_compilations,,current,4,not an admission count
+wk_admission_gain,,next containing run,pending,active 155611 replay changes loop-counts.so only
+differential,,prior representative,4096,zero differences across six words; INTEGER-RECORD-FRAGMENTS-20261010.csv; not rerun
+compiler_binary_sha256,units-current,current,570d276a3a1f272060f690f7714260f335960f2e77f1faad45ccdb05b727f0ac,build argv retained
+compiler_binary_sha256,abi-current.so,current,cc533aa4f3035f9d15998e2afb834c2d92aacb8ffa4f7ea1b5d961934691c322,build argv retained
+archive,results/v-core-integer-abi-20261010.tar.gz,audited,123,all manifest file hashes verified
+archive_sha256,results/v-core-integer-abi-20261010.tar.gz,audited,8a5f07ca6dd47c666ccb955e7800902917757e34cb04da34c86efcf8550b46f6,16045761 bytes
