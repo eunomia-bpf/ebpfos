@@ -193,6 +193,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Components and switching
 
+- [Selecting a generation root pinned old directory descriptors](lessons/generation-root-selection-pinned-directory-descriptor.md) — Replacing a logical root with an entire generation directory changes what later openat calls through an old directory descriptor see.
 - [Publishing configuration did not validate the consumer configuration](lessons/publication-versus-service-validation.md) — Atomic file publication and application configuration validation are different operations.
 - [Moving a futex wait did not move its owner-death registration](lessons/px1-robust-futex-exit-registration.md) — Copied words and requeued waiters left the robust owner's exit cleanup tied to the original address.
 - [A pending robust operation was another root into old storage](lessons/px1-robust-futex-pending-state.md) — Linked-node rebinding left a separate pending-operation pointer naming old storage and cleanup state.
@@ -292,6 +293,8 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Measurement
 
+- [Publisher-private files were included in the common payload oracle](lessons/private-publication-files-versus-payload-namespace.md) — A filesystem publisher’s private generation directories and control symlinks need not appear in another mechanism’s user-visible payload view.
+- [Rolling back payload bytes did not restore the original inode](lessons/rollback-payload-versus-object-identity.md) — Two mechanisms can restore identical payload bytes, modes and membership while allocating different objects.
 - [An HTTP response did not prove configuration reload](lessons/service-response-without-reload-evidence.md) — A service can return expected bytes without loading a new configuration, particularly when the test changes response files directly or an old worker keeps serving them.
 - [A virtual PID did not identify a fresh checkpoint restart](lessons/virtual-pid-versus-restart-instance.md) — Checkpoint software can preserve the application-visible process ID across restart.
 - [A directory error was mistaken for an absent entry](lessons/directory-open-error-versus-hidden-entry.md) — A failed directory read cannot establish that a policy hid a particular entry.

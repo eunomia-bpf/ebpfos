@@ -151,6 +151,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-29:** [Skipping a test suite did not make its unreadable fixtures disposable](../lessons/spindle-write-only-fixtures.md) — Fixed in the recorded scope.
 - **07-29:** [A selected current directory did not retain the lookup spelling](../lessons/selected-cwd-object-versus-logical-spelling.md) — Oracle repaired; bounded custom-hook task passed, without general compiled-kernel evidence.
 - **07-29:** [A directory error was mistaken for an absent entry](../lessons/directory-open-error-versus-hidden-entry.md) — Oracle repaired and three-boot visibility subset passed; general access control remains outside scope.
+- **07-29:** [Selecting a generation root pinned old directory descriptors](../lessons/generation-root-selection-pinned-directory-descriptor.md) — Historical payload-view policy repaired; complete compiled Linux descriptor fidelity remains open.
+- **07-29:** [Rolling back payload bytes did not restore the original inode](../lessons/rollback-payload-versus-object-identity.md) — Oracle corrected to the tested common payload contract; full state equivalence remains open.
+- **07-29:** [Publisher-private files were included in the common payload oracle](../lessons/private-publication-files-versus-payload-namespace.md) — Historical comparison narrowed explicitly; full source topology is outside that result.
 - **07-30:** [Delaying affinity verification did not repair malformed QMP requests](../lessons/vcpu-affinity-control.md) — Fixed in the recorded scope.
 - **07-31:** [Concurrent lookup did not demonstrate survival of an old borrowed path](../lessons/borrowed-target-overlap-oracle.md) — Oracle repaired in scope; the full sanitizer matrix remained negative.
 - **07-31:** [A PTY put the VM launcher into a stopped process group](../lessons/pty-background-guest-launch.md) — Fixed in the recorded scope.
