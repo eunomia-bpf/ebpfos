@@ -22,6 +22,16 @@ The completed 2026-10-10 `132432` [named delta](../history/wk-runs/wk-20261010T1
 
 The subsequent [frozen `152947` replay start](../history/wk-runs/wk-20261010T152947Z-start.md) has zero changed input keys and exactly one replacement compiler artifact, `loop-counts.so`, holding the other artifacts and pass order fixed. It is active at this review's source cutoff and changes two passes supplied by that plugin, rather than one isolated heuristic. Its actual completed elapsed time, affected objects, fresh loads and named gains/losses remain unmeasured here. Preparing the controlled comparison costs orchestration and retained baseline artifacts, without changing Linux code semantics or verifier budgets; it fits [Design's incremental measurement](../design.md). An invocation identity establishes what started, not that it finished quickly. This recurrence adds no product identity gate or new cache policy.
 
+Later on 2026-10-10 [0b046918b](https://github.com/eunomia-bpf/ebpfos/commit/0b046918bdc19d7520d5e5970a92e68025566962)
+invalidated that initial comparison: the live assembly preparer added eleven
+helper bodies after restoration. The replay stopped before KVM; the paragraph
+above records the earlier start boundary, not a completed controlled replay.
+Changed prepared IR correctly produces cache misses, but those misses cannot
+be attributed solely to the replacement plugin. The repaired host control
+restores baseline generated input; it supplies no new full replay clock or
+admission. [Analysis and CSV](../history/wk-runs/wk-20261010T152947Z-prepared-input-repair.md),
+[separate generated-input lesson](frozen-replay-used-live-assembly-catalog.md).
+
 ## Options and trade-offs
 
 Counting guest loads is cheap and measures actual transport/verifier work, but cannot count changed code. Joining exact objects, hit flags and named outcomes costs host audit effort and preserves that distinction without extra guest runs. Reusing every terminal errno would save work but could fossilize a transient preparation/log outcome; excluding it costs repeated KVM work even when bytes match. Discarding the earlier evidence would hide eleven named admissions. None of these reporting/cache choices changes Linux semantics, verifier budgets or acceptance rules. Actual-input reuse fits [Design Measurement](../design.md); runtime code caches remain prohibited. Speedup claims need comparable full timings, not hit/miss counts alone.
