@@ -83,7 +83,7 @@ attaching a reader. Compare saved original syscall number, entry AX and final
 result separately; do not label a self-comparison independent identity
 evidence. Preserve raw load failures, public bytecode and actual JIT text,
 and keep a load-only inspection separate from executed samples.
-[192 fields/verdict observations and inspection rows](../../experiments/proto/syscall-task-registers/measurements.csv).
+[192 executed frame samples and separate inspection rows](../../experiments/proto/syscall-task-registers/measurements.csv).
 
 ## Related lessons
 
