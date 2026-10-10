@@ -1,4 +1,5 @@
 run,bytes,allocated_bytes,date,date_source,lane,analysis,extract,raw_status,references,mtime_utc,freed_bytes,newest_raw_utc
+sc-paired-source-updates-20261009.tar.gz,168450387,168456192,2026-10-09,name,SC,,,retained archive,,2026-10-09T20:01:58.522290+00:00,0,
 sc-private-callback-dependencies-20261009.commit.json,381,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T22:53:29.369545+00:00,0,
 sc-private-callback-dependencies-20261009.tar.gz,3767688,3768320,2026-10-09,name,SC,,,retained archive,docs/history/2026-10-10-sc-static-calls-rounds.md;experiments/sc-static-calls/PRIORITY.md,2026-10-09T22:52:55.609822+00:00,0,
 sc-private-callback-dependencies-20261009.tar.gz.audit.json,200,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T22:53:02.026959+00:00,0,
