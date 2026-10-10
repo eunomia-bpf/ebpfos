@@ -6,6 +6,8 @@ and fewer source calls did not establish the same gain in native code.
 
 ## What happened
 
+Evidence owner: the 2026-10-10 [d93ffed8](https://github.com/eunomia-bpf/ebpfos/commit/d93ffed8) control below. This lesson reads the published result, with no new guest execution.
+
 The 2026-10-10 [prototype and analysis](../../experiments/proto/loop-volatile-inline-remainders/README.md),
 [summary](../../experiments/proto/loop-volatile-inline-remainders/results.csv),
 [paired differences](../../experiments/proto/loop-volatile-inline-remainders/paired.csv),
@@ -42,7 +44,7 @@ native gain established. Native remainder-only savings are 0.414, while
 still costing 3.720 above fully inline code. Different compiler targets do
 not necessarily benefit equally from the same source placement.
 
-## Root cause and trade-offs
+## Root cause
 
 Actual JIT disassembly retains fifteen static remainder stores in the
 recurrence and sixteen in the helper. Inlining removes remainder calls and
@@ -57,6 +59,10 @@ allocation, counter/entry glue, host scheduling and frequency remain
 confounders. No universal call price or precise attribution of the native
 difference follows. More callers sharing a body might change the text
 trade-off; that needs its own control.
+
+## Options and trade-offs
+
+Fully inline code removes helper calls but repeats the main body when more callers use it. Separate remainder helpers shrink individual call sites and add text/frames; inlining those tails retains their effects while eliminating those calls. A shared main body with inline tails improves the measured BPF cohort but supplies no consistent native mixed-input gain. More callers can amortize helper text and need a separate control. All variants must preserve volatile source updates, faults and observers and pass unchanged stock checks; final-value matching proves only tested outputs. The choices fit [Design P2–P4/P6](../design.md), at compiler-placement and measurement effort with no general product policy selected.
 
 ## Decision and rule location
 

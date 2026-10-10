@@ -6,6 +6,8 @@ smaller text does not by itself establish fewer states or faster execution.
 
 ## What happened
 
+Evidence owner: the 2026-10-10 [d99e601f](https://github.com/eunomia-bpf/ebpfos/commit/d99e601f) control below. This lesson reviews the recorded result rather than executing it.
+
 The 2026-10-10 [prototype and analysis](../../experiments/proto/loop-shared-body-reuse/README.md),
 [eight-program results](../../experiments/proto/loop-shared-body-reuse/results.csv),
 [paired savings](../../experiments/proto/loop-shared-body-reuse/savings.csv),
@@ -36,7 +38,7 @@ for two/four/eight; peak states are unchanged in each pair. Larger selector
 trees also change entry proof work. These toy proof counts give no Linux
 or WK admission credit.
 
-## Root cause and trade-offs
+## Root cause
 
 Actual JIT code retains 31 static update stores in each inline recurrence,
 15 in each shared recurrence and 16 in the helper. Each inline recurrence
@@ -55,6 +57,10 @@ those properties or every individual input/store event.
 Sharing here is within each loaded program, which owns its own helper.
 It does not establish sharing across separately loaded entry programs;
 count that boundary separately before estimating component memory.
+
+## Options and trade-offs
+
+Inlining retains fewer call boundaries and repeats source text. Sharing one scalar helper amortizes text over the distinct callers tested, with an added ABI/frame cost whose runtime timing is unmeasured here. Keeping helpers within each loaded program fits actual stock subprogram ownership but duplicates them across separate loads; reuse across entries needs its own measured/linking design. Source calls/effects, contexts and resource lifetimes must remain faithful rather than being removed for size. The options fit [Design P2–P6/P9](../design.md), with unchanged stock checks, compiler/linker effort and no rule selected from text savings alone. One caller loses text; two/four/eight win only for this body and compiler.
 
 ## Decision and rule location
 
