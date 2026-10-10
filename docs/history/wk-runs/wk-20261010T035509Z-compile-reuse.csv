@@ -19,3 +19,6 @@ actual cache operation,lower/optimize_reused,21322,operations,result.json.gz
 actual cache operation,lower/types_reused,21322,operations,result.json.gz
 actual cache operation,lower/assembly-requirements_reused,19103,operations,result.json.gz
 actual cache operation,lower/codegen_reused,14414,operations,result.json.gz
+after pushed analysis/CSV,objects_removed,14101,files,cleanup.json.gz
+after pushed analysis/CSV,units_removed,14101,files,cleanup.json.gz
+after pushed analysis/CSV,compressed_payload_bytes_removed,2672298274,bytes,cleanup.json.gz
