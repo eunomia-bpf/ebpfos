@@ -1,0 +1,55 @@
+member,line_in_preview,record,key,value
+v-type-current-20261010/15389-types.log,2,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":2,""import_prototypes"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-type-current-20261010/20818-types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":8,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":8,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-type-current-20261010/7038-types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-type-current-20261010/7697-types.log,2,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":3,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-type-current-20261010/packet-commands.json,0,json,.length,4
+v-type-current-20261010/packet-commands.json,0,json,[0].id,15389
+v-type-current-20261010/packet-commands.json,0,json,[0].label,baseline
+v-type-current-20261010/packet-commands.json,0,json,[0].argv.length,6
+v-type-current-20261010/packet-commands.json,0,json,[0].argv[0],opt-18
+v-type-current-20261010/packet-commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-current-20261010/packets.so
+v-type-current-20261010/packet-commands.json,0,json,[0].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-type-current-20261010/packet-commands.json,0,json,[0].argv[3],results/v-type-current-20261010/15389-types.bc
+v-type-current-20261010/packet-commands.json,0,json,[0].argv[4],-o
+v-type-current-20261010/packet-commands.json,0,json,[0].argv[5],results/v-type-current-20261010/15389-baseline.bc
+v-type-current-20261010/packet-commands.json,0,json,[0].rc,0
+v-type-current-20261010/packet-commands.json,0,json,[1].id,15389
+v-type-current-20261010/packet-commands.json,0,json,[1].label,repaired
+v-type-current-20261010/packet-commands.json,0,json,[1].argv.length,6
+v-type-current-20261010/packet-commands.json,0,json,[1].argv[0],opt-18
+v-type-current-20261010/packet-commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-current-20261010/new-packets.so
+v-type-current-20261010/packet-commands.json,0,json,[1].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-type-current-20261010/packet-commands.json,0,json,[1].argv[3],results/v-type-current-20261010/15389-types.bc
+v-type-current-20261010/packet-commands.json,0,json,[1].argv[4],-o
+v-type-current-20261010/packet-commands.json,0,json,[1].argv[5],results/v-type-current-20261010/15389-repaired.bc
+v-type-current-20261010/packet-commands.json,0,json,[1].rc,0
+v-type-current-20261010/packet-commands.json,0,json,[2].id,7697
+v-type-current-20261010/packet-commands.json,0,json,[2].label,baseline
+v-type-current-20261010/packet-commands.json,0,json,[2].argv.length,6
+v-type-current-20261010/packet-commands.json,0,json,[2].argv[0],opt-18
+v-type-current-20261010/packet-commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-current-20261010/packets.so
+v-type-current-20261010/packet-commands.json,0,json,[2].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-type-current-20261010/packet-commands.json,0,json,[2].argv[3],results/v-type-current-20261010/7697-types.bc
+v-type-current-20261010/packet-commands.json,0,json,[2].argv[4],-o
+v-type-current-20261010/packet-commands.json,0,json,[2].argv[5],results/v-type-current-20261010/7697-baseline.bc
+v-type-current-20261010/packet-commands.json,0,json,[2].rc,0
+v-type-current-20261010/packet-commands.json,0,json,[3].id,7697
+v-type-current-20261010/packet-commands.json,0,json,[3].label,repaired
+v-type-current-20261010/packet-commands.json,0,json,[3].argv.length,6
+v-type-current-20261010/packet-commands.json,0,json,[3].argv[0],opt-18
+v-type-current-20261010/packet-commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-type-current-20261010/new-packets.so
+v-type-current-20261010/packet-commands.json,0,json,[3].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-type-current-20261010/packet-commands.json,0,json,[3].argv[3],results/v-type-current-20261010/7697-types.bc
+v-type-current-20261010/packet-commands.json,0,json,[3].argv[4],-o
+v-type-current-20261010/packet-commands.json,0,json,[3].argv[5],results/v-type-current-20261010/7697-repaired.bc
+v-type-current-20261010/packet-commands.json,0,json,[3].rc,0
+v-type-current-20261010/summary.json,0,json,status,"checkpoint; candidate deferred, no product rule shipped"
+v-type-current-20261010/summary.json,0,json,reason,Coordinator holds new pointer-provenance/write contracts pending U memory model
+v-type-current-20261010/summary.json,0,json,source_base,cd822300
+v-type-current-20261010/summary.json,0,json,function,string_escape_mem
+v-type-current-20261010/summary.json,0,json,result,Remaining source read argument can be rechecked after scalar-tail packing by the candidate; its source address moves to a word tail in verified LLVM
+v-type-current-20261010/summary.json,0,json,unchanged_candidate,find_event_field still has an unrelated numeric-index graph exclusion
+v-type-current-20261010/summary.json,0,json,native_differential_executed,false
+v-type-current-20261010/summary.json,0,json,kvm_executed,false
+v-type-current-20261010/summary.json,0,json,wk_admissions_claimed,0

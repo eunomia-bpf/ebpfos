@@ -1,0 +1,16 @@
+member,line_in_preview,record,key,value
+u-packet-state-replay-20261010/summary.json,0,json,function,bpf_is_state_visited
+u-packet-state-replay-20261010/summary.json,0,json,wk_id,9523
+u-packet-state-replay-20261010/summary.json,0,json,wk_run,results/wk-20261010T001808Z
+u-packet-state-replay-20261010/summary.json,0,json,rule_commit,5c2a8c44
+u-packet-state-replay-20261010/summary.json,0,json,input_ir_hash,353cacbf282898f3f8181abcfa1906e0cabb1eb7080c245fc87e6b41a119c4f2
+u-packet-state-replay-20261010/summary.json,0,json,replacement_sha256,13b76ab28831e3ca5975b2e99a82847c5238fa976effdf9888c7013a34aafb9d
+u-packet-state-replay-20261010/summary.json,0,json,baseline_codegen_rc,1
+u-packet-state-replay-20261010/summary.json,0,json,fixed_codegen_rc,1
+u-packet-state-replay-20261010/summary.json,0,json,compiler_message,BPF stack limit exceeded
+u-packet-state-replay-20261010/summary.json,0,json,module_packet_sites,15
+u-packet-state-replay-20261010/summary.json,0,json,module_packed_functions,9
+u-packet-state-replay-20261010/summary.json,0,json,compilation_gain,0
+u-packet-state-replay-20261010/summary.json,0,json,admission_delta,null
+u-packet-state-replay-20261010/summary.json,0,json,source_body_execution,false
+u-packet-state-replay-20261010/summary.json,0,json,scope,"One affected core function, frozen WK recipe; no whole-image batch or KVM load. Packet follow-up checks ended."

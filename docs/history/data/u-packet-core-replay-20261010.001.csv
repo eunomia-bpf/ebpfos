@@ -1,0 +1,31 @@
+member,line_in_preview,record,key,value
+u-packet-core-replay-20261010/summary.json,0,json,rule_commit,5c2a8c44
+u-packet-core-replay-20261010/summary.json,0,json,wk_run,results/wk-20261010T001808Z
+u-packet-core-replay-20261010/summary.json,0,json,scope,Only two named core functions; not a whole-image run. Only scalar packet compiler plugin replaced.
+u-packet-core-replay-20261010/summary.json,0,json,event_trace_init_fields.wk_id,7801
+u-packet-core-replay-20261010/summary.json,0,json,event_trace_init_fields.baseline_rc,1
+u-packet-core-replay-20261010/summary.json,0,json,event_trace_init_fields.fixed_rc,0
+u-packet-core-replay-20261010/summary.json,0,json,event_trace_init_fields.packet_calls,11
+u-packet-core-replay-20261010/summary.json,0,json,event_trace_init_fields.object_sha256,8934eb2cbbf3b64c020c16b55ccfa234ee6713b43fefa3ac510141a370351b5c
+u-packet-core-replay-20261010/summary.json,0,json,event_trace_init_fields.source_function_bytes,1768
+u-packet-core-replay-20261010/summary.json,0,json,event_trace_init_fields.bpf_instruction_slots,221
+u-packet-core-replay-20261010/summary.json,0,json,event_trace_init_fields.maximum_direct_stack_offset,80
+u-packet-core-replay-20261010/summary.json,0,json,event_trace_init_fields.undefined_real_callees.length,2
+u-packet-core-replay-20261010/summary.json,0,json,event_trace_init_fields.undefined_real_callees[0],__trace_define_field
+u-packet-core-replay-20261010/summary.json,0,json,event_trace_init_fields.undefined_real_callees[1],_printk
+u-packet-core-replay-20261010/summary.json,0,json,event_trace_init_fields.admission,unmeasured; WK pending
+u-packet-core-replay-20261010/summary.json,0,json,event_trace_init_fields.source_body_execution,false
+u-packet-core-replay-20261010/summary.json,0,json,perf_event_ksymbol.wk_id,10616
+u-packet-core-replay-20261010/summary.json,0,json,perf_event_ksymbol.baseline_rc,1
+u-packet-core-replay-20261010/summary.json,0,json,perf_event_ksymbol.fixed_rc,1
+u-packet-core-replay-20261010/summary.json,0,json,perf_event_ksymbol.message,BPF stack limit exceeded
+u-packet-core-replay-20261010/summary.json,0,json,perf_event_ksymbol.source_allocations_bytes.length,2
+u-packet-core-replay-20261010/summary.json,0,json,perf_event_ksymbol.source_allocations_bytes[0],40
+u-packet-core-replay-20261010/summary.json,0,json,perf_event_ksymbol.source_allocations_bytes[1],512
+u-packet-core-replay-20261010/summary.json,0,json,perf_event_ksymbol.admission,not compiled
+u-packet-core-replay-20261010/summary.json,0,json,perf_event_ksymbol.source_body_execution,false
+u-packet-core-replay-20261010/summary.json,0,json,whole_image_admission_delta,null
+u-packet-core-replay-20261010/summary.json,0,json,representative_differential,Existing packet rule control: 256/256 separate four-vCPU native/BPF KVM outputs; results/u-packet-lifetimes-20261010.tar.gz
+u-packet-core-replay-20261010/summary.json,0,json,opcode_rows_from_wk.total,106
+u-packet-core-replay-20261010/summary.json,0,json,opcode_rows_from_wk.RETURNADDR_opcode_22,104
+u-packet-core-replay-20261010/summary.json,0,json,opcode_rows_from_wk.other_rows_with_call_ABI_diagnostic,2

@@ -1,0 +1,7 @@
+member,line_in_preview,record,key,value
+sc-indexed-code-erasure-20261010.tar.gz.commit.json,0,json,commit,c981adb404b8c4ae6461d4130b637eb3ef1dc68d
+sc-indexed-code-erasure-20261010.tar.gz.commit.json,0,json,pushed,true
+sc-indexed-code-erasure-20261010.tar.gz.commit.json,0,json,archive_sha256,30c4ad58a78221610d9b3dbc7aceef7b0e5c7c6606ab0a0e97519aa2d4d8a783
+sc-indexed-code-erasure-20261010.tar.gz.commit.json,0,json,compiler_checks,all pass
+sc-indexed-code-erasure-20261010.tar.gz.commit.json,0,json,image_acceptance,pending WK
+sc-indexed-code-erasure-20261010.tar.gz.commit.json,0,json,KVM_differential,not executed

@@ -1,0 +1,225 @@
+member,line_in_preview,record,key,value
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,4,repeated_observation,occurrences,36
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,4,repeated_observation,last_source_line,265
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,40,repeated_observation,occurrences,2
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,40,repeated_observation,last_source_line,43
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,64,repeated_observation,occurrences,2
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,64,repeated_observation,last_source_line,67
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,70,repeated_observation,occurrences,3
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,70,repeated_observation,last_source_line,76
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,82,repeated_observation,occurrences,19
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,82,repeated_observation,last_source_line,190
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,211,repeated_observation,occurrences,2
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,211,repeated_observation,last_source_line,214
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,241,repeated_observation,occurrences,2
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,241,repeated_observation,last_source_line,244
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,1,observation,text,"error: kernel-src/kernel/bpf/states.c:1212:41: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,4,observation,text,"error: kernel-src/kernel/bpf/states.c:0:0: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,7,observation,text,"error: kernel-src/include/linux/bpf_verifier.h:1029:9: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,16,observation,text,"error: kernel-src/kernel/bpf/states.c:1236:2: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,22,observation,text,"error: kernel-src/kernel/bpf/verifier.c:1643:36: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,37,observation,text,"error: kernel-src/kernel/bpf/states.c:1239:7: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,40,observation,text,"error: kernel-src/kernel/bpf/states.c:1242:7: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,52,observation,text,"error: kernel-src/kernel/bpf/states.c:1297:9: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,61,observation,text,"error: kernel-src/kernel/bpf/states.c:13:31: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,64,observation,text,"error: kernel-src/include/linux/bpf_verifier.h:1039:14: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,70,observation,text,"error: kernel-src/kernel/bpf/states.c:1087:9: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,82,observation,text,"error: kernel-src/kernel/bpf/states.c:1090:7: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,193,observation,text,"error: kernel-src/kernel/bpf/states.c:1336:8: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,196,observation,text,"error: kernel-src/kernel/bpf/states.c:1160:17: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,199,observation,text,"error: kernel-src/kernel/bpf/states.c:1161:11: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,202,observation,text,"error: kernel-src/kernel/bpf/states.c:1338:18: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,205,observation,text,"error: kernel-src/kernel/bpf/states.c:1339:18: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,208,observation,text,"error: kernel-src/kernel/bpf/states.c:1345:5: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,211,observation,text,"error: kernel-src/kernel/bpf/states.c:1340:5: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,217,observation,text,"error: kernel-src/kernel/bpf/states.c:1361:25: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,220,observation,text,"error: <unknown>:0:0: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,223,observation,text,"error: kernel-src/kernel/bpf/states.c:1361:8: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,232,observation,text,"error: kernel-src/kernel/bpf/states.c:1465:30: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,238,observation,text,"error: kernel-src/kernel/bpf/states.c:1482:7: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,241,observation,text,"error: kernel-src/include/linux/bpf_verifier.h:0:0: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,247,observation,text,"error: kernel-src/kernel/bpf/states.c:1502:4: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,250,observation,text,"error: kernel-src/include/linux/list.h:163:12: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,253,observation,text,"error: kernel-src/kernel/bpf/states.c:1509:24: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,259,observation,text,"error: kernel-src/kernel/bpf/states.c:1547:16: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,262,observation,text,"error: kernel-src/kernel/bpf/states.c:1548:2: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/baseline-codegen.log,268,observation,text,"error: kernel-src/kernel/bpf/states.c:1559:22: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,.length,9
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[0].label,idioms
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[0].argv.length,8
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[0].argv[0],opt-18
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[0].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/sections.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[0].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/clamp.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[0].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/fences.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[0].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[0].argv[5],.build/u-packet-state-replay/state-visited/source.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[0].argv[6],-o
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[0].argv[7],.build/u-packet-state-replay/state-visited/idioms.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[0].rc,0
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[1].label,assembly
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[1].argv.length,7
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[1].argv[0],opt-18
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[1].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/kop-bindings.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[1].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/assembly.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[1].argv[4],.build/u-packet-state-replay/state-visited/idioms.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[1].argv[5],-o
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[1].argv[6],.build/u-packet-state-replay/state-visited/assembly.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[1].rc,0
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].label,optimize
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv.length,18
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[0],opt-18
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/assembly.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/memory.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/bounds.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/cttz.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/returns.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/induction.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[7],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/loop-counts.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[8],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/offsets.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[9],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/scaled.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[10],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/rounded.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[11],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/identities.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[12],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/roundtrips.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[13],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/tables.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[14],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[15],.build/u-packet-state-replay/state-visited/assembly.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[16],-o
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].argv[17],.build/u-packet-state-replay/state-visited/optimize.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[2].rc,0
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[3].label,types
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[3].argv.length,11
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[3].argv[0],opt-18
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[3].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/types.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[3].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/abi.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[3].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/arg-packets.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[3].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/subprograms.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[3].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/fences.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[3].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/wide-integers.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[3].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[3].argv[8],.build/u-packet-state-replay/state-visited/optimize.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[3].argv[9],-o
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[3].argv[10],.build/u-packet-state-replay/state-visited/types.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[3].rc,0
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[4].label,assembly-requirements
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[4].argv.length,6
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[4].argv[0],opt-18
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[4].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/assembly.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[4].argv[2],"-passes=p-x86-require-lowered,verify"
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[4].argv[3],.build/u-packet-state-replay/state-visited/types.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[4].argv[4],-o
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[4].argv[5],.build/u-packet-state-replay/state-visited/assembly-requirements.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[4].rc,0
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[5].label,baseline-codegen
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[5].argv.length,7
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[5].argv[0],llc-18
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[5].argv[1],-mtriple=bpf
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[5].argv[2],-mcpu=v3
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[5].argv[3],-filetype=obj
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[5].argv[4],.build/u-packet-state-replay/state-visited/assembly-requirements.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[5].argv[5],-o
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[5].argv[6],.build/u-packet-state-replay/state-visited/baseline.o
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[5].rc,1
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[6].label,fixed-types
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[6].argv.length,11
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[6].argv[0],opt-18
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[6].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/types.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[6].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/abi.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[6].argv[3],-load-pass-plugin=.build/u-packet-state-replay/arg-packets.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[6].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/subprograms.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[6].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/fences.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[6].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/wide-integers.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[6].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[6].argv[8],.build/u-packet-state-replay/state-visited/optimize.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[6].argv[9],-o
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[6].argv[10],.build/u-packet-state-replay/state-visited/fixed.types.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[6].rc,0
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[7].label,fixed-assembly-check
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[7].argv.length,6
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[7].argv[0],opt-18
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[7].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/assembly.so
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[7].argv[2],"-passes=p-x86-require-lowered,verify"
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[7].argv[3],.build/u-packet-state-replay/state-visited/fixed.types.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[7].argv[4],-o
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[7].argv[5],.build/u-packet-state-replay/state-visited/fixed.checked.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[7].rc,0
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[8].label,fixed-codegen
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[8].argv.length,7
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[8].argv[0],llc-18
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[8].argv[1],-mtriple=bpf
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[8].argv[2],-mcpu=v3
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[8].argv[3],-filetype=obj
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[8].argv[4],.build/u-packet-state-replay/state-visited/fixed.checked.bc
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[8].argv[5],-o
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[8].argv[6],.build/u-packet-state-replay/state-visited/fixed.o
+u-packet-state-replay-20261010/state-visited/commands.json,0,json,[8].rc,1
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,7,repeated_observation,occurrences,6
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,7,repeated_observation,last_source_line,49
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,19,repeated_observation,occurrences,2
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,19,repeated_observation,last_source_line,22
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,25,repeated_observation,occurrences,2
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,25,repeated_observation,last_source_line,28
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,1,observation,text,"error: kernel-src/kernel/bpf/states.c:1212:41: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,4,observation,text,"error: kernel-src/include/linux/bpf_verifier.h:1029:9: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,7,observation,text,"error: kernel-src/kernel/bpf/states.c:0:0: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,19,observation,text,"error: kernel-src/kernel/bpf/states.c:1087:9: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,25,observation,text,"error: kernel-src/kernel/bpf/states.c:1090:7: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,31,observation,text,"error: kernel-src/kernel/bpf/states.c:1340:5: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,34,observation,text,"error: kernel-src/kernel/bpf/states.c:1361:25: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,37,observation,text,"error: kernel-src/include/linux/bpf_verifier.h:0:0: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,40,observation,text,"error: kernel-src/include/linux/list.h:163:12: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/fixed-codegen.log,46,observation,text,"error: kernel-src/kernel/bpf/states.c:1548:2: in function bpf_is_state_visited i32 (ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-state-replay-20261010/state-visited/fixed-types.log,2,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":85,""fixed_memory_equalities"":1,""forward_enums"":0,""global_storage_roots"":2,""import_prototypes"":17,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":82,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-packet-state-replay-20261010/state-visited/fixed-types.log,4,observation,text,pointer_result_abi __kmalloc_cache_noprof
+u-packet-state-replay-20261010/state-visited/fixed-types.log,5,observation,text,pointer_result_abi scc_visit_lookup
+u-packet-state-replay-20261010/state-visited/fixed-types.log,6,observation,text,pointer_result_abi kvrealloc_node_align_noprof
+u-packet-state-replay-20261010/state-visited/fixed-types.log,7,observation,text,pointer_result_abi format_callchain
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,function,bpf_is_state_visited
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,source_hash,353cacbf282898f3f8181abcfa1906e0cabb1eb7080c245fc87e6b41a119c4f2
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,baseline_rc,1
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,fixed_rc,1
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/kop-bindings.so,430431309743e2e13950d73db47c76e31be52109ca7640e6e87f1b417921a8ae
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/assembly.so,a08a337b888281ecaff27e0fbfaabcc281f5b2cce919e50440cfebce82c8b6ba
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/loop-counts.so,6f386daf1b377bdc4678c6f12dc596dd8e0ab4036bf27a819d909b5943c60de3
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/tables.so,6efdad9e39d0444ffc66c1f600108bcd5962b90258d057e2433ccdbdd3745b6a
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/types.so,b25ce349c602e146789b981fed872f8e89ad4a8fc25b72b5580dede85dd771bd
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/abi.so,26ebdab4e5be1cf8fc6a64405ce902132cc0e3104b4a8e0afae4cf3d8fe6b677
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/arg-packets.so,c9720afbff4cefa91d759f5ec9e54e97b6a65d7d2972d94d420b7a4ef52c6f95
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/subprograms.so,53310d1fb1397f509298e5e7987e226143ae106abfb0f9eb6e7dc7de512a918b
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,replacement_sha256,13b76ab28831e3ca5975b2e99a82847c5238fa976effdf9888c7013a34aafb9d
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,wk_admission_delta,null
+u-packet-state-replay-20261010/state-visited/replay.json,0,json,source_body_execution,false
+u-packet-state-replay-20261010/state-visited/types.log,2,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":85,""fixed_memory_equalities"":1,""forward_enums"":0,""global_storage_roots"":2,""import_prototypes"":17,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":82,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-packet-state-replay-20261010/state-visited/types.log,4,observation,text,pointer_result_abi __kmalloc_cache_noprof
+u-packet-state-replay-20261010/state-visited/types.log,5,observation,text,pointer_result_abi scc_visit_lookup
+u-packet-state-replay-20261010/state-visited/types.log,6,observation,text,pointer_result_abi kvrealloc_node_align_noprof
+u-packet-state-replay-20261010/state-visited/types.log,7,observation,text,pointer_result_abi format_callchain
+u-packet-state-replay-20261010/summary.json,0,json,function,bpf_is_state_visited
+u-packet-state-replay-20261010/summary.json,0,json,wk_id,9523
+u-packet-state-replay-20261010/summary.json,0,json,wk_run,results/wk-20261010T001808Z
+u-packet-state-replay-20261010/summary.json,0,json,rule_commit,5c2a8c44
+u-packet-state-replay-20261010/summary.json,0,json,input_ir_hash,353cacbf282898f3f8181abcfa1906e0cabb1eb7080c245fc87e6b41a119c4f2
+u-packet-state-replay-20261010/summary.json,0,json,replacement_sha256,13b76ab28831e3ca5975b2e99a82847c5238fa976effdf9888c7013a34aafb9d
+u-packet-state-replay-20261010/summary.json,0,json,baseline_codegen_rc,1
+u-packet-state-replay-20261010/summary.json,0,json,fixed_codegen_rc,1
+u-packet-state-replay-20261010/summary.json,0,json,compiler_message,BPF stack limit exceeded
+u-packet-state-replay-20261010/summary.json,0,json,module_packet_sites,15
+u-packet-state-replay-20261010/summary.json,0,json,module_packed_functions,9
+u-packet-state-replay-20261010/summary.json,0,json,compilation_gain,0
+u-packet-state-replay-20261010/summary.json,0,json,admission_delta,null
+u-packet-state-replay-20261010/summary.json,0,json,source_body_execution,false
+u-packet-state-replay-20261010/summary.json,0,json,scope,"One affected core function, frozen WK recipe; no whole-image batch or KVM load. Packet follow-up checks ended."

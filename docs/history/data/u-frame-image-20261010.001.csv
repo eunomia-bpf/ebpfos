@@ -1,0 +1,50 @@
+member,line_in_preview,record,key,value
+u-frame-image-20261010/summary.json,0,json,step,Matching clean L1 frame-descriptor image; no new compiler rule
+u-frame-image-20261010/summary.json,0,json,kernel_build,/workspaces/repository/.build/u-endstate-kernel
+u-frame-image-20261010/summary.json,0,json,kernel_pin,c8da94d597d1d356fc3af0563133a1d0b33c5308
+u-frame-image-20261010/summary.json,0,json,kernel_clean_before,true
+u-frame-image-20261010/summary.json,0,json,kernel_clean_after,true
+u-frame-image-20261010/summary.json,0,json,image.path,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-frame-image-20261010/summary.json,0,json,image.sha256,fefd59686160fd24f2bfb79bbf91e73de2af17853071c3e34f9804caa5a3b0b8
+u-frame-image-20261010/summary.json,0,json,btf.path,/workspaces/repository/.build/u-endstate-kernel/vmlinux
+u-frame-image-20261010/summary.json,0,json,btf.sha256,293fe209993f6d86d9f2afc16433cffc9097f9af8476ab56ee5e53a157bc6a57
+u-frame-image-20261010/summary.json,0,json,canonical_config_matches,true
+u-frame-image-20261010/summary.json,0,json,wk_candidate_codegen_rows,104
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks.length,3
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[0].function,stop_one_cpu
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[0].source_hash,48e9ce888fdea992dce081089068bd3f26e8616bd0f8918489435462107b0eb6
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[0].canonical_baseline,codegen: unimplemented opcode
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[0].matching_image_compiled,true
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[0].own_body_admitted,null
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[0].source_body_execution,false
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[1].function,__kmalloc_cache_noprof
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[1].source_hash,a97f1e14a780b40f84646e824230ee54ee1d4bd35300e9d4c6e472e577e09bb1
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[1].canonical_baseline,codegen: unimplemented opcode
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[1].matching_image_compiled,true
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[1].own_body_admitted,null
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[1].source_body_execution,false
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[2].function,__kmalloc_cache_node_noprof
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[2].source_hash,31fe6c39f7cee8757f5c4ed3eebacfb5d1ced44b697337a50483e6d5296a3d65
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[2].canonical_baseline,codegen: unimplemented opcode
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[2].matching_image_compiled,true
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[2].own_body_admitted,null
+u-frame-image-20261010/summary.json,0,json,source_compilation_checks[2].source_body_execution,false
+u-frame-image-20261010/summary.json,0,json,kvm.vcpus,4
+u-frame-image-20261010/summary.json,0,json,kvm.transport_rc,0
+u-frame-image-20261010/summary.json,0,json,kvm.admitted_scalar_controls,2
+u-frame-image-20261010/summary.json,0,json,kvm.rejected_scalar_dereferences,2
+u-frame-image-20261010/summary.json,0,json,kvm.executed_controls,2
+u-frame-image-20261010/summary.json,0,json,kvm.descriptor_ids.return_address0,28053
+u-frame-image-20261010/summary.json,0,json,kvm.descriptor_ids.frame_address0,28022
+u-frame-image-20261010/summary.json,0,json,kvm.processed_scalar_insns,5
+u-frame-image-20261010/summary.json,0,json,kvm.verifier_limit,1000000
+u-frame-image-20261010/summary.json,0,json,kvm.jit_bytes.return_address0,36
+u-frame-image-20261010/summary.json,0,json,kvm.jit_bytes.frame_address0,37
+u-frame-image-20261010/summary.json,0,json,kvm.single_mov_found,true
+u-frame-image-20261010/summary.json,0,json,source_pc_differential,false
+u-frame-image-20261010/summary.json,0,json,source_body_execution,false
+u-frame-image-20261010/summary.json,0,json,wk_admission_gain,null
+u-frame-image-20261010/summary.json,0,json,raw_archive,results/u-frame-image-20261010.tar.gz
+u-frame-image-20261010/summary.json,0,json,qemu,"QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+"

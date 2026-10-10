@@ -1,0 +1,1084 @@
+member,line_in_preview,record,key,value
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,source_key,8f132fd83069a87a4bf14a3784ad0291e81d175986c85765b33065a79440a0ee
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,input.vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,input.image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.tables.so,6efdad9e39d0444ffc66c1f600108bcd5962b90258d057e2433ccdbdd3745b6a
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.types.so,5ea8f04f687907727bd237676cb8b2b20fdb42ddf4eecf4fcbd3b2aa76430599
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.kop-bindings.so,b84378b5c6292951a09dd3eda227d0b8e60893da0336e256f4263ca10f12d168
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.linker,e8540f4e75c88e846168a868e313ccba0434d70e9b75d03cf1ab0d1de645d898
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.asm-files.so,830dc7af260efa56d628c9948d49a8a0089fd5fb43c660fb3f5baa82386ce097
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.loop-counts.so,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.bindings.so,d6c00c83b0b987fa292337841f48e8d74a9df48bc532ef9b157c647c1ea28e38
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.arg-packets.so,6d645097855b3f0583b23e126c9b0ea67dad9cb81efb4f021d0998ef3bcd2691
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.subprograms.so,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.abi.so,b6194dccdcf31f14c6b6bf8fa9e6211eb774450384c8091839e569bb26b93672
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.units,5afbb99fae1d92043cc779b08a61e06d379ebdc79436d7a267a11e51f303f2f2
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.driver,11298e877c6cd4bc09d5a6336c7fee900cdcba8a7f177bc15e294b5356b5bc9a
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.assembly.so,0f32b5676989cf3d05115bc86cf1400b751d88f12b370e18643aafd671ae4686
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,kernel_build,null
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,git,47654b5b8bc1eb421f306c1265ee8ca867e7bc05
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,measurement_protocol.verifier_log_level,2
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,measurement_protocol.section_layout,ordinary BPF sections
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages.length,5
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[0].length,3
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[0][0],idioms
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[0][1].length,3
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[0][1][0],sections
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[0][1][1],clamp
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[0][1][2],fences
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[1].length,3
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[1][0],assembly
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[1][1].length,2
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[1][1][1],assembly
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2].length,3
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][0],optimize
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1].length,13
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][0],assembly
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][1],memory
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][2],bounds
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][3],cttz
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][4],returns
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][5],induction
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][6],loop-counts
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][7],offsets
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][8],scaled
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][9],rounded
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][10],identities
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][11],roundtrips
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][1][12],tables
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[3].length,3
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[3][0],types
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[3][1].length,6
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[3][1][0],types
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[3][1][1],abi
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[3][1][2],arg-packets
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[3][1][3],subprograms
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[3][1][4],fences
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[3][1][5],wide-integers
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[4].length,3
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[4][0],assembly-requirements
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[4][1].length,1
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[4][1][0],assembly
+v-frozen-read-20261010/compiler/wk-identity.json.gz,0,json,lowering_stages[4][2],"p-x86-require-lowered,verify"
+v-frozen-read-20261010/control-commands.json,0,json,.length,3
+v-frozen-read-20261010/control-commands.json,0,json,[0].argv.length,11
+v-frozen-read-20261010/control-commands.json,0,json,[0].argv[0],clang-18
+v-frozen-read-20261010/control-commands.json,0,json,[0].argv[1],-target
+v-frozen-read-20261010/control-commands.json,0,json,[0].argv[2],bpf
+v-frozen-read-20261010/control-commands.json,0,json,[0].argv[3],-O2
+v-frozen-read-20261010/control-commands.json,0,json,[0].argv[4],-g
+v-frozen-read-20261010/control-commands.json,0,json,[0].argv[5],-fno-delete-null-pointer-checks
+v-frozen-read-20261010/control-commands.json,0,json,[0].argv[6],-emit-llvm
+v-frozen-read-20261010/control-commands.json,0,json,[0].argv[7],-c
+v-frozen-read-20261010/control-commands.json,0,json,[0].argv[8],/workspaces/repository/.build/v-frozen-read-20261010/control.c
+v-frozen-read-20261010/control-commands.json,0,json,[0].argv[9],-o
+v-frozen-read-20261010/control-commands.json,0,json,[0].argv[10],/workspaces/repository/.build/v-frozen-read-20261010/control-original.bc
+v-frozen-read-20261010/control-commands.json,0,json,[0].rc,0
+v-frozen-read-20261010/control-commands.json,0,json,[1].argv.length,4
+v-frozen-read-20261010/control-commands.json,0,json,[1].argv[0],llvm-dis-18
+v-frozen-read-20261010/control-commands.json,0,json,[1].argv[1],/workspaces/repository/.build/v-frozen-read-20261010/control-original.bc
+v-frozen-read-20261010/control-commands.json,0,json,[1].argv[2],-o
+v-frozen-read-20261010/control-commands.json,0,json,[1].argv[3],-
+v-frozen-read-20261010/control-commands.json,0,json,[1].rc,0
+v-frozen-read-20261010/control-commands.json,0,json,[2].argv.length,5
+v-frozen-read-20261010/control-commands.json,0,json,[2].argv[0],opt-18
+v-frozen-read-20261010/control-commands.json,0,json,[2].argv[1],-passes=verify
+v-frozen-read-20261010/control-commands.json,0,json,[2].argv[2],/workspaces/repository/.build/v-frozen-read-20261010/control-frozen.ll
+v-frozen-read-20261010/control-commands.json,0,json,[2].argv[3],-o
+v-frozen-read-20261010/control-commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-frozen-read-20261010/control-frozen.bc
+v-frozen-read-20261010/control-commands.json,0,json,[2].rc,0
+v-frozen-read-20261010/core-baseline/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-frozen-read-20261010/core-baseline/types.log,4,observation,text,pointer_result_abi perf_event_groups_first
+v-frozen-read-20261010/core-commands.json,0,json,.length,14
+v-frozen-read-20261010/core-commands.json,0,json,[0].argv.length,9
+v-frozen-read-20261010/core-commands.json,0,json,[0].argv[0],opt-18
+v-frozen-read-20261010/core-commands.json,0,json,[0].argv[1],-mtriple=bpf
+v-frozen-read-20261010/core-commands.json,0,json,[0].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/sections.so
+v-frozen-read-20261010/core-commands.json,0,json,[0].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/clamp.so
+v-frozen-read-20261010/core-commands.json,0,json,[0].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-frozen-read-20261010/core-commands.json,0,json,[0].argv[5],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-frozen-read-20261010/core-commands.json,0,json,[0].argv[6],/workspaces/repository/results/v-frozen-read-20261010/core-root/1.bc
+v-frozen-read-20261010/core-commands.json,0,json,[0].argv[7],-o
+v-frozen-read-20261010/core-commands.json,0,json,[0].argv[8],/workspaces/repository/results/v-frozen-read-20261010/core-baseline/idioms.bc
+v-frozen-read-20261010/core-commands.json,0,json,[0].rc,0
+v-frozen-read-20261010/core-commands.json,0,json,[1].argv.length,8
+v-frozen-read-20261010/core-commands.json,0,json,[1].argv[0],opt-18
+v-frozen-read-20261010/core-commands.json,0,json,[1].argv[1],-mtriple=bpf
+v-frozen-read-20261010/core-commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/kop-bindings.so
+v-frozen-read-20261010/core-commands.json,0,json,[1].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so
+v-frozen-read-20261010/core-commands.json,0,json,[1].argv[4],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-frozen-read-20261010/core-commands.json,0,json,[1].argv[5],/workspaces/repository/results/v-frozen-read-20261010/core-baseline/idioms.bc
+v-frozen-read-20261010/core-commands.json,0,json,[1].argv[6],-o
+v-frozen-read-20261010/core-commands.json,0,json,[1].argv[7],/workspaces/repository/results/v-frozen-read-20261010/core-baseline/assembly.bc
+v-frozen-read-20261010/core-commands.json,0,json,[1].rc,0
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv.length,19
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[0],opt-18
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/memory.so
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/bounds.so
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/cttz.so
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/returns.so
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/induction.so
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[8],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/loop-counts.so
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[9],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/offsets.so
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[10],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/scaled.so
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[11],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/rounded.so
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[12],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/identities.so
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[13],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/roundtrips.so
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[14],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/tables.so
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[15],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[16],/workspaces/repository/results/v-frozen-read-20261010/core-baseline/assembly.bc
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[17],-o
+v-frozen-read-20261010/core-commands.json,0,json,[2].argv[18],/workspaces/repository/results/v-frozen-read-20261010/core-baseline/optimize.bc
+v-frozen-read-20261010/core-commands.json,0,json,[2].rc,0
+v-frozen-read-20261010/core-commands.json,0,json,[3].argv.length,12
+v-frozen-read-20261010/core-commands.json,0,json,[3].argv[0],opt-18
+v-frozen-read-20261010/core-commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-frozen-read-20261010/core-commands.json,0,json,[3].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-frozen-read-20261010/clean-baseline-types.so
+v-frozen-read-20261010/core-commands.json,0,json,[3].argv[3],-load-pass-plugin=/workspaces/repository/results/v-frozen-read-20261010/compiler/abi.so
+v-frozen-read-20261010/core-commands.json,0,json,[3].argv[4],-load-pass-plugin=/workspaces/repository/results/v-frozen-read-20261010/compiler/packets.so
+v-frozen-read-20261010/core-commands.json,0,json,[3].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-frozen-read-20261010/core-commands.json,0,json,[3].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-frozen-read-20261010/core-commands.json,0,json,[3].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/wide-integers.so
+v-frozen-read-20261010/core-commands.json,0,json,[3].argv[8],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-frozen-read-20261010/core-commands.json,0,json,[3].argv[9],/workspaces/repository/results/v-frozen-read-20261010/core-baseline/optimize.bc
+v-frozen-read-20261010/core-commands.json,0,json,[3].argv[10],-o
+v-frozen-read-20261010/core-commands.json,0,json,[3].argv[11],/workspaces/repository/results/v-frozen-read-20261010/core-baseline/types.bc
+v-frozen-read-20261010/core-commands.json,0,json,[3].rc,0
+v-frozen-read-20261010/core-commands.json,0,json,[4].argv.length,7
+v-frozen-read-20261010/core-commands.json,0,json,[4].argv[0],opt-18
+v-frozen-read-20261010/core-commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-frozen-read-20261010/core-commands.json,0,json,[4].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so
+v-frozen-read-20261010/core-commands.json,0,json,[4].argv[3],"-passes=p-x86-require-lowered,verify"
+v-frozen-read-20261010/core-commands.json,0,json,[4].argv[4],/workspaces/repository/results/v-frozen-read-20261010/core-baseline/types.bc
+v-frozen-read-20261010/core-commands.json,0,json,[4].argv[5],-o
+v-frozen-read-20261010/core-commands.json,0,json,[4].argv[6],/workspaces/repository/results/v-frozen-read-20261010/core-baseline/assembly-requirements.bc
+v-frozen-read-20261010/core-commands.json,0,json,[4].rc,0
+v-frozen-read-20261010/core-commands.json,0,json,[5].argv.length,4
+v-frozen-read-20261010/core-commands.json,0,json,[5].argv[0],llvm-dis-18
+v-frozen-read-20261010/core-commands.json,0,json,[5].argv[1],/workspaces/repository/results/v-frozen-read-20261010/core-baseline/assembly-requirements.bc
+v-frozen-read-20261010/core-commands.json,0,json,[5].argv[2],-o
+v-frozen-read-20261010/core-commands.json,0,json,[5].argv[3],/workspaces/repository/results/v-frozen-read-20261010/core-baseline/final.ll
+v-frozen-read-20261010/core-commands.json,0,json,[5].rc,0
+v-frozen-read-20261010/core-commands.json,0,json,[6].argv.length,7
+v-frozen-read-20261010/core-commands.json,0,json,[6].argv[0],llc-18
+v-frozen-read-20261010/core-commands.json,0,json,[6].argv[1],/workspaces/repository/results/v-frozen-read-20261010/core-baseline/assembly-requirements.bc
+v-frozen-read-20261010/core-commands.json,0,json,[6].argv[2],-mtriple=bpf
+v-frozen-read-20261010/core-commands.json,0,json,[6].argv[3],-mcpu=v3
+v-frozen-read-20261010/core-commands.json,0,json,[6].argv[4],-filetype=obj
+v-frozen-read-20261010/core-commands.json,0,json,[6].argv[5],-o
+v-frozen-read-20261010/core-commands.json,0,json,[6].argv[6],/workspaces/repository/results/v-frozen-read-20261010/core-baseline/final.o
+v-frozen-read-20261010/core-commands.json,0,json,[6].rc,0
+v-frozen-read-20261010/core-commands.json,0,json,[7].argv.length,9
+v-frozen-read-20261010/core-commands.json,0,json,[7].argv[0],opt-18
+v-frozen-read-20261010/core-commands.json,0,json,[7].argv[1],-mtriple=bpf
+v-frozen-read-20261010/core-commands.json,0,json,[7].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/sections.so
+v-frozen-read-20261010/core-commands.json,0,json,[7].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/clamp.so
+v-frozen-read-20261010/core-commands.json,0,json,[7].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-frozen-read-20261010/core-commands.json,0,json,[7].argv[5],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-frozen-read-20261010/core-commands.json,0,json,[7].argv[6],/workspaces/repository/results/v-frozen-read-20261010/core-root/1.bc
+v-frozen-read-20261010/core-commands.json,0,json,[7].argv[7],-o
+v-frozen-read-20261010/core-commands.json,0,json,[7].argv[8],/workspaces/repository/results/v-frozen-read-20261010/core-repaired/idioms.bc
+v-frozen-read-20261010/core-commands.json,0,json,[7].rc,0
+v-frozen-read-20261010/core-commands.json,0,json,[8].argv.length,8
+v-frozen-read-20261010/core-commands.json,0,json,[8].argv[0],opt-18
+v-frozen-read-20261010/core-commands.json,0,json,[8].argv[1],-mtriple=bpf
+v-frozen-read-20261010/core-commands.json,0,json,[8].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/kop-bindings.so
+v-frozen-read-20261010/core-commands.json,0,json,[8].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so
+v-frozen-read-20261010/core-commands.json,0,json,[8].argv[4],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-frozen-read-20261010/core-commands.json,0,json,[8].argv[5],/workspaces/repository/results/v-frozen-read-20261010/core-repaired/idioms.bc
+v-frozen-read-20261010/core-commands.json,0,json,[8].argv[6],-o
+v-frozen-read-20261010/core-commands.json,0,json,[8].argv[7],/workspaces/repository/results/v-frozen-read-20261010/core-repaired/assembly.bc
+v-frozen-read-20261010/core-commands.json,0,json,[8].rc,0
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv.length,19
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[0],opt-18
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[1],-mtriple=bpf
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/memory.so
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/bounds.so
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/cttz.so
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/returns.so
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/induction.so
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[8],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/loop-counts.so
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[9],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/offsets.so
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[10],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/scaled.so
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[11],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/rounded.so
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[12],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/identities.so
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[13],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/roundtrips.so
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[14],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/tables.so
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[15],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[16],/workspaces/repository/results/v-frozen-read-20261010/core-repaired/assembly.bc
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[17],-o
+v-frozen-read-20261010/core-commands.json,0,json,[9].argv[18],/workspaces/repository/results/v-frozen-read-20261010/core-repaired/optimize.bc
+v-frozen-read-20261010/core-commands.json,0,json,[9].rc,0
+v-frozen-read-20261010/core-commands.json,0,json,[10].argv.length,12
+v-frozen-read-20261010/core-commands.json,0,json,[10].argv[0],opt-18
+v-frozen-read-20261010/core-commands.json,0,json,[10].argv[1],-mtriple=bpf
+v-frozen-read-20261010/core-commands.json,0,json,[10].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-frozen-read-20261010/types.so
+v-frozen-read-20261010/core-commands.json,0,json,[10].argv[3],-load-pass-plugin=/workspaces/repository/results/v-frozen-read-20261010/compiler/abi.so
+v-frozen-read-20261010/core-commands.json,0,json,[10].argv[4],-load-pass-plugin=/workspaces/repository/.build/v-frozen-read-20261010/packets.so
+v-frozen-read-20261010/core-commands.json,0,json,[10].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-frozen-read-20261010/core-commands.json,0,json,[10].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-frozen-read-20261010/core-commands.json,0,json,[10].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/wide-integers.so
+v-frozen-read-20261010/core-commands.json,0,json,[10].argv[8],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-frozen-read-20261010/core-commands.json,0,json,[10].argv[9],/workspaces/repository/results/v-frozen-read-20261010/core-repaired/optimize.bc
+v-frozen-read-20261010/core-commands.json,0,json,[10].argv[10],-o
+v-frozen-read-20261010/core-commands.json,0,json,[10].argv[11],/workspaces/repository/results/v-frozen-read-20261010/core-repaired/types.bc
+v-frozen-read-20261010/core-commands.json,0,json,[10].rc,0
+v-frozen-read-20261010/core-commands.json,0,json,[11].argv.length,7
+v-frozen-read-20261010/core-commands.json,0,json,[11].argv[0],opt-18
+v-frozen-read-20261010/core-commands.json,0,json,[11].argv[1],-mtriple=bpf
+v-frozen-read-20261010/core-commands.json,0,json,[11].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so
+v-frozen-read-20261010/core-commands.json,0,json,[11].argv[3],"-passes=p-x86-require-lowered,verify"
+v-frozen-read-20261010/core-commands.json,0,json,[11].argv[4],/workspaces/repository/results/v-frozen-read-20261010/core-repaired/types.bc
+v-frozen-read-20261010/core-commands.json,0,json,[11].argv[5],-o
+v-frozen-read-20261010/core-commands.json,0,json,[11].argv[6],/workspaces/repository/results/v-frozen-read-20261010/core-repaired/assembly-requirements.bc
+v-frozen-read-20261010/core-commands.json,0,json,[11].rc,0
+v-frozen-read-20261010/core-commands.json,0,json,[12].argv.length,4
+v-frozen-read-20261010/core-commands.json,0,json,[12].argv[0],llvm-dis-18
+v-frozen-read-20261010/core-commands.json,0,json,[12].argv[1],/workspaces/repository/results/v-frozen-read-20261010/core-repaired/assembly-requirements.bc
+v-frozen-read-20261010/core-commands.json,0,json,[12].argv[2],-o
+v-frozen-read-20261010/core-commands.json,0,json,[12].argv[3],/workspaces/repository/results/v-frozen-read-20261010/core-repaired/final.ll
+v-frozen-read-20261010/core-commands.json,0,json,[12].rc,0
+v-frozen-read-20261010/core-commands.json,0,json,[13].argv.length,7
+v-frozen-read-20261010/core-commands.json,0,json,[13].argv[0],llc-18
+v-frozen-read-20261010/core-commands.json,0,json,[13].argv[1],/workspaces/repository/results/v-frozen-read-20261010/core-repaired/assembly-requirements.bc
+v-frozen-read-20261010/core-commands.json,0,json,[13].argv[2],-mtriple=bpf
+v-frozen-read-20261010/core-commands.json,0,json,[13].argv[3],-mcpu=v3
+v-frozen-read-20261010/core-commands.json,0,json,[13].argv[4],-filetype=obj
+v-frozen-read-20261010/core-commands.json,0,json,[13].argv[5],-o
+v-frozen-read-20261010/core-commands.json,0,json,[13].argv[6],/workspaces/repository/results/v-frozen-read-20261010/core-repaired/final.o
+v-frozen-read-20261010/core-commands.json,0,json,[13].rc,0
+v-frozen-read-20261010/core-comparison.json,0,json,function,perf_event_groups_first
+v-frozen-read-20261010/core-comparison.json,0,json,source_reads_before,4
+v-frozen-read-20261010/core-comparison.json,0,json,checked_source_reads_after,4
+v-frozen-read-20261010/core-comparison.json,0,json,source_freezes_preserved.length,2
+v-frozen-read-20261010/core-comparison.json,0,json,source_freezes_preserved[0],  %ssa = freeze i32 %ssa
+v-frozen-read-20261010/core-comparison.json,0,json,source_freezes_preserved[1],  %ssa = freeze ptr %ssa
+v-frozen-read-20261010/core-comparison.json,0,json,comparisons_branches_preserved,true
+v-frozen-read-20261010/core-comparison.json,0,json,source_root_reconstructed_from_existing_word_tail,true
+v-frozen-read-20261010/core-comparison.json,0,json,prototype_repair,78ee139d
+v-frozen-read-20261010/core-comparison.json,0,json,wk_admission_pending,true
+v-frozen-read-20261010/core-repaired/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":4,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-frozen-read-20261010/core-repaired/types.log,4,observation,text,pointer_result_abi perf_event_groups_first
+v-frozen-read-20261010/host-verified/baseline-ir.log,2,observation,text,"source_filename = ""results/v-frozen-read-20261010/host-verified/source.c"""
+v-frozen-read-20261010/host-verified/baseline-ir.log,184,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-frozen-read-20261010/host-verified/baseline-ir.log,185,observation,text,"!1 = !DIFile(filename: ""results/v-frozen-read-20261010/host-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""1d979ea356b4174ec2a2c06b271806d7"")"
+v-frozen-read-20261010/host-verified/baseline-ir.log,208,observation,text,"!24 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-frozen-read-20261010/host-verified/baseline-ir.log,255,observation,text,"!71 = distinct !DISubprogram(name: ""result"", scope: !1, file: !1, line: 10, type: !72, scopeLine: 10, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !74)"
+v-frozen-read-20261010/host-verified/commands.json,0,json,.length,8
+v-frozen-read-20261010/host-verified/commands.json,0,json,[0].label,source
+v-frozen-read-20261010/host-verified/commands.json,0,json,[0].argv.length,11
+v-frozen-read-20261010/host-verified/commands.json,0,json,[0].argv[0],clang-18
+v-frozen-read-20261010/host-verified/commands.json,0,json,[0].argv[1],-target
+v-frozen-read-20261010/host-verified/commands.json,0,json,[0].argv[2],bpf
+v-frozen-read-20261010/host-verified/commands.json,0,json,[0].argv[3],-O1
+v-frozen-read-20261010/host-verified/commands.json,0,json,[0].argv[4],-g
+v-frozen-read-20261010/host-verified/commands.json,0,json,[0].argv[5],-fno-delete-null-pointer-checks
+v-frozen-read-20261010/host-verified/commands.json,0,json,[0].argv[6],-emit-llvm
+v-frozen-read-20261010/host-verified/commands.json,0,json,[0].argv[7],-c
+v-frozen-read-20261010/host-verified/commands.json,0,json,[0].argv[8],results/v-frozen-read-20261010/host-verified/source.c
+v-frozen-read-20261010/host-verified/commands.json,0,json,[0].argv[9],-o
+v-frozen-read-20261010/host-verified/commands.json,0,json,[0].argv[10],results/v-frozen-read-20261010/host-verified/source.bc
+v-frozen-read-20261010/host-verified/commands.json,0,json,[0].rc,0
+v-frozen-read-20261010/host-verified/commands.json,0,json,[1].label,source-ir
+v-frozen-read-20261010/host-verified/commands.json,0,json,[1].argv.length,4
+v-frozen-read-20261010/host-verified/commands.json,0,json,[1].argv[0],llvm-dis-18
+v-frozen-read-20261010/host-verified/commands.json,0,json,[1].argv[1],results/v-frozen-read-20261010/host-verified/source.bc
+v-frozen-read-20261010/host-verified/commands.json,0,json,[1].argv[2],-o
+v-frozen-read-20261010/host-verified/commands.json,0,json,[1].argv[3],-
+v-frozen-read-20261010/host-verified/commands.json,0,json,[1].rc,0
+v-frozen-read-20261010/host-verified/commands.json,0,json,[2].label,baseline
+v-frozen-read-20261010/host-verified/commands.json,0,json,[2].argv.length,6
+v-frozen-read-20261010/host-verified/commands.json,0,json,[2].argv[0],opt-18
+v-frozen-read-20261010/host-verified/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-frozen-read-20261010/clean-baseline-types.so
+v-frozen-read-20261010/host-verified/commands.json,0,json,[2].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-frozen-read-20261010/host-verified/commands.json,0,json,[2].argv[3],results/v-frozen-read-20261010/host-verified/frozen.ll
+v-frozen-read-20261010/host-verified/commands.json,0,json,[2].argv[4],-o
+v-frozen-read-20261010/host-verified/commands.json,0,json,[2].argv[5],results/v-frozen-read-20261010/host-verified/baseline.bc
+v-frozen-read-20261010/host-verified/commands.json,0,json,[2].rc,0
+v-frozen-read-20261010/host-verified/commands.json,0,json,[3].label,baseline-ir
+v-frozen-read-20261010/host-verified/commands.json,0,json,[3].argv.length,4
+v-frozen-read-20261010/host-verified/commands.json,0,json,[3].argv[0],llvm-dis-18
+v-frozen-read-20261010/host-verified/commands.json,0,json,[3].argv[1],results/v-frozen-read-20261010/host-verified/baseline.bc
+v-frozen-read-20261010/host-verified/commands.json,0,json,[3].argv[2],-o
+v-frozen-read-20261010/host-verified/commands.json,0,json,[3].argv[3],-
+v-frozen-read-20261010/host-verified/commands.json,0,json,[3].rc,0
+v-frozen-read-20261010/host-verified/commands.json,0,json,[4].label,repaired
+v-frozen-read-20261010/host-verified/commands.json,0,json,[4].argv.length,6
+v-frozen-read-20261010/host-verified/commands.json,0,json,[4].argv[0],opt-18
+v-frozen-read-20261010/host-verified/commands.json,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-frozen-read-20261010/types.so
+v-frozen-read-20261010/host-verified/commands.json,0,json,[4].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-frozen-read-20261010/host-verified/commands.json,0,json,[4].argv[3],results/v-frozen-read-20261010/host-verified/frozen.ll
+v-frozen-read-20261010/host-verified/commands.json,0,json,[4].argv[4],-o
+v-frozen-read-20261010/host-verified/commands.json,0,json,[4].argv[5],results/v-frozen-read-20261010/host-verified/repaired.bc
+v-frozen-read-20261010/host-verified/commands.json,0,json,[4].rc,0
+v-frozen-read-20261010/host-verified/commands.json,0,json,[5].label,repaired-ir
+v-frozen-read-20261010/host-verified/commands.json,0,json,[5].argv.length,4
+v-frozen-read-20261010/host-verified/commands.json,0,json,[5].argv[0],llvm-dis-18
+v-frozen-read-20261010/host-verified/commands.json,0,json,[5].argv[1],results/v-frozen-read-20261010/host-verified/repaired.bc
+v-frozen-read-20261010/host-verified/commands.json,0,json,[5].argv[2],-o
+v-frozen-read-20261010/host-verified/commands.json,0,json,[5].argv[3],-
+v-frozen-read-20261010/host-verified/commands.json,0,json,[5].rc,0
+v-frozen-read-20261010/host-verified/commands.json,0,json,[6].label,repeat
+v-frozen-read-20261010/host-verified/commands.json,0,json,[6].argv.length,6
+v-frozen-read-20261010/host-verified/commands.json,0,json,[6].argv[0],opt-18
+v-frozen-read-20261010/host-verified/commands.json,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-frozen-read-20261010/types.so
+v-frozen-read-20261010/host-verified/commands.json,0,json,[6].argv[2],"-passes=ebpfos-btf-read-chains,verify"
+v-frozen-read-20261010/host-verified/commands.json,0,json,[6].argv[3],results/v-frozen-read-20261010/host-verified/repaired.bc
+v-frozen-read-20261010/host-verified/commands.json,0,json,[6].argv[4],-o
+v-frozen-read-20261010/host-verified/commands.json,0,json,[6].argv[5],results/v-frozen-read-20261010/host-verified/twice.bc
+v-frozen-read-20261010/host-verified/commands.json,0,json,[6].rc,0
+v-frozen-read-20261010/host-verified/commands.json,0,json,[7].label,twice-ir
+v-frozen-read-20261010/host-verified/commands.json,0,json,[7].argv.length,4
+v-frozen-read-20261010/host-verified/commands.json,0,json,[7].argv[0],llvm-dis-18
+v-frozen-read-20261010/host-verified/commands.json,0,json,[7].argv[1],results/v-frozen-read-20261010/host-verified/twice.bc
+v-frozen-read-20261010/host-verified/commands.json,0,json,[7].argv[2],-o
+v-frozen-read-20261010/host-verified/commands.json,0,json,[7].argv[3],-
+v-frozen-read-20261010/host-verified/commands.json,0,json,[7].rc,0
+v-frozen-read-20261010/host-verified/repaired-ir.log,2,observation,text,"source_filename = ""results/v-frozen-read-20261010/host-verified/source.c"""
+v-frozen-read-20261010/host-verified/repaired-ir.log,203,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-frozen-read-20261010/host-verified/repaired-ir.log,204,observation,text,"!1 = !DIFile(filename: ""results/v-frozen-read-20261010/host-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""1d979ea356b4174ec2a2c06b271806d7"")"
+v-frozen-read-20261010/host-verified/repaired-ir.log,229,observation,text,"!26 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-frozen-read-20261010/host-verified/repaired-ir.log,267,observation,text,"!64 = distinct !DISubprogram(name: ""result"", scope: !1, file: !1, line: 10, type: !65, scopeLine: 10, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !67)"
+v-frozen-read-20261010/host-verified/source-ir.log,2,observation,text,"source_filename = ""results/v-frozen-read-20261010/host-verified/source.c"""
+v-frozen-read-20261010/host-verified/source-ir.log,154,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-frozen-read-20261010/host-verified/source-ir.log,155,observation,text,"!1 = !DIFile(filename: ""results/v-frozen-read-20261010/host-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""1d979ea356b4174ec2a2c06b271806d7"")"
+v-frozen-read-20261010/host-verified/source-ir.log,178,observation,text,"!24 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-frozen-read-20261010/host-verified/source-ir.log,225,observation,text,"!71 = distinct !DISubprogram(name: ""result"", scope: !1, file: !1, line: 10, type: !72, scopeLine: 10, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !74)"
+v-frozen-read-20261010/host-verified/summary.json,0,json,selected.chain,2
+v-frozen-read-20261010/host-verified/summary.json,0,json,selected.compared,2
+v-frozen-read-20261010/host-verified/summary.json,0,json,selected.ordered,3
+v-frozen-read-20261010/host-verified/summary.json,0,json,selected.result,1
+v-frozen-read-20261010/host-verified/summary.json,0,json,selected.word_chain,2
+v-frozen-read-20261010/host-verified/summary.json,0,json,excluded.length,6
+v-frozen-read-20261010/host-verified/summary.json,0,json,excluded[0],writer
+v-frozen-read-20261010/host-verified/summary.json,0,json,excluded[1],word_writer
+v-frozen-read-20261010/host-verified/summary.json,0,json,excluded[2],escape
+v-frozen-read-20261010/host-verified/summary.json,0,json,excluded[3],atomic
+v-frozen-read-20261010/host-verified/summary.json,0,json,excluded[4],annotated
+v-frozen-read-20261010/host-verified/summary.json,0,json,excluded[5],narrow
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.baseline.chain,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.baseline.compared,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.baseline.ordered,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.baseline.result,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.baseline.word_chain,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.baseline.writer,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.baseline.word_writer,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.baseline.escape,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.baseline.atomic,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.baseline.annotated,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.baseline.narrow,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.repaired.chain,2
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.repaired.compared,2
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.repaired.ordered,3
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.repaired.result,1
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.repaired.word_chain,2
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.repaired.writer,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.repaired.word_writer,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.repaired.escape,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.repaired.atomic,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.repaired.annotated,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,reads.repaired.narrow,0
+v-frozen-read-20261010/host-verified/summary.json,0,json,freezes_comparisons_guards_stores_preserved,true
+v-frozen-read-20261010/host-verified/summary.json,0,json,idempotent,true
+v-frozen-read-20261010/host-verified/summary.json,0,json,execution_claim,false
+v-frozen-read-20261010/host-verified/summary.json,0,json,admission_claim,false
+v-frozen-read-20261010/host-verified/twice-ir.log,2,observation,text,"source_filename = ""results/v-frozen-read-20261010/host-verified/source.c"""
+v-frozen-read-20261010/host-verified/twice-ir.log,203,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-frozen-read-20261010/host-verified/twice-ir.log,204,observation,text,"!1 = !DIFile(filename: ""results/v-frozen-read-20261010/host-verified/source.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""1d979ea356b4174ec2a2c06b271806d7"")"
+v-frozen-read-20261010/host-verified/twice-ir.log,229,observation,text,"!26 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-frozen-read-20261010/host-verified/twice-ir.log,267,observation,text,"!64 = distinct !DISubprogram(name: ""result"", scope: !1, file: !1, line: 10, type: !65, scopeLine: 10, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !67)"
+v-frozen-read-20261010/kvm/bpf-argument-types.log,1,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":7,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-frozen-read-20261010/kvm/bpf-kvm.log,11,observation,text,ADMITTED btf=13 functions=5 globals=5 instructions=116
+v-frozen-read-20261010/kvm/bpf-kvm.log,11,field,btf,13
+v-frozen-read-20261010/kvm/bpf-kvm.log,11,field,functions,5
+v-frozen-read-20261010/kvm/bpf-kvm.log,11,field,globals,5
+v-frozen-read-20261010/kvm/bpf-kvm.log,11,field,instructions,116
+v-frozen-read-20261010/kvm/commands.json,0,json,.length,12
+v-frozen-read-20261010/kvm/commands.json,0,json,[0].label,native-source
+v-frozen-read-20261010/kvm/commands.json,0,json,[0].argv.length,9
+v-frozen-read-20261010/kvm/commands.json,0,json,[0].argv[0],clang-18
+v-frozen-read-20261010/kvm/commands.json,0,json,[0].argv[1],-fno-delete-null-pointer-checks
+v-frozen-read-20261010/kvm/commands.json,0,json,[0].argv[2],-O2
+v-frozen-read-20261010/kvm/commands.json,0,json,[0].argv[3],-g
+v-frozen-read-20261010/kvm/commands.json,0,json,[0].argv[4],-emit-llvm
+v-frozen-read-20261010/kvm/commands.json,0,json,[0].argv[5],-c
+v-frozen-read-20261010/kvm/commands.json,0,json,[0].argv[6],/workspaces/repository/.build/v-frozen-read-20261010/control.c
+v-frozen-read-20261010/kvm/commands.json,0,json,[0].argv[7],-o
+v-frozen-read-20261010/kvm/commands.json,0,json,[0].argv[8],/workspaces/repository/.build/v-frozen-read-20261010/kvm/native.bc
+v-frozen-read-20261010/kvm/commands.json,0,json,[0].returncode,0
+v-frozen-read-20261010/kvm/commands.json,0,json,[1].label,bpf-source
+v-frozen-read-20261010/kvm/commands.json,0,json,[1].argv.length,4
+v-frozen-read-20261010/kvm/commands.json,0,json,[1].argv[0],opt-18
+v-frozen-read-20261010/kvm/commands.json,0,json,[1].argv[1],-passes=verify
+v-frozen-read-20261010/kvm/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-frozen-read-20261010/kvm/bpf.bc
+v-frozen-read-20261010/kvm/commands.json,0,json,[1].argv[3],-disable-output
+v-frozen-read-20261010/kvm/commands.json,0,json,[1].returncode,0
+v-frozen-read-20261010/kvm/commands.json,0,json,[2].label,bpf-full-fences
+v-frozen-read-20261010/kvm/commands.json,0,json,[2].argv.length,7
+v-frozen-read-20261010/kvm/commands.json,0,json,[2].argv[0],opt-18
+v-frozen-read-20261010/kvm/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-frozen-read-20261010/kvm/commands.json,0,json,[2].argv[2],.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-frozen-read-20261010/kvm/commands.json,0,json,[2].argv[3],"-passes=ebpfos-bpf-fences,verify"
+v-frozen-read-20261010/kvm/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-frozen-read-20261010/kvm/bpf.bc
+v-frozen-read-20261010/kvm/commands.json,0,json,[2].argv[5],-o
+v-frozen-read-20261010/kvm/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-frozen-read-20261010/kvm/fences.bc
+v-frozen-read-20261010/kvm/commands.json,0,json,[2].returncode,0
+v-frozen-read-20261010/kvm/commands.json,0,json,[3].label,bpf-argument-types
+v-frozen-read-20261010/kvm/commands.json,0,json,[3].argv.length,7
+v-frozen-read-20261010/kvm/commands.json,0,json,[3].argv[0],opt-18
+v-frozen-read-20261010/kvm/commands.json,0,json,[3].argv[1],-load-pass-plugin
+v-frozen-read-20261010/kvm/commands.json,0,json,[3].argv[2],/workspaces/repository/.build/v-frozen-read-20261010/types.so
+v-frozen-read-20261010/kvm/commands.json,0,json,[3].argv[3],"-passes=ebpfos-btf-types,verify"
+v-frozen-read-20261010/kvm/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-frozen-read-20261010/kvm/fences.bc
+v-frozen-read-20261010/kvm/commands.json,0,json,[3].argv[5],-o
+v-frozen-read-20261010/kvm/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-frozen-read-20261010/kvm/argument-types.bc
+v-frozen-read-20261010/kvm/commands.json,0,json,[3].returncode,0
+v-frozen-read-20261010/kvm/commands.json,0,json,[4].label,bpf-register-abi
+v-frozen-read-20261010/kvm/commands.json,0,json,[4].argv.length,8
+v-frozen-read-20261010/kvm/commands.json,0,json,[4].argv[0],opt-18
+v-frozen-read-20261010/kvm/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-frozen-read-20261010/kvm/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-frozen-read-20261010/kvm/commands.json,0,json,[4].argv[3],/workspaces/repository/results/v-frozen-read-20261010/compiler/abi.so
+v-frozen-read-20261010/kvm/commands.json,0,json,[4].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-frozen-read-20261010/kvm/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-frozen-read-20261010/kvm/argument-types.bc
+v-frozen-read-20261010/kvm/commands.json,0,json,[4].argv[6],-o
+v-frozen-read-20261010/kvm/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-frozen-read-20261010/kvm/register-abi.bc
+v-frozen-read-20261010/kvm/commands.json,0,json,[4].returncode,0
+v-frozen-read-20261010/kvm/commands.json,0,json,[5].label,bpf-scalar-packets
+v-frozen-read-20261010/kvm/commands.json,0,json,[5].argv.length,7
+v-frozen-read-20261010/kvm/commands.json,0,json,[5].argv[0],opt-18
+v-frozen-read-20261010/kvm/commands.json,0,json,[5].argv[1],-load-pass-plugin
+v-frozen-read-20261010/kvm/commands.json,0,json,[5].argv[2],/workspaces/repository/.build/v-frozen-read-20261010/packets.so
+v-frozen-read-20261010/kvm/commands.json,0,json,[5].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-frozen-read-20261010/kvm/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-frozen-read-20261010/kvm/register-abi.bc
+v-frozen-read-20261010/kvm/commands.json,0,json,[5].argv[5],-o
+v-frozen-read-20261010/kvm/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-frozen-read-20261010/kvm/packets.bc
+v-frozen-read-20261010/kvm/commands.json,0,json,[5].returncode,0
+v-frozen-read-20261010/kvm/commands.json,0,json,[6].label,bpf-export-linkage
+v-frozen-read-20261010/kvm/commands.json,0,json,[6].argv.length,8
+v-frozen-read-20261010/kvm/commands.json,0,json,[6].argv[0],opt-18
+v-frozen-read-20261010/kvm/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-frozen-read-20261010/kvm/commands.json,0,json,[6].argv[2],-load-pass-plugin
+v-frozen-read-20261010/kvm/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-frozen-read-20261010/kvm/commands.json,0,json,[6].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-frozen-read-20261010/kvm/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-frozen-read-20261010/kvm/packets.bc
+v-frozen-read-20261010/kvm/commands.json,0,json,[6].argv[6],-o
+v-frozen-read-20261010/kvm/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-frozen-read-20261010/kvm/fixed.bc
+v-frozen-read-20261010/kvm/commands.json,0,json,[6].returncode,0
+v-frozen-read-20261010/kvm/commands.json,0,json,[7].label,bpf-object
+v-frozen-read-20261010/kvm/commands.json,0,json,[7].argv.length,7
+v-frozen-read-20261010/kvm/commands.json,0,json,[7].argv[0],llc-18
+v-frozen-read-20261010/kvm/commands.json,0,json,[7].argv[1],-mtriple=bpf
+v-frozen-read-20261010/kvm/commands.json,0,json,[7].argv[2],-mcpu=v3
+v-frozen-read-20261010/kvm/commands.json,0,json,[7].argv[3],-filetype=obj
+v-frozen-read-20261010/kvm/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-frozen-read-20261010/kvm/fixed.bc
+v-frozen-read-20261010/kvm/commands.json,0,json,[7].argv[5],-o
+v-frozen-read-20261010/kvm/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-frozen-read-20261010/kvm/program.o
+v-frozen-read-20261010/kvm/commands.json,0,json,[7].returncode,0
+v-frozen-read-20261010/kvm/commands.json,0,json,[8].label,native-runner
+v-frozen-read-20261010/kvm/commands.json,0,json,[8].argv.length,8
+v-frozen-read-20261010/kvm/commands.json,0,json,[8].argv[0],clang-18
+v-frozen-read-20261010/kvm/commands.json,0,json,[8].argv[1],-O2
+v-frozen-read-20261010/kvm/commands.json,0,json,[8].argv[2],-static
+v-frozen-read-20261010/kvm/commands.json,0,json,[8].argv[3],-DNATIVE_ORACLE
+v-frozen-read-20261010/kvm/commands.json,0,json,[8].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-frozen-read-20261010/kvm/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-frozen-read-20261010/kvm/native.bc
+v-frozen-read-20261010/kvm/commands.json,0,json,[8].argv[6],-o
+v-frozen-read-20261010/kvm/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-frozen-read-20261010/kvm/native
+v-frozen-read-20261010/kvm/commands.json,0,json,[8].returncode,0
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].label,bpf-runner
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].argv.length,14
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].argv[0],clang-18
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].argv[1],-O2
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].argv[2],-static
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].argv[4],-I
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].argv[5],/workspaces/repository/kernel/tools/lib
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].argv[6],-I
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].argv[7],/workspaces/repository/kernel/tools/include
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].argv[9],-lelf
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].argv[10],-lz
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].argv[11],-lzstd
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].argv[12],-o
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].argv[13],/workspaces/repository/.build/v-frozen-read-20261010/kvm/bpf
+v-frozen-read-20261010/kvm/commands.json,0,json,[9].returncode,0
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].label,native-kvm
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv.length,16
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[0],qemu-system-x86_64
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[1],-enable-kvm
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[2],-cpu
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[3],host
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[4],-smp
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[5],4
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[6],-m
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[7],1024
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[8],-kernel
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[10],-initrd
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[11],/workspaces/repository/.build/v-frozen-read-20261010/kvm/native-initramfs.gz
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[12],-append
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[14],-nographic
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].argv[15],-no-reboot
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].returncode,0
+v-frozen-read-20261010/kvm/commands.json,0,json,[10].stopped_after_marker,true
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].label,bpf-kvm
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv.length,16
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[0],qemu-system-x86_64
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[1],-enable-kvm
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[2],-cpu
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[3],host
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[4],-smp
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[5],4
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[6],-m
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[7],1024
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[8],-kernel
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[10],-initrd
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[11],/workspaces/repository/.build/v-frozen-read-20261010/kvm/bpf-initramfs.gz
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[12],-append
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[14],-nographic
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].argv[15],-no-reboot
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].returncode,0
+v-frozen-read-20261010/kvm/commands.json,0,json,[11].stopped_after_marker,true
+v-frozen-read-20261010/kvm/comparison.json,0,json,entry,v_read_volatile_chain
+v-frozen-read-20261010/kvm/comparison.json,0,json,paired_cases,4096
+v-frozen-read-20261010/kvm/comparison.json,0,json,differences,0
+v-frozen-read-20261010/kvm/comparison.json,0,json,writer_address_input_mask,null
+v-frozen-read-20261010/kvm/comparison.json,0,json,scalar_input_limit,null
+v-frozen-read-20261010/kvm/comparison.json,0,json,percpu_scalar_storage,false
+v-frozen-read-20261010/kvm/comparison.json,0,json,observation_start,null
+v-frozen-read-20261010/kvm/comparison.json,0,json,observation_selector,false
+v-frozen-read-20261010/kvm/comparison.json,0,json,writer_view,null
+v-frozen-read-20261010/kvm/comparison.json,0,json,pinned_guest_cpu,null
+v-frozen-read-20261010/kvm/comparison.json,0,json,verifier_entry,__wk_btf_765f726561645f766f6c6174696c655f636861696e
+v-frozen-read-20261010/kvm/comparison.json,0,json,distinct_results.length,1
+v-frozen-read-20261010/kvm/comparison.json,0,json,distinct_results[0],0000000000000000
+v-frozen-read-20261010/kvm/comparison.json,0,json,first_argument_range.length,2
+v-frozen-read-20261010/kvm/comparison.json,0,json,first_argument_range[0],1
+v-frozen-read-20261010/kvm/comparison.json,0,json,first_argument_range[1],64
+v-frozen-read-20261010/kvm/comparison.json,0,json,vcpus,4
+v-frozen-read-20261010/kvm/comparison.json,0,json,native_source,/workspaces/repository/.build/v-frozen-read-20261010/control.c
+v-frozen-read-20261010/kvm/comparison.json,0,json,native_control_bitcode,null
+v-frozen-read-20261010/kvm/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-frozen-read-20261010/kvm/comparison.json,0,json,bpf_unit,null
+v-frozen-read-20261010/kvm/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-frozen-read-20261010/control-frozen.bc
+v-frozen-read-20261010/kvm/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-frozen-read-20261010/kvm/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-frozen-read-20261010/kvm/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-frozen-read-20261010/kvm/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-frozen-read-20261010/kvm/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-frozen-read-20261010/kvm/comparison.json,0,json,plugin_sha256,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+v-frozen-read-20261010/kvm/stock-verifier.log,743,observation,text,processed 132 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0
+v-frozen-read-20261010/kvm/verifier.log,743,observation,text,processed 132 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0
+v-frozen-read-20261010/kvm-baseline/bpf-argument-types.log,1,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-frozen-read-20261010/kvm-baseline/bpf-kvm.log,11,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-frozen-read-20261010/kvm-baseline/bpf-kvm.log,12,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-frozen-read-20261010/kvm-baseline/bpf-kvm.log,13,observation,text,libbpf: failed to load object '/program.o'
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,.length,12
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[0].label,native-source
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[0].argv.length,9
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[0].argv[0],clang-18
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[0].argv[1],-fno-delete-null-pointer-checks
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[0].argv[2],-O2
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[0].argv[3],-g
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[0].argv[4],-emit-llvm
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[0].argv[5],-c
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[0].argv[6],/workspaces/repository/.build/v-frozen-read-20261010/control.c
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[0].argv[7],-o
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[0].argv[8],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/native.bc
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[0].returncode,0
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[1].label,bpf-source
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[1].argv.length,4
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[1].argv[0],opt-18
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[1].argv[1],-passes=verify
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/bpf.bc
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[1].argv[3],-disable-output
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[1].returncode,0
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[2].label,bpf-full-fences
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[2].argv.length,7
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[2].argv[0],opt-18
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[2].argv[2],.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[2].argv[3],"-passes=ebpfos-bpf-fences,verify"
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/bpf.bc
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[2].argv[5],-o
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/fences.bc
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[2].returncode,0
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[3].label,bpf-argument-types
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[3].argv.length,7
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[3].argv[0],opt-18
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[3].argv[1],-load-pass-plugin
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[3].argv[2],/workspaces/repository/.build/v-frozen-read-20261010/clean-baseline-types.so
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[3].argv[3],"-passes=ebpfos-btf-types,verify"
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/fences.bc
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[3].argv[5],-o
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/argument-types.bc
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[3].returncode,0
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[4].label,bpf-register-abi
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[4].argv.length,8
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[4].argv[0],opt-18
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[4].argv[3],/workspaces/repository/results/v-frozen-read-20261010/compiler/abi.so
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[4].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/argument-types.bc
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[4].argv[6],-o
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/register-abi.bc
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[4].returncode,0
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[5].label,bpf-scalar-packets
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[5].argv.length,7
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[5].argv[0],opt-18
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[5].argv[1],-load-pass-plugin
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[5].argv[2],/workspaces/repository/results/v-frozen-read-20261010/compiler/packets.so
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[5].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/register-abi.bc
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[5].argv[5],-o
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/packets.bc
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[5].returncode,0
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[6].label,bpf-export-linkage
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[6].argv.length,8
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[6].argv[0],opt-18
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[6].argv[2],-load-pass-plugin
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[6].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/packets.bc
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[6].argv[6],-o
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/fixed.bc
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[6].returncode,0
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[7].label,bpf-object
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[7].argv.length,7
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[7].argv[0],llc-18
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[7].argv[1],-mtriple=bpf
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[7].argv[2],-mcpu=v3
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[7].argv[3],-filetype=obj
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/fixed.bc
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[7].argv[5],-o
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/program.o
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[7].returncode,0
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[8].label,native-runner
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[8].argv.length,8
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[8].argv[0],clang-18
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[8].argv[1],-O2
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[8].argv[2],-static
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[8].argv[3],-DNATIVE_ORACLE
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[8].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/native.bc
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[8].argv[6],-o
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/native
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[8].returncode,0
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].label,bpf-runner
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].argv.length,14
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].argv[0],clang-18
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].argv[1],-O2
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].argv[2],-static
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].argv[4],-I
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].argv[5],/workspaces/repository/kernel/tools/lib
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].argv[6],-I
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].argv[7],/workspaces/repository/kernel/tools/include
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].argv[9],-lelf
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].argv[10],-lz
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].argv[11],-lzstd
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].argv[12],-o
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].argv[13],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/bpf
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[9].returncode,0
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].label,native-kvm
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv.length,16
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[0],qemu-system-x86_64
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[1],-enable-kvm
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[2],-cpu
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[3],host
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[4],-smp
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[5],4
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[6],-m
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[7],1024
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[8],-kernel
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[10],-initrd
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[11],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/native-initramfs.gz
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[12],-append
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[14],-nographic
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].argv[15],-no-reboot
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].returncode,0
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[10].stopped_after_marker,true
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].label,bpf-kvm
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv.length,16
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[0],qemu-system-x86_64
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[1],-enable-kvm
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[2],-cpu
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[3],host
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[4],-smp
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[5],4
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[6],-m
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[7],1024
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[8],-kernel
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[10],-initrd
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[11],/workspaces/repository/.build/v-frozen-read-20261010/kvm-baseline/bpf-initramfs.gz
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[12],-append
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[14],-nographic
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].argv[15],-no-reboot
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].returncode,0
+v-frozen-read-20261010/kvm-baseline/commands.json,0,json,[11].stopped_after_marker,true
+v-frozen-read-20261010/kvm-baseline/stock-verifier.log,262,observation,text,R1 invalid mem access 'mem_or_null'
+v-frozen-read-20261010/kvm-baseline/stock-verifier.log,263,observation,text,processed 50 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+v-frozen-read-20261010/kvm-baseline/verifier.log,262,observation,text,R1 invalid mem access 'mem_or_null'
+v-frozen-read-20261010/kvm-baseline/verifier.log,263,observation,text,processed 50 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+v-frozen-read-20261010/regressions/commands.json,0,json,.length,8
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].function,rcu_normal_store
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].label,lower
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].argv.length,12
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].argv[0],opt-18
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].argv[1],-mtriple=bpf
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-frozen-read-20261010/types.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].argv[3],-load-pass-plugin=/workspaces/repository/results/v-frozen-read-20261010/compiler/abi.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].argv[4],-load-pass-plugin=/workspaces/repository/.build/v-frozen-read-20261010/packets.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/wide-integers.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].argv[8],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].argv[9],/workspaces/repository/results/v-frozen-read-20261010/regressions/rcu_normal_store/optimize.bc
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].argv[10],-o
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].argv[11],/workspaces/repository/results/v-frozen-read-20261010/regressions/rcu_normal_store/types.bc
+v-frozen-read-20261010/regressions/commands.json,0,json,[0].rc,0
+v-frozen-read-20261010/regressions/commands.json,0,json,[1].function,rcu_normal_store
+v-frozen-read-20261010/regressions/commands.json,0,json,[1].label,object
+v-frozen-read-20261010/regressions/commands.json,0,json,[1].argv.length,7
+v-frozen-read-20261010/regressions/commands.json,0,json,[1].argv[0],llc-18
+v-frozen-read-20261010/regressions/commands.json,0,json,[1].argv[1],-mtriple=bpf
+v-frozen-read-20261010/regressions/commands.json,0,json,[1].argv[2],-mcpu=v3
+v-frozen-read-20261010/regressions/commands.json,0,json,[1].argv[3],-filetype=obj
+v-frozen-read-20261010/regressions/commands.json,0,json,[1].argv[4],/workspaces/repository/results/v-frozen-read-20261010/regressions/rcu_normal_store/types.bc
+v-frozen-read-20261010/regressions/commands.json,0,json,[1].argv[5],-o
+v-frozen-read-20261010/regressions/commands.json,0,json,[1].argv[6],/workspaces/repository/results/v-frozen-read-20261010/regressions/rcu_normal_store/final.o
+v-frozen-read-20261010/regressions/commands.json,0,json,[1].rc,0
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].function,rcu_expedited_store
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].label,lower
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].argv.length,12
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].argv[0],opt-18
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-frozen-read-20261010/types.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].argv[3],-load-pass-plugin=/workspaces/repository/results/v-frozen-read-20261010/compiler/abi.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].argv[4],-load-pass-plugin=/workspaces/repository/.build/v-frozen-read-20261010/packets.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/wide-integers.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].argv[8],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].argv[9],/workspaces/repository/results/v-frozen-read-20261010/regressions/rcu_expedited_store/optimize.bc
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].argv[10],-o
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].argv[11],/workspaces/repository/results/v-frozen-read-20261010/regressions/rcu_expedited_store/types.bc
+v-frozen-read-20261010/regressions/commands.json,0,json,[2].rc,0
+v-frozen-read-20261010/regressions/commands.json,0,json,[3].function,rcu_expedited_store
+v-frozen-read-20261010/regressions/commands.json,0,json,[3].label,object
+v-frozen-read-20261010/regressions/commands.json,0,json,[3].argv.length,7
+v-frozen-read-20261010/regressions/commands.json,0,json,[3].argv[0],llc-18
+v-frozen-read-20261010/regressions/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-frozen-read-20261010/regressions/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-frozen-read-20261010/regressions/commands.json,0,json,[3].argv[3],-filetype=obj
+v-frozen-read-20261010/regressions/commands.json,0,json,[3].argv[4],/workspaces/repository/results/v-frozen-read-20261010/regressions/rcu_expedited_store/types.bc
+v-frozen-read-20261010/regressions/commands.json,0,json,[3].argv[5],-o
+v-frozen-read-20261010/regressions/commands.json,0,json,[3].argv[6],/workspaces/repository/results/v-frozen-read-20261010/regressions/rcu_expedited_store/final.o
+v-frozen-read-20261010/regressions/commands.json,0,json,[3].rc,0
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].function,deferred_probe_timeout_setup
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].label,lower
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].argv.length,12
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].argv[0],opt-18
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-frozen-read-20261010/types.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].argv[3],-load-pass-plugin=/workspaces/repository/results/v-frozen-read-20261010/compiler/abi.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].argv[4],-load-pass-plugin=/workspaces/repository/.build/v-frozen-read-20261010/packets.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/wide-integers.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].argv[8],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].argv[9],/workspaces/repository/results/v-frozen-read-20261010/regressions/deferred_probe_timeout_setup/optimize.bc
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].argv[10],-o
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].argv[11],/workspaces/repository/results/v-frozen-read-20261010/regressions/deferred_probe_timeout_setup/types.bc
+v-frozen-read-20261010/regressions/commands.json,0,json,[4].rc,0
+v-frozen-read-20261010/regressions/commands.json,0,json,[5].function,deferred_probe_timeout_setup
+v-frozen-read-20261010/regressions/commands.json,0,json,[5].label,object
+v-frozen-read-20261010/regressions/commands.json,0,json,[5].argv.length,7
+v-frozen-read-20261010/regressions/commands.json,0,json,[5].argv[0],llc-18
+v-frozen-read-20261010/regressions/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-frozen-read-20261010/regressions/commands.json,0,json,[5].argv[2],-mcpu=v3
+v-frozen-read-20261010/regressions/commands.json,0,json,[5].argv[3],-filetype=obj
+v-frozen-read-20261010/regressions/commands.json,0,json,[5].argv[4],/workspaces/repository/results/v-frozen-read-20261010/regressions/deferred_probe_timeout_setup/types.bc
+v-frozen-read-20261010/regressions/commands.json,0,json,[5].argv[5],-o
+v-frozen-read-20261010/regressions/commands.json,0,json,[5].argv[6],/workspaces/repository/results/v-frozen-read-20261010/regressions/deferred_probe_timeout_setup/final.o
+v-frozen-read-20261010/regressions/commands.json,0,json,[5].rc,0
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].function,mount_param
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].label,lower
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].argv.length,12
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].argv[0],opt-18
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-frozen-read-20261010/types.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].argv[3],-load-pass-plugin=/workspaces/repository/results/v-frozen-read-20261010/compiler/abi.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].argv[4],-load-pass-plugin=/workspaces/repository/.build/v-frozen-read-20261010/packets.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/subprograms.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/wide-integers.so
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].argv[8],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].argv[9],/workspaces/repository/results/v-frozen-read-20261010/regressions/mount_param/optimize.bc
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].argv[10],-o
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].argv[11],/workspaces/repository/results/v-frozen-read-20261010/regressions/mount_param/types.bc
+v-frozen-read-20261010/regressions/commands.json,0,json,[6].rc,0
+v-frozen-read-20261010/regressions/commands.json,0,json,[7].function,mount_param
+v-frozen-read-20261010/regressions/commands.json,0,json,[7].label,object
+v-frozen-read-20261010/regressions/commands.json,0,json,[7].argv.length,7
+v-frozen-read-20261010/regressions/commands.json,0,json,[7].argv[0],llc-18
+v-frozen-read-20261010/regressions/commands.json,0,json,[7].argv[1],-mtriple=bpf
+v-frozen-read-20261010/regressions/commands.json,0,json,[7].argv[2],-mcpu=v3
+v-frozen-read-20261010/regressions/commands.json,0,json,[7].argv[3],-filetype=obj
+v-frozen-read-20261010/regressions/commands.json,0,json,[7].argv[4],/workspaces/repository/results/v-frozen-read-20261010/regressions/mount_param/types.bc
+v-frozen-read-20261010/regressions/commands.json,0,json,[7].argv[5],-o
+v-frozen-read-20261010/regressions/commands.json,0,json,[7].argv[6],/workspaces/repository/results/v-frozen-read-20261010/regressions/mount_param/final.o
+v-frozen-read-20261010/regressions/commands.json,0,json,[7].rc,0
+v-frozen-read-20261010/regressions/deferred_probe_timeout_setup/lower.log,4,observation,text,pointer_result_abi _parse_integer_fixup_radix
+v-frozen-read-20261010/regressions/deferred_probe_timeout_setup/lower.log,13,observation,text,"{""call_parameters"":10,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-frozen-read-20261010/regressions/mount_param/lower.log,4,observation,text,pointer_result_abi _parse_integer_fixup_radix
+v-frozen-read-20261010/regressions/mount_param/lower.log,13,observation,text,"{""call_parameters"":10,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-frozen-read-20261010/regressions/rcu_expedited_store/lower.log,4,observation,text,pointer_result_abi _parse_integer_fixup_radix
+v-frozen-read-20261010/regressions/rcu_expedited_store/lower.log,13,observation,text,"{""call_parameters"":12,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":2,""user_address_copies"":0}"
+v-frozen-read-20261010/regressions/rcu_normal_store/lower.log,4,observation,text,pointer_result_abi _parse_integer_fixup_radix
+v-frozen-read-20261010/regressions/rcu_normal_store/lower.log,13,observation,text,"{""call_parameters"":12,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":2,""user_address_copies"":0}"
+v-frozen-read-20261010/summary.json,0,json,rule,Follow preserved pointer/i64 freezes through closed read graphs; no pointee or write authority inferred
+v-frozen-read-20261010/summary.json,0,json,compiler_base,7a964c94
+v-frozen-read-20261010/summary.json,0,json,frozen_stages,wk-20261009T212020Z
+v-frozen-read-20261010/summary.json,0,json,core.function,perf_event_groups_first
+v-frozen-read-20261010/summary.json,0,json,core.source_reads_before,4
+v-frozen-read-20261010/summary.json,0,json,core.checked_source_reads_after,4
+v-frozen-read-20261010/summary.json,0,json,core.source_freezes_preserved.length,2
+v-frozen-read-20261010/summary.json,0,json,core.source_freezes_preserved[0],  %ssa = freeze i32 %ssa
+v-frozen-read-20261010/summary.json,0,json,core.source_freezes_preserved[1],  %ssa = freeze ptr %ssa
+v-frozen-read-20261010/summary.json,0,json,core.comparisons_branches_preserved,true
+v-frozen-read-20261010/summary.json,0,json,core.source_root_reconstructed_from_existing_word_tail,true
+v-frozen-read-20261010/summary.json,0,json,core.prototype_repair,78ee139d
+v-frozen-read-20261010/summary.json,0,json,core.wk_admission_pending,true
+v-frozen-read-20261010/summary.json,0,json,focused_tests.selected.chain,2
+v-frozen-read-20261010/summary.json,0,json,focused_tests.selected.compared,2
+v-frozen-read-20261010/summary.json,0,json,focused_tests.selected.ordered,3
+v-frozen-read-20261010/summary.json,0,json,focused_tests.selected.result,1
+v-frozen-read-20261010/summary.json,0,json,focused_tests.selected.word_chain,2
+v-frozen-read-20261010/summary.json,0,json,focused_tests.excluded.length,6
+v-frozen-read-20261010/summary.json,0,json,focused_tests.excluded[0],writer
+v-frozen-read-20261010/summary.json,0,json,focused_tests.excluded[1],word_writer
+v-frozen-read-20261010/summary.json,0,json,focused_tests.excluded[2],escape
+v-frozen-read-20261010/summary.json,0,json,focused_tests.excluded[3],atomic
+v-frozen-read-20261010/summary.json,0,json,focused_tests.excluded[4],annotated
+v-frozen-read-20261010/summary.json,0,json,focused_tests.excluded[5],narrow
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.baseline.chain,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.baseline.compared,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.baseline.ordered,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.baseline.result,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.baseline.word_chain,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.baseline.writer,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.baseline.word_writer,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.baseline.escape,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.baseline.atomic,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.baseline.annotated,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.baseline.narrow,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.repaired.chain,2
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.repaired.compared,2
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.repaired.ordered,3
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.repaired.result,1
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.repaired.word_chain,2
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.repaired.writer,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.repaired.word_writer,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.repaired.escape,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.repaired.atomic,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.repaired.annotated,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.reads.repaired.narrow,0
+v-frozen-read-20261010/summary.json,0,json,focused_tests.freezes_comparisons_guards_stores_preserved,true
+v-frozen-read-20261010/summary.json,0,json,focused_tests.idempotent,true
+v-frozen-read-20261010/summary.json,0,json,focused_tests.execution_claim,false
+v-frozen-read-20261010/summary.json,0,json,focused_tests.admission_claim,false
+v-frozen-read-20261010/summary.json,0,json,regression_drivers.functions.length,4
+v-frozen-read-20261010/summary.json,0,json,regression_drivers.functions[0],rcu_normal_store
+v-frozen-read-20261010/summary.json,0,json,regression_drivers.functions[1],rcu_expedited_store
+v-frozen-read-20261010/summary.json,0,json,regression_drivers.functions[2],deferred_probe_timeout_setup
+v-frozen-read-20261010/summary.json,0,json,regression_drivers.functions[3],mount_param
+v-frozen-read-20261010/summary.json,0,json,regression_drivers.emitted,4
+v-frozen-read-20261010/summary.json,0,json,regression_drivers.admission_pending_wk,true
+v-frozen-read-20261010/summary.json,0,json,differential.paired_cases,4096
+v-frozen-read-20261010/summary.json,0,json,differential.differences,0
+v-frozen-read-20261010/summary.json,0,json,differential.comparison_words,6
+v-frozen-read-20261010/summary.json,0,json,differential.null_and_live_links,true
+v-frozen-read-20261010/summary.json,0,json,differential.native_original_C,control.c
+v-frozen-read-20261010/summary.json,0,json,differential.bpf_freezes_of_defined_control_pointers_only,control-frozen.bc
+v-frozen-read-20261010/summary.json,0,json,differential.independently_validated.length,4
+v-frozen-read-20261010/summary.json,0,json,differential.independently_validated[0],__wk_btf_765f726561645f766f6c6174696c655f636861696e
+v-frozen-read-20261010/summary.json,0,json,differential.independently_validated[1],__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65
+v-frozen-read-20261010/summary.json,0,json,differential.independently_validated[2],__wk_btf_5f5f656270666f735f726561645f36345f6138
+v-frozen-read-20261010/summary.json,0,json,differential.independently_validated[3],__wk_btf_765f726561645f6f7264657265645f636861696e
+v-frozen-read-20261010/summary.json,0,json,differential.processed_instructions,132
+v-frozen-read-20261010/summary.json,0,json,differential.stock_limit,1000000
+v-frozen-read-20261010/summary.json,0,json,baseline.native_cases,16
+v-frozen-read-20261010/summary.json,0,json,baseline.bpf_load,REJECT rc=-13 errno=13
+v-frozen-read-20261010/summary.json,0,json,baseline.diagnostic,R1 invalid mem access 'mem_or_null'
+v-frozen-read-20261010/summary.json,0,json,baseline.bpf_execution_claim,false
+v-frozen-read-20261010/summary.json,0,json,wk_counts_pending,true
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/base-7a964c94.tar.gz,1fd0582630e55431a087f82fcd884aa3fca45697c440ff5d9fb46d5fde2a7575
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/tested-packets.so,c9720afbff4cefa91d759f5ec9e54e97b6a65d7d2972d94d420b7a4ef52c6f95
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/baseline-types.so,b535a3a2f9eea426510865a9a7b39a61596b3289a9edb9c0974fed3a6b4aa359
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/abi.so,00c3481f4397ffe0373d008d907ffe38e79cef01999212936d02949a29d5d968
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/packets.so,def8f5e952d03d23bf54fae2e34a1c69443e5dfd0d521bc9dab7d995b44c1308
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/tested-types.so,e399e80e807f79c2ef07127e41b9c5478ef442519cef4854cff953dd9671c44c
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-identity.json.gz,b6fb065631e3c04be2de337c5af642d6ff01f8e34028b6c5b0ab2cfa083b5d44
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/lane.diff,9cc2cc51c54390f518b13ca6dd3802dc7abeb8172f223adeb3a1b4db61b9cdfd
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/tested-units,0cc788572bac8f6656cf344abe03b2381e1d8c77484cf8cf0f6d730b831c2c09
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/tables.so,6efdad9e39d0444ffc66c1f600108bcd5962b90258d057e2433ccdbdd3745b6a
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/kop-bindings.so,b84378b5c6292951a09dd3eda227d0b8e60893da0336e256f4263ca10f12d168
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/loop-counts.so,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/subprograms.so,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/assembly.so,0f32b5676989cf3d05115bc86cf1400b751d88f12b370e18643aafd671ae4686
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/wk-stages/scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/overlay/tools/componentizer/idioms/address_value_arguments.h,95410225683f628e626c9ebcbdbf1ab59bdc592d593055c67992fefa4a0eaec1
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/overlay/tools/componentizer/idioms/checked_pointer_reads.h,4762d4e652c450b962d86fb4c98016e72f3c95331032cff002c524f52a1c453c
+v-frozen-read-20261010/summary.json,0,json,compiler_files_sha256.compiler/overlay/tools/componentizer/idioms/test_frozen_pointer_reads.py,fc1c3b082e1a320e3284c8e5a30fc898d170651551a9ec99ec3f3adf408312e4

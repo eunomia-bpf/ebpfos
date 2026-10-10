@@ -1,0 +1,232 @@
+member,line_in_preview,record,key,value
+sc-hub-verdicts-20261010/PRIORITY.md,37,observation,text,open despite its two observed targets being admitted. Closing clock's target
+sc-hub-verdicts-20261010/PRIORITY.md,48,observation,text,No new compiler rule or execution claim in this verdict replay. Active WK's
+sc-hub-verdicts-20261010/STATUS.md,3,observation,text,| Rule | Functions newly admitted | Differential test |
+sc-hub-verdicts-20261010/STATUS.md,16,observation,text,static/indirect compiler controls pass. All **217 stores / 587 pointer values**
+sc-hub-verdicts-20261010/STATUS.md,38,observation,text,Target verdict replay: `results/sc-hub-verdicts-20261010.tar.gz`
+sc-hub-verdicts-20261010/STATUS.md,39,observation,text,"(`verdicts.json`, `hubs.json`, `checks.json`, `summary.json`)."
+sc-hub-verdicts-20261010/bindings.json,0,json,.length,2
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].binding,struct clocksource.read
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_count,24
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions.length,24
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[0],__timekeeping_advance
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[1],clocksource_start_suspend_timing
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[2],clocksource_stop_suspend_timing
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[3],clocksource_watchdog
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[4],get_device_system_crosststamp
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[5],init_acpi_pm_clocksource
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[6],ktime_get
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[7],ktime_get_mono_fast_ns
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[8],ktime_get_raw
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[9],ktime_get_raw_fast_ns
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[10],ktime_get_raw_ts64
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[11],ktime_get_real_fast_ns
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[12],ktime_get_real_ts64
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[13],ktime_get_real_ts64_mg
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[14],ktime_get_snapshot
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[15],ktime_get_ts64
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[16],ktime_get_update_offsets_now
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[17],ktime_get_with_offset
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[18],random_get_entropy_fallback
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[19],timekeeping_forward_now
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[20],timekeeping_resume
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[21],timekeeping_suspend
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[22],tk_setup_internals
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].caller_functions[23],watchdog_check_skew
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].closed,false
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].core_callers,4
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].core_roots,1491
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].image_roots,14389
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].kind,indirect-field
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].site_count,28
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].target_count,5
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].targets.length,5
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].targets[0],acpi_pm_read
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].targets[1],dummy_clock_read
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].targets[2],jiffies_read
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].targets[3],read_hpet
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].targets[4],read_tsc
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].unknown.length,1
+sc-hub-verdicts-20261010/bindings.json,0,json,[0].unknown[0],unattributed_memory_writes
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].binding,__SCK__apic_call_read
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_count,32
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions.length,32
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[0],__setup_APIC_LVTT
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[1],__sysvec_error_interrupt
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[2],__vector_cleanup
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[3],apic_mem_wait_icr_idle_timeout
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[4],apic_read_boot_cpu_id
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[5],apic_soft_disable
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[6],clear_local_APIC
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[7],default_init_apic_ldr
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[8],disconnect_bsp_APIC
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[9],end_local_APIC_setup
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[10],fixup_irqs
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[11],handle_spurious_interrupt
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[12],init_bsp_APIC
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[13],ioapic_ack_level
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[14],lapic_cal_handler
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[15],lapic_get_maxlvt
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[16],lapic_timer_shutdown
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[17],mask_lapic_irq
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[18],native_apic_icr_read
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[19],native_kick_ap
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[20],native_restore_boot_irq_mode
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[21],parse_topology
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[22],print_APIC_field
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[23],print_local_APIC
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[24],setup_APIC_eilvt
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[25],setup_local_APIC
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[26],sync_Arb_IDs
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[27],therm_lvt_init
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[28],thermal_throttle_offline
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[29],thermal_throttle_online
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[30],unlock_ExtINT_logic
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].caller_functions[31],unmask_lapic_irq
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].closed,false
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].core_callers,1
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].core_roots,1485
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].image_roots,14368
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].kind,static
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].site_count,null
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].target_count,2
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].targets.length,2
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].targets[0],native_apic_mem_read
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].targets[1],noop_apic_read
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].unknown.length,2
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].unknown[0],unassociated_update_sites
+sc-hub-verdicts-20261010/bindings.json,0,json,[1].unknown[1],unattributed_memory_writes
+sc-hub-verdicts-20261010/checks.json,0,json,active_git_excludes_erasure_repair,true
+sc-hub-verdicts-20261010/checks.json,0,json,active_git_includes_array_effect_commit,true
+sc-hub-verdicts-20261010/checks.json,0,json,apic_observed_targets_closure_complete,true
+sc-hub-verdicts-20261010/checks.json,0,json,both_target_sets_open_in_saved_projection,true
+sc-hub-verdicts-20261010/checks.json,0,json,hub_counts_unchanged,true
+sc-hub-verdicts-20261010/checks.json,0,json,only_read_tsc_clock_target_closure_complete,true
+sc-hub-verdicts-20261010/hubs.json,0,json,.length,2
+sc-hub-verdicts-20261010/hubs.json,0,json,[0].callee,__ebpfos_bound_apic_call_read
+sc-hub-verdicts-20261010/hubs.json,0,json,[0].compiler_cause,null
+sc-hub-verdicts-20261010/hubs.json,0,json,[0].examples.length,3
+sc-hub-verdicts-20261010/hubs.json,0,json,[0].examples[0],IO_APIC_get_PCI_irq_vector
+sc-hub-verdicts-20261010/hubs.json,0,json,[0].examples[1],MP_bus_info
+sc-hub-verdicts-20261010/hubs.json,0,json,[0].examples[2],MP_ioapic_info
+sc-hub-verdicts-20261010/hubs.json,0,json,[0].functions,8923
+sc-hub-verdicts-20261010/hubs.json,0,json,[0].owner,SC
+sc-hub-verdicts-20261010/hubs.json,0,json,[0].state,unavailable body or binding
+sc-hub-verdicts-20261010/hubs.json,0,json,[1].callee,ktime_get_with_offset
+sc-hub-verdicts-20261010/hubs.json,0,json,[1].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-hub-verdicts-20261010/hubs.json,0,json,[1].examples.length,3
+sc-hub-verdicts-20261010/hubs.json,0,json,[1].examples[0],IO_APIC_get_PCI_irq_vector
+sc-hub-verdicts-20261010/hubs.json,0,json,[1].examples[1],MP_bus_info
+sc-hub-verdicts-20261010/hubs.json,0,json,[1].examples[2],MP_ioapic_info
+sc-hub-verdicts-20261010/hubs.json,0,json,[1].functions,8918
+sc-hub-verdicts-20261010/hubs.json,0,json,[1].owner,SC
+sc-hub-verdicts-20261010/hubs.json,0,json,[1].state,not compiled
+sc-hub-verdicts-20261010/summary.json,0,json,active_wk.array_effect_commit,cc5b472f1089154216feeef7ad2feda272a75ab5
+sc-hub-verdicts-20261010/summary.json,0,json,active_wk.erasure_repair,c981adb404b8c4ae6461d4130b637eb3ef1dc68d
+sc-hub-verdicts-20261010/summary.json,0,json,active_wk.git,6f8850af2d9cd5fd4c91ddf7a41c941d76831d74
+sc-hub-verdicts-20261010/summary.json,0,json,active_wk.source_key,106fa651124d427c3edf460061b399fbb3f9b3fb90be9f54e9cfbe0c102f4890
+sc-hub-verdicts-20261010/summary.json,0,json,checks.active_git_excludes_erasure_repair,true
+sc-hub-verdicts-20261010/summary.json,0,json,checks.active_git_includes_array_effect_commit,true
+sc-hub-verdicts-20261010/summary.json,0,json,checks.apic_observed_targets_closure_complete,true
+sc-hub-verdicts-20261010/summary.json,0,json,checks.both_target_sets_open_in_saved_projection,true
+sc-hub-verdicts-20261010/summary.json,0,json,checks.hub_counts_unchanged,true
+sc-hub-verdicts-20261010/summary.json,0,json,checks.only_read_tsc_clock_target_closure_complete,true
+sc-hub-verdicts-20261010/summary.json,0,json,compiler_changed,false
+sc-hub-verdicts-20261010/summary.json,0,json,completed_wk.git,47654b5b8bc1eb421f306c1265ee8ca867e7bc05
+sc-hub-verdicts-20261010/summary.json,0,json,completed_wk.source_key,8f132fd83069a87a4bf14a3784ad0291e81d175986c85765b33065a79440a0ee
+sc-hub-verdicts-20261010/summary.json,0,json,differential,not executed
+sc-hub-verdicts-20261010/summary.json,0,json,inputs.results/sc-core-container-effects-20261010.tar.gz,b293d8db1849166f9df76c12fe93f97d51ca3c38ce3477f1c1a440ded1748245
+sc-hub-verdicts-20261010/summary.json,0,json,inputs.results/wk-20261009T212020Z/identity.json.gz,b6fb065631e3c04be2de337c5af642d6ff01f8e34028b6c5b0ab2cfa083b5d44
+sc-hub-verdicts-20261010/summary.json,0,json,inputs.results/wk-20261009T212020Z/per-function.jsonl.gz,d9ae6e40a622d3b56308dc56e5c5739511f8fc29a06ed13f0ecab5e9f8e16c38
+sc-hub-verdicts-20261010/summary.json,0,json,inputs.results/wk-20261009T212020Z/summary.json.gz,292f1a767e100a33e1ca3620e45664881a4c8f092eb30502c9a1e17e67a871f8
+sc-hub-verdicts-20261010/summary.json,0,json,inputs.results/wk-20261010T001808Z/identity.json.gz,9dd10897ad628f1d32e296b907d952b52bd44b37cb81a83c627681ed71854afc
+sc-hub-verdicts-20261010/summary.json,0,json,limitations.length,4
+sc-hub-verdicts-20261010/summary.json,0,json,limitations[0],"Earlier C++ target projections are observations, not closed target sets"
+sc-hub-verdicts-20261010/summary.json,0,json,limitations[1],Overlapping hub counts are not predicted admissions
+sc-hub-verdicts-20261010/summary.json,0,json,limitations[2],A git ancestor check does not audit frozen compiler binary contents
+sc-hub-verdicts-20261010/summary.json,0,json,limitations[3],No current source remeasurement or source-effect closure claimed
+sc-hub-verdicts-20261010/summary.json,0,json,newly_admitted,null
+sc-hub-verdicts-20261010/summary.json,0,json,scope,"Read-only replay of seven observed targets and two source rows from existing WK results; no new census, compilation batch or guest run"
+sc-hub-verdicts-20261010/verdicts.json,0,json,.length,9
+sc-hub-verdicts-20261010/verdicts.json,0,json,[0].closure_complete,true
+sc-hub-verdicts-20261010/verdicts.json,0,json,[0].compiled,true
+sc-hub-verdicts-20261010/verdicts.json,0,json,[0].compiler_stage,compiled
+sc-hub-verdicts-20261010/verdicts.json,0,json,[0].function,read_tsc
+sc-hub-verdicts-20261010/verdicts.json,0,json,[0].load_verifier_class,null
+sc-hub-verdicts-20261010/verdicts.json,0,json,[0].load_verifier_message,
+sc-hub-verdicts-20261010/verdicts.json,0,json,[0].own_body_admitted,true
+sc-hub-verdicts-20261010/verdicts.json,0,json,[0].own_body_verdict,admitted
+sc-hub-verdicts-20261010/verdicts.json,0,json,[0].verifier_class,null
+sc-hub-verdicts-20261010/verdicts.json,0,json,[0].verifier_message,
+sc-hub-verdicts-20261010/verdicts.json,0,json,[1].closure_complete,true
+sc-hub-verdicts-20261010/verdicts.json,0,json,[1].compiled,true
+sc-hub-verdicts-20261010/verdicts.json,0,json,[1].compiler_stage,compiled
+sc-hub-verdicts-20261010/verdicts.json,0,json,[1].function,noop_apic_read
+sc-hub-verdicts-20261010/verdicts.json,0,json,[1].load_verifier_class,null
+sc-hub-verdicts-20261010/verdicts.json,0,json,[1].load_verifier_message,
+sc-hub-verdicts-20261010/verdicts.json,0,json,[1].own_body_admitted,true
+sc-hub-verdicts-20261010/verdicts.json,0,json,[1].own_body_verdict,admitted
+sc-hub-verdicts-20261010/verdicts.json,0,json,[1].verifier_class,null
+sc-hub-verdicts-20261010/verdicts.json,0,json,[1].verifier_message,
+sc-hub-verdicts-20261010/verdicts.json,0,json,[2].closure_complete,false
+sc-hub-verdicts-20261010/verdicts.json,0,json,[2].compiled,true
+sc-hub-verdicts-20261010/verdicts.json,0,json,[2].compiler_stage,compiled
+sc-hub-verdicts-20261010/verdicts.json,0,json,[2].function,update_static_calls
+sc-hub-verdicts-20261010/verdicts.json,0,json,[2].load_verifier_class,unresolved_symbol
+sc-hub-verdicts-20261010/verdicts.json,0,json,[2].load_verifier_message,libbpf: failed to find BTF for extern '__SCT__apic_call_eoi': -2
+sc-hub-verdicts-20261010/verdicts.json,0,json,[2].own_body_admitted,false
+sc-hub-verdicts-20261010/verdicts.json,0,json,[2].own_body_verdict,not_checked
+sc-hub-verdicts-20261010/verdicts.json,0,json,[2].verifier_class,unresolved_symbol
+sc-hub-verdicts-20261010/verdicts.json,0,json,[2].verifier_message,libbpf: failed to find BTF for extern '__SCT__apic_call_eoi': -2
+sc-hub-verdicts-20261010/verdicts.json,0,json,[3].closure_complete,true
+sc-hub-verdicts-20261010/verdicts.json,0,json,[3].compiled,true
+sc-hub-verdicts-20261010/verdicts.json,0,json,[3].compiler_stage,compiled
+sc-hub-verdicts-20261010/verdicts.json,0,json,[3].function,native_apic_mem_read
+sc-hub-verdicts-20261010/verdicts.json,0,json,[3].load_verifier_class,null
+sc-hub-verdicts-20261010/verdicts.json,0,json,[3].load_verifier_message,
+sc-hub-verdicts-20261010/verdicts.json,0,json,[3].own_body_admitted,true
+sc-hub-verdicts-20261010/verdicts.json,0,json,[3].own_body_verdict,admitted
+sc-hub-verdicts-20261010/verdicts.json,0,json,[3].verifier_class,null
+sc-hub-verdicts-20261010/verdicts.json,0,json,[3].verifier_message,
+sc-hub-verdicts-20261010/verdicts.json,0,json,[4].closure_complete,false
+sc-hub-verdicts-20261010/verdicts.json,0,json,[4].compiled,true
+sc-hub-verdicts-20261010/verdicts.json,0,json,[4].compiler_stage,compiled
+sc-hub-verdicts-20261010/verdicts.json,0,json,[4].function,read_hpet
+sc-hub-verdicts-20261010/verdicts.json,0,json,[4].own_body_admitted,false
+sc-hub-verdicts-20261010/verdicts.json,0,json,[4].own_body_verdict,not_checked
+sc-hub-verdicts-20261010/verdicts.json,0,json,[4].verifier_class,linked_assembly-requirements
+sc-hub-verdicts-20261010/verdicts.json,0,json,[4].verifier_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in read_hpet at line 2149748494
+sc-hub-verdicts-20261010/verdicts.json,0,json,[5].closure_complete,false
+sc-hub-verdicts-20261010/verdicts.json,0,json,[5].compiled,false
+sc-hub-verdicts-20261010/verdicts.json,0,json,[5].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-hub-verdicts-20261010/verdicts.json,0,json,[5].compiler_stage,types
+sc-hub-verdicts-20261010/verdicts.json,0,json,[5].function,ktime_get_with_offset
+sc-hub-verdicts-20261010/verdicts.json,0,json,[5].own_body_admitted,false
+sc-hub-verdicts-20261010/verdicts.json,0,json,[5].own_body_verdict,not_compiled
+sc-hub-verdicts-20261010/verdicts.json,0,json,[6].closure_complete,false
+sc-hub-verdicts-20261010/verdicts.json,0,json,[6].compiled,true
+sc-hub-verdicts-20261010/verdicts.json,0,json,[6].compiler_stage,compiled
+sc-hub-verdicts-20261010/verdicts.json,0,json,[6].function,dummy_clock_read
+sc-hub-verdicts-20261010/verdicts.json,0,json,[6].load_verifier_class,unresolved_symbol
+sc-hub-verdicts-20261010/verdicts.json,0,json,[6].load_verifier_message,libbpf: failed to find BTF for extern 'local_clock' [11] section: -2
+sc-hub-verdicts-20261010/verdicts.json,0,json,[6].own_body_admitted,false
+sc-hub-verdicts-20261010/verdicts.json,0,json,[6].own_body_verdict,not_checked
+sc-hub-verdicts-20261010/verdicts.json,0,json,[6].verifier_class,unresolved_symbol
+sc-hub-verdicts-20261010/verdicts.json,0,json,[6].verifier_message,libbpf: failed to find BTF for extern 'local_clock' [11] section: -2
+sc-hub-verdicts-20261010/verdicts.json,0,json,[7].closure_complete,false
+sc-hub-verdicts-20261010/verdicts.json,0,json,[7].compiled,true
+sc-hub-verdicts-20261010/verdicts.json,0,json,[7].compiler_stage,compiled
+sc-hub-verdicts-20261010/verdicts.json,0,json,[7].function,jiffies_read
+sc-hub-verdicts-20261010/verdicts.json,0,json,[7].load_verifier_class,elf_section
+sc-hub-verdicts-20261010/verdicts.json,0,json,[7].load_verifier_message,libbpf: unrecognized extern section '.data..cacheline_aligned'
+sc-hub-verdicts-20261010/verdicts.json,0,json,[7].own_body_admitted,false
+sc-hub-verdicts-20261010/verdicts.json,0,json,[7].own_body_verdict,not_checked
+sc-hub-verdicts-20261010/verdicts.json,0,json,[7].verifier_class,elf_section
+sc-hub-verdicts-20261010/verdicts.json,0,json,[7].verifier_message,libbpf: unrecognized extern section '.data..cacheline_aligned'
+sc-hub-verdicts-20261010/verdicts.json,0,json,[8].closure_complete,false
+sc-hub-verdicts-20261010/verdicts.json,0,json,[8].compiled,false
+sc-hub-verdicts-20261010/verdicts.json,0,json,[8].compiler_cause,assembly: opcode=IN32rr; instruction or operand lowering required
+sc-hub-verdicts-20261010/verdicts.json,0,json,[8].compiler_stage,assembly-requirements
+sc-hub-verdicts-20261010/verdicts.json,0,json,[8].function,acpi_pm_read
+sc-hub-verdicts-20261010/verdicts.json,0,json,[8].own_body_admitted,false
+sc-hub-verdicts-20261010/verdicts.json,0,json,[8].own_body_verdict,not_compiled

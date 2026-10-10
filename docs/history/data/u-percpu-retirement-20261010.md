@@ -1,0 +1,27 @@
+# u-percpu-retirement-20261010
+
+Recorded 2026-10-10 from `results/u-percpu-retirement-20261010`. Run date 2026-10-10 (name); lane U; stored allocation 8,192 bytes.
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is u percpu retirement 20261010. The commands, tables and diagnostics below define the recoverable scope.
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+Observed results (source statements, including failed attempts):
+
+- `u-percpu-retirement-20261010/summary.json`: setup_failures[0]=arguments test omitted its IR argv: exit 2
+- `u-percpu-retirement-20261010/summary.json`: setup_failures[1]=separately extracted inputs multiply defined __per_cpu_offset: llvm-link exit 1
+- `u-percpu-retirement-20261010/summary.json`: host_total=1436
+- `u-percpu-retirement-20261010/summary.json`: newly_admitted=0
+- `u-percpu-retirement-20261010/summary.json`: setup_failures[2]=consumer builds omitted libbpf include paths: clang exit 1; corrected builds exit 0
+
+The extract contains 79 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 1 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Reader inspection version: 8.
+
+CSV extracts: [u-percpu-retirement-20261010.001.csv](u-percpu-retirement-20261010.001.csv).

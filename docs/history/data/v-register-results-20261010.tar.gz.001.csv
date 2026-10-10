@@ -1,0 +1,1042 @@
+member,line_in_preview,record,key,value
+v-register-results-20261010/control-baseline-commands.json,0,json,.length,2
+v-register-results-20261010/control-baseline-commands.json,0,json,[0].length,18
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][0],opt-18
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][1],-mtriple=bpf
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][2],-force-remove-attribute=v_register_leaf:target-cpu
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][3],-force-remove-attribute=v_register_leaf:target-features
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][4],-force-remove-attribute=v_register_leaf:tune-cpu
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][5],-force-remove-attribute=v_register_observe:target-cpu
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][6],-force-remove-attribute=v_register_observe:target-features
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][7],-force-remove-attribute=v_register_observe:tune-cpu
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][8],-force-remove-attribute=v_register_pair:target-cpu
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][9],-force-remove-attribute=v_register_pair:target-features
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][10],-force-remove-attribute=v_register_pair:tune-cpu
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][11],-force-remove-attribute=__v_scalar_driver:target-cpu
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][12],-force-remove-attribute=__v_scalar_driver:target-features
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][13],-force-remove-attribute=__v_scalar_driver:tune-cpu
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][14],"-passes=forceattrs,verify"
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][15],results/v-register-results-20261010/control-original.bc
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][16],-o
+v-register-results-20261010/control-baseline-commands.json,0,json,[0][17],results/v-register-results-20261010/control-baseline-bpf.bc
+v-register-results-20261010/control-baseline-commands.json,0,json,[1].length,7
+v-register-results-20261010/control-baseline-commands.json,0,json,[1][0],llc-18
+v-register-results-20261010/control-baseline-commands.json,0,json,[1][1],-mtriple=bpf
+v-register-results-20261010/control-baseline-commands.json,0,json,[1][2],-mcpu=v3
+v-register-results-20261010/control-baseline-commands.json,0,json,[1][3],-filetype=obj
+v-register-results-20261010/control-baseline-commands.json,0,json,[1][4],results/v-register-results-20261010/control-baseline-bpf.bc
+v-register-results-20261010/control-baseline-commands.json,0,json,[1][5],-o
+v-register-results-20261010/control-baseline-commands.json,0,json,[1][6],results/v-register-results-20261010/control-baseline.o
+v-register-results-20261010/candidate-vsnprintf/types.log,2,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":35,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":27,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-register-results-20261010/candidate-bstr_printf/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":1,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":4,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-register-results-20261010/regressions.json,0,json,.length,4
+v-register-results-20261010/regressions.json,0,json,[0].function,rcu_normal_store
+v-register-results-20261010/regressions.json,0,json,[0].compiled,true
+v-register-results-20261010/regressions.json,0,json,[0].types.length,11
+v-register-results-20261010/regressions.json,0,json,[0].types[0],opt-18
+v-register-results-20261010/regressions.json,0,json,[0].types[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/types.so
+v-register-results-20261010/regressions.json,0,json,[0].types[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/abi.so
+v-register-results-20261010/regressions.json,0,json,[0].types[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/packets.so
+v-register-results-20261010/regressions.json,0,json,[0].types[4],-load-pass-plugin=/workspaces/repository/.build/v-register-results-20261010/subprograms.so
+v-register-results-20261010/regressions.json,0,json,[0].types[5],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/fences.so
+v-register-results-20261010/regressions.json,0,json,[0].types[6],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/wide-integers.so
+v-register-results-20261010/regressions.json,0,json,[0].types[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-register-results-20261010/regressions.json,0,json,[0].types[8],/workspaces/repository/results/v-register-results-20261010/v-reader-registers-20261009/derived/rcu_normal_store-globals/optimize.bc
+v-register-results-20261010/regressions.json,0,json,[0].types[9],-o
+v-register-results-20261010/regressions.json,0,json,[0].types[10],/workspaces/repository/results/v-register-results-20261010/regressions/rcu_normal_store/types.bc
+v-register-results-20261010/regressions.json,0,json,[0].codegen.length,7
+v-register-results-20261010/regressions.json,0,json,[0].codegen[0],llc-18
+v-register-results-20261010/regressions.json,0,json,[0].codegen[1],-mtriple=bpf
+v-register-results-20261010/regressions.json,0,json,[0].codegen[2],-mcpu=v3
+v-register-results-20261010/regressions.json,0,json,[0].codegen[3],-filetype=obj
+v-register-results-20261010/regressions.json,0,json,[0].codegen[4],/workspaces/repository/results/v-register-results-20261010/regressions/rcu_normal_store/types.bc
+v-register-results-20261010/regressions.json,0,json,[0].codegen[5],-o
+v-register-results-20261010/regressions.json,0,json,[0].codegen[6],/workspaces/repository/results/v-register-results-20261010/regressions/rcu_normal_store/program.o
+v-register-results-20261010/regressions.json,0,json,[1].function,rcu_expedited_store
+v-register-results-20261010/regressions.json,0,json,[1].compiled,true
+v-register-results-20261010/regressions.json,0,json,[1].types.length,11
+v-register-results-20261010/regressions.json,0,json,[1].types[0],opt-18
+v-register-results-20261010/regressions.json,0,json,[1].types[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/types.so
+v-register-results-20261010/regressions.json,0,json,[1].types[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/abi.so
+v-register-results-20261010/regressions.json,0,json,[1].types[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/packets.so
+v-register-results-20261010/regressions.json,0,json,[1].types[4],-load-pass-plugin=/workspaces/repository/.build/v-register-results-20261010/subprograms.so
+v-register-results-20261010/regressions.json,0,json,[1].types[5],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/fences.so
+v-register-results-20261010/regressions.json,0,json,[1].types[6],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/wide-integers.so
+v-register-results-20261010/regressions.json,0,json,[1].types[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-register-results-20261010/regressions.json,0,json,[1].types[8],/workspaces/repository/results/v-register-results-20261010/v-reader-registers-20261009/derived/rcu_expedited_store-globals/optimize.bc
+v-register-results-20261010/regressions.json,0,json,[1].types[9],-o
+v-register-results-20261010/regressions.json,0,json,[1].types[10],/workspaces/repository/results/v-register-results-20261010/regressions/rcu_expedited_store/types.bc
+v-register-results-20261010/regressions.json,0,json,[1].codegen.length,7
+v-register-results-20261010/regressions.json,0,json,[1].codegen[0],llc-18
+v-register-results-20261010/regressions.json,0,json,[1].codegen[1],-mtriple=bpf
+v-register-results-20261010/regressions.json,0,json,[1].codegen[2],-mcpu=v3
+v-register-results-20261010/regressions.json,0,json,[1].codegen[3],-filetype=obj
+v-register-results-20261010/regressions.json,0,json,[1].codegen[4],/workspaces/repository/results/v-register-results-20261010/regressions/rcu_expedited_store/types.bc
+v-register-results-20261010/regressions.json,0,json,[1].codegen[5],-o
+v-register-results-20261010/regressions.json,0,json,[1].codegen[6],/workspaces/repository/results/v-register-results-20261010/regressions/rcu_expedited_store/program.o
+v-register-results-20261010/regressions.json,0,json,[2].function,deferred_probe_timeout_setup
+v-register-results-20261010/regressions.json,0,json,[2].compiled,true
+v-register-results-20261010/regressions.json,0,json,[2].types.length,11
+v-register-results-20261010/regressions.json,0,json,[2].types[0],opt-18
+v-register-results-20261010/regressions.json,0,json,[2].types[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/types.so
+v-register-results-20261010/regressions.json,0,json,[2].types[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/abi.so
+v-register-results-20261010/regressions.json,0,json,[2].types[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/packets.so
+v-register-results-20261010/regressions.json,0,json,[2].types[4],-load-pass-plugin=/workspaces/repository/.build/v-register-results-20261010/subprograms.so
+v-register-results-20261010/regressions.json,0,json,[2].types[5],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/fences.so
+v-register-results-20261010/regressions.json,0,json,[2].types[6],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/wide-integers.so
+v-register-results-20261010/regressions.json,0,json,[2].types[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-register-results-20261010/regressions.json,0,json,[2].types[8],/workspaces/repository/results/v-register-results-20261010/v-reader-registers-20261009/derived/deferred_probe_timeout_setup-globals/optimize.bc
+v-register-results-20261010/regressions.json,0,json,[2].types[9],-o
+v-register-results-20261010/regressions.json,0,json,[2].types[10],/workspaces/repository/results/v-register-results-20261010/regressions/deferred_probe_timeout_setup/types.bc
+v-register-results-20261010/regressions.json,0,json,[2].codegen.length,7
+v-register-results-20261010/regressions.json,0,json,[2].codegen[0],llc-18
+v-register-results-20261010/regressions.json,0,json,[2].codegen[1],-mtriple=bpf
+v-register-results-20261010/regressions.json,0,json,[2].codegen[2],-mcpu=v3
+v-register-results-20261010/regressions.json,0,json,[2].codegen[3],-filetype=obj
+v-register-results-20261010/regressions.json,0,json,[2].codegen[4],/workspaces/repository/results/v-register-results-20261010/regressions/deferred_probe_timeout_setup/types.bc
+v-register-results-20261010/regressions.json,0,json,[2].codegen[5],-o
+v-register-results-20261010/regressions.json,0,json,[2].codegen[6],/workspaces/repository/results/v-register-results-20261010/regressions/deferred_probe_timeout_setup/program.o
+v-register-results-20261010/regressions.json,0,json,[3].function,mount_param
+v-register-results-20261010/regressions.json,0,json,[3].compiled,true
+v-register-results-20261010/regressions.json,0,json,[3].types.length,11
+v-register-results-20261010/regressions.json,0,json,[3].types[0],opt-18
+v-register-results-20261010/regressions.json,0,json,[3].types[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/types.so
+v-register-results-20261010/regressions.json,0,json,[3].types[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/abi.so
+v-register-results-20261010/regressions.json,0,json,[3].types[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/packets.so
+v-register-results-20261010/regressions.json,0,json,[3].types[4],-load-pass-plugin=/workspaces/repository/.build/v-register-results-20261010/subprograms.so
+v-register-results-20261010/regressions.json,0,json,[3].types[5],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/fences.so
+v-register-results-20261010/regressions.json,0,json,[3].types[6],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/wide-integers.so
+v-register-results-20261010/regressions.json,0,json,[3].types[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-register-results-20261010/regressions.json,0,json,[3].types[8],/workspaces/repository/results/v-register-results-20261010/v-reader-registers-20261009/derived/mount_param-globals/optimize.bc
+v-register-results-20261010/regressions.json,0,json,[3].types[9],-o
+v-register-results-20261010/regressions.json,0,json,[3].types[10],/workspaces/repository/results/v-register-results-20261010/regressions/mount_param/types.bc
+v-register-results-20261010/regressions.json,0,json,[3].codegen.length,7
+v-register-results-20261010/regressions.json,0,json,[3].codegen[0],llc-18
+v-register-results-20261010/regressions.json,0,json,[3].codegen[1],-mtriple=bpf
+v-register-results-20261010/regressions.json,0,json,[3].codegen[2],-mcpu=v3
+v-register-results-20261010/regressions.json,0,json,[3].codegen[3],-filetype=obj
+v-register-results-20261010/regressions.json,0,json,[3].codegen[4],/workspaces/repository/results/v-register-results-20261010/regressions/mount_param/types.bc
+v-register-results-20261010/regressions.json,0,json,[3].codegen[5],-o
+v-register-results-20261010/regressions.json,0,json,[3].codegen[6],/workspaces/repository/results/v-register-results-20261010/regressions/mount_param/program.o
+v-register-results-20261010/differential/bpf-argument-types.log,1,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-register-results-20261010/differential/bpf-kvm.log,13,observation,text,ADMITTED btf=13 functions=3 globals=3 instructions=35
+v-register-results-20261010/differential/bpf-kvm.log,13,field,btf,13
+v-register-results-20261010/differential/bpf-kvm.log,13,field,functions,3
+v-register-results-20261010/differential/bpf-kvm.log,13,field,globals,3
+v-register-results-20261010/differential/bpf-kvm.log,13,field,instructions,35
+v-register-results-20261010/differential/commands.json,0,json,.length,10
+v-register-results-20261010/differential/commands.json,0,json,[0].label,native-source
+v-register-results-20261010/differential/commands.json,0,json,[0].argv.length,4
+v-register-results-20261010/differential/commands.json,0,json,[0].argv[0],opt-18
+v-register-results-20261010/differential/commands.json,0,json,[0].argv[1],-passes=verify
+v-register-results-20261010/differential/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-register-results-20261010/kvm/native.bc
+v-register-results-20261010/differential/commands.json,0,json,[0].argv[3],-disable-output
+v-register-results-20261010/differential/commands.json,0,json,[0].returncode,0
+v-register-results-20261010/differential/commands.json,0,json,[1].label,bpf-source
+v-register-results-20261010/differential/commands.json,0,json,[1].argv.length,4
+v-register-results-20261010/differential/commands.json,0,json,[1].argv[0],opt-18
+v-register-results-20261010/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-register-results-20261010/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-register-results-20261010/kvm/bpf.bc
+v-register-results-20261010/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-register-results-20261010/differential/commands.json,0,json,[1].returncode,0
+v-register-results-20261010/differential/commands.json,0,json,[2].label,bpf-argument-types
+v-register-results-20261010/differential/commands.json,0,json,[2].argv.length,7
+v-register-results-20261010/differential/commands.json,0,json,[2].argv[0],opt-18
+v-register-results-20261010/differential/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-register-results-20261010/differential/commands.json,0,json,[2].argv[2],/workspaces/repository/results/v-register-results-20261010/compiler/types.so
+v-register-results-20261010/differential/commands.json,0,json,[2].argv[3],"-passes=ebpfos-btf-types,verify"
+v-register-results-20261010/differential/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-register-results-20261010/kvm/bpf.bc
+v-register-results-20261010/differential/commands.json,0,json,[2].argv[5],-o
+v-register-results-20261010/differential/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-register-results-20261010/kvm/argument-types.bc
+v-register-results-20261010/differential/commands.json,0,json,[2].returncode,0
+v-register-results-20261010/differential/commands.json,0,json,[3].label,bpf-register-abi
+v-register-results-20261010/differential/commands.json,0,json,[3].argv.length,8
+v-register-results-20261010/differential/commands.json,0,json,[3].argv[0],opt-18
+v-register-results-20261010/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-register-results-20261010/differential/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-register-results-20261010/differential/commands.json,0,json,[3].argv[3],/workspaces/repository/results/v-register-results-20261010/compiler/abi.so
+v-register-results-20261010/differential/commands.json,0,json,[3].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-register-results-20261010/differential/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-register-results-20261010/kvm/argument-types.bc
+v-register-results-20261010/differential/commands.json,0,json,[3].argv[6],-o
+v-register-results-20261010/differential/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-register-results-20261010/kvm/register-abi.bc
+v-register-results-20261010/differential/commands.json,0,json,[3].returncode,0
+v-register-results-20261010/differential/commands.json,0,json,[4].label,bpf-export-linkage
+v-register-results-20261010/differential/commands.json,0,json,[4].argv.length,8
+v-register-results-20261010/differential/commands.json,0,json,[4].argv[0],opt-18
+v-register-results-20261010/differential/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-register-results-20261010/differential/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-register-results-20261010/differential/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/v-register-results-20261010/subprograms.so
+v-register-results-20261010/differential/commands.json,0,json,[4].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-register-results-20261010/differential/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-register-results-20261010/kvm/register-abi.bc
+v-register-results-20261010/differential/commands.json,0,json,[4].argv[6],-o
+v-register-results-20261010/differential/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-register-results-20261010/kvm/fixed.bc
+v-register-results-20261010/differential/commands.json,0,json,[4].returncode,0
+v-register-results-20261010/differential/commands.json,0,json,[5].label,bpf-object
+v-register-results-20261010/differential/commands.json,0,json,[5].argv.length,7
+v-register-results-20261010/differential/commands.json,0,json,[5].argv[0],llc-18
+v-register-results-20261010/differential/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-register-results-20261010/differential/commands.json,0,json,[5].argv[2],-mcpu=v3
+v-register-results-20261010/differential/commands.json,0,json,[5].argv[3],-filetype=obj
+v-register-results-20261010/differential/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-register-results-20261010/kvm/fixed.bc
+v-register-results-20261010/differential/commands.json,0,json,[5].argv[5],-o
+v-register-results-20261010/differential/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-register-results-20261010/kvm/program.o
+v-register-results-20261010/differential/commands.json,0,json,[5].returncode,0
+v-register-results-20261010/differential/commands.json,0,json,[6].label,native-runner
+v-register-results-20261010/differential/commands.json,0,json,[6].argv.length,8
+v-register-results-20261010/differential/commands.json,0,json,[6].argv[0],clang-18
+v-register-results-20261010/differential/commands.json,0,json,[6].argv[1],-O2
+v-register-results-20261010/differential/commands.json,0,json,[6].argv[2],-static
+v-register-results-20261010/differential/commands.json,0,json,[6].argv[3],-DNATIVE_ORACLE
+v-register-results-20261010/differential/commands.json,0,json,[6].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-register-results-20261010/differential/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-register-results-20261010/kvm/native.bc
+v-register-results-20261010/differential/commands.json,0,json,[6].argv[6],-o
+v-register-results-20261010/differential/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-register-results-20261010/kvm/native
+v-register-results-20261010/differential/commands.json,0,json,[6].returncode,0
+v-register-results-20261010/differential/commands.json,0,json,[7].label,bpf-runner
+v-register-results-20261010/differential/commands.json,0,json,[7].argv.length,14
+v-register-results-20261010/differential/commands.json,0,json,[7].argv[0],clang-18
+v-register-results-20261010/differential/commands.json,0,json,[7].argv[1],-O2
+v-register-results-20261010/differential/commands.json,0,json,[7].argv[2],-static
+v-register-results-20261010/differential/commands.json,0,json,[7].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-register-results-20261010/differential/commands.json,0,json,[7].argv[4],-I
+v-register-results-20261010/differential/commands.json,0,json,[7].argv[5],/workspaces/repository/kernel/tools/lib
+v-register-results-20261010/differential/commands.json,0,json,[7].argv[6],-I
+v-register-results-20261010/differential/commands.json,0,json,[7].argv[7],/workspaces/repository/kernel/tools/include
+v-register-results-20261010/differential/commands.json,0,json,[7].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-register-results-20261010/differential/commands.json,0,json,[7].argv[9],-lelf
+v-register-results-20261010/differential/commands.json,0,json,[7].argv[10],-lz
+v-register-results-20261010/differential/commands.json,0,json,[7].argv[11],-lzstd
+v-register-results-20261010/differential/commands.json,0,json,[7].argv[12],-o
+v-register-results-20261010/differential/commands.json,0,json,[7].argv[13],/workspaces/repository/.build/v-register-results-20261010/kvm/bpf
+v-register-results-20261010/differential/commands.json,0,json,[7].returncode,0
+v-register-results-20261010/differential/commands.json,0,json,[8].label,native-kvm
+v-register-results-20261010/differential/commands.json,0,json,[8].argv.length,16
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[1],-enable-kvm
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[2],-cpu
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[3],host
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[4],-smp
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[5],4
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[6],-m
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[7],1024
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[8],-kernel
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[10],-initrd
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-register-results-20261010/kvm/native-initramfs.gz
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[12],-append
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[14],-nographic
+v-register-results-20261010/differential/commands.json,0,json,[8].argv[15],-no-reboot
+v-register-results-20261010/differential/commands.json,0,json,[8].returncode,0
+v-register-results-20261010/differential/commands.json,0,json,[8].stopped_after_marker,true
+v-register-results-20261010/differential/commands.json,0,json,[9].label,bpf-kvm
+v-register-results-20261010/differential/commands.json,0,json,[9].argv.length,16
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[0],qemu-system-x86_64
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[1],-enable-kvm
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[2],-cpu
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[3],host
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[4],-smp
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[5],4
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[6],-m
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[7],1024
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[8],-kernel
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[10],-initrd
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[11],/workspaces/repository/.build/v-register-results-20261010/kvm/bpf-initramfs.gz
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[12],-append
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[14],-nographic
+v-register-results-20261010/differential/commands.json,0,json,[9].argv[15],-no-reboot
+v-register-results-20261010/differential/commands.json,0,json,[9].returncode,0
+v-register-results-20261010/differential/commands.json,0,json,[9].stopped_after_marker,true
+v-register-results-20261010/differential/stock-verifier.log,191,observation,text,processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+v-register-results-20261010/differential-run.log,9,observation,text,RuntimeError: bpf KVM did not complete; see raw serial
+v-register-results-20261010/host-check.log,1,repeated_observation,occurrences,6
+v-register-results-20261010/host-check.log,1,repeated_observation,last_source_line,17
+v-register-results-20261010/host-check.log,1,observation,text,REGISTER_RESULT_INLINE pair
+v-register-results-20261010/host-check.log,2,observation,text,local PASS
+v-register-results-20261010/host-check.log,3,observation,text,public PASS
+v-register-results-20261010/host-check.log,5,observation,text,noinline PASS
+v-register-results-20261010/host-check.log,6,observation,text,optnone PASS
+v-register-results-20261010/host-check.log,7,observation,text,public_noinline PASS
+v-register-results-20261010/host-check.log,8,observation,text,escaped PASS
+v-register-results-20261010/host-check.log,9,observation,text,self_recursive PASS
+v-register-results-20261010/host-check.log,10,observation,text,mutual_recursive PASS
+v-register-results-20261010/host-check.log,12,observation,text,unresolved PASS
+v-register-results-20261010/host-check.log,14,observation,text,indirect PASS
+v-register-results-20261010/host-check.log,16,observation,text,compiled_callee PASS
+v-register-results-20261010/host-check.log,18,observation,text,source_effect PASS
+v-register-results-20261010/host-check.log,19,observation,text,musttail PASS
+v-register-results-20261010/host-check.log,24,observation,text,native_semantics_1024 PASS
+v-register-results-20261010/printk-prepare.log,1,repeated_observation,occurrences,2
+v-register-results-20261010/printk-prepare.log,1,repeated_observation,last_source_line,2
+v-register-results-20261010/printk-prepare.log,1,observation,text,REGISTER_RESULT_INLINE format_decode
+v-register-results-20261010/printk-prepare.log,6,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-register-results-20261010/printk-prepare.log,6,field,functions,0
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,rows,3
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,columns.length,5
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,columns[0],id
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,columns[1],function
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,columns[2],callees
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,columns[3],indirect
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,columns[4],assembly
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,malformed_rows,0
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,header_recognized,true
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,schema_known,true
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,schema_source,named header
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,outcomes.length,0
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows.length,3
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[0].length,5
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[0][0],0
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[0][1],vsnprintf
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[0][2],"number,pointer,string"
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[0][3],0
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[0][4],0
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[1].length,5
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[1][0],1
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[1][1],format_decode
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[1][2],
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[1][3],0
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[1][4],0
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[2].length,5
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[2][0],2
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[2][1],bstr_printf
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[2][2],"number,pointer,string,strlen"
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[2][3],0
+v-register-results-20261010/printk-units/functions-0.tsv,0,json,small_rows[2][4],0
+v-register-results-20261010/differential-verified-run.log,1,observation,text,"{""entry"": ""v_register_observe"", ""paired_cases"": 4096, ""differences"": 0, ""distinct_results"": 3968}"
+v-register-results-20261010/control-baseline-codegen.log,1,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:49:31: in function v_register_observe i64 (i64, i64): only small returns supported"
+v-register-results-20261010/control-baseline-codegen.log,3,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:45:3: in function v_register_pair { i64, i64 } (i64, i64): aggregate returns are not supported"
+v-register-results-20261010/differential-verified/bpf-argument-types.log,1,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-register-results-20261010/differential-verified/bpf-kvm.log,12,observation,text,ADMITTED btf=13 functions=3 globals=3 instructions=35
+v-register-results-20261010/differential-verified/bpf-kvm.log,12,field,btf,13
+v-register-results-20261010/differential-verified/bpf-kvm.log,12,field,functions,3
+v-register-results-20261010/differential-verified/bpf-kvm.log,12,field,globals,3
+v-register-results-20261010/differential-verified/bpf-kvm.log,12,field,instructions,35
+v-register-results-20261010/differential-verified/commands.json,0,json,.length,10
+v-register-results-20261010/differential-verified/commands.json,0,json,[0].label,native-source
+v-register-results-20261010/differential-verified/commands.json,0,json,[0].argv.length,4
+v-register-results-20261010/differential-verified/commands.json,0,json,[0].argv[0],opt-18
+v-register-results-20261010/differential-verified/commands.json,0,json,[0].argv[1],-passes=verify
+v-register-results-20261010/differential-verified/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-register-results-20261010/kvm-verified/native.bc
+v-register-results-20261010/differential-verified/commands.json,0,json,[0].argv[3],-disable-output
+v-register-results-20261010/differential-verified/commands.json,0,json,[0].returncode,0
+v-register-results-20261010/differential-verified/commands.json,0,json,[1].label,bpf-source
+v-register-results-20261010/differential-verified/commands.json,0,json,[1].argv.length,4
+v-register-results-20261010/differential-verified/commands.json,0,json,[1].argv[0],opt-18
+v-register-results-20261010/differential-verified/commands.json,0,json,[1].argv[1],-passes=verify
+v-register-results-20261010/differential-verified/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-register-results-20261010/kvm-verified/bpf.bc
+v-register-results-20261010/differential-verified/commands.json,0,json,[1].argv[3],-disable-output
+v-register-results-20261010/differential-verified/commands.json,0,json,[1].returncode,0
+v-register-results-20261010/differential-verified/commands.json,0,json,[2].label,bpf-argument-types
+v-register-results-20261010/differential-verified/commands.json,0,json,[2].argv.length,7
+v-register-results-20261010/differential-verified/commands.json,0,json,[2].argv[0],opt-18
+v-register-results-20261010/differential-verified/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-register-results-20261010/differential-verified/commands.json,0,json,[2].argv[2],/workspaces/repository/results/v-register-results-20261010/compiler/types.so
+v-register-results-20261010/differential-verified/commands.json,0,json,[2].argv[3],"-passes=ebpfos-btf-types,verify"
+v-register-results-20261010/differential-verified/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-register-results-20261010/kvm-verified/bpf.bc
+v-register-results-20261010/differential-verified/commands.json,0,json,[2].argv[5],-o
+v-register-results-20261010/differential-verified/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-register-results-20261010/kvm-verified/argument-types.bc
+v-register-results-20261010/differential-verified/commands.json,0,json,[2].returncode,0
+v-register-results-20261010/differential-verified/commands.json,0,json,[3].label,bpf-register-abi
+v-register-results-20261010/differential-verified/commands.json,0,json,[3].argv.length,8
+v-register-results-20261010/differential-verified/commands.json,0,json,[3].argv[0],opt-18
+v-register-results-20261010/differential-verified/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-register-results-20261010/differential-verified/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-register-results-20261010/differential-verified/commands.json,0,json,[3].argv[3],/workspaces/repository/results/v-register-results-20261010/compiler/abi.so
+v-register-results-20261010/differential-verified/commands.json,0,json,[3].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-register-results-20261010/differential-verified/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-register-results-20261010/kvm-verified/argument-types.bc
+v-register-results-20261010/differential-verified/commands.json,0,json,[3].argv[6],-o
+v-register-results-20261010/differential-verified/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-register-results-20261010/kvm-verified/register-abi.bc
+v-register-results-20261010/differential-verified/commands.json,0,json,[3].returncode,0
+v-register-results-20261010/differential-verified/commands.json,0,json,[4].label,bpf-export-linkage
+v-register-results-20261010/differential-verified/commands.json,0,json,[4].argv.length,8
+v-register-results-20261010/differential-verified/commands.json,0,json,[4].argv[0],opt-18
+v-register-results-20261010/differential-verified/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-register-results-20261010/differential-verified/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-register-results-20261010/differential-verified/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/v-register-results-20261010/subprograms.so
+v-register-results-20261010/differential-verified/commands.json,0,json,[4].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-register-results-20261010/differential-verified/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-register-results-20261010/kvm-verified/register-abi.bc
+v-register-results-20261010/differential-verified/commands.json,0,json,[4].argv[6],-o
+v-register-results-20261010/differential-verified/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-register-results-20261010/kvm-verified/fixed.bc
+v-register-results-20261010/differential-verified/commands.json,0,json,[4].returncode,0
+v-register-results-20261010/differential-verified/commands.json,0,json,[5].label,bpf-object
+v-register-results-20261010/differential-verified/commands.json,0,json,[5].argv.length,7
+v-register-results-20261010/differential-verified/commands.json,0,json,[5].argv[0],llc-18
+v-register-results-20261010/differential-verified/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-register-results-20261010/differential-verified/commands.json,0,json,[5].argv[2],-mcpu=v3
+v-register-results-20261010/differential-verified/commands.json,0,json,[5].argv[3],-filetype=obj
+v-register-results-20261010/differential-verified/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-register-results-20261010/kvm-verified/fixed.bc
+v-register-results-20261010/differential-verified/commands.json,0,json,[5].argv[5],-o
+v-register-results-20261010/differential-verified/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-register-results-20261010/kvm-verified/program.o
+v-register-results-20261010/differential-verified/commands.json,0,json,[5].returncode,0
+v-register-results-20261010/differential-verified/commands.json,0,json,[6].label,native-runner
+v-register-results-20261010/differential-verified/commands.json,0,json,[6].argv.length,8
+v-register-results-20261010/differential-verified/commands.json,0,json,[6].argv[0],clang-18
+v-register-results-20261010/differential-verified/commands.json,0,json,[6].argv[1],-O2
+v-register-results-20261010/differential-verified/commands.json,0,json,[6].argv[2],-static
+v-register-results-20261010/differential-verified/commands.json,0,json,[6].argv[3],-DNATIVE_ORACLE
+v-register-results-20261010/differential-verified/commands.json,0,json,[6].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-register-results-20261010/differential-verified/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-register-results-20261010/kvm-verified/native.bc
+v-register-results-20261010/differential-verified/commands.json,0,json,[6].argv[6],-o
+v-register-results-20261010/differential-verified/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-register-results-20261010/kvm-verified/native
+v-register-results-20261010/differential-verified/commands.json,0,json,[6].returncode,0
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].label,bpf-runner
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].argv.length,14
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].argv[0],clang-18
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].argv[1],-O2
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].argv[2],-static
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].argv[4],-I
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].argv[5],/workspaces/repository/kernel/tools/lib
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].argv[6],-I
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].argv[7],/workspaces/repository/kernel/tools/include
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].argv[9],-lelf
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].argv[10],-lz
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].argv[11],-lzstd
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].argv[12],-o
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].argv[13],/workspaces/repository/.build/v-register-results-20261010/kvm-verified/bpf
+v-register-results-20261010/differential-verified/commands.json,0,json,[7].returncode,0
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].label,native-kvm
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv.length,16
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[1],-enable-kvm
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[2],-cpu
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[3],host
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[4],-smp
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[5],4
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[6],-m
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[7],1024
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[8],-kernel
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[10],-initrd
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-register-results-20261010/kvm-verified/native-initramfs.gz
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[12],-append
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[14],-nographic
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].argv[15],-no-reboot
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].returncode,0
+v-register-results-20261010/differential-verified/commands.json,0,json,[8].stopped_after_marker,true
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].label,bpf-kvm
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv.length,16
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[0],qemu-system-x86_64
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[1],-enable-kvm
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[2],-cpu
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[3],host
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[4],-smp
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[5],4
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[6],-m
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[7],1024
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[8],-kernel
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[10],-initrd
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[11],/workspaces/repository/.build/v-register-results-20261010/kvm-verified/bpf-initramfs.gz
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[12],-append
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[14],-nographic
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].argv[15],-no-reboot
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].returncode,0
+v-register-results-20261010/differential-verified/commands.json,0,json,[9].stopped_after_marker,true
+v-register-results-20261010/differential-verified/comparison.json,0,json,entry,v_register_observe
+v-register-results-20261010/differential-verified/comparison.json,0,json,paired_cases,4096
+v-register-results-20261010/differential-verified/comparison.json,0,json,differences,0
+v-register-results-20261010/differential-verified/comparison.json,0,json,writer_address_input_mask,null
+v-register-results-20261010/differential-verified/comparison.json,0,json,scalar_input_limit,null
+v-register-results-20261010/differential-verified/comparison.json,0,json,percpu_scalar_storage,false
+v-register-results-20261010/differential-verified/comparison.json,0,json,observation_start,null
+v-register-results-20261010/differential-verified/comparison.json,0,json,observation_selector,false
+v-register-results-20261010/differential-verified/comparison.json,0,json,writer_view,null
+v-register-results-20261010/differential-verified/comparison.json,0,json,pinned_guest_cpu,null
+v-register-results-20261010/differential-verified/comparison.json,0,json,verifier_entry,v_register_observe
+v-register-results-20261010/differential-verified/comparison.json,0,json,distinct_results.length,3968
+v-register-results-20261010/differential-verified/comparison.json,0,json,first_argument_range.length,2
+v-register-results-20261010/differential-verified/comparison.json,0,json,first_argument_range[0],1
+v-register-results-20261010/differential-verified/comparison.json,0,json,first_argument_range[1],64
+v-register-results-20261010/differential-verified/comparison.json,0,json,vcpus,4
+v-register-results-20261010/differential-verified/comparison.json,0,json,native_source,/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_packets.c
+v-register-results-20261010/differential-verified/comparison.json,0,json,native_control_bitcode,/workspaces/repository/results/v-register-results-20261010/control-original.bc
+v-register-results-20261010/differential-verified/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-register-results-20261010/differential-verified/comparison.json,0,json,bpf_unit,null
+v-register-results-20261010/differential-verified/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/results/v-register-results-20261010/control-bpf.bc
+v-register-results-20261010/differential-verified/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-register-results-20261010/differential-verified/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-register-results-20261010/differential-verified/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-register-results-20261010/differential-verified/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-register-results-20261010/differential-verified/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-register-results-20261010/differential-verified/comparison.json,0,json,plugin_sha256,6762809cbf4132e22965f54cc21e903b23f40180acbcadf45692a3161ac62a76
+v-register-results-20261010/differential-verified/stock-verifier.log,191,observation,text,processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+v-register-results-20261010/printk-baseline-prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-register-results-20261010/printk-baseline-prepare.log,4,field,functions,0
+v-register-results-20261010/baseline-vsnprintf/codegen.log,1,observation,text,"error: kernel-src/lib/vsprintf.c:2882:9: in function vsnprintf i32 (ptr, i64, ptr, ptr): only small returns supported"
+v-register-results-20261010/baseline-vsnprintf/types.log,2,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":46,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":30,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-register-results-20261010/focused-compile.json,0,json,.length,4
+v-register-results-20261010/focused-compile.json,0,json,[0].version,baseline
+v-register-results-20261010/focused-compile.json,0,json,[0].function,vsnprintf
+v-register-results-20261010/focused-compile.json,0,json,[0].compiled,false
+v-register-results-20261010/focused-compile.json,0,json,[0].commands.length,6
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[0].stage,idioms
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[0].argv.length,8
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[0].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[0].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/sections.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[0].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/clamp.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[0].argv[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/fences.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[0].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[0].argv[5],/workspaces/repository/results/v-register-results-20261010/printk-baseline-units/0.bc
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[0].argv[6],-o
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[0].argv[7],/workspaces/repository/results/v-register-results-20261010/baseline-vsnprintf/idioms.bc
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[0].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[1].stage,assembly
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[1].argv.length,7
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[1].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/kop-bindings.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[1].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/assembly.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[1].argv[4],/workspaces/repository/results/v-register-results-20261010/baseline-vsnprintf/idioms.bc
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[1].argv[5],-o
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[1].argv[6],/workspaces/repository/results/v-register-results-20261010/baseline-vsnprintf/assembly.bc
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[1].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].stage,optimize
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv.length,18
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/assembly.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/memory.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/bounds.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[4],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/cttz.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[5],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/returns.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[6],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/induction.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[7],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/loop-counts.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[8],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/offsets.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[9],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/scaled.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[10],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/rounded.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[11],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/identities.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[12],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/roundtrips.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[13],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/tables.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[14],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[15],/workspaces/repository/results/v-register-results-20261010/baseline-vsnprintf/assembly.bc
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[16],-o
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].argv[17],/workspaces/repository/results/v-register-results-20261010/baseline-vsnprintf/optimize.bc
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[2].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[3].stage,types
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[3].argv.length,11
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[3].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/types.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[3].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/abi.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[3].argv[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/packets.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[3].argv[4],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/subprograms.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[3].argv[5],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/fences.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[3].argv[6],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/wide-integers.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[3].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[3].argv[8],/workspaces/repository/results/v-register-results-20261010/baseline-vsnprintf/optimize.bc
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[3].argv[9],-o
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[3].argv[10],/workspaces/repository/results/v-register-results-20261010/baseline-vsnprintf/types.bc
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[3].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[4].stage,assembly-requirements
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[4].argv.length,6
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[4].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[4].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/assembly.so
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[4].argv[2],"-passes=p-x86-require-lowered,verify"
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[4].argv[3],/workspaces/repository/results/v-register-results-20261010/baseline-vsnprintf/types.bc
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[4].argv[4],-o
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[4].argv[5],/workspaces/repository/results/v-register-results-20261010/baseline-vsnprintf/assembly-requirements.bc
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[4].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[5].stage,codegen
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[5].argv.length,7
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[5].argv[0],llc-18
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[5].argv[1],-mtriple=bpf
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[5].argv[2],-mcpu=v3
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[5].argv[3],-filetype=obj
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[5].argv[4],/workspaces/repository/results/v-register-results-20261010/baseline-vsnprintf/assembly-requirements.bc
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[5].argv[5],-o
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[5].argv[6],/workspaces/repository/results/v-register-results-20261010/baseline-vsnprintf/program.o
+v-register-results-20261010/focused-compile.json,0,json,[0].commands[5].rc,1
+v-register-results-20261010/focused-compile.json,0,json,[0].failure,codegen
+v-register-results-20261010/focused-compile.json,0,json,[1].version,baseline
+v-register-results-20261010/focused-compile.json,0,json,[1].function,bstr_printf
+v-register-results-20261010/focused-compile.json,0,json,[1].compiled,false
+v-register-results-20261010/focused-compile.json,0,json,[1].commands.length,6
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[0].stage,idioms
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[0].argv.length,8
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[0].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[0].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/sections.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[0].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/clamp.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[0].argv[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/fences.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[0].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[0].argv[5],/workspaces/repository/results/v-register-results-20261010/printk-baseline-units/2.bc
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[0].argv[6],-o
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[0].argv[7],/workspaces/repository/results/v-register-results-20261010/baseline-bstr_printf/idioms.bc
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[0].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[1].stage,assembly
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[1].argv.length,7
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[1].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/kop-bindings.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[1].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/assembly.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[1].argv[4],/workspaces/repository/results/v-register-results-20261010/baseline-bstr_printf/idioms.bc
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[1].argv[5],-o
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[1].argv[6],/workspaces/repository/results/v-register-results-20261010/baseline-bstr_printf/assembly.bc
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[1].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].stage,optimize
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv.length,18
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/assembly.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/memory.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/bounds.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[4],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/cttz.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[5],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/returns.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[6],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/induction.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[7],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/loop-counts.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[8],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/offsets.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[9],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/scaled.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[10],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/rounded.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[11],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/identities.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[12],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/roundtrips.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[13],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/tables.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[14],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[15],/workspaces/repository/results/v-register-results-20261010/baseline-bstr_printf/assembly.bc
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[16],-o
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].argv[17],/workspaces/repository/results/v-register-results-20261010/baseline-bstr_printf/optimize.bc
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[2].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[3].stage,types
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[3].argv.length,11
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[3].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/types.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[3].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/abi.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[3].argv[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/packets.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[3].argv[4],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/subprograms.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[3].argv[5],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/fences.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[3].argv[6],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/wide-integers.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[3].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[3].argv[8],/workspaces/repository/results/v-register-results-20261010/baseline-bstr_printf/optimize.bc
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[3].argv[9],-o
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[3].argv[10],/workspaces/repository/results/v-register-results-20261010/baseline-bstr_printf/types.bc
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[3].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[4].stage,assembly-requirements
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[4].argv.length,6
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[4].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[4].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/assembly.so
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[4].argv[2],"-passes=p-x86-require-lowered,verify"
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[4].argv[3],/workspaces/repository/results/v-register-results-20261010/baseline-bstr_printf/types.bc
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[4].argv[4],-o
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[4].argv[5],/workspaces/repository/results/v-register-results-20261010/baseline-bstr_printf/assembly-requirements.bc
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[4].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[5].stage,codegen
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[5].argv.length,7
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[5].argv[0],llc-18
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[5].argv[1],-mtriple=bpf
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[5].argv[2],-mcpu=v3
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[5].argv[3],-filetype=obj
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[5].argv[4],/workspaces/repository/results/v-register-results-20261010/baseline-bstr_printf/assembly-requirements.bc
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[5].argv[5],-o
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[5].argv[6],/workspaces/repository/results/v-register-results-20261010/baseline-bstr_printf/program.o
+v-register-results-20261010/focused-compile.json,0,json,[1].commands[5].rc,1
+v-register-results-20261010/focused-compile.json,0,json,[1].failure,codegen
+v-register-results-20261010/focused-compile.json,0,json,[2].version,candidate
+v-register-results-20261010/focused-compile.json,0,json,[2].function,vsnprintf
+v-register-results-20261010/focused-compile.json,0,json,[2].compiled,true
+v-register-results-20261010/focused-compile.json,0,json,[2].commands.length,6
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[0].stage,idioms
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[0].argv.length,8
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[0].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[0].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/sections.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[0].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/clamp.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[0].argv[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/fences.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[0].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[0].argv[5],/workspaces/repository/results/v-register-results-20261010/printk-units/0.bc
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[0].argv[6],-o
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[0].argv[7],/workspaces/repository/results/v-register-results-20261010/candidate-vsnprintf/idioms.bc
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[0].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[1].stage,assembly
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[1].argv.length,7
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[1].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/kop-bindings.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[1].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/assembly.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[1].argv[4],/workspaces/repository/results/v-register-results-20261010/candidate-vsnprintf/idioms.bc
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[1].argv[5],-o
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[1].argv[6],/workspaces/repository/results/v-register-results-20261010/candidate-vsnprintf/assembly.bc
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[1].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].stage,optimize
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv.length,18
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/assembly.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/memory.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/bounds.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[4],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/cttz.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[5],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/returns.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[6],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/induction.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[7],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/loop-counts.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[8],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/offsets.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[9],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/scaled.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[10],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/rounded.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[11],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/identities.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[12],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/roundtrips.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[13],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/tables.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[14],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[15],/workspaces/repository/results/v-register-results-20261010/candidate-vsnprintf/assembly.bc
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[16],-o
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].argv[17],/workspaces/repository/results/v-register-results-20261010/candidate-vsnprintf/optimize.bc
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[2].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[3].stage,types
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[3].argv.length,11
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[3].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/types.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[3].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/abi.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[3].argv[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/packets.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[3].argv[4],-load-pass-plugin=/workspaces/repository/.build/v-register-results-20261010/subprograms.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[3].argv[5],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/fences.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[3].argv[6],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/wide-integers.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[3].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[3].argv[8],/workspaces/repository/results/v-register-results-20261010/candidate-vsnprintf/optimize.bc
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[3].argv[9],-o
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[3].argv[10],/workspaces/repository/results/v-register-results-20261010/candidate-vsnprintf/types.bc
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[3].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[4].stage,assembly-requirements
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[4].argv.length,6
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[4].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[4].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/assembly.so
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[4].argv[2],"-passes=p-x86-require-lowered,verify"
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[4].argv[3],/workspaces/repository/results/v-register-results-20261010/candidate-vsnprintf/types.bc
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[4].argv[4],-o
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[4].argv[5],/workspaces/repository/results/v-register-results-20261010/candidate-vsnprintf/assembly-requirements.bc
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[4].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[5].stage,codegen
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[5].argv.length,7
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[5].argv[0],llc-18
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[5].argv[1],-mtriple=bpf
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[5].argv[2],-mcpu=v3
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[5].argv[3],-filetype=obj
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[5].argv[4],/workspaces/repository/results/v-register-results-20261010/candidate-vsnprintf/assembly-requirements.bc
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[5].argv[5],-o
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[5].argv[6],/workspaces/repository/results/v-register-results-20261010/candidate-vsnprintf/program.o
+v-register-results-20261010/focused-compile.json,0,json,[2].commands[5].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[3].version,candidate
+v-register-results-20261010/focused-compile.json,0,json,[3].function,bstr_printf
+v-register-results-20261010/focused-compile.json,0,json,[3].compiled,true
+v-register-results-20261010/focused-compile.json,0,json,[3].commands.length,6
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[0].stage,idioms
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[0].argv.length,8
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[0].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[0].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/sections.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[0].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/clamp.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[0].argv[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/fences.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[0].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[0].argv[5],/workspaces/repository/results/v-register-results-20261010/printk-units/2.bc
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[0].argv[6],-o
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[0].argv[7],/workspaces/repository/results/v-register-results-20261010/candidate-bstr_printf/idioms.bc
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[0].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[1].stage,assembly
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[1].argv.length,7
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[1].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/kop-bindings.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[1].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/assembly.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[1].argv[4],/workspaces/repository/results/v-register-results-20261010/candidate-bstr_printf/idioms.bc
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[1].argv[5],-o
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[1].argv[6],/workspaces/repository/results/v-register-results-20261010/candidate-bstr_printf/assembly.bc
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[1].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].stage,optimize
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv.length,18
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/assembly.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/memory.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/bounds.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[4],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/cttz.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[5],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/returns.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[6],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/induction.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[7],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/loop-counts.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[8],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/offsets.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[9],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/scaled.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[10],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/rounded.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[11],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/identities.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[12],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/roundtrips.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[13],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/tables.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[14],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[15],/workspaces/repository/results/v-register-results-20261010/candidate-bstr_printf/assembly.bc
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[16],-o
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].argv[17],/workspaces/repository/results/v-register-results-20261010/candidate-bstr_printf/optimize.bc
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[2].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[3].stage,types
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[3].argv.length,11
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[3].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/types.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[3].argv[2],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/abi.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[3].argv[3],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/packets.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[3].argv[4],-load-pass-plugin=/workspaces/repository/.build/v-register-results-20261010/subprograms.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[3].argv[5],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/fences.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[3].argv[6],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/wide-integers.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[3].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[3].argv[8],/workspaces/repository/results/v-register-results-20261010/candidate-bstr_printf/optimize.bc
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[3].argv[9],-o
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[3].argv[10],/workspaces/repository/results/v-register-results-20261010/candidate-bstr_printf/types.bc
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[3].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[4].stage,assembly-requirements
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[4].argv.length,6
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[4].argv[0],opt-18
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[4].argv[1],-load-pass-plugin=/workspaces/repository/results/v-register-results-20261010/compiler/wk/assembly.so
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[4].argv[2],"-passes=p-x86-require-lowered,verify"
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[4].argv[3],/workspaces/repository/results/v-register-results-20261010/candidate-bstr_printf/types.bc
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[4].argv[4],-o
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[4].argv[5],/workspaces/repository/results/v-register-results-20261010/candidate-bstr_printf/assembly-requirements.bc
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[4].rc,0
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[5].stage,codegen
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[5].argv.length,7
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[5].argv[0],llc-18
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[5].argv[1],-mtriple=bpf
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[5].argv[2],-mcpu=v3
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[5].argv[3],-filetype=obj
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[5].argv[4],/workspaces/repository/results/v-register-results-20261010/candidate-bstr_printf/assembly-requirements.bc
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[5].argv[5],-o
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[5].argv[6],/workspaces/repository/results/v-register-results-20261010/candidate-bstr_printf/program.o
+v-register-results-20261010/focused-compile.json,0,json,[3].commands[5].rc,0
+v-register-results-20261010/compiler/wk/identity.json,0,json,source_key,8f132fd83069a87a4bf14a3784ad0291e81d175986c85765b33065a79440a0ee
+v-register-results-20261010/compiler/wk/identity.json,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-register-results-20261010/compiler/wk/identity.json,0,json,input.vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-register-results-20261010/compiler/wk/identity.json,0,json,input.image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-register-results-20261010/compiler/wk/identity.json,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-register-results-20261010/compiler/wk/identity.json,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.tables.so,6efdad9e39d0444ffc66c1f600108bcd5962b90258d057e2433ccdbdd3745b6a
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.types.so,5ea8f04f687907727bd237676cb8b2b20fdb42ddf4eecf4fcbd3b2aa76430599
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.kop-bindings.so,b84378b5c6292951a09dd3eda227d0b8e60893da0336e256f4263ca10f12d168
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.linker,e8540f4e75c88e846168a868e313ccba0434d70e9b75d03cf1ab0d1de645d898
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.asm-files.so,830dc7af260efa56d628c9948d49a8a0089fd5fb43c660fb3f5baa82386ce097
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.loop-counts.so,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.bindings.so,d6c00c83b0b987fa292337841f48e8d74a9df48bc532ef9b157c647c1ea28e38
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.arg-packets.so,6d645097855b3f0583b23e126c9b0ea67dad9cb81efb4f021d0998ef3bcd2691
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.subprograms.so,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.abi.so,b6194dccdcf31f14c6b6bf8fa9e6211eb774450384c8091839e569bb26b93672
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.units,5afbb99fae1d92043cc779b08a61e06d379ebdc79436d7a267a11e51f303f2f2
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.driver,11298e877c6cd4bc09d5a6336c7fee900cdcba8a7f177bc15e294b5356b5bc9a
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.assembly.so,0f32b5676989cf3d05115bc86cf1400b751d88f12b370e18643aafd671ae4686
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-register-results-20261010/compiler/wk/identity.json,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-register-results-20261010/compiler/wk/identity.json,0,json,kernel_build,null
+v-register-results-20261010/compiler/wk/identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-register-results-20261010/compiler/wk/identity.json,0,json,git,47654b5b8bc1eb421f306c1265ee8ca867e7bc05
+v-register-results-20261010/compiler/wk/identity.json,0,json,measurement_protocol.verifier_log_level,2
+v-register-results-20261010/compiler/wk/identity.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages.length,5
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[0].length,3
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[0][0],idioms
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[0][1].length,3
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[0][1][0],sections
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[0][1][1],clamp
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[0][1][2],fences
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[1].length,3
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[1][0],assembly
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[1][1].length,2
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[1][1][0],kop-bindings
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[1][1][1],assembly
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2].length,3
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][0],optimize
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1].length,13
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][0],assembly
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][1],memory
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][2],bounds
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][3],cttz
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][4],returns
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][5],induction
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][6],loop-counts
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][7],offsets
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][8],scaled
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][9],rounded
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][10],identities
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][11],roundtrips
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][12],tables
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[3].length,3
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][0],types
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][1].length,6
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][1][0],types
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][1][1],abi
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][1][2],arg-packets
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][1][3],subprograms
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][1][4],fences
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][1][5],wide-integers
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[4].length,3
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[4][0],assembly-requirements
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[4][1].length,1
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[4][1][0],assembly
+v-register-results-20261010/compiler/wk/identity.json,0,json,lowering_stages[4][2],"p-x86-require-lowered,verify"
+v-register-results-20261010/summary.json,0,json,rule,ordinary LLVM inlining of private aggregate-return call ABIs before WK extraction
+v-register-results-20261010/summary.json,0,json,new_pointer_or_write_contracts,false
+v-register-results-20261010/summary.json,0,json,whole_image_run,false
+v-register-results-20261010/summary.json,0,json,whole_image_admissions,pending WK
+v-register-results-20261010/summary.json,0,json,focused_compilation.vsnprintf,baseline small-return codegen rejection; candidate emits BPF
+v-register-results-20261010/summary.json,0,json,focused_compilation.bstr_printf,baseline small-return codegen rejection; candidate emits BPF
+v-register-results-20261010/summary.json,0,json,standalone_aggregate_exports,unsupported
+v-register-results-20261010/summary.json,0,json,regression_drivers,four repaired V drivers emit BPF
+v-register-results-20261010/summary.json,0,json,differential.paired_cases,4096
+v-register-results-20261010/summary.json,0,json,differential.differences,0
+v-register-results-20261010/summary.json,0,json,differential.observation_words,6
+v-register-results-20261010/summary.json,0,json,differential.native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-register-results-20261010/summary.json,0,json,differential.bpf_image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-register-results-20261010/summary.json,0,json,differential.independent_globals.length,2
+v-register-results-20261010/summary.json,0,json,differential.independent_globals[0],v_register_observe
+v-register-results-20261010/summary.json,0,json,differential.independent_globals[1],v_register_leaf
+v-register-results-20261010/summary.json,0,json,differential.processed_instructions,40
+v-register-results-20261010/summary.json,0,json,differential.stock_instruction_limit,1000000
+v-register-results-20261010/summary.json,0,json,initial_attempt,"load accepted; runner expected an incorrect renamed BTF name, so no BPF cases executed in that attempt"
+v-register-results-20261010/summary.json,0,json,source_snapshot,37624d51 tools/componentizer archive plus source.patch
+v-register-results-20261010/summary.json,0,json,wk_compiler_snapshot,results/wk-20261009T212020Z/compiler
+v-register-results-20261010/summary.json,0,json,canonical_references,/workspaces/canonical/20261006-2d3e88d9f; no canonical files copied
+v-register-results-20261010/baseline-bstr_printf/codegen.log,1,observation,text,"error: kernel-src/lib/vsprintf.c:3315:9: in function bstr_printf i32 (ptr, i64, ptr, ptr): only small returns supported"
+v-register-results-20261010/baseline-bstr_printf/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-register-results-20261010/control-prepare.log,1,observation,text,REGISTER_RESULT_INLINE v_register_pair
+v-register-results-20261010/control-prepare.log,5,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-register-results-20261010/control-prepare.log,5,field,functions,0
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,rows,3
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,columns.length,5
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,columns[0],id
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,columns[1],function
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,columns[2],callees
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,columns[3],indirect
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,columns[4],assembly
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,malformed_rows,0
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,header_recognized,true
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,schema_known,true
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,schema_source,named header
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,outcomes.length,0
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows.length,3
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[0].length,5
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[0][0],0
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[0][1],vsnprintf
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[0][2],"format_decode,number,pointer,string"
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[0][3],0
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[0][4],0
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[1].length,5
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[1][0],1
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[1][1],format_decode
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[1][2],
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[1][3],0
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[1][4],0
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[2].length,5
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[2][0],2
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[2][1],bstr_printf
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[2][2],"format_decode,number,pointer,string,strlen"
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[2][3],0
+v-register-results-20261010/printk-baseline-units/functions-0.tsv,0,json,small_rows[2][4],0
+v-register-results-20261010/regressions/mount_param/types.log,2,observation,text,"{""call_parameters"":10,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-register-results-20261010/regressions/mount_param/types.log,6,observation,text,pointer_result_abi _parse_integer_fixup_radix
+v-register-results-20261010/regressions/deferred_probe_timeout_setup/types.log,2,observation,text,"{""call_parameters"":10,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-register-results-20261010/regressions/deferred_probe_timeout_setup/types.log,6,observation,text,pointer_result_abi _parse_integer_fixup_radix
+v-register-results-20261010/regressions/rcu_normal_store/types.log,2,observation,text,"{""call_parameters"":12,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":2,""user_address_copies"":0}"
+v-register-results-20261010/regressions/rcu_normal_store/types.log,6,observation,text,pointer_result_abi _parse_integer_fixup_radix
+v-register-results-20261010/regressions/rcu_expedited_store/types.log,2,observation,text,"{""call_parameters"":12,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":2,""user_address_copies"":0}"
+v-register-results-20261010/regressions/rcu_expedited_store/types.log,6,observation,text,pointer_result_abi _parse_integer_fixup_radix

@@ -1,0 +1,84 @@
+member,line_in_preview,record,key,value
+u-percpu-retirement-20261010/summary.json,0,json,step,Remove dormant retired per-variable array selection analysis
+u-percpu-retirement-20261010/summary.json,0,json,host_checks.callviews,48
+u-percpu-retirement-20261010/summary.json,0,json,host_checks.current_offset,80
+u-percpu-retirement-20261010/summary.json,0,json,host_checks.effects,88
+u-percpu-retirement-20261010/summary.json,0,json,host_checks.local_bits,536
+u-percpu-retirement-20261010/summary.json,0,json,host_checks.local_effects,558
+u-percpu-retirement-20261010/summary.json,0,json,host_checks.selection,77
+u-percpu-retirement-20261010/summary.json,0,json,host_checks.arguments,49
+u-percpu-retirement-20261010/summary.json,0,json,host_total,1436
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds.length,2
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].name,units
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command.length,22
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[0],clang++-18
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[1],-O1
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[2],-I/usr/lib/llvm-18/include
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[3],-std=c++17
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[4],-fno-exceptions
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[5],-funwind-tables
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[6],-D_GNU_SOURCE
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[7],-D__STDC_CONSTANT_MACROS
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[8],-D__STDC_FORMAT_MACROS
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[9],-D__STDC_LIMIT_MACROS
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[10],-L/usr/lib/llvm-18/lib
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[11],-lLLVM-18
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[12],-std=c++17
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[13],-Ikernel/tools/lib
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[14],-Ikernel/tools/include
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[15],tools/componentizer/whole_kernel/batch_units.cpp
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[16],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[17],-lelf
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[18],-lz
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[19],-lzstd
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[20],-o
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].command[21],.build/u-percpu-retirement/units
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].returncode,0
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[0].seconds,17.594264268875122
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].name,bindings
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command.length,25
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[0],clang++-18
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[1],-shared
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[2],-fPIC
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[3],"-Wl,-z,defs"
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[4],-O1
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[5],-I/usr/lib/llvm-18/include
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[6],-std=c++17
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[7],-fno-exceptions
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[8],-funwind-tables
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[9],-D_GNU_SOURCE
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[10],-D__STDC_CONSTANT_MACROS
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[11],-D__STDC_FORMAT_MACROS
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[12],-D__STDC_LIMIT_MACROS
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[13],-L/usr/lib/llvm-18/lib
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[14],-lLLVM-18
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[15],-std=c++17
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[16],-Ikernel/tools/lib
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[17],-Ikernel/tools/include
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[18],tools/componentizer/idioms/koperation_bindings.cpp
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[19],-l:libbpf.so.1
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[20],-lelf
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[21],-lz
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[22],-lzstd
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[23],-o
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].command[24],.build/u-percpu-retirement/bindings
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].returncode,0
+u-percpu-retirement-20261010/summary.json,0,json,consumer_builds[1].seconds,11.764381408691406
+u-percpu-retirement-20261010/summary.json,0,json,newly_admitted,0
+u-percpu-retirement-20261010/summary.json,0,json,kvm_run,false
+u-percpu-retirement-20261010/summary.json,0,json,differential_test,No lowering behavior changed; existing source-selection controls only
+u-percpu-retirement-20261010/summary.json,0,json,setup_failures.length,3
+u-percpu-retirement-20261010/summary.json,0,json,setup_failures[0],arguments test omitted its IR argv: exit 2
+u-percpu-retirement-20261010/summary.json,0,json,setup_failures[1],separately extracted inputs multiply defined __per_cpu_offset: llvm-link exit 1
+u-percpu-retirement-20261010/summary.json,0,json,setup_failures[2],consumer builds omitted libbpf include paths: clang exit 1; corrected builds exit 0
+u-percpu-retirement-20261010/summary.json,0,json,llvm,"Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+"
+u-percpu-retirement-20261010/summary.json,0,json,head_before_commit,c7f11eb6fb314601913292560b8c7a2b8143c57d
+u-percpu-retirement-20261010/summary.json,0,json,own_source_hashes.tools/componentizer/idioms/percpu_sources.h,d58d24d2e61d83c17496ea0855cf3c348a69763868091d713ffa561bc1e9b493
+u-percpu-retirement-20261010/summary.json,0,json,own_source_hashes.tools/componentizer/idioms/percpu_current_offset.h,2bce7992994f3401807d5d05d1d29f5d8b73adea4795d57d539ea1c473846db9
+u-percpu-retirement-20261010/summary.json,0,json,own_source_hashes.tools/componentizer/idioms/test_percpu_callviews.cpp,be6ddf89cdb6972e3be75ad314b22c336f614828ed620e6955e74dfd187a7f31
+u-percpu-retirement-20261010/summary.json,0,json,memory_model,PTR-to-DATASEC rejected; exact-layout record control awaiting answer to explicit representation constraint
+u-percpu-retirement-20261010/summary.json,0,json,raw_archive,results/u-percpu-retirement-20261010.tar.gz

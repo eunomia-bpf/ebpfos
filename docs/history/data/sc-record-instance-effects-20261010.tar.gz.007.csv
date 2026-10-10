@@ -1,0 +1,538 @@
+member,line_in_preview,record,key,value
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[1].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[1].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/paired_field_fixture.c
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[1].function,update_forwarded_descriptor
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[1].instruction,4
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[1].kind,actual_argument
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[1].line,70
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[1].value,update_forwarded_descriptor:instruction:3
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[2].address,update_forwarded_descriptor:instruction:2
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[2].base,update_forwarded_descriptor:argument:0
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[2].btf_type,26
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[2].byte_offset,8
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[2].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[2].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/paired_field_fixture.c
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[2].function,update_forwarded_descriptor
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[2].instruction,3
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[2].kind,load
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[2].line,70
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[3].byte_offset,8
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[3].kind,field_initializer
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[3].object,described_red
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[3].record_type,36
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[3].value,@red_target
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[4].byte_offset,8
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[4].kind,field_initializer
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[4].object,described_blue
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[4].record_type,36
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.origins[4].value,@blue_target
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.unknown.length,1
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,bindings[1].update_sites[2].value.unknown[0],memory_flow
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,llvm,18.1.3
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,registration_effects.length,0
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,schema,1
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates.length,2
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].destination.closed,false
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].destination.known_keys.length,2
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].destination.known_keys[0],__SCK__blue
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].destination.known_keys[1],__SCK__red
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].destination.unknown.length,1
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].destination.unknown[0],key_memory_flow
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/paired_field_fixture.c
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].function,update_described
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].instruction,5
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.allows_null,false
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.constant,false
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.known_functions.length,0
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.operand,update_described:instruction:2
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins.length,5
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[0].address,update_described:argument:0
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[0].base,update_described:argument:0
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[0].btf_type,18
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[0].byte_offset,0
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[0].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[0].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/paired_field_fixture.c
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[0].function,update_described
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[0].instruction,2
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[0].kind,load
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[0].line,35
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[1].byte_offset,0
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[1].kind,field_initializer
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[1].object,described_red
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[1].record_type,36
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[1].value,@__SCK__red
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[2].kind,value
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[2].operand,@__SCK__red
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[3].byte_offset,0
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[3].kind,field_initializer
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[3].object,described_blue
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[3].record_type,36
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[3].value,@__SCK__blue
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[4].kind,value
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.origins[4].operand,@__SCK__blue
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.unknown.length,2
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.unknown[0],memory_flow
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].key.unknown[1],unresolved_value
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].line,35
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.allows_null,false
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.constant,false
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.known_functions.length,2
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.known_functions[0],blue_target
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.known_functions[1],red_target
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.operand,update_described:instruction:4
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.origins.length,1
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.origins[0].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.origins[0].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/paired_field_fixture.c
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.origins[0].function,update_described
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.origins[0].instruction,4
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.origins[0].kind,field_effect
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.origins[0].line,35
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.origins[0].member,1
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.origins[0].name,struct described_binding.fn
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.origins[0].record,36
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.unknown.length,1
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[0].value.unknown[0],unattributed_memory_writes
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].destination.closed,false
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].destination.known_keys.length,2
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].destination.known_keys[0],__SCK__blue
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].destination.known_keys[1],__SCK__red
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].destination.unknown.length,1
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].destination.unknown[0],key_memory_flow
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/paired_field_fixture.c
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].function,update_given
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].instruction,4
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.allows_null,false
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.constant,false
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.known_functions.length,0
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.operand,update_given:instruction:3
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins.length,5
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[0].address,update_given:argument:0
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[0].base,update_given:argument:0
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[0].btf_type,18
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[0].byte_offset,0
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[0].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[0].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/paired_field_fixture.c
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[0].function,update_given
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[0].instruction,3
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[0].kind,load
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[0].line,67
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[1].byte_offset,0
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[1].kind,field_initializer
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[1].object,described_red
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[1].record_type,36
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[1].value,@__SCK__red
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[2].kind,value
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[2].operand,@__SCK__red
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[3].byte_offset,0
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[3].kind,field_initializer
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[3].object,described_blue
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[3].record_type,36
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[3].value,@__SCK__blue
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[4].kind,value
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.origins[4].operand,@__SCK__blue
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.unknown.length,2
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.unknown[0],memory_flow
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].key.unknown[1],unresolved_value
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].line,67
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.allows_null,false
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.constant,false
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.known_functions.length,2
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.known_functions[0],blue_target
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.known_functions[1],red_target
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.operand,update_given:argument:1
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins.length,3
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[0].argument,1
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[0].function,update_given
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[0].kind,argument
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[1].argument,1
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[1].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[1].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/paired_field_fixture.c
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[1].function,update_forwarded_descriptor
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[1].instruction,4
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[1].kind,actual_argument
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[1].line,70
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[1].value,update_forwarded_descriptor:instruction:3
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[2].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[2].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/paired_field_fixture.c
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[2].function,update_forwarded_descriptor
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[2].instruction,3
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[2].kind,field_effect
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[2].line,70
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[2].member,1
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[2].name,struct described_binding.fn
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.origins[2].record,36
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.unknown.length,1
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,unassociated_updates[1].value.unknown[0],unattributed_memory_writes
+sc-record-instance-effects-20261010/static-controls/paired.json,0,json,update_site_count,3
+sc-record-instance-effects-20261010/static-controls/selection.json,0,json,__SCK__table,field_xor
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings.length,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].allows_null,false
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].btf_prototype,17
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].btf_storage_type,21
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].btf_variable,35
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].call_sites.length,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].call_sites[0].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].call_sites[0].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/subobject_fixture.c
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].call_sites[0].function,caller
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].call_sites[0].instruction,2
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].call_sites[0].line,19
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].definition,true
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].definition_sites.length,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].definition_sites[0].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].definition_sites[0].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/subobject_fixture.c
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].definition_sites[0].line,13
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].direct_stores.length,0
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].initial.allows_null,false
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].initial.constant,true
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].initial.known_functions.length,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].initial.known_functions[0],first_target
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].initial.operand,@first_target
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].initial.origins.length,0
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].initial.unknown.length,0
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].ir_prototype,i64 (i64)
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].iterator,
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].key,__SCK__nested
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets.length,3
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets[0].btf_prototype,6
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets[0].btf_prototype_matches,true
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets[0].definition,true
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets[0].function,stored_target
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets[0].ir_prototype_matches,true
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets[1].btf_prototype,2
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets[1].btf_prototype_matches,true
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets[1].definition,true
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets[1].function,first_target
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets[1].ir_prototype_matches,true
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets[2].btf_prototype,4
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets[2].btf_prototype_matches,true
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets[2].definition,true
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets[2].function,second_target
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].known_targets[2].ir_prototype_matches,true
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].probe_registration_sites.length,0
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].prototype.id,17
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].prototype.parameters.length,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].prototype.parameters[0].name,
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].prototype.parameters[0].type,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].prototype.return_type,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].prototype_source,trampoline_definition
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].tracepoint,
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].trampoline,__SCT__nested
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].unknown.length,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].unknown[0],unattributed_memory_writes
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects.length,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/subobject_fixture.c
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].function,update_from
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].instruction,4
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].line,16
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.allows_null,false
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.constant,false
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.known_functions.length,2
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.known_functions[0],second_target
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.known_functions[1],stored_target
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.operand,update_from:instruction:3
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins.length,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/subobject_fixture.c
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].function,update_from
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].instruction,3
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].kind,field_effect
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].line,16
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].member,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].name,struct methods.run
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].record,10
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.unknown.length,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.unknown[0],unattributed_memory_writes
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites.length,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/subobject_fixture.c
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].function,update_from
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].instruction,4
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.allows_null,false
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.constant,true
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.known_functions.length,0
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.operand,@__SCK__nested
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.origins.length,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.origins[0].kind,value
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.origins[0].operand,@__SCK__nested
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.unknown.length,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.unknown[0],unresolved_value
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].line,16
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.allows_null,false
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.constant,false
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.known_functions.length,3
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.known_functions[0],first_target
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.known_functions[1],second_target
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.known_functions[2],stored_target
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.operand,update_from:instruction:3
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins.length,4
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].address,update_from:instruction:2
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].base,update_from:argument:0
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].btf_type,13
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].byte_offset,8
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/subobject_fixture.c
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].function,update_from
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].instruction,3
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].kind,load
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].line,16
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[1].byte_offset,16
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[1].kind,field_initializer
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[1].object,nested
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[1].record_type,10
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[1].value,@second_target
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[2].byte_offset,8
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[2].kind,field_initializer
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[2].object,wrapped
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[2].record_type,10
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[2].value,@first_target
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].address,"getelementptr inbounds (%struct.holder, ptr @nested, i64 0, i32 1, i32 1)"
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].byte_offset,8
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].directory,/workspaces/repository
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].file,results/sc-record-instance-effects-20261010/final/tools/componentizer/static_calls/subobject_fixture.c
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].function,store_nested
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].instruction,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].kind,field_store
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].line,18
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].record_type,10
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].source_object,nested
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].value,@stored_target
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.unknown.length,2
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.unknown[0],memory_flow
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.unknown[1],mutable_memory
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,llvm,18.1.3
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,registration_effects.length,0
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,schema,1
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,unassociated_updates.length,0
+sc-record-instance-effects-20261010/static-controls/subobjects.json,0,json,update_site_count,1
+sc-record-instance-effects-20261010/static-controls.log,10,observation,text,"Typed lowering, permitted target selection, unpermitted/open refusals: pass"
+sc-record-instance-effects-20261010/static-controls.log,11,observation,text,"Read-only discovery, both select targets, prototype, callers, updates, open parameter: pass"
+sc-record-instance-effects-20261010/static-controls.log,12,observation,text,Field initializers/stores/arguments retained; distinct fields/objects separated; mutable selection refused: pass
+sc-record-instance-effects-20261010/static-controls.log,13,observation,text,"Actual argument/return effects preserve paired keys, probes and targets through private wrappers: pass"
+sc-record-instance-effects-20261010/static-controls.log,14,observation,text,Mixed/externally writable key destinations stay open; private nonescaping key slots include every stored key: pass
+sc-record-instance-effects-20261010/static-controls.log,15,observation,text,Constant descriptor projections preserve paired tracepoints/probes; mutable descriptors stay open: pass
+sc-record-instance-effects-20261010/static-controls.log,16,observation,text,Mutable callback initializers/stores remain paired to actual objects; binding stays open: pass
+sc-record-instance-effects-20261010/static-controls.log,17,observation,text,Initialized key/value reads stay paired; key stores and unknown public inputs remain open: pass
+sc-record-instance-effects-20261010/static-controls.log,18,observation,text,Static update uses copied source field effects; unknown writers remain open: pass
+sc-record-instance-effects-20261010/static-controls.log,19,observation,text,Nested record/union initializer leaves and nested source stores retained: pass
+sc-record-instance-effects-20261010/summary.json,0,json,canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-record-instance-effects-20261010/summary.json,0,json,canonical_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-record-instance-effects-20261010/summary.json,0,json,store_count,96
+sc-record-instance-effects-20261010/summary.json,0,json,unchanged_native_pointer_identities,263
+sc-record-instance-effects-20261010/summary.json,0,json,domains.__dequeue_entity.before.data,16
+sc-record-instance-effects-20261010/summary.json,0,json,domains.__dequeue_entity.before.unknown,19
+sc-record-instance-effects-20261010/summary.json,0,json,domains.__dequeue_entity.after.data,16
+sc-record-instance-effects-20261010/summary.json,0,json,domains.__dequeue_entity.after.unknown,19
+sc-record-instance-effects-20261010/summary.json,0,json,domains.get_page_from_freelist.before.data,38
+sc-record-instance-effects-20261010/summary.json,0,json,domains.get_page_from_freelist.before.callback_scoped,3
+sc-record-instance-effects-20261010/summary.json,0,json,domains.get_page_from_freelist.before.unknown,20
+sc-record-instance-effects-20261010/summary.json,0,json,domains.get_page_from_freelist.after.data,44
+sc-record-instance-effects-20261010/summary.json,0,json,domains.get_page_from_freelist.after.callback_scoped,6
+sc-record-instance-effects-20261010/summary.json,0,json,domains.get_page_from_freelist.after.unknown,11
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores.length,6
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[0].address,get_page_from_freelist:instruction:535
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[0].data,true
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[0].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[0].fields.length,0
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[0].file,kernel-src/include/linux/mm_types.h
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[0].function,get_page_from_freelist
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[0].instruction,536
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[0].line,683
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[0].scoped,true
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[1].address,get_page_from_freelist:instruction:540
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[1].data,true
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[1].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[1].fields.length,0
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[1].file,kernel-src/include/linux/page-flags.h
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[1].function,get_page_from_freelist
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[1].instruction,546
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[1].line,992
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[1].scoped,true
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[2].address,get_page_from_freelist:instruction:711
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[2].data,true
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[2].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[2].fields.length,0
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[2].file,kernel-src/include/linux/mm_types.h
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[2].function,get_page_from_freelist
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[2].instruction,712
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[2].line,683
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[2].scoped,true
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[3].address,get_page_from_freelist:instruction:716
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[3].data,true
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[3].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[3].fields.length,0
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[3].file,kernel-src/include/linux/page-flags.h
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[3].function,get_page_from_freelist
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[3].instruction,722
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[3].line,992
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[3].scoped,true
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[4].address,get_page_from_freelist:instruction:1200
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[4].data,true
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[4].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[4].fields.length,0
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[4].file,kernel-src/include/linux/mm_types.h
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[4].function,get_page_from_freelist
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[4].instruction,1201
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[4].line,683
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[4].scoped,true
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[5].address,get_page_from_freelist:instruction:1205
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[5].data,true
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[5].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[5].fields.length,0
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[5].file,kernel-src/include/linux/page-flags.h
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[5].function,get_page_from_freelist
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[5].instruction,1211
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[5].line,992
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_data_stores[5].scoped,true
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes.length,3
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[0].address,get_page_from_freelist:instruction:508
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[0].data,false
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[0].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[0].fields.length,1
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[0].fields[0].member,1
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[0].fields[0].name,struct callback_head.func
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[0].fields[0].record,35487
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[0].file,kernel-src/mm/page_alloc.c
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[0].function,get_page_from_freelist
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[0].instruction,518
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[0].line,0
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[0].scoped,true
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[1].address,get_page_from_freelist:instruction:684
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[1].data,false
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[1].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[1].fields.length,1
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[1].fields[0].member,1
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[1].fields[0].name,struct callback_head.func
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[1].fields[0].record,35487
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[1].file,kernel-src/mm/page_alloc.c
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[1].function,get_page_from_freelist
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[1].instruction,694
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[1].line,0
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[1].scoped,true
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[2].address,get_page_from_freelist:instruction:1173
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[2].data,false
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[2].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[2].fields.length,1
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[2].fields[0].member,1
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[2].fields[0].name,struct callback_head.func
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[2].fields[0].record,35487
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[2].file,kernel-src/mm/page_alloc.c
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[2].function,get_page_from_freelist
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[2].instruction,1183
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[2].line,0
+sc-record-instance-effects-20261010/summary.json,0,json,newly_attributed_callback_writes[2].scoped,true
+sc-record-instance-effects-20261010/summary.json,0,json,previous_effect_fields_retained,true
+sc-record-instance-effects-20261010/summary.json,0,json,newly_admitted,pending WK
+sc-record-instance-effects-20261010/summary.json,0,json,differential_test,not executed
+sc-record-instance-effects-20261010/summary.json,0,json,whole_image_run,WK only; none launched by SC
+sc-record-instance-effects-20261010/summary.log,1,repeated_observation,occurrences,13
+sc-record-instance-effects-20261010/summary.log,1,repeated_observation,last_source_line,138
+sc-record-instance-effects-20261010/summary.log,8,repeated_observation,occurrences,2
+sc-record-instance-effects-20261010/summary.log,8,repeated_observation,last_source_line,18
+sc-record-instance-effects-20261010/summary.log,9,repeated_observation,occurrences,2
+sc-record-instance-effects-20261010/summary.log,9,repeated_observation,last_source_line,13
+sc-record-instance-effects-20261010/summary.log,10,repeated_observation,occurrences,2
+sc-record-instance-effects-20261010/summary.log,10,repeated_observation,last_source_line,14
+sc-record-instance-effects-20261010/summary.log,11,repeated_observation,occurrences,11
+sc-record-instance-effects-20261010/summary.log,11,repeated_observation,last_source_line,132
+sc-record-instance-effects-20261010/summary.log,12,repeated_observation,occurrences,2
+sc-record-instance-effects-20261010/summary.log,12,repeated_observation,last_source_line,23
+sc-record-instance-effects-20261010/summary.log,15,repeated_observation,occurrences,9
+sc-record-instance-effects-20261010/summary.log,15,repeated_observation,last_source_line,155
+sc-record-instance-effects-20261010/summary.log,33,repeated_observation,occurrences,6
+sc-record-instance-effects-20261010/summary.log,33,repeated_observation,last_source_line,88
+sc-record-instance-effects-20261010/summary.log,34,repeated_observation,occurrences,9
+sc-record-instance-effects-20261010/summary.log,34,repeated_observation,last_source_line,136
+sc-record-instance-effects-20261010/summary.log,35,repeated_observation,occurrences,6
+sc-record-instance-effects-20261010/summary.log,35,repeated_observation,last_source_line,90
+sc-record-instance-effects-20261010/summary.log,36,repeated_observation,occurrences,3
+sc-record-instance-effects-20261010/summary.log,36,repeated_observation,last_source_line,80
+sc-record-instance-effects-20261010/summary.log,37,repeated_observation,occurrences,9
+sc-record-instance-effects-20261010/summary.log,37,repeated_observation,last_source_line,145
+sc-record-instance-effects-20261010/summary.log,39,repeated_observation,occurrences,3
+sc-record-instance-effects-20261010/summary.log,39,repeated_observation,last_source_line,83
+sc-record-instance-effects-20261010/summary.log,40,repeated_observation,occurrences,9
+sc-record-instance-effects-20261010/summary.log,40,repeated_observation,last_source_line,148
+sc-record-instance-effects-20261010/summary.log,47,repeated_observation,occurrences,3
+sc-record-instance-effects-20261010/summary.log,47,repeated_observation,last_source_line,91
+sc-record-instance-effects-20261010/summary.log,50,repeated_observation,occurrences,3
+sc-record-instance-effects-20261010/summary.log,50,repeated_observation,last_source_line,94
+sc-record-instance-effects-20261010/summary.log,97,repeated_observation,occurrences,5
+sc-record-instance-effects-20261010/summary.log,97,repeated_observation,last_source_line,150
+sc-record-instance-effects-20261010/summary.log,101,repeated_observation,occurrences,3
+sc-record-instance-effects-20261010/summary.log,101,repeated_observation,last_source_line,135
+sc-record-instance-effects-20261010/summary.log,103,repeated_observation,occurrences,3
+sc-record-instance-effects-20261010/summary.log,103,repeated_observation,last_source_line,137
+sc-record-instance-effects-20261010/summary.log,105,repeated_observation,occurrences,3
+sc-record-instance-effects-20261010/summary.log,105,repeated_observation,last_source_line,139
+sc-record-instance-effects-20261010/summary.log,106,repeated_observation,occurrences,3
+sc-record-instance-effects-20261010/summary.log,106,repeated_observation,last_source_line,140
+sc-record-instance-effects-20261010/summary.log,107,repeated_observation,occurrences,3
+sc-record-instance-effects-20261010/summary.log,107,repeated_observation,last_source_line,141
+sc-record-instance-effects-20261010/summary.log,110,repeated_observation,occurrences,3
+sc-record-instance-effects-20261010/summary.log,110,repeated_observation,last_source_line,144
+sc-record-instance-effects-20261010/summary.log,113,repeated_observation,occurrences,3
+sc-record-instance-effects-20261010/summary.log,113,repeated_observation,last_source_line,147
+sc-record-instance-effects-20261010/summary.log,1,observation,text,{
+sc-record-instance-effects-20261010/summary.log,2,observation,text,"""canonical_ir"": ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"","
+sc-record-instance-effects-20261010/summary.log,3,observation,text,"""canonical_btf"": ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"","
+sc-record-instance-effects-20261010/summary.log,4,observation,text,"""store_count"": 96,"
+sc-record-instance-effects-20261010/summary.log,5,observation,text,"""unchanged_native_pointer_identities"": 263,"
+sc-record-instance-effects-20261010/summary.log,6,observation,text,"""domains"": {"
+sc-record-instance-effects-20261010/summary.log,7,observation,text,"""__dequeue_entity"": {"
+sc-record-instance-effects-20261010/summary.log,8,observation,text,"""before"": {"
+sc-record-instance-effects-20261010/summary.log,9,observation,text,"""data"": 16,"
+sc-record-instance-effects-20261010/summary.log,10,observation,text,"""unknown"": 19"
+sc-record-instance-effects-20261010/summary.log,11,observation,text,"},"
+sc-record-instance-effects-20261010/summary.log,12,observation,text,"""after"": {"
+sc-record-instance-effects-20261010/summary.log,15,observation,text,}
+sc-record-instance-effects-20261010/summary.log,17,observation,text,"""get_page_from_freelist"": {"
+sc-record-instance-effects-20261010/summary.log,19,observation,text,"""data"": 38,"
+sc-record-instance-effects-20261010/summary.log,20,observation,text,"""callback_scoped"": 3,"
+sc-record-instance-effects-20261010/summary.log,21,observation,text,"""unknown"": 20"
+sc-record-instance-effects-20261010/summary.log,24,observation,text,"""data"": 44,"
+sc-record-instance-effects-20261010/summary.log,25,observation,text,"""callback_scoped"": 6,"
+sc-record-instance-effects-20261010/summary.log,26,observation,text,"""unknown"": 11"
+sc-record-instance-effects-20261010/summary.log,30,observation,text,"""newly_attributed_data_stores"": ["
+sc-record-instance-effects-20261010/summary.log,32,observation,text,"""address"": ""get_page_from_freelist:instruction:535"","
+sc-record-instance-effects-20261010/summary.log,33,observation,text,"""data"": true,"
+sc-record-instance-effects-20261010/summary.log,34,observation,text,"""directory"": ""/workspaces/repository/.build/m2-canonical-de109"","
+sc-record-instance-effects-20261010/summary.log,35,observation,text,"""fields"": [],"
+sc-record-instance-effects-20261010/summary.log,36,observation,text,"""file"": ""kernel-src/include/linux/mm_types.h"","
+sc-record-instance-effects-20261010/summary.log,37,observation,text,"""function"": ""get_page_from_freelist"","
+sc-record-instance-effects-20261010/summary.log,38,observation,text,"""instruction"": 536,"
+sc-record-instance-effects-20261010/summary.log,39,observation,text,"""line"": 683,"
+sc-record-instance-effects-20261010/summary.log,40,observation,text,"""scoped"": true"
+sc-record-instance-effects-20261010/summary.log,43,observation,text,"""address"": ""get_page_from_freelist:instruction:540"","
+sc-record-instance-effects-20261010/summary.log,47,observation,text,"""file"": ""kernel-src/include/linux/page-flags.h"","
+sc-record-instance-effects-20261010/summary.log,49,observation,text,"""instruction"": 546,"
+sc-record-instance-effects-20261010/summary.log,50,observation,text,"""line"": 992,"
+sc-record-instance-effects-20261010/summary.log,54,observation,text,"""address"": ""get_page_from_freelist:instruction:711"","
+sc-record-instance-effects-20261010/summary.log,60,observation,text,"""instruction"": 712,"
+sc-record-instance-effects-20261010/summary.log,65,observation,text,"""address"": ""get_page_from_freelist:instruction:716"","
+sc-record-instance-effects-20261010/summary.log,71,observation,text,"""instruction"": 722,"
+sc-record-instance-effects-20261010/summary.log,76,observation,text,"""address"": ""get_page_from_freelist:instruction:1200"","
+sc-record-instance-effects-20261010/summary.log,82,observation,text,"""instruction"": 1201,"
+sc-record-instance-effects-20261010/summary.log,87,observation,text,"""address"": ""get_page_from_freelist:instruction:1205"","
+sc-record-instance-effects-20261010/summary.log,93,observation,text,"""instruction"": 1211,"
+sc-record-instance-effects-20261010/summary.log,97,observation,text,"],"
+sc-record-instance-effects-20261010/summary.log,98,observation,text,"""newly_attributed_callback_writes"": ["
+sc-record-instance-effects-20261010/summary.log,100,observation,text,"""address"": ""get_page_from_freelist:instruction:508"","
+sc-record-instance-effects-20261010/summary.log,101,observation,text,"""data"": false,"
+sc-record-instance-effects-20261010/summary.log,103,observation,text,"""fields"": ["
+sc-record-instance-effects-20261010/summary.log,105,observation,text,"""member"": 1,"
+sc-record-instance-effects-20261010/summary.log,106,observation,text,"""name"": ""struct callback_head.func"","
+sc-record-instance-effects-20261010/summary.log,107,observation,text,"""record"": 35487"
+sc-record-instance-effects-20261010/summary.log,110,observation,text,"""file"": ""kernel-src/mm/page_alloc.c"","
+sc-record-instance-effects-20261010/summary.log,112,observation,text,"""instruction"": 518,"
+sc-record-instance-effects-20261010/summary.log,113,observation,text,"""line"": 0,"
+sc-record-instance-effects-20261010/summary.log,117,observation,text,"""address"": ""get_page_from_freelist:instruction:684"","
+sc-record-instance-effects-20261010/summary.log,129,observation,text,"""instruction"": 694,"
+sc-record-instance-effects-20261010/summary.log,134,observation,text,"""address"": ""get_page_from_freelist:instruction:1173"","
+sc-record-instance-effects-20261010/summary.log,146,observation,text,"""instruction"": 1183,"
+sc-record-instance-effects-20261010/summary.log,151,observation,text,"""previous_effect_fields_retained"": true,"
+sc-record-instance-effects-20261010/summary.log,152,observation,text,"""newly_admitted"": ""pending WK"","
+sc-record-instance-effects-20261010/summary.log,153,observation,text,"""differential_test"": ""not executed"","
+sc-record-instance-effects-20261010/summary.log,154,observation,text,"""whole_image_run"": ""WK only; none launched by SC"""

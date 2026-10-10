@@ -1,0 +1,24 @@
+member,line_in_preview,record,key,value
+u-packet-lifetimes-20261010/summary.json,0,json,rule,Call-scoped LLVM lifetimes for scalar argument packets
+u-packet-lifetimes-20261010/summary.json,0,json,wk_baseline,wk-20261010T001808Z
+u-packet-lifetimes-20261010/summary.json,0,json,targeted_function,show_stat
+u-packet-lifetimes-20261010/summary.json,0,json,targeted_compile_restored,true
+u-packet-lifetimes-20261010/summary.json,0,json,maximum_stack_offset,384
+u-packet-lifetimes-20261010/summary.json,0,json,packet_sites,33
+u-packet-lifetimes-20261010/summary.json,0,json,source_input_hash,aae698f7407382d00c715858d686df7704259476e39ec3d00c98219fed66cd32
+u-packet-lifetimes-20261010/summary.json,0,json,old_packet_plugin_sha256,c9720afbff4cefa91d759f5ec9e54e97b6a65d7d2972d94d420b7a4ef52c6f95
+u-packet-lifetimes-20261010/summary.json,0,json,new_packet_plugin_sha256,13b76ab28831e3ca5975b2e99a82847c5238fa976effdf9888c7013a34aafb9d
+u-packet-lifetimes-20261010/summary.json,0,json,wk_admission_delta,null
+u-packet-lifetimes-20261010/summary.json,0,json,whole_image_run_launched,false
+u-packet-lifetimes-20261010/summary.json,0,json,stock_rules_or_limits_changed,false
+u-packet-lifetimes-20261010/summary.json,0,json,differential_scope,"Generic mixed-width scalar ABI with 24 sequential calls, conditional reuse and nested calls; not execution of canonical show_stat"
+u-packet-lifetimes-20261010/summary.json,0,json,differential_cases,256
+u-packet-lifetimes-20261010/summary.json,0,json,differences,0
+u-packet-lifetimes-20261010/summary.json,0,json,distinct_results,256
+u-packet-lifetimes-20261010/summary.json,0,json,vcpus,4
+u-packet-lifetimes-20261010/summary.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-packet-lifetimes-20261010/summary.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-packet-lifetimes-20261010/summary.json,0,json,bpf_image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-packet-lifetimes-20261010/summary.json,0,json,bpf_image_sha256,75fbd5d403be282215979348837e673c047eae4cf8a7dd75704af9770156ae5d
+u-packet-lifetimes-20261010/summary.json,0,json,host_suite,Existing scalar ABI tests plus sequential/nested lifetime stress pass
+u-packet-lifetimes-20261010/summary.json,0,json,canonical_assets_copied,false

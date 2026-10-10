@@ -1,0 +1,5 @@
+member,line_in_preview,record,key,value
+sc-integer-address-erasure-20261010-audit.json,0,json,archive,results/sc-integer-address-erasure-20261010.tar.gz
+sc-integer-address-erasure-20261010-audit.json,0,json,size,4354145
+sc-integer-address-erasure-20261010-audit.json,0,json,sha256,151a1e58e668316e50382435b6045c696ea9a618eae9f97d2f26c574788f2c33
+sc-integer-address-erasure-20261010-audit.json,0,json,verified_files,493

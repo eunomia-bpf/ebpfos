@@ -1,0 +1,1634 @@
+member,line_in_preview,record,key,value
+u-packet-lifetimes-20261010/abi-regressions/baseline.log,1,observation,text,"error: <unknown>:0:0: in function seven i64 (i64, i32, i64, i32, i8, i16, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions/baseline.log,3,observation,text,"error: <unknown>:0:0: in function seven_pointer_result ptr (i64, i32, i64, i32, i8, i16, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions/baseline.log,5,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:132:22: in function __v_scalar_driver i32 (ptr): 0x63973b307bd0: i64 = GlobalAddress<ptr @seven_pointer_result> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:132:22 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions/baseline.log,7,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:137:15: in function __v_scalar_driver i32 (ptr): 0x63973b3085e0: i64 = GlobalAddress<ptr @seven> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:137:15 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,.length,26
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[0].label,source
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[0].argv.length,10
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[0].argv[0],clang-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[0].argv[1],-target
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[0].argv[2],bpf
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[0].argv[3],-O2
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[0].argv[4],-g
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[0].argv[5],-emit-llvm
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[0].argv[6],-c
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[0].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_packets.c
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[0].argv[8],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[0].argv[9],results/u-packet-lifetimes-20261010/abi-regressions/source.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[0].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[1].label,baseline
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[1].argv.length,7
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[1].argv[0],llc-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[1].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[1].argv[2],-mcpu=v3
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[1].argv[3],-filetype=obj
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[1].argv[4],results/u-packet-lifetimes-20261010/abi-regressions/source.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[1].argv[5],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[1].argv[6],results/u-packet-lifetimes-20261010/abi-regressions/baseline.o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[1].rc,1
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[2].label,lower
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[2].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[2].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[2].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[2].argv[3],results/u-packet-lifetimes-20261010/abi-regressions/source.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[2].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[2].argv[5],results/u-packet-lifetimes-20261010/abi-regressions/fixed.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[2].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[3].label,repeat
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[3].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[3].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[3].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[3].argv[3],results/u-packet-lifetimes-20261010/abi-regressions/fixed.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[3].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[3].argv[5],results/u-packet-lifetimes-20261010/abi-regressions/twice.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[3].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[4].label,ir
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[4].argv.length,4
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[4].argv[0],llvm-dis-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[4].argv[1],results/u-packet-lifetimes-20261010/abi-regressions/fixed.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[4].argv[2],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[4].argv[3],-
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[4].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[5].label,bpf-codegen
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[5].argv.length,7
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[5].argv[0],llc-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[5].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[5].argv[2],-mcpu=v3
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[5].argv[3],-filetype=obj
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[5].argv[4],results/u-packet-lifetimes-20261010/abi-regressions/fixed.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[5].argv[5],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[5].argv[6],results/u-packet-lifetimes-20261010/abi-regressions/fixed.o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[5].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[6].label,unsupported-before
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[6].argv.length,5
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[6].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[6].argv[1],-passes=verify
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[6].argv[2],results/u-packet-lifetimes-20261010/abi-regressions/unsupported.ll
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[6].argv[3],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[6].argv[4],results/u-packet-lifetimes-20261010/abi-regressions/unsupported-before.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[6].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[7].label,unsupported-after
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[7].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[7].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[7].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[7].argv[3],results/u-packet-lifetimes-20261010/abi-regressions/unsupported.ll
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[7].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[7].argv[5],results/u-packet-lifetimes-20261010/abi-regressions/unsupported-after.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[7].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[8].label,pointer-source
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[8].argv.length,10
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[8].argv[0],clang-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[8].argv[1],-target
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[8].argv[2],bpf
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[8].argv[3],-O2
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[8].argv[4],-g
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[8].argv[5],-emit-llvm
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[8].argv[6],-c
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[8].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[8].argv[8],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[8].argv[9],results/u-packet-lifetimes-20261010/abi-regressions/pointers.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[8].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[9].label,pointer-baseline
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[9].argv.length,7
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[9].argv[0],llc-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[9].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[9].argv[2],-mcpu=v3
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[9].argv[3],-filetype=obj
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[9].argv[4],results/u-packet-lifetimes-20261010/abi-regressions/pointers.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[9].argv[5],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[9].argv[6],results/u-packet-lifetimes-20261010/abi-regressions/pointers-baseline.o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[9].rc,1
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[10].label,pointer-lower
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[10].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[10].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[10].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[10].argv[3],results/u-packet-lifetimes-20261010/abi-regressions/pointers.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[10].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[10].argv[5],results/u-packet-lifetimes-20261010/abi-regressions/pointers-fixed.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[10].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[11].label,pointer-ir
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[11].argv.length,4
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[11].argv[0],llvm-dis-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[11].argv[1],results/u-packet-lifetimes-20261010/abi-regressions/pointers-fixed.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[11].argv[2],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[11].argv[3],-
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[11].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[12].label,pointer-repeat
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[12].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[12].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[12].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[12].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[12].argv[3],results/u-packet-lifetimes-20261010/abi-regressions/pointers-fixed.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[12].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[12].argv[5],results/u-packet-lifetimes-20261010/abi-regressions/pointers-twice.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[12].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[13].label,pointer-twice-ir
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[13].argv.length,4
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[13].argv[0],llvm-dis-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[13].argv[1],results/u-packet-lifetimes-20261010/abi-regressions/pointers-twice.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[13].argv[2],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[13].argv[3],-
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[13].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[14].label,pointer-codegen
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[14].argv.length,7
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[14].argv[0],llc-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[14].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[14].argv[2],-mcpu=v3
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[14].argv[3],-filetype=obj
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[14].argv[4],results/u-packet-lifetimes-20261010/abi-regressions/pointers-fixed.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[14].argv[5],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[14].argv[6],results/u-packet-lifetimes-20261010/abi-regressions/pointers.o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[14].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[15].label,native
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[15].argv.length,8
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[15].argv[0],clang-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[15].argv[1],-O2
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[15].argv[2],-g
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[15].argv[3],-emit-llvm
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[15].argv[4],-c
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[15].argv[5],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_packets.c
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[15].argv[6],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[15].argv[7],results/u-packet-lifetimes-20261010/abi-regressions/native.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[15].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[16].label,native-before
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[16].argv.length,5
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[16].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[16].argv[1],-passes=verify
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[16].argv[2],results/u-packet-lifetimes-20261010/abi-regressions/native.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[16].argv[3],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[16].argv[4],results/u-packet-lifetimes-20261010/abi-regressions/native-before.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[16].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[17].label,native-after
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[17].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[17].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[17].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[17].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[17].argv[3],results/u-packet-lifetimes-20261010/abi-regressions/native.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[17].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[17].argv[5],results/u-packet-lifetimes-20261010/abi-regressions/native-after.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[17].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[18].label,declaration
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[18].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[18].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[18].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[18].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[18].argv[3],results/u-packet-lifetimes-20261010/abi-regressions/declaration.ll
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[18].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[18].argv[5],results/u-packet-lifetimes-20261010/abi-regressions/declaration.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[18].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[19].label,caller-packet
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[19].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[19].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[19].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[19].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[19].argv[3],results/u-packet-lifetimes-20261010/abi-regressions/caller.ll
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[19].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[19].argv[5],results/u-packet-lifetimes-20261010/abi-regressions/caller.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[19].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[20].label,good-packet
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[20].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[20].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[20].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[20].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[20].argv[3],results/u-packet-lifetimes-20261010/abi-regressions/good.ll
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[20].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[20].argv[5],results/u-packet-lifetimes-20261010/abi-regressions/good.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[20].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[21].label,good-link
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[21].argv.length,9
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[21].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/linker
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[21].argv[1],--members
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[21].argv[2],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions/members
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[21].argv[3],--units
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[21].argv[4],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions/units.tsv
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[21].argv[5],--out
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[21].argv[6],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions/linked-good.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[21].argv[7],--graph
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[21].argv[8],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[21].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[22].label,width-packet
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[22].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[22].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[22].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[22].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[22].argv[3],results/u-packet-lifetimes-20261010/abi-regressions/width.ll
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[22].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[22].argv[5],results/u-packet-lifetimes-20261010/abi-regressions/width.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[22].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[23].label,width-link
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[23].argv.length,9
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[23].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/linker
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[23].argv[1],--members
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[23].argv[2],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions/members
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[23].argv[3],--units
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[23].argv[4],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions/units.tsv
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[23].argv[5],--out
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[23].argv[6],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions/linked-width.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[23].argv[7],--graph
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[23].argv[8],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions/linked-width.tsv
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[23].rc,1
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[24].label,extension-packet
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[24].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[24].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[24].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[24].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[24].argv[3],results/u-packet-lifetimes-20261010/abi-regressions/extension.ll
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[24].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[24].argv[5],results/u-packet-lifetimes-20261010/abi-regressions/extension.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[24].rc,0
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[25].label,extension-link
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[25].argv.length,9
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[25].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/linker
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[25].argv[1],--members
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[25].argv[2],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions/members
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[25].argv[3],--units
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[25].argv[4],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions/units.tsv
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[25].argv[5],--out
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[25].argv[6],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions/linked-extension.bc
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[25].argv[7],--graph
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[25].argv[8],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions/linked-extension.tsv
+u-packet-lifetimes-20261010/abi-regressions/commands.json,0,json,[25].rc,1
+u-packet-lifetimes-20261010/abi-regressions/extension-link.log,1,observation,text,component unit ABI mismatch: shared
+u-packet-lifetimes-20261010/abi-regressions/ir.log,202,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !13, splitDebugInlining: false, nameTableKind: None)"
+u-packet-lifetimes-20261010/abi-regressions/ir.log,223,observation,text,"!23 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+u-packet-lifetimes-20261010/abi-regressions/ir.log,234,observation,text,"!34 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !28, file: !6, line: 4, baseType: !5, size: 64, offset: 320)"
+u-packet-lifetimes-20261010/abi-regressions/ir.log,290,observation,text,"!90 = distinct !DISubprogram(name: ""seven_pointer_result"", scope: !6, file: !6, line: 123, type: !91, scopeLine: 124, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !93)"
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,rows,1
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,columns.length,3
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,columns[0],caller
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,columns[1],callee
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,columns[2],kind
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,malformed_rows,0
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,header_recognized,true
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,schema_known,true
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,schema_source,named header
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,counts.kind.compiled_direct,1
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,outcomes.length,0
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,small_rows.length,1
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,small_rows[0].length,3
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,small_rows[0][0],root
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,small_rows[0][1],shared
+u-packet-lifetimes-20261010/abi-regressions/linked-good.tsv,0,json,small_rows[0][2],compiled_direct
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,1,observation,text,"error: <unknown>:0:0: in function six_forwarded_unused i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,3,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:9:10: in function six_forwarded_unused i64 (ptr, ptr, ptr, ptr, ptr, i64): 0x6332359282d0: i64 = GlobalAddress<ptr @six_with_unused> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:9:10 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,5,observation,text,"error: <unknown>:0:0: in function six_with_unused i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,7,observation,text,"error: <unknown>:0:0: in function six_with_reads i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,9,observation,text,"error: <unknown>:0:0: in function six_with_chain i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,11,observation,text,"error: <unknown>:0:0: in function five_addresses i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,13,observation,text,"error: <unknown>:0:0: in function six_pointer_offsets i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,15,observation,text,"error: <unknown>:0:0: in function nine i64 (i64, i32, i64, i32, ptr, i8, i16, ptr, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,17,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:211:21: in function __v_scalar_driver i32 (ptr): 0x633235959920: i64 = GlobalAddress<ptr @six_pointer_offsets> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:211:21 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,19,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:214:21: in function __v_scalar_driver i32 (ptr): 0x633235959ae0: i64 = GlobalAddress<ptr @six_pointer_offsets> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:214:21 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,21,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:224:21: in function __v_scalar_driver i32 (ptr): 0x633235927f50: i64 = GlobalAddress<ptr @six_with_chain> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:224:21 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,23,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:227:21: in function __v_scalar_driver i32 (ptr): 0x633235928c70: i64 = GlobalAddress<ptr @six_with_chain> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:227:21 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,25,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:229:20: in function __v_scalar_driver i32 (ptr): 0x633235959450: i64 = GlobalAddress<ptr @six_forwarded_unused> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:229:20 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,27,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:235:21: in function __v_scalar_driver i32 (ptr): 0x633235959ae0: i64 = GlobalAddress<ptr @six_with_reads> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:235:21 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,29,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:238:21: in function __v_scalar_driver i32 (ptr): 0x633235927e00: i64 = GlobalAddress<ptr @six_with_reads> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:238:21 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,31,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:243:19: in function __v_scalar_driver i32 (ptr): 0x633235959bc0: i64 = GlobalAddress<ptr @six_with_unused> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:243:19 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,33,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:249:19: in function __v_scalar_driver i32 (ptr): 0x6332359288f0: i64 = GlobalAddress<ptr @five_addresses> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:249:19 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions/pointer-baseline.log,35,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:254:17: in function __v_scalar_driver i32 (ptr): 0x633235959610: i64 = GlobalAddress<ptr @nine> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:254:17 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions/pointer-ir.log,738,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !25, splitDebugInlining: false, nameTableKind: None)"
+u-packet-lifetimes-20261010/abi-regressions/pointer-ir.log,774,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+u-packet-lifetimes-20261010/abi-regressions/pointer-ir.log,802,observation,text,"!66 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !60, file: !6, line: 142, baseType: !5, size: 64, offset: 320)"
+u-packet-lifetimes-20261010/abi-regressions/pointer-twice-ir.log,738,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !25, splitDebugInlining: false, nameTableKind: None)"
+u-packet-lifetimes-20261010/abi-regressions/pointer-twice-ir.log,774,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+u-packet-lifetimes-20261010/abi-regressions/pointer-twice-ir.log,802,observation,text,"!66 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !60, file: !6, line: 142, baseType: !5, size: 64, offset: 320)"
+u-packet-lifetimes-20261010/abi-regressions/summary.json,0,json,mixed_width_tail,true
+u-packet-lifetimes-20261010/abi-regressions/summary.json,0,json,nullable_packet_guard,true
+u-packet-lifetimes-20261010/abi-regressions/summary.json,0,json,late_pointers_retained_in_registers,true
+u-packet-lifetimes-20261010/abi-regressions/summary.json,0,json,idempotent,true
+u-packet-lifetimes-20261010/abi-regressions/summary.json,0,json,unsupported_shapes_unchanged,true
+u-packet-lifetimes-20261010/abi-regressions/summary.json,0,json,native_unchanged,true
+u-packet-lifetimes-20261010/abi-regressions/summary.json,0,json,declaration_debug_scope,true
+u-packet-lifetimes-20261010/abi-regressions/summary.json,0,json,typed_linker_refuses_tail_width_and_extension_mismatches,true
+u-packet-lifetimes-20261010/abi-regressions/summary.json,0,json,stock_admission_claim,false
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,rows,2
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,columns.length,2
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,columns[0],function
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,columns[1],unit
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,malformed_rows,0
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,header_recognized,true
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,schema_known,true
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,schema_source,named header
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,outcomes.length,0
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,small_rows.length,2
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,small_rows[0].length,2
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,small_rows[0][0],root
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,small_rows[0][1],caller.bc
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,small_rows[1].length,2
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,small_rows[1][0],shared
+u-packet-lifetimes-20261010/abi-regressions/units.tsv,0,json,small_rows[1][1],extension.bc
+u-packet-lifetimes-20261010/abi-regressions/width-link.log,1,observation,text,component unit ABI mismatch: shared
+u-packet-lifetimes-20261010/abi-regressions-final/baseline.log,1,observation,text,"error: <unknown>:0:0: in function seven i64 (i64, i32, i64, i32, i8, i16, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions-final/baseline.log,3,observation,text,"error: <unknown>:0:0: in function seven_pointer_result ptr (i64, i32, i64, i32, i8, i16, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions-final/baseline.log,5,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:132:22: in function __v_scalar_driver i32 (ptr): 0x5795a66ecd00: i64 = GlobalAddress<ptr @seven_pointer_result> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:132:22 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions-final/baseline.log,7,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:137:15: in function __v_scalar_driver i32 (ptr): 0x5795a66ed710: i64 = GlobalAddress<ptr @seven> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:137:15 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,.length,29
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[0].label,source
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[0].argv.length,10
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[0].argv[0],clang-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[0].argv[1],-target
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[0].argv[2],bpf
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[0].argv[3],-O2
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[0].argv[4],-g
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[0].argv[5],-emit-llvm
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[0].argv[6],-c
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[0].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_packets.c
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[0].argv[8],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[0].argv[9],results/u-packet-lifetimes-20261010/abi-regressions-final/source.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[0].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[1].label,baseline
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[1].argv.length,7
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[1].argv[0],llc-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[1].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[1].argv[2],-mcpu=v3
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[1].argv[3],-filetype=obj
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[1].argv[4],results/u-packet-lifetimes-20261010/abi-regressions-final/source.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[1].argv[5],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[1].argv[6],results/u-packet-lifetimes-20261010/abi-regressions-final/baseline.o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[1].rc,1
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[2].label,lower
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[2].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[2].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[2].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[2].argv[3],results/u-packet-lifetimes-20261010/abi-regressions-final/source.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[2].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[2].argv[5],results/u-packet-lifetimes-20261010/abi-regressions-final/fixed.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[2].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[3].label,repeat
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[3].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[3].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[3].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[3].argv[3],results/u-packet-lifetimes-20261010/abi-regressions-final/fixed.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[3].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[3].argv[5],results/u-packet-lifetimes-20261010/abi-regressions-final/twice.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[3].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[4].label,ir
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[4].argv.length,4
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[4].argv[0],llvm-dis-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[4].argv[1],results/u-packet-lifetimes-20261010/abi-regressions-final/fixed.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[4].argv[2],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[4].argv[3],-
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[4].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[5].label,bpf-codegen
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[5].argv.length,7
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[5].argv[0],llc-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[5].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[5].argv[2],-mcpu=v3
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[5].argv[3],-filetype=obj
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[5].argv[4],results/u-packet-lifetimes-20261010/abi-regressions-final/fixed.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[5].argv[5],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[5].argv[6],results/u-packet-lifetimes-20261010/abi-regressions-final/fixed.o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[5].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[6].label,lifetimes-source
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[6].argv.length,10
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[6].argv[0],clang-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[6].argv[1],-target
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[6].argv[2],bpf
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[6].argv[3],-O2
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[6].argv[4],-g
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[6].argv[5],-emit-llvm
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[6].argv[6],-c
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[6].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_packet_lifetimes.c
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[6].argv[8],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[6].argv[9],results/u-packet-lifetimes-20261010/abi-regressions-final/lifetimes.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[6].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[7].label,lifetimes-lower
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[7].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[7].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[7].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[7].argv[3],results/u-packet-lifetimes-20261010/abi-regressions-final/lifetimes.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[7].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[7].argv[5],results/u-packet-lifetimes-20261010/abi-regressions-final/lifetimes-fixed.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[7].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[8].label,lifetimes-codegen
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[8].argv.length,7
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[8].argv[0],llc-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[8].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[8].argv[2],-mcpu=v3
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[8].argv[3],-filetype=obj
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[8].argv[4],results/u-packet-lifetimes-20261010/abi-regressions-final/lifetimes-fixed.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[8].argv[5],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[8].argv[6],results/u-packet-lifetimes-20261010/abi-regressions-final/lifetimes.o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[8].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[9].label,unsupported-before
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[9].argv.length,5
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[9].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[9].argv[1],-passes=verify
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[9].argv[2],results/u-packet-lifetimes-20261010/abi-regressions-final/unsupported.ll
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[9].argv[3],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[9].argv[4],results/u-packet-lifetimes-20261010/abi-regressions-final/unsupported-before.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[9].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[10].label,unsupported-after
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[10].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[10].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[10].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[10].argv[3],results/u-packet-lifetimes-20261010/abi-regressions-final/unsupported.ll
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[10].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[10].argv[5],results/u-packet-lifetimes-20261010/abi-regressions-final/unsupported-after.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[10].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[11].label,pointer-source
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[11].argv.length,10
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[11].argv[0],clang-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[11].argv[1],-target
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[11].argv[2],bpf
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[11].argv[3],-O2
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[11].argv[4],-g
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[11].argv[5],-emit-llvm
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[11].argv[6],-c
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[11].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[11].argv[8],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[11].argv[9],results/u-packet-lifetimes-20261010/abi-regressions-final/pointers.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[11].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[12].label,pointer-baseline
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[12].argv.length,7
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[12].argv[0],llc-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[12].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[12].argv[2],-mcpu=v3
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[12].argv[3],-filetype=obj
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[12].argv[4],results/u-packet-lifetimes-20261010/abi-regressions-final/pointers.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[12].argv[5],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[12].argv[6],results/u-packet-lifetimes-20261010/abi-regressions-final/pointers-baseline.o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[12].rc,1
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[13].label,pointer-lower
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[13].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[13].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[13].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[13].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[13].argv[3],results/u-packet-lifetimes-20261010/abi-regressions-final/pointers.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[13].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[13].argv[5],results/u-packet-lifetimes-20261010/abi-regressions-final/pointers-fixed.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[13].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[14].label,pointer-ir
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[14].argv.length,4
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[14].argv[0],llvm-dis-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[14].argv[1],results/u-packet-lifetimes-20261010/abi-regressions-final/pointers-fixed.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[14].argv[2],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[14].argv[3],-
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[14].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[15].label,pointer-repeat
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[15].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[15].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[15].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[15].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[15].argv[3],results/u-packet-lifetimes-20261010/abi-regressions-final/pointers-fixed.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[15].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[15].argv[5],results/u-packet-lifetimes-20261010/abi-regressions-final/pointers-twice.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[15].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[16].label,pointer-twice-ir
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[16].argv.length,4
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[16].argv[0],llvm-dis-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[16].argv[1],results/u-packet-lifetimes-20261010/abi-regressions-final/pointers-twice.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[16].argv[2],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[16].argv[3],-
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[16].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[17].label,pointer-codegen
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[17].argv.length,7
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[17].argv[0],llc-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[17].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[17].argv[2],-mcpu=v3
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[17].argv[3],-filetype=obj
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[17].argv[4],results/u-packet-lifetimes-20261010/abi-regressions-final/pointers-fixed.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[17].argv[5],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[17].argv[6],results/u-packet-lifetimes-20261010/abi-regressions-final/pointers.o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[17].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[18].label,native
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[18].argv.length,8
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[18].argv[0],clang-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[18].argv[1],-O2
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[18].argv[2],-g
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[18].argv[3],-emit-llvm
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[18].argv[4],-c
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[18].argv[5],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_packets.c
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[18].argv[6],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[18].argv[7],results/u-packet-lifetimes-20261010/abi-regressions-final/native.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[18].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[19].label,native-before
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[19].argv.length,5
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[19].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[19].argv[1],-passes=verify
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[19].argv[2],results/u-packet-lifetimes-20261010/abi-regressions-final/native.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[19].argv[3],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[19].argv[4],results/u-packet-lifetimes-20261010/abi-regressions-final/native-before.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[19].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[20].label,native-after
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[20].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[20].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[20].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[20].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[20].argv[3],results/u-packet-lifetimes-20261010/abi-regressions-final/native.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[20].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[20].argv[5],results/u-packet-lifetimes-20261010/abi-regressions-final/native-after.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[20].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[21].label,declaration
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[21].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[21].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[21].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[21].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[21].argv[3],results/u-packet-lifetimes-20261010/abi-regressions-final/declaration.ll
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[21].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[21].argv[5],results/u-packet-lifetimes-20261010/abi-regressions-final/declaration.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[21].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[22].label,caller-packet
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[22].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[22].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[22].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[22].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[22].argv[3],results/u-packet-lifetimes-20261010/abi-regressions-final/caller.ll
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[22].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[22].argv[5],results/u-packet-lifetimes-20261010/abi-regressions-final/caller.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[22].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[23].label,good-packet
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[23].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[23].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[23].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[23].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[23].argv[3],results/u-packet-lifetimes-20261010/abi-regressions-final/good.ll
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[23].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[23].argv[5],results/u-packet-lifetimes-20261010/abi-regressions-final/good.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[23].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[24].label,good-link
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[24].argv.length,9
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[24].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/linker
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[24].argv[1],--members
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[24].argv[2],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions-final/members
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[24].argv[3],--units
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[24].argv[4],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions-final/units.tsv
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[24].argv[5],--out
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[24].argv[6],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions-final/linked-good.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[24].argv[7],--graph
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[24].argv[8],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[24].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[25].label,width-packet
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[25].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[25].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[25].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[25].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[25].argv[3],results/u-packet-lifetimes-20261010/abi-regressions-final/width.ll
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[25].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[25].argv[5],results/u-packet-lifetimes-20261010/abi-regressions-final/width.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[25].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[26].label,width-link
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[26].argv.length,9
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[26].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/linker
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[26].argv[1],--members
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[26].argv[2],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions-final/members
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[26].argv[3],--units
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[26].argv[4],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions-final/units.tsv
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[26].argv[5],--out
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[26].argv[6],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions-final/linked-width.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[26].argv[7],--graph
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[26].argv[8],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions-final/linked-width.tsv
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[26].rc,1
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[27].label,extension-packet
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[27].argv.length,6
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[27].argv[0],opt-18
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[27].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[27].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[27].argv[3],results/u-packet-lifetimes-20261010/abi-regressions-final/extension.ll
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[27].argv[4],-o
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[27].argv[5],results/u-packet-lifetimes-20261010/abi-regressions-final/extension.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[27].rc,0
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[28].label,extension-link
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[28].argv.length,9
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[28].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/linker
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[28].argv[1],--members
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[28].argv[2],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions-final/members
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[28].argv[3],--units
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[28].argv[4],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions-final/units.tsv
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[28].argv[5],--out
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[28].argv[6],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions-final/linked-extension.bc
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[28].argv[7],--graph
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[28].argv[8],/workspaces/repository/results/u-packet-lifetimes-20261010/abi-regressions-final/linked-extension.tsv
+u-packet-lifetimes-20261010/abi-regressions-final/commands.json,0,json,[28].rc,1
+u-packet-lifetimes-20261010/abi-regressions-final/extension-link.log,1,observation,text,component unit ABI mismatch: shared
+u-packet-lifetimes-20261010/abi-regressions-final/ir.log,202,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !13, splitDebugInlining: false, nameTableKind: None)"
+u-packet-lifetimes-20261010/abi-regressions-final/ir.log,223,observation,text,"!23 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+u-packet-lifetimes-20261010/abi-regressions-final/ir.log,234,observation,text,"!34 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !28, file: !6, line: 4, baseType: !5, size: 64, offset: 320)"
+u-packet-lifetimes-20261010/abi-regressions-final/ir.log,290,observation,text,"!90 = distinct !DISubprogram(name: ""seven_pointer_result"", scope: !6, file: !6, line: 123, type: !91, scopeLine: 124, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !93)"
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,rows,1
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,columns.length,3
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,columns[0],caller
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,columns[1],callee
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,columns[2],kind
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,malformed_rows,0
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,header_recognized,true
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,schema_known,true
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,schema_source,named header
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,counts.kind.compiled_direct,1
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,outcomes.length,0
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,small_rows.length,1
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,small_rows[0].length,3
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,small_rows[0][0],root
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,small_rows[0][1],shared
+u-packet-lifetimes-20261010/abi-regressions-final/linked-good.tsv,0,json,small_rows[0][2],compiled_direct
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,1,observation,text,"error: <unknown>:0:0: in function six_forwarded_unused i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,3,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:9:10: in function six_forwarded_unused i64 (ptr, ptr, ptr, ptr, ptr, i64): 0x583d6c32aab0: i64 = GlobalAddress<ptr @six_with_unused> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:9:10 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,5,observation,text,"error: <unknown>:0:0: in function six_with_unused i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,7,observation,text,"error: <unknown>:0:0: in function six_with_reads i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,9,observation,text,"error: <unknown>:0:0: in function six_with_chain i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,11,observation,text,"error: <unknown>:0:0: in function five_addresses i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,13,observation,text,"error: <unknown>:0:0: in function six_pointer_offsets i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,15,observation,text,"error: <unknown>:0:0: in function nine i64 (i64, i32, i64, i32, ptr, i8, i16, ptr, i64): stack arguments are not supported"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,17,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:211:21: in function __v_scalar_driver i32 (ptr): 0x583d6c35c2f0: i64 = GlobalAddress<ptr @six_pointer_offsets> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:211:21 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,19,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:214:21: in function __v_scalar_driver i32 (ptr): 0x583d6c35c4b0: i64 = GlobalAddress<ptr @six_pointer_offsets> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:214:21 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,21,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:224:21: in function __v_scalar_driver i32 (ptr): 0x583d6c32a730: i64 = GlobalAddress<ptr @six_with_chain> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:224:21 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,23,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:227:21: in function __v_scalar_driver i32 (ptr): 0x583d6c32b450: i64 = GlobalAddress<ptr @six_with_chain> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:227:21 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,25,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:229:20: in function __v_scalar_driver i32 (ptr): 0x583d6c35be20: i64 = GlobalAddress<ptr @six_forwarded_unused> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:229:20 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,27,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:235:21: in function __v_scalar_driver i32 (ptr): 0x583d6c35c4b0: i64 = GlobalAddress<ptr @six_with_reads> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:235:21 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,29,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:238:21: in function __v_scalar_driver i32 (ptr): 0x583d6c32a5e0: i64 = GlobalAddress<ptr @six_with_reads> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:238:21 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,31,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:243:19: in function __v_scalar_driver i32 (ptr): 0x583d6c35c590: i64 = GlobalAddress<ptr @six_with_unused> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:243:19 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,33,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:249:19: in function __v_scalar_driver i32 (ptr): 0x583d6c32b0d0: i64 = GlobalAddress<ptr @five_addresses> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:249:19 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-baseline.log,35,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:254:17: in function __v_scalar_driver i32 (ptr): 0x583d6c35bfe0: i64 = GlobalAddress<ptr @nine> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:254:17 too many arguments"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-ir.log,738,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !25, splitDebugInlining: false, nameTableKind: None)"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-ir.log,774,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-ir.log,802,observation,text,"!66 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !60, file: !6, line: 142, baseType: !5, size: 64, offset: 320)"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-twice-ir.log,738,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !25, splitDebugInlining: false, nameTableKind: None)"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-twice-ir.log,774,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+u-packet-lifetimes-20261010/abi-regressions-final/pointer-twice-ir.log,802,observation,text,"!66 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !60, file: !6, line: 142, baseType: !5, size: 64, offset: 320)"
+u-packet-lifetimes-20261010/abi-regressions-final/summary.json,0,json,mixed_width_tail,true
+u-packet-lifetimes-20261010/abi-regressions-final/summary.json,0,json,nullable_packet_guard,true
+u-packet-lifetimes-20261010/abi-regressions-final/summary.json,0,json,late_pointers_retained_in_registers,true
+u-packet-lifetimes-20261010/abi-regressions-final/summary.json,0,json,idempotent,true
+u-packet-lifetimes-20261010/abi-regressions-final/summary.json,0,json,unsupported_shapes_unchanged,true
+u-packet-lifetimes-20261010/abi-regressions-final/summary.json,0,json,native_unchanged,true
+u-packet-lifetimes-20261010/abi-regressions-final/summary.json,0,json,declaration_debug_scope,true
+u-packet-lifetimes-20261010/abi-regressions-final/summary.json,0,json,typed_linker_refuses_tail_width_and_extension_mismatches,true
+u-packet-lifetimes-20261010/abi-regressions-final/summary.json,0,json,sequential_and_nested_packets_fit_stock_stack,true
+u-packet-lifetimes-20261010/abi-regressions-final/summary.json,0,json,stock_admission_claim,false
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,rows,2
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,columns.length,2
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,columns[0],function
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,columns[1],unit
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,malformed_rows,0
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,header_recognized,true
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,schema_known,true
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,schema_source,named header
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,outcomes.length,0
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,small_rows.length,2
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,small_rows[0].length,2
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,small_rows[0][0],root
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,small_rows[0][1],caller.bc
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,small_rows[1].length,2
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,small_rows[1][0],shared
+u-packet-lifetimes-20261010/abi-regressions-final/units.tsv,0,json,small_rows[1][1],extension.bc
+u-packet-lifetimes-20261010/abi-regressions-final/width-link.log,1,observation,text,component unit ABI mismatch: shared
+u-packet-lifetimes-20261010/baseline-codegen.log,1,repeated_observation,occurrences,13
+u-packet-lifetimes-20261010/baseline-codegen.log,1,repeated_observation,last_source_line,37
+u-packet-lifetimes-20261010/baseline-codegen.log,43,repeated_observation,occurrences,15
+u-packet-lifetimes-20261010/baseline-codegen.log,43,repeated_observation,last_source_line,154
+u-packet-lifetimes-20261010/baseline-codegen.log,76,repeated_observation,occurrences,5
+u-packet-lifetimes-20261010/baseline-codegen.log,76,repeated_observation,last_source_line,100
+u-packet-lifetimes-20261010/baseline-codegen.log,82,repeated_observation,occurrences,2
+u-packet-lifetimes-20261010/baseline-codegen.log,82,repeated_observation,last_source_line,85
+u-packet-lifetimes-20261010/baseline-codegen.log,91,repeated_observation,occurrences,3
+u-packet-lifetimes-20261010/baseline-codegen.log,91,repeated_observation,last_source_line,148
+u-packet-lifetimes-20261010/baseline-codegen.log,142,repeated_observation,occurrences,2
+u-packet-lifetimes-20261010/baseline-codegen.log,142,repeated_observation,last_source_line,145
+u-packet-lifetimes-20261010/baseline-codegen.log,160,repeated_observation,occurrences,9
+u-packet-lifetimes-20261010/baseline-codegen.log,160,repeated_observation,last_source_line,184
+u-packet-lifetimes-20261010/baseline-codegen.log,187,repeated_observation,occurrences,2
+u-packet-lifetimes-20261010/baseline-codegen.log,187,repeated_observation,last_source_line,190
+u-packet-lifetimes-20261010/baseline-codegen.log,1,observation,text,"error: kernel-src/include/linux/find.h:0:0: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,40,observation,text,"error: kernel-src/include/linux/find.h:64:7: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,43,observation,text,"error: kernel-src/arch/x86/include/asm/bitops.h:245:2: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,76,observation,text,"error: kernel-src/fs/proc/stat.c:121:24: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,82,observation,text,"error: kernel-src/fs/proc/stat.c:122:19: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,91,observation,text,"error: kernel-src/include/linux/kernel_stat.h:67:15: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,103,observation,text,"error: kernel-src/fs/proc/stat.c:116:8: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,112,observation,text,"error: kernel-src/fs/proc/stat.c:114:14: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,115,observation,text,"error: kernel-src/fs/proc/stat.c:113:10: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,121,observation,text,"error: kernel-src/fs/proc/stat.c:112:10: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,124,observation,text,"error: kernel-src/fs/proc/stat.c:109:11: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,127,observation,text,"error: kernel-src/fs/proc/stat.c:108:9: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,130,observation,text,"error: kernel-src/fs/proc/stat.c:110:8: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,133,observation,text,"error: kernel-src/fs/proc/stat.c:111:12: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,136,observation,text,"error: kernel-src/fs/proc/stat.c:107:11: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,139,observation,text,"error: kernel-src/fs/proc/stat.c:106:9: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,142,observation,text,"error: kernel-src/fs/proc/stat.c:105:9: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,151,observation,text,"error: kernel-src/fs/proc/stat.c:116:11: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,157,observation,text,"error: kernel-src/arch/x86/include/asm/bitops.h:222:2: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,160,observation,text,"error: kernel-src/fs/proc/stat.c:0:0: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,187,observation,text,"error: kernel-src/fs/proc/stat.c:188:31: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,193,observation,text,"error: kernel-src/fs/seq_file.c:727:9: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-codegen.log,196,observation,text,"error: kernel-src/fs/proc/stat.c:173:2: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,.length,6
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[0].stage,idioms
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[0].argv.length,8
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[0].argv[0],opt-18
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/sections.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[0].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/clamp.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[0].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/fences.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[0].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[0].argv[5],/workspaces/repository/.build/u-effects-replay/show_stat.source.bc
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[0].argv[6],-o
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[0].argv[7],/workspaces/repository/.build/u-effects-replay/idioms.bc
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[0].rc,0
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[1].stage,assembly
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[1].argv.length,7
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[1].argv[0],opt-18
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/kop-bindings.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/assembly.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[1].argv[4],/workspaces/repository/.build/u-effects-replay/idioms.bc
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[1].argv[5],-o
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[1].argv[6],/workspaces/repository/.build/u-effects-replay/assembly.bc
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[1].rc,0
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].stage,optimize
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv.length,18
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[0],opt-18
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/assembly.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/memory.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/bounds.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/cttz.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/returns.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/induction.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/loop-counts.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[8],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/offsets.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[9],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/scaled.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[10],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/rounded.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[11],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/identities.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[12],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/roundtrips.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[13],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/tables.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[14],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[15],/workspaces/repository/.build/u-effects-replay/assembly.bc
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[16],-o
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].argv[17],/workspaces/repository/.build/u-effects-replay/optimize.bc
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[2].rc,0
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[3].stage,types
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[3].argv.length,11
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[3].argv[0],opt-18
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/types.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[3].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/abi.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[3].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/arg-packets.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[3].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/subprograms.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[3].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/fences.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[3].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/wide-integers.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[3].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[3].argv[8],/workspaces/repository/.build/u-effects-replay/optimize.bc
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[3].argv[9],-o
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[3].argv[10],/workspaces/repository/.build/u-effects-replay/types.bc
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[3].rc,0
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[4].stage,assembly-requirements
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[4].argv.length,6
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[4].argv[0],opt-18
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/assembly.so
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[4].argv[2],"-passes=p-x86-require-lowered,verify"
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[4].argv[3],/workspaces/repository/.build/u-effects-replay/types.bc
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[4].argv[4],-o
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[4].argv[5],/workspaces/repository/.build/u-effects-replay/assembly-requirements.bc
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[4].rc,0
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[5].stage,codegen
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[5].argv.length,7
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[5].argv[0],llc-18
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[5].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[5].argv[2],-mcpu=v3
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[5].argv[3],-filetype=obj
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[5].argv[4],/workspaces/repository/.build/u-effects-replay/assembly-requirements.bc
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[5].argv[5],-o
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[5].argv[6],/workspaces/repository/.build/u-effects-replay/baseline.o
+u-packet-lifetimes-20261010/baseline-commands.json,0,json,[5].rc,1
+u-packet-lifetimes-20261010/build-command.txt,1,observation,text,"clang++-18 -O2 $(llvm-config-18 --cxxflags --ldflags --system-libs --libs core passes irreader transformutils) -std=c++17 -I kernel/tools/lib -I kernel/tools/include -shared -fPIC -Wl,-z,defs tools/componentizer/idioms/scalar_arg_packets.cpp -l:libbpf.so.1 -lelf -lz -lzstd -o .build/u-effects-replay/arg-packets.so"
+u-packet-lifetimes-20261010/build-command.txt,1,field,std,c++17
+u-packet-lifetimes-20261010/differential/bpf-kvm.log,10,observation,text,ADMITTED btf=13 functions=3 globals=3 instructions=650
+u-packet-lifetimes-20261010/differential/bpf-kvm.log,10,field,btf,13
+u-packet-lifetimes-20261010/differential/bpf-kvm.log,10,field,functions,3
+u-packet-lifetimes-20261010/differential/bpf-kvm.log,10,field,globals,3
+u-packet-lifetimes-20261010/differential/bpf-kvm.log,10,field,instructions,650
+u-packet-lifetimes-20261010/differential/commands.json,0,json,.length,9
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[0].label,native-source
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[0].argv.length,8
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[0].argv[0],clang-18
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[0].argv[1],-O2
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[0].argv[2],-g
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[0].argv[3],-emit-llvm
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[0].argv[4],-c
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[0].argv[5],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_packet_lifetimes.c
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[0].argv[6],-o
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/u-effects-replay/differential/native.bc
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[0].returncode,0
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[1].label,bpf-source
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[1].argv.length,10
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[1].argv[0],clang-18
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[1].argv[1],-target
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[1].argv[2],bpf
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[1].argv[3],-O2
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[1].argv[4],-g
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[1].argv[5],-emit-llvm
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[1].argv[6],-c
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[1].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_packet_lifetimes.c
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[1].argv[8],-o
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[1].argv[9],/workspaces/repository/.build/u-effects-replay/differential/bpf.bc
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[1].returncode,0
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[2].label,bpf-scalar-packets
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[2].argv.length,7
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[2].argv[0],opt-18
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[2].argv[1],-load-pass-plugin
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[2].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/u-effects-replay/differential/bpf.bc
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[2].argv[5],-o
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/u-effects-replay/differential/packets.bc
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[2].returncode,0
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[3].label,bpf-export-linkage
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[3].argv.length,8
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[3].argv[0],opt-18
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[3].argv[2],-load-pass-plugin
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[3].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/subprograms.so
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/u-effects-replay/differential/packets.bc
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[3].argv[6],-o
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/u-effects-replay/differential/fixed.bc
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[3].returncode,0
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[4].label,bpf-object
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[4].argv.length,7
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[4].argv[0],llc-18
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[4].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[4].argv[2],-mcpu=v3
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[4].argv[3],-filetype=obj
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/u-effects-replay/differential/fixed.bc
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[4].argv[5],-o
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/u-effects-replay/differential/program.o
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[4].returncode,0
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[5].label,native-runner
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[5].argv.length,8
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[5].argv[0],clang-18
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[5].argv[1],-O2
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[5].argv[2],-static
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[5].argv[3],-DNATIVE_ORACLE
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/u-effects-replay/differential/native.bc
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[5].argv[6],-o
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/u-effects-replay/differential/native
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[5].returncode,0
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].label,bpf-runner
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].argv.length,14
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].argv[0],clang-18
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].argv[1],-O2
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].argv[2],-static
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].argv[4],-I
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].argv[6],-I
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].argv[9],-lelf
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].argv[10],-lz
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].argv[11],-lzstd
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].argv[12],-o
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].argv[13],/workspaces/repository/.build/u-effects-replay/differential/bpf
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[6].returncode,0
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].label,native-kvm
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv.length,16
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[2],-cpu
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[3],host
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[4],-smp
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[5],4
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[6],-m
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[7],1024
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[8],-kernel
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[10],-initrd
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/u-effects-replay/differential/native-initramfs.gz
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[12],-append
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[14],-nographic
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].argv[15],-no-reboot
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].returncode,0
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[7].stopped_after_marker,true
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].label,bpf-kvm
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv.length,16
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[1],-enable-kvm
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[2],-cpu
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[3],host
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[4],-smp
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[5],4
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[6],-m
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[7],1024
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[8],-kernel
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[9],/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[10],-initrd
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/u-effects-replay/differential/bpf-initramfs.gz
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[12],-append
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[14],-nographic
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].argv[15],-no-reboot
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].returncode,0
+u-packet-lifetimes-20261010/differential/commands.json,0,json,[8].stopped_after_marker,true
+u-packet-lifetimes-20261010/differential/stock-verifier.log,7063,observation,text,processed 652 insns (limit 1000000) max_states_per_insn 0 total_states 15 peak_states 15 mark_read 0
+u-packet-lifetimes-20261010/differential-final/bpf-kvm.log,11,observation,text,ADMITTED btf=13 functions=3 globals=3 instructions=650
+u-packet-lifetimes-20261010/differential-final/bpf-kvm.log,11,field,btf,13
+u-packet-lifetimes-20261010/differential-final/bpf-kvm.log,11,field,functions,3
+u-packet-lifetimes-20261010/differential-final/bpf-kvm.log,11,field,globals,3
+u-packet-lifetimes-20261010/differential-final/bpf-kvm.log,11,field,instructions,650
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,.length,9
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[0].label,native-source
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[0].argv.length,8
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[0].argv[0],clang-18
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[0].argv[1],-O2
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[0].argv[2],-g
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[0].argv[3],-emit-llvm
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[0].argv[4],-c
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[0].argv[5],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_packet_lifetimes.c
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[0].argv[6],-o
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/u-effects-replay/differential/native.bc
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[0].returncode,0
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[1].label,bpf-source
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[1].argv.length,10
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[1].argv[0],clang-18
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[1].argv[1],-target
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[1].argv[2],bpf
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[1].argv[3],-O2
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[1].argv[4],-g
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[1].argv[5],-emit-llvm
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[1].argv[6],-c
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[1].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_packet_lifetimes.c
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[1].argv[8],-o
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[1].argv[9],/workspaces/repository/.build/u-effects-replay/differential/bpf.bc
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[1].returncode,0
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[2].label,bpf-scalar-packets
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[2].argv.length,7
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[2].argv[0],opt-18
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[2].argv[1],-load-pass-plugin
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[2].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/u-effects-replay/differential/bpf.bc
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[2].argv[5],-o
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/u-effects-replay/differential/packets.bc
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[2].returncode,0
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[3].label,bpf-export-linkage
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[3].argv.length,8
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[3].argv[0],opt-18
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[3].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[3].argv[2],-load-pass-plugin
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[3].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/subprograms.so
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/u-effects-replay/differential/packets.bc
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[3].argv[6],-o
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/u-effects-replay/differential/fixed.bc
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[3].returncode,0
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[4].label,bpf-object
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[4].argv.length,7
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[4].argv[0],llc-18
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[4].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[4].argv[2],-mcpu=v3
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[4].argv[3],-filetype=obj
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/u-effects-replay/differential/fixed.bc
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[4].argv[5],-o
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/u-effects-replay/differential/program.o
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[4].returncode,0
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[5].label,native-runner
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[5].argv.length,8
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[5].argv[0],clang-18
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[5].argv[1],-O2
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[5].argv[2],-static
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[5].argv[3],-DNATIVE_ORACLE
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/u-effects-replay/differential/native.bc
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[5].argv[6],-o
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/u-effects-replay/differential/native
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[5].returncode,0
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].label,bpf-runner
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].argv.length,14
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].argv[0],clang-18
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].argv[1],-O2
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].argv[2],-static
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].argv[4],-I
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].argv[6],-I
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].argv[9],-lelf
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].argv[10],-lz
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].argv[11],-lzstd
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].argv[12],-o
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].argv[13],/workspaces/repository/.build/u-effects-replay/differential/bpf
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[6].returncode,0
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].label,native-kvm
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv.length,16
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[1],-enable-kvm
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[2],-cpu
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[3],host
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[4],-smp
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[5],4
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[6],-m
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[7],1024
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[8],-kernel
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[10],-initrd
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/u-effects-replay/differential/native-initramfs.gz
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[12],-append
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[14],-nographic
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].argv[15],-no-reboot
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].returncode,0
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[7].stopped_after_marker,true
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].label,bpf-kvm
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv.length,16
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[1],-enable-kvm
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[2],-cpu
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[3],host
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[4],-smp
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[5],4
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[6],-m
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[7],1024
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[8],-kernel
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[9],/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[10],-initrd
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/u-effects-replay/differential/bpf-initramfs.gz
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[12],-append
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[14],-nographic
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].argv[15],-no-reboot
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].returncode,0
+u-packet-lifetimes-20261010/differential-final/commands.json,0,json,[8].stopped_after_marker,true
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,entry,packet_nested
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,paired_cases,256
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,differences,0
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,writer_address_input_mask,null
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,scalar_input_limit,null
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,percpu_scalar_storage,false
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,observation_start,null
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,observation_selector,false
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,writer_view,null
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,pinned_guest_cpu,null
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,verifier_entry,__wk_btf_7061636b65745f6e6573746564
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results.length,256
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[0],00594db70f83dfa6
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[1],00fade75dd821330
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[2],010b8dd06372c2b8
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[3],01a383e906a1f9d8
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[4],020a73f7f19f60bf
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[5],02ee515009468b28
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[6],03519b3b095b1616
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[7],0360e5f6af5c554f
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[8],056d22a42378561e
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[9],064e01db1dbee2e2
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[10],07689c1003f435d1
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[11],0786a04405d7df9a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[12],0acee397e440b96a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[13],0baab426454b9566
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[14],0c9f83542f84c11a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[15],0d77a303a36be6f5
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[16],0dd5c27aae51f12a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[17],0eda9a6811cbc534
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[18],11a52f9f4f9882a3
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[19],120a9d0b762071db
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[20],15562e24016f90b0
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[21],1578e5ff3c71f0aa
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[22],1604073c10bd5cf8
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[23],191b16e9bd86422a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[24],19827a34096524be
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[25],1a612505f21645a4
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[26],1ae01bb90b506982
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[27],1bcf2da4346bfe48
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[28],1e8e1bfcdc824bfc
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[29],1fa40cac1ea905ee
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[30],20532878020f0b9c
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[31],2093ea9b3537b565
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[32],2284a2840e14ee38
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[33],233e1d14f5a8bb78
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[34],24eb7f922237214f
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[35],264a0d7c09a6dbb6
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[36],264fee800b50a6b6
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[37],26db79d43f40c9a0
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[38],26e769cae9fbe932
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[39],298da4f001d2716e
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[40],29992da73c2ac208
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[41],2d31917ee8357f0c
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[42],2d6611a39095c20c
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[43],2f626ffc04f1ec0c
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[44],2fbec2e8040164b8
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[45],308b7f5019dd53cc
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[46],31baf3434a73f7c3
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[47],3460e8241010a98a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[48],34977f0f3096374f
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[49],35009c87b21c85dd
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[50],364da296ee54ebc8
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[51],3756e8a4122d8d70
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[52],3adce38f96563723
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[53],3bbc6a6c21ca6000
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[54],3d43fe9c57feff90
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[55],3d71b7360fccad99
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[56],3e17ba0739b12658
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[57],3e34ba18b84a8b5d
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[58],3e65ef6c7a9d6eda
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[59],40898ad01b00e034
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[60],411f40f44528f42b
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[61],466dff69f9480e40
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[62],46dfd7d8767bbf88
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[63],47dd161817b453c4
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[64],4b9c1aa2cd9ffe48
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[65],4c8a51065cceb708
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[66],4d4403cbf373d04e
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[67],4de4bd001e3823a4
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[68],506cb60a2a2f08e5
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[69],512e3c38cf52d30a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[70],516912581ca51c1e
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[71],5229700c37e19670
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[72],527cefbea4839de5
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[73],549924d600562d28
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[74],570696f071eb44d8
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[75],5749a1609f3afa92
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[76],590856ab7a6dfe88
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[77],59621463eae07a1a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[78],5a51146e26c79669
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[79],5b557c2c141445bc
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[80],5be95aaf549d989a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[81],5bfa83b02cebc451
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[82],5c2b55f70dddd889
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[83],5ebb142410e685f2
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[84],5f311e160e3d71ea
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[85],61a254340fa8cb18
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[86],61c4fb6c03d03d78
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[87],61dd63cd014d6618
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[88],64337d1dd6169ae1
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[89],659d3148083d774c
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[90],672f632c4c751c38
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[91],677fecfc316022ba
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[92],68c20149f6c6f0ea
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[93],6a0701b8076aa1a8
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[94],6a429a6ec7e3952b
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[95],6ad2dfc8dea5c188
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[96],6bb2a04123a7b18c
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[97],6bcddd7407f96d4b
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[98],6be4b5bdf8081d32
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[99],6c1ba79004749648
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[100],6c3face11254a729
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[101],6e3dd2fce298999c
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[102],6e638c6c542dd9c3
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[103],6ead196012e955e2
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[104],734043f07be9e445
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[105],73d76e4a8ad62f08
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[106],7484914813985fd4
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[107],74b1f288ffdefa88
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[108],756472bc109f95b2
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[109],7594791b4ff2f143
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[110],78c2e0245639d88a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[111],7c32e7c6600f52cf
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[112],7c6650ae68c12a70
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[113],7d9412143f5d1738
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[114],7d9e62aed28aa0d8
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[115],7e2bad7e93b1957c
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[116],7eeef00807c973b0
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[117],7fa7cc8d3a55f270
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[118],800b26401b69d966
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[119],8091f1a0d3f6b88a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[120],8170cb7e32c27933
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[121],81acba2c50a8b0cb
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[122],833cb48001844216
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[123],83910f7909cf8466
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[124],83be45d2a97b4dab
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[125],83d60fc43d610b9a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[126],8635aa00ca9a8bcd
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[127],88b6c1595ec46365
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[128],88bdd2a0c3c1dda9
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[129],8a6944b75e0d4043
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[130],8bde6d76fce986e3
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[131],8c4da71fd6719426
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[132],8c5c0c6701e4e14e
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[133],8d5a84cbb471f5fb
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[134],903bf8d7dfcdca28
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[135],90fa6f1d71185940
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[136],9102751f863e36ec
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[137],91939a2414b41a7b
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[138],934f63ec60a3d288
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[139],948ba4d473aaf2fe
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[140],954830c814ed90ea
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[141],956d41e63d66d212
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[142],965f44400f585bcc
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[143],96c66024124780f2
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[144],9756dbff78a8f779
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[145],988c5118026ea1f6
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[146],98d692ec061a798c
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[147],993a612c148302bc
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[148],9a13083103601e44
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[149],9a3b60710c9aa43a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[150],9a5f588febef8732
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[151],9bd368e06ef03008
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[152],9c1992cd577ac8e5
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[153],9c1f76201a2412be
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[154],9c9c7e05e0cd1e44
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[155],9c9d6a8de0162482
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[156],9d565e6c150ddc08
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[157],9dd0922871a476ee
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[158],9f76739498750588
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[159],9fd08a2c0c84eac4
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[160],a09d355422342c98
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[161],a33b77d436447f98
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[162],a47e31904256a248
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[163],a4d6f83085792480
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[164],a58e2c342c27952a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[165],a5ecde5402cb85a0
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[166],a75acc9909d1f878
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[167],a78f91ca493124a8
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[168],a828b1c7dc08d865
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[169],a9ab6b6c24673c78
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[170],ad0e26f03d9b1a8e
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[171],adc0015c3ab77d4c
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[172],af0767acb37bf1aa
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[173],af2977500fb47532
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[174],af82d3e713c9917c
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[175],b00a0c96721f39b3
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[176],b089682c18f8c3e9
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[177],b2016c541f4424d4
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[178],b43572c028217ab3
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[179],b5031ca49f9723e6
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[180],b541d02449fd8caa
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[181],b637a21c1bd7f838
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[182],b64395e164b72f19
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[183],b6683ea702c89be6
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[184],b6975207b3242d92
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[185],b82db17f7f7c4ace
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[186],bb2b77b9063fdd63
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[187],bbeb25b938135eb2
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[188],be0f73a15cc4d566
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[189],bfb97ae40987bb5c
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[190],c0f9e9d4008f281a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[191],c3b608f411d70aab
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[192],c4005736a4ddad08
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[193],c433b3fd0900df12
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[194],c539100a3490fbb0
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[195],c5395cac0ebd43ee
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[196],c5f9b6a0974999e6
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[197],c61913f95ece42cf
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[198],c88faacef3d11866
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[199],cad5029dd28d9dd6
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[200],ce77743c10af6cf8
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[201],cff4874a61ca6d6e
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[202],d05d31f6e2beab61
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[203],d1dc2eb884c4a4ba
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[204],d21aaafa92403ce7
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[205],d24734e27a33cdc5
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[206],d255800003c95770
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[207],d315f1b6e5ec6df9
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[208],d341df5015ed8f8c
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[209],d5c4f65a2788815b
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[210],d605cec60afcd262
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[211],d621ea5469b26069
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[212],d67dc5c001b5f7ee
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[213],d73b1517cafc2cf6
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[214],d9716f230798f7ec
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[215],dabc090c0ea9e0ea
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[216],db5494bc13816fcc
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[217],dc395cdbf832e94e
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[218],dcef37280de549ee
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[219],dd3087abf9cec8b0
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[220],de4d04480cef18ea
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[221],dfbf72641c2bb86a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[222],dfd27f6801e5cc6a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[223],e101ef841d735638
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[224],e184402a98f048ce
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[225],e24f5a9c186ac5c8
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[226],e2e5fb40119066ba
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[227],e30371e8398475b8
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[228],e32866ec07fc8a6e
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[229],e35cd754e50cfc32
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[230],e432f9ae096b7533
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[231],e5400e0433d2cf8e
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[232],e878f2f8794b0a75
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[233],e8ff1a6811eb6090
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[234],e9a0d4816562e409
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[235],ec00a160e5ecede2
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[236],ec196b671cee9eda
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[237],ec7082381c2305a8
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[238],ec72c5e665bbf7cf
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[239],ed82609d981167aa
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[240],edb191d56bbc36fc
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[241],edd28555437fa756
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[242],edeab1f805d3e65c
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[243],f0ab53daf64f8d2a
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[244],f0b8f5f0925efa7e
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[245],f400671e1698b967
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[246],f406c308e20b4b88
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[247],f43e3d381664754d
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[248],f66786b6fe69c9b2
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[249],f7f8c7754b0acaf0
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[250],f92e338406caaace
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[251],fa06f064677de2cc
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[252],fb6d2c040e074eb0
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[253],fb93618adf785388
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[254],fd9ad2a245e61d3f
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,distinct_results[255],fe58a0a22530c8e9
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,first_argument_range.length,2
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,first_argument_range[0],1
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,first_argument_range[1],256
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,vcpus,4
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,input_seed_stride,257
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,native_source,/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_packet_lifetimes.c
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,native_control_bitcode,null
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,native_scalar_global_inputs.length,0
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,bpf_unit,null
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,bpf_control_bitcode,null
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,image_sha256,75fbd5d403be282215979348837e673c047eae4cf8a7dd75704af9770156ae5d
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-packet-lifetimes-20261010/differential-final/comparison.json,0,json,plugin_sha256,53310d1fb1397f509298e5e7987e226143ae106abfb0f9eb6e7dc7de512a918b
+u-packet-lifetimes-20261010/differential-final/stock-verifier.log,7063,observation,text,processed 652 insns (limit 1000000) max_states_per_insn 0 total_states 15 peak_states 15 mark_read 0
+u-packet-lifetimes-20261010/differential-final-run.log,1,observation,text,"{""entry"": ""packet_nested"", ""paired_cases"": 256, ""differences"": 0, ""distinct_results"": 256}"
+u-packet-lifetimes-20261010/differential-run.log,9,observation,text,RuntimeError: bpf KVM did not complete; see raw serial
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,.length,2
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[0].length,11
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[0][0],opt-18
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[0][1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/types.so
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[0][2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/abi.so
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[0][3],-load-pass-plugin=/workspaces/repository/.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[0][4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/subprograms.so
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[0][5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/fences.so
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[0][6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/wide-integers.so
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[0][7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[0][8],/workspaces/repository/.build/u-effects-replay/optimize.bc
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[0][9],-o
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[0][10],/workspaces/repository/.build/u-effects-replay/fixed.types.bc
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[1].length,7
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[1][0],llc-18
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[1][1],-mtriple=bpf
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[1][2],-mcpu=v3
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[1][3],-filetype=obj
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[1][4],/workspaces/repository/.build/u-effects-replay/fixed.types.bc
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[1][5],-o
+u-packet-lifetimes-20261010/fixed-commands.json,0,json,[1][6],/workspaces/repository/.build/u-effects-replay/fixed.o
+u-packet-lifetimes-20261010/fixed-types.log,5,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":29,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":8,""import_prototypes"":7,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":31,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,1,repeated_observation,occurrences,13
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,1,repeated_observation,last_source_line,37
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,43,repeated_observation,occurrences,15
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,43,repeated_observation,last_source_line,154
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,76,repeated_observation,occurrences,5
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,76,repeated_observation,last_source_line,100
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,82,repeated_observation,occurrences,2
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,82,repeated_observation,last_source_line,85
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,91,repeated_observation,occurrences,3
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,91,repeated_observation,last_source_line,148
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,142,repeated_observation,occurrences,2
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,142,repeated_observation,last_source_line,145
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,160,repeated_observation,occurrences,9
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,160,repeated_observation,last_source_line,184
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,187,repeated_observation,occurrences,2
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,187,repeated_observation,last_source_line,190
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,1,observation,text,"error: kernel-src/include/linux/find.h:0:0: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,40,observation,text,"error: kernel-src/include/linux/find.h:64:7: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,43,observation,text,"error: kernel-src/arch/x86/include/asm/bitops.h:245:2: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,76,observation,text,"error: kernel-src/fs/proc/stat.c:121:24: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,82,observation,text,"error: kernel-src/fs/proc/stat.c:122:19: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,91,observation,text,"error: kernel-src/include/linux/kernel_stat.h:67:15: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,103,observation,text,"error: kernel-src/fs/proc/stat.c:116:8: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,112,observation,text,"error: kernel-src/fs/proc/stat.c:114:14: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,115,observation,text,"error: kernel-src/fs/proc/stat.c:113:10: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,121,observation,text,"error: kernel-src/fs/proc/stat.c:112:10: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,124,observation,text,"error: kernel-src/fs/proc/stat.c:109:11: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,127,observation,text,"error: kernel-src/fs/proc/stat.c:108:9: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,130,observation,text,"error: kernel-src/fs/proc/stat.c:110:8: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,133,observation,text,"error: kernel-src/fs/proc/stat.c:111:12: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,136,observation,text,"error: kernel-src/fs/proc/stat.c:107:11: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,139,observation,text,"error: kernel-src/fs/proc/stat.c:106:9: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,142,observation,text,"error: kernel-src/fs/proc/stat.c:105:9: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,151,observation,text,"error: kernel-src/fs/proc/stat.c:116:11: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,157,observation,text,"error: kernel-src/arch/x86/include/asm/bitops.h:222:2: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,160,observation,text,"error: kernel-src/fs/proc/stat.c:0:0: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,187,observation,text,"error: kernel-src/fs/proc/stat.c:188:31: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,193,observation,text,"error: kernel-src/fs/seq_file.c:727:9: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/baseline-codegen.log,196,observation,text,"error: kernel-src/fs/proc/stat.c:173:2: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,.length,9
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[0].label,idioms
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[0].argv.length,8
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[0].argv[0],opt-18
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[0].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/sections.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[0].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/clamp.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[0].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/fences.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[0].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[0].argv[5],.build/u-effects-replay/replay-final/source.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[0].argv[6],-o
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[0].argv[7],.build/u-effects-replay/replay-final/idioms.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[0].rc,0
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[1].label,assembly
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[1].argv.length,7
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[1].argv[0],opt-18
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[1].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/kop-bindings.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[1].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/assembly.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[1].argv[4],.build/u-effects-replay/replay-final/idioms.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[1].argv[5],-o
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[1].argv[6],.build/u-effects-replay/replay-final/assembly.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[1].rc,0
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].label,optimize
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv.length,18
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[0],opt-18
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/assembly.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/memory.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/bounds.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/cttz.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/returns.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/induction.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[7],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/loop-counts.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[8],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/offsets.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[9],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/scaled.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[10],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/rounded.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[11],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/identities.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[12],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/roundtrips.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[13],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/tables.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[14],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[15],.build/u-effects-replay/replay-final/assembly.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[16],-o
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].argv[17],.build/u-effects-replay/replay-final/optimize.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[2].rc,0
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[3].label,types
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[3].argv.length,11
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[3].argv[0],opt-18
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[3].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/types.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[3].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/abi.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[3].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/arg-packets.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[3].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/subprograms.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[3].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/fences.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[3].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/wide-integers.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[3].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[3].argv[8],.build/u-effects-replay/replay-final/optimize.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[3].argv[9],-o
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[3].argv[10],.build/u-effects-replay/replay-final/types.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[3].rc,0
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[4].label,assembly-requirements
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[4].argv.length,6
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[4].argv[0],opt-18
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[4].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/assembly.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[4].argv[2],"-passes=p-x86-require-lowered,verify"
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[4].argv[3],.build/u-effects-replay/replay-final/types.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[4].argv[4],-o
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[4].argv[5],.build/u-effects-replay/replay-final/assembly-requirements.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[4].rc,0
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[5].label,baseline-codegen
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[5].argv.length,7
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[5].argv[0],llc-18
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[5].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[5].argv[2],-mcpu=v3
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[5].argv[3],-filetype=obj
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[5].argv[4],.build/u-effects-replay/replay-final/assembly-requirements.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[5].argv[5],-o
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[5].argv[6],.build/u-effects-replay/replay-final/baseline.o
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[5].rc,1
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[6].label,fixed-types
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[6].argv.length,11
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[6].argv[0],opt-18
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[6].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/types.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[6].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/abi.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[6].argv[3],-load-pass-plugin=.build/u-effects-replay/arg-packets.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[6].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/subprograms.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[6].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/fences.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[6].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/wide-integers.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[6].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[6].argv[8],.build/u-effects-replay/replay-final/optimize.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[6].argv[9],-o
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[6].argv[10],.build/u-effects-replay/replay-final/fixed.types.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[6].rc,0
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[7].label,fixed-assembly-check
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[7].argv.length,6
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[7].argv[0],opt-18
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[7].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T001808Z/assembly.so
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[7].argv[2],"-passes=p-x86-require-lowered,verify"
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[7].argv[3],.build/u-effects-replay/replay-final/fixed.types.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[7].argv[4],-o
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[7].argv[5],.build/u-effects-replay/replay-final/fixed.checked.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[7].rc,0
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[8].label,fixed-codegen
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[8].argv.length,7
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[8].argv[0],llc-18
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[8].argv[1],-mtriple=bpf
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[8].argv[2],-mcpu=v3
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[8].argv[3],-filetype=obj
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[8].argv[4],.build/u-effects-replay/replay-final/fixed.checked.bc
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[8].argv[5],-o
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[8].argv[6],.build/u-effects-replay/replay-final/fixed.o
+u-packet-lifetimes-20261010/replay-final/commands.json,0,json,[8].rc,0
+u-packet-lifetimes-20261010/replay-final/fixed-types.log,2,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":29,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":8,""import_prototypes"":7,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":31,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,function,show_stat
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,source_hash,aae698f7407382d00c715858d686df7704259476e39ec3d00c98219fed66cd32
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,baseline_rc,1
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,fixed_rc,0
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/kop-bindings.so,430431309743e2e13950d73db47c76e31be52109ca7640e6e87f1b417921a8ae
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/assembly.so,a08a337b888281ecaff27e0fbfaabcc281f5b2cce919e50440cfebce82c8b6ba
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/loop-counts.so,6f386daf1b377bdc4678c6f12dc596dd8e0ab4036bf27a819d909b5943c60de3
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/tables.so,6efdad9e39d0444ffc66c1f600108bcd5962b90258d057e2433ccdbdd3745b6a
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/types.so,b25ce349c602e146789b981fed872f8e89ad4a8fc25b72b5580dede85dd771bd
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/abi.so,26ebdab4e5be1cf8fc6a64405ce902132cc0e3104b4a8e0afae4cf3d8fe6b677
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/arg-packets.so,c9720afbff4cefa91d759f5ec9e54e97b6a65d7d2972d94d420b7a4ef52c6f95
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/subprograms.so,53310d1fb1397f509298e5e7987e226143ae106abfb0f9eb6e7dc7de512a918b
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,frozen_plugins..build/wk-whole-kernel/20261010T001808Z/wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,replacement_sha256,13b76ab28831e3ca5975b2e99a82847c5238fa976effdf9888c7013a34aafb9d
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,wk_admission_delta,null
+u-packet-lifetimes-20261010/replay-final/replay.json,0,json,source_body_execution,false
+u-packet-lifetimes-20261010/replay-final/types.log,2,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":29,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":8,""import_prototypes"":7,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":31,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-packet-lifetimes-20261010/stress-old-codegen.log,1,repeated_observation,occurrences,36
+u-packet-lifetimes-20261010/stress-old-codegen.log,1,repeated_observation,last_source_line,394
+u-packet-lifetimes-20261010/stress-old-codegen.log,4,repeated_observation,occurrences,63
+u-packet-lifetimes-20261010/stress-old-codegen.log,4,repeated_observation,last_source_line,388
+u-packet-lifetimes-20261010/stress-old-codegen.log,16,repeated_observation,occurrences,29
+u-packet-lifetimes-20261010/stress-old-codegen.log,16,repeated_observation,last_source_line,310
+u-packet-lifetimes-20261010/stress-old-codegen.log,163,repeated_observation,occurrences,4
+u-packet-lifetimes-20261010/stress-old-codegen.log,163,repeated_observation,last_source_line,322
+u-packet-lifetimes-20261010/stress-old-codegen.log,1,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_packet_lifetimes.c:0:0: in function __v_scalar_driver i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/stress-old-codegen.log,4,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_packet_lifetimes.c:22:15: in function __v_scalar_driver i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/stress-old-codegen.log,16,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_packet_lifetimes.c:22:12: in function __v_scalar_driver i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/stress-old-codegen.log,163,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_packet_lifetimes.c:22:44: in function __v_scalar_driver i32 (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-lifetimes-20261010/summary.json,0,json,rule,Call-scoped LLVM lifetimes for scalar argument packets
+u-packet-lifetimes-20261010/summary.json,0,json,wk_baseline,wk-20261010T001808Z
+u-packet-lifetimes-20261010/summary.json,0,json,targeted_function,show_stat
+u-packet-lifetimes-20261010/summary.json,0,json,targeted_compile_restored,true
+u-packet-lifetimes-20261010/summary.json,0,json,maximum_stack_offset,384
+u-packet-lifetimes-20261010/summary.json,0,json,packet_sites,33
+u-packet-lifetimes-20261010/summary.json,0,json,source_input_hash,aae698f7407382d00c715858d686df7704259476e39ec3d00c98219fed66cd32
+u-packet-lifetimes-20261010/summary.json,0,json,old_packet_plugin_sha256,c9720afbff4cefa91d759f5ec9e54e97b6a65d7d2972d94d420b7a4ef52c6f95
+u-packet-lifetimes-20261010/summary.json,0,json,new_packet_plugin_sha256,13b76ab28831e3ca5975b2e99a82847c5238fa976effdf9888c7013a34aafb9d
+u-packet-lifetimes-20261010/summary.json,0,json,wk_admission_delta,null
+u-packet-lifetimes-20261010/summary.json,0,json,whole_image_run_launched,false
+u-packet-lifetimes-20261010/summary.json,0,json,stock_rules_or_limits_changed,false
+u-packet-lifetimes-20261010/summary.json,0,json,differential_scope,"Generic mixed-width scalar ABI with 24 sequential calls, conditional reuse and nested calls; not execution of canonical show_stat"
+u-packet-lifetimes-20261010/summary.json,0,json,differential_cases,256
+u-packet-lifetimes-20261010/summary.json,0,json,differences,0
+u-packet-lifetimes-20261010/summary.json,0,json,distinct_results,256
+u-packet-lifetimes-20261010/summary.json,0,json,vcpus,4
+u-packet-lifetimes-20261010/summary.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-packet-lifetimes-20261010/summary.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-packet-lifetimes-20261010/summary.json,0,json,bpf_image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-packet-lifetimes-20261010/summary.json,0,json,bpf_image_sha256,75fbd5d403be282215979348837e673c047eae4cf8a7dd75704af9770156ae5d
+u-packet-lifetimes-20261010/summary.json,0,json,host_suite,Existing scalar ABI tests plus sequential/nested lifetime stress pass
+u-packet-lifetimes-20261010/summary.json,0,json,canonical_assets_copied,false
+u-packet-lifetimes-20261010/types.log,5,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":29,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":8,""import_prototypes"":7,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":31,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"

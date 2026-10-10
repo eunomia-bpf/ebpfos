@@ -1,0 +1,71 @@
+member,line_in_preview,record,key,value
+u-typed-memory-20261010/summary.json,0,json,cases.length,18
+u-typed-memory-20261010/summary.json,0,json,cases[0],CASE file=chain-trusted.o rc=0 errno=0 fields=0
+u-typed-memory-20261010/summary.json,0,json,cases[1],CASE file=chain-untrusted.o rc=0 errno=0 fields=0
+u-typed-memory-20261010/summary.json,0,json,cases[2],CASE file=current-task.o rc=0 errno=0 fields=0
+u-typed-memory-20261010/summary.json,0,json,cases[3],CASE file=global-trusted.o rc=0 errno=0 fields=0
+u-typed-memory-20261010/summary.json,0,json,cases[4],CASE file=global-untrusted.o rc=0 errno=0 fields=0
+u-typed-memory-20261010/summary.json,0,json,cases[5],CASE file=list-write.o rc=-13 errno=13 fields=8
+u-typed-memory-20261010/summary.json,0,json,cases[6],CASE file=percpu-write.o rc=0 errno=0 fields=1
+u-typed-memory-20261010/summary.json,0,json,cases[7],CASE file=percpu-read.o rc=0 errno=0 fields=0
+u-typed-memory-20261010/summary.json,0,json,cases[8],CASE file=list-write-missing.o rc=-13 errno=13 fields=0
+u-typed-memory-20261010/summary.json,0,json,cases[9],CALIBRATION mode=0 admitted=1 errno=0 executed=0
+u-typed-memory-20261010/summary.json,0,json,cases[10],CALIBRATION mode=1 admitted=0 errno=13 executed=0
+u-typed-memory-20261010/summary.json,0,json,cases[11],CALIBRATION mode=2 admitted=0 errno=13 executed=0
+u-typed-memory-20261010/summary.json,0,json,cases[12],CALIBRATION mode=3 admitted=1 errno=0 executed=0
+u-typed-memory-20261010/summary.json,0,json,cases[13],CALIBRATION current_task_slot admitted=0 errno=13 executed=0
+u-typed-memory-20261010/summary.json,0,json,cases[14],CALIBRATION scalar_slot=cpu_number write=0 admitted=1 errno=0 executed=0
+u-typed-memory-20261010/summary.json,0,json,cases[15],CALIBRATION scalar_slot=cpu_number write=1 admitted=0 errno=13 executed=0
+u-typed-memory-20261010/summary.json,0,json,cases[16],CALIBRATION scalar_slot=this_cpu_off write=0 admitted=1 errno=0 executed=0
+u-typed-memory-20261010/summary.json,0,json,cases[17],CALIBRATION scalar_slot=this_cpu_off write=1 admitted=0 errno=13 executed=0
+u-typed-memory-20261010/summary.json,0,json,native_cases,64
+u-typed-memory-20261010/summary.json,0,json,bpf_cases,64
+u-typed-memory-20261010/summary.json,0,json,differential_match,true
+u-typed-memory-20261010/summary.json,0,json,compilation_failures.length,0
+u-typed-memory-20261010/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-typed-memory-20261010/summary.json,0,json,candidate_image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-typed-memory-20261010/summary.json,0,json,candidate_sha256,de7c673a52545e85538a371211f52af56aeb0caea4304638677b10cebee72c30
+u-typed-memory-20261010/summary.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-typed-memory-20261010/summary.json,0,json,vcpus,4
+u-typed-memory-20261010/summary.json,0,json,verifier_rules_changed,false
+u-typed-memory-20261010/summary.json,0,json,limits_changed,false
+u-typed-memory-20261010/summary.json,0,json,scope,"typed-memory candidate, canonical leaf reads executed on private diagnostic kernel objects"
+u-typed-memory-20261010/summary.json,0,json,real_unique_functions,5
+u-typed-memory-20261010/summary.json,0,json,synthetic_pointer_poison_admitted,true
+u-typed-memory-20261010/summary.json,0,json,candidate_safe_for_rollout,false
+u-typed-memory-20261010/summary.json,0,json,wk_gain,0
+u-typed-memory-20261010/summary.json,0,json,wk_gain_scope,No product rule landed; these selected diagnostics are not a whole-image admission delta.
+u-typed-memory-20261010/summary.json,0,json,single_instruction_percpu_emission_tested,false
+u-typed-memory-20261010/summary.json,0,json,percpu_jit_observation,Calls stock this_cpu_ptr helper; its native body reads GS delta then adds the template. No inline GS KOperation is demonstrated.
+u-typed-memory-20261010/summary.json,0,json,invalid_pointer_reads,Not executed; upstream probe-memory exception fixup returns zero. Native source can fault. Valid-object differential domain only.
+u-typed-memory-20261010/summary.json,0,json,object_sha256.chain-trusted.o,d3342a7f3e6dab822df8e13c4ac55e307e2d9ddd7d9d310e2ce7a79bae14cabd
+u-typed-memory-20261010/summary.json,0,json,object_sha256.current-task.o,1ceef8692f333e49799e7dd0a5ceacd5e768891f83385f8b2cea657dc55b5c5d
+u-typed-memory-20261010/summary.json,0,json,object_sha256.percpu-read.o,3d5da90c0b035e68a5a9a5a419b9aa440464077ff2b8f8548f0b9ebfed384629
+u-typed-memory-20261010/summary.json,0,json,object_sha256.global-trusted.o,dfbaf4cabd1092dd469c434e3bbfc73ac10ca643cbce62cd86c468f54cf3e0a5
+u-typed-memory-20261010/summary.json,0,json,object_sha256.percpu-write.o,ba765ec19121982a8db2ce5e1c1e7099d501fce86b8dbf37f9ffb5ba60efae56
+u-typed-memory-20261010/summary.json,0,json,object_sha256.global-untrusted.o,c031ce6e3a35879bfdf6a05ac045c70ccb5bb7fd6b2eb767c33a926d7be90f74
+u-typed-memory-20261010/summary.json,0,json,object_sha256.chain-untrusted.o,a396a3aff555c4ba9566861df19697cfac75802ce46d136fba2d7416086da966
+u-typed-memory-20261010/summary.json,0,json,object_sha256.list-write.o,5c539d9d8b5e7ed8f4bce76de6fb86c126f6aaa49bc70f8df29e2f7564197215
+u-typed-memory-20261010/summary.json,0,json,potential_reach.wk,20261009T212020Z
+u-typed-memory-20261010/summary.json,0,json,potential_reach.denominator,20965
+u-typed-memory-20261010/summary.json,0,json,potential_reach.clusters.length,6
+u-typed-memory-20261010/summary.json,0,json,potential_reach.clusters[0].cause,assembly: typed CPU/context storage binding required
+u-typed-memory-20261010/summary.json,0,json,potential_reach.clusters[0].functions,3609
+u-typed-memory-20261010/summary.json,0,json,potential_reach.clusters[1].cause,pointer_provenance: # invalid mem access 'mem_or_null'
+u-typed-memory-20261010/summary.json,0,json,potential_reach.clusters[1].functions,165
+u-typed-memory-20261010/summary.json,0,json,potential_reach.clusters[2].cause,no_diagnostic_store
+u-typed-memory-20261010/summary.json,0,json,potential_reach.clusters[2].functions,148
+u-typed-memory-20261010/summary.json,0,json,potential_reach.clusters[3].cause,pointer_provenance: # invalid mem access 'scalar'
+u-typed-memory-20261010/summary.json,0,json,potential_reach.clusters[3].functions,109
+u-typed-memory-20261010/summary.json,0,json,potential_reach.clusters[4].cause,linked_assembly-requirements: error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding
+u-typed-memory-20261010/summary.json,0,json,potential_reach.clusters[4].functions,4
+u-typed-memory-20261010/summary.json,0,json,potential_reach.clusters[5].cause,linked_assembly-requirements: error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding
+u-typed-memory-20261010/summary.json,0,json,potential_reach.clusters[5].functions,1
+u-typed-memory-20261010/summary.json,0,json,potential_reach.candidate_functions,4036
+u-typed-memory-20261010/summary.json,0,json,potential_reach.scope,"Disjoint first-failure rows; potential applicability only, not predicted admission gain. Other barriers, exact source layouts and lifetime obligations remain."
+u-typed-memory-20261010/summary.json,0,json,candidate_vmlinux_sha256,79a7500058c42ce4f7e8d7d129e047258deea6531cb499da9acfae167b5a30e2
+u-typed-memory-20261010/summary.json,0,json,candidate_btf_sha256,5050057e5019c31a7731ce0c3165d1c2ac69b22f2623199f3ea255c2e4088643
+u-typed-memory-20261010/summary.json,0,json,real_source_control_units_admitted,4
+u-typed-memory-20261010/summary.json,0,json,real_source_scope,"Independent globals for device/task reads; per-CPU and list bodies inlined into diagnostic entries, setter specialized to a valid NULL input. Not a generic whole-image admission result."
+u-typed-memory-20261010/summary.json,0,json,pointer_write_model_status,"Unsafe: field hook admits scalar pointer-slot corruption, and cannot prove walked destination lifetime or identify the current writer subprogram."
+u-typed-memory-20261010/summary.json,0,json,source_table_scope,"Source access metadata; per-CPU slot authority matches original symbol, record extent, named field, offset, width and pointer-slot storage, without typing its pointee or stored value."

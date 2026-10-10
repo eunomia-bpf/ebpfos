@@ -1,0 +1,56 @@
+member,line_in_preview,record,key,value
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf_image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf_sha256,75fbd5d403be282215979348837e673c047eae4cf8a7dd75704af9770156ae5d
+u-current-task-control-20261010/core-test-run/summary.json,0,json,cpus,4
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native.length,5
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native[0].nice,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native[0].result,20
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native[0].rc,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native[1].nice,1
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native[1].result,21
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native[1].rc,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native[2].nice,5
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native[2].result,25
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native[2].rc,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native[3].nice,10
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native[3].result,30
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native[3].rc,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native[4].nice,19
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native[4].result,39
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native[4].rc,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf.length,5
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[0].nice,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[0].result,20
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[0].rc,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[0].set,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[1].nice,1
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[1].result,21
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[1].rc,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[1].set,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[2].nice,5
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[2].result,25
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[2].rc,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[2].set,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[3].nice,10
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[3].result,30
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[3].rc,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[3].set,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[4].nice,19
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[4].result,39
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[4].rc,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf[4].set,0
+u-current-task-control-20261010/core-test-run/summary.json,0,json,admitted,true
+u-current-task-control-20261010/core-test-run/summary.json,0,json,matches,true
+u-current-task-control-20261010/core-test-run/summary.json,0,json,wk_gain,null
+u-current-task-control-20261010/core-test-run/summary.json,0,json,scope,Existing current-task KOperation plus original inlined task_prio; no compiler binding.
+u-current-task-control-20261010/core-test-run/summary.json,0,json,native_scope,Original canonical IR on a private source-layout task; priority from getpriority.
+u-current-task-control-20261010/core-test-run/summary.json,0,json,bpf_scope,Original canonical task_prio IR reads the live calling task.
+u-current-task-control-20261010/core-test-run/summary.json,0,json,verifier_rules_changed,false
+u-current-task-control-20261010/core-test-run/summary.json,0,json,limits_changed,false
+u-current-task-control-20261010/core-test-run/summary.json,0,json,kernel_commit,ac2b96f21c29f173d5bd9fd4e4d1ee158e017c6e
+u-current-task-control-20261010/core-test-run/summary.json,0,json,config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+u-current-task-control-20261010/core-test-run/summary.json,0,json,compiler,LLVM 18.1.3
+u-current-task-control-20261010/core-test-run/summary.json,0,json,btf_producer,pahole 1.31
+u-current-task-control-20261010/core-test-run/summary.json,0,json,single_gs_producer,true

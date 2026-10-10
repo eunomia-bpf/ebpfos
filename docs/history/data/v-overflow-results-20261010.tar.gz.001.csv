@@ -1,0 +1,1484 @@
+member,line_in_preview,record,key,value
+v-overflow-results-20261010/abi-regression.log,5,observation,text,"run(""opt"", ""-load-pass-plugin="" + str(args.abi_plugin.resolve()),"
+v-overflow-results-20261010/abi-regression.log,5,field,load-pass-plugin,""""
+v-overflow-results-20261010/abi-regression.log,7,observation,text,raise RuntimeError(result.stdout + result.stderr)
+v-overflow-results-20261010/abi-regression.log,8,observation,text,RuntimeError: opt: unknown module pass 'ebpfos-pack-defined-return'
+v-overflow-results-20261010/adjust-baseline-codegen.log,1,observation,text,"error: kernel-src/kernel/bpf/verifier.c:14767:6: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): A call to built-in function '__multi3' is not supported."
+v-overflow-results-20261010/adjust-baseline-codegen.log,3,observation,text,"error: kernel-src/kernel/bpf/verifier.c:14767:6: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): only small returns supported"
+v-overflow-results-20261010/adjust-baseline-codegen.log,5,observation,text,"error: kernel-src/kernel/bpf/verifier.c:14768:6: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): A call to built-in function '__multi3' is not supported."
+v-overflow-results-20261010/adjust-baseline-codegen.log,7,observation,text,"error: kernel-src/kernel/bpf/verifier.c:14768:6: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): only small returns supported"
+v-overflow-results-20261010/adjust-baseline-codegen.log,9,observation,text,"error: kernel-src/kernel/bpf/verifier.c:14769:6: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): A call to built-in function '__multi3' is not supported."
+v-overflow-results-20261010/adjust-baseline-codegen.log,11,observation,text,"error: kernel-src/kernel/bpf/verifier.c:14769:6: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): only small returns supported"
+v-overflow-results-20261010/adjust-baseline-codegen.log,13,observation,text,"error: kernel-src/kernel/bpf/verifier.c:14770:6: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): A call to built-in function '__multi3' is not supported."
+v-overflow-results-20261010/adjust-baseline-codegen.log,15,observation,text,"error: kernel-src/kernel/bpf/verifier.c:14770:6: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): only small returns supported"
+v-overflow-results-20261010/compiler-identities.json,0,json,abi.so,e2e792d0cca5f4a41f50c8ca00ca948a5cf4c825344a9fd8e52818f38cbe0c5f
+v-overflow-results-20261010/compiler-identities.json,0,json,abi-baseline.so,4963d4ad8a20b4cf784518136e69a8a1be61c49dbbbe917797f4b71a5672ffdd
+v-overflow-results-20261010/compiler-identities.json,0,json,tables.so,4a5f8e09f4b24f34231aa191dc62f682e09f6c8f57c16fd1d538850fbafbc367
+v-overflow-results-20261010/compiler-identities.json,0,json,compiler/subprograms.so,6bbfb64b704bf2ed346b8337734dfbb55fd0842f3945719d6c62ded622cbcf95
+v-overflow-results-20261010/compiler-identities.json,0,json,compiler-base.tar.gz,92efad44d51285620a1419a395345b3e423981312583d5f71857c19f15348f3c
+v-overflow-results-20261010/compiler-identities.json,0,json,adjust-before-overflow.bc,6c502a99f0cf726e443258d88e35a0aa1f9b649c934da1b21e80960ba2b4d4b6
+v-overflow-results-20261010/compiler-identities.json,0,json,control-native-corner.bc,eb05a0f9a78db227b6113ce7b75614cc7340073c903d371b8c8a1469a6a84c6a
+v-overflow-results-20261010/compiler-identities.json,0,json,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-overflow-results-20261010/compiler-identities.json,0,json,bpf_image,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-overflow-results-20261010/compiler-identities.json,0,json,compiler_version,Ubuntu LLVM version 18.1.3
+v-overflow-results-20261010/control-baseline.log,1,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:48:15: in function v_mul_flags i64 (i64, i64): A call to built-in function '__multi3' is not supported."
+v-overflow-results-20261010/control-baseline.log,3,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:48:15: in function v_mul_flags i64 (i64, i64): only small returns supported"
+v-overflow-results-20261010/control-baseline.log,5,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:49:13: in function v_mul_flags i64 (i64, i64): A call to built-in function '__multi3' is not supported."
+v-overflow-results-20261010/control-baseline.log,7,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:49:13: in function v_mul_flags i64 (i64, i64): only small returns supported"
+v-overflow-results-20261010/differential/bpf-kvm.log,13,observation,text,ADMITTED btf=13 functions=4 globals=4 instructions=272
+v-overflow-results-20261010/differential/bpf-kvm.log,13,field,btf,13
+v-overflow-results-20261010/differential/bpf-kvm.log,13,field,functions,4
+v-overflow-results-20261010/differential/bpf-kvm.log,13,field,globals,4
+v-overflow-results-20261010/differential/bpf-kvm.log,13,field,instructions,272
+v-overflow-results-20261010/differential/commands.json,0,json,.length,9
+v-overflow-results-20261010/differential/commands.json,0,json,[0].label,native-source
+v-overflow-results-20261010/differential/commands.json,0,json,[0].argv.length,4
+v-overflow-results-20261010/differential/commands.json,0,json,[0].argv[0],opt-18
+v-overflow-results-20261010/differential/commands.json,0,json,[0].argv[1],-passes=verify
+v-overflow-results-20261010/differential/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-overflow-results-20261010/kvm/native.bc
+v-overflow-results-20261010/differential/commands.json,0,json,[0].argv[3],-disable-output
+v-overflow-results-20261010/differential/commands.json,0,json,[0].returncode,0
+v-overflow-results-20261010/differential/commands.json,0,json,[1].label,bpf-source
+v-overflow-results-20261010/differential/commands.json,0,json,[1].argv.length,4
+v-overflow-results-20261010/differential/commands.json,0,json,[1].argv[0],opt-18
+v-overflow-results-20261010/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-overflow-results-20261010/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-overflow-results-20261010/kvm/bpf.bc
+v-overflow-results-20261010/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-overflow-results-20261010/differential/commands.json,0,json,[1].returncode,0
+v-overflow-results-20261010/differential/commands.json,0,json,[2].label,bpf-register-abi
+v-overflow-results-20261010/differential/commands.json,0,json,[2].argv.length,8
+v-overflow-results-20261010/differential/commands.json,0,json,[2].argv[0],opt-18
+v-overflow-results-20261010/differential/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-overflow-results-20261010/differential/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-overflow-results-20261010/differential/commands.json,0,json,[2].argv[3],/workspaces/repository/results/v-overflow-results-20261010/abi.so
+v-overflow-results-20261010/differential/commands.json,0,json,[2].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-overflow-results-20261010/differential/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-overflow-results-20261010/kvm/bpf.bc
+v-overflow-results-20261010/differential/commands.json,0,json,[2].argv[6],-o
+v-overflow-results-20261010/differential/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-overflow-results-20261010/kvm/register-abi.bc
+v-overflow-results-20261010/differential/commands.json,0,json,[2].returncode,0
+v-overflow-results-20261010/differential/commands.json,0,json,[3].label,bpf-export-linkage
+v-overflow-results-20261010/differential/commands.json,0,json,[3].argv.length,8
+v-overflow-results-20261010/differential/commands.json,0,json,[3].argv[0],opt-18
+v-overflow-results-20261010/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-overflow-results-20261010/differential/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-overflow-results-20261010/differential/commands.json,0,json,[3].argv[3],/workspaces/repository/.build/v-overflow-results-20261010/compiler/subprograms.so
+v-overflow-results-20261010/differential/commands.json,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-overflow-results-20261010/differential/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-overflow-results-20261010/kvm/register-abi.bc
+v-overflow-results-20261010/differential/commands.json,0,json,[3].argv[6],-o
+v-overflow-results-20261010/differential/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-overflow-results-20261010/kvm/fixed.bc
+v-overflow-results-20261010/differential/commands.json,0,json,[3].returncode,0
+v-overflow-results-20261010/differential/commands.json,0,json,[4].label,bpf-object
+v-overflow-results-20261010/differential/commands.json,0,json,[4].argv.length,7
+v-overflow-results-20261010/differential/commands.json,0,json,[4].argv[0],llc-18
+v-overflow-results-20261010/differential/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-overflow-results-20261010/differential/commands.json,0,json,[4].argv[2],-mcpu=v3
+v-overflow-results-20261010/differential/commands.json,0,json,[4].argv[3],-filetype=obj
+v-overflow-results-20261010/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-overflow-results-20261010/kvm/fixed.bc
+v-overflow-results-20261010/differential/commands.json,0,json,[4].argv[5],-o
+v-overflow-results-20261010/differential/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-overflow-results-20261010/kvm/program.o
+v-overflow-results-20261010/differential/commands.json,0,json,[4].returncode,0
+v-overflow-results-20261010/differential/commands.json,0,json,[5].label,native-runner
+v-overflow-results-20261010/differential/commands.json,0,json,[5].argv.length,8
+v-overflow-results-20261010/differential/commands.json,0,json,[5].argv[0],clang-18
+v-overflow-results-20261010/differential/commands.json,0,json,[5].argv[1],-O2
+v-overflow-results-20261010/differential/commands.json,0,json,[5].argv[2],-static
+v-overflow-results-20261010/differential/commands.json,0,json,[5].argv[3],-DNATIVE_ORACLE
+v-overflow-results-20261010/differential/commands.json,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-overflow-results-20261010/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-overflow-results-20261010/kvm/native.bc
+v-overflow-results-20261010/differential/commands.json,0,json,[5].argv[6],-o
+v-overflow-results-20261010/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-overflow-results-20261010/kvm/native
+v-overflow-results-20261010/differential/commands.json,0,json,[5].returncode,0
+v-overflow-results-20261010/differential/commands.json,0,json,[6].label,bpf-runner
+v-overflow-results-20261010/differential/commands.json,0,json,[6].argv.length,14
+v-overflow-results-20261010/differential/commands.json,0,json,[6].argv[0],clang-18
+v-overflow-results-20261010/differential/commands.json,0,json,[6].argv[1],-O2
+v-overflow-results-20261010/differential/commands.json,0,json,[6].argv[2],-static
+v-overflow-results-20261010/differential/commands.json,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-overflow-results-20261010/differential/commands.json,0,json,[6].argv[4],-I
+v-overflow-results-20261010/differential/commands.json,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+v-overflow-results-20261010/differential/commands.json,0,json,[6].argv[6],-I
+v-overflow-results-20261010/differential/commands.json,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+v-overflow-results-20261010/differential/commands.json,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-overflow-results-20261010/differential/commands.json,0,json,[6].argv[9],-lelf
+v-overflow-results-20261010/differential/commands.json,0,json,[6].argv[10],-lz
+v-overflow-results-20261010/differential/commands.json,0,json,[6].argv[11],-lzstd
+v-overflow-results-20261010/differential/commands.json,0,json,[6].argv[12],-o
+v-overflow-results-20261010/differential/commands.json,0,json,[6].argv[13],/workspaces/repository/.build/v-overflow-results-20261010/kvm/bpf
+v-overflow-results-20261010/differential/commands.json,0,json,[6].returncode,0
+v-overflow-results-20261010/differential/commands.json,0,json,[7].label,native-kvm
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv.length,16
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[2],-cpu
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[3],host
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[4],-smp
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[5],4
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[6],-m
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[7],1024
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[8],-kernel
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[10],-initrd
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-overflow-results-20261010/kvm/native-initramfs.gz
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[12],-append
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[14],-nographic
+v-overflow-results-20261010/differential/commands.json,0,json,[7].argv[15],-no-reboot
+v-overflow-results-20261010/differential/commands.json,0,json,[7].returncode,0
+v-overflow-results-20261010/differential/commands.json,0,json,[7].stopped_after_marker,true
+v-overflow-results-20261010/differential/commands.json,0,json,[8].label,bpf-kvm
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv.length,16
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[1],-enable-kvm
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[2],-cpu
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[3],host
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[4],-smp
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[5],4
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[6],-m
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[7],1024
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[8],-kernel
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[10],-initrd
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-overflow-results-20261010/kvm/bpf-initramfs.gz
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[12],-append
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[14],-nographic
+v-overflow-results-20261010/differential/commands.json,0,json,[8].argv[15],-no-reboot
+v-overflow-results-20261010/differential/commands.json,0,json,[8].returncode,0
+v-overflow-results-20261010/differential/commands.json,0,json,[8].stopped_after_marker,true
+v-overflow-results-20261010/differential/stock-verifier.log,1385,observation,text,processed 403 insns (limit 1000000) max_states_per_insn 1 total_states 14 peak_states 14 mark_read 0
+v-overflow-results-20261010/differential-corner/bpf-kvm.log,12,observation,text,ADMITTED btf=13 functions=4 globals=4 instructions=281
+v-overflow-results-20261010/differential-corner/bpf-kvm.log,12,field,btf,13
+v-overflow-results-20261010/differential-corner/bpf-kvm.log,12,field,functions,4
+v-overflow-results-20261010/differential-corner/bpf-kvm.log,12,field,globals,4
+v-overflow-results-20261010/differential-corner/bpf-kvm.log,12,field,instructions,281
+v-overflow-results-20261010/differential-corner/commands.json,0,json,.length,9
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[0].label,native-source
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[0].argv.length,4
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[0].argv[0],opt-18
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[0].argv[1],-passes=verify
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-overflow-results-20261010/kvm-corner/native.bc
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[0].argv[3],-disable-output
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[0].returncode,0
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[1].label,bpf-source
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[1].argv.length,4
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[1].argv[0],opt-18
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[1].argv[1],-passes=verify
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-overflow-results-20261010/kvm-corner/bpf.bc
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[1].argv[3],-disable-output
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[1].returncode,0
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[2].label,bpf-register-abi
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[2].argv.length,8
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[2].argv[0],opt-18
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[2].argv[3],/workspaces/repository/results/v-overflow-results-20261010/abi.so
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[2].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-overflow-results-20261010/kvm-corner/bpf.bc
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[2].argv[6],-o
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-overflow-results-20261010/kvm-corner/register-abi.bc
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[2].returncode,0
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[3].label,bpf-export-linkage
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[3].argv.length,8
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[3].argv[0],opt-18
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[3].argv[3],/workspaces/repository/.build/v-overflow-results-20261010/compiler/subprograms.so
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-overflow-results-20261010/kvm-corner/register-abi.bc
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[3].argv[6],-o
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-overflow-results-20261010/kvm-corner/fixed.bc
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[3].returncode,0
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[4].label,bpf-object
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[4].argv.length,7
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[4].argv[0],llc-18
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[4].argv[2],-mcpu=v3
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[4].argv[3],-filetype=obj
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-overflow-results-20261010/kvm-corner/fixed.bc
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[4].argv[5],-o
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-overflow-results-20261010/kvm-corner/program.o
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[4].returncode,0
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[5].label,native-runner
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[5].argv.length,8
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[5].argv[0],clang-18
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[5].argv[1],-O2
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[5].argv[2],-static
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[5].argv[3],-DNATIVE_ORACLE
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-overflow-results-20261010/kvm-corner/native.bc
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[5].argv[6],-o
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-overflow-results-20261010/kvm-corner/native
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[5].returncode,0
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].label,bpf-runner
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].argv.length,14
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].argv[0],clang-18
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].argv[1],-O2
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].argv[2],-static
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].argv[4],-I
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].argv[6],-I
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].argv[9],-lelf
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].argv[10],-lz
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].argv[11],-lzstd
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].argv[12],-o
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].argv[13],/workspaces/repository/.build/v-overflow-results-20261010/kvm-corner/bpf
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[6].returncode,0
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].label,native-kvm
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv.length,16
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[1],-enable-kvm
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[2],-cpu
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[3],host
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[4],-smp
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[5],4
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[6],-m
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[7],1024
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[8],-kernel
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[10],-initrd
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-overflow-results-20261010/kvm-corner/native-initramfs.gz
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[12],-append
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[14],-nographic
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].argv[15],-no-reboot
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].returncode,0
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[7].stopped_after_marker,true
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].label,bpf-kvm
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv.length,16
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[1],-enable-kvm
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[2],-cpu
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[3],host
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[4],-smp
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[5],4
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[6],-m
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[7],1024
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[8],-kernel
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[10],-initrd
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-overflow-results-20261010/kvm-corner/bpf-initramfs.gz
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[12],-append
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[14],-nographic
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].argv[15],-no-reboot
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].returncode,0
+v-overflow-results-20261010/differential-corner/commands.json,0,json,[8].stopped_after_marker,true
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,entry,v_mul_flags
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,paired_cases,4096
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,differences,0
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,writer_address_input_mask,null
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,scalar_input_limit,null
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,percpu_scalar_storage,false
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,observation_start,null
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,observation_selector,false
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,writer_view,null
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,pinned_guest_cpu,null
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,verifier_entry,__wk_btf_765f6d756c5f666c616773
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,distinct_results.length,2877
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,first_argument_range.length,2
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,first_argument_range[0],1
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,first_argument_range[1],64
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,vcpus,4
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,input_seed_stride,130073
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,native_source,/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_packets.c
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,native_control_bitcode,/workspaces/repository/results/v-overflow-results-20261010/control-native-corner.bc
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,bpf_unit,null
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/results/v-overflow-results-20261010/control-native-corner.bc
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-overflow-results-20261010/differential-corner/comparison.json,0,json,plugin_sha256,6bbfb64b704bf2ed346b8337734dfbb55fd0842f3945719d6c62ded622cbcf95
+v-overflow-results-20261010/differential-corner/stock-verifier.log,1498,observation,text,processed 452 insns (limit 1000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0
+v-overflow-results-20261010/differential-fixed/bpf-kvm.log,13,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-overflow-results-20261010/differential-fixed/bpf-kvm.log,14,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-overflow-results-20261010/differential-fixed/bpf-kvm.log,15,observation,text,libbpf: failed to load object '/program.o'
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,.length,9
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[0].label,native-source
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[0].argv.length,4
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[0].argv[0],opt-18
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[0].argv[1],-passes=verify
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-overflow-results-20261010/kvm-fixed/native.bc
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[0].argv[3],-disable-output
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[0].returncode,0
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[1].label,bpf-source
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[1].argv.length,4
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[1].argv[0],opt-18
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[1].argv[1],-passes=verify
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-overflow-results-20261010/kvm-fixed/bpf.bc
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[1].argv[3],-disable-output
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[1].returncode,0
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[2].label,bpf-register-abi
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[2].argv.length,8
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[2].argv[0],opt-18
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[2].argv[3],/workspaces/repository/results/v-overflow-results-20261010/abi.so
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[2].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-overflow-results-20261010/kvm-fixed/bpf.bc
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[2].argv[6],-o
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-overflow-results-20261010/kvm-fixed/register-abi.bc
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[2].returncode,0
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[3].label,bpf-export-linkage
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[3].argv.length,8
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[3].argv[0],opt-18
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[3].argv[3],/workspaces/repository/.build/v-overflow-results-20261010/compiler/subprograms.so
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-overflow-results-20261010/kvm-fixed/register-abi.bc
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[3].argv[6],-o
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-overflow-results-20261010/kvm-fixed/fixed.bc
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[3].returncode,0
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[4].label,bpf-object
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[4].argv.length,7
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[4].argv[0],llc-18
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[4].argv[2],-mcpu=v3
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[4].argv[3],-filetype=obj
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-overflow-results-20261010/kvm-fixed/fixed.bc
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[4].argv[5],-o
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-overflow-results-20261010/kvm-fixed/program.o
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[4].returncode,0
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[5].label,native-runner
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[5].argv.length,8
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[5].argv[0],clang-18
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[5].argv[1],-O2
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[5].argv[2],-static
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[5].argv[3],-DNATIVE_ORACLE
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-overflow-results-20261010/kvm-fixed/native.bc
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[5].argv[6],-o
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-overflow-results-20261010/kvm-fixed/native
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[5].returncode,0
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].label,bpf-runner
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].argv.length,14
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].argv[0],clang-18
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].argv[1],-O2
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].argv[2],-static
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].argv[4],-I
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].argv[6],-I
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].argv[9],-lelf
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].argv[10],-lz
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].argv[11],-lzstd
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].argv[12],-o
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].argv[13],/workspaces/repository/.build/v-overflow-results-20261010/kvm-fixed/bpf
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[6].returncode,0
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].label,native-kvm
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv.length,16
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[1],-enable-kvm
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[2],-cpu
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[3],host
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[4],-smp
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[5],4
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[6],-m
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[7],1024
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[8],-kernel
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[10],-initrd
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-overflow-results-20261010/kvm-fixed/native-initramfs.gz
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[12],-append
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[14],-nographic
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].argv[15],-no-reboot
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].returncode,0
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[7].stopped_after_marker,true
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].label,bpf-kvm
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv.length,16
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[1],-enable-kvm
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[2],-cpu
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[3],host
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[4],-smp
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[5],4
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[6],-m
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[7],1024
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[8],-kernel
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[10],-initrd
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-overflow-results-20261010/kvm-fixed/bpf-initramfs.gz
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[12],-append
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[14],-nographic
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].argv[15],-no-reboot
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].returncode,0
+v-overflow-results-20261010/differential-fixed/commands.json,0,json,[8].stopped_after_marker,true
+v-overflow-results-20261010/differential-fixed/stock-verifier.log,1013,observation,text,"invalid access to map value, value_size=96 off=552 size=8"
+v-overflow-results-20261010/differential-fixed/stock-verifier.log,1013,field,value_size,96
+v-overflow-results-20261010/differential-fixed/stock-verifier.log,1013,field,off,552
+v-overflow-results-20261010/differential-fixed/stock-verifier.log,1013,field,size,8
+v-overflow-results-20261010/differential-fixed/stock-verifier.log,1015,observation,text,processed 57 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0
+v-overflow-results-20261010/differential-tables/bpf-kvm.log,13,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-overflow-results-20261010/differential-tables/bpf-kvm.log,14,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-overflow-results-20261010/differential-tables/bpf-kvm.log,15,observation,text,libbpf: failed to load object '/program.o'
+v-overflow-results-20261010/differential-tables/commands.json,0,json,.length,10
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[0].label,native-source
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[0].argv.length,4
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[0].argv[0],opt-18
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[0].argv[1],-passes=verify
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-overflow-results-20261010/kvm-tables/native.bc
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[0].argv[3],-disable-output
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[0].returncode,0
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[1].label,bpf-source
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[1].argv.length,4
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[1].argv[0],opt-18
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[1].argv[1],-passes=verify
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-overflow-results-20261010/kvm-tables/bpf.bc
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[1].argv[3],-disable-output
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[1].returncode,0
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[2].label,bpf-constant-tables
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[2].argv.length,8
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[2].argv[0],opt-18
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[2].argv[3],/workspaces/repository/results/v-overflow-results-20261010/tables.so
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[2].argv[4],"-passes=ebpfos-constant-table-loads,verify"
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-overflow-results-20261010/kvm-tables/bpf.bc
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[2].argv[6],-o
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-overflow-results-20261010/kvm-tables/tables.bc
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[2].returncode,0
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[3].label,bpf-register-abi
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[3].argv.length,8
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[3].argv[0],opt-18
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[3].argv[3],/workspaces/repository/results/v-overflow-results-20261010/abi.so
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[3].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-overflow-results-20261010/kvm-tables/tables.bc
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[3].argv[6],-o
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-overflow-results-20261010/kvm-tables/register-abi.bc
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[3].returncode,0
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[4].label,bpf-export-linkage
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[4].argv.length,8
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[4].argv[0],opt-18
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/v-overflow-results-20261010/compiler/subprograms.so
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[4].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-overflow-results-20261010/kvm-tables/register-abi.bc
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[4].argv[6],-o
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-overflow-results-20261010/kvm-tables/fixed.bc
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[4].returncode,0
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[5].label,bpf-object
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[5].argv.length,7
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[5].argv[0],llc-18
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[5].argv[2],-mcpu=v3
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[5].argv[3],-filetype=obj
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-overflow-results-20261010/kvm-tables/fixed.bc
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[5].argv[5],-o
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-overflow-results-20261010/kvm-tables/program.o
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[5].returncode,0
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[6].label,native-runner
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[6].argv.length,8
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[6].argv[0],clang-18
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[6].argv[1],-O2
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[6].argv[2],-static
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[6].argv[3],-DNATIVE_ORACLE
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[6].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-overflow-results-20261010/kvm-tables/native.bc
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[6].argv[6],-o
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-overflow-results-20261010/kvm-tables/native
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[6].returncode,0
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].label,bpf-runner
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].argv.length,14
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].argv[0],clang-18
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].argv[1],-O2
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].argv[2],-static
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].argv[4],-I
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].argv[5],/workspaces/repository/kernel/tools/lib
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].argv[6],-I
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].argv[7],/workspaces/repository/kernel/tools/include
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].argv[9],-lelf
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].argv[10],-lz
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].argv[11],-lzstd
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].argv[12],-o
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].argv[13],/workspaces/repository/.build/v-overflow-results-20261010/kvm-tables/bpf
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[7].returncode,0
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].label,native-kvm
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv.length,16
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[1],-enable-kvm
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[2],-cpu
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[3],host
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[4],-smp
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[5],4
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[6],-m
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[7],1024
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[8],-kernel
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[10],-initrd
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-overflow-results-20261010/kvm-tables/native-initramfs.gz
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[12],-append
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[14],-nographic
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].argv[15],-no-reboot
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].returncode,0
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[8].stopped_after_marker,true
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].label,bpf-kvm
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv.length,16
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[0],qemu-system-x86_64
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[1],-enable-kvm
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[2],-cpu
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[3],host
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[4],-smp
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[5],4
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[6],-m
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[7],1024
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[8],-kernel
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[10],-initrd
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[11],/workspaces/repository/.build/v-overflow-results-20261010/kvm-tables/bpf-initramfs.gz
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[12],-append
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[14],-nographic
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].argv[15],-no-reboot
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].returncode,0
+v-overflow-results-20261010/differential-tables/commands.json,0,json,[9].stopped_after_marker,true
+v-overflow-results-20261010/differential-tables/stock-verifier.log,1013,observation,text,"invalid access to map value, value_size=96 off=552 size=8"
+v-overflow-results-20261010/differential-tables/stock-verifier.log,1013,field,value_size,96
+v-overflow-results-20261010/differential-tables/stock-verifier.log,1013,field,off,552
+v-overflow-results-20261010/differential-tables/stock-verifier.log,1013,field,size,8
+v-overflow-results-20261010/differential-tables/stock-verifier.log,1015,observation,text,processed 57 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0
+v-overflow-results-20261010/focused-input-identity.json,0,json,source_key,8f132fd83069a87a4bf14a3784ad0291e81d175986c85765b33065a79440a0ee
+v-overflow-results-20261010/focused-input-identity.json,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-overflow-results-20261010/focused-input-identity.json,0,json,input.vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-overflow-results-20261010/focused-input-identity.json,0,json,input.image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-overflow-results-20261010/focused-input-identity.json,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-overflow-results-20261010/focused-input-identity.json,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.tables.so,6efdad9e39d0444ffc66c1f600108bcd5962b90258d057e2433ccdbdd3745b6a
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.types.so,5ea8f04f687907727bd237676cb8b2b20fdb42ddf4eecf4fcbd3b2aa76430599
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.kop-bindings.so,b84378b5c6292951a09dd3eda227d0b8e60893da0336e256f4263ca10f12d168
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.linker,e8540f4e75c88e846168a868e313ccba0434d70e9b75d03cf1ab0d1de645d898
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.asm-files.so,830dc7af260efa56d628c9948d49a8a0089fd5fb43c660fb3f5baa82386ce097
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.loop-counts.so,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.bindings.so,d6c00c83b0b987fa292337841f48e8d74a9df48bc532ef9b157c647c1ea28e38
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.arg-packets.so,6d645097855b3f0583b23e126c9b0ea67dad9cb81efb4f021d0998ef3bcd2691
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.subprograms.so,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.abi.so,b6194dccdcf31f14c6b6bf8fa9e6211eb774450384c8091839e569bb26b93672
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.units,5afbb99fae1d92043cc779b08a61e06d379ebdc79436d7a267a11e51f303f2f2
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.driver,11298e877c6cd4bc09d5a6336c7fee900cdcba8a7f177bc15e294b5356b5bc9a
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.assembly.so,0f32b5676989cf3d05115bc86cf1400b751d88f12b370e18643aafd671ae4686
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-overflow-results-20261010/focused-input-identity.json,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-overflow-results-20261010/focused-input-identity.json,0,json,kernel_build,null
+v-overflow-results-20261010/focused-input-identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-overflow-results-20261010/focused-input-identity.json,0,json,git,47654b5b8bc1eb421f306c1265ee8ca867e7bc05
+v-overflow-results-20261010/focused-input-identity.json,0,json,measurement_protocol.verifier_log_level,2
+v-overflow-results-20261010/focused-input-identity.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages.length,5
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[0].length,3
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[0][0],idioms
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[0][1].length,3
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[0][1][0],sections
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[0][1][1],clamp
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[0][1][2],fences
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[1].length,3
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[1][0],assembly
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[1][1].length,2
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[1][1][0],kop-bindings
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[1][1][1],assembly
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2].length,3
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][0],optimize
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][1].length,13
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][1][0],assembly
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][1][1],memory
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][1][2],bounds
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][1][3],cttz
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][1][4],returns
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][1][5],induction
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][1][6],loop-counts
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][1][7],offsets
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][1][8],scaled
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][1][9],rounded
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][1][10],identities
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][1][11],roundtrips
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][1][12],tables
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[3].length,3
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[3][0],types
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[3][1].length,6
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[3][1][0],types
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[3][1][1],abi
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[3][1][2],arg-packets
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[3][1][3],subprograms
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[3][1][4],fences
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[3][1][5],wide-integers
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[4].length,3
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[4][0],assembly-requirements
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[4][1].length,1
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[4][1][0],assembly
+v-overflow-results-20261010/focused-input-identity.json,0,json,lowering_stages[4][2],"p-x86-require-lowered,verify"
+v-overflow-results-20261010/host/commands.json,0,json,.length,15
+v-overflow-results-20261010/host/commands.json,0,json,[0].argv.length,4
+v-overflow-results-20261010/host/commands.json,0,json,[0].argv[0],llvm-as-18
+v-overflow-results-20261010/host/commands.json,0,json,[0].argv[1],results/v-overflow-results-20261010/host/source.ll
+v-overflow-results-20261010/host/commands.json,0,json,[0].argv[2],-o
+v-overflow-results-20261010/host/commands.json,0,json,[0].argv[3],results/v-overflow-results-20261010/host/source.bc
+v-overflow-results-20261010/host/commands.json,0,json,[0].returncode,0
+v-overflow-results-20261010/host/commands.json,0,json,[1].argv.length,6
+v-overflow-results-20261010/host/commands.json,0,json,[1].argv[0],opt-18
+v-overflow-results-20261010/host/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-overflow-results-20261010/abi.so
+v-overflow-results-20261010/host/commands.json,0,json,[1].argv[2],"-passes=ebpfos-abi-debug,verify"
+v-overflow-results-20261010/host/commands.json,0,json,[1].argv[3],results/v-overflow-results-20261010/host/source.bc
+v-overflow-results-20261010/host/commands.json,0,json,[1].argv[4],-o
+v-overflow-results-20261010/host/commands.json,0,json,[1].argv[5],results/v-overflow-results-20261010/host/fixed.bc
+v-overflow-results-20261010/host/commands.json,0,json,[1].returncode,0
+v-overflow-results-20261010/host/commands.json,0,json,[2].argv.length,6
+v-overflow-results-20261010/host/commands.json,0,json,[2].argv[0],opt-18
+v-overflow-results-20261010/host/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-overflow-results-20261010/abi.so
+v-overflow-results-20261010/host/commands.json,0,json,[2].argv[2],"-passes=ebpfos-abi-debug,verify"
+v-overflow-results-20261010/host/commands.json,0,json,[2].argv[3],results/v-overflow-results-20261010/host/fixed.bc
+v-overflow-results-20261010/host/commands.json,0,json,[2].argv[4],-o
+v-overflow-results-20261010/host/commands.json,0,json,[2].argv[5],results/v-overflow-results-20261010/host/twice.bc
+v-overflow-results-20261010/host/commands.json,0,json,[2].returncode,0
+v-overflow-results-20261010/host/commands.json,0,json,[3].argv.length,3
+v-overflow-results-20261010/host/commands.json,0,json,[3].argv[0],llvm-diff-18
+v-overflow-results-20261010/host/commands.json,0,json,[3].argv[1],results/v-overflow-results-20261010/host/fixed.bc
+v-overflow-results-20261010/host/commands.json,0,json,[3].argv[2],results/v-overflow-results-20261010/host/twice.bc
+v-overflow-results-20261010/host/commands.json,0,json,[3].returncode,0
+v-overflow-results-20261010/host/commands.json,0,json,[4].argv.length,7
+v-overflow-results-20261010/host/commands.json,0,json,[4].argv[0],opt-18
+v-overflow-results-20261010/host/commands.json,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/results/v-overflow-results-20261010/abi.so
+v-overflow-results-20261010/host/commands.json,0,json,[4].argv[2],"-passes=ebpfos-abi-debug,verify"
+v-overflow-results-20261010/host/commands.json,0,json,[4].argv[3],-mtriple=x86_64-pc-linux-gnu
+v-overflow-results-20261010/host/commands.json,0,json,[4].argv[4],results/v-overflow-results-20261010/host/source.bc
+v-overflow-results-20261010/host/commands.json,0,json,[4].argv[5],-o
+v-overflow-results-20261010/host/commands.json,0,json,[4].argv[6],results/v-overflow-results-20261010/host/native-kept.bc
+v-overflow-results-20261010/host/commands.json,0,json,[4].returncode,0
+v-overflow-results-20261010/host/commands.json,0,json,[5].argv.length,3
+v-overflow-results-20261010/host/commands.json,0,json,[5].argv[0],llvm-diff-18
+v-overflow-results-20261010/host/commands.json,0,json,[5].argv[1],results/v-overflow-results-20261010/host/source.bc
+v-overflow-results-20261010/host/commands.json,0,json,[5].argv[2],results/v-overflow-results-20261010/host/native-kept.bc
+v-overflow-results-20261010/host/commands.json,0,json,[5].returncode,0
+v-overflow-results-20261010/host/commands.json,0,json,[6].argv.length,4
+v-overflow-results-20261010/host/commands.json,0,json,[6].argv[0],llvm-dis-18
+v-overflow-results-20261010/host/commands.json,0,json,[6].argv[1],results/v-overflow-results-20261010/host/fixed.bc
+v-overflow-results-20261010/host/commands.json,0,json,[6].argv[2],-o
+v-overflow-results-20261010/host/commands.json,0,json,[6].argv[3],-
+v-overflow-results-20261010/host/commands.json,0,json,[6].returncode,0
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv.length,24
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[0],llvm-extract-18
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[1],--func=smul1
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[2],--func=umul1
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[3],--func=smul7
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[4],--func=umul7
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[5],--func=smul8
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[6],--func=umul8
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[7],--func=smul16
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[8],--func=umul16
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[9],--func=smul31
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[10],--func=umul31
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[11],--func=smul32
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[12],--func=umul32
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[13],--func=smul33
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[14],--func=umul33
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[15],--func=smul48
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[16],--func=umul48
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[17],--func=smul63
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[18],--func=umul63
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[19],--func=smul64
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[20],--func=umul64
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[21],results/v-overflow-results-20261010/host/source.bc
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[22],-o
+v-overflow-results-20261010/host/commands.json,0,json,[7].argv[23],results/v-overflow-results-20261010/host/source-leaf.bc
+v-overflow-results-20261010/host/commands.json,0,json,[7].returncode,0
+v-overflow-results-20261010/host/commands.json,0,json,[8].argv.length,7
+v-overflow-results-20261010/host/commands.json,0,json,[8].argv[0],llc-18
+v-overflow-results-20261010/host/commands.json,0,json,[8].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-overflow-results-20261010/host/commands.json,0,json,[8].argv[2],-relocation-model=pic
+v-overflow-results-20261010/host/commands.json,0,json,[8].argv[3],-filetype=obj
+v-overflow-results-20261010/host/commands.json,0,json,[8].argv[4],results/v-overflow-results-20261010/host/source-leaf.bc
+v-overflow-results-20261010/host/commands.json,0,json,[8].argv[5],-o
+v-overflow-results-20261010/host/commands.json,0,json,[8].argv[6],results/v-overflow-results-20261010/host/source.o
+v-overflow-results-20261010/host/commands.json,0,json,[8].returncode,0
+v-overflow-results-20261010/host/commands.json,0,json,[9].argv.length,5
+v-overflow-results-20261010/host/commands.json,0,json,[9].argv[0],clang-18
+v-overflow-results-20261010/host/commands.json,0,json,[9].argv[1],-shared
+v-overflow-results-20261010/host/commands.json,0,json,[9].argv[2],results/v-overflow-results-20261010/host/source.o
+v-overflow-results-20261010/host/commands.json,0,json,[9].argv[3],-o
+v-overflow-results-20261010/host/commands.json,0,json,[9].argv[4],results/v-overflow-results-20261010/host/source.so
+v-overflow-results-20261010/host/commands.json,0,json,[9].returncode,0
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv.length,24
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[0],llvm-extract-18
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[1],--func=smul1
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[2],--func=umul1
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[3],--func=smul7
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[4],--func=umul7
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[5],--func=smul8
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[6],--func=umul8
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[7],--func=smul16
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[8],--func=umul16
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[9],--func=smul31
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[10],--func=umul31
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[11],--func=smul32
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[12],--func=umul32
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[13],--func=smul33
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[14],--func=umul33
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[15],--func=smul48
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[16],--func=umul48
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[17],--func=smul63
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[18],--func=umul63
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[19],--func=smul64
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[20],--func=umul64
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[21],results/v-overflow-results-20261010/host/fixed.bc
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[22],-o
+v-overflow-results-20261010/host/commands.json,0,json,[10].argv[23],results/v-overflow-results-20261010/host/fixed-leaf.bc
+v-overflow-results-20261010/host/commands.json,0,json,[10].returncode,0
+v-overflow-results-20261010/host/commands.json,0,json,[11].argv.length,7
+v-overflow-results-20261010/host/commands.json,0,json,[11].argv[0],llc-18
+v-overflow-results-20261010/host/commands.json,0,json,[11].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-overflow-results-20261010/host/commands.json,0,json,[11].argv[2],-relocation-model=pic
+v-overflow-results-20261010/host/commands.json,0,json,[11].argv[3],-filetype=obj
+v-overflow-results-20261010/host/commands.json,0,json,[11].argv[4],results/v-overflow-results-20261010/host/fixed-leaf.bc
+v-overflow-results-20261010/host/commands.json,0,json,[11].argv[5],-o
+v-overflow-results-20261010/host/commands.json,0,json,[11].argv[6],results/v-overflow-results-20261010/host/fixed.o
+v-overflow-results-20261010/host/commands.json,0,json,[11].returncode,0
+v-overflow-results-20261010/host/commands.json,0,json,[12].argv.length,5
+v-overflow-results-20261010/host/commands.json,0,json,[12].argv[0],clang-18
+v-overflow-results-20261010/host/commands.json,0,json,[12].argv[1],-shared
+v-overflow-results-20261010/host/commands.json,0,json,[12].argv[2],results/v-overflow-results-20261010/host/fixed.o
+v-overflow-results-20261010/host/commands.json,0,json,[12].argv[3],-o
+v-overflow-results-20261010/host/commands.json,0,json,[12].argv[4],results/v-overflow-results-20261010/host/fixed.so
+v-overflow-results-20261010/host/commands.json,0,json,[12].returncode,0
+v-overflow-results-20261010/host/commands.json,0,json,[13].argv.length,7
+v-overflow-results-20261010/host/commands.json,0,json,[13].argv[0],llc-18
+v-overflow-results-20261010/host/commands.json,0,json,[13].argv[1],-mtriple=bpf
+v-overflow-results-20261010/host/commands.json,0,json,[13].argv[2],-mcpu=v3
+v-overflow-results-20261010/host/commands.json,0,json,[13].argv[3],-filetype=obj
+v-overflow-results-20261010/host/commands.json,0,json,[13].argv[4],results/v-overflow-results-20261010/host/fixed-leaf.bc
+v-overflow-results-20261010/host/commands.json,0,json,[13].argv[5],-o
+v-overflow-results-20261010/host/commands.json,0,json,[13].argv[6],results/v-overflow-results-20261010/host/program.o
+v-overflow-results-20261010/host/commands.json,0,json,[13].returncode,0
+v-overflow-results-20261010/host/commands.json,0,json,[14].argv.length,2
+v-overflow-results-20261010/host/commands.json,0,json,[14].argv[0],llvm-nm-18
+v-overflow-results-20261010/host/commands.json,0,json,[14].argv[1],results/v-overflow-results-20261010/host/program.o
+v-overflow-results-20261010/host/commands.json,0,json,[14].returncode,0
+v-overflow-results-20261010/host/summary.json,0,json,host_paired_cases,214380
+v-overflow-results-20261010/host/summary.json,0,json,differences,0
+v-overflow-results-20261010/host/summary.json,0,json,checked_words,2
+v-overflow-results-20261010/host/summary.json,0,json,lowered_intrinsics,21
+v-overflow-results-20261010/host/summary.json,0,json,widths.length,10
+v-overflow-results-20261010/host/summary.json,0,json,widths[0],1
+v-overflow-results-20261010/host/summary.json,0,json,widths[1],7
+v-overflow-results-20261010/host/summary.json,0,json,widths[2],8
+v-overflow-results-20261010/host/summary.json,0,json,widths[3],16
+v-overflow-results-20261010/host/summary.json,0,json,widths[4],31
+v-overflow-results-20261010/host/summary.json,0,json,widths[5],32
+v-overflow-results-20261010/host/summary.json,0,json,widths[6],33
+v-overflow-results-20261010/host/summary.json,0,json,widths[7],48
+v-overflow-results-20261010/host/summary.json,0,json,widths[8],63
+v-overflow-results-20261010/host/summary.json,0,json,widths[9],64
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul1.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul1[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul1[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul1.length,1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul1[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul7.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul7[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul7[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul7.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul7[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul7[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul8.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul8[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul8[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul8.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul8[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul8[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul16.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul16[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul16[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul16.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul16[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul16[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul31.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul31[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul31[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul31.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul31[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul31[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul32.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul32[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul32[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul32.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul32[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul32[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul33.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul33[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul33[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul33.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul33[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul33[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul48.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul48[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul48[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul48.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul48[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul48[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul63.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul63[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul63[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul63.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul63[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul63[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul64.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul64[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.smul64[1],1
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul64.length,2
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul64[0],0
+v-overflow-results-20261010/host/summary.json,0,json,observed_flags.umul64[1],1
+v-overflow-results-20261010/host/summary.json,0,json,preserved_exclusions.length,4
+v-overflow-results-20261010/host/summary.json,0,json,preserved_exclusions[0],native target
+v-overflow-results-20261010/host/summary.json,0,json,preserved_exclusions[1],i128
+v-overflow-results-20261010/host/summary.json,0,json,preserved_exclusions[2],vectors
+v-overflow-results-20261010/host/summary.json,0,json,preserved_exclusions[3],nonmultiply
+v-overflow-results-20261010/host/summary.json,0,json,undefined_operand_frozen,true
+v-overflow-results-20261010/host/summary.json,0,json,bpf_libcalls,0
+v-overflow-results-20261010/summary.json,0,json,rule,scalar signed/unsigned multiply-with-overflow widths 1..64
+v-overflow-results-20261010/summary.json,0,json,newly_admitted,pending WK
+v-overflow-results-20261010/summary.json,0,json,expected_target,adjust_scalar_min_max_vals
+v-overflow-results-20261010/summary.json,0,json,wk_source,wk-20261009T212020Z/per-function.jsonl.gz
+v-overflow-results-20261010/summary.json,0,json,root_compiled,true
+v-overflow-results-20261010/summary.json,0,json,root_slots,1701
+v-overflow-results-20261010/summary.json,0,json,root_intrinsics_lowered,10
+v-overflow-results-20261010/summary.json,0,json,root_execution,unrun
+v-overflow-results-20261010/summary.json,0,json,root_admission,pending WK
+v-overflow-results-20261010/summary.json,0,json,host.host_paired_cases,214380
+v-overflow-results-20261010/summary.json,0,json,host.differences,0
+v-overflow-results-20261010/summary.json,0,json,host.checked_words,2
+v-overflow-results-20261010/summary.json,0,json,host.lowered_intrinsics,21
+v-overflow-results-20261010/summary.json,0,json,host.widths.length,10
+v-overflow-results-20261010/summary.json,0,json,host.widths[0],1
+v-overflow-results-20261010/summary.json,0,json,host.widths[1],7
+v-overflow-results-20261010/summary.json,0,json,host.widths[2],8
+v-overflow-results-20261010/summary.json,0,json,host.widths[3],16
+v-overflow-results-20261010/summary.json,0,json,host.widths[4],31
+v-overflow-results-20261010/summary.json,0,json,host.widths[5],32
+v-overflow-results-20261010/summary.json,0,json,host.widths[6],33
+v-overflow-results-20261010/summary.json,0,json,host.widths[7],48
+v-overflow-results-20261010/summary.json,0,json,host.widths[8],63
+v-overflow-results-20261010/summary.json,0,json,host.widths[9],64
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul1.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul1[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul1[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul1.length,1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul1[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul7.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul7[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul7[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul7.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul7[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul7[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul8.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul8[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul8[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul8.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul8[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul8[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul16.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul16[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul16[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul16.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul16[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul16[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul31.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul31[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul31[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul31.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul31[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul31[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul32.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul32[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul32[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul32.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul32[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul32[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul33.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul33[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul33[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul33.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul33[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul33[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul48.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul48[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul48[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul48.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul48[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul48[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul63.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul63[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul63[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul63.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul63[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul63[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul64.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul64[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.smul64[1],1
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul64.length,2
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul64[0],0
+v-overflow-results-20261010/summary.json,0,json,host.observed_flags.umul64[1],1
+v-overflow-results-20261010/summary.json,0,json,host.preserved_exclusions.length,4
+v-overflow-results-20261010/summary.json,0,json,host.preserved_exclusions[0],native target
+v-overflow-results-20261010/summary.json,0,json,host.preserved_exclusions[1],i128
+v-overflow-results-20261010/summary.json,0,json,host.preserved_exclusions[2],vectors
+v-overflow-results-20261010/summary.json,0,json,host.preserved_exclusions[3],nonmultiply
+v-overflow-results-20261010/summary.json,0,json,host.undefined_operand_frozen,true
+v-overflow-results-20261010/summary.json,0,json,host.bpf_libcalls,0
+v-overflow-results-20261010/summary.json,0,json,differential.paired_cases,4096
+v-overflow-results-20261010/summary.json,0,json,differential.differences,0
+v-overflow-results-20261010/summary.json,0,json,differential.checked_words,6
+v-overflow-results-20261010/summary.json,0,json,differential.signed_minimum_times_minus_one_cases,64
+v-overflow-results-20261010/summary.json,0,json,differential.flag_bits_both_values,8
+v-overflow-results-20261010/summary.json,0,json,differential.independent_globals.length,3
+v-overflow-results-20261010/summary.json,0,json,differential.independent_globals[0],v_mul_low
+v-overflow-results-20261010/summary.json,0,json,differential.independent_globals[1],v_mul_narrow
+v-overflow-results-20261010/summary.json,0,json,differential.independent_globals[2],v_mul_flags
+v-overflow-results-20261010/summary.json,0,json,differential.processed,452
+v-overflow-results-20261010/summary.json,0,json,differential.stock_limit,1000000
+v-overflow-results-20261010/summary.json,0,json,differential.total_states,16
+v-overflow-results-20261010/summary.json,0,json,differential.peak_states,16
+v-overflow-results-20261010/summary.json,0,json,differential.vcpus,4
+v-overflow-results-20261010/summary.json,0,json,differential.separate_native_boot,true
+v-overflow-results-20261010/summary.json,0,json,differential.separate_bpf_boot,true
+v-overflow-results-20261010/summary.json,0,json,failures_preserved.source_name_mismatch,differential/
+v-overflow-results-20261010/summary.json,0,json,failures_preserved.switch_address_bounds,differential-fixed/
+v-overflow-results-20261010/summary.json,0,json,failures_preserved.existing_table_pass_does_not_fold_pointer_select,differential-tables/
+v-overflow-results-20261010/summary.json,0,json,failures_preserved.legacy_smoke_missing_retired_pass,abi-regression.log
+v-overflow-results-20261010/summary.json,0,json,open,whole-image delta; selected-pointer table bounds; four queued driver repairs
+v-overflow-results-20261010/summary.json,0,json,commit,779078b22d4d3d6c8b3b568bac5994d505654b0d
+v-overflow-results-20261010/wk-affected.json,0,json,admitted,false
+v-overflow-results-20261010/wk-affected.json,0,json,closure_complete,false
+v-overflow-results-20261010/wk-affected.json,0,json,compiled,false
+v-overflow-results-20261010/wk-affected.json,0,json,compiler_cause,codegen: only small returns supported
+v-overflow-results-20261010/wk-affected.json,0,json,compiler_diagnostic,only small returns supported
+v-overflow-results-20261010/wk-affected.json,0,json,compiler_message,"error: kernel-src/kernel/bpf/verifier.c:15589:22: in function adjust_scalar_min_max_vals i32 (ptr, ptr, ptr, ptr): only small returns supported"
+v-overflow-results-20261010/wk-affected.json,0,json,compiler_stage,codegen
+v-overflow-results-20261010/wk-affected.json,0,json,function,adjust_scalar_min_max_vals
+v-overflow-results-20261010/wk-affected.json,0,json,id,8657
+v-overflow-results-20261010/wk-affected.json,0,json,idiom_candidates.length,3
+v-overflow-results-20261010/wk-affected.json,0,json,idiom_candidates[0],kernel_field_write
+v-overflow-results-20261010/wk-affected.json,0,json,idiom_candidates[1],native_effect:may_write
+v-overflow-results-20261010/wk-affected.json,0,json,idiom_candidates[2],native_effect:no_memory
+v-overflow-results-20261010/wk-affected.json,0,json,instructions,null
+v-overflow-results-20261010/wk-affected.json,0,json,own_body_admitted,false
+v-overflow-results-20261010/wk-affected.json,0,json,own_body_verdict,not_compiled
+v-overflow-results-20261010/wk-affected.json,0,json,shared_state_external,true
+v-overflow-results-20261010/wk-affected.json,0,json,verification,not_compiled
+v-overflow-results-20261010/wk-regression-rows.json,0,json,.length,9
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].admitted,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].blocking_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].blocking_dependencies.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].compiled,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].compiler_message,
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].compiler_stage,compiled
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].errno,28
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].failed_subprogram,null
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].function,init_rootfs
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].global_functions,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].global_root_verified,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].id,81
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].idiom_candidates.length,2
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].idiom_candidates[0],kernel_global_write
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].idiom_candidates[1],native_effect:read_only
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].input_ir_hash,e4758f41fb3bdb5ed1d173dbe927be1feb1ffdcbbf2a338af39dcb422077bb52
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].instructions,22
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].load_instructions,158
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].load_verification,verifier_failure
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].load_verifier_class,verifier_limit
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].load_verifier_instruction,49
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].load_verifier_message,BPF program is too large. Processed 1000001 insn
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].own_body_verdict,not_checked
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].rc,-28
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].shared_state_external,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].stage,load
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].stock_verifier_attempted,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].subprogram_verdicts.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].unresolved_compiled_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].unresolved_load_symbols.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].verdict_cache_key,32c1c1b2233fa1e3622493a936c231a3d29322d6d59642b3d428d0f423407bbf
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].verification,not_checked
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].verifier_class,load_entry
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].verifier_instruction,null
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[0].verifier_message,BPF program is too large. Processed 1000001 insn
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].admitted,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].blocking_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].blocking_dependencies.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].compiled,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].compiler_message,
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].compiler_stage,compiled
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].errno,22
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].failed_subprogram,arch_irq_stat_cpu
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].function,arch_irq_stat_cpu
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].global_functions,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].global_root_verified,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].id,925
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].idiom_candidates.length,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].idiom_candidates[0],per_cpu
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].input_ir_hash,e532dc47d3ee0ea6b4cb45bc6644165f3fed9a2c84b9ee5b228093d56b56b18e
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].instructions,38
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].load_instructions,45
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].load_verification,verifier_failure
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].load_verifier_class,offset_bounds
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].load_verifier_instruction,17
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].load_verifier_message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].own_body_evidence.function,arch_irq_stat_cpu
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].own_body_evidence.instruction,17
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].own_body_evidence.load_id,925
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].own_body_evidence.raw_function,__wk_btf_617263685f6972715f737461745f637075
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].own_body_evidence.subprogram,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].own_body_evidence.verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].own_body_verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].rc,-22
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].shared_state_external,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].stage,load
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].stock_verifier_attempted,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].subprogram_verdicts.length,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].subprogram_verdicts[0].function,arch_irq_stat_cpu
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].subprogram_verdicts[0].instruction,17
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].subprogram_verdicts[0].message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].subprogram_verdicts[0].raw_function,__wk_btf_617263685f6972715f737461745f637075
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].subprogram_verdicts[0].subprogram,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].subprogram_verdicts[0].verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].unresolved_compiled_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].unresolved_load_symbols.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].verdict_cache_key,dfb04d60eb3be32094f344534e9d9549c2ffb5e53f0c7977f87702881a7bdc99
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].verification,verifier_failure
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].verifier_class,offset_bounds
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].verifier_instruction,17
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[1].verifier_message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].admitted,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].blocking_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].blocking_dependencies.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].compiled,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].compiler_message,
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].compiler_stage,compiled
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].errno,28
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].failed_subprogram,null
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].function,get_xsave_addr
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].global_functions,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].global_root_verified,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].id,1405
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].idiom_candidates.length,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].idiom_candidates[0],native_effect:may_write
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].input_ir_hash,acba1546bc8dfbab98ce5b481e0e6530cf9aa41f05df57831520d41be95617d3
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].instructions,36
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].load_instructions,229
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].load_verification,verifier_failure
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].load_verifier_class,loop_bound
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].load_verifier_instruction,190
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].load_verifier_message,infinite loop detected at insn 191
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].own_body_verdict,not_checked
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].rc,-28
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].shared_state_external,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].stage,load
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].stock_verifier_attempted,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].subprogram_verdicts.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].unresolved_compiled_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].unresolved_load_symbols.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].verdict_cache_key,71dfd85c98a7c8b1e45da41935a549edc9928f2431d77477dd5a6c9adc172f6a
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].verification,not_checked
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].verifier_class,load_entry
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].verifier_instruction,null
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[2].verifier_message,infinite loop detected at insn 191
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].admitted,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].blocking_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].blocking_dependencies.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].compiled,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].compiler_message,
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].compiler_stage,compiled
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].errno,28
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].failed_subprogram,null
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].function,__raw_xsave_addr
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].global_functions,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].global_root_verified,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].id,1406
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].idiom_candidates.length,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].idiom_candidates[0],native_effect:may_write
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].input_ir_hash,9335c793ddcb4c3289409da3afb074a5aefcd87b90ed58925e6e3bef00202d5d
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].instructions,32
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].load_instructions,191
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].load_verification,verifier_failure
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].load_verifier_class,loop_bound
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].load_verifier_instruction,152
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].load_verifier_message,infinite loop detected at insn 153
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].own_body_verdict,not_checked
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].rc,-28
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].shared_state_external,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].stage,load
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].stock_verifier_attempted,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].subprogram_verdicts.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].unresolved_compiled_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].unresolved_load_symbols.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].verdict_cache_key,9127d31a9344bece248593984f857a55b8ecaba42d811fbf9cb49dff0a0d33dd
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].verification,not_checked
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].verifier_class,load_entry
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].verifier_instruction,null
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[3].verifier_message,infinite loop detected at insn 153
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].admitted,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].blocking_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].blocking_dependencies.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].compiled,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].compiler_message,
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].compiler_stage,compiled
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].errno,22
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].failed_subprogram,arch_asym_cpu_priority
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].function,arch_asym_cpu_priority
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].global_functions,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].global_root_verified,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].id,2335
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].idiom_candidates.length,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].idiom_candidates[0],per_cpu
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].input_ir_hash,5f7377f1b8bf9f94c2348d63b7c4a4637d2e70b45efc3126d6e96f63ce1570b0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].instructions,17
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].load_instructions,24
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].load_verification,verifier_failure
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].load_verifier_class,offset_bounds
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].load_verifier_instruction,11
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].load_verifier_message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].own_body_evidence.function,arch_asym_cpu_priority
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].own_body_evidence.instruction,11
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].own_body_evidence.load_id,2335
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].own_body_evidence.raw_function,__wk_btf_617263685f6173796d5f6370755f7072696f72697479
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].own_body_evidence.subprogram,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].own_body_evidence.verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].own_body_verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].rc,-22
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].shared_state_external,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].stage,load
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].stock_verifier_attempted,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].subprogram_verdicts.length,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].subprogram_verdicts[0].function,arch_asym_cpu_priority
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].subprogram_verdicts[0].instruction,11
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].subprogram_verdicts[0].message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].subprogram_verdicts[0].raw_function,__wk_btf_617263685f6173796d5f6370755f7072696f72697479
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].subprogram_verdicts[0].subprogram,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].subprogram_verdicts[0].verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].unresolved_compiled_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].unresolved_load_symbols.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].verdict_cache_key,1bfc94ecbfb97fe6fdbd42f6c972c126dd5679425629e2ff6f05a1b994d76a57
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].verification,verifier_failure
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].verifier_class,offset_bounds
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].verifier_instruction,11
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[4].verifier_message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].admitted,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].blocking_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].blocking_dependencies.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].compiled,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].compiler_message,
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].compiler_stage,compiled
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].errno,22
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].failed_subprogram,sched_set_itmt_core_prio
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].function,sched_set_itmt_core_prio
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].global_functions,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].global_root_verified,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].id,2336
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].idiom_candidates.length,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].idiom_candidates[0],per_cpu
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].input_ir_hash,7505cb20e9b8a9208eeee38fb705ce4c7eeb1298c1cd3f993587d2ee9f1067b0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].instructions,18
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].load_instructions,29
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].load_verification,verifier_failure
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].load_verifier_class,offset_bounds
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].load_verifier_instruction,16
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].load_verifier_message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].own_body_evidence.function,sched_set_itmt_core_prio
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].own_body_evidence.instruction,16
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].own_body_evidence.load_id,2336
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].own_body_evidence.raw_function,__wk_btf_73636865645f7365745f69746d745f636f72655f7072696f
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].own_body_evidence.subprogram,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].own_body_evidence.verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].own_body_verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].rc,-22
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].shared_state_external,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].stage,load
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].stock_verifier_attempted,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].subprogram_verdicts.length,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].subprogram_verdicts[0].function,sched_set_itmt_core_prio
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].subprogram_verdicts[0].instruction,16
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].subprogram_verdicts[0].message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].subprogram_verdicts[0].raw_function,__wk_btf_73636865645f7365745f69746d745f636f72655f7072696f
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].subprogram_verdicts[0].subprogram,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].subprogram_verdicts[0].verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].unresolved_compiled_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].unresolved_load_symbols.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].verdict_cache_key,ba850a7c60cf646642478c5fcc2b2fab2ed632c0dbfe491281b365daeaf21cfa
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].verification,verifier_failure
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].verifier_class,offset_bounds
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].verifier_instruction,16
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[5].verifier_message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].admitted,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].blocking_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].blocking_dependencies.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].compiled,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].compiler_message,
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].compiler_stage,compiled
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].errno,22
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].failed_subprogram,get_cpu_entry_area
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].function,get_cpu_entry_area
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].global_functions,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].global_root_verified,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].id,2538
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].idiom_candidates.length,2
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].idiom_candidates[0],per_cpu
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].idiom_candidates[1],tagged_pointer_candidate
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].input_ir_hash,c493a63fe7e44cdf8aa79acb6d19c0eb76d1ec7d6d768486f7d5d2a7c32fa7e2
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].instructions,21
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].load_instructions,28
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].load_verification,verifier_failure
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].load_verifier_class,offset_bounds
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].load_verifier_instruction,17
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].load_verifier_message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].own_body_evidence.function,get_cpu_entry_area
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].own_body_evidence.instruction,17
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].own_body_evidence.load_id,2538
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].own_body_evidence.raw_function,__wk_btf_6765745f6370755f656e7472795f61726561
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].own_body_evidence.subprogram,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].own_body_evidence.verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].own_body_verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].rc,-22
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].shared_state_external,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].stage,load
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].stock_verifier_attempted,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].subprogram_verdicts.length,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].subprogram_verdicts[0].function,get_cpu_entry_area
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].subprogram_verdicts[0].instruction,17
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].subprogram_verdicts[0].message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].subprogram_verdicts[0].raw_function,__wk_btf_6765745f6370755f656e7472795f61726561
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].subprogram_verdicts[0].subprogram,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].subprogram_verdicts[0].verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].unresolved_compiled_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].unresolved_load_symbols.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].verdict_cache_key,294d215607610643212b37029f6e369a0c554c6ebf63348754eb21425b6c51e9
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].verification,verifier_failure
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].verifier_class,offset_bounds
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].verifier_instruction,17
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[6].verifier_message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].admitted,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].blocking_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].blocking_dependencies.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].compiled,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].compiler_message,
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].compiler_stage,compiled
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].errno,22
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].failed_subprogram,init_cea_offsets
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].function,init_cea_offsets
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].global_functions,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].global_root_verified,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].id,2541
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].idiom_candidates.length,2
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].idiom_candidates[0],loop_no_static_bound
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].idiom_candidates[1],per_cpu
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].input_ir_hash,7f3c9582b2336d0ee032dc7fe69a8bc2c490e653b450885fb313a702d921c42e
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].instructions,107
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].load_instructions,112
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].load_verification,verifier_failure
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].load_verifier_class,offset_bounds
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].load_verifier_instruction,103
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].load_verifier_message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].own_body_evidence.function,init_cea_offsets
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].own_body_evidence.instruction,103
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].own_body_evidence.load_id,2541
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].own_body_evidence.raw_function,__wk_btf_696e69745f6365615f6f666673657473
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].own_body_evidence.subprogram,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].own_body_evidence.verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].own_body_verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].rc,-22
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].shared_state_external,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].stage,load
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].stock_verifier_attempted,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].subprogram_verdicts.length,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].subprogram_verdicts[0].function,init_cea_offsets
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].subprogram_verdicts[0].instruction,103
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].subprogram_verdicts[0].message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].subprogram_verdicts[0].raw_function,__wk_btf_696e69745f6365615f6f666673657473
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].subprogram_verdicts[0].subprogram,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].subprogram_verdicts[0].verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].unresolved_compiled_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].unresolved_load_symbols.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].verdict_cache_key,77723de9f939fa36f1ab5f51de97c192d29a40f0936e0ee32b48a150742c0180
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].verification,verifier_failure
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].verifier_class,offset_bounds
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].verifier_instruction,103
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[7].verifier_message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].admitted,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].blocking_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].blocking_dependencies.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].compiled,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].compiler_message,
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].compiler_stage,compiled
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].errno,22
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].failed_subprogram,nr_processes
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].function,nr_processes
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].global_functions,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].global_root_verified,false
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].id,2725
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].idiom_candidates.length,2
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].idiom_candidates[0],loop_no_static_bound
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].idiom_candidates[1],per_cpu
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].input_ir_hash,95bbb371e45cb3cbc0a47d2fcff578875d7e27db3bd4cf8664ca88a729965020
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].instructions,111
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].load_instructions,115
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].load_verification,verifier_failure
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].load_verifier_class,offset_bounds
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].load_verifier_instruction,104
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].load_verifier_message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].own_body_evidence.function,nr_processes
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].own_body_evidence.instruction,104
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].own_body_evidence.load_id,2725
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].own_body_evidence.raw_function,__wk_btf_6e725f70726f636573736573
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].own_body_evidence.subprogram,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].own_body_evidence.verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].own_body_verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].rc,-22
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].shared_state_external,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].stage,load
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].stock_verifier_attempted,true
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].subprogram_verdicts.length,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].subprogram_verdicts[0].function,nr_processes
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].subprogram_verdicts[0].instruction,104
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].subprogram_verdicts[0].message,math between map_value pointer and register with unbounded min value is not allowed
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].subprogram_verdicts[0].raw_function,__wk_btf_6e725f70726f636573736573
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].subprogram_verdicts[0].subprogram,1
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].subprogram_verdicts[0].verdict,rejected
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].unresolved_compiled_callees.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].unresolved_load_symbols.length,0
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].verdict_cache_key,c885d5de3f87698315d0f52a6a76533e645f6f6536c172ca70c1910f5dab0213
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].verification,verifier_failure
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].verifier_class,offset_bounds
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].verifier_instruction,104
+v-overflow-results-20261010/wk-regression-rows.json,0,json,[8].verifier_message,math between map_value pointer and register with unbounded min value is not allowed

@@ -1,0 +1,1558 @@
+member,line_in_preview,record,key,value
+v-nested-tables-20261010/candidate-inat_get_group_attribute/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":36,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-nested-tables-20261010/host-existing/twice-ir.log,37,repeated_observation,occurrences,11
+v-nested-tables-20261010/host-existing/twice-ir.log,37,repeated_observation,last_source_line,132
+v-nested-tables-20261010/host-existing/twice-ir.log,56,repeated_observation,occurrences,2
+v-nested-tables-20261010/host-existing/twice-ir.log,56,repeated_observation,last_source_line,134
+v-nested-tables-20261010/host-existing/twice-ir.log,61,repeated_observation,occurrences,2
+v-nested-tables-20261010/host-existing/twice-ir.log,61,repeated_observation,last_source_line,139
+v-nested-tables-20261010/host-existing/twice-ir.log,37,observation,text,br label %table.result
+v-nested-tables-20261010/host-existing/twice-ir.log,56,observation,text,"table.result:                                     ; preds = %table.next4, %table.element3, %table.element1, %table.element"
+v-nested-tables-20261010/host-existing/twice-ir.log,61,observation,text,read:                                             ; preds = %table.result
+v-nested-tables-20261010/host-existing/twice-ir.log,65,observation,text,empty:                                            ; preds = %table.result
+v-nested-tables-20261010/host-existing/twice-ir.log,94,observation,text,"table.result:                                     ; preds = %table.next2, %table.element1, %table.element"
+v-nested-tables-20261010/host-existing/twice-ir.log,143,observation,text,"empty:                                            ; preds = %table.result, %0"
+v-nested-tables-20261010/host-existing/commands.json,0,json,.length,21
+v-nested-tables-20261010/host-existing/commands.json,0,json,[0].argv.length,4
+v-nested-tables-20261010/host-existing/commands.json,0,json,[0].argv[0],llvm-as-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[0].argv[1],results/v-nested-tables-20261010/host-existing/source.ll
+v-nested-tables-20261010/host-existing/commands.json,0,json,[0].argv[2],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[0].argv[3],results/v-nested-tables-20261010/host-existing/source.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[0].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[1].argv.length,6
+v-nested-tables-20261010/host-existing/commands.json,0,json,[1].argv[0],opt-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/tables.so
+v-nested-tables-20261010/host-existing/commands.json,0,json,[1].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-nested-tables-20261010/host-existing/commands.json,0,json,[1].argv[3],results/v-nested-tables-20261010/host-existing/source.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[1].argv[4],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[1].argv[5],results/v-nested-tables-20261010/host-existing/fixed.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[1].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[2].argv.length,6
+v-nested-tables-20261010/host-existing/commands.json,0,json,[2].argv[0],opt-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/tables.so
+v-nested-tables-20261010/host-existing/commands.json,0,json,[2].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-nested-tables-20261010/host-existing/commands.json,0,json,[2].argv[3],results/v-nested-tables-20261010/host-existing/fixed.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[2].argv[4],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[2].argv[5],results/v-nested-tables-20261010/host-existing/twice.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[2].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[3].argv.length,4
+v-nested-tables-20261010/host-existing/commands.json,0,json,[3].argv[0],llvm-dis-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[3].argv[1],results/v-nested-tables-20261010/host-existing/fixed.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[3].argv[2],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[3].argv[3],-
+v-nested-tables-20261010/host-existing/commands.json,0,json,[3].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[4].argv.length,4
+v-nested-tables-20261010/host-existing/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[4].argv[1],results/v-nested-tables-20261010/host-existing/twice.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[4].argv[2],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[4].argv[3],-
+v-nested-tables-20261010/host-existing/commands.json,0,json,[4].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[5].argv.length,7
+v-nested-tables-20261010/host-existing/commands.json,0,json,[5].argv[0],llc-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[5].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-nested-tables-20261010/host-existing/commands.json,0,json,[5].argv[2],-relocation-model=pic
+v-nested-tables-20261010/host-existing/commands.json,0,json,[5].argv[3],-filetype=obj
+v-nested-tables-20261010/host-existing/commands.json,0,json,[5].argv[4],results/v-nested-tables-20261010/host-existing/source.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[5].argv[5],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[5].argv[6],results/v-nested-tables-20261010/host-existing/source.o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[5].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[6].argv.length,5
+v-nested-tables-20261010/host-existing/commands.json,0,json,[6].argv[0],clang-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[6].argv[1],-shared
+v-nested-tables-20261010/host-existing/commands.json,0,json,[6].argv[2],results/v-nested-tables-20261010/host-existing/source.o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[6].argv[3],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[6].argv[4],results/v-nested-tables-20261010/host-existing/source.so
+v-nested-tables-20261010/host-existing/commands.json,0,json,[6].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[7].argv.length,7
+v-nested-tables-20261010/host-existing/commands.json,0,json,[7].argv[0],llc-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[7].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-nested-tables-20261010/host-existing/commands.json,0,json,[7].argv[2],-relocation-model=pic
+v-nested-tables-20261010/host-existing/commands.json,0,json,[7].argv[3],-filetype=obj
+v-nested-tables-20261010/host-existing/commands.json,0,json,[7].argv[4],results/v-nested-tables-20261010/host-existing/fixed.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[7].argv[5],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[7].argv[6],results/v-nested-tables-20261010/host-existing/fixed.o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[7].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[8].argv.length,5
+v-nested-tables-20261010/host-existing/commands.json,0,json,[8].argv[0],clang-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[8].argv[1],-shared
+v-nested-tables-20261010/host-existing/commands.json,0,json,[8].argv[2],results/v-nested-tables-20261010/host-existing/fixed.o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[8].argv[3],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[8].argv[4],results/v-nested-tables-20261010/host-existing/fixed.so
+v-nested-tables-20261010/host-existing/commands.json,0,json,[8].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[9].argv.length,5
+v-nested-tables-20261010/host-existing/commands.json,0,json,[9].argv[0],opt-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[9].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-nested-tables-20261010/host-existing/commands.json,0,json,[9].argv[2],results/v-nested-tables-20261010/host-existing/source.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[9].argv[3],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[9].argv[4],results/v-nested-tables-20261010/host-existing/native.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[9].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[10].argv.length,6
+v-nested-tables-20261010/host-existing/commands.json,0,json,[10].argv[0],opt-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/tables.so
+v-nested-tables-20261010/host-existing/commands.json,0,json,[10].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-nested-tables-20261010/host-existing/commands.json,0,json,[10].argv[3],results/v-nested-tables-20261010/host-existing/native.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[10].argv[4],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[10].argv[5],results/v-nested-tables-20261010/host-existing/native-fixed.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[10].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[11].argv.length,4
+v-nested-tables-20261010/host-existing/commands.json,0,json,[11].argv[0],llvm-dis-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[11].argv[1],results/v-nested-tables-20261010/host-existing/native.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[11].argv[2],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[11].argv[3],-
+v-nested-tables-20261010/host-existing/commands.json,0,json,[11].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[12].argv.length,4
+v-nested-tables-20261010/host-existing/commands.json,0,json,[12].argv[0],llvm-dis-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[12].argv[1],results/v-nested-tables-20261010/host-existing/native-fixed.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[12].argv[2],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[12].argv[3],-
+v-nested-tables-20261010/host-existing/commands.json,0,json,[12].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[13].argv.length,4
+v-nested-tables-20261010/host-existing/commands.json,0,json,[13].argv[0],llvm-as-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[13].argv[1],results/v-nested-tables-20261010/host-existing/packed-source.ll
+v-nested-tables-20261010/host-existing/commands.json,0,json,[13].argv[2],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[13].argv[3],results/v-nested-tables-20261010/host-existing/packed-source.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[13].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[14].argv.length,6
+v-nested-tables-20261010/host-existing/commands.json,0,json,[14].argv[0],opt-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[14].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/tables.so
+v-nested-tables-20261010/host-existing/commands.json,0,json,[14].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-nested-tables-20261010/host-existing/commands.json,0,json,[14].argv[3],results/v-nested-tables-20261010/host-existing/packed-source.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[14].argv[4],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[14].argv[5],results/v-nested-tables-20261010/host-existing/packed-fixed.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[14].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[15].argv.length,4
+v-nested-tables-20261010/host-existing/commands.json,0,json,[15].argv[0],llvm-dis-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[15].argv[1],results/v-nested-tables-20261010/host-existing/packed-fixed.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[15].argv[2],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[15].argv[3],-
+v-nested-tables-20261010/host-existing/commands.json,0,json,[15].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[16].argv.length,6
+v-nested-tables-20261010/host-existing/commands.json,0,json,[16].argv[0],opt-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[16].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/tables.so
+v-nested-tables-20261010/host-existing/commands.json,0,json,[16].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-nested-tables-20261010/host-existing/commands.json,0,json,[16].argv[3],results/v-nested-tables-20261010/host-existing/packed-fixed.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[16].argv[4],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[16].argv[5],results/v-nested-tables-20261010/host-existing/packed-twice.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[16].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[17].argv.length,7
+v-nested-tables-20261010/host-existing/commands.json,0,json,[17].argv[0],llc-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[17].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-nested-tables-20261010/host-existing/commands.json,0,json,[17].argv[2],-relocation-model=pic
+v-nested-tables-20261010/host-existing/commands.json,0,json,[17].argv[3],-filetype=obj
+v-nested-tables-20261010/host-existing/commands.json,0,json,[17].argv[4],results/v-nested-tables-20261010/host-existing/packed-source.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[17].argv[5],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[17].argv[6],results/v-nested-tables-20261010/host-existing/packed-source.o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[17].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[18].argv.length,5
+v-nested-tables-20261010/host-existing/commands.json,0,json,[18].argv[0],clang-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[18].argv[1],-shared
+v-nested-tables-20261010/host-existing/commands.json,0,json,[18].argv[2],results/v-nested-tables-20261010/host-existing/packed-source.o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[18].argv[3],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[18].argv[4],results/v-nested-tables-20261010/host-existing/packed-source.so
+v-nested-tables-20261010/host-existing/commands.json,0,json,[18].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[19].argv.length,7
+v-nested-tables-20261010/host-existing/commands.json,0,json,[19].argv[0],llc-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[19].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-nested-tables-20261010/host-existing/commands.json,0,json,[19].argv[2],-relocation-model=pic
+v-nested-tables-20261010/host-existing/commands.json,0,json,[19].argv[3],-filetype=obj
+v-nested-tables-20261010/host-existing/commands.json,0,json,[19].argv[4],results/v-nested-tables-20261010/host-existing/packed-fixed.bc
+v-nested-tables-20261010/host-existing/commands.json,0,json,[19].argv[5],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[19].argv[6],results/v-nested-tables-20261010/host-existing/packed-fixed.o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[19].returncode,0
+v-nested-tables-20261010/host-existing/commands.json,0,json,[20].argv.length,5
+v-nested-tables-20261010/host-existing/commands.json,0,json,[20].argv[0],clang-18
+v-nested-tables-20261010/host-existing/commands.json,0,json,[20].argv[1],-shared
+v-nested-tables-20261010/host-existing/commands.json,0,json,[20].argv[2],results/v-nested-tables-20261010/host-existing/packed-fixed.o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[20].argv[3],-o
+v-nested-tables-20261010/host-existing/commands.json,0,json,[20].argv[4],results/v-nested-tables-20261010/host-existing/packed-fixed.so
+v-nested-tables-20261010/host-existing/commands.json,0,json,[20].returncode,0
+v-nested-tables-20261010/host-existing/fixed-ir.log,37,repeated_observation,occurrences,11
+v-nested-tables-20261010/host-existing/fixed-ir.log,37,repeated_observation,last_source_line,132
+v-nested-tables-20261010/host-existing/fixed-ir.log,56,repeated_observation,occurrences,2
+v-nested-tables-20261010/host-existing/fixed-ir.log,56,repeated_observation,last_source_line,134
+v-nested-tables-20261010/host-existing/fixed-ir.log,61,repeated_observation,occurrences,2
+v-nested-tables-20261010/host-existing/fixed-ir.log,61,repeated_observation,last_source_line,139
+v-nested-tables-20261010/host-existing/fixed-ir.log,37,observation,text,br label %table.result
+v-nested-tables-20261010/host-existing/fixed-ir.log,56,observation,text,"table.result:                                     ; preds = %table.next4, %table.element3, %table.element1, %table.element"
+v-nested-tables-20261010/host-existing/fixed-ir.log,61,observation,text,read:                                             ; preds = %table.result
+v-nested-tables-20261010/host-existing/fixed-ir.log,65,observation,text,empty:                                            ; preds = %table.result
+v-nested-tables-20261010/host-existing/fixed-ir.log,94,observation,text,"table.result:                                     ; preds = %table.next2, %table.element1, %table.element"
+v-nested-tables-20261010/host-existing/fixed-ir.log,143,observation,text,"empty:                                            ; preds = %table.result, %0"
+v-nested-tables-20261010/host-existing/summary.json,0,json,pointer_origins_preserved,true
+v-nested-tables-20261010/host-existing/summary.json,0,json,scalar_values_preserved,true
+v-nested-tables-20261010/host-existing/summary.json,0,json,modular_gep_indices_preserved,true
+v-nested-tables-20261010/host-existing/summary.json,0,json,host_comparisons,30
+v-nested-tables-20261010/host-existing/summary.json,0,json,source_index_based_null_test_preserved,true
+v-nested-tables-20261010/host-existing/summary.json,0,json,mutable_weak_volatile_atomic_and_mismatched_objects_excluded,true
+v-nested-tables-20261010/host-existing/summary.json,0,json,function_tables_excluded,true
+v-nested-tables-20261010/host-existing/summary.json,0,json,native_unchanged,true
+v-nested-tables-20261010/host-existing/summary.json,0,json,idempotent,true
+v-nested-tables-20261010/host-existing/summary.json,0,json,packed_integer_host_cases,867
+v-nested-tables-20261010/host-existing/summary.json,0,json,packed_selection_limit,32
+v-nested-tables-20261010/host-existing/summary.json,0,json,packed_capacity_partial_volatile_atomic_excluded,true
+v-nested-tables-20261010/host-existing/summary.json,0,json,stock_admission_claim,false
+v-nested-tables-20261010/differential/bpf-kvm.log,11,observation,text,ADMITTED btf=13 functions=4 globals=4 instructions=227
+v-nested-tables-20261010/differential/bpf-kvm.log,11,field,btf,13
+v-nested-tables-20261010/differential/bpf-kvm.log,11,field,functions,4
+v-nested-tables-20261010/differential/bpf-kvm.log,11,field,globals,4
+v-nested-tables-20261010/differential/bpf-kvm.log,11,field,instructions,227
+v-nested-tables-20261010/differential/commands.json,0,json,.length,9
+v-nested-tables-20261010/differential/commands.json,0,json,[0].label,native-source
+v-nested-tables-20261010/differential/commands.json,0,json,[0].argv.length,4
+v-nested-tables-20261010/differential/commands.json,0,json,[0].argv[0],opt-18
+v-nested-tables-20261010/differential/commands.json,0,json,[0].argv[1],-passes=verify
+v-nested-tables-20261010/differential/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-nested-tables-20261010/kvm/native.bc
+v-nested-tables-20261010/differential/commands.json,0,json,[0].argv[3],-disable-output
+v-nested-tables-20261010/differential/commands.json,0,json,[0].returncode,0
+v-nested-tables-20261010/differential/commands.json,0,json,[1].label,bpf-source
+v-nested-tables-20261010/differential/commands.json,0,json,[1].argv.length,4
+v-nested-tables-20261010/differential/commands.json,0,json,[1].argv[0],opt-18
+v-nested-tables-20261010/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-nested-tables-20261010/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-nested-tables-20261010/kvm/bpf.bc
+v-nested-tables-20261010/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-nested-tables-20261010/differential/commands.json,0,json,[1].returncode,0
+v-nested-tables-20261010/differential/commands.json,0,json,[2].label,bpf-constant-tables
+v-nested-tables-20261010/differential/commands.json,0,json,[2].argv.length,7
+v-nested-tables-20261010/differential/commands.json,0,json,[2].argv[0],opt-18
+v-nested-tables-20261010/differential/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-nested-tables-20261010/differential/commands.json,0,json,[2].argv[2],/workspaces/repository/results/v-nested-tables-20261010/compiler/tables.so
+v-nested-tables-20261010/differential/commands.json,0,json,[2].argv[3],"-passes=ebpfos-constant-table-loads,verify"
+v-nested-tables-20261010/differential/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-nested-tables-20261010/kvm/bpf.bc
+v-nested-tables-20261010/differential/commands.json,0,json,[2].argv[5],-o
+v-nested-tables-20261010/differential/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-nested-tables-20261010/kvm/tables.bc
+v-nested-tables-20261010/differential/commands.json,0,json,[2].returncode,0
+v-nested-tables-20261010/differential/commands.json,0,json,[3].label,bpf-export-linkage
+v-nested-tables-20261010/differential/commands.json,0,json,[3].argv.length,8
+v-nested-tables-20261010/differential/commands.json,0,json,[3].argv[0],opt-18
+v-nested-tables-20261010/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-nested-tables-20261010/differential/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-nested-tables-20261010/differential/commands.json,0,json,[3].argv[3],/workspaces/repository/results/v-nested-tables-20261010/compiler/subprograms.so
+v-nested-tables-20261010/differential/commands.json,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-nested-tables-20261010/differential/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-nested-tables-20261010/kvm/tables.bc
+v-nested-tables-20261010/differential/commands.json,0,json,[3].argv[6],-o
+v-nested-tables-20261010/differential/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-nested-tables-20261010/kvm/fixed.bc
+v-nested-tables-20261010/differential/commands.json,0,json,[3].returncode,0
+v-nested-tables-20261010/differential/commands.json,0,json,[4].label,bpf-object
+v-nested-tables-20261010/differential/commands.json,0,json,[4].argv.length,7
+v-nested-tables-20261010/differential/commands.json,0,json,[4].argv[0],llc-18
+v-nested-tables-20261010/differential/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-nested-tables-20261010/differential/commands.json,0,json,[4].argv[2],-mcpu=v3
+v-nested-tables-20261010/differential/commands.json,0,json,[4].argv[3],-filetype=obj
+v-nested-tables-20261010/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-nested-tables-20261010/kvm/fixed.bc
+v-nested-tables-20261010/differential/commands.json,0,json,[4].argv[5],-o
+v-nested-tables-20261010/differential/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-nested-tables-20261010/kvm/program.o
+v-nested-tables-20261010/differential/commands.json,0,json,[4].returncode,0
+v-nested-tables-20261010/differential/commands.json,0,json,[5].label,native-runner
+v-nested-tables-20261010/differential/commands.json,0,json,[5].argv.length,8
+v-nested-tables-20261010/differential/commands.json,0,json,[5].argv[0],clang-18
+v-nested-tables-20261010/differential/commands.json,0,json,[5].argv[1],-O2
+v-nested-tables-20261010/differential/commands.json,0,json,[5].argv[2],-static
+v-nested-tables-20261010/differential/commands.json,0,json,[5].argv[3],-DNATIVE_ORACLE
+v-nested-tables-20261010/differential/commands.json,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-nested-tables-20261010/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-nested-tables-20261010/kvm/native.bc
+v-nested-tables-20261010/differential/commands.json,0,json,[5].argv[6],-o
+v-nested-tables-20261010/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-nested-tables-20261010/kvm/native
+v-nested-tables-20261010/differential/commands.json,0,json,[5].returncode,0
+v-nested-tables-20261010/differential/commands.json,0,json,[6].label,bpf-runner
+v-nested-tables-20261010/differential/commands.json,0,json,[6].argv.length,14
+v-nested-tables-20261010/differential/commands.json,0,json,[6].argv[0],clang-18
+v-nested-tables-20261010/differential/commands.json,0,json,[6].argv[1],-O2
+v-nested-tables-20261010/differential/commands.json,0,json,[6].argv[2],-static
+v-nested-tables-20261010/differential/commands.json,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-nested-tables-20261010/differential/commands.json,0,json,[6].argv[4],-I
+v-nested-tables-20261010/differential/commands.json,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+v-nested-tables-20261010/differential/commands.json,0,json,[6].argv[6],-I
+v-nested-tables-20261010/differential/commands.json,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+v-nested-tables-20261010/differential/commands.json,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-nested-tables-20261010/differential/commands.json,0,json,[6].argv[9],-lelf
+v-nested-tables-20261010/differential/commands.json,0,json,[6].argv[10],-lz
+v-nested-tables-20261010/differential/commands.json,0,json,[6].argv[11],-lzstd
+v-nested-tables-20261010/differential/commands.json,0,json,[6].argv[12],-o
+v-nested-tables-20261010/differential/commands.json,0,json,[6].argv[13],/workspaces/repository/.build/v-nested-tables-20261010/kvm/bpf
+v-nested-tables-20261010/differential/commands.json,0,json,[6].returncode,0
+v-nested-tables-20261010/differential/commands.json,0,json,[7].label,native-kvm
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv.length,16
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[2],-cpu
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[3],host
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[4],-smp
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[5],4
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[6],-m
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[7],1024
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[8],-kernel
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[10],-initrd
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-nested-tables-20261010/kvm/native-initramfs.gz
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[12],-append
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[14],-nographic
+v-nested-tables-20261010/differential/commands.json,0,json,[7].argv[15],-no-reboot
+v-nested-tables-20261010/differential/commands.json,0,json,[7].returncode,0
+v-nested-tables-20261010/differential/commands.json,0,json,[7].stopped_after_marker,true
+v-nested-tables-20261010/differential/commands.json,0,json,[8].label,bpf-kvm
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv.length,16
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[1],-enable-kvm
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[2],-cpu
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[3],host
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[4],-smp
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[5],4
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[6],-m
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[7],1024
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[8],-kernel
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[10],-initrd
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-nested-tables-20261010/kvm/bpf-initramfs.gz
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[12],-append
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[14],-nographic
+v-nested-tables-20261010/differential/commands.json,0,json,[8].argv[15],-no-reboot
+v-nested-tables-20261010/differential/commands.json,0,json,[8].returncode,0
+v-nested-tables-20261010/differential/commands.json,0,json,[8].stopped_after_marker,true
+v-nested-tables-20261010/differential/comparison.json,0,json,entry,nested_lookup_small
+v-nested-tables-20261010/differential/comparison.json,0,json,paired_cases,4096
+v-nested-tables-20261010/differential/comparison.json,0,json,differences,0
+v-nested-tables-20261010/differential/comparison.json,0,json,writer_address_input_mask,null
+v-nested-tables-20261010/differential/comparison.json,0,json,scalar_input_limit,null
+v-nested-tables-20261010/differential/comparison.json,0,json,percpu_scalar_storage,false
+v-nested-tables-20261010/differential/comparison.json,0,json,observation_start,null
+v-nested-tables-20261010/differential/comparison.json,0,json,observation_selector,false
+v-nested-tables-20261010/differential/comparison.json,0,json,writer_view,null
+v-nested-tables-20261010/differential/comparison.json,0,json,pinned_guest_cpu,null
+v-nested-tables-20261010/differential/comparison.json,0,json,verifier_entry,__wk_btf_6e65737465645f6c6f6f6b75705f736d616c6c
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results.length,215
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[0],0000000000000000
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[1],000000000000000b
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[2],0000000000000017
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[3],0000000000000025
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[4],0000000000000029
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[5],000000000000003b
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[6],000000000000003d
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[7],0000000000000049
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[8],0000000000000059
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[9],0000000000000065
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[10],0000000000000067
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[11],000000000000006b
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[12],000000000000006d
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[13],0000000000000071
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[14],000000000000007f
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[15],0000000000000083
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[16],0000000000000089
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[17],0000000000000095
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[18],0000000000000097
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[19],000000000000009d
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[20],00000000000000a3
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[21],00000000000000ad
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[22],00000000000000b3
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[23],00000000000000b5
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[24],00000000000000bb
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[25],00000000000000c6
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[26],0000000000000120
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[27],0000000000000150
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[28],0000000000000187
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[29],000000000000019e
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[30],00000000000001d8
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[31],00000000000001ea
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[32],00000000000001ec
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[33],00000000000001ee
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[34],00000000000001f8
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[35],00000000000001fc
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[36],0000000000000210
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[37],000000000000021e
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[38],0000000000000275
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[39],000000000000029a
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[40],00000000000002c9
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[41],00000000000002e0
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[42],0000000000000312
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[43],000000000000032e
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[44],0000000000000330
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[45],0000000000000336
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[46],000000000000033a
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[47],000000000000038f
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[48],00000000000003eb
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[49],000000000000040d
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[50],0000000000000426
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[51],000000000000044a
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[52],000000000000045c
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[53],000000000000047b
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[54],000000000000048c
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[55],0000000000000492
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[56],00000000000004ba
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[57],0000000000000502
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[58],000000000000050e
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[59],0000000000000520
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[60],000000000000052e
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[61],0000000000000532
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[62],0000000000000540
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[63],000000000000059b
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[64],00000000000005b2
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[65],00000000000005e9
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[66],0000000000000642
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[67],0000000000000672
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[68],000000000000069e
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[69],00000000000006b5
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[70],00000000000006c0
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[71],00000000000006d7
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[72],00000000000006ee
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[73],000000000000071a
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[74],000000000000073d
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[75],000000000000073e
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[76],0000000000000763
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[77],0000000000000766
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[78],000000000000076e
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[79],00000000000007a8
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[80],00000000000007aa
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[81],00000000000007ba
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[82],00000000000007bc
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[83],00000000000007c7
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[84],00000000000007c8
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[85],00000000000007ca
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[86],00000000000007cc
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[87],00000000000007d0
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[88],00000000000007d4
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[89],00000000000007e0
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[90],0000000000000829
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[91],00000000000008b2
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[92],00000000000008d7
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[93],000000000000090b
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[94],000000000000098a
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[95],00000000000009f7
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[96],0000000000000a07
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[97],0000000000000a1e
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[98],0000000000000a6d
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[99],0000000000000a6e
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[100],0000000000000a92
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[101],0000000000000a9e
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[102],0000000000000ad2
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[103],0000000000000ad8
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[104],0000000000000ade
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[105],0000000000000ae0
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[106],0000000000000aed
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[107],0000000000000af0
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[108],0000000000000b02
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[109],0000000000000b0a
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[110],0000000000000b10
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[111],0000000000000b19
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[112],0000000000000b39
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[113],0000000000000b82
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[114],0000000000000c05
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[115],0000000000000c3b
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[116],0000000000000c5e
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[117],0000000000000c84
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[118],0000000000000c8e
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[119],0000000000000c90
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[120],0000000000000cd0
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[121],0000000000000cde
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[122],0000000000000cf5
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[123],0000000000000d0e
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[124],0000000000000d33
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[125],0000000000000d3e
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[126],0000000000000d4c
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[127],0000000000000d5a
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[128],0000000000000d5c
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[129],0000000000000d97
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[130],0000000000000da5
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[131],0000000000000daf
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[132],0000000000000e44
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[133],0000000000000e59
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[134],0000000000000e67
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[135],0000000000000e7c
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[136],0000000000000ed1
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[137],0000000000000f49
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[138],0000000000000f6c
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[139],0000000000000f75
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[140],0000000000000f78
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[141],0000000000000fc6
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[142],0000000000000fcd
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[143],0000000000000fdd
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[144],0000000000001042
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[145],0000000000001044
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[146],0000000000001097
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[147],00000000000010a2
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[148],00000000000010b0
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[149],0000000000001109
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[150],000000000000114f
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[151],0000000000001164
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[152],0000000000001224
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[153],0000000000001235
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[154],00000000000012a0
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[155],00000000000012a2
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[156],00000000000012ae
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[157],00000000000012b0
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[158],00000000000012bb
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[159],0000000000001303
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[160],0000000000001304
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[161],000000000000131c
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[162],000000000000132b
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[163],0000000000001367
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[164],0000000000001385
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[165],0000000000001393
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[166],0000000000001398
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[167],00000000000013aa
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[168],00000000000013c8
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[169],00000000000013d4
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[170],00000000000013f3
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[171],0000000000001453
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[172],0000000000001483
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[173],00000000000014ce
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[174],00000000000014d0
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[175],00000000000014f9
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[176],0000000000001558
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[177],0000000000001559
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[178],000000000000155a
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[179],00000000000015a3
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[180],00000000000015ad
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[181],00000000000015ae
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[182],00000000000015f6
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[183],0000000000001602
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[184],000000000000164f
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[185],000000000000167b
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[186],0000000000001680
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[187],0000000000001692
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[188],00000000000016b1
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[189],00000000000016fd
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[190],0000000000001757
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[191],0000000000001832
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[192],000000000000187d
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[193],00000000000019a1
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[194],00000000000019ff
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[195],0000000000001aab
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[196],0000000000001adc
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[197],0000000000001b62
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[198],0000000000001bad
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[199],0000000000001c2d
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[200],0000000000001c4b
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[201],0000000000001cd1
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[202],0000000000001d1c
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[203],0000000000001d2f
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[204],0000000000001d4b
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[205],0000000000001ddb
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[206],0000000000001e0c
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[207],0000000000001e79
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[208],0000000000001eb9
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[209],0000000000001f5d
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[210],0000000000001f79
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[211],0000000000001f7b
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[212],0000000000001fc6
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[213],00000000000020e7
+v-nested-tables-20261010/differential/comparison.json,0,json,distinct_results[214],0000000000002123
+v-nested-tables-20261010/differential/comparison.json,0,json,first_argument_range.length,2
+v-nested-tables-20261010/differential/comparison.json,0,json,first_argument_range[0],1
+v-nested-tables-20261010/differential/comparison.json,0,json,first_argument_range[1],64
+v-nested-tables-20261010/differential/comparison.json,0,json,vcpus,4
+v-nested-tables-20261010/differential/comparison.json,0,json,native_source,/workspaces/repository/tools/componentizer/idioms/fixtures/constant_data_tables.c
+v-nested-tables-20261010/differential/comparison.json,0,json,native_control_bitcode,/workspaces/repository/results/v-nested-tables-20261010/control-native.bc
+v-nested-tables-20261010/differential/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-nested-tables-20261010/differential/comparison.json,0,json,bpf_unit,null
+v-nested-tables-20261010/differential/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/results/v-nested-tables-20261010/control-bpf.bc
+v-nested-tables-20261010/differential/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-nested-tables-20261010/differential/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-nested-tables-20261010/differential/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-nested-tables-20261010/differential/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-nested-tables-20261010/differential/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-nested-tables-20261010/differential/comparison.json,0,json,plugin_sha256,6bbfb64b704bf2ed346b8337734dfbb55fd0842f3945719d6c62ded622cbcf95
+v-nested-tables-20261010/differential/stock-verifier.log,1599,observation,text,processed 297 insns (limit 1000000) max_states_per_insn 2 total_states 29 peak_states 29 mark_read 0
+v-nested-tables-20261010/baseline-inat_get_escape_attribute/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":6,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-nested-tables-20261010/baseline-inat_get_group_attribute/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":36,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-nested-tables-20261010/candidate-inat_get_escape_attribute/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":6,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,rows,2
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,columns.length,5
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,columns[0],id
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,columns[1],function
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,columns[2],callees
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,columns[3],indirect
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,columns[4],assembly
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,malformed_rows,0
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,header_recognized,true
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,schema_known,true
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,schema_source,named header
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,outcomes.length,0
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,small_rows.length,2
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,small_rows[0].length,5
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,small_rows[0][0],0
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,small_rows[0][1],inat_get_escape_attribute
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,small_rows[0][2],
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,small_rows[0][3],0
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,small_rows[0][4],0
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,small_rows[1].length,5
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,small_rows[1][0],1
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,small_rows[1][1],inat_get_group_attribute
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,small_rows[1][2],
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,small_rows[1][3],0
+v-nested-tables-20261010/nested-units/functions-0.tsv,0,json,small_rows[1][4],0
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/tables.so,b8967b9196ff5a9f66606a29c7cee40b682eab9cee953ace13e772e9e82c746b
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/base.tar.gz,ec07869ab6af881e9177e3336d58a251e94c0e1a6827b800e4346426815c9d49
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/subprograms.so,6bbfb64b704bf2ed346b8337734dfbb55fd0842f3945719d6c62ded622cbcf95
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/source.patch,d2890ebdd2e692b112d796838bc5f16a34246bdb5ed7af6835d4418069560a26
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/base-commit,0d303eaefdbcf8681f2739cd3047d062eaff106e4ec519b84e88343321aa14b6
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/identity.json,29b60d4b3ca2734f44e855d71660641c0e8435de82355a28001974d4a7f8d773
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/tables.so,6efdad9e39d0444ffc66c1f600108bcd5962b90258d057e2433ccdbdd3745b6a
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/types.so,5ea8f04f687907727bd237676cb8b2b20fdb42ddf4eecf4fcbd3b2aa76430599
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/kop-bindings.so,b84378b5c6292951a09dd3eda227d0b8e60893da0336e256f4263ca10f12d168
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/loop-counts.so,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/arg-packets.so,6d645097855b3f0583b23e126c9b0ea67dad9cb81efb4f021d0998ef3bcd2691
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/subprograms.so,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/abi.so,b6194dccdcf31f14c6b6bf8fa9e6211eb774450384c8091839e569bb26b93672
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/units,5afbb99fae1d92043cc779b08a61e06d379ebdc79436d7a267a11e51f303f2f2
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/assembly.so,0f32b5676989cf3d05115bc86cf1400b751d88f12b370e18643aafd671ae4686
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-nested-tables-20261010/compiler-identities.json,0,json,compiler/wk/scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-nested-tables-20261010/differential-baseline/bpf-kvm.log,11,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EINVAL
+v-nested-tables-20261010/differential-baseline/bpf-kvm.log,12,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EINVAL
+v-nested-tables-20261010/differential-baseline/bpf-kvm.log,13,observation,text,libbpf: failed to load object '/program.o'
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,.length,9
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[0].label,native-source
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[0].argv.length,4
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[0],opt-18
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[1],-passes=verify
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-nested-tables-20261010/kvm-baseline/native.bc
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[0].argv[3],-disable-output
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[0].returncode,0
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[1].label,bpf-source
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[1].argv.length,4
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[1].argv[0],opt-18
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[1].argv[1],-passes=verify
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-nested-tables-20261010/kvm-baseline/bpf.bc
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[1].argv[3],-disable-output
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[1].returncode,0
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[2].label,bpf-constant-tables
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[2].argv.length,7
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[2].argv[0],opt-18
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[2].argv[2],/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/tables.so
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[2].argv[3],"-passes=ebpfos-constant-table-loads,verify"
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-nested-tables-20261010/kvm-baseline/bpf.bc
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[2].argv[5],-o
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-nested-tables-20261010/kvm-baseline/tables.bc
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[2].returncode,0
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[3].label,bpf-export-linkage
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[3].argv.length,8
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[0],opt-18
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[3],/workspaces/repository/results/v-nested-tables-20261010/compiler/subprograms.so
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-nested-tables-20261010/kvm-baseline/tables.bc
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[6],-o
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-nested-tables-20261010/kvm-baseline/fixed.bc
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[3].returncode,0
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[4].label,bpf-object
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[4].argv.length,7
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[4].argv[0],llc-18
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[4].argv[2],-mcpu=v3
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[4].argv[3],-filetype=obj
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-nested-tables-20261010/kvm-baseline/fixed.bc
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[4].argv[5],-o
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-nested-tables-20261010/kvm-baseline/program.o
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[4].returncode,0
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[5].label,native-runner
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[5].argv.length,8
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[0],clang-18
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[1],-O2
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[2],-static
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[3],-DNATIVE_ORACLE
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-nested-tables-20261010/kvm-baseline/native.bc
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[6],-o
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-nested-tables-20261010/kvm-baseline/native
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[5].returncode,0
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].label,bpf-runner
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].argv.length,14
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[0],clang-18
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[1],-O2
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[2],-static
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[4],-I
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[6],-I
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[9],-lelf
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[10],-lz
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[11],-lzstd
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[12],-o
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].argv[13],/workspaces/repository/.build/v-nested-tables-20261010/kvm-baseline/bpf
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[6].returncode,0
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].label,native-kvm
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv.length,16
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[1],-enable-kvm
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[2],-cpu
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[3],host
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[4],-smp
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[5],4
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[6],-m
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[7],1024
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[8],-kernel
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[10],-initrd
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-nested-tables-20261010/kvm-baseline/native-initramfs.gz
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[12],-append
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[14],-nographic
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].argv[15],-no-reboot
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].returncode,0
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[7].stopped_after_marker,true
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].label,bpf-kvm
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv.length,16
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[1],-enable-kvm
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[2],-cpu
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[3],host
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[4],-smp
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[5],4
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[6],-m
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[7],1024
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[8],-kernel
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[10],-initrd
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-nested-tables-20261010/kvm-baseline/bpf-initramfs.gz
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[12],-append
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[14],-nographic
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].argv[15],-no-reboot
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].returncode,0
+v-nested-tables-20261010/differential-baseline/commands.json,0,json,[8].stopped_after_marker,true
+v-nested-tables-20261010/differential-baseline/stock-verifier.log,283,observation,text,math between map_value pointer and register with unbounded min value is not allowed
+v-nested-tables-20261010/differential-baseline/stock-verifier.log,284,observation,text,processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+v-nested-tables-20261010/host-nested/twice-ir.log,28,repeated_observation,occurrences,16
+v-nested-tables-20261010/host-nested/twice-ir.log,28,repeated_observation,last_source_line,183
+v-nested-tables-20261010/host-nested/twice-ir.log,48,repeated_observation,occurrences,3
+v-nested-tables-20261010/host-nested/twice-ir.log,48,repeated_observation,last_source_line,134
+v-nested-tables-20261010/host-nested/twice-ir.log,53,repeated_observation,occurrences,4
+v-nested-tables-20261010/host-nested/twice-ir.log,53,repeated_observation,last_source_line,190
+v-nested-tables-20261010/host-nested/twice-ir.log,57,repeated_observation,occurrences,4
+v-nested-tables-20261010/host-nested/twice-ir.log,57,repeated_observation,last_source_line,194
+v-nested-tables-20261010/host-nested/twice-ir.log,28,observation,text,br label %table.result
+v-nested-tables-20261010/host-nested/twice-ir.log,48,observation,text,"table.result:                                     ; preds = %table.next4, %table.element3, %table.element1, %table.element"
+v-nested-tables-20261010/host-nested/twice-ir.log,53,observation,text,read:                                             ; preds = %table.result
+v-nested-tables-20261010/host-nested/twice-ir.log,57,observation,text,missing:                                          ; preds = %table.result
+v-nested-tables-20261010/host-nested/twice-ir.log,185,observation,text,"table.result:                                     ; preds = %table.next6, %table.element5, %table.element3, %table.element"
+v-nested-tables-20261010/host-nested/twice-ir.log,258,observation,text,ret i64 %result
+v-nested-tables-20261010/host-nested/commands.json,0,json,.length,13
+v-nested-tables-20261010/host-nested/commands.json,0,json,[0].label,assemble
+v-nested-tables-20261010/host-nested/commands.json,0,json,[0].argv.length,4
+v-nested-tables-20261010/host-nested/commands.json,0,json,[0].argv[0],llvm-as-18
+v-nested-tables-20261010/host-nested/commands.json,0,json,[0].argv[1],results/v-nested-tables-20261010/host-nested/source.ll
+v-nested-tables-20261010/host-nested/commands.json,0,json,[0].argv[2],-o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[0].argv[3],results/v-nested-tables-20261010/host-nested/source.bc
+v-nested-tables-20261010/host-nested/commands.json,0,json,[0].rc,0
+v-nested-tables-20261010/host-nested/commands.json,0,json,[1].label,lower
+v-nested-tables-20261010/host-nested/commands.json,0,json,[1].argv.length,6
+v-nested-tables-20261010/host-nested/commands.json,0,json,[1].argv[0],opt-18
+v-nested-tables-20261010/host-nested/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/tables.so
+v-nested-tables-20261010/host-nested/commands.json,0,json,[1].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-nested-tables-20261010/host-nested/commands.json,0,json,[1].argv[3],results/v-nested-tables-20261010/host-nested/source.bc
+v-nested-tables-20261010/host-nested/commands.json,0,json,[1].argv[4],-o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[1].argv[5],results/v-nested-tables-20261010/host-nested/fixed.bc
+v-nested-tables-20261010/host-nested/commands.json,0,json,[1].rc,0
+v-nested-tables-20261010/host-nested/commands.json,0,json,[2].label,fixed-ir
+v-nested-tables-20261010/host-nested/commands.json,0,json,[2].argv.length,4
+v-nested-tables-20261010/host-nested/commands.json,0,json,[2].argv[0],llvm-dis-18
+v-nested-tables-20261010/host-nested/commands.json,0,json,[2].argv[1],results/v-nested-tables-20261010/host-nested/fixed.bc
+v-nested-tables-20261010/host-nested/commands.json,0,json,[2].argv[2],-o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[2].argv[3],-
+v-nested-tables-20261010/host-nested/commands.json,0,json,[2].rc,0
+v-nested-tables-20261010/host-nested/commands.json,0,json,[3].label,repeat
+v-nested-tables-20261010/host-nested/commands.json,0,json,[3].argv.length,6
+v-nested-tables-20261010/host-nested/commands.json,0,json,[3].argv[0],opt-18
+v-nested-tables-20261010/host-nested/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/tables.so
+v-nested-tables-20261010/host-nested/commands.json,0,json,[3].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-nested-tables-20261010/host-nested/commands.json,0,json,[3].argv[3],results/v-nested-tables-20261010/host-nested/fixed.bc
+v-nested-tables-20261010/host-nested/commands.json,0,json,[3].argv[4],-o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[3].argv[5],results/v-nested-tables-20261010/host-nested/twice.bc
+v-nested-tables-20261010/host-nested/commands.json,0,json,[3].rc,0
+v-nested-tables-20261010/host-nested/commands.json,0,json,[4].label,twice-ir
+v-nested-tables-20261010/host-nested/commands.json,0,json,[4].argv.length,4
+v-nested-tables-20261010/host-nested/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-nested-tables-20261010/host-nested/commands.json,0,json,[4].argv[1],results/v-nested-tables-20261010/host-nested/twice.bc
+v-nested-tables-20261010/host-nested/commands.json,0,json,[4].argv[2],-o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[4].argv[3],-
+v-nested-tables-20261010/host-nested/commands.json,0,json,[4].rc,0
+v-nested-tables-20261010/host-nested/commands.json,0,json,[5].label,source-object
+v-nested-tables-20261010/host-nested/commands.json,0,json,[5].argv.length,7
+v-nested-tables-20261010/host-nested/commands.json,0,json,[5].argv[0],llc-18
+v-nested-tables-20261010/host-nested/commands.json,0,json,[5].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-nested-tables-20261010/host-nested/commands.json,0,json,[5].argv[2],-relocation-model=pic
+v-nested-tables-20261010/host-nested/commands.json,0,json,[5].argv[3],-filetype=obj
+v-nested-tables-20261010/host-nested/commands.json,0,json,[5].argv[4],results/v-nested-tables-20261010/host-nested/source.bc
+v-nested-tables-20261010/host-nested/commands.json,0,json,[5].argv[5],-o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[5].argv[6],results/v-nested-tables-20261010/host-nested/source.o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[5].rc,0
+v-nested-tables-20261010/host-nested/commands.json,0,json,[6].label,source-library
+v-nested-tables-20261010/host-nested/commands.json,0,json,[6].argv.length,5
+v-nested-tables-20261010/host-nested/commands.json,0,json,[6].argv[0],clang-18
+v-nested-tables-20261010/host-nested/commands.json,0,json,[6].argv[1],-shared
+v-nested-tables-20261010/host-nested/commands.json,0,json,[6].argv[2],results/v-nested-tables-20261010/host-nested/source.o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[6].argv[3],-o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[6].argv[4],results/v-nested-tables-20261010/host-nested/source.so
+v-nested-tables-20261010/host-nested/commands.json,0,json,[6].rc,0
+v-nested-tables-20261010/host-nested/commands.json,0,json,[7].label,fixed-object
+v-nested-tables-20261010/host-nested/commands.json,0,json,[7].argv.length,7
+v-nested-tables-20261010/host-nested/commands.json,0,json,[7].argv[0],llc-18
+v-nested-tables-20261010/host-nested/commands.json,0,json,[7].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-nested-tables-20261010/host-nested/commands.json,0,json,[7].argv[2],-relocation-model=pic
+v-nested-tables-20261010/host-nested/commands.json,0,json,[7].argv[3],-filetype=obj
+v-nested-tables-20261010/host-nested/commands.json,0,json,[7].argv[4],results/v-nested-tables-20261010/host-nested/fixed.bc
+v-nested-tables-20261010/host-nested/commands.json,0,json,[7].argv[5],-o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[7].argv[6],results/v-nested-tables-20261010/host-nested/fixed.o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[7].rc,0
+v-nested-tables-20261010/host-nested/commands.json,0,json,[8].label,fixed-library
+v-nested-tables-20261010/host-nested/commands.json,0,json,[8].argv.length,5
+v-nested-tables-20261010/host-nested/commands.json,0,json,[8].argv[0],clang-18
+v-nested-tables-20261010/host-nested/commands.json,0,json,[8].argv[1],-shared
+v-nested-tables-20261010/host-nested/commands.json,0,json,[8].argv[2],results/v-nested-tables-20261010/host-nested/fixed.o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[8].argv[3],-o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[8].argv[4],results/v-nested-tables-20261010/host-nested/fixed.so
+v-nested-tables-20261010/host-nested/commands.json,0,json,[8].rc,0
+v-nested-tables-20261010/host-nested/commands.json,0,json,[9].label,native
+v-nested-tables-20261010/host-nested/commands.json,0,json,[9].argv.length,5
+v-nested-tables-20261010/host-nested/commands.json,0,json,[9].argv[0],opt-18
+v-nested-tables-20261010/host-nested/commands.json,0,json,[9].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-nested-tables-20261010/host-nested/commands.json,0,json,[9].argv[2],results/v-nested-tables-20261010/host-nested/source.bc
+v-nested-tables-20261010/host-nested/commands.json,0,json,[9].argv[3],-o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[9].argv[4],results/v-nested-tables-20261010/host-nested/native.bc
+v-nested-tables-20261010/host-nested/commands.json,0,json,[9].rc,0
+v-nested-tables-20261010/host-nested/commands.json,0,json,[10].label,native-unchanged
+v-nested-tables-20261010/host-nested/commands.json,0,json,[10].argv.length,6
+v-nested-tables-20261010/host-nested/commands.json,0,json,[10].argv[0],opt-18
+v-nested-tables-20261010/host-nested/commands.json,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/tables.so
+v-nested-tables-20261010/host-nested/commands.json,0,json,[10].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-nested-tables-20261010/host-nested/commands.json,0,json,[10].argv[3],results/v-nested-tables-20261010/host-nested/native.bc
+v-nested-tables-20261010/host-nested/commands.json,0,json,[10].argv[4],-o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[10].argv[5],results/v-nested-tables-20261010/host-nested/native-fixed.bc
+v-nested-tables-20261010/host-nested/commands.json,0,json,[10].rc,0
+v-nested-tables-20261010/host-nested/commands.json,0,json,[11].label,native-ir
+v-nested-tables-20261010/host-nested/commands.json,0,json,[11].argv.length,4
+v-nested-tables-20261010/host-nested/commands.json,0,json,[11].argv[0],llvm-dis-18
+v-nested-tables-20261010/host-nested/commands.json,0,json,[11].argv[1],results/v-nested-tables-20261010/host-nested/native.bc
+v-nested-tables-20261010/host-nested/commands.json,0,json,[11].argv[2],-o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[11].argv[3],-
+v-nested-tables-20261010/host-nested/commands.json,0,json,[11].rc,0
+v-nested-tables-20261010/host-nested/commands.json,0,json,[12].label,native-fixed-ir
+v-nested-tables-20261010/host-nested/commands.json,0,json,[12].argv.length,4
+v-nested-tables-20261010/host-nested/commands.json,0,json,[12].argv[0],llvm-dis-18
+v-nested-tables-20261010/host-nested/commands.json,0,json,[12].argv[1],results/v-nested-tables-20261010/host-nested/native-fixed.bc
+v-nested-tables-20261010/host-nested/commands.json,0,json,[12].argv[2],-o
+v-nested-tables-20261010/host-nested/commands.json,0,json,[12].argv[3],-
+v-nested-tables-20261010/host-nested/commands.json,0,json,[12].rc,0
+v-nested-tables-20261010/host-nested/native-fixed-ir.log,83,observation,text,ret i64 %result
+v-nested-tables-20261010/host-nested/fixed-ir.log,28,repeated_observation,occurrences,16
+v-nested-tables-20261010/host-nested/fixed-ir.log,28,repeated_observation,last_source_line,183
+v-nested-tables-20261010/host-nested/fixed-ir.log,48,repeated_observation,occurrences,3
+v-nested-tables-20261010/host-nested/fixed-ir.log,48,repeated_observation,last_source_line,134
+v-nested-tables-20261010/host-nested/fixed-ir.log,53,repeated_observation,occurrences,4
+v-nested-tables-20261010/host-nested/fixed-ir.log,53,repeated_observation,last_source_line,190
+v-nested-tables-20261010/host-nested/fixed-ir.log,57,repeated_observation,occurrences,4
+v-nested-tables-20261010/host-nested/fixed-ir.log,57,repeated_observation,last_source_line,194
+v-nested-tables-20261010/host-nested/fixed-ir.log,28,observation,text,br label %table.result
+v-nested-tables-20261010/host-nested/fixed-ir.log,48,observation,text,"table.result:                                     ; preds = %table.next4, %table.element3, %table.element1, %table.element"
+v-nested-tables-20261010/host-nested/fixed-ir.log,53,observation,text,read:                                             ; preds = %table.result
+v-nested-tables-20261010/host-nested/fixed-ir.log,57,observation,text,missing:                                          ; preds = %table.result
+v-nested-tables-20261010/host-nested/fixed-ir.log,185,observation,text,"table.result:                                     ; preds = %table.next6, %table.element5, %table.element3, %table.element"
+v-nested-tables-20261010/host-nested/fixed-ir.log,258,observation,text,ret i64 %result
+v-nested-tables-20261010/host-nested/native-ir.log,83,observation,text,ret i64 %result
+v-nested-tables-20261010/host-nested/summary.json,0,json,host_pairs,181
+v-nested-tables-20261010/host-nested/summary.json,0,json,nested_pointer_loads,4
+v-nested-tables-20261010/host-nested/summary.json,0,json,nested_integer_loads,1
+v-nested-tables-20261010/host-nested/summary.json,0,json,chained_lookup_indices_retained,true
+v-nested-tables-20261010/host-nested/summary.json,0,json,modular_and_cross_row_addresses,true
+v-nested-tables-20261010/host-nested/summary.json,0,json,implicit_trailing_zero,true
+v-nested-tables-20261010/host-nested/summary.json,0,json,narrow_signed_indices,true
+v-nested-tables-20261010/host-nested/summary.json,0,json,exclusions,9
+v-nested-tables-20261010/host-nested/summary.json,0,json,native_unchanged,true
+v-nested-tables-20261010/host-nested/summary.json,0,json,idempotent,true
+v-nested-tables-20261010/host-nested/summary.json,0,json,stock_admission_claim,false
+v-nested-tables-20261010/focused-compile.json,0,json,.length,4
+v-nested-tables-20261010/focused-compile.json,0,json,[0].version,baseline
+v-nested-tables-20261010/focused-compile.json,0,json,[0].function,inat_get_escape_attribute
+v-nested-tables-20261010/focused-compile.json,0,json,[0].compiled,true
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands.length,6
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[0].stage,idioms
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[0].argv.length,8
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[0].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[0].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/sections.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[0].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/clamp.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[0].argv[3],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/fences.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[0].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[0].argv[5],/workspaces/repository/results/v-nested-tables-20261010/nested-units/0.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[0].argv[6],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[0].argv[7],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_escape_attribute/idioms.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[0].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[1].stage,assembly
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[1].argv.length,7
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[1].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/kop-bindings.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[1].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/assembly.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[1].argv[4],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_escape_attribute/idioms.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[1].argv[5],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[1].argv[6],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_escape_attribute/assembly.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[1].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].stage,optimize
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv.length,18
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/assembly.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/memory.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[3],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/bounds.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[4],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/cttz.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[5],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/returns.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[6],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/induction.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[7],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/loop-counts.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[8],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/offsets.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[9],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/scaled.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[10],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/rounded.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[11],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/identities.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[12],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/roundtrips.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[13],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/tables.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[14],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[15],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_escape_attribute/assembly.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[16],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].argv[17],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_escape_attribute/optimize.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[2].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[3].stage,types
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[3].argv.length,11
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[3].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/types.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[3].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/abi.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[3].argv[3],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/arg-packets.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[3].argv[4],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/subprograms.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[3].argv[5],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/fences.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[3].argv[6],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/wide-integers.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[3].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[3].argv[8],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_escape_attribute/optimize.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[3].argv[9],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[3].argv[10],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_escape_attribute/types.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[3].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[4].stage,assembly-requirements
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[4].argv.length,6
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[4].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[4].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/assembly.so
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[4].argv[2],"-passes=p-x86-require-lowered,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[4].argv[3],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_escape_attribute/types.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[4].argv[4],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[4].argv[5],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_escape_attribute/assembly-requirements.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[4].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[5].stage,codegen
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[5].argv.length,7
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[5].argv[0],llc-18
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[5].argv[1],-mtriple=bpf
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[5].argv[2],-mcpu=v3
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[5].argv[3],-filetype=obj
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[5].argv[4],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_escape_attribute/assembly-requirements.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[5].argv[5],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[5].argv[6],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_escape_attribute/program.o
+v-nested-tables-20261010/focused-compile.json,0,json,[0].commands[5].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[1].version,baseline
+v-nested-tables-20261010/focused-compile.json,0,json,[1].function,inat_get_group_attribute
+v-nested-tables-20261010/focused-compile.json,0,json,[1].compiled,true
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands.length,6
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[0].stage,idioms
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[0].argv.length,8
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[0].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[0].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/sections.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[0].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/clamp.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[0].argv[3],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/fences.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[0].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[0].argv[5],/workspaces/repository/results/v-nested-tables-20261010/nested-units/1.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[0].argv[6],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[0].argv[7],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_group_attribute/idioms.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[0].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[1].stage,assembly
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[1].argv.length,7
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[1].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/kop-bindings.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[1].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/assembly.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[1].argv[4],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_group_attribute/idioms.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[1].argv[5],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[1].argv[6],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_group_attribute/assembly.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[1].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].stage,optimize
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv.length,18
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/assembly.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/memory.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[3],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/bounds.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[4],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/cttz.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[5],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/returns.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[6],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/induction.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[7],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/loop-counts.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[8],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/offsets.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[9],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/scaled.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[10],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/rounded.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[11],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/identities.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[12],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/roundtrips.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[13],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/tables.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[14],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[15],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_group_attribute/assembly.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[16],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].argv[17],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_group_attribute/optimize.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[2].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[3].stage,types
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[3].argv.length,11
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[3].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/types.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[3].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/abi.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[3].argv[3],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/arg-packets.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[3].argv[4],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/subprograms.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[3].argv[5],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/fences.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[3].argv[6],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/wide-integers.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[3].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[3].argv[8],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_group_attribute/optimize.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[3].argv[9],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[3].argv[10],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_group_attribute/types.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[3].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[4].stage,assembly-requirements
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[4].argv.length,6
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[4].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[4].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/assembly.so
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[4].argv[2],"-passes=p-x86-require-lowered,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[4].argv[3],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_group_attribute/types.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[4].argv[4],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[4].argv[5],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_group_attribute/assembly-requirements.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[4].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[5].stage,codegen
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[5].argv.length,7
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[5].argv[0],llc-18
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[5].argv[1],-mtriple=bpf
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[5].argv[2],-mcpu=v3
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[5].argv[3],-filetype=obj
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[5].argv[4],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_group_attribute/assembly-requirements.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[5].argv[5],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[5].argv[6],/workspaces/repository/results/v-nested-tables-20261010/baseline-inat_get_group_attribute/program.o
+v-nested-tables-20261010/focused-compile.json,0,json,[1].commands[5].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[2].version,candidate
+v-nested-tables-20261010/focused-compile.json,0,json,[2].function,inat_get_escape_attribute
+v-nested-tables-20261010/focused-compile.json,0,json,[2].compiled,true
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands.length,6
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[0].stage,idioms
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[0].argv.length,8
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[0].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[0].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/sections.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[0].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/clamp.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[0].argv[3],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/fences.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[0].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[0].argv[5],/workspaces/repository/results/v-nested-tables-20261010/nested-units/0.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[0].argv[6],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[0].argv[7],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_escape_attribute/idioms.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[0].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[1].stage,assembly
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[1].argv.length,7
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[1].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/kop-bindings.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[1].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/assembly.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[1].argv[4],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_escape_attribute/idioms.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[1].argv[5],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[1].argv[6],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_escape_attribute/assembly.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[1].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].stage,optimize
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv.length,18
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/assembly.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/memory.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[3],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/bounds.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[4],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/cttz.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[5],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/returns.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[6],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/induction.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[7],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/loop-counts.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[8],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/offsets.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[9],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/scaled.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[10],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/rounded.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[11],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/identities.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[12],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/roundtrips.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[13],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/tables.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[14],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[15],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_escape_attribute/assembly.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[16],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].argv[17],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_escape_attribute/optimize.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[2].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[3].stage,types
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[3].argv.length,11
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[3].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/types.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[3].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/abi.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[3].argv[3],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/arg-packets.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[3].argv[4],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/subprograms.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[3].argv[5],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/fences.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[3].argv[6],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/wide-integers.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[3].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[3].argv[8],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_escape_attribute/optimize.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[3].argv[9],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[3].argv[10],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_escape_attribute/types.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[3].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[4].stage,assembly-requirements
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[4].argv.length,6
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[4].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[4].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/assembly.so
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[4].argv[2],"-passes=p-x86-require-lowered,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[4].argv[3],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_escape_attribute/types.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[4].argv[4],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[4].argv[5],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_escape_attribute/assembly-requirements.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[4].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[5].stage,codegen
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[5].argv.length,7
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[5].argv[0],llc-18
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[5].argv[1],-mtriple=bpf
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[5].argv[2],-mcpu=v3
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[5].argv[3],-filetype=obj
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[5].argv[4],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_escape_attribute/assembly-requirements.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[5].argv[5],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[5].argv[6],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_escape_attribute/program.o
+v-nested-tables-20261010/focused-compile.json,0,json,[2].commands[5].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[3].version,candidate
+v-nested-tables-20261010/focused-compile.json,0,json,[3].function,inat_get_group_attribute
+v-nested-tables-20261010/focused-compile.json,0,json,[3].compiled,true
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands.length,6
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[0].stage,idioms
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[0].argv.length,8
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[0].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[0].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/sections.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[0].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/clamp.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[0].argv[3],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/fences.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[0].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[0].argv[5],/workspaces/repository/results/v-nested-tables-20261010/nested-units/1.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[0].argv[6],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[0].argv[7],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_group_attribute/idioms.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[0].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[1].stage,assembly
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[1].argv.length,7
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[1].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/kop-bindings.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[1].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/assembly.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[1].argv[4],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_group_attribute/idioms.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[1].argv[5],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[1].argv[6],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_group_attribute/assembly.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[1].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].stage,optimize
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv.length,18
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/assembly.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/memory.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[3],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/bounds.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[4],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/cttz.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[5],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/returns.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[6],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/induction.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[7],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/loop-counts.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[8],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/offsets.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[9],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/scaled.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[10],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/rounded.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[11],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/identities.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[12],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/roundtrips.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[13],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/tables.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[14],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[15],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_group_attribute/assembly.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[16],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].argv[17],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_group_attribute/optimize.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[2].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[3].stage,types
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[3].argv.length,11
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[3].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/types.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[3].argv[2],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/abi.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[3].argv[3],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/arg-packets.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[3].argv[4],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/subprograms.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[3].argv[5],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/fences.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[3].argv[6],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/wide-integers.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[3].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[3].argv[8],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_group_attribute/optimize.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[3].argv[9],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[3].argv[10],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_group_attribute/types.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[3].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[4].stage,assembly-requirements
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[4].argv.length,6
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[4].argv[0],opt-18
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[4].argv[1],-load-pass-plugin=/workspaces/repository/results/v-nested-tables-20261010/compiler/wk/assembly.so
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[4].argv[2],"-passes=p-x86-require-lowered,verify"
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[4].argv[3],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_group_attribute/types.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[4].argv[4],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[4].argv[5],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_group_attribute/assembly-requirements.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[4].rc,0
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[5].stage,codegen
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[5].argv.length,7
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[5].argv[0],llc-18
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[5].argv[1],-mtriple=bpf
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[5].argv[2],-mcpu=v3
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[5].argv[3],-filetype=obj
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[5].argv[4],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_group_attribute/assembly-requirements.bc
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[5].argv[5],-o
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[5].argv[6],/workspaces/repository/results/v-nested-tables-20261010/candidate-inat_get_group_attribute/program.o
+v-nested-tables-20261010/focused-compile.json,0,json,[3].commands[5].rc,0
+v-nested-tables-20261010/prepare.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-nested-tables-20261010/prepare.log,4,field,functions,0
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,source_key,8f132fd83069a87a4bf14a3784ad0291e81d175986c85765b33065a79440a0ee
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,input.vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,input.image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.tables.so,6efdad9e39d0444ffc66c1f600108bcd5962b90258d057e2433ccdbdd3745b6a
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.types.so,5ea8f04f687907727bd237676cb8b2b20fdb42ddf4eecf4fcbd3b2aa76430599
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.kop-bindings.so,b84378b5c6292951a09dd3eda227d0b8e60893da0336e256f4263ca10f12d168
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.linker,e8540f4e75c88e846168a868e313ccba0434d70e9b75d03cf1ab0d1de645d898
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.asm-files.so,830dc7af260efa56d628c9948d49a8a0089fd5fb43c660fb3f5baa82386ce097
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.loop-counts.so,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.bindings.so,d6c00c83b0b987fa292337841f48e8d74a9df48bc532ef9b157c647c1ea28e38
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.arg-packets.so,6d645097855b3f0583b23e126c9b0ea67dad9cb81efb4f021d0998ef3bcd2691
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.subprograms.so,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.abi.so,b6194dccdcf31f14c6b6bf8fa9e6211eb774450384c8091839e569bb26b93672
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.units,5afbb99fae1d92043cc779b08a61e06d379ebdc79436d7a267a11e51f303f2f2
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.driver,11298e877c6cd4bc09d5a6336c7fee900cdcba8a7f177bc15e294b5356b5bc9a
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.assembly.so,0f32b5676989cf3d05115bc86cf1400b751d88f12b370e18643aafd671ae4686
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,kernel_build,null
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,git,47654b5b8bc1eb421f306c1265ee8ca867e7bc05
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,measurement_protocol.verifier_log_level,2
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages.length,5
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[0].length,3
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[0][0],idioms
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[0][1].length,3
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[0][1][0],sections
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[0][1][1],clamp
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[0][1][2],fences
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[1].length,3
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[1][0],assembly
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[1][1].length,2
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[1][1][0],kop-bindings
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[1][1][1],assembly
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2].length,3
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][0],optimize
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1].length,13
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][0],assembly
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][1],memory
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][2],bounds
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][3],cttz
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][4],returns
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][5],induction
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][6],loop-counts
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][7],offsets
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][8],scaled
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][9],rounded
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][10],identities
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][11],roundtrips
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][1][12],tables
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[3].length,3
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][0],types
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][1].length,6
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][1][0],types
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][1][1],abi
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][1][2],arg-packets
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][1][3],subprograms
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][1][4],fences
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][1][5],wide-integers
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[4].length,3
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[4][0],assembly-requirements
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[4][1].length,1
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[4][1][0],assembly
+v-nested-tables-20261010/compiler/wk/identity.json,0,json,lowering_stages[4][2],"p-x86-require-lowered,verify"
+v-nested-tables-20261010/differential-baseline-console.log,9,observation,text,RuntimeError: bpf KVM did not complete; see raw serial
+v-nested-tables-20261010/summary.json,0,json,rule,fold complete modular offsets through nested immutable arrays
+v-nested-tables-20261010/summary.json,0,json,whole_image_run,false
+v-nested-tables-20261010/summary.json,0,json,whole_image_admissions,pending WK
+v-nested-tables-20261010/summary.json,0,json,focused_expected_gain,2
+v-nested-tables-20261010/summary.json,0,json,new_pointer_or_write_contracts,false
+v-nested-tables-20261010/summary.json,0,json,core_comparison.length,4
+v-nested-tables-20261010/summary.json,0,json,core_comparison[0].variant,baseline
+v-nested-tables-20261010/summary.json,0,json,core_comparison[0].function,inat_get_escape_attribute
+v-nested-tables-20261010/summary.json,0,json,core_comparison[0].nested_table_geps,2
+v-nested-tables-20261010/summary.json,0,json,core_comparison[0].pointer_table_loads,2
+v-nested-tables-20261010/summary.json,0,json,core_comparison[0].instructions,38
+v-nested-tables-20261010/summary.json,0,json,core_comparison[0].instruction_count_kind,8-byte BPF slots
+v-nested-tables-20261010/summary.json,0,json,core_comparison[0].compiled,true
+v-nested-tables-20261010/summary.json,0,json,core_comparison[1].variant,baseline
+v-nested-tables-20261010/summary.json,0,json,core_comparison[1].function,inat_get_group_attribute
+v-nested-tables-20261010/summary.json,0,json,core_comparison[1].nested_table_geps,2
+v-nested-tables-20261010/summary.json,0,json,core_comparison[1].pointer_table_loads,2
+v-nested-tables-20261010/summary.json,0,json,core_comparison[1].instructions,43
+v-nested-tables-20261010/summary.json,0,json,core_comparison[1].instruction_count_kind,8-byte BPF slots
+v-nested-tables-20261010/summary.json,0,json,core_comparison[1].compiled,true
+v-nested-tables-20261010/summary.json,0,json,core_comparison[2].variant,candidate
+v-nested-tables-20261010/summary.json,0,json,core_comparison[2].function,inat_get_escape_attribute
+v-nested-tables-20261010/summary.json,0,json,core_comparison[2].nested_table_geps,0
+v-nested-tables-20261010/summary.json,0,json,core_comparison[2].pointer_table_loads,0
+v-nested-tables-20261010/summary.json,0,json,core_comparison[2].instructions,103
+v-nested-tables-20261010/summary.json,0,json,core_comparison[2].instruction_count_kind,8-byte BPF slots
+v-nested-tables-20261010/summary.json,0,json,core_comparison[2].compiled,true
+v-nested-tables-20261010/summary.json,0,json,core_comparison[3].variant,candidate
+v-nested-tables-20261010/summary.json,0,json,core_comparison[3].function,inat_get_group_attribute
+v-nested-tables-20261010/summary.json,0,json,core_comparison[3].nested_table_geps,0
+v-nested-tables-20261010/summary.json,0,json,core_comparison[3].pointer_table_loads,0
+v-nested-tables-20261010/summary.json,0,json,core_comparison[3].instructions,432
+v-nested-tables-20261010/summary.json,0,json,core_comparison[3].instruction_count_kind,8-byte BPF slots
+v-nested-tables-20261010/summary.json,0,json,core_comparison[3].compiled,true
+v-nested-tables-20261010/summary.json,0,json,differential.entry,nested_lookup_small
+v-nested-tables-20261010/summary.json,0,json,differential.paired_cases,4096
+v-nested-tables-20261010/summary.json,0,json,differential.differences,0
+v-nested-tables-20261010/summary.json,0,json,differential.writer_address_input_mask,null
+v-nested-tables-20261010/summary.json,0,json,differential.scalar_input_limit,null
+v-nested-tables-20261010/summary.json,0,json,differential.percpu_scalar_storage,false
+v-nested-tables-20261010/summary.json,0,json,differential.observation_start,null
+v-nested-tables-20261010/summary.json,0,json,differential.observation_selector,false
+v-nested-tables-20261010/summary.json,0,json,differential.writer_view,null
+v-nested-tables-20261010/summary.json,0,json,differential.pinned_guest_cpu,null
+v-nested-tables-20261010/summary.json,0,json,differential.verifier_entry,__wk_btf_6e65737465645f6c6f6f6b75705f736d616c6c
+v-nested-tables-20261010/summary.json,0,json,differential.distinct_results,215
+v-nested-tables-20261010/summary.json,0,json,differential.first_argument_range.length,2
+v-nested-tables-20261010/summary.json,0,json,differential.first_argument_range[0],1
+v-nested-tables-20261010/summary.json,0,json,differential.first_argument_range[1],64
+v-nested-tables-20261010/summary.json,0,json,differential.vcpus,4
+v-nested-tables-20261010/summary.json,0,json,differential.native_source,/workspaces/repository/tools/componentizer/idioms/fixtures/constant_data_tables.c
+v-nested-tables-20261010/summary.json,0,json,differential.native_control_bitcode,/workspaces/repository/results/v-nested-tables-20261010/control-native.bc
+v-nested-tables-20261010/summary.json,0,json,differential.native_scalar_global_inputs.length,0
+v-nested-tables-20261010/summary.json,0,json,differential.bpf_unit,null
+v-nested-tables-20261010/summary.json,0,json,differential.bpf_control_bitcode,/workspaces/repository/results/v-nested-tables-20261010/control-bpf.bc
+v-nested-tables-20261010/summary.json,0,json,differential.image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-nested-tables-20261010/summary.json,0,json,differential.image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-nested-tables-20261010/summary.json,0,json,differential.native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-nested-tables-20261010/summary.json,0,json,differential.native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-nested-tables-20261010/summary.json,0,json,differential.compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-nested-tables-20261010/summary.json,0,json,differential.plugin_sha256,6bbfb64b704bf2ed346b8337734dfbb55fd0842f3945719d6c62ded622cbcf95
+v-nested-tables-20261010/summary.json,0,json,independently_admitted_globals.length,3
+v-nested-tables-20261010/summary.json,0,json,independently_admitted_globals[0],nested_lookup_small
+v-nested-tables-20261010/summary.json,0,json,independently_admitted_globals[1],nested_lookup_large
+v-nested-tables-20261010/summary.json,0,json,independently_admitted_globals[2],nested_row_first
+v-nested-tables-20261010/summary.json,0,json,processed_instructions,297
+v-nested-tables-20261010/summary.json,0,json,verifier_limit,1000000
+v-nested-tables-20261010/summary.json,0,json,baseline,16 native cases; stock rejects unbounded map offset before eBPF execution; libbpf also records skipped .rel.data.rel.ro
+v-nested-tables-20261010/summary.json,0,json,host.host_pairs,181
+v-nested-tables-20261010/summary.json,0,json,host.nested_pointer_loads,4
+v-nested-tables-20261010/summary.json,0,json,host.nested_integer_loads,1
+v-nested-tables-20261010/summary.json,0,json,host.chained_lookup_indices_retained,true
+v-nested-tables-20261010/summary.json,0,json,host.modular_and_cross_row_addresses,true
+v-nested-tables-20261010/summary.json,0,json,host.implicit_trailing_zero,true
+v-nested-tables-20261010/summary.json,0,json,host.narrow_signed_indices,true
+v-nested-tables-20261010/summary.json,0,json,host.exclusions,9
+v-nested-tables-20261010/summary.json,0,json,host.native_unchanged,true
+v-nested-tables-20261010/summary.json,0,json,host.idempotent,true
+v-nested-tables-20261010/summary.json,0,json,host.stock_admission_claim,false
+v-nested-tables-20261010/summary.json,0,json,existing_host.pointer_origins_preserved,true
+v-nested-tables-20261010/summary.json,0,json,existing_host.scalar_values_preserved,true
+v-nested-tables-20261010/summary.json,0,json,existing_host.modular_gep_indices_preserved,true
+v-nested-tables-20261010/summary.json,0,json,existing_host.host_comparisons,30
+v-nested-tables-20261010/summary.json,0,json,existing_host.source_index_based_null_test_preserved,true
+v-nested-tables-20261010/summary.json,0,json,existing_host.mutable_weak_volatile_atomic_and_mismatched_objects_excluded,true
+v-nested-tables-20261010/summary.json,0,json,existing_host.function_tables_excluded,true
+v-nested-tables-20261010/summary.json,0,json,existing_host.native_unchanged,true
+v-nested-tables-20261010/summary.json,0,json,existing_host.idempotent,true
+v-nested-tables-20261010/summary.json,0,json,existing_host.packed_integer_host_cases,867
+v-nested-tables-20261010/summary.json,0,json,existing_host.packed_selection_limit,32
+v-nested-tables-20261010/summary.json,0,json,existing_host.packed_capacity_partial_volatile_atomic_excluded,true
+v-nested-tables-20261010/summary.json,0,json,existing_host.stock_admission_claim,false
+v-nested-tables-20261010/summary.json,0,json,images./workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-nested-tables-20261010/summary.json,0,json,images..build/kernel-x86_64/arch/x86/boot/bzImage,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-nested-tables-20261010/differential-console.log,1,observation,text,"{""entry"": ""nested_lookup_small"", ""paired_cases"": 4096, ""differences"": 0, ""distinct_results"": 215}"
+v-nested-tables-20261010/core-comparison.json,0,json,.length,4
+v-nested-tables-20261010/core-comparison.json,0,json,[0].variant,baseline
+v-nested-tables-20261010/core-comparison.json,0,json,[0].function,inat_get_escape_attribute
+v-nested-tables-20261010/core-comparison.json,0,json,[0].nested_table_geps,2
+v-nested-tables-20261010/core-comparison.json,0,json,[0].pointer_table_loads,2
+v-nested-tables-20261010/core-comparison.json,0,json,[0].instructions,38
+v-nested-tables-20261010/core-comparison.json,0,json,[0].instruction_count_kind,8-byte BPF slots
+v-nested-tables-20261010/core-comparison.json,0,json,[0].compiled,true
+v-nested-tables-20261010/core-comparison.json,0,json,[1].variant,baseline
+v-nested-tables-20261010/core-comparison.json,0,json,[1].function,inat_get_group_attribute
+v-nested-tables-20261010/core-comparison.json,0,json,[1].nested_table_geps,2
+v-nested-tables-20261010/core-comparison.json,0,json,[1].pointer_table_loads,2
+v-nested-tables-20261010/core-comparison.json,0,json,[1].instructions,43
+v-nested-tables-20261010/core-comparison.json,0,json,[1].instruction_count_kind,8-byte BPF slots
+v-nested-tables-20261010/core-comparison.json,0,json,[1].compiled,true
+v-nested-tables-20261010/core-comparison.json,0,json,[2].variant,candidate
+v-nested-tables-20261010/core-comparison.json,0,json,[2].function,inat_get_escape_attribute
+v-nested-tables-20261010/core-comparison.json,0,json,[2].nested_table_geps,0
+v-nested-tables-20261010/core-comparison.json,0,json,[2].pointer_table_loads,0
+v-nested-tables-20261010/core-comparison.json,0,json,[2].instructions,103
+v-nested-tables-20261010/core-comparison.json,0,json,[2].instruction_count_kind,8-byte BPF slots
+v-nested-tables-20261010/core-comparison.json,0,json,[2].compiled,true
+v-nested-tables-20261010/core-comparison.json,0,json,[3].variant,candidate
+v-nested-tables-20261010/core-comparison.json,0,json,[3].function,inat_get_group_attribute
+v-nested-tables-20261010/core-comparison.json,0,json,[3].nested_table_geps,0
+v-nested-tables-20261010/core-comparison.json,0,json,[3].pointer_table_loads,0
+v-nested-tables-20261010/core-comparison.json,0,json,[3].instructions,432
+v-nested-tables-20261010/core-comparison.json,0,json,[3].instruction_count_kind,8-byte BPF slots
+v-nested-tables-20261010/core-comparison.json,0,json,[3].compiled,true

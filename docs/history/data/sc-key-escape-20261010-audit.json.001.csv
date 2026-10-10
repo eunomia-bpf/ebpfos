@@ -1,0 +1,5 @@
+member,line_in_preview,record,key,value
+sc-key-escape-20261010-audit.json,0,json,archive,results/sc-key-escape-20261010.tar.gz
+sc-key-escape-20261010-audit.json,0,json,bytes,1853762
+sc-key-escape-20261010-audit.json,0,json,sha256,036e779ef024dab5625ada2324c41e254aec6a0e68bb5747e78a3b376de30b25
+sc-key-escape-20261010-audit.json,0,json,files_audited,544
