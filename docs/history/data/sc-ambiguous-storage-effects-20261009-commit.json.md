@@ -21,6 +21,4 @@ BusyBox, arbitrary interleavings or a semantic proof.
 
 ## Retention
 
-Raw remains until this analysis and all companion CSVs are pushed and its
-actual archive/member timestamps are older than a day. Its existing
-[INDEX](INDEX.md) entry records the original path and retention status.
+Raw removed after this analysis and its CSV were pushed (commit `c054cad4`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
