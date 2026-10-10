@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T16:57:23.188995+00:00. 3026 entries.
+Inventory updated 2026-10-10T16:57:26.179365+00:00. 3026 entries.
 
 Recorded retained storage: 19,990,953,984 allocated bytes (18.618 GiB). Raw storage freed and recorded in this inventory: 64,605,093,888 allocated bytes (60.168 GiB).
 
@@ -2977,7 +2977,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-overflow-results-20261010.tar.gz | 11,485,184 | 2026-10-10 | V: v-overflow-results-20261010 | [v-overflow-results-20261010.tar.gz.md](../../../docs/history/data/v-overflow-results-20261010.tar.gz.md) | [v-overflow-results-20261010.tar.gz.001.csv](../../../docs/history/data/v-overflow-results-20261010.tar.gz.001.csv) | retained archive |
 | v-packed-read-checkpoint-20261010.tar.gz | 4,018,176 | 2026-10-10 | V: v-packed-read-checkpoint-20261010 | [v-packed-read-checkpoint-20261010.tar.gz.md](../../../docs/history/data/v-packed-read-checkpoint-20261010.tar.gz.md) | [v-packed-read-checkpoint-20261010.tar.gz.001.csv](../../../docs/history/data/v-packed-read-checkpoint-20261010.tar.gz.001.csv) | retained archive |
 | v-packed-tables-20261010.tar.gz | 24,821,760 | 2026-10-10 | V: v-packed-tables-20261010 | [v-packed-tables-20261010.tar.gz.md](../../../docs/history/data/v-packed-tables-20261010.tar.gz.md) | [v-packed-tables-20261010.tar.gz.001.csv](../../../docs/history/data/v-packed-tables-20261010.tar.gz.001.csv) | retained archive |
-| v-pruned-integer-result-20261010 | 45,056 | 2026-10-10 | V: v-pruned-integer-result-20261010 |  |  | retained directory |
+| v-pruned-integer-result-20261010 | 45,056 | 2026-10-10 | V: v-pruned-integer-result-20261010 | [v-pruned-integer-result-20261010.md](../../../docs/history/data/v-pruned-integer-result-20261010.md) | [v-pruned-integer-result-20261010.001.csv](../../../docs/history/data/v-pruned-integer-result-20261010.001.csv) | retained directory |
 | v-pure-results-20261010.tar.gz | 24,141,824 | 2026-10-10 | V: v-pure-results-20261010 | [v-pure-results-20261010.tar.gz.md](../../../docs/history/data/v-pure-results-20261010.tar.gz.md) | [v-pure-results-20261010.tar.gz.001.csv](../../../docs/history/data/v-pure-results-20261010.tar.gz.001.csv) | retained archive |
 | v-record-array-20261010 | 46,342,144 | 2026-10-10 | V: v-record-array-20261010 | [v-record-array-20261010.md](../../../docs/history/data/v-record-array-20261010.md) | [v-record-array-20261010.001.csv](../../../docs/history/data/v-record-array-20261010.001.csv) | missing since prior inventory (removed outside DA) |
 | v-record-array-20261010.tar.gz | 25,305,088 | 2026-10-10 | V: v-record-array-20261010 | [v-record-array-20261010.tar.gz.md](../../../docs/history/data/v-record-array-20261010.tar.gz.md) | [v-record-array-20261010.tar.gz.001.csv](../../../docs/history/data/v-record-array-20261010.tar.gz.001.csv), [RECORD-ARRAY-BOUNDS-20261010.csv](../../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.csv) | retained archive |
