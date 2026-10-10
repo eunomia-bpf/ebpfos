@@ -187,8 +187,8 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **08-16:** [A readable metadata file still depended on its parent directory](../lessons/readable-file-versus-directory-search-permissions.md) — Parent mode made explicit; old directory mode/read outcome historically **open**, no current access failure established.
 - **08-17:** [An oracle required initial values after the protocol had advanced](../lessons/protocol-oracle-phase-state.md) — Fixed in the recorded scope.
 - **08-18:** [Read calls advanced the call sequence without changing file state](../lessons/call-sequence-state-frontier.md) — Role-state comparisons corrected; August conversion preflight repeated the distinction; compiled runtime obligations remain **open**.
-- **08-18:** [Reader failure after writer commit could invite a duplicate append](../lessons/committed-writer-reader-recovery.md) — Fixed in the recorded scope.
-- **08-18:** [Closing descriptors did not reclaim BPF objects immediately](../lessons/deferred-bpf-object-destruction.md) — Eventual-destruction oracle repaired; synchronous reclamation not claimed.
+- **08-18:** [Reader failure after writer commit could invite a duplicate append](../lessons/committed-writer-reader-recovery.md) — Writer effects retained and corrupt reader fenced in bounded KVM controls; compiled recovery remains **open**.
+- **08-18:** [Closing descriptors did not reclaim BPF objects immediately](../lessons/deferred-bpf-object-destruction.md) — Eventual ID-polling oracle repaired; call drain/general latency remain **open**, no synchronous freeing claimed.
 - **08-18:** [Generated dependency files retained the old workspace path](../lessons/dependency-files-old-workspace.md) — Fixed in the recorded scope.
 - **08-18:** [Unregistering callbacks did not retire every code reference](../lessons/effect-ledger-retirement.md) — Historical drains were scoped; complete compiled retirement remains **open**.
 - **08-18:** [A two-digit writer label violated the workload’s fixed record format](../lessons/fixed-width-workload-records.md) — Fixed in the recorded scope.
