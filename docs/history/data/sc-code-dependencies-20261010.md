@@ -1,38 +1,11 @@
-# sc-code-dependencies-20261010
+# Function-value dependencies in a compiler unit
 
-Recorded 2026-10-10 from `results/sc-code-dependencies-20261010`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/sc-code-dependencies-20261010/`. SC compares a code-dependency collector against selected canonical `20261006-2d3e88d9f` roots, using the WK `132432` input context and saved base `969557a6d`. The [dependency changes](sc-code-dependencies-20261010.dependency-delta.csv) retain each named root, added function-value dependencies and old/new import observations. These are host compiler diagnostics, not new closure admission.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc code dependencies 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The [preparation observations](sc-code-dependencies-20261010.preparation.csv) retain passing initializer-cycle, alias, function-value, declaration and retention/debug-exclusion controls. A focused unit-context check reports an unused-kind miss, stable unit bytes, retained changed metadata and equal full IR/BPF ELF. Initial batch builds fail to find `bpf/btf.h`; corrected build logs are empty. No completed final batch assessment or KVM verdict is retained at this snapshot, so raw remains held for SC's publication.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Current assessment: initializer/function-value references can expose code dependencies beyond direct calls, and the saved diagnostic identifies an accounting difference. It does not establish successful dynamic dispatch, compiled closure, semantic equivalence under replacement or a WK gain. The producing lane's active source changes and final execution remain separate from this preparation record.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-- `sc-code-dependencies-20261010/batch-build.log`: tools/componentizer/whole_kernel/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
-- `sc-code-dependencies-20261010/batch-build-complete-libs.log`: tools/componentizer/whole_kernel/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
-- `sc-code-dependencies-20261010/batch-build.log`: 1 error generated.
-- `sc-code-dependencies-20261010/lazy-units.log`: prepared contracts PASS
-- `sc-code-dependencies-20261010/controls.log`: initializer cycles, aliases, function values, declarations, retention/debug exclusions: pass
-- `sc-code-dependencies-20261010/unit-context.log`: PASS: observed unused-kind miss, stable unit bytes, retained changed metadata, identical full IR and BPF ELF
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 18 regular files and read 18 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- sc-code-dependencies-20261010/roots.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-CSV extracts: [sc-code-dependencies-20261010.001.csv](sc-code-dependencies-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

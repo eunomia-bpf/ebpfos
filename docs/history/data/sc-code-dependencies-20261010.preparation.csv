@@ -1,0 +1,8 @@
+source,base,canonical,wk,selected_roots,source_line,observation
+inputs.json,969557a6debdb102c222a7b651042ad6e3f36b2e,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,results/wk-20261010T132432Z/,34,,
+controls.log,,,,,1,"initializer cycles, aliases, function values, declarations, retention/debug exclusions: pass"
+unit-context.log,,,,,1,"PASS: observed unused-kind miss, stable unit bytes, retained changed metadata, identical full IR and BPF ELF"
+batch-build.log,,,,,5,tools/componentizer/whole_kernel/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+batch-build.log,,,,,8,1 error generated.
+batch-build-complete-libs.log,,,,,5,tools/componentizer/whole_kernel/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+batch-build-complete-libs.log,,,,,8,1 error generated.
