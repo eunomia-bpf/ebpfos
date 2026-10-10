@@ -214,10 +214,13 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-07:** [Deleting a selection rule exposed the ordinary lower file](../lessons/removed-selection-rule-exposed-lower-file.md) — Explicit HIDE repaired recorded withdrawal; no macro speedup established.
 - **08-07:** [A probe setup error could satisfy the expected syscall errno](../lessons/probe-setup-error-masqueraded-as-operation-errno.md) — Probe stage domains separated before fresh KVM validation.
 - **08-07:** [A cached FUSE open could finish after withdrawal acknowledgement](../lessons/cached-open-revocation-linearization.md) — Historical open/update ordering repaired; pathname withdrawal required separate invalidation.
+- **08-07:** [An uncollected counter was emitted as zero](../lessons/uncollected-counter-reported-as-zero.md) — Post-failure counter capture repaired; unmeasured zero received no credit.
 - **08-08:** [An ext4 mount could still have memory-backed or shared-host storage](../lessons/benchmark-storage-backing.md) — Backing ambiguity identified; mount type alone supplied no performance control.
 - **08-08:** [A fresh ext4 filesystem was not an empty directory](../lessons/ext4-lost-found-cleanup.md) — Fixed in the recorded scope.
 - **08-08:** [Unmount success was rejected by the wrong mountpoint exit code](../lessons/mountpoint-exit-status-contract.md) — Fixed in the recorded scope.
 - **08-08:** [A preloaded-policy lifecycle was not a cold-start result](../lessons/preloaded-policy-lifecycle-versus-cold-start.md) — Valid preloaded 256-path crossover; cold-start and universal advantages withheld.
+- **08-08:** [Registry reuse turned insertion timing into replacement timing](../lessons/reused-registry-compared-insertion-with-replacement.md) — Fresh registries repaired the reviewed diagnostic; bounded batch control passed KVM.
+- **08-08:** [Filesystem initialization could continue inside a timed condition](../lessons/filesystem-lazy-initialization-in-timing.md) — Initialization completed before timing; no quantified background-work defect claimed.
 - **08-15:** [Catch-up reported success without replaying work](../lessons/catchup-success-without-progress.md) — No-progress contract repaired in the historical streaming provider.
 - **08-15:** [File-byte continuity did not establish complete file semantics](../lessons/file-byte-contract-metadata.md) — Narrow contract declared; complete compiled Linux file semantics remain **open**.
 - **08-15:** [A prefix of the final file could still be a stale read](../lessons/final-prefix-stale-read.md) — Oracle design corrected; no observed corrupted read was claimed.

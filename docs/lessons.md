@@ -317,6 +317,9 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Measurement
 
+- [Filesystem initialization could continue inside a timed condition](lessons/filesystem-lazy-initialization-in-timing.md) — Formatting a filesystem can leave inode-table or journal initialization for later execution.
+- [An uncollected counter was emitted as zero](lessons/uncollected-counter-reported-as-zero.md) — A default zero after an early failure is not a measured counter value.
+- [Registry reuse turned insertion timing into replacement timing](lessons/reused-registry-compared-insertion-with-replacement.md) — A scalar-versus-batch comparison using the same live target IDs can charge the later arm for replacing existing registrations.
 - [Signed probe-load modes survived exported bytecode](lessons/signed-probe-dump-modes.md) — Signed fault-protected modes survived export while unsigned modes normalized, and actual faults still lost native status.
 - [A preloaded-policy lifecycle was not a cold-start result](lessons/preloaded-policy-lifecycle-versus-cold-start.md) — A lifecycle measurement that excludes one-time policy load and attach can be valid for many volumes sharing an existing policy.
 - [Child polling could quantize short loader timing](lessons/polling-process-completion-quantized-loader-time.md) — A coarse polling loop measures the delay before the parent notices child exit as well as the child workload.
