@@ -1,0 +1,80 @@
+member,line_in_preview,record,key,value
+px1-sleep-restart-20261010a/commands.json,0,json,.length,3
+px1-sleep-restart-20261010a/commands.json,0,json,[0].length,12
+px1-sleep-restart-20261010a/commands.json,0,json,[0][0],g++
+px1-sleep-restart-20261010a/commands.json,0,json,[0][1],-std=c++17
+px1-sleep-restart-20261010a/commands.json,0,json,[0][2],-O2
+px1-sleep-restart-20261010a/commands.json,0,json,[0][3],-g
+px1-sleep-restart-20261010a/commands.json,0,json,[0][4],-static
+px1-sleep-restart-20261010a/commands.json,0,json,[0][5],-pthread
+px1-sleep-restart-20261010a/commands.json,0,json,[0][6],-Wall
+px1-sleep-restart-20261010a/commands.json,0,json,[0][7],-Wextra
+px1-sleep-restart-20261010a/commands.json,0,json,[0][8],-Werror
+px1-sleep-restart-20261010a/commands.json,0,json,[0][9],/workspaces/repository/experiments/proto/sleeping-call-restart/probe.cpp
+px1-sleep-restart-20261010a/commands.json,0,json,[0][10],-o
+px1-sleep-restart-20261010a/commands.json,0,json,[0][11],/workspaces/repository/results/px1-sleep-restart-20261010a/px1-3kukd0sr/root/probe
+px1-sleep-restart-20261010a/commands.json,0,json,[1].length,6
+px1-sleep-restart-20261010a/commands.json,0,json,[1][0],cpio
+px1-sleep-restart-20261010a/commands.json,0,json,[1][1],--null
+px1-sleep-restart-20261010a/commands.json,0,json,[1][2],-o
+px1-sleep-restart-20261010a/commands.json,0,json,[1][3],-H
+px1-sleep-restart-20261010a/commands.json,0,json,[1][4],newc
+px1-sleep-restart-20261010a/commands.json,0,json,[1][5],--quiet
+px1-sleep-restart-20261010a/commands.json,0,json,[2].length,16
+px1-sleep-restart-20261010a/commands.json,0,json,[2][0],qemu-system-x86_64
+px1-sleep-restart-20261010a/commands.json,0,json,[2][1],-enable-kvm
+px1-sleep-restart-20261010a/commands.json,0,json,[2][2],-cpu
+px1-sleep-restart-20261010a/commands.json,0,json,[2][3],host
+px1-sleep-restart-20261010a/commands.json,0,json,[2][4],-smp
+px1-sleep-restart-20261010a/commands.json,0,json,[2][5],4
+px1-sleep-restart-20261010a/commands.json,0,json,[2][6],-m
+px1-sleep-restart-20261010a/commands.json,0,json,[2][7],512
+px1-sleep-restart-20261010a/commands.json,0,json,[2][8],-kernel
+px1-sleep-restart-20261010a/commands.json,0,json,[2][9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px1-sleep-restart-20261010a/commands.json,0,json,[2][10],-initrd
+px1-sleep-restart-20261010a/commands.json,0,json,[2][11],/workspaces/repository/results/px1-sleep-restart-20261010a/px1-3kukd0sr/initrd.gz
+px1-sleep-restart-20261010a/commands.json,0,json,[2][12],-append
+px1-sleep-restart-20261010a/commands.json,0,json,[2][13],console=ttyS0 loglevel=7 panic=-1 kunit.enable=0
+px1-sleep-restart-20261010a/commands.json,0,json,[2][14],-nographic
+px1-sleep-restart-20261010a/commands.json,0,json,[2][15],-no-reboot
+px1-sleep-restart-20261010a/summary.txt,1,observation,text,PX1_SLEEP mode=0 first_queued=4096 old_return=8192 new_return=0 retire_ns=150719390 bytes=8192 duplicate=0 equal_native=1
+px1-sleep-restart-20261010a/summary.txt,1,field,mode,0
+px1-sleep-restart-20261010a/summary.txt,1,field,first_queued,4096
+px1-sleep-restart-20261010a/summary.txt,1,field,old_return,8192
+px1-sleep-restart-20261010a/summary.txt,1,field,new_return,0
+px1-sleep-restart-20261010a/summary.txt,1,field,retire_ns,150719390
+px1-sleep-restart-20261010a/summary.txt,1,field,bytes,8192
+px1-sleep-restart-20261010a/summary.txt,1,field,duplicate,0
+px1-sleep-restart-20261010a/summary.txt,1,field,equal_native,1
+px1-sleep-restart-20261010a/summary.txt,2,observation,text,PX1_SLEEP mode=1 first_queued=4096 old_return=4096 new_return=8192 retire_ns=228970 bytes=12288 duplicate=4096 equal_native=0
+px1-sleep-restart-20261010a/summary.txt,2,field,mode,1
+px1-sleep-restart-20261010a/summary.txt,2,field,first_queued,4096
+px1-sleep-restart-20261010a/summary.txt,2,field,old_return,4096
+px1-sleep-restart-20261010a/summary.txt,2,field,new_return,8192
+px1-sleep-restart-20261010a/summary.txt,2,field,retire_ns,228970
+px1-sleep-restart-20261010a/summary.txt,2,field,bytes,12288
+px1-sleep-restart-20261010a/summary.txt,2,field,duplicate,4096
+px1-sleep-restart-20261010a/summary.txt,2,field,equal_native,0
+px1-sleep-restart-20261010a/summary.txt,3,observation,text,PX1_SLEEP mode=2 first_queued=4096 old_return=4096 new_return=4096 retire_ns=5775200 bytes=8192 duplicate=0 equal_native=1
+px1-sleep-restart-20261010a/summary.txt,3,field,mode,2
+px1-sleep-restart-20261010a/summary.txt,3,field,first_queued,4096
+px1-sleep-restart-20261010a/summary.txt,3,field,old_return,4096
+px1-sleep-restart-20261010a/summary.txt,3,field,new_return,4096
+px1-sleep-restart-20261010a/summary.txt,3,field,retire_ns,5775200
+px1-sleep-restart-20261010a/summary.txt,3,field,bytes,8192
+px1-sleep-restart-20261010a/summary.txt,3,field,duplicate,0
+px1-sleep-restart-20261010a/summary.txt,3,field,equal_native,1
+px1-sleep-restart-20261010a/summary.txt,4,observation,text,PX1_RESULT baseline_preserved=1 naive_duplicate_bytes=4096 progress_resume_preserved=1
+px1-sleep-restart-20261010a/summary.txt,4,field,baseline_preserved,1
+px1-sleep-restart-20261010a/summary.txt,4,field,naive_duplicate_bytes,4096
+px1-sleep-restart-20261010a/summary.txt,4,field,progress_resume_preserved,1
+px1-sleep-restart-20261010a/summary.txt,5,observation,text,PX1_EXIT=0
+px1-sleep-restart-20261010a/summary.txt,5,field,PX1_EXIT,0
+px1-sleep-restart-20261010a/console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px1-sleep-restart-20261010a/console.log.gz,350,observation,text,"[    3.235936] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+px1-sleep-restart-20261010a/console.log.gz,352,observation,text,[    3.252683] busybox (68) used greatest stack depth: 13848 bytes left
+px1-sleep-restart-20261010a/console.log.gz,358,observation,text,PX1_RESULT baseline_preserved=1 naive_duplicate_bytes=4096 progress_resume_preserved=1
+px1-sleep-restart-20261010a/console.log.gz,358,field,baseline_preserved,1
+px1-sleep-restart-20261010a/console.log.gz,358,field,naive_duplicate_bytes,4096
+px1-sleep-restart-20261010a/console.log.gz,358,field,progress_resume_preserved,1
+px1-sleep-restart-20261010a/console.log.gz,359,observation,text,[    3.478982] probe (72) used greatest stack depth: 13688 bytes left

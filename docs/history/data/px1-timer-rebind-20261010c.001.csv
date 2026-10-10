@@ -1,0 +1,130 @@
+member,line_in_preview,record,key,value
+px1-timer-rebind-20261010c/commands.json,0,json,.length,3
+px1-timer-rebind-20261010c/commands.json,0,json,[0].length,8
+px1-timer-rebind-20261010c/commands.json,0,json,[0][0],make
+px1-timer-rebind-20261010c/commands.json,0,json,[0][1],-s
+px1-timer-rebind-20261010c/commands.json,0,json,[0][2],-C
+px1-timer-rebind-20261010c/commands.json,0,json,[0][3],/workspaces/repository/kernel
+px1-timer-rebind-20261010c/commands.json,0,json,[0][4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px1-timer-rebind-20261010c/commands.json,0,json,[0][5],M=/workspaces/repository/results/px1-timer-rebind-20261010c/px1-3u2qc8ps/module
+px1-timer-rebind-20261010c/commands.json,0,json,[0][6],-j2
+px1-timer-rebind-20261010c/commands.json,0,json,[0][7],modules
+px1-timer-rebind-20261010c/commands.json,0,json,[1].length,6
+px1-timer-rebind-20261010c/commands.json,0,json,[1][0],cpio
+px1-timer-rebind-20261010c/commands.json,0,json,[1][1],--null
+px1-timer-rebind-20261010c/commands.json,0,json,[1][2],-o
+px1-timer-rebind-20261010c/commands.json,0,json,[1][3],-H
+px1-timer-rebind-20261010c/commands.json,0,json,[1][4],newc
+px1-timer-rebind-20261010c/commands.json,0,json,[1][5],--quiet
+px1-timer-rebind-20261010c/commands.json,0,json,[2].length,16
+px1-timer-rebind-20261010c/commands.json,0,json,[2][0],qemu-system-x86_64
+px1-timer-rebind-20261010c/commands.json,0,json,[2][1],-enable-kvm
+px1-timer-rebind-20261010c/commands.json,0,json,[2][2],-cpu
+px1-timer-rebind-20261010c/commands.json,0,json,[2][3],host
+px1-timer-rebind-20261010c/commands.json,0,json,[2][4],-smp
+px1-timer-rebind-20261010c/commands.json,0,json,[2][5],4
+px1-timer-rebind-20261010c/commands.json,0,json,[2][6],-m
+px1-timer-rebind-20261010c/commands.json,0,json,[2][7],512
+px1-timer-rebind-20261010c/commands.json,0,json,[2][8],-kernel
+px1-timer-rebind-20261010c/commands.json,0,json,[2][9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px1-timer-rebind-20261010c/commands.json,0,json,[2][10],-initrd
+px1-timer-rebind-20261010c/commands.json,0,json,[2][11],/workspaces/repository/results/px1-timer-rebind-20261010c/px1-3u2qc8ps/initrd.gz
+px1-timer-rebind-20261010c/commands.json,0,json,[2][12],-append
+px1-timer-rebind-20261010c/commands.json,0,json,[2][13],console=ttyS0 loglevel=7 panic=-1 kunit.enable=0
+px1-timer-rebind-20261010c/commands.json,0,json,[2][14],-nographic
+px1-timer-rebind-20261010c/commands.json,0,json,[2][15],-no-reboot
+px1-timer-rebind-20261010c/summary.txt,1,observation,text,[    2.139935] PX1_REBIND index=0 reload=1 old_first=1 old_last=2 future_first=2 future_last=2 timer_cpu=0 publish_ns=90 grace_ns=254009169 held_ns=250000379 active_after_grace=0 error=-22
+px1-timer-rebind-20261010c/summary.txt,1,field,index,0
+px1-timer-rebind-20261010c/summary.txt,1,field,reload,1
+px1-timer-rebind-20261010c/summary.txt,1,field,old_first,1
+px1-timer-rebind-20261010c/summary.txt,1,field,old_last,2
+px1-timer-rebind-20261010c/summary.txt,1,field,future_first,2
+px1-timer-rebind-20261010c/summary.txt,1,field,future_last,2
+px1-timer-rebind-20261010c/summary.txt,1,field,timer_cpu,0
+px1-timer-rebind-20261010c/summary.txt,1,field,publish_ns,90
+px1-timer-rebind-20261010c/summary.txt,1,field,grace_ns,254009169
+px1-timer-rebind-20261010c/summary.txt,1,field,held_ns,250000379
+px1-timer-rebind-20261010c/summary.txt,1,field,active_after_grace,0
+px1-timer-rebind-20261010c/summary.txt,1,field,error,-22
+px1-timer-rebind-20261010c/summary.txt,2,observation,text,[    2.144649] PX1_RESULT cases=0 expected_mixed_control=0 snapshot_cases=0 active=0 timer_pending=0 timer_code_ref=0 binding_code_ref=0 error=-22
+px1-timer-rebind-20261010c/summary.txt,2,field,cases,0
+px1-timer-rebind-20261010c/summary.txt,2,field,expected_mixed_control,0
+px1-timer-rebind-20261010c/summary.txt,2,field,snapshot_cases,0
+px1-timer-rebind-20261010c/summary.txt,2,field,active,0
+px1-timer-rebind-20261010c/summary.txt,2,field,timer_pending,0
+px1-timer-rebind-20261010c/summary.txt,2,field,timer_code_ref,0
+px1-timer-rebind-20261010c/summary.txt,2,field,binding_code_ref,0
+px1-timer-rebind-20261010c/summary.txt,2,field,error,-22
+px1-timer-rebind-20261010c/summary.txt,3,observation,text,[    2.466952] PX1_REBIND index=0 reload=1 old_first=1 old_last=2 future_first=2 future_last=2 timer_cpu=0 publish_ns=140 grace_ns=254053900 held_ns=250000720 active_after_grace=0 error=-22
+px1-timer-rebind-20261010c/summary.txt,3,field,index,0
+px1-timer-rebind-20261010c/summary.txt,3,field,reload,1
+px1-timer-rebind-20261010c/summary.txt,3,field,old_first,1
+px1-timer-rebind-20261010c/summary.txt,3,field,old_last,2
+px1-timer-rebind-20261010c/summary.txt,3,field,future_first,2
+px1-timer-rebind-20261010c/summary.txt,3,field,future_last,2
+px1-timer-rebind-20261010c/summary.txt,3,field,timer_cpu,0
+px1-timer-rebind-20261010c/summary.txt,3,field,publish_ns,140
+px1-timer-rebind-20261010c/summary.txt,3,field,grace_ns,254053900
+px1-timer-rebind-20261010c/summary.txt,3,field,held_ns,250000720
+px1-timer-rebind-20261010c/summary.txt,3,field,active_after_grace,0
+px1-timer-rebind-20261010c/summary.txt,3,field,error,-22
+px1-timer-rebind-20261010c/summary.txt,4,observation,text,[    2.471808] PX1_RESULT cases=0 expected_mixed_control=0 snapshot_cases=0 active=0 timer_pending=0 timer_code_ref=0 binding_code_ref=0 error=-22
+px1-timer-rebind-20261010c/summary.txt,4,field,cases,0
+px1-timer-rebind-20261010c/summary.txt,4,field,expected_mixed_control,0
+px1-timer-rebind-20261010c/summary.txt,4,field,snapshot_cases,0
+px1-timer-rebind-20261010c/summary.txt,4,field,active,0
+px1-timer-rebind-20261010c/summary.txt,4,field,timer_pending,0
+px1-timer-rebind-20261010c/summary.txt,4,field,timer_code_ref,0
+px1-timer-rebind-20261010c/summary.txt,4,field,binding_code_ref,0
+px1-timer-rebind-20261010c/summary.txt,4,field,error,-22
+px1-timer-rebind-20261010c/summary.txt,5,observation,text,PX1_EXIT=22
+px1-timer-rebind-20261010c/summary.txt,5,field,PX1_EXIT,22
+px1-timer-rebind-20261010c/console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px1-timer-rebind-20261010c/console.log.gz,349,observation,text,"[    1.742392] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+px1-timer-rebind-20261010c/console.log.gz,351,observation,text,[    1.759927] busybox (68) used greatest stack depth: 13848 bytes left
+px1-timer-rebind-20261010c/console.log.gz,355,observation,text,[    2.139935] PX1_REBIND index=0 reload=1 old_first=1 old_last=2 future_first=2 future_last=2 timer_cpu=0 publish_ns=90 grace_ns=254009169 held_ns=250000379 active_after_grace=0 error=-22
+px1-timer-rebind-20261010c/console.log.gz,355,field,index,0
+px1-timer-rebind-20261010c/console.log.gz,355,field,reload,1
+px1-timer-rebind-20261010c/console.log.gz,355,field,old_first,1
+px1-timer-rebind-20261010c/console.log.gz,355,field,old_last,2
+px1-timer-rebind-20261010c/console.log.gz,355,field,future_first,2
+px1-timer-rebind-20261010c/console.log.gz,355,field,future_last,2
+px1-timer-rebind-20261010c/console.log.gz,355,field,timer_cpu,0
+px1-timer-rebind-20261010c/console.log.gz,355,field,publish_ns,90
+px1-timer-rebind-20261010c/console.log.gz,355,field,grace_ns,254009169
+px1-timer-rebind-20261010c/console.log.gz,355,field,held_ns,250000379
+px1-timer-rebind-20261010c/console.log.gz,355,field,active_after_grace,0
+px1-timer-rebind-20261010c/console.log.gz,355,field,error,-22
+px1-timer-rebind-20261010c/console.log.gz,356,observation,text,[    2.144649] PX1_RESULT cases=0 expected_mixed_control=0 snapshot_cases=0 active=0 timer_pending=0 timer_code_ref=0 binding_code_ref=0 error=-22
+px1-timer-rebind-20261010c/console.log.gz,356,field,cases,0
+px1-timer-rebind-20261010c/console.log.gz,356,field,expected_mixed_control,0
+px1-timer-rebind-20261010c/console.log.gz,356,field,snapshot_cases,0
+px1-timer-rebind-20261010c/console.log.gz,356,field,active,0
+px1-timer-rebind-20261010c/console.log.gz,356,field,timer_pending,0
+px1-timer-rebind-20261010c/console.log.gz,356,field,timer_code_ref,0
+px1-timer-rebind-20261010c/console.log.gz,356,field,binding_code_ref,0
+px1-timer-rebind-20261010c/console.log.gz,356,field,error,-22
+px1-timer-rebind-20261010c/console.log.gz,357,observation,text,[    2.466952] PX1_REBIND index=0 reload=1 old_first=1 old_last=2 future_first=2 future_last=2 timer_cpu=0 publish_ns=140 grace_ns=254053900 held_ns=250000720 active_after_grace=0 error=-22
+px1-timer-rebind-20261010c/console.log.gz,357,field,index,0
+px1-timer-rebind-20261010c/console.log.gz,357,field,reload,1
+px1-timer-rebind-20261010c/console.log.gz,357,field,old_first,1
+px1-timer-rebind-20261010c/console.log.gz,357,field,old_last,2
+px1-timer-rebind-20261010c/console.log.gz,357,field,future_first,2
+px1-timer-rebind-20261010c/console.log.gz,357,field,future_last,2
+px1-timer-rebind-20261010c/console.log.gz,357,field,timer_cpu,0
+px1-timer-rebind-20261010c/console.log.gz,357,field,publish_ns,140
+px1-timer-rebind-20261010c/console.log.gz,357,field,grace_ns,254053900
+px1-timer-rebind-20261010c/console.log.gz,357,field,held_ns,250000720
+px1-timer-rebind-20261010c/console.log.gz,357,field,active_after_grace,0
+px1-timer-rebind-20261010c/console.log.gz,357,field,error,-22
+px1-timer-rebind-20261010c/console.log.gz,358,observation,text,[    2.471808] PX1_RESULT cases=0 expected_mixed_control=0 snapshot_cases=0 active=0 timer_pending=0 timer_code_ref=0 binding_code_ref=0 error=-22
+px1-timer-rebind-20261010c/console.log.gz,358,field,cases,0
+px1-timer-rebind-20261010c/console.log.gz,358,field,expected_mixed_control,0
+px1-timer-rebind-20261010c/console.log.gz,358,field,snapshot_cases,0
+px1-timer-rebind-20261010c/console.log.gz,358,field,active,0
+px1-timer-rebind-20261010c/console.log.gz,358,field,timer_pending,0
+px1-timer-rebind-20261010c/console.log.gz,358,field,timer_code_ref,0
+px1-timer-rebind-20261010c/console.log.gz,358,field,binding_code_ref,0
+px1-timer-rebind-20261010c/console.log.gz,358,field,error,-22
+px1-timer-rebind-20261010c/console.log.gz,359,observation,text,insmod: can't insert '/probe.ko': Invalid argument
+px1-timer-rebind-20261010c/console.log.gz,360,observation,text,[    2.492589] busybox (72) used greatest stack depth: 13632 bytes left

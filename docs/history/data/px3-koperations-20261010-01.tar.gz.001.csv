@@ -1,0 +1,201 @@
+member,line_in_preview,record,key,value
+px3-koperations-20261010-01/commands.json,0,json,.length,8
+px3-koperations-20261010-01/commands.json,0,json,[0].length,17
+px3-koperations-20261010-01/commands.json,0,json,[0][0],clang++-18
+px3-koperations-20261010-01/commands.json,0,json,[0][1],-O2
+px3-koperations-20261010-01/commands.json,0,json,[0][2],-ffreestanding
+px3-koperations-20261010-01/commands.json,0,json,[0][3],-fno-exceptions
+px3-koperations-20261010-01/commands.json,0,json,[0][4],-fno-rtti
+px3-koperations-20261010-01/commands.json,0,json,[0][5],-fno-stack-protector
+px3-koperations-20261010-01/commands.json,0,json,[0][6],-fno-pic
+px3-koperations-20261010-01/commands.json,0,json,[0][7],-no-pie
+px3-koperations-20261010-01/commands.json,0,json,[0][8],-mno-red-zone
+px3-koperations-20261010-01/commands.json,0,json,[0][9],-mno-sse
+px3-koperations-20261010-01/commands.json,0,json,[0][10],-mno-mmx
+px3-koperations-20261010-01/commands.json,0,json,[0][11],-nostdlib
+px3-koperations-20261010-01/commands.json,0,json,[0][12],"-Wl,-T,/workspaces/repository/experiments/proto/koperation-instructions/guest.ld"
+px3-koperations-20261010-01/commands.json,0,json,[0][13],"-Wl,--build-id=none"
+px3-koperations-20261010-01/commands.json,0,json,[0][14],/workspaces/repository/experiments/proto/koperation-instructions/guest.cpp
+px3-koperations-20261010-01/commands.json,0,json,[0][15],-o
+px3-koperations-20261010-01/commands.json,0,json,[0][16],/workspaces/repository/results/px3-koperations-20261010-01/build-wvucgqzr/guest.elf
+px3-koperations-20261010-01/commands.json,0,json,[1].length,5
+px3-koperations-20261010-01/commands.json,0,json,[1][0],llvm-objcopy-18
+px3-koperations-20261010-01/commands.json,0,json,[1][1],-O
+px3-koperations-20261010-01/commands.json,0,json,[1][2],binary
+px3-koperations-20261010-01/commands.json,0,json,[1][3],/workspaces/repository/results/px3-koperations-20261010-01/build-wvucgqzr/guest.elf
+px3-koperations-20261010-01/commands.json,0,json,[1][4],/workspaces/repository/results/px3-koperations-20261010-01/build-wvucgqzr/guest.bin
+px3-koperations-20261010-01/commands.json,0,json,[2].length,8
+px3-koperations-20261010-01/commands.json,0,json,[2][0],clang++-18
+px3-koperations-20261010-01/commands.json,0,json,[2][1],-O2
+px3-koperations-20261010-01/commands.json,0,json,[2][2],-Wall
+px3-koperations-20261010-01/commands.json,0,json,[2][3],-Wextra
+px3-koperations-20261010-01/commands.json,0,json,[2][4],-Werror
+px3-koperations-20261010-01/commands.json,0,json,[2][5],/workspaces/repository/experiments/proto/koperation-instructions/kvm.cpp
+px3-koperations-20261010-01/commands.json,0,json,[2][6],-o
+px3-koperations-20261010-01/commands.json,0,json,[2][7],/workspaces/repository/results/px3-koperations-20261010-01/build-wvucgqzr/kvm
+px3-koperations-20261010-01/commands.json,0,json,[3].length,3
+px3-koperations-20261010-01/commands.json,0,json,[3][0],llvm-objdump-18
+px3-koperations-20261010-01/commands.json,0,json,[3][1],-d
+px3-koperations-20261010-01/commands.json,0,json,[3][2],/workspaces/repository/results/px3-koperations-20261010-01/build-wvucgqzr/guest.elf
+px3-koperations-20261010-01/commands.json,0,json,[4].length,2
+px3-koperations-20261010-01/commands.json,0,json,[4][0],/workspaces/repository/results/px3-koperations-20261010-01/build-wvucgqzr/kvm
+px3-koperations-20261010-01/commands.json,0,json,[4][1],/workspaces/repository/results/px3-koperations-20261010-01/build-wvucgqzr/guest.bin
+px3-koperations-20261010-01/commands.json,0,json,[5].length,12
+px3-koperations-20261010-01/commands.json,0,json,[5][0],clang++-18
+px3-koperations-20261010-01/commands.json,0,json,[5][1],-O2
+px3-koperations-20261010-01/commands.json,0,json,[5][2],-static
+px3-koperations-20261010-01/commands.json,0,json,[5][3],-I/workspaces/repository/kernel/tools/lib
+px3-koperations-20261010-01/commands.json,0,json,[5][4],-I/workspaces/repository/kernel/tools/include
+px3-koperations-20261010-01/commands.json,0,json,[5][5],/workspaces/repository/experiments/proto/koperation-instructions/typing.cpp
+px3-koperations-20261010-01/commands.json,0,json,[5][6],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+px3-koperations-20261010-01/commands.json,0,json,[5][7],-lelf
+px3-koperations-20261010-01/commands.json,0,json,[5][8],-lz
+px3-koperations-20261010-01/commands.json,0,json,[5][9],-lzstd
+px3-koperations-20261010-01/commands.json,0,json,[5][10],-o
+px3-koperations-20261010-01/commands.json,0,json,[5][11],/workspaces/repository/results/px3-koperations-20261010-01/build-wvucgqzr/typing
+px3-koperations-20261010-01/commands.json,0,json,[6].length,2
+px3-koperations-20261010-01/commands.json,0,json,[6][0],clang++-18
+px3-koperations-20261010-01/commands.json,0,json,[6][1],--version
+px3-koperations-20261010-01/commands.json,0,json,[7].length,2
+px3-koperations-20261010-01/commands.json,0,json,[7][0],qemu-system-x86_64
+px3-koperations-20261010-01/commands.json,0,json,[7][1],--version
+px3-koperations-20261010-01/linux-console.log.gz,13,repeated_observation,occurrences,2
+px3-koperations-20261010-01/linux-console.log.gz,13,repeated_observation,last_source_line,16
+px3-koperations-20261010-01/linux-console.log.gz,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Oct  9 22:08:25 UTC 2026"
+px3-koperations-20261010-01/linux-console.log.gz,13,observation,text,calibrate_delay_direct() failed to get a good estimate for loops_per_jiffy.
+px3-koperations-20261010-01/linux-console.log.gz,18,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+px3-koperations-20261010-01/linux-console.log.gz,20,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+px3-koperations-20261010-01/linux-console.log.gz,24,observation,text,PX3_TYPE case=irq_pair admitted=1 errno=0 expected=1
+px3-koperations-20261010-01/linux-console.log.gz,24,field,case,irq_pair
+px3-koperations-20261010-01/linux-console.log.gz,24,field,admitted,1
+px3-koperations-20261010-01/linux-console.log.gz,24,field,errno,0
+px3-koperations-20261010-01/linux-console.log.gz,24,field,expected,1
+px3-koperations-20261010-01/linux-console.log.gz,25,observation,text,PX3_TYPE case=irq_unmatched admitted=0 errno=22 expected=0
+px3-koperations-20261010-01/linux-console.log.gz,25,field,case,irq_unmatched
+px3-koperations-20261010-01/linux-console.log.gz,25,field,admitted,0
+px3-koperations-20261010-01/linux-console.log.gz,25,field,errno,22
+px3-koperations-20261010-01/linux-console.log.gz,25,field,expected,0
+px3-koperations-20261010-01/linux-console.log.gz,26,observation,text,PX3_TYPE case=irq_forged admitted=0 errno=22 expected=0
+px3-koperations-20261010-01/linux-console.log.gz,26,field,case,irq_forged
+px3-koperations-20261010-01/linux-console.log.gz,26,field,admitted,0
+px3-koperations-20261010-01/linux-console.log.gz,26,field,errno,22
+px3-koperations-20261010-01/linux-console.log.gz,26,field,expected,0
+px3-koperations-20261010-01/linux-console.log.gz,27,observation,text,PX3_TYPE case=msr_scalar admitted=1 errno=0 expected=1
+px3-koperations-20261010-01/linux-console.log.gz,27,field,case,msr_scalar
+px3-koperations-20261010-01/linux-console.log.gz,27,field,admitted,1
+px3-koperations-20261010-01/linux-console.log.gz,27,field,errno,0
+px3-koperations-20261010-01/linux-console.log.gz,27,field,expected,1
+px3-koperations-20261010-01/linux-console.log.gz,28,observation,text,PX3_TYPE case=msr_dereference admitted=0 errno=13 expected=0
+px3-koperations-20261010-01/linux-console.log.gz,28,field,case,msr_dereference
+px3-koperations-20261010-01/linux-console.log.gz,28,field,admitted,0
+px3-koperations-20261010-01/linux-console.log.gz,28,field,errno,13
+px3-koperations-20261010-01/linux-console.log.gz,28,field,expected,0
+px3-koperations-20261010-01/linux-console.log.gz,29,observation,text,PX3_TYPE case=percpu_delta_scalar admitted=1 errno=0 expected=1
+px3-koperations-20261010-01/linux-console.log.gz,29,field,case,percpu_delta_scalar
+px3-koperations-20261010-01/linux-console.log.gz,29,field,admitted,1
+px3-koperations-20261010-01/linux-console.log.gz,29,field,errno,0
+px3-koperations-20261010-01/linux-console.log.gz,29,field,expected,1
+px3-koperations-20261010-01/linux-console.log.gz,30,observation,text,PX3_TYPE case=percpu_delta_dereference admitted=0 errno=13 expected=0
+px3-koperations-20261010-01/linux-console.log.gz,30,field,case,percpu_delta_dereference
+px3-koperations-20261010-01/linux-console.log.gz,30,field,admitted,0
+px3-koperations-20261010-01/linux-console.log.gz,30,field,errno,13
+px3-koperations-20261010-01/linux-console.log.gz,30,field,expected,0
+px3-koperations-20261010-01/linux-summary.txt,1,observation,text,PX3_IDS save=33306 restore=33305 msr=32885 this_cpu_off=52581
+px3-koperations-20261010-01/linux-summary.txt,1,field,save,33306
+px3-koperations-20261010-01/linux-summary.txt,1,field,restore,33305
+px3-koperations-20261010-01/linux-summary.txt,1,field,msr,32885
+px3-koperations-20261010-01/linux-summary.txt,1,field,this_cpu_off,52581
+px3-koperations-20261010-01/linux-summary.txt,2,observation,text,PX3_TYPE case=irq_pair admitted=1 errno=0 expected=1
+px3-koperations-20261010-01/linux-summary.txt,2,field,case,irq_pair
+px3-koperations-20261010-01/linux-summary.txt,2,field,admitted,1
+px3-koperations-20261010-01/linux-summary.txt,2,field,errno,0
+px3-koperations-20261010-01/linux-summary.txt,2,field,expected,1
+px3-koperations-20261010-01/linux-summary.txt,3,observation,text,PX3_TYPE case=irq_unmatched admitted=0 errno=22 expected=0
+px3-koperations-20261010-01/linux-summary.txt,3,field,case,irq_unmatched
+px3-koperations-20261010-01/linux-summary.txt,3,field,admitted,0
+px3-koperations-20261010-01/linux-summary.txt,3,field,errno,22
+px3-koperations-20261010-01/linux-summary.txt,3,field,expected,0
+px3-koperations-20261010-01/linux-summary.txt,4,observation,text,PX3_TYPE case=irq_forged admitted=0 errno=22 expected=0
+px3-koperations-20261010-01/linux-summary.txt,4,field,case,irq_forged
+px3-koperations-20261010-01/linux-summary.txt,4,field,admitted,0
+px3-koperations-20261010-01/linux-summary.txt,4,field,errno,22
+px3-koperations-20261010-01/linux-summary.txt,4,field,expected,0
+px3-koperations-20261010-01/linux-summary.txt,5,observation,text,PX3_TYPE case=msr_scalar admitted=1 errno=0 expected=1
+px3-koperations-20261010-01/linux-summary.txt,5,field,case,msr_scalar
+px3-koperations-20261010-01/linux-summary.txt,5,field,admitted,1
+px3-koperations-20261010-01/linux-summary.txt,5,field,errno,0
+px3-koperations-20261010-01/linux-summary.txt,5,field,expected,1
+px3-koperations-20261010-01/linux-summary.txt,6,observation,text,PX3_TYPE case=msr_dereference admitted=0 errno=13 expected=0
+px3-koperations-20261010-01/linux-summary.txt,6,field,case,msr_dereference
+px3-koperations-20261010-01/linux-summary.txt,6,field,admitted,0
+px3-koperations-20261010-01/linux-summary.txt,6,field,errno,13
+px3-koperations-20261010-01/linux-summary.txt,6,field,expected,0
+px3-koperations-20261010-01/linux-summary.txt,7,observation,text,PX3_TYPE case=percpu_delta_scalar admitted=1 errno=0 expected=1
+px3-koperations-20261010-01/linux-summary.txt,7,field,case,percpu_delta_scalar
+px3-koperations-20261010-01/linux-summary.txt,7,field,admitted,1
+px3-koperations-20261010-01/linux-summary.txt,7,field,errno,0
+px3-koperations-20261010-01/linux-summary.txt,7,field,expected,1
+px3-koperations-20261010-01/linux-summary.txt,8,observation,text,PX3_TYPE case=percpu_delta_dereference admitted=0 errno=13 expected=0
+px3-koperations-20261010-01/linux-summary.txt,8,field,case,percpu_delta_dereference
+px3-koperations-20261010-01/linux-summary.txt,8,field,admitted,0
+px3-koperations-20261010-01/linux-summary.txt,8,field,errno,13
+px3-koperations-20261010-01/linux-summary.txt,8,field,expected,0
+px3-koperations-20261010-01/linux-summary.txt,9,observation,text,PX3_TYPING_DONE errors=0 executed=0
+px3-koperations-20261010-01/linux-summary.txt,9,field,errors,0
+px3-koperations-20261010-01/linux-summary.txt,9,field,executed,0
+px3-koperations-20261010-01/linux-summary.txt,10,observation,text,PX3_EXIT=0
+px3-koperations-20261010-01/linux-summary.txt,10,field,PX3_EXIT,0
+px3-koperations-20261010-01/build.log.gz,655,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+px3-koperations-20261010-01/linux-command.json,0,json,.length,16
+px3-koperations-20261010-01/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-koperations-20261010-01/linux-command.json,0,json,[1],-enable-kvm
+px3-koperations-20261010-01/linux-command.json,0,json,[2],-cpu
+px3-koperations-20261010-01/linux-command.json,0,json,[3],host
+px3-koperations-20261010-01/linux-command.json,0,json,[4],-smp
+px3-koperations-20261010-01/linux-command.json,0,json,[5],4
+px3-koperations-20261010-01/linux-command.json,0,json,[6],-m
+px3-koperations-20261010-01/linux-command.json,0,json,[7],512
+px3-koperations-20261010-01/linux-command.json,0,json,[8],-kernel
+px3-koperations-20261010-01/linux-command.json,0,json,[9],/workspaces/repository/.build/p-rdmsr-admission-20261009/arch/x86/boot/bzImage
+px3-koperations-20261010-01/linux-command.json,0,json,[10],-initrd
+px3-koperations-20261010-01/linux-command.json,0,json,[11],/workspaces/repository/results/px3-koperations-20261010-01/px3-65jkfur3/initrd.gz
+px3-koperations-20261010-01/linux-command.json,0,json,[12],-append
+px3-koperations-20261010-01/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
+px3-koperations-20261010-01/linux-command.json,0,json,[14],-nographic
+px3-koperations-20261010-01/linux-command.json,0,json,[15],-no-reboot
+px3-koperations-20261010-01/cycles.json,0,json,irq_pair.0.minimum_tsc_ticks,16.6716
+px3-koperations-20261010-01/cycles.json,0,json,irq_pair.0.median_tsc_ticks,17.8992
+px3-koperations-20261010-01/cycles.json,0,json,irq_pair.0.maximum_tsc_ticks,20.6316
+px3-koperations-20261010-01/cycles.json,0,json,irq_pair.0.samples,9
+px3-koperations-20261010-01/cycles.json,0,json,irq_pair.1.minimum_tsc_ticks,18.007
+px3-koperations-20261010-01/cycles.json,0,json,irq_pair.1.median_tsc_ticks,18.1445
+px3-koperations-20261010-01/cycles.json,0,json,irq_pair.1.maximum_tsc_ticks,18.6175
+px3-koperations-20261010-01/cycles.json,0,json,irq_pair.1.samples,9
+px3-koperations-20261010-01/cycles.json,0,json,irq_pair.2.minimum_tsc_ticks,18.6769
+px3-koperations-20261010-01/cycles.json,0,json,irq_pair.2.median_tsc_ticks,18.7176
+px3-koperations-20261010-01/cycles.json,0,json,irq_pair.2.maximum_tsc_ticks,21.7811
+px3-koperations-20261010-01/cycles.json,0,json,irq_pair.2.samples,9
+px3-koperations-20261010-01/cycles.json,0,json,rdmsr_gsbase.0.minimum_tsc_ticks,123.4145
+px3-koperations-20261010-01/cycles.json,0,json,rdmsr_gsbase.0.median_tsc_ticks,124.7433
+px3-koperations-20261010-01/cycles.json,0,json,rdmsr_gsbase.0.maximum_tsc_ticks,432.6883
+px3-koperations-20261010-01/cycles.json,0,json,rdmsr_gsbase.0.samples,9
+px3-koperations-20261010-01/cycles.json,0,json,rdmsr_gsbase.1.minimum_tsc_ticks,125.048
+px3-koperations-20261010-01/cycles.json,0,json,rdmsr_gsbase.1.median_tsc_ticks,129.2093
+px3-koperations-20261010-01/cycles.json,0,json,rdmsr_gsbase.1.maximum_tsc_ticks,505.2388
+px3-koperations-20261010-01/cycles.json,0,json,rdmsr_gsbase.1.samples,9
+px3-koperations-20261010-01/cycles.json,0,json,rdmsr_gsbase.2.minimum_tsc_ticks,125.2163
+px3-koperations-20261010-01/cycles.json,0,json,rdmsr_gsbase.2.median_tsc_ticks,127.6253
+px3-koperations-20261010-01/cycles.json,0,json,rdmsr_gsbase.2.maximum_tsc_ticks,257.2636
+px3-koperations-20261010-01/cycles.json,0,json,rdmsr_gsbase.2.samples,9
+px3-koperations-20261010-01/cycles.json,0,json,this_cpu.0.minimum_tsc_ticks,3.0052
+px3-koperations-20261010-01/cycles.json,0,json,this_cpu.0.median_tsc_ticks,3.3363
+px3-koperations-20261010-01/cycles.json,0,json,this_cpu.0.maximum_tsc_ticks,3.6476
+px3-koperations-20261010-01/cycles.json,0,json,this_cpu.0.samples,9
+px3-koperations-20261010-01/cycles.json,0,json,this_cpu.1.minimum_tsc_ticks,3.3385
+px3-koperations-20261010-01/cycles.json,0,json,this_cpu.1.median_tsc_ticks,3.3429
+px3-koperations-20261010-01/cycles.json,0,json,this_cpu.1.maximum_tsc_ticks,11.5236
+px3-koperations-20261010-01/cycles.json,0,json,this_cpu.1.samples,9
+px3-koperations-20261010-01/cycles.json,0,json,this_cpu.2.minimum_tsc_ticks,5.3405
+px3-koperations-20261010-01/cycles.json,0,json,this_cpu.2.median_tsc_ticks,5.3801
+px3-koperations-20261010-01/cycles.json,0,json,this_cpu.2.maximum_tsc_ticks,8.7351
+px3-koperations-20261010-01/cycles.json,0,json,this_cpu.2.samples,9

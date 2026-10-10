@@ -1,0 +1,24 @@
+member,line_in_preview,record,key,value
+px3-interrupt-20261010-01/commands.json,0,json,.length,1
+px3-interrupt-20261010-01/commands.json,0,json,[0].length,8
+px3-interrupt-20261010-01/commands.json,0,json,[0][0],make
+px3-interrupt-20261010-01/commands.json,0,json,[0][1],-s
+px3-interrupt-20261010-01/commands.json,0,json,[0][2],-C
+px3-interrupt-20261010-01/commands.json,0,json,[0][3],/workspaces/repository/kernel
+px3-interrupt-20261010-01/commands.json,0,json,[0][4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px3-interrupt-20261010-01/commands.json,0,json,[0][5],M=/workspaces/repository/results/px3-interrupt-20261010-01/build-mv676t18/module
+px3-interrupt-20261010-01/commands.json,0,json,[0][6],-j2
+px3-interrupt-20261010-01/commands.json,0,json,[0][7],modules
+px3-interrupt-20261010-01/build.log.gz,1,observation,text,probe.c:15:17: error: ‘complete’ redeclared as different kind of symbol
+px3-interrupt-20261010-01/build.log.gz,15,observation,text,probe.c:20:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+px3-interrupt-20261010-01/build.log.gz,15,field,Werror,misleading-indentation]
+px3-interrupt-20261010-01/build.log.gz,21,observation,text,probe.c:21:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+px3-interrupt-20261010-01/build.log.gz,21,field,Werror,misleading-indentation]
+px3-interrupt-20261010-01/build.log.gz,28,observation,text,probe.c:34:3: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+px3-interrupt-20261010-01/build.log.gz,28,field,Werror,misleading-indentation]
+px3-interrupt-20261010-01/build.log.gz,35,observation,text,probe.c:15:17: error: ‘complete’ defined but not used [-Werror=unused-variable]
+px3-interrupt-20261010-01/build.log.gz,35,field,Werror,unused-variable]
+px3-interrupt-20261010-01/build.log.gz,39,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: probe.o] Error 1
+px3-interrupt-20261010-01/build.log.gz,40,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+px3-interrupt-20261010-01/build.log.gz,41,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+px3-interrupt-20261010-01/build.log.gz,42,observation,text,make: *** [Makefile:248: __sub-make] Error 2

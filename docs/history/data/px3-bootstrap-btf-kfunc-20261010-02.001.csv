@@ -1,0 +1,1313 @@
+member,line_in_preview,record,key,value
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,.length,16
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[0].length,9
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[0][0],clang-18
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[0][1],-target
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[0][2],bpf
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[0][3],-mcpu=v3
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[0][4],-O2
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[0][5],-c
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[0][6],/workspaces/repository/experiments/proto/bootstrap-btf-kfunc/component.c
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[0][7],-o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[0][8],/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/constant.o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[1].length,4
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[1][0],llvm-objcopy-18
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[1][1],--dump-section
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[1][2],socket=/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/constant.bin
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[1][3],/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/constant.o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[2].length,3
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[2][0],llvm-objdump-18
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[2][1],-dr
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[2][2],/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/constant.o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[3].length,10
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[3][0],clang-18
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[3][1],-target
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[3][2],bpf
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[3][3],-mcpu=v3
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[3][4],-O2
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[3][5],-DPAIR
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[3][6],-c
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[3][7],/workspaces/repository/experiments/proto/bootstrap-btf-kfunc/component.c
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[3][8],-o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[3][9],/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/pair.o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[4].length,4
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[4][0],llvm-objcopy-18
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[4][1],--dump-section
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[4][2],socket=/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/pair.bin
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[4][3],/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/pair.o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[5].length,3
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[5][0],llvm-objdump-18
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[5][1],-dr
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[5][2],/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/pair.o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[6].length,10
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[6][0],clang-18
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[6][1],-target
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[6][2],bpf
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[6][3],-mcpu=v3
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[6][4],-O2
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[6][5],-DUNLOCK
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[6][6],-c
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[6][7],/workspaces/repository/experiments/proto/bootstrap-btf-kfunc/component.c
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[6][8],-o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[6][9],/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/unlock.o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[7].length,4
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[7][0],llvm-objcopy-18
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[7][1],--dump-section
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[7][2],socket=/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/unlock.bin
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[7][3],/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/unlock.o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[8].length,3
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[8][0],llvm-objdump-18
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[8][1],-dr
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[8][2],/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/unlock.o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[9].length,10
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[9][0],clang-18
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[9][1],-target
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[9][2],bpf
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[9][3],-mcpu=v3
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[9][4],-O2
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[9][5],-DLEAK
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[9][6],-c
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[9][7],/workspaces/repository/experiments/proto/bootstrap-btf-kfunc/component.c
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[9][8],-o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[9][9],/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/leak.o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[10].length,4
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[10][0],llvm-objcopy-18
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[10][1],--dump-section
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[10][2],socket=/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/leak.bin
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[10][3],/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/leak.o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[11].length,3
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[11][0],llvm-objdump-18
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[11][1],-dr
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[11][2],/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/leak.o
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[12].length,8
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[12][0],make
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[12][1],-s
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[12][2],-C
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[12][3],/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/source
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[12][4],O=/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/build
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[12][5],LLVM=-18
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[12][6],-j2
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[12][7],olddefconfig
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[13].length,5
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[13][0],git
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[13][1],-C
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[13][2],/workspaces/repository/kernel
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[13][3],rev-parse
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[13][4],HEAD
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[14].length,4
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[14][0],git
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[14][1],-C
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[14][2],/workspaces/repository/kernel
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[14][3],diff
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[15].length,8
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[15][0],make
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[15][1],-s
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[15][2],-C
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[15][3],/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/source
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[15][4],O=/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/build
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[15][5],LLVM=-18
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[15][6],-j2
+px3-bootstrap-btf-kfunc-20261010-02/commands.json,0,json,[15][7],bzImage
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,154,repeated_observation,occurrences,7
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,154,repeated_observation,last_source_line,677
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,170,repeated_observation,occurrences,10
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,170,repeated_observation,last_source_line,551
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,171,repeated_observation,occurrences,17
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,171,repeated_observation,last_source_line,725
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,187,repeated_observation,occurrences,5
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,187,repeated_observation,last_source_line,534
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,608,repeated_observation,occurrences,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,608,repeated_observation,last_source_line,708
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,653,repeated_observation,occurrences,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,653,repeated_observation,last_source_line,755
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,9,observation,text,"Linux version 7.1.8-px3-boot-btf (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct 10 02:55:29 UTC 2026"
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,154,observation,text,PX3_BTF_VERIFIER: processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,155,observation,text,PX3_BTF_RESULT stage=pre_workqueues component=constant error=0 value=74565 jited=1 jit_bytes=27 verified=2 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,155,field,stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,155,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,155,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,155,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,155,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,155,field,jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,155,field,verified,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,155,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,155,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,170,observation,text,PX3_BTF_VERIFIER: calling kernel function bpf_rcu_read_lock is not allowed
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,171,observation,text,PX3_BTF_VERIFIER: processed 1 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,172,observation,text,PX3_BTF_RESULT stage=pre_workqueues component=pair error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,172,field,stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,172,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,172,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,172,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,172,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,172,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,172,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,172,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,172,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,187,observation,text,PX3_BTF_VERIFIER: calling kernel function bpf_rcu_read_unlock is not allowed
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,189,observation,text,PX3_BTF_RESULT stage=pre_workqueues component=unlock error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,189,field,stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,189,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,189,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,189,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,189,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,189,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,189,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,189,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,189,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,206,observation,text,PX3_BTF_RESULT stage=pre_workqueues component=leak error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,206,field,stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,206,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,206,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,206,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,206,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,206,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,206,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,206,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,206,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,243,observation,text,PX3_BTF_RESULT stage=early component=constant error=0 value=74565 jited=1 jit_bytes=27 verified=2 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,243,field,stage,early
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,243,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,243,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,243,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,243,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,243,field,jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,243,field,verified,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,243,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,243,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,260,observation,text,PX3_BTF_RESULT stage=early component=pair error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,260,field,stage,early
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,260,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,260,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,260,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,260,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,260,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,260,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,260,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,260,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,277,observation,text,PX3_BTF_RESULT stage=early component=unlock error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,277,field,stage,early
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,277,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,277,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,277,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,277,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,277,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,277,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,277,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,277,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,294,observation,text,PX3_BTF_RESULT stage=early component=leak error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,294,field,stage,early
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,294,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,294,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,294,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,294,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,294,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,294,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,294,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,294,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,325,observation,text,PX3_BTF_RESULT stage=pure component=constant error=0 value=74565 jited=1 jit_bytes=27 verified=2 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,325,field,stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,325,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,325,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,325,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,325,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,325,field,jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,325,field,verified,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,325,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,325,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,342,observation,text,PX3_BTF_RESULT stage=pure component=pair error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,342,field,stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,342,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,342,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,342,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,342,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,342,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,342,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,342,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,342,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,359,observation,text,PX3_BTF_RESULT stage=pure component=unlock error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,359,field,stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,359,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,359,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,359,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,359,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,359,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,359,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,359,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,359,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,376,observation,text,PX3_BTF_RESULT stage=pure component=leak error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,376,field,stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,376,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,376,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,376,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,376,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,376,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,376,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,376,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,376,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,401,observation,text,PX3_BTF_RESULT stage=core component=constant error=0 value=74565 jited=1 jit_bytes=27 verified=2 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,401,field,stage,core
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,401,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,401,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,401,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,401,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,401,field,jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,401,field,verified,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,401,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,401,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,418,observation,text,PX3_BTF_RESULT stage=core component=pair error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,418,field,stage,core
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,418,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,418,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,418,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,418,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,418,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,418,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,418,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,418,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,435,observation,text,PX3_BTF_RESULT stage=core component=unlock error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,435,field,stage,core
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,435,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,435,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,435,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,435,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,435,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,435,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,435,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,435,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,452,observation,text,PX3_BTF_RESULT stage=core component=leak error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,452,field,stage,core
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,452,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,452,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,452,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,452,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,452,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,452,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,452,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,452,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,460,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,462,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,502,observation,text,PX3_BTF_RESULT stage=pre_registration component=constant error=0 value=74565 jited=1 jit_bytes=27 verified=2 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,502,field,stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,502,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,502,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,502,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,502,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,502,field,jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,502,field,verified,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,502,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,502,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,519,observation,text,PX3_BTF_RESULT stage=pre_registration component=pair error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,519,field,stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,519,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,519,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,519,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,519,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,519,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,519,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,519,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,519,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,536,observation,text,PX3_BTF_RESULT stage=pre_registration component=unlock error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,536,field,stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,536,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,536,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,536,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,536,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,536,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,536,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,536,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,536,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,553,observation,text,PX3_BTF_RESULT stage=pre_registration component=leak error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,553,field,stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,553,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,553,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,553,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,553,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,553,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,553,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,553,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,553,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,554,observation,text,PX3_BTF_REGISTER error=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,554,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,578,observation,text,PX3_BTF_RESULT stage=post_registration component=constant error=0 value=74565 jited=1 jit_bytes=27 verified=2 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,578,field,stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,578,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,578,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,578,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,578,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,578,field,jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,578,field,verified,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,578,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,578,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,608,observation,text,PX3_BTF_VERIFIER: processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,609,observation,text,PX3_BTF_RESULT stage=post_registration component=pair error=0 value=74565 jited=1 jit_bytes=37 verified=4 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,609,field,stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,609,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,609,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,609,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,609,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,609,field,jit_bytes,37
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,609,field,verified,4
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,609,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,609,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,626,observation,text,PX3_BTF_RESULT stage=post_registration component=unlock error=-22 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,626,field,stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,626,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,626,field,error,-22
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,626,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,626,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,626,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,626,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,626,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,626,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,653,observation,text,PX3_BTF_VERIFIER: processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,654,observation,text,PX3_BTF_RESULT stage=post_registration component=leak error=-22 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,654,field,stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,654,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,654,field,error,-22
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,654,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,654,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,654,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,654,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,654,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,654,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,678,observation,text,PX3_BTF_RESULT stage=late component=constant error=0 value=74565 jited=1 jit_bytes=27 verified=2 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,678,field,stage,late
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,678,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,678,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,678,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,678,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,678,field,jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,678,field,verified,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,678,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,678,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,709,observation,text,PX3_BTF_RESULT stage=late component=pair error=0 value=74565 jited=1 jit_bytes=37 verified=4 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,709,field,stage,late
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,709,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,709,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,709,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,709,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,709,field,jit_bytes,37
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,709,field,verified,4
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,709,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,709,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,726,observation,text,PX3_BTF_RESULT stage=late component=unlock error=-22 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,726,field,stage,late
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,726,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,726,field,error,-22
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,726,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,726,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,726,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,726,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,726,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,726,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,756,observation,text,PX3_BTF_RESULT stage=late component=leak error=-22 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,756,field,stage,late
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,756,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,756,field,error,-22
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,756,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,756,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,756,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,756,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,756,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-console.log.gz,756,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,3,repeated_observation,occurrences,56
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,3,repeated_observation,last_source_line,561
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,4,repeated_observation,occurrences,28
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,4,repeated_observation,last_source_line,551
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,5,repeated_observation,occurrences,67
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,5,repeated_observation,last_source_line,569
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,6,repeated_observation,occurrences,28
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,6,repeated_observation,last_source_line,553
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,7,repeated_observation,occurrences,28
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,7,repeated_observation,last_source_line,554
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,8,repeated_observation,occurrences,28
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,8,repeated_observation,last_source_line,555
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,9,repeated_observation,occurrences,28
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,9,repeated_observation,last_source_line,556
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,11,repeated_observation,occurrences,28
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,11,repeated_observation,last_source_line,558
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,12,repeated_observation,occurrences,28
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,12,repeated_observation,last_source_line,559
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,13,repeated_observation,occurrences,45
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,13,repeated_observation,last_source_line,571
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,15,repeated_observation,occurrences,11
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,15,repeated_observation,last_source_line,566
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,16,repeated_observation,occurrences,11
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,16,repeated_observation,last_source_line,567
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,17,repeated_observation,occurrences,11
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,17,repeated_observation,last_source_line,568
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,19,repeated_observation,occurrences,11
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,19,repeated_observation,last_source_line,570
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,21,repeated_observation,occurrences,11
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,21,repeated_observation,last_source_line,565
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,22,repeated_observation,occurrences,11
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,22,repeated_observation,last_source_line,573
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,23,repeated_observation,occurrences,7
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,23,repeated_observation,last_source_line,499
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,38,repeated_observation,occurrences,14
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,38,repeated_observation,last_source_line,562
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,39,repeated_observation,occurrences,10
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,39,repeated_observation,last_source_line,373
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,40,repeated_observation,occurrences,17
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,40,repeated_observation,last_source_line,547
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,55,repeated_observation,occurrences,9
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,55,repeated_observation,last_source_line,545
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,56,repeated_observation,occurrences,5
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,56,repeated_observation,last_source_line,356
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,415,repeated_observation,occurrences,4
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,415,repeated_observation,last_source_line,563
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,419,repeated_observation,occurrences,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,419,repeated_observation,last_source_line,519
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,421,repeated_observation,occurrences,4
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,421,repeated_observation,last_source_line,572
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,428,repeated_observation,occurrences,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,428,repeated_observation,last_source_line,528
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,430,repeated_observation,occurrences,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,430,repeated_observation,last_source_line,530
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,446,repeated_observation,occurrences,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,446,repeated_observation,last_source_line,546
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,474,repeated_observation,occurrences,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,474,repeated_observation,last_source_line,574
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,475,repeated_observation,occurrences,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,475,repeated_observation,last_source_line,575
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,1,observation,text,PX3_BTF_STAGE stage=pre_workqueues pid=1 online=1 irqs_disabled=0 slab=1 btf_error=0 btf_bytes=2418571 btf_types=55957 lock_id=33442 unlock_id=33443 boot_ns=96000000
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,1,field,stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,1,field,pid,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,1,field,online,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,1,field,irqs_disabled,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,1,field,slab,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,1,field,btf_error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,1,field,btf_bytes,2418571
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,1,field,btf_types,55957
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,1,field,lock_id,33442
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,1,field,unlock_id,33443
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,1,field,boot_ns,96000000
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,2,observation,text,PX3_BTF_CHECK stage=pre_workqueues component=constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,2,field,stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,2,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,3,observation,text,PX3_BTF_VERIFIER: 0:
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,4,observation,text,PX3_BTF_VERIFIER:  R1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,5,observation,text,PX3_BTF_VERIFIER: =
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,6,observation,text,PX3_BTF_VERIFIER: ctx
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,7,observation,text,PX3_BTF_VERIFIER: (
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,8,observation,text,PX3_BTF_VERIFIER: )
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,9,observation,text,PX3_BTF_VERIFIER:  R10
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,11,observation,text,PX3_BTF_VERIFIER: fp
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,12,observation,text,PX3_BTF_VERIFIER: 0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,13,observation,text,PX3_BTF_VERIFIER:
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,15,observation,text,PX3_BTF_VERIFIER: (b4) w0 = 74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,16,observation,text,PX3_BTF_VERIFIER:                     ;
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,17,observation,text,PX3_BTF_VERIFIER:  R0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,19,observation,text,PX3_BTF_VERIFIER: 0x12345
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,21,observation,text,PX3_BTF_VERIFIER: 1:
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,22,observation,text,PX3_BTF_VERIFIER: (95) exit
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,23,observation,text,PX3_BTF_VERIFIER: processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,24,observation,text,PX3_BTF_RESULT stage=pre_workqueues component=constant error=0 value=74565 jited=1 jit_bytes=27 verified=2 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,24,field,stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,24,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,24,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,24,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,24,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,24,field,jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,24,field,verified,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,24,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,24,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,25,observation,text,PX3_BTF_CHECK stage=pre_workqueues component=pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,25,field,stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,25,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,38,observation,text,PX3_BTF_VERIFIER: (85) call bpf_rcu_read_lock#33442
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,39,observation,text,PX3_BTF_VERIFIER: calling kernel function bpf_rcu_read_lock is not allowed
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,40,observation,text,PX3_BTF_VERIFIER: processed 1 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,41,observation,text,PX3_BTF_RESULT stage=pre_workqueues component=pair error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,41,field,stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,41,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,41,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,41,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,41,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,41,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,41,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,41,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,41,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,42,observation,text,PX3_BTF_CHECK stage=pre_workqueues component=unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,42,field,stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,42,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,55,observation,text,PX3_BTF_VERIFIER: (85) call bpf_rcu_read_unlock#33443
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,56,observation,text,PX3_BTF_VERIFIER: calling kernel function bpf_rcu_read_unlock is not allowed
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,58,observation,text,PX3_BTF_RESULT stage=pre_workqueues component=unlock error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,58,field,stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,58,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,58,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,58,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,58,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,58,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,58,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,58,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,58,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,59,observation,text,PX3_BTF_CHECK stage=pre_workqueues component=leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,59,field,stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,59,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,75,observation,text,PX3_BTF_RESULT stage=pre_workqueues component=leak error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,75,field,stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,75,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,75,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,75,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,75,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,75,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,75,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,75,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,75,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,76,observation,text,PX3_BTF_STAGE stage=early pid=1 online=1 irqs_disabled=0 slab=1 btf_error=0 btf_bytes=2418571 btf_types=55957 lock_id=33442 unlock_id=33443 boot_ns=236000000
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,76,field,stage,early
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,76,field,pid,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,76,field,online,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,76,field,irqs_disabled,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,76,field,slab,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,76,field,btf_error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,76,field,btf_bytes,2418571
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,76,field,btf_types,55957
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,76,field,lock_id,33442
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,76,field,unlock_id,33443
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,76,field,boot_ns,236000000
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,77,observation,text,PX3_BTF_CHECK stage=early component=constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,77,field,stage,early
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,77,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,99,observation,text,PX3_BTF_RESULT stage=early component=constant error=0 value=74565 jited=1 jit_bytes=27 verified=2 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,99,field,stage,early
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,99,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,99,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,99,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,99,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,99,field,jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,99,field,verified,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,99,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,99,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,100,observation,text,PX3_BTF_CHECK stage=early component=pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,100,field,stage,early
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,100,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,116,observation,text,PX3_BTF_RESULT stage=early component=pair error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,116,field,stage,early
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,116,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,116,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,116,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,116,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,116,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,116,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,116,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,116,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,117,observation,text,PX3_BTF_CHECK stage=early component=unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,117,field,stage,early
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,117,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,133,observation,text,PX3_BTF_RESULT stage=early component=unlock error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,133,field,stage,early
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,133,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,133,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,133,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,133,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,133,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,133,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,133,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,133,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,134,observation,text,PX3_BTF_CHECK stage=early component=leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,134,field,stage,early
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,134,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,150,observation,text,PX3_BTF_RESULT stage=early component=leak error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,150,field,stage,early
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,150,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,150,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,150,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,150,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,150,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,150,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,150,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,150,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,151,observation,text,PX3_BTF_STAGE stage=pure pid=1 online=4 irqs_disabled=0 slab=1 btf_error=0 btf_bytes=2418571 btf_types=55957 lock_id=33442 unlock_id=33443 boot_ns=576000000
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,151,field,stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,151,field,pid,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,151,field,online,4
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,151,field,irqs_disabled,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,151,field,slab,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,151,field,btf_error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,151,field,btf_bytes,2418571
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,151,field,btf_types,55957
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,151,field,lock_id,33442
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,151,field,unlock_id,33443
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,151,field,boot_ns,576000000
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,152,observation,text,PX3_BTF_CHECK stage=pure component=constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,152,field,stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,152,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,174,observation,text,PX3_BTF_RESULT stage=pure component=constant error=0 value=74565 jited=1 jit_bytes=27 verified=2 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,174,field,stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,174,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,174,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,174,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,174,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,174,field,jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,174,field,verified,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,174,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,174,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,175,observation,text,PX3_BTF_CHECK stage=pure component=pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,175,field,stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,175,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,191,observation,text,PX3_BTF_RESULT stage=pure component=pair error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,191,field,stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,191,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,191,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,191,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,191,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,191,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,191,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,191,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,191,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,192,observation,text,PX3_BTF_CHECK stage=pure component=unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,192,field,stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,192,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,208,observation,text,PX3_BTF_RESULT stage=pure component=unlock error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,208,field,stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,208,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,208,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,208,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,208,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,208,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,208,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,208,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,208,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,209,observation,text,PX3_BTF_CHECK stage=pure component=leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,209,field,stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,209,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,225,observation,text,PX3_BTF_RESULT stage=pure component=leak error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,225,field,stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,225,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,225,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,225,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,225,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,225,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,225,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,225,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,225,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,226,observation,text,PX3_BTF_STAGE stage=core pid=1 online=4 irqs_disabled=0 slab=1 btf_error=0 btf_bytes=2418571 btf_types=55957 lock_id=33442 unlock_id=33443 boot_ns=668000000
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,226,field,stage,core
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,226,field,pid,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,226,field,online,4
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,226,field,irqs_disabled,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,226,field,slab,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,226,field,btf_error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,226,field,btf_bytes,2418571
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,226,field,btf_types,55957
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,226,field,lock_id,33442
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,226,field,unlock_id,33443
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,226,field,boot_ns,668000000
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,227,observation,text,PX3_BTF_CHECK stage=core component=constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,227,field,stage,core
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,227,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,249,observation,text,PX3_BTF_RESULT stage=core component=constant error=0 value=74565 jited=1 jit_bytes=27 verified=2 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,249,field,stage,core
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,249,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,249,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,249,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,249,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,249,field,jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,249,field,verified,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,249,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,249,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,250,observation,text,PX3_BTF_CHECK stage=core component=pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,250,field,stage,core
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,250,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,266,observation,text,PX3_BTF_RESULT stage=core component=pair error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,266,field,stage,core
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,266,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,266,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,266,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,266,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,266,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,266,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,266,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,266,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,267,observation,text,PX3_BTF_CHECK stage=core component=unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,267,field,stage,core
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,267,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,283,observation,text,PX3_BTF_RESULT stage=core component=unlock error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,283,field,stage,core
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,283,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,283,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,283,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,283,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,283,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,283,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,283,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,283,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,284,observation,text,PX3_BTF_CHECK stage=core component=leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,284,field,stage,core
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,284,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,300,observation,text,PX3_BTF_RESULT stage=core component=leak error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,300,field,stage,core
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,300,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,300,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,300,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,300,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,300,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,300,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,300,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,300,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,301,observation,text,PX3_BTF_STAGE stage=pre_registration pid=1 online=4 irqs_disabled=0 slab=1 btf_error=0 btf_bytes=2418571 btf_types=55957 lock_id=33442 unlock_id=33443 boot_ns=930121785
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,301,field,stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,301,field,pid,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,301,field,online,4
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,301,field,irqs_disabled,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,301,field,slab,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,301,field,btf_error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,301,field,btf_bytes,2418571
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,301,field,btf_types,55957
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,301,field,lock_id,33442
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,301,field,unlock_id,33443
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,301,field,boot_ns,930121785
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,302,observation,text,PX3_BTF_CHECK stage=pre_registration component=constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,302,field,stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,302,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,324,observation,text,PX3_BTF_RESULT stage=pre_registration component=constant error=0 value=74565 jited=1 jit_bytes=27 verified=2 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,324,field,stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,324,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,324,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,324,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,324,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,324,field,jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,324,field,verified,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,324,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,324,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,325,observation,text,PX3_BTF_CHECK stage=pre_registration component=pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,325,field,stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,325,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,341,observation,text,PX3_BTF_RESULT stage=pre_registration component=pair error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,341,field,stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,341,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,341,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,341,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,341,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,341,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,341,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,341,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,341,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,342,observation,text,PX3_BTF_CHECK stage=pre_registration component=unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,342,field,stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,342,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,358,observation,text,PX3_BTF_RESULT stage=pre_registration component=unlock error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,358,field,stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,358,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,358,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,358,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,358,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,358,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,358,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,358,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,358,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,359,observation,text,PX3_BTF_CHECK stage=pre_registration component=leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,359,field,stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,359,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,375,observation,text,PX3_BTF_RESULT stage=pre_registration component=leak error=-13 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,375,field,stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,375,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,375,field,error,-13
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,375,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,375,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,375,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,375,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,375,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,375,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,376,observation,text,PX3_BTF_REGISTER error=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,376,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,377,observation,text,PX3_BTF_STAGE stage=post_registration pid=1 online=4 irqs_disabled=0 slab=1 btf_error=0 btf_bytes=2418571 btf_types=55957 lock_id=33442 unlock_id=33443 boot_ns=1057130806
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,377,field,stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,377,field,pid,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,377,field,online,4
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,377,field,irqs_disabled,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,377,field,slab,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,377,field,btf_error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,377,field,btf_bytes,2418571
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,377,field,btf_types,55957
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,377,field,lock_id,33442
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,377,field,unlock_id,33443
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,377,field,boot_ns,1057130806
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,378,observation,text,PX3_BTF_CHECK stage=post_registration component=constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,378,field,stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,378,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,400,observation,text,PX3_BTF_RESULT stage=post_registration component=constant error=0 value=74565 jited=1 jit_bytes=27 verified=2 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,400,field,stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,400,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,400,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,400,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,400,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,400,field,jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,400,field,verified,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,400,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,400,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,401,observation,text,PX3_BTF_CHECK stage=post_registration component=pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,401,field,stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,401,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,415,observation,text,PX3_BTF_VERIFIER:           ;
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,419,observation,text,PX3_BTF_VERIFIER:         ;
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,421,observation,text,PX3_BTF_VERIFIER: 2:
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,428,observation,text,PX3_BTF_VERIFIER: 3:
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,430,observation,text,PX3_BTF_VERIFIER: processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,431,observation,text,PX3_BTF_RESULT stage=post_registration component=pair error=0 value=74565 jited=1 jit_bytes=37 verified=4 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,431,field,stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,431,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,431,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,431,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,431,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,431,field,jit_bytes,37
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,431,field,verified,4
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,431,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,431,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,432,observation,text,PX3_BTF_CHECK stage=post_registration component=unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,432,field,stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,432,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,446,observation,text,PX3_BTF_VERIFIER: unmatched rcu read unlock (kernel function bpf_rcu_read_unlock)
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,448,observation,text,PX3_BTF_RESULT stage=post_registration component=unlock error=-22 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,448,field,stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,448,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,448,field,error,-22
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,448,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,448,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,448,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,448,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,448,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,448,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,449,observation,text,PX3_BTF_CHECK stage=post_registration component=leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,449,field,stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,449,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,474,observation,text,PX3_BTF_VERIFIER: BPF_EXIT instruction in main prog cannot be used inside bpf_rcu_read_lock-ed region
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,475,observation,text,PX3_BTF_VERIFIER: processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,476,observation,text,PX3_BTF_RESULT stage=post_registration component=leak error=-22 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,476,field,stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,476,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,476,field,error,-22
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,476,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,476,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,476,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,476,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,476,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,476,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,477,observation,text,PX3_BTF_STAGE stage=late pid=1 online=4 irqs_disabled=0 slab=1 btf_error=0 btf_bytes=2418571 btf_types=55957 lock_id=33442 unlock_id=33443 boot_ns=1209470178
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,477,field,stage,late
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,477,field,pid,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,477,field,online,4
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,477,field,irqs_disabled,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,477,field,slab,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,477,field,btf_error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,477,field,btf_bytes,2418571
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,477,field,btf_types,55957
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,477,field,lock_id,33442
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,477,field,unlock_id,33443
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,477,field,boot_ns,1209470178
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,478,observation,text,PX3_BTF_CHECK stage=late component=constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,478,field,stage,late
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,478,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,500,observation,text,PX3_BTF_RESULT stage=late component=constant error=0 value=74565 jited=1 jit_bytes=27 verified=2 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,500,field,stage,late
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,500,field,component,constant
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,500,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,500,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,500,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,500,field,jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,500,field,verified,2
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,500,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,500,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,501,observation,text,PX3_BTF_CHECK stage=late component=pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,501,field,stage,late
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,501,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,531,observation,text,PX3_BTF_RESULT stage=late component=pair error=0 value=74565 jited=1 jit_bytes=37 verified=4 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,531,field,stage,late
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,531,field,component,pair
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,531,field,error,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,531,field,value,74565
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,531,field,jited,1
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,531,field,jit_bytes,37
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,531,field,verified,4
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,531,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,531,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,532,observation,text,PX3_BTF_CHECK stage=late component=unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,532,field,stage,late
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,532,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,548,observation,text,PX3_BTF_RESULT stage=late component=unlock error=-22 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,548,field,stage,late
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,548,field,component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,548,field,error,-22
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,548,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,548,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,548,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,548,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,548,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,548,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,549,observation,text,PX3_BTF_CHECK stage=late component=leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,549,field,stage,late
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,549,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,576,observation,text,PX3_BTF_RESULT stage=late component=leak error=-22 value=0 jited=0 jit_bytes=0 verified=0 preempt_delta=0 irq_changed=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,576,field,stage,late
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,576,field,component,leak
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,576,field,error,-22
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,576,field,value,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,576,field,jited,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,576,field,jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,576,field,verified,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,576,field,preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,576,field,irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,577,observation,text,PX3_EXIT=0
+px3-bootstrap-btf-kfunc-20261010-02/linux-summary.txt.gz,577,field,PX3_EXIT,0
+px3-bootstrap-btf-kfunc-20261010-02/build.log.gz,794260,repeated_observation,occurrences,42
+px3-bootstrap-btf-kfunc-20261010-02/build.log.gz,794260,repeated_observation,last_source_line,796274
+px3-bootstrap-btf-kfunc-20261010-02/build.log.gz,81633,observation,text,"stat  i255c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUneA RcDl_1a_sCsO_N#D#(_mnuatmeex#,# __ti nctlra,s sm_u#t#e_xn_almoec#k#__icnotnesrtrruupcttiobrl(e_(t_yTp-e> l*olc)k )\,"
+px3-bootstrap-btf-kfunc-20261010-02/build.log.gz,91911,observation,text,"ic   654_ | D_EFaIlNEw_LaOCKy_GUsAR_D_i1n(wlriintee_lo ckc,l arwssl_o#c#k_n_at,m"
+px3-bootstrap-btf-kfunc-20261010-02/build.log.gz,214440,observation,text,| st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#oc#k_(n.a.m.e)# #___tc tcxl_absts_f#_#a_cnqauimree#s#(___cVoAn_sAtRrGuSc_t_o)r
+px3-bootstrap-btf-kfunc-20261010-02/build.log.gz,214563,observation,text,294 | st  a168t | i#c  d_e_failnwea ys___aicqnuilreis_ncet xc_llaoscsk_(#.#._.n)a m__ect#x#__bttf_ accquliaress(s___VA#_#_AnRaGmSe_#_#)e
+px3-bootstrap-btf-kfunc-20261010-02/build.log.gz,247831,observation,text,"585500 |  | #sdteaftiince  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#_(nXa.m.e.#)# C_OtN CcAlTaEsNsA_T#E#(_DnEaFmIeN#E#__LcOoCnKs_tGrUuAcRtDo_r1(__CtOyNpDe_ ,* lC)O U\N"
+px3-bootstrap-btf-kfunc-20261010-02/build.log.gz,327334,observation,text,| st  a168t | i#c  d_e_failnwea y_s__aicnqluiirnees _cctxl_laoscks(_.#.#._)n _a_mcet#x#__btt fc_laacsqs_u#i#r_ensa(m_e_#V#_Ac_oAnsRtGrSu_c_t)
+px3-bootstrap-btf-kfunc-20261010-02/build.log.gz,492781,observation,text,"ock_i  r561q | ,_ _DloEcFaIlN_El_oUcNkL_OtC K___GpUeArRcDp(_un,"
+px3-bootstrap-btf-kfunc-20261010-02/build.log.gz,794260,observation,text,In file included from /workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/source/arch/x86/boot/compressed/error.c:7:
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,.length,16
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[1],-enable-kvm
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[2],-cpu
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[3],host
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[4],-smp
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[5],4
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[6],-m
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[7],512
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[8],-kernel
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[9],/workspaces/repository/.build/px3-bootstrap-btf-kfunc-20261010-01/build/arch/x86/boot/bzImage
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[10],-initrd
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[11],/workspaces/repository/results/px3-bootstrap-btf-kfunc-20261010-02/px3-xl1hh2ds/initrd.gz
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[12],-append
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init loglevel=7
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[14],-nographic
+px3-bootstrap-btf-kfunc-20261010-02/linux-command.json,0,json,[15],-no-reboot
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages.length,7
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[0].stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[0].pid,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[0].online,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[0].irqs_disabled,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[0].slab,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[0].btf_error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[0].btf_bytes,2418571
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[0].btf_types,55957
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[0].lock_id,33442
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[0].unlock_id,33443
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[0].boot_ns,96000000
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[1].stage,early
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[1].pid,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[1].online,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[1].irqs_disabled,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[1].slab,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[1].btf_error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[1].btf_bytes,2418571
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[1].btf_types,55957
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[1].lock_id,33442
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[1].unlock_id,33443
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[1].boot_ns,236000000
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[2].stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[2].pid,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[2].online,4
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[2].irqs_disabled,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[2].slab,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[2].btf_error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[2].btf_bytes,2418571
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[2].btf_types,55957
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[2].lock_id,33442
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[2].unlock_id,33443
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[2].boot_ns,576000000
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[3].stage,core
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[3].pid,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[3].online,4
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[3].irqs_disabled,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[3].slab,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[3].btf_error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[3].btf_bytes,2418571
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[3].btf_types,55957
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[3].lock_id,33442
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[3].unlock_id,33443
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[3].boot_ns,668000000
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[4].stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[4].pid,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[4].online,4
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[4].irqs_disabled,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[4].slab,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[4].btf_error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[4].btf_bytes,2418571
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[4].btf_types,55957
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[4].lock_id,33442
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[4].unlock_id,33443
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[4].boot_ns,930121785
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[5].stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[5].pid,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[5].online,4
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[5].irqs_disabled,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[5].slab,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[5].btf_error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[5].btf_bytes,2418571
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[5].btf_types,55957
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[5].lock_id,33442
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[5].unlock_id,33443
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[5].boot_ns,1057130806
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[6].stage,late
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[6].pid,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[6].online,4
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[6].irqs_disabled,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[6].slab,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[6].btf_error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[6].btf_bytes,2418571
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[6].btf_types,55957
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[6].lock_id,33442
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[6].unlock_id,33443
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,stages[6].boot_ns,1209470178
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results.length,28
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[0].stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[0].component,constant
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[0].error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[0].value,74565
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[0].jited,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[0].jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[0].verified,2
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[0].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[0].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[1].stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[1].component,pair
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[1].error,-13
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[1].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[1].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[1].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[1].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[1].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[1].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[2].stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[2].component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[2].error,-13
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[2].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[2].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[2].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[2].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[2].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[2].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[3].stage,pre_workqueues
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[3].component,leak
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[3].error,-13
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[3].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[3].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[3].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[3].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[3].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[3].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[4].stage,early
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[4].component,constant
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[4].error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[4].value,74565
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[4].jited,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[4].jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[4].verified,2
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[4].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[4].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[5].stage,early
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[5].component,pair
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[5].error,-13
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[5].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[5].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[5].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[5].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[5].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[5].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[6].stage,early
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[6].component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[6].error,-13
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[6].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[6].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[6].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[6].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[6].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[6].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[7].stage,early
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[7].component,leak
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[7].error,-13
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[7].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[7].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[7].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[7].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[7].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[7].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[8].stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[8].component,constant
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[8].error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[8].value,74565
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[8].jited,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[8].jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[8].verified,2
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[8].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[8].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[9].stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[9].component,pair
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[9].error,-13
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[9].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[9].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[9].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[9].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[9].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[9].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[10].stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[10].component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[10].error,-13
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[10].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[10].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[10].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[10].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[10].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[10].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[11].stage,pure
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[11].component,leak
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[11].error,-13
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[11].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[11].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[11].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[11].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[11].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[11].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[12].stage,core
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[12].component,constant
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[12].error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[12].value,74565
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[12].jited,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[12].jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[12].verified,2
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[12].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[12].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[13].stage,core
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[13].component,pair
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[13].error,-13
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[13].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[13].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[13].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[13].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[13].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[13].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[14].stage,core
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[14].component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[14].error,-13
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[14].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[14].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[14].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[14].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[14].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[14].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[15].stage,core
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[15].component,leak
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[15].error,-13
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[15].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[15].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[15].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[15].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[15].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[15].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[16].stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[16].component,constant
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[16].error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[16].value,74565
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[16].jited,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[16].jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[16].verified,2
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[16].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[16].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[17].stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[17].component,pair
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[17].error,-13
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[17].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[17].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[17].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[17].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[17].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[17].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[18].stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[18].component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[18].error,-13
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[18].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[18].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[18].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[18].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[18].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[18].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[19].stage,pre_registration
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[19].component,leak
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[19].error,-13
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[19].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[19].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[19].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[19].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[19].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[19].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[20].stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[20].component,constant
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[20].error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[20].value,74565
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[20].jited,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[20].jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[20].verified,2
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[20].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[20].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[21].stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[21].component,pair
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[21].error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[21].value,74565
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[21].jited,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[21].jit_bytes,37
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[21].verified,4
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[21].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[21].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[22].stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[22].component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[22].error,-22
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[22].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[22].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[22].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[22].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[22].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[22].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[23].stage,post_registration
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[23].component,leak
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[23].error,-22
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[23].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[23].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[23].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[23].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[23].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[23].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[24].stage,late
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[24].component,constant
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[24].error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[24].value,74565
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[24].jited,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[24].jit_bytes,27
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[24].verified,2
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[24].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[24].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[25].stage,late
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[25].component,pair
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[25].error,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[25].value,74565
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[25].jited,1
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[25].jit_bytes,37
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[25].verified,4
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[25].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[25].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[26].stage,late
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[26].component,unlock
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[26].error,-22
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[26].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[26].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[26].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[26].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[26].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[26].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[27].stage,late
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[27].component,leak
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[27].error,-22
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[27].value,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[27].jited,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[27].jit_bytes,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[27].verified,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[27].preempt_delta,0
+px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[27].irq_changed,0

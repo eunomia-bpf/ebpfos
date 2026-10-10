@@ -1,0 +1,222 @@
+member,line_in_preview,record,key,value
+px3-msr-fault-status-20261010-02/commands.json,0,json,.length,1
+px3-msr-fault-status-20261010-02/commands.json,0,json,[0].length,8
+px3-msr-fault-status-20261010-02/commands.json,0,json,[0][0],make
+px3-msr-fault-status-20261010-02/commands.json,0,json,[0][1],-s
+px3-msr-fault-status-20261010-02/commands.json,0,json,[0][2],-C
+px3-msr-fault-status-20261010-02/commands.json,0,json,[0][3],/workspaces/repository/kernel
+px3-msr-fault-status-20261010-02/commands.json,0,json,[0][4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px3-msr-fault-status-20261010-02/commands.json,0,json,[0][5],M=/workspaces/repository/results/px3-msr-fault-status-20261010-02/build-lpbybmdy
+px3-msr-fault-status-20261010-02/commands.json,0,json,[0][6],-j2
+px3-msr-fault-status-20261010-02/commands.json,0,json,[0][7],modules
+px3-msr-fault-status-20261010-02/linux-console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px3-msr-fault-status-20261010-02/linux-console.log.gz,33,observation,text,[    1.047775] PX3_MSR_COST cpu=0 invalid=0 calls=1000 ns=64990 last_status=0
+px3-msr-fault-status-20261010-02/linux-console.log.gz,33,field,cpu,0
+px3-msr-fault-status-20261010-02/linux-console.log.gz,33,field,invalid,0
+px3-msr-fault-status-20261010-02/linux-console.log.gz,33,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-console.log.gz,33,field,ns,64990
+px3-msr-fault-status-20261010-02/linux-console.log.gz,33,field,last_status,0
+px3-msr-fault-status-20261010-02/linux-console.log.gz,35,observation,text,[    1.047775] PX3_MSR_COST cpu=0 invalid=1 calls=1000 ns=72109160 last_status=-5
+px3-msr-fault-status-20261010-02/linux-console.log.gz,35,field,cpu,0
+px3-msr-fault-status-20261010-02/linux-console.log.gz,35,field,invalid,1
+px3-msr-fault-status-20261010-02/linux-console.log.gz,35,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-console.log.gz,35,field,ns,72109160
+px3-msr-fault-status-20261010-02/linux-console.log.gz,35,field,last_status,-5
+px3-msr-fault-status-20261010-02/linux-console.log.gz,37,observation,text,[    1.200941] PX3_MSR_COST cpu=1 invalid=0 calls=1000 ns=55790 last_status=0
+px3-msr-fault-status-20261010-02/linux-console.log.gz,37,field,cpu,1
+px3-msr-fault-status-20261010-02/linux-console.log.gz,37,field,invalid,0
+px3-msr-fault-status-20261010-02/linux-console.log.gz,37,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-console.log.gz,37,field,ns,55790
+px3-msr-fault-status-20261010-02/linux-console.log.gz,37,field,last_status,0
+px3-msr-fault-status-20261010-02/linux-console.log.gz,39,observation,text,[    1.292880] PX3_MSR_COST cpu=1 invalid=1 calls=1000 ns=77661240 last_status=-5
+px3-msr-fault-status-20261010-02/linux-console.log.gz,39,field,cpu,1
+px3-msr-fault-status-20261010-02/linux-console.log.gz,39,field,invalid,1
+px3-msr-fault-status-20261010-02/linux-console.log.gz,39,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-console.log.gz,39,field,ns,77661240
+px3-msr-fault-status-20261010-02/linux-console.log.gz,39,field,last_status,-5
+px3-msr-fault-status-20261010-02/linux-console.log.gz,41,observation,text,[    1.302397] PX3_MSR_COST cpu=2 invalid=0 calls=1000 ns=55660 last_status=0
+px3-msr-fault-status-20261010-02/linux-console.log.gz,41,field,cpu,2
+px3-msr-fault-status-20261010-02/linux-console.log.gz,41,field,invalid,0
+px3-msr-fault-status-20261010-02/linux-console.log.gz,41,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-console.log.gz,41,field,ns,55660
+px3-msr-fault-status-20261010-02/linux-console.log.gz,41,field,last_status,0
+px3-msr-fault-status-20261010-02/linux-console.log.gz,44,observation,text,[    1.302397] PX3_MSR_COST cpu=2 invalid=1 calls=1000 ns=57794900 last_status=-5
+px3-msr-fault-status-20261010-02/linux-console.log.gz,44,field,cpu,2
+px3-msr-fault-status-20261010-02/linux-console.log.gz,44,field,invalid,1
+px3-msr-fault-status-20261010-02/linux-console.log.gz,44,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-console.log.gz,44,field,ns,57794900
+px3-msr-fault-status-20261010-02/linux-console.log.gz,44,field,last_status,-5
+px3-msr-fault-status-20261010-02/linux-console.log.gz,46,observation,text,[    1.383353] PX3_MSR_COST cpu=3 invalid=0 calls=1000 ns=55660 last_status=0
+px3-msr-fault-status-20261010-02/linux-console.log.gz,46,field,cpu,3
+px3-msr-fault-status-20261010-02/linux-console.log.gz,46,field,invalid,0
+px3-msr-fault-status-20261010-02/linux-console.log.gz,46,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-console.log.gz,46,field,ns,55660
+px3-msr-fault-status-20261010-02/linux-console.log.gz,46,field,last_status,0
+px3-msr-fault-status-20261010-02/linux-console.log.gz,48,observation,text,[    1.423889] PX3_MSR_COST cpu=3 invalid=1 calls=1000 ns=33169760 last_status=-5
+px3-msr-fault-status-20261010-02/linux-console.log.gz,48,field,cpu,3
+px3-msr-fault-status-20261010-02/linux-console.log.gz,48,field,invalid,1
+px3-msr-fault-status-20261010-02/linux-console.log.gz,48,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-console.log.gz,48,field,ns,33169760
+px3-msr-fault-status-20261010-02/linux-console.log.gz,48,field,last_status,-5
+px3-msr-fault-status-20261010-02/linux-console.log.gz,50,observation,text,[    1.439896] busybox (73) used greatest stack depth: 13488 bytes left
+px3-msr-fault-status-20261010-02/linux-summary.txt,1,observation,text,[    1.046792] PX3_MSR cpu=0 index=c0000101 native_status=0 status=0 native_value=ffff9d57762d3000 value=ffff9d57762d3000
+px3-msr-fault-status-20261010-02/linux-summary.txt,1,field,cpu,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,1,field,index,c0000101
+px3-msr-fault-status-20261010-02/linux-summary.txt,1,field,native_status,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,1,field,status,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,1,field,native_value,ffff9d57762d3000
+px3-msr-fault-status-20261010-02/linux-summary.txt,1,field,value,ffff9d57762d3000
+px3-msr-fault-status-20261010-02/linux-summary.txt,2,observation,text,[    1.047775] PX3_MSR_COST cpu=0 invalid=0 calls=1000 ns=64990 last_status=0
+px3-msr-fault-status-20261010-02/linux-summary.txt,2,field,cpu,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,2,field,invalid,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,2,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-summary.txt,2,field,ns,64990
+px3-msr-fault-status-20261010-02/linux-summary.txt,2,field,last_status,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,3,observation,text,[    1.047775] PX3_MSR cpu=0 index=ffffffff native_status=-5 status=-5 native_value=0 value=0
+px3-msr-fault-status-20261010-02/linux-summary.txt,3,field,cpu,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,3,field,index,ffffffff
+px3-msr-fault-status-20261010-02/linux-summary.txt,3,field,native_status,-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,3,field,status,-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,3,field,native_value,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,3,field,value,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,4,observation,text,[    1.047775] PX3_MSR_COST cpu=0 invalid=1 calls=1000 ns=72109160 last_status=-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,4,field,cpu,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,4,field,invalid,1
+px3-msr-fault-status-20261010-02/linux-summary.txt,4,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-summary.txt,4,field,ns,72109160
+px3-msr-fault-status-20261010-02/linux-summary.txt,4,field,last_status,-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,5,observation,text,[    1.191399] PX3_MSR cpu=1 index=c0000101 native_status=0 status=0 native_value=ffff9d5776353000 value=ffff9d5776353000
+px3-msr-fault-status-20261010-02/linux-summary.txt,5,field,cpu,1
+px3-msr-fault-status-20261010-02/linux-summary.txt,5,field,index,c0000101
+px3-msr-fault-status-20261010-02/linux-summary.txt,5,field,native_status,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,5,field,status,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,5,field,native_value,ffff9d5776353000
+px3-msr-fault-status-20261010-02/linux-summary.txt,5,field,value,ffff9d5776353000
+px3-msr-fault-status-20261010-02/linux-summary.txt,6,observation,text,[    1.200941] PX3_MSR_COST cpu=1 invalid=0 calls=1000 ns=55790 last_status=0
+px3-msr-fault-status-20261010-02/linux-summary.txt,6,field,cpu,1
+px3-msr-fault-status-20261010-02/linux-summary.txt,6,field,invalid,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,6,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-summary.txt,6,field,ns,55790
+px3-msr-fault-status-20261010-02/linux-summary.txt,6,field,last_status,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,7,observation,text,[    1.208936] PX3_MSR cpu=1 index=ffffffff native_status=-5 status=-5 native_value=0 value=0
+px3-msr-fault-status-20261010-02/linux-summary.txt,7,field,cpu,1
+px3-msr-fault-status-20261010-02/linux-summary.txt,7,field,index,ffffffff
+px3-msr-fault-status-20261010-02/linux-summary.txt,7,field,native_status,-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,7,field,status,-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,7,field,native_value,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,7,field,value,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,8,observation,text,[    1.292880] PX3_MSR_COST cpu=1 invalid=1 calls=1000 ns=77661240 last_status=-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,8,field,cpu,1
+px3-msr-fault-status-20261010-02/linux-summary.txt,8,field,invalid,1
+px3-msr-fault-status-20261010-02/linux-summary.txt,8,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-summary.txt,8,field,ns,77661240
+px3-msr-fault-status-20261010-02/linux-summary.txt,8,field,last_status,-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,9,observation,text,[    1.301417] PX3_MSR cpu=2 index=c0000101 native_status=0 status=0 native_value=ffff9d57763d3000 value=ffff9d57763d3000
+px3-msr-fault-status-20261010-02/linux-summary.txt,9,field,cpu,2
+px3-msr-fault-status-20261010-02/linux-summary.txt,9,field,index,c0000101
+px3-msr-fault-status-20261010-02/linux-summary.txt,9,field,native_status,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,9,field,status,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,9,field,native_value,ffff9d57763d3000
+px3-msr-fault-status-20261010-02/linux-summary.txt,9,field,value,ffff9d57763d3000
+px3-msr-fault-status-20261010-02/linux-summary.txt,10,observation,text,[    1.302397] PX3_MSR_COST cpu=2 invalid=0 calls=1000 ns=55660 last_status=0
+px3-msr-fault-status-20261010-02/linux-summary.txt,10,field,cpu,2
+px3-msr-fault-status-20261010-02/linux-summary.txt,10,field,invalid,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,10,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-summary.txt,10,field,ns,55660
+px3-msr-fault-status-20261010-02/linux-summary.txt,10,field,last_status,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,11,observation,text,[    1.302397] PX3_MSR cpu=2 index=ffffffff native_status=-5 status=-5 native_value=0 value=0
+px3-msr-fault-status-20261010-02/linux-summary.txt,11,field,cpu,2
+px3-msr-fault-status-20261010-02/linux-summary.txt,11,field,index,ffffffff
+px3-msr-fault-status-20261010-02/linux-summary.txt,11,field,native_status,-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,11,field,status,-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,11,field,native_value,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,11,field,value,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,12,observation,text,[    1.302397] PX3_MSR_COST cpu=2 invalid=1 calls=1000 ns=57794900 last_status=-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,12,field,cpu,2
+px3-msr-fault-status-20261010-02/linux-summary.txt,12,field,invalid,1
+px3-msr-fault-status-20261010-02/linux-summary.txt,12,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-summary.txt,12,field,ns,57794900
+px3-msr-fault-status-20261010-02/linux-summary.txt,12,field,last_status,-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,13,observation,text,[    1.382354] PX3_MSR cpu=3 index=c0000101 native_status=0 status=0 native_value=ffff9d5776453000 value=ffff9d5776453000
+px3-msr-fault-status-20261010-02/linux-summary.txt,13,field,cpu,3
+px3-msr-fault-status-20261010-02/linux-summary.txt,13,field,index,c0000101
+px3-msr-fault-status-20261010-02/linux-summary.txt,13,field,native_status,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,13,field,status,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,13,field,native_value,ffff9d5776453000
+px3-msr-fault-status-20261010-02/linux-summary.txt,13,field,value,ffff9d5776453000
+px3-msr-fault-status-20261010-02/linux-summary.txt,14,observation,text,[    1.383353] PX3_MSR_COST cpu=3 invalid=0 calls=1000 ns=55660 last_status=0
+px3-msr-fault-status-20261010-02/linux-summary.txt,14,field,cpu,3
+px3-msr-fault-status-20261010-02/linux-summary.txt,14,field,invalid,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,14,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-summary.txt,14,field,ns,55660
+px3-msr-fault-status-20261010-02/linux-summary.txt,14,field,last_status,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,15,observation,text,[    1.389821] PX3_MSR cpu=3 index=ffffffff native_status=-5 status=-5 native_value=0 value=0
+px3-msr-fault-status-20261010-02/linux-summary.txt,15,field,cpu,3
+px3-msr-fault-status-20261010-02/linux-summary.txt,15,field,index,ffffffff
+px3-msr-fault-status-20261010-02/linux-summary.txt,15,field,native_status,-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,15,field,status,-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,15,field,native_value,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,15,field,value,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,16,observation,text,[    1.423889] PX3_MSR_COST cpu=3 invalid=1 calls=1000 ns=33169760 last_status=-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,16,field,cpu,3
+px3-msr-fault-status-20261010-02/linux-summary.txt,16,field,invalid,1
+px3-msr-fault-status-20261010-02/linux-summary.txt,16,field,calls,1000
+px3-msr-fault-status-20261010-02/linux-summary.txt,16,field,ns,33169760
+px3-msr-fault-status-20261010-02/linux-summary.txt,16,field,last_status,-5
+px3-msr-fault-status-20261010-02/linux-summary.txt,17,observation,text,[    1.437124] PX3_MSR_DONE cases=8 mismatches=0
+px3-msr-fault-status-20261010-02/linux-summary.txt,17,field,cases,8
+px3-msr-fault-status-20261010-02/linux-summary.txt,17,field,mismatches,0
+px3-msr-fault-status-20261010-02/linux-summary.txt,18,observation,text,PX3_EXIT=0
+px3-msr-fault-status-20261010-02/linux-summary.txt,18,field,PX3_EXIT,0
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,.length,16
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[1],-enable-kvm
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[2],-cpu
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[3],host
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[4],-smp
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[5],4
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[6],-m
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[7],512
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[8],-kernel
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[10],-initrd
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[11],/workspaces/repository/results/px3-msr-fault-status-20261010-02/px3-pwzzyuaa/initrd.gz
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[12],-append
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[14],-nographic
+px3-msr-fault-status-20261010-02/linux-command.json,0,json,[15],-no-reboot
+px3-msr-fault-status-20261010-02/summary.json,0,json,cases,8
+px3-msr-fault-status-20261010-02/summary.json,0,json,mismatches,0
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost.length,8
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[0].cpu,0
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[0].invalid,0
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[0].ns_per_call,64.99
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[0].status,0
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[1].cpu,0
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[1].invalid,1
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[1].ns_per_call,72109.16
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[1].status,-5
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[2].cpu,1
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[2].invalid,0
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[2].ns_per_call,55.79
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[2].status,0
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[3].cpu,1
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[3].invalid,1
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[3].ns_per_call,77661.24
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[3].status,-5
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[4].cpu,2
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[4].invalid,0
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[4].ns_per_call,55.66
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[4].status,0
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[5].cpu,2
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[5].invalid,1
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[5].ns_per_call,57794.9
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[5].status,-5
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[6].cpu,3
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[6].invalid,0
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[6].ns_per_call,55.66
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[6].status,0
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[7].cpu,3
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[7].invalid,1
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[7].ns_per_call,33169.76
+px3-msr-fault-status-20261010-02/summary.json,0,json,cost[7].status,-5

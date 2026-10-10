@@ -1,0 +1,121 @@
+member,line_in_preview,record,key,value
+px3-bootstrap-loader-20261010-01/commands.json,0,json,.length,11
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[0].length,9
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[0][0],clang-18
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[0][1],-target
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[0][2],bpf
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[0][3],-mcpu=v3
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[0][4],-O2
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[0][5],-c
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[0][6],/workspaces/repository/experiments/proto/bootstrap-loader-stages/component.c
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[0][7],-o
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[0][8],/workspaces/repository/.build/px3-bootstrap-loader-20261010-01/good.o
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[1].length,4
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[1][0],llvm-objcopy-18
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[1][1],--dump-section
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[1][2],socket=/workspaces/repository/.build/px3-bootstrap-loader-20261010-01/good.bin
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[1][3],/workspaces/repository/.build/px3-bootstrap-loader-20261010-01/good.o
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[2].length,3
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[2][0],llvm-objdump-18
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[2][1],-d
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[2][2],/workspaces/repository/.build/px3-bootstrap-loader-20261010-01/good.o
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[3].length,10
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[3][0],clang-18
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[3][1],-target
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[3][2],bpf
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[3][3],-mcpu=v3
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[3][4],-O2
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[3][5],-DBAD_POINTER
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[3][6],-c
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[3][7],/workspaces/repository/experiments/proto/bootstrap-loader-stages/component.c
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[3][8],-o
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[3][9],/workspaces/repository/.build/px3-bootstrap-loader-20261010-01/bad.o
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[4].length,4
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[4][0],llvm-objcopy-18
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[4][1],--dump-section
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[4][2],socket=/workspaces/repository/.build/px3-bootstrap-loader-20261010-01/bad.bin
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[4][3],/workspaces/repository/.build/px3-bootstrap-loader-20261010-01/bad.o
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[5].length,3
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[5][0],llvm-objdump-18
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[5][1],-d
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[5][2],/workspaces/repository/.build/px3-bootstrap-loader-20261010-01/bad.o
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[6].length,14
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[6][0],/workspaces/repository/kernel/scripts/config
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[6][1],--file
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[6][2],/workspaces/repository/.build/px3-bootstrap-loader-20261010-01/build/.config
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[6][3],-d
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[6][4],EBPFOS
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[6][5],-d
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[6][6],DEBUG_INFO
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[6][7],-d
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[6][8],DEBUG_INFO_BTF
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[6][9],-e
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[6][10],DEBUG_INFO_NONE
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[6][11],--set-str
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[6][12],LOCALVERSION
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[6][13],-px3-boot-stages
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[7].length,8
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[7][0],make
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[7][1],-s
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[7][2],-C
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[7][3],/workspaces/repository/.build/px3-bootstrap-loader-20261010-01/source
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[7][4],O=/workspaces/repository/.build/px3-bootstrap-loader-20261010-01/build
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[7][5],LLVM=-18
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[7][6],-j2
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[7][7],olddefconfig
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[8].length,5
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[8][0],git
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[8][1],-C
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[8][2],/workspaces/repository/kernel
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[8][3],rev-parse
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[8][4],HEAD
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[9].length,4
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[9][0],git
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[9][1],-C
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[9][2],/workspaces/repository/kernel
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[9][3],diff
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[10].length,8
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[10][0],make
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[10][1],-s
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[10][2],-C
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[10][3],/workspaces/repository/.build/px3-bootstrap-loader-20261010-01/source
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[10][4],O=/workspaces/repository/.build/px3-bootstrap-loader-20261010-01/build
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[10][5],LLVM=-18
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[10][6],-j2
+px3-bootstrap-loader-20261010-01/commands.json,0,json,[10][7],bzImage
+px3-bootstrap-loader-20261010-01/linux-console.log.gz,8,observation,text,"Booting from ROM...Linux version 7.1.8-px3-boot-stages (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct 10 01:15:31 UTC 2026"
+px3-bootstrap-loader-20261010-01/linux-console.log.gz,57,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000009
+px3-bootstrap-loader-20261010-01/linux-console.log.gz,57,field,exitcode,0x00000009
+px3-bootstrap-loader-20261010-01/build.log.gz,524808,repeated_observation,occurrences,32
+px3-bootstrap-loader-20261010-01/build.log.gz,524808,repeated_observation,last_source_line,525863
+px3-bootstrap-loader-20261010-01/build.log.gz,525892,repeated_observation,occurrences,11
+px3-bootstrap-loader-20261010-01/build.log.gz,525892,repeated_observation,last_source_line,526225
+px3-bootstrap-loader-20261010-01/build.log.gz,1552848,repeated_observation,occurrences,42
+px3-bootstrap-loader-20261010-01/build.log.gz,1552848,repeated_observation,last_source_line,1554305
+px3-bootstrap-loader-20261010-01/build.log.gz,499590,observation,text,"| stat   i14c |  # _d_efailwnaey s__i_nclitnex c_bltasfs__a##c_qnuamiere#s#(._..t)  _c_laastst_#r#i_bnaumte#e#__c_on(s(tbtrfu_dcetcolr_(t_taygpe( ""*lc)on te\xt"
+px3-bootstrap-loader-20261010-01/build.log.gz,524808,observation,text,In file included from /workspaces/repository/.build/px3-bootstrap-loader-20261010-01/source/kernel/panic.c:14:
+px3-bootstrap-loader-20261010-01/build.log.gz,525892,observation,text,In file included from /workspaces/repository/.build/px3-bootstrap-loader-20261010-01/source/kernel/panic.c:15:
+px3-bootstrap-loader-20261010-01/build.log.gz,686953,observation,text,"ease  s561 | (_*(_lDoEcFaIlN_El_oUcNkL_OtC K___GpUeArRcDp(u_ n*a*m)e_,T )_)t"
+px3-bootstrap-loader-20261010-01/build.log.gz,868685,observation,text,"ses(  *561( | _l_oDEcFaIlN_El_oUNcLOkCK__tGU A_RD_(_pnaemer, c_tpyupe ,** _)un_loTck), )__"
+px3-bootstrap-loader-20261010-01/build.log.gz,944217,observation,text,500 | s  t168at | i#c  d_e_failnwaey s___ianlciqnuei rcelass_s_c#t#_x_nlaomec#k#_(t. c.la.s)s_ ##__n_amce#t#_xco_nsbtrtufc_taocrq(u_itryepse( *_l_)V A\_
+px3-bootstrap-loader-20261010-01/build.log.gz,1080546,observation,text,"tat   25i | c# d_e_failwnaey s___iCnOlNCinATe( acl, abs)s _a## _#n# abm"
+px3-bootstrap-loader-20261010-01/build.log.gz,1213381,observation,text,"500 | s   ta14t | i#c  d_e_failnwea y_s__citnxl_ibntef _calcaqsusi_r#e#s_(n.a.m.e)# #___ta tctlraisbsu_t#e#___n(a(mbet#f#__dceocnls_ttruacgt(o""rc(o_nttyepxet _*alc)q u\"
+px3-bootstrap-loader-20261010-01/build.log.gz,1292901,observation,text,"294 | stati  561c |  ___D_EFaIlNwEay_sU_NiLnlOiCnKe_ GcUlAasRsD_#(#__nnaammee,# #__tt ycplea,s _su_n#l#o_cnka,m e_#_#eVxAt#_#A_cRoGnSs_t_)r       u        ct\o"
+px3-bootstrap-loader-20261010-01/build.log.gz,1552848,observation,text,In file included from /workspaces/repository/.build/px3-bootstrap-loader-20261010-01/source/arch/x86/boot/compressed/error.c:7:
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,.length,16
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[1],-enable-kvm
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[2],-cpu
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[3],host
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[4],-smp
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[5],4
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[6],-m
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[7],512
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[8],-kernel
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[9],/workspaces/repository/.build/px3-bootstrap-loader-20261010-01/build/arch/x86/boot/bzImage
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[10],-initrd
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[11],/workspaces/repository/results/px3-bootstrap-loader-20261010-01/px3-dy63wgzs/initrd.gz
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[12],-append
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[14],-nographic
+px3-bootstrap-loader-20261010-01/linux-command.json,0,json,[15],-no-reboot

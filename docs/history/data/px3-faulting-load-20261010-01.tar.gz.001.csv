@@ -1,0 +1,785 @@
+member,line_in_preview,record,key,value
+px3-faulting-load-20261010-01/commands.json,0,json,.length,1
+px3-faulting-load-20261010-01/commands.json,0,json,[0].length,8
+px3-faulting-load-20261010-01/commands.json,0,json,[0][0],make
+px3-faulting-load-20261010-01/commands.json,0,json,[0][1],-s
+px3-faulting-load-20261010-01/commands.json,0,json,[0][2],-C
+px3-faulting-load-20261010-01/commands.json,0,json,[0][3],/workspaces/repository/kernel
+px3-faulting-load-20261010-01/commands.json,0,json,[0][4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px3-faulting-load-20261010-01/commands.json,0,json,[0][5],M=/workspaces/repository/results/px3-faulting-load-20261010-01/build-fnpvqjqs
+px3-faulting-load-20261010-01/commands.json,0,json,[0][6],-j2
+px3-faulting-load-20261010-01/commands.json,0,json,[0][7],modules
+px3-faulting-load-20261010-01/linux-console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px3-faulting-load-20261010-01/linux-console.log.gz,33,observation,text,[    1.016323] PX3_LOAD width=8 offset=4088 value=f8 status=0 expected=f8 fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,33,field,width,8
+px3-faulting-load-20261010-01/linux-console.log.gz,33,field,offset,4088
+px3-faulting-load-20261010-01/linux-console.log.gz,33,field,value,f8
+px3-faulting-load-20261010-01/linux-console.log.gz,33,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,33,field,expected,f8
+px3-faulting-load-20261010-01/linux-console.log.gz,33,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,34,observation,text,[    1.020685] PX3_LOAD width=8 offset=4089 value=f9 status=0 expected=f9 fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,34,field,width,8
+px3-faulting-load-20261010-01/linux-console.log.gz,34,field,offset,4089
+px3-faulting-load-20261010-01/linux-console.log.gz,34,field,value,f9
+px3-faulting-load-20261010-01/linux-console.log.gz,34,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,34,field,expected,f9
+px3-faulting-load-20261010-01/linux-console.log.gz,34,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,35,observation,text,[    1.026113] PX3_LOAD width=8 offset=4090 value=fa status=0 expected=fa fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,35,field,width,8
+px3-faulting-load-20261010-01/linux-console.log.gz,35,field,offset,4090
+px3-faulting-load-20261010-01/linux-console.log.gz,35,field,value,fa
+px3-faulting-load-20261010-01/linux-console.log.gz,35,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,35,field,expected,fa
+px3-faulting-load-20261010-01/linux-console.log.gz,35,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,36,observation,text,[    1.030448] PX3_LOAD width=8 offset=4091 value=fb status=0 expected=fb fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,36,field,width,8
+px3-faulting-load-20261010-01/linux-console.log.gz,36,field,offset,4091
+px3-faulting-load-20261010-01/linux-console.log.gz,36,field,value,fb
+px3-faulting-load-20261010-01/linux-console.log.gz,36,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,36,field,expected,fb
+px3-faulting-load-20261010-01/linux-console.log.gz,36,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,37,observation,text,[    1.036109] PX3_LOAD width=8 offset=4092 value=fc status=0 expected=fc fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,37,field,width,8
+px3-faulting-load-20261010-01/linux-console.log.gz,37,field,offset,4092
+px3-faulting-load-20261010-01/linux-console.log.gz,37,field,value,fc
+px3-faulting-load-20261010-01/linux-console.log.gz,37,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,37,field,expected,fc
+px3-faulting-load-20261010-01/linux-console.log.gz,37,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,38,observation,text,[    1.040443] PX3_LOAD width=8 offset=4093 value=fd status=0 expected=fd fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,38,field,width,8
+px3-faulting-load-20261010-01/linux-console.log.gz,38,field,offset,4093
+px3-faulting-load-20261010-01/linux-console.log.gz,38,field,value,fd
+px3-faulting-load-20261010-01/linux-console.log.gz,38,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,38,field,expected,fd
+px3-faulting-load-20261010-01/linux-console.log.gz,38,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,39,observation,text,[    1.045114] PX3_LOAD width=8 offset=4094 value=fe status=0 expected=fe fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,39,field,width,8
+px3-faulting-load-20261010-01/linux-console.log.gz,39,field,offset,4094
+px3-faulting-load-20261010-01/linux-console.log.gz,39,field,value,fe
+px3-faulting-load-20261010-01/linux-console.log.gz,39,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,39,field,expected,fe
+px3-faulting-load-20261010-01/linux-console.log.gz,39,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,40,observation,text,[    1.048362] PX3_LOAD width=8 offset=4095 value=ff status=0 expected=ff fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,40,field,width,8
+px3-faulting-load-20261010-01/linux-console.log.gz,40,field,offset,4095
+px3-faulting-load-20261010-01/linux-console.log.gz,40,field,value,ff
+px3-faulting-load-20261010-01/linux-console.log.gz,40,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,40,field,expected,ff
+px3-faulting-load-20261010-01/linux-console.log.gz,40,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,41,observation,text,[    1.050502] PX3_LOAD width=8 offset=4096 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,41,field,width,8
+px3-faulting-load-20261010-01/linux-console.log.gz,41,field,offset,4096
+px3-faulting-load-20261010-01/linux-console.log.gz,41,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,41,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,41,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,41,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,42,observation,text,[    1.059396] PX3_LOAD width=8 offset=4097 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,42,field,width,8
+px3-faulting-load-20261010-01/linux-console.log.gz,42,field,offset,4097
+px3-faulting-load-20261010-01/linux-console.log.gz,42,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,42,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,42,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,42,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,43,observation,text,[    1.062703] PX3_LOAD width=8 offset=4098 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,43,field,width,8
+px3-faulting-load-20261010-01/linux-console.log.gz,43,field,offset,4098
+px3-faulting-load-20261010-01/linux-console.log.gz,43,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,43,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,43,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,43,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,44,observation,text,[    1.066957] PX3_LOAD width=8 offset=4099 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,44,field,width,8
+px3-faulting-load-20261010-01/linux-console.log.gz,44,field,offset,4099
+px3-faulting-load-20261010-01/linux-console.log.gz,44,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,44,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,44,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,44,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,45,observation,text,[    1.073118] PX3_LOAD width=16 offset=4088 value=f9f8 status=0 expected=f9f8 fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,45,field,width,16
+px3-faulting-load-20261010-01/linux-console.log.gz,45,field,offset,4088
+px3-faulting-load-20261010-01/linux-console.log.gz,45,field,value,f9f8
+px3-faulting-load-20261010-01/linux-console.log.gz,45,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,45,field,expected,f9f8
+px3-faulting-load-20261010-01/linux-console.log.gz,45,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,46,observation,text,[    1.077569] PX3_LOAD width=16 offset=4089 value=faf9 status=0 expected=faf9 fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,46,field,width,16
+px3-faulting-load-20261010-01/linux-console.log.gz,46,field,offset,4089
+px3-faulting-load-20261010-01/linux-console.log.gz,46,field,value,faf9
+px3-faulting-load-20261010-01/linux-console.log.gz,46,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,46,field,expected,faf9
+px3-faulting-load-20261010-01/linux-console.log.gz,46,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,47,observation,text,[    1.083102] PX3_LOAD width=16 offset=4090 value=fbfa status=0 expected=fbfa fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,47,field,width,16
+px3-faulting-load-20261010-01/linux-console.log.gz,47,field,offset,4090
+px3-faulting-load-20261010-01/linux-console.log.gz,47,field,value,fbfa
+px3-faulting-load-20261010-01/linux-console.log.gz,47,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,47,field,expected,fbfa
+px3-faulting-load-20261010-01/linux-console.log.gz,47,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,48,observation,text,[    1.087620] PX3_LOAD width=16 offset=4091 value=fcfb status=0 expected=fcfb fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,48,field,width,16
+px3-faulting-load-20261010-01/linux-console.log.gz,48,field,offset,4091
+px3-faulting-load-20261010-01/linux-console.log.gz,48,field,value,fcfb
+px3-faulting-load-20261010-01/linux-console.log.gz,48,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,48,field,expected,fcfb
+px3-faulting-load-20261010-01/linux-console.log.gz,48,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,49,observation,text,[    1.093106] PX3_LOAD width=16 offset=4092 value=fdfc status=0 expected=fdfc fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,49,field,width,16
+px3-faulting-load-20261010-01/linux-console.log.gz,49,field,offset,4092
+px3-faulting-load-20261010-01/linux-console.log.gz,49,field,value,fdfc
+px3-faulting-load-20261010-01/linux-console.log.gz,49,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,49,field,expected,fdfc
+px3-faulting-load-20261010-01/linux-console.log.gz,49,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,50,observation,text,[    1.097604] PX3_LOAD width=16 offset=4093 value=fefd status=0 expected=fefd fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,50,field,width,16
+px3-faulting-load-20261010-01/linux-console.log.gz,50,field,offset,4093
+px3-faulting-load-20261010-01/linux-console.log.gz,50,field,value,fefd
+px3-faulting-load-20261010-01/linux-console.log.gz,50,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,50,field,expected,fefd
+px3-faulting-load-20261010-01/linux-console.log.gz,50,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,51,observation,text,[    1.103150] PX3_LOAD width=16 offset=4094 value=fffe status=0 expected=fffe fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,51,field,width,16
+px3-faulting-load-20261010-01/linux-console.log.gz,51,field,offset,4094
+px3-faulting-load-20261010-01/linux-console.log.gz,51,field,value,fffe
+px3-faulting-load-20261010-01/linux-console.log.gz,51,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,51,field,expected,fffe
+px3-faulting-load-20261010-01/linux-console.log.gz,51,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,52,observation,text,[    1.107619] PX3_LOAD width=16 offset=4095 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,52,field,width,16
+px3-faulting-load-20261010-01/linux-console.log.gz,52,field,offset,4095
+px3-faulting-load-20261010-01/linux-console.log.gz,52,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,52,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,52,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,52,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,53,observation,text,[    1.113105] PX3_LOAD width=16 offset=4096 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,53,field,width,16
+px3-faulting-load-20261010-01/linux-console.log.gz,53,field,offset,4096
+px3-faulting-load-20261010-01/linux-console.log.gz,53,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,53,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,53,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,53,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,54,observation,text,[    1.116931] PX3_LOAD width=16 offset=4097 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,54,field,width,16
+px3-faulting-load-20261010-01/linux-console.log.gz,54,field,offset,4097
+px3-faulting-load-20261010-01/linux-console.log.gz,54,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,54,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,54,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,54,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,55,observation,text,[    1.119061] PX3_LOAD width=16 offset=4098 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,55,field,width,16
+px3-faulting-load-20261010-01/linux-console.log.gz,55,field,offset,4098
+px3-faulting-load-20261010-01/linux-console.log.gz,55,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,55,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,55,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,55,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,56,observation,text,[    1.128615] PX3_LOAD width=16 offset=4099 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,56,field,width,16
+px3-faulting-load-20261010-01/linux-console.log.gz,56,field,offset,4099
+px3-faulting-load-20261010-01/linux-console.log.gz,56,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,56,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,56,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,56,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,57,observation,text,[    1.130797] PX3_LOAD width=32 offset=4088 value=fbfaf9f8 status=0 expected=fbfaf9f8 fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,57,field,width,32
+px3-faulting-load-20261010-01/linux-console.log.gz,57,field,offset,4088
+px3-faulting-load-20261010-01/linux-console.log.gz,57,field,value,fbfaf9f8
+px3-faulting-load-20261010-01/linux-console.log.gz,57,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,57,field,expected,fbfaf9f8
+px3-faulting-load-20261010-01/linux-console.log.gz,57,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,58,observation,text,[    1.133259] PX3_LOAD width=32 offset=4089 value=fcfbfaf9 status=0 expected=fcfbfaf9 fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,58,field,width,32
+px3-faulting-load-20261010-01/linux-console.log.gz,58,field,offset,4089
+px3-faulting-load-20261010-01/linux-console.log.gz,58,field,value,fcfbfaf9
+px3-faulting-load-20261010-01/linux-console.log.gz,58,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,58,field,expected,fcfbfaf9
+px3-faulting-load-20261010-01/linux-console.log.gz,58,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,59,observation,text,[    1.138715] PX3_LOAD width=32 offset=4090 value=fdfcfbfa status=0 expected=fdfcfbfa fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,59,field,width,32
+px3-faulting-load-20261010-01/linux-console.log.gz,59,field,offset,4090
+px3-faulting-load-20261010-01/linux-console.log.gz,59,field,value,fdfcfbfa
+px3-faulting-load-20261010-01/linux-console.log.gz,59,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,59,field,expected,fdfcfbfa
+px3-faulting-load-20261010-01/linux-console.log.gz,59,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,60,observation,text,[    1.144147] PX3_LOAD width=32 offset=4091 value=fefdfcfb status=0 expected=fefdfcfb fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,60,field,width,32
+px3-faulting-load-20261010-01/linux-console.log.gz,60,field,offset,4091
+px3-faulting-load-20261010-01/linux-console.log.gz,60,field,value,fefdfcfb
+px3-faulting-load-20261010-01/linux-console.log.gz,60,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,60,field,expected,fefdfcfb
+px3-faulting-load-20261010-01/linux-console.log.gz,60,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,61,observation,text,[    1.149868] PX3_LOAD width=32 offset=4092 value=fffefdfc status=0 expected=fffefdfc fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,61,field,width,32
+px3-faulting-load-20261010-01/linux-console.log.gz,61,field,offset,4092
+px3-faulting-load-20261010-01/linux-console.log.gz,61,field,value,fffefdfc
+px3-faulting-load-20261010-01/linux-console.log.gz,61,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,61,field,expected,fffefdfc
+px3-faulting-load-20261010-01/linux-console.log.gz,61,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,63,observation,text,[    1.158978] PX3_LOAD width=32 offset=4093 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,63,field,width,32
+px3-faulting-load-20261010-01/linux-console.log.gz,63,field,offset,4093
+px3-faulting-load-20261010-01/linux-console.log.gz,63,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,63,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,63,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,63,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,64,observation,text,[    1.158983] PX3_LOAD width=32 offset=4094 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,64,field,width,32
+px3-faulting-load-20261010-01/linux-console.log.gz,64,field,offset,4094
+px3-faulting-load-20261010-01/linux-console.log.gz,64,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,64,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,64,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,64,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,65,observation,text,[    1.158985] PX3_LOAD width=32 offset=4095 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,65,field,width,32
+px3-faulting-load-20261010-01/linux-console.log.gz,65,field,offset,4095
+px3-faulting-load-20261010-01/linux-console.log.gz,65,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,65,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,65,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,65,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,66,observation,text,[    1.158986] PX3_LOAD width=32 offset=4096 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,66,field,width,32
+px3-faulting-load-20261010-01/linux-console.log.gz,66,field,offset,4096
+px3-faulting-load-20261010-01/linux-console.log.gz,66,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,66,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,66,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,66,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,67,observation,text,[    1.158987] PX3_LOAD width=32 offset=4097 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,67,field,width,32
+px3-faulting-load-20261010-01/linux-console.log.gz,67,field,offset,4097
+px3-faulting-load-20261010-01/linux-console.log.gz,67,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,67,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,67,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,67,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,68,observation,text,[    1.158989] PX3_LOAD width=32 offset=4098 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,68,field,width,32
+px3-faulting-load-20261010-01/linux-console.log.gz,68,field,offset,4098
+px3-faulting-load-20261010-01/linux-console.log.gz,68,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,68,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,68,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,68,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,69,observation,text,[    1.158990] PX3_LOAD width=32 offset=4099 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,69,field,width,32
+px3-faulting-load-20261010-01/linux-console.log.gz,69,field,offset,4099
+px3-faulting-load-20261010-01/linux-console.log.gz,69,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,69,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,69,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,69,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,70,observation,text,[    1.158992] PX3_LOAD width=64 offset=4088 value=fffefdfcfbfaf9f8 status=0 expected=fffefdfcfbfaf9f8 fault=0
+px3-faulting-load-20261010-01/linux-console.log.gz,70,field,width,64
+px3-faulting-load-20261010-01/linux-console.log.gz,70,field,offset,4088
+px3-faulting-load-20261010-01/linux-console.log.gz,70,field,value,fffefdfcfbfaf9f8
+px3-faulting-load-20261010-01/linux-console.log.gz,70,field,status,0
+px3-faulting-load-20261010-01/linux-console.log.gz,70,field,expected,fffefdfcfbfaf9f8
+px3-faulting-load-20261010-01/linux-console.log.gz,70,field,fault,0
+px3-faulting-load-20261010-01/linux-console.log.gz,71,observation,text,[    1.158994] PX3_LOAD width=64 offset=4089 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,71,field,width,64
+px3-faulting-load-20261010-01/linux-console.log.gz,71,field,offset,4089
+px3-faulting-load-20261010-01/linux-console.log.gz,71,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,71,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,71,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,71,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,72,observation,text,[    1.158996] PX3_LOAD width=64 offset=4090 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,72,field,width,64
+px3-faulting-load-20261010-01/linux-console.log.gz,72,field,offset,4090
+px3-faulting-load-20261010-01/linux-console.log.gz,72,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,72,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,72,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,72,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,73,observation,text,[    1.158997] PX3_LOAD width=64 offset=4091 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,73,field,width,64
+px3-faulting-load-20261010-01/linux-console.log.gz,73,field,offset,4091
+px3-faulting-load-20261010-01/linux-console.log.gz,73,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,73,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,73,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,73,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,74,observation,text,[    1.158998] PX3_LOAD width=64 offset=4092 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,74,field,width,64
+px3-faulting-load-20261010-01/linux-console.log.gz,74,field,offset,4092
+px3-faulting-load-20261010-01/linux-console.log.gz,74,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,74,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,74,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,74,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,75,observation,text,[    1.159000] PX3_LOAD width=64 offset=4093 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,75,field,width,64
+px3-faulting-load-20261010-01/linux-console.log.gz,75,field,offset,4093
+px3-faulting-load-20261010-01/linux-console.log.gz,75,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,75,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,75,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,75,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,76,observation,text,[    1.159001] PX3_LOAD width=64 offset=4094 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,76,field,width,64
+px3-faulting-load-20261010-01/linux-console.log.gz,76,field,offset,4094
+px3-faulting-load-20261010-01/linux-console.log.gz,76,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,76,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,76,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,76,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,77,observation,text,[    1.159003] PX3_LOAD width=64 offset=4095 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,77,field,width,64
+px3-faulting-load-20261010-01/linux-console.log.gz,77,field,offset,4095
+px3-faulting-load-20261010-01/linux-console.log.gz,77,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,77,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,77,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,77,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,78,observation,text,[    1.159004] PX3_LOAD width=64 offset=4096 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,78,field,width,64
+px3-faulting-load-20261010-01/linux-console.log.gz,78,field,offset,4096
+px3-faulting-load-20261010-01/linux-console.log.gz,78,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,78,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,78,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,78,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,79,observation,text,[    1.159005] PX3_LOAD width=64 offset=4097 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,79,field,width,64
+px3-faulting-load-20261010-01/linux-console.log.gz,79,field,offset,4097
+px3-faulting-load-20261010-01/linux-console.log.gz,79,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,79,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,79,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,79,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,80,observation,text,[    1.159006] PX3_LOAD width=64 offset=4098 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,80,field,width,64
+px3-faulting-load-20261010-01/linux-console.log.gz,80,field,offset,4098
+px3-faulting-load-20261010-01/linux-console.log.gz,80,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,80,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,80,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,80,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,81,observation,text,[    1.159008] PX3_LOAD width=64 offset=4099 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-console.log.gz,81,field,width,64
+px3-faulting-load-20261010-01/linux-console.log.gz,81,field,offset,4099
+px3-faulting-load-20261010-01/linux-console.log.gz,81,field,value,0
+px3-faulting-load-20261010-01/linux-console.log.gz,81,field,status,1
+px3-faulting-load-20261010-01/linux-console.log.gz,81,field,expected,0
+px3-faulting-load-20261010-01/linux-console.log.gz,81,field,fault,1
+px3-faulting-load-20261010-01/linux-console.log.gz,83,observation,text,[    1.159015] PX3_ZEROPAD readable=1 value=ff expected=ff
+px3-faulting-load-20261010-01/linux-console.log.gz,83,field,readable,1
+px3-faulting-load-20261010-01/linux-console.log.gz,83,field,value,ff
+px3-faulting-load-20261010-01/linux-console.log.gz,83,field,expected,ff
+px3-faulting-load-20261010-01/linux-console.log.gz,84,observation,text,[    1.159017] PX3_ZEROPAD readable=2 value=fffe expected=fffe
+px3-faulting-load-20261010-01/linux-console.log.gz,84,field,readable,2
+px3-faulting-load-20261010-01/linux-console.log.gz,84,field,value,fffe
+px3-faulting-load-20261010-01/linux-console.log.gz,84,field,expected,fffe
+px3-faulting-load-20261010-01/linux-console.log.gz,85,observation,text,[    1.159018] PX3_ZEROPAD readable=3 value=fffefd expected=fffefd
+px3-faulting-load-20261010-01/linux-console.log.gz,85,field,readable,3
+px3-faulting-load-20261010-01/linux-console.log.gz,85,field,value,fffefd
+px3-faulting-load-20261010-01/linux-console.log.gz,85,field,expected,fffefd
+px3-faulting-load-20261010-01/linux-console.log.gz,86,observation,text,[    1.159020] PX3_ZEROPAD readable=4 value=fffefdfc expected=fffefdfc
+px3-faulting-load-20261010-01/linux-console.log.gz,86,field,readable,4
+px3-faulting-load-20261010-01/linux-console.log.gz,86,field,value,fffefdfc
+px3-faulting-load-20261010-01/linux-console.log.gz,86,field,expected,fffefdfc
+px3-faulting-load-20261010-01/linux-console.log.gz,87,observation,text,[    1.159021] PX3_ZEROPAD readable=5 value=fffefdfcfb expected=fffefdfcfb
+px3-faulting-load-20261010-01/linux-console.log.gz,87,field,readable,5
+px3-faulting-load-20261010-01/linux-console.log.gz,87,field,value,fffefdfcfb
+px3-faulting-load-20261010-01/linux-console.log.gz,87,field,expected,fffefdfcfb
+px3-faulting-load-20261010-01/linux-console.log.gz,88,observation,text,[    1.159023] PX3_ZEROPAD readable=6 value=fffefdfcfbfa expected=fffefdfcfbfa
+px3-faulting-load-20261010-01/linux-console.log.gz,88,field,readable,6
+px3-faulting-load-20261010-01/linux-console.log.gz,88,field,value,fffefdfcfbfa
+px3-faulting-load-20261010-01/linux-console.log.gz,88,field,expected,fffefdfcfbfa
+px3-faulting-load-20261010-01/linux-console.log.gz,89,observation,text,[    1.159069] PX3_ZEROPAD readable=7 value=fffefdfcfbfaf9 expected=fffefdfcfbfaf9
+px3-faulting-load-20261010-01/linux-console.log.gz,89,field,readable,7
+px3-faulting-load-20261010-01/linux-console.log.gz,89,field,value,fffefdfcfbfaf9
+px3-faulting-load-20261010-01/linux-console.log.gz,89,field,expected,fffefdfcfbfaf9
+px3-faulting-load-20261010-01/linux-console.log.gz,93,observation,text,[    1.308890] busybox (73) used greatest stack depth: 13800 bytes left
+px3-faulting-load-20261010-01/linux-console.log.gz,96,observation,text,[    1.322107] busybox (75) used greatest stack depth: 13688 bytes left
+px3-faulting-load-20261010-01/linux-summary.txt,1,observation,text,[    1.012756] PX3_MAPPING mapped=1 guard_unmapped=1 page_size=4096
+px3-faulting-load-20261010-01/linux-summary.txt,1,field,mapped,1
+px3-faulting-load-20261010-01/linux-summary.txt,1,field,guard_unmapped,1
+px3-faulting-load-20261010-01/linux-summary.txt,1,field,page_size,4096
+px3-faulting-load-20261010-01/linux-summary.txt,2,observation,text,[    1.016323] PX3_LOAD width=8 offset=4088 value=f8 status=0 expected=f8 fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,2,field,width,8
+px3-faulting-load-20261010-01/linux-summary.txt,2,field,offset,4088
+px3-faulting-load-20261010-01/linux-summary.txt,2,field,value,f8
+px3-faulting-load-20261010-01/linux-summary.txt,2,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,2,field,expected,f8
+px3-faulting-load-20261010-01/linux-summary.txt,2,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,3,observation,text,[    1.020685] PX3_LOAD width=8 offset=4089 value=f9 status=0 expected=f9 fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,3,field,width,8
+px3-faulting-load-20261010-01/linux-summary.txt,3,field,offset,4089
+px3-faulting-load-20261010-01/linux-summary.txt,3,field,value,f9
+px3-faulting-load-20261010-01/linux-summary.txt,3,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,3,field,expected,f9
+px3-faulting-load-20261010-01/linux-summary.txt,3,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,4,observation,text,[    1.026113] PX3_LOAD width=8 offset=4090 value=fa status=0 expected=fa fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,4,field,width,8
+px3-faulting-load-20261010-01/linux-summary.txt,4,field,offset,4090
+px3-faulting-load-20261010-01/linux-summary.txt,4,field,value,fa
+px3-faulting-load-20261010-01/linux-summary.txt,4,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,4,field,expected,fa
+px3-faulting-load-20261010-01/linux-summary.txt,4,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,5,observation,text,[    1.030448] PX3_LOAD width=8 offset=4091 value=fb status=0 expected=fb fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,5,field,width,8
+px3-faulting-load-20261010-01/linux-summary.txt,5,field,offset,4091
+px3-faulting-load-20261010-01/linux-summary.txt,5,field,value,fb
+px3-faulting-load-20261010-01/linux-summary.txt,5,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,5,field,expected,fb
+px3-faulting-load-20261010-01/linux-summary.txt,5,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,6,observation,text,[    1.036109] PX3_LOAD width=8 offset=4092 value=fc status=0 expected=fc fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,6,field,width,8
+px3-faulting-load-20261010-01/linux-summary.txt,6,field,offset,4092
+px3-faulting-load-20261010-01/linux-summary.txt,6,field,value,fc
+px3-faulting-load-20261010-01/linux-summary.txt,6,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,6,field,expected,fc
+px3-faulting-load-20261010-01/linux-summary.txt,6,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,7,observation,text,[    1.040443] PX3_LOAD width=8 offset=4093 value=fd status=0 expected=fd fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,7,field,width,8
+px3-faulting-load-20261010-01/linux-summary.txt,7,field,offset,4093
+px3-faulting-load-20261010-01/linux-summary.txt,7,field,value,fd
+px3-faulting-load-20261010-01/linux-summary.txt,7,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,7,field,expected,fd
+px3-faulting-load-20261010-01/linux-summary.txt,7,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,8,observation,text,[    1.045114] PX3_LOAD width=8 offset=4094 value=fe status=0 expected=fe fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,8,field,width,8
+px3-faulting-load-20261010-01/linux-summary.txt,8,field,offset,4094
+px3-faulting-load-20261010-01/linux-summary.txt,8,field,value,fe
+px3-faulting-load-20261010-01/linux-summary.txt,8,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,8,field,expected,fe
+px3-faulting-load-20261010-01/linux-summary.txt,8,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,9,observation,text,[    1.048362] PX3_LOAD width=8 offset=4095 value=ff status=0 expected=ff fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,9,field,width,8
+px3-faulting-load-20261010-01/linux-summary.txt,9,field,offset,4095
+px3-faulting-load-20261010-01/linux-summary.txt,9,field,value,ff
+px3-faulting-load-20261010-01/linux-summary.txt,9,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,9,field,expected,ff
+px3-faulting-load-20261010-01/linux-summary.txt,9,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,10,observation,text,[    1.050502] PX3_LOAD width=8 offset=4096 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,10,field,width,8
+px3-faulting-load-20261010-01/linux-summary.txt,10,field,offset,4096
+px3-faulting-load-20261010-01/linux-summary.txt,10,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,10,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,10,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,10,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,11,observation,text,[    1.059396] PX3_LOAD width=8 offset=4097 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,11,field,width,8
+px3-faulting-load-20261010-01/linux-summary.txt,11,field,offset,4097
+px3-faulting-load-20261010-01/linux-summary.txt,11,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,11,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,11,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,11,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,12,observation,text,[    1.062703] PX3_LOAD width=8 offset=4098 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,12,field,width,8
+px3-faulting-load-20261010-01/linux-summary.txt,12,field,offset,4098
+px3-faulting-load-20261010-01/linux-summary.txt,12,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,12,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,12,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,12,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,13,observation,text,[    1.066957] PX3_LOAD width=8 offset=4099 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,13,field,width,8
+px3-faulting-load-20261010-01/linux-summary.txt,13,field,offset,4099
+px3-faulting-load-20261010-01/linux-summary.txt,13,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,13,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,13,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,13,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,14,observation,text,[    1.073118] PX3_LOAD width=16 offset=4088 value=f9f8 status=0 expected=f9f8 fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,14,field,width,16
+px3-faulting-load-20261010-01/linux-summary.txt,14,field,offset,4088
+px3-faulting-load-20261010-01/linux-summary.txt,14,field,value,f9f8
+px3-faulting-load-20261010-01/linux-summary.txt,14,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,14,field,expected,f9f8
+px3-faulting-load-20261010-01/linux-summary.txt,14,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,15,observation,text,[    1.077569] PX3_LOAD width=16 offset=4089 value=faf9 status=0 expected=faf9 fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,15,field,width,16
+px3-faulting-load-20261010-01/linux-summary.txt,15,field,offset,4089
+px3-faulting-load-20261010-01/linux-summary.txt,15,field,value,faf9
+px3-faulting-load-20261010-01/linux-summary.txt,15,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,15,field,expected,faf9
+px3-faulting-load-20261010-01/linux-summary.txt,15,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,16,observation,text,[    1.083102] PX3_LOAD width=16 offset=4090 value=fbfa status=0 expected=fbfa fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,16,field,width,16
+px3-faulting-load-20261010-01/linux-summary.txt,16,field,offset,4090
+px3-faulting-load-20261010-01/linux-summary.txt,16,field,value,fbfa
+px3-faulting-load-20261010-01/linux-summary.txt,16,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,16,field,expected,fbfa
+px3-faulting-load-20261010-01/linux-summary.txt,16,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,17,observation,text,[    1.087620] PX3_LOAD width=16 offset=4091 value=fcfb status=0 expected=fcfb fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,17,field,width,16
+px3-faulting-load-20261010-01/linux-summary.txt,17,field,offset,4091
+px3-faulting-load-20261010-01/linux-summary.txt,17,field,value,fcfb
+px3-faulting-load-20261010-01/linux-summary.txt,17,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,17,field,expected,fcfb
+px3-faulting-load-20261010-01/linux-summary.txt,17,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,18,observation,text,[    1.093106] PX3_LOAD width=16 offset=4092 value=fdfc status=0 expected=fdfc fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,18,field,width,16
+px3-faulting-load-20261010-01/linux-summary.txt,18,field,offset,4092
+px3-faulting-load-20261010-01/linux-summary.txt,18,field,value,fdfc
+px3-faulting-load-20261010-01/linux-summary.txt,18,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,18,field,expected,fdfc
+px3-faulting-load-20261010-01/linux-summary.txt,18,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,19,observation,text,[    1.097604] PX3_LOAD width=16 offset=4093 value=fefd status=0 expected=fefd fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,19,field,width,16
+px3-faulting-load-20261010-01/linux-summary.txt,19,field,offset,4093
+px3-faulting-load-20261010-01/linux-summary.txt,19,field,value,fefd
+px3-faulting-load-20261010-01/linux-summary.txt,19,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,19,field,expected,fefd
+px3-faulting-load-20261010-01/linux-summary.txt,19,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,20,observation,text,[    1.103150] PX3_LOAD width=16 offset=4094 value=fffe status=0 expected=fffe fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,20,field,width,16
+px3-faulting-load-20261010-01/linux-summary.txt,20,field,offset,4094
+px3-faulting-load-20261010-01/linux-summary.txt,20,field,value,fffe
+px3-faulting-load-20261010-01/linux-summary.txt,20,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,20,field,expected,fffe
+px3-faulting-load-20261010-01/linux-summary.txt,20,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,21,observation,text,[    1.107619] PX3_LOAD width=16 offset=4095 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,21,field,width,16
+px3-faulting-load-20261010-01/linux-summary.txt,21,field,offset,4095
+px3-faulting-load-20261010-01/linux-summary.txt,21,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,21,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,21,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,21,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,22,observation,text,[    1.113105] PX3_LOAD width=16 offset=4096 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,22,field,width,16
+px3-faulting-load-20261010-01/linux-summary.txt,22,field,offset,4096
+px3-faulting-load-20261010-01/linux-summary.txt,22,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,22,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,22,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,22,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,23,observation,text,[    1.116931] PX3_LOAD width=16 offset=4097 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,23,field,width,16
+px3-faulting-load-20261010-01/linux-summary.txt,23,field,offset,4097
+px3-faulting-load-20261010-01/linux-summary.txt,23,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,23,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,23,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,23,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,24,observation,text,[    1.119061] PX3_LOAD width=16 offset=4098 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,24,field,width,16
+px3-faulting-load-20261010-01/linux-summary.txt,24,field,offset,4098
+px3-faulting-load-20261010-01/linux-summary.txt,24,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,24,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,24,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,24,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,25,observation,text,[    1.128615] PX3_LOAD width=16 offset=4099 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,25,field,width,16
+px3-faulting-load-20261010-01/linux-summary.txt,25,field,offset,4099
+px3-faulting-load-20261010-01/linux-summary.txt,25,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,25,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,25,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,25,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,26,observation,text,[    1.130797] PX3_LOAD width=32 offset=4088 value=fbfaf9f8 status=0 expected=fbfaf9f8 fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,26,field,width,32
+px3-faulting-load-20261010-01/linux-summary.txt,26,field,offset,4088
+px3-faulting-load-20261010-01/linux-summary.txt,26,field,value,fbfaf9f8
+px3-faulting-load-20261010-01/linux-summary.txt,26,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,26,field,expected,fbfaf9f8
+px3-faulting-load-20261010-01/linux-summary.txt,26,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,27,observation,text,[    1.133259] PX3_LOAD width=32 offset=4089 value=fcfbfaf9 status=0 expected=fcfbfaf9 fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,27,field,width,32
+px3-faulting-load-20261010-01/linux-summary.txt,27,field,offset,4089
+px3-faulting-load-20261010-01/linux-summary.txt,27,field,value,fcfbfaf9
+px3-faulting-load-20261010-01/linux-summary.txt,27,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,27,field,expected,fcfbfaf9
+px3-faulting-load-20261010-01/linux-summary.txt,27,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,28,observation,text,[    1.138715] PX3_LOAD width=32 offset=4090 value=fdfcfbfa status=0 expected=fdfcfbfa fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,28,field,width,32
+px3-faulting-load-20261010-01/linux-summary.txt,28,field,offset,4090
+px3-faulting-load-20261010-01/linux-summary.txt,28,field,value,fdfcfbfa
+px3-faulting-load-20261010-01/linux-summary.txt,28,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,28,field,expected,fdfcfbfa
+px3-faulting-load-20261010-01/linux-summary.txt,28,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,29,observation,text,[    1.144147] PX3_LOAD width=32 offset=4091 value=fefdfcfb status=0 expected=fefdfcfb fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,29,field,width,32
+px3-faulting-load-20261010-01/linux-summary.txt,29,field,offset,4091
+px3-faulting-load-20261010-01/linux-summary.txt,29,field,value,fefdfcfb
+px3-faulting-load-20261010-01/linux-summary.txt,29,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,29,field,expected,fefdfcfb
+px3-faulting-load-20261010-01/linux-summary.txt,29,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,30,observation,text,[    1.149868] PX3_LOAD width=32 offset=4092 value=fffefdfc status=0 expected=fffefdfc fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,30,field,width,32
+px3-faulting-load-20261010-01/linux-summary.txt,30,field,offset,4092
+px3-faulting-load-20261010-01/linux-summary.txt,30,field,value,fffefdfc
+px3-faulting-load-20261010-01/linux-summary.txt,30,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,30,field,expected,fffefdfc
+px3-faulting-load-20261010-01/linux-summary.txt,30,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,31,observation,text,[    1.158978] PX3_LOAD width=32 offset=4093 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,31,field,width,32
+px3-faulting-load-20261010-01/linux-summary.txt,31,field,offset,4093
+px3-faulting-load-20261010-01/linux-summary.txt,31,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,31,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,31,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,31,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,32,observation,text,[    1.158983] PX3_LOAD width=32 offset=4094 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,32,field,width,32
+px3-faulting-load-20261010-01/linux-summary.txt,32,field,offset,4094
+px3-faulting-load-20261010-01/linux-summary.txt,32,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,32,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,32,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,32,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,33,observation,text,[    1.158985] PX3_LOAD width=32 offset=4095 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,33,field,width,32
+px3-faulting-load-20261010-01/linux-summary.txt,33,field,offset,4095
+px3-faulting-load-20261010-01/linux-summary.txt,33,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,33,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,33,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,33,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,34,observation,text,[    1.158986] PX3_LOAD width=32 offset=4096 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,34,field,width,32
+px3-faulting-load-20261010-01/linux-summary.txt,34,field,offset,4096
+px3-faulting-load-20261010-01/linux-summary.txt,34,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,34,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,34,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,34,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,35,observation,text,[    1.158987] PX3_LOAD width=32 offset=4097 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,35,field,width,32
+px3-faulting-load-20261010-01/linux-summary.txt,35,field,offset,4097
+px3-faulting-load-20261010-01/linux-summary.txt,35,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,35,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,35,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,35,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,36,observation,text,[    1.158989] PX3_LOAD width=32 offset=4098 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,36,field,width,32
+px3-faulting-load-20261010-01/linux-summary.txt,36,field,offset,4098
+px3-faulting-load-20261010-01/linux-summary.txt,36,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,36,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,36,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,36,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,37,observation,text,[    1.158990] PX3_LOAD width=32 offset=4099 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,37,field,width,32
+px3-faulting-load-20261010-01/linux-summary.txt,37,field,offset,4099
+px3-faulting-load-20261010-01/linux-summary.txt,37,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,37,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,37,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,37,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,38,observation,text,[    1.158992] PX3_LOAD width=64 offset=4088 value=fffefdfcfbfaf9f8 status=0 expected=fffefdfcfbfaf9f8 fault=0
+px3-faulting-load-20261010-01/linux-summary.txt,38,field,width,64
+px3-faulting-load-20261010-01/linux-summary.txt,38,field,offset,4088
+px3-faulting-load-20261010-01/linux-summary.txt,38,field,value,fffefdfcfbfaf9f8
+px3-faulting-load-20261010-01/linux-summary.txt,38,field,status,0
+px3-faulting-load-20261010-01/linux-summary.txt,38,field,expected,fffefdfcfbfaf9f8
+px3-faulting-load-20261010-01/linux-summary.txt,38,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,39,observation,text,[    1.158994] PX3_LOAD width=64 offset=4089 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,39,field,width,64
+px3-faulting-load-20261010-01/linux-summary.txt,39,field,offset,4089
+px3-faulting-load-20261010-01/linux-summary.txt,39,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,39,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,39,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,39,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,40,observation,text,[    1.158996] PX3_LOAD width=64 offset=4090 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,40,field,width,64
+px3-faulting-load-20261010-01/linux-summary.txt,40,field,offset,4090
+px3-faulting-load-20261010-01/linux-summary.txt,40,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,40,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,40,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,40,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,41,observation,text,[    1.158997] PX3_LOAD width=64 offset=4091 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,41,field,width,64
+px3-faulting-load-20261010-01/linux-summary.txt,41,field,offset,4091
+px3-faulting-load-20261010-01/linux-summary.txt,41,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,41,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,41,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,41,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,42,observation,text,[    1.158998] PX3_LOAD width=64 offset=4092 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,42,field,width,64
+px3-faulting-load-20261010-01/linux-summary.txt,42,field,offset,4092
+px3-faulting-load-20261010-01/linux-summary.txt,42,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,42,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,42,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,42,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,43,observation,text,[    1.159000] PX3_LOAD width=64 offset=4093 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,43,field,width,64
+px3-faulting-load-20261010-01/linux-summary.txt,43,field,offset,4093
+px3-faulting-load-20261010-01/linux-summary.txt,43,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,43,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,43,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,43,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,44,observation,text,[    1.159001] PX3_LOAD width=64 offset=4094 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,44,field,width,64
+px3-faulting-load-20261010-01/linux-summary.txt,44,field,offset,4094
+px3-faulting-load-20261010-01/linux-summary.txt,44,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,44,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,44,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,44,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,45,observation,text,[    1.159003] PX3_LOAD width=64 offset=4095 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,45,field,width,64
+px3-faulting-load-20261010-01/linux-summary.txt,45,field,offset,4095
+px3-faulting-load-20261010-01/linux-summary.txt,45,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,45,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,45,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,45,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,46,observation,text,[    1.159004] PX3_LOAD width=64 offset=4096 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,46,field,width,64
+px3-faulting-load-20261010-01/linux-summary.txt,46,field,offset,4096
+px3-faulting-load-20261010-01/linux-summary.txt,46,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,46,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,46,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,46,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,47,observation,text,[    1.159005] PX3_LOAD width=64 offset=4097 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,47,field,width,64
+px3-faulting-load-20261010-01/linux-summary.txt,47,field,offset,4097
+px3-faulting-load-20261010-01/linux-summary.txt,47,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,47,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,47,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,47,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,48,observation,text,[    1.159006] PX3_LOAD width=64 offset=4098 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,48,field,width,64
+px3-faulting-load-20261010-01/linux-summary.txt,48,field,offset,4098
+px3-faulting-load-20261010-01/linux-summary.txt,48,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,48,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,48,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,48,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,49,observation,text,[    1.159008] PX3_LOAD width=64 offset=4099 value=0 status=1 expected=0 fault=1
+px3-faulting-load-20261010-01/linux-summary.txt,49,field,width,64
+px3-faulting-load-20261010-01/linux-summary.txt,49,field,offset,4099
+px3-faulting-load-20261010-01/linux-summary.txt,49,field,value,0
+px3-faulting-load-20261010-01/linux-summary.txt,49,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,49,field,expected,0
+px3-faulting-load-20261010-01/linux-summary.txt,49,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,50,observation,text,[    1.159009] PX3_RETAIN value=1122334455667788 status=1
+px3-faulting-load-20261010-01/linux-summary.txt,50,field,value,1122334455667788
+px3-faulting-load-20261010-01/linux-summary.txt,50,field,status,1
+px3-faulting-load-20261010-01/linux-summary.txt,51,observation,text,[    1.159015] PX3_ZEROPAD readable=1 value=ff expected=ff
+px3-faulting-load-20261010-01/linux-summary.txt,51,field,readable,1
+px3-faulting-load-20261010-01/linux-summary.txt,51,field,value,ff
+px3-faulting-load-20261010-01/linux-summary.txt,51,field,expected,ff
+px3-faulting-load-20261010-01/linux-summary.txt,52,observation,text,[    1.159017] PX3_ZEROPAD readable=2 value=fffe expected=fffe
+px3-faulting-load-20261010-01/linux-summary.txt,52,field,readable,2
+px3-faulting-load-20261010-01/linux-summary.txt,52,field,value,fffe
+px3-faulting-load-20261010-01/linux-summary.txt,52,field,expected,fffe
+px3-faulting-load-20261010-01/linux-summary.txt,53,observation,text,[    1.159018] PX3_ZEROPAD readable=3 value=fffefd expected=fffefd
+px3-faulting-load-20261010-01/linux-summary.txt,53,field,readable,3
+px3-faulting-load-20261010-01/linux-summary.txt,53,field,value,fffefd
+px3-faulting-load-20261010-01/linux-summary.txt,53,field,expected,fffefd
+px3-faulting-load-20261010-01/linux-summary.txt,54,observation,text,[    1.159020] PX3_ZEROPAD readable=4 value=fffefdfc expected=fffefdfc
+px3-faulting-load-20261010-01/linux-summary.txt,54,field,readable,4
+px3-faulting-load-20261010-01/linux-summary.txt,54,field,value,fffefdfc
+px3-faulting-load-20261010-01/linux-summary.txt,54,field,expected,fffefdfc
+px3-faulting-load-20261010-01/linux-summary.txt,55,observation,text,[    1.159021] PX3_ZEROPAD readable=5 value=fffefdfcfb expected=fffefdfcfb
+px3-faulting-load-20261010-01/linux-summary.txt,55,field,readable,5
+px3-faulting-load-20261010-01/linux-summary.txt,55,field,value,fffefdfcfb
+px3-faulting-load-20261010-01/linux-summary.txt,55,field,expected,fffefdfcfb
+px3-faulting-load-20261010-01/linux-summary.txt,56,observation,text,[    1.159023] PX3_ZEROPAD readable=6 value=fffefdfcfbfa expected=fffefdfcfbfa
+px3-faulting-load-20261010-01/linux-summary.txt,56,field,readable,6
+px3-faulting-load-20261010-01/linux-summary.txt,56,field,value,fffefdfcfbfa
+px3-faulting-load-20261010-01/linux-summary.txt,56,field,expected,fffefdfcfbfa
+px3-faulting-load-20261010-01/linux-summary.txt,57,observation,text,[    1.159069] PX3_ZEROPAD readable=7 value=fffefdfcfbfaf9 expected=fffefdfcfbfaf9
+px3-faulting-load-20261010-01/linux-summary.txt,57,field,readable,7
+px3-faulting-load-20261010-01/linux-summary.txt,57,field,value,fffefdfcfbfaf9
+px3-faulting-load-20261010-01/linux-summary.txt,57,field,expected,fffefdfcfbfaf9
+px3-faulting-load-20261010-01/linux-summary.txt,58,observation,text,[    1.159095] PX3_LOAD_COST fault=0 calls=10000 ns=24460 checksum=6567352945888137216
+px3-faulting-load-20261010-01/linux-summary.txt,58,field,fault,0
+px3-faulting-load-20261010-01/linux-summary.txt,58,field,calls,10000
+px3-faulting-load-20261010-01/linux-summary.txt,58,field,ns,24460
+px3-faulting-load-20261010-01/linux-summary.txt,58,field,checksum,6567352945888137216
+px3-faulting-load-20261010-01/linux-summary.txt,59,observation,text,[    1.173438] PX3_LOAD_COST fault=1 calls=10000 ns=14339890 checksum=10000
+px3-faulting-load-20261010-01/linux-summary.txt,59,field,fault,1
+px3-faulting-load-20261010-01/linux-summary.txt,59,field,calls,10000
+px3-faulting-load-20261010-01/linux-summary.txt,59,field,ns,14339890
+px3-faulting-load-20261010-01/linux-summary.txt,59,field,checksum,10000
+px3-faulting-load-20261010-01/linux-summary.txt,60,observation,text,[    1.298933] PX3_FAULT_DONE cases=56 mismatches=0
+px3-faulting-load-20261010-01/linux-summary.txt,60,field,cases,56
+px3-faulting-load-20261010-01/linux-summary.txt,60,field,mismatches,0
+px3-faulting-load-20261010-01/linux-summary.txt,61,observation,text,PX3_EXIT=0
+px3-faulting-load-20261010-01/linux-summary.txt,61,field,PX3_EXIT,0
+px3-faulting-load-20261010-01/linux-command.json,0,json,.length,16
+px3-faulting-load-20261010-01/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-faulting-load-20261010-01/linux-command.json,0,json,[1],-enable-kvm
+px3-faulting-load-20261010-01/linux-command.json,0,json,[2],-cpu
+px3-faulting-load-20261010-01/linux-command.json,0,json,[3],host
+px3-faulting-load-20261010-01/linux-command.json,0,json,[4],-smp
+px3-faulting-load-20261010-01/linux-command.json,0,json,[5],4
+px3-faulting-load-20261010-01/linux-command.json,0,json,[6],-m
+px3-faulting-load-20261010-01/linux-command.json,0,json,[7],512
+px3-faulting-load-20261010-01/linux-command.json,0,json,[8],-kernel
+px3-faulting-load-20261010-01/linux-command.json,0,json,[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px3-faulting-load-20261010-01/linux-command.json,0,json,[10],-initrd
+px3-faulting-load-20261010-01/linux-command.json,0,json,[11],/workspaces/repository/results/px3-faulting-load-20261010-01/px3-1moe90d9/initrd.gz
+px3-faulting-load-20261010-01/linux-command.json,0,json,[12],-append
+px3-faulting-load-20261010-01/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
+px3-faulting-load-20261010-01/linux-command.json,0,json,[14],-nographic
+px3-faulting-load-20261010-01/linux-command.json,0,json,[15],-no-reboot
+px3-faulting-load-20261010-01/summary.json,0,json,cases,56
+px3-faulting-load-20261010-01/summary.json,0,json,mismatches,0
+px3-faulting-load-20261010-01/summary.json,0,json,cost_ns_per_call.0,2.446
+px3-faulting-load-20261010-01/summary.json,0,json,cost_ns_per_call.1,1433.989

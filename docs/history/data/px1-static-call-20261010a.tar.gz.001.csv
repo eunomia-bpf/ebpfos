@@ -1,0 +1,894 @@
+member,line_in_preview,record,key,value
+px1-static-call-20261010a/commands.json,0,json,.length,3
+px1-static-call-20261010a/commands.json,0,json,[0].length,8
+px1-static-call-20261010a/commands.json,0,json,[0][0],make
+px1-static-call-20261010a/commands.json,0,json,[0][1],-s
+px1-static-call-20261010a/commands.json,0,json,[0][2],-C
+px1-static-call-20261010a/commands.json,0,json,[0][3],/workspaces/repository/kernel
+px1-static-call-20261010a/commands.json,0,json,[0][4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px1-static-call-20261010a/commands.json,0,json,[0][5],M=/workspaces/repository/results/px1-static-call-20261010a/px1-8v42w77d/module
+px1-static-call-20261010a/commands.json,0,json,[0][6],-j2
+px1-static-call-20261010a/commands.json,0,json,[0][7],modules
+px1-static-call-20261010a/commands.json,0,json,[1].length,6
+px1-static-call-20261010a/commands.json,0,json,[1][0],cpio
+px1-static-call-20261010a/commands.json,0,json,[1][1],--null
+px1-static-call-20261010a/commands.json,0,json,[1][2],-o
+px1-static-call-20261010a/commands.json,0,json,[1][3],-H
+px1-static-call-20261010a/commands.json,0,json,[1][4],newc
+px1-static-call-20261010a/commands.json,0,json,[1][5],--quiet
+px1-static-call-20261010a/commands.json,0,json,[2].length,16
+px1-static-call-20261010a/commands.json,0,json,[2][0],qemu-system-x86_64
+px1-static-call-20261010a/commands.json,0,json,[2][1],-enable-kvm
+px1-static-call-20261010a/commands.json,0,json,[2][2],-cpu
+px1-static-call-20261010a/commands.json,0,json,[2][3],host
+px1-static-call-20261010a/commands.json,0,json,[2][4],-smp
+px1-static-call-20261010a/commands.json,0,json,[2][5],4
+px1-static-call-20261010a/commands.json,0,json,[2][6],-m
+px1-static-call-20261010a/commands.json,0,json,[2][7],512
+px1-static-call-20261010a/commands.json,0,json,[2][8],-kernel
+px1-static-call-20261010a/commands.json,0,json,[2][9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px1-static-call-20261010a/commands.json,0,json,[2][10],-initrd
+px1-static-call-20261010a/commands.json,0,json,[2][11],/workspaces/repository/results/px1-static-call-20261010a/px1-8v42w77d/initrd.gz
+px1-static-call-20261010a/commands.json,0,json,[2][12],-append
+px1-static-call-20261010a/commands.json,0,json,[2][13],console=ttyS0 loglevel=7 panic=-1 kunit.enable=0
+px1-static-call-20261010a/commands.json,0,json,[2][14],-nographic
+px1-static-call-20261010a/commands.json,0,json,[2][15],-no-reboot
+px1-static-call-20261010a/summary.txt,1,observation,text,[    2.135348] PX1_CYCLES repeat=0 mode=0 calls=4096 tsc_ticks=35376
+px1-static-call-20261010a/summary.txt,1,field,repeat,0
+px1-static-call-20261010a/summary.txt,1,field,mode,0
+px1-static-call-20261010a/summary.txt,1,field,calls,4096
+px1-static-call-20261010a/summary.txt,1,field,tsc_ticks,35376
+px1-static-call-20261010a/summary.txt,2,observation,text,[    2.138388] PX1_CYCLES repeat=0 mode=1 calls=4096 tsc_ticks=35970
+px1-static-call-20261010a/summary.txt,2,field,repeat,0
+px1-static-call-20261010a/summary.txt,2,field,mode,1
+px1-static-call-20261010a/summary.txt,2,field,calls,4096
+px1-static-call-20261010a/summary.txt,2,field,tsc_ticks,35970
+px1-static-call-20261010a/summary.txt,3,observation,text,[    2.144832] PX1_CYCLES repeat=0 mode=2 calls=4096 tsc_ticks=94732
+px1-static-call-20261010a/summary.txt,3,field,repeat,0
+px1-static-call-20261010a/summary.txt,3,field,mode,2
+px1-static-call-20261010a/summary.txt,3,field,calls,4096
+px1-static-call-20261010a/summary.txt,3,field,tsc_ticks,94732
+px1-static-call-20261010a/summary.txt,4,observation,text,[    2.148897] PX1_CYCLES repeat=1 mode=1 calls=4096 tsc_ticks=36674
+px1-static-call-20261010a/summary.txt,4,field,repeat,1
+px1-static-call-20261010a/summary.txt,4,field,mode,1
+px1-static-call-20261010a/summary.txt,4,field,calls,4096
+px1-static-call-20261010a/summary.txt,4,field,tsc_ticks,36674
+px1-static-call-20261010a/summary.txt,5,observation,text,[    2.153311] PX1_CYCLES repeat=1 mode=2 calls=4096 tsc_ticks=74602
+px1-static-call-20261010a/summary.txt,5,field,repeat,1
+px1-static-call-20261010a/summary.txt,5,field,mode,2
+px1-static-call-20261010a/summary.txt,5,field,calls,4096
+px1-static-call-20261010a/summary.txt,5,field,tsc_ticks,74602
+px1-static-call-20261010a/summary.txt,6,observation,text,[    2.155452] PX1_CYCLES repeat=1 mode=0 calls=4096 tsc_ticks=34584
+px1-static-call-20261010a/summary.txt,6,field,repeat,1
+px1-static-call-20261010a/summary.txt,6,field,mode,0
+px1-static-call-20261010a/summary.txt,6,field,calls,4096
+px1-static-call-20261010a/summary.txt,6,field,tsc_ticks,34584
+px1-static-call-20261010a/summary.txt,7,observation,text,[    2.161195] PX1_CYCLES repeat=2 mode=2 calls=4096 tsc_ticks=74602
+px1-static-call-20261010a/summary.txt,7,field,repeat,2
+px1-static-call-20261010a/summary.txt,7,field,mode,2
+px1-static-call-20261010a/summary.txt,7,field,calls,4096
+px1-static-call-20261010a/summary.txt,7,field,tsc_ticks,74602
+px1-static-call-20261010a/summary.txt,8,observation,text,[    2.164232] PX1_CYCLES repeat=2 mode=0 calls=4096 tsc_ticks=34584
+px1-static-call-20261010a/summary.txt,8,field,repeat,2
+px1-static-call-20261010a/summary.txt,8,field,mode,0
+px1-static-call-20261010a/summary.txt,8,field,calls,4096
+px1-static-call-20261010a/summary.txt,8,field,tsc_ticks,34584
+px1-static-call-20261010a/summary.txt,9,observation,text,[    2.168952] PX1_CYCLES repeat=2 mode=1 calls=4096 tsc_ticks=38698
+px1-static-call-20261010a/summary.txt,9,field,repeat,2
+px1-static-call-20261010a/summary.txt,9,field,mode,1
+px1-static-call-20261010a/summary.txt,9,field,calls,4096
+px1-static-call-20261010a/summary.txt,9,field,tsc_ticks,38698
+px1-static-call-20261010a/summary.txt,10,observation,text,[    2.173425] PX1_CYCLES repeat=3 mode=0 calls=4096 tsc_ticks=34606
+px1-static-call-20261010a/summary.txt,10,field,repeat,3
+px1-static-call-20261010a/summary.txt,10,field,mode,0
+px1-static-call-20261010a/summary.txt,10,field,calls,4096
+px1-static-call-20261010a/summary.txt,10,field,tsc_ticks,34606
+px1-static-call-20261010a/summary.txt,11,observation,text,[    2.178083] PX1_CYCLES repeat=3 mode=1 calls=4096 tsc_ticks=90486
+px1-static-call-20261010a/summary.txt,11,field,repeat,3
+px1-static-call-20261010a/summary.txt,11,field,mode,1
+px1-static-call-20261010a/summary.txt,11,field,calls,4096
+px1-static-call-20261010a/summary.txt,11,field,tsc_ticks,90486
+px1-static-call-20261010a/summary.txt,12,observation,text,[    2.178119] PX1_CYCLES repeat=3 mode=2 calls=4096 tsc_ticks=74514
+px1-static-call-20261010a/summary.txt,12,field,repeat,3
+px1-static-call-20261010a/summary.txt,12,field,mode,2
+px1-static-call-20261010a/summary.txt,12,field,calls,4096
+px1-static-call-20261010a/summary.txt,12,field,tsc_ticks,74514
+px1-static-call-20261010a/summary.txt,13,observation,text,[    2.178137] PX1_CYCLES repeat=4 mode=1 calls=4096 tsc_ticks=35794
+px1-static-call-20261010a/summary.txt,13,field,repeat,4
+px1-static-call-20261010a/summary.txt,13,field,mode,1
+px1-static-call-20261010a/summary.txt,13,field,calls,4096
+px1-static-call-20261010a/summary.txt,13,field,tsc_ticks,35794
+px1-static-call-20261010a/summary.txt,14,observation,text,[    2.178171] PX1_CYCLES repeat=4 mode=2 calls=4096 tsc_ticks=74294
+px1-static-call-20261010a/summary.txt,14,field,repeat,4
+px1-static-call-20261010a/summary.txt,14,field,mode,2
+px1-static-call-20261010a/summary.txt,14,field,calls,4096
+px1-static-call-20261010a/summary.txt,14,field,tsc_ticks,74294
+px1-static-call-20261010a/summary.txt,15,observation,text,[    2.178188] PX1_CYCLES repeat=4 mode=0 calls=4096 tsc_ticks=34474
+px1-static-call-20261010a/summary.txt,15,field,repeat,4
+px1-static-call-20261010a/summary.txt,15,field,mode,0
+px1-static-call-20261010a/summary.txt,15,field,calls,4096
+px1-static-call-20261010a/summary.txt,15,field,tsc_ticks,34474
+px1-static-call-20261010a/summary.txt,16,observation,text,[    2.178223] PX1_CYCLES repeat=5 mode=2 calls=4096 tsc_ticks=74338
+px1-static-call-20261010a/summary.txt,16,field,repeat,5
+px1-static-call-20261010a/summary.txt,16,field,mode,2
+px1-static-call-20261010a/summary.txt,16,field,calls,4096
+px1-static-call-20261010a/summary.txt,16,field,tsc_ticks,74338
+px1-static-call-20261010a/summary.txt,17,observation,text,[    2.178239] PX1_CYCLES repeat=5 mode=0 calls=4096 tsc_ticks=34430
+px1-static-call-20261010a/summary.txt,17,field,repeat,5
+px1-static-call-20261010a/summary.txt,17,field,mode,0
+px1-static-call-20261010a/summary.txt,17,field,calls,4096
+px1-static-call-20261010a/summary.txt,17,field,tsc_ticks,34430
+px1-static-call-20261010a/summary.txt,18,observation,text,[    2.178257] PX1_CYCLES repeat=5 mode=1 calls=4096 tsc_ticks=35838
+px1-static-call-20261010a/summary.txt,18,field,repeat,5
+px1-static-call-20261010a/summary.txt,18,field,mode,1
+px1-static-call-20261010a/summary.txt,18,field,calls,4096
+px1-static-call-20261010a/summary.txt,18,field,tsc_ticks,35838
+px1-static-call-20261010a/summary.txt,19,observation,text,[    2.178274] PX1_CYCLES repeat=6 mode=0 calls=4096 tsc_ticks=34452
+px1-static-call-20261010a/summary.txt,19,field,repeat,6
+px1-static-call-20261010a/summary.txt,19,field,mode,0
+px1-static-call-20261010a/summary.txt,19,field,calls,4096
+px1-static-call-20261010a/summary.txt,19,field,tsc_ticks,34452
+px1-static-call-20261010a/summary.txt,20,observation,text,[    2.178291] PX1_CYCLES repeat=6 mode=1 calls=4096 tsc_ticks=35816
+px1-static-call-20261010a/summary.txt,20,field,repeat,6
+px1-static-call-20261010a/summary.txt,20,field,mode,1
+px1-static-call-20261010a/summary.txt,20,field,calls,4096
+px1-static-call-20261010a/summary.txt,20,field,tsc_ticks,35816
+px1-static-call-20261010a/summary.txt,21,observation,text,[    2.178325] PX1_CYCLES repeat=6 mode=2 calls=4096 tsc_ticks=74338
+px1-static-call-20261010a/summary.txt,21,field,repeat,6
+px1-static-call-20261010a/summary.txt,21,field,mode,2
+px1-static-call-20261010a/summary.txt,21,field,calls,4096
+px1-static-call-20261010a/summary.txt,21,field,tsc_ticks,74338
+px1-static-call-20261010a/summary.txt,22,observation,text,[    2.178342] PX1_CYCLES repeat=7 mode=1 calls=4096 tsc_ticks=35838
+px1-static-call-20261010a/summary.txt,22,field,repeat,7
+px1-static-call-20261010a/summary.txt,22,field,mode,1
+px1-static-call-20261010a/summary.txt,22,field,calls,4096
+px1-static-call-20261010a/summary.txt,22,field,tsc_ticks,35838
+px1-static-call-20261010a/summary.txt,23,observation,text,[    2.178377] PX1_CYCLES repeat=7 mode=2 calls=4096 tsc_ticks=74338
+px1-static-call-20261010a/summary.txt,23,field,repeat,7
+px1-static-call-20261010a/summary.txt,23,field,mode,2
+px1-static-call-20261010a/summary.txt,23,field,calls,4096
+px1-static-call-20261010a/summary.txt,23,field,tsc_ticks,74338
+px1-static-call-20261010a/summary.txt,24,observation,text,[    2.178394] PX1_CYCLES repeat=7 mode=0 calls=4096 tsc_ticks=34430
+px1-static-call-20261010a/summary.txt,24,field,repeat,7
+px1-static-call-20261010a/summary.txt,24,field,mode,0
+px1-static-call-20261010a/summary.txt,24,field,calls,4096
+px1-static-call-20261010a/summary.txt,24,field,tsc_ticks,34430
+px1-static-call-20261010a/summary.txt,25,observation,text,[    2.178428] PX1_CYCLES repeat=8 mode=2 calls=4096 tsc_ticks=74338
+px1-static-call-20261010a/summary.txt,25,field,repeat,8
+px1-static-call-20261010a/summary.txt,25,field,mode,2
+px1-static-call-20261010a/summary.txt,25,field,calls,4096
+px1-static-call-20261010a/summary.txt,25,field,tsc_ticks,74338
+px1-static-call-20261010a/summary.txt,26,observation,text,[    2.178445] PX1_CYCLES repeat=8 mode=0 calls=4096 tsc_ticks=34430
+px1-static-call-20261010a/summary.txt,26,field,repeat,8
+px1-static-call-20261010a/summary.txt,26,field,mode,0
+px1-static-call-20261010a/summary.txt,26,field,calls,4096
+px1-static-call-20261010a/summary.txt,26,field,tsc_ticks,34430
+px1-static-call-20261010a/summary.txt,27,observation,text,[    2.178462] PX1_CYCLES repeat=8 mode=1 calls=4096 tsc_ticks=35816
+px1-static-call-20261010a/summary.txt,27,field,repeat,8
+px1-static-call-20261010a/summary.txt,27,field,mode,1
+px1-static-call-20261010a/summary.txt,27,field,calls,4096
+px1-static-call-20261010a/summary.txt,27,field,tsc_ticks,35816
+px1-static-call-20261010a/summary.txt,28,observation,text,[    2.178478] PX1_CYCLES repeat=9 mode=0 calls=4096 tsc_ticks=34452
+px1-static-call-20261010a/summary.txt,28,field,repeat,9
+px1-static-call-20261010a/summary.txt,28,field,mode,0
+px1-static-call-20261010a/summary.txt,28,field,calls,4096
+px1-static-call-20261010a/summary.txt,28,field,tsc_ticks,34452
+px1-static-call-20261010a/summary.txt,29,observation,text,[    2.180191] PX1_CYCLES repeat=9 mode=1 calls=4096 tsc_ticks=3651934
+px1-static-call-20261010a/summary.txt,29,field,repeat,9
+px1-static-call-20261010a/summary.txt,29,field,mode,1
+px1-static-call-20261010a/summary.txt,29,field,calls,4096
+px1-static-call-20261010a/summary.txt,29,field,tsc_ticks,3651934
+px1-static-call-20261010a/summary.txt,30,observation,text,[    2.258849] PX1_CYCLES repeat=9 mode=2 calls=4096 tsc_ticks=74778
+px1-static-call-20261010a/summary.txt,30,field,repeat,9
+px1-static-call-20261010a/summary.txt,30,field,mode,2
+px1-static-call-20261010a/summary.txt,30,field,calls,4096
+px1-static-call-20261010a/summary.txt,30,field,tsc_ticks,74778
+px1-static-call-20261010a/summary.txt,31,observation,text,[    2.270257] PX1_CYCLES repeat=10 mode=1 calls=4096 tsc_ticks=35970
+px1-static-call-20261010a/summary.txt,31,field,repeat,10
+px1-static-call-20261010a/summary.txt,31,field,mode,1
+px1-static-call-20261010a/summary.txt,31,field,calls,4096
+px1-static-call-20261010a/summary.txt,31,field,tsc_ticks,35970
+px1-static-call-20261010a/summary.txt,32,observation,text,[    2.273974] PX1_CYCLES repeat=10 mode=2 calls=4096 tsc_ticks=4167196
+px1-static-call-20261010a/summary.txt,32,field,repeat,10
+px1-static-call-20261010a/summary.txt,32,field,mode,2
+px1-static-call-20261010a/summary.txt,32,field,calls,4096
+px1-static-call-20261010a/summary.txt,32,field,tsc_ticks,4167196
+px1-static-call-20261010a/summary.txt,33,observation,text,[    2.275827] PX1_CYCLES repeat=10 mode=0 calls=4096 tsc_ticks=34562
+px1-static-call-20261010a/summary.txt,33,field,repeat,10
+px1-static-call-20261010a/summary.txt,33,field,mode,0
+px1-static-call-20261010a/summary.txt,33,field,calls,4096
+px1-static-call-20261010a/summary.txt,33,field,tsc_ticks,34562
+px1-static-call-20261010a/summary.txt,34,observation,text,[    2.282897] PX1_CYCLES repeat=11 mode=2 calls=4096 tsc_ticks=74624
+px1-static-call-20261010a/summary.txt,34,field,repeat,11
+px1-static-call-20261010a/summary.txt,34,field,mode,2
+px1-static-call-20261010a/summary.txt,34,field,calls,4096
+px1-static-call-20261010a/summary.txt,34,field,tsc_ticks,74624
+px1-static-call-20261010a/summary.txt,35,observation,text,[    2.284684] PX1_CYCLES repeat=11 mode=0 calls=4096 tsc_ticks=34562
+px1-static-call-20261010a/summary.txt,35,field,repeat,11
+px1-static-call-20261010a/summary.txt,35,field,mode,0
+px1-static-call-20261010a/summary.txt,35,field,calls,4096
+px1-static-call-20261010a/summary.txt,35,field,tsc_ticks,34562
+px1-static-call-20261010a/summary.txt,36,observation,text,[    2.286585] PX1_CYCLES repeat=11 mode=1 calls=4096 tsc_ticks=35992
+px1-static-call-20261010a/summary.txt,36,field,repeat,11
+px1-static-call-20261010a/summary.txt,36,field,mode,1
+px1-static-call-20261010a/summary.txt,36,field,calls,4096
+px1-static-call-20261010a/summary.txt,36,field,tsc_ticks,35992
+px1-static-call-20261010a/summary.txt,37,observation,text,[    2.291404] PX1_CYCLES repeat=12 mode=0 calls=4096 tsc_ticks=34606
+px1-static-call-20261010a/summary.txt,37,field,repeat,12
+px1-static-call-20261010a/summary.txt,37,field,mode,0
+px1-static-call-20261010a/summary.txt,37,field,calls,4096
+px1-static-call-20261010a/summary.txt,37,field,tsc_ticks,34606
+px1-static-call-20261010a/summary.txt,38,observation,text,[    2.293196] PX1_CYCLES repeat=12 mode=1 calls=4096 tsc_ticks=35904
+px1-static-call-20261010a/summary.txt,38,field,repeat,12
+px1-static-call-20261010a/summary.txt,38,field,mode,1
+px1-static-call-20261010a/summary.txt,38,field,calls,4096
+px1-static-call-20261010a/summary.txt,38,field,tsc_ticks,35904
+px1-static-call-20261010a/summary.txt,39,observation,text,[    2.298044] PX1_CYCLES repeat=12 mode=2 calls=4096 tsc_ticks=74514
+px1-static-call-20261010a/summary.txt,39,field,repeat,12
+px1-static-call-20261010a/summary.txt,39,field,mode,2
+px1-static-call-20261010a/summary.txt,39,field,calls,4096
+px1-static-call-20261010a/summary.txt,39,field,tsc_ticks,74514
+px1-static-call-20261010a/summary.txt,40,observation,text,[    2.299842] PX1_CYCLES repeat=13 mode=1 calls=4096 tsc_ticks=35904
+px1-static-call-20261010a/summary.txt,40,field,repeat,13
+px1-static-call-20261010a/summary.txt,40,field,mode,1
+px1-static-call-20261010a/summary.txt,40,field,calls,4096
+px1-static-call-20261010a/summary.txt,40,field,tsc_ticks,35904
+px1-static-call-20261010a/summary.txt,41,observation,text,[    2.308152] PX1_CYCLES repeat=13 mode=2 calls=4096 tsc_ticks=74602
+px1-static-call-20261010a/summary.txt,41,field,repeat,13
+px1-static-call-20261010a/summary.txt,41,field,mode,2
+px1-static-call-20261010a/summary.txt,41,field,calls,4096
+px1-static-call-20261010a/summary.txt,41,field,tsc_ticks,74602
+px1-static-call-20261010a/summary.txt,42,observation,text,[    2.310262] PX1_CYCLES repeat=13 mode=0 calls=4096 tsc_ticks=34342
+px1-static-call-20261010a/summary.txt,42,field,repeat,13
+px1-static-call-20261010a/summary.txt,42,field,mode,0
+px1-static-call-20261010a/summary.txt,42,field,calls,4096
+px1-static-call-20261010a/summary.txt,42,field,tsc_ticks,34342
+px1-static-call-20261010a/summary.txt,43,observation,text,[    2.312103] PX1_CYCLES repeat=14 mode=2 calls=4096 tsc_ticks=124168
+px1-static-call-20261010a/summary.txt,43,field,repeat,14
+px1-static-call-20261010a/summary.txt,43,field,mode,2
+px1-static-call-20261010a/summary.txt,43,field,calls,4096
+px1-static-call-20261010a/summary.txt,43,field,tsc_ticks,124168
+px1-static-call-20261010a/summary.txt,44,observation,text,[    2.320134] PX1_CYCLES repeat=14 mode=0 calls=4096 tsc_ticks=34584
+px1-static-call-20261010a/summary.txt,44,field,repeat,14
+px1-static-call-20261010a/summary.txt,44,field,mode,0
+px1-static-call-20261010a/summary.txt,44,field,calls,4096
+px1-static-call-20261010a/summary.txt,44,field,tsc_ticks,34584
+px1-static-call-20261010a/summary.txt,45,observation,text,[    2.321962] PX1_CYCLES repeat=14 mode=1 calls=4096 tsc_ticks=36256
+px1-static-call-20261010a/summary.txt,45,field,repeat,14
+px1-static-call-20261010a/summary.txt,45,field,mode,1
+px1-static-call-20261010a/summary.txt,45,field,calls,4096
+px1-static-call-20261010a/summary.txt,45,field,tsc_ticks,36256
+px1-static-call-20261010a/summary.txt,46,observation,text,[    2.323757] PX1_CYCLES repeat=15 mode=0 calls=4096 tsc_ticks=34562
+px1-static-call-20261010a/summary.txt,46,field,repeat,15
+px1-static-call-20261010a/summary.txt,46,field,mode,0
+px1-static-call-20261010a/summary.txt,46,field,calls,4096
+px1-static-call-20261010a/summary.txt,46,field,tsc_ticks,34562
+px1-static-call-20261010a/summary.txt,47,observation,text,[    2.328616] PX1_CYCLES repeat=15 mode=1 calls=4096 tsc_ticks=35926
+px1-static-call-20261010a/summary.txt,47,field,repeat,15
+px1-static-call-20261010a/summary.txt,47,field,mode,1
+px1-static-call-20261010a/summary.txt,47,field,calls,4096
+px1-static-call-20261010a/summary.txt,47,field,tsc_ticks,35926
+px1-static-call-20261010a/summary.txt,48,observation,text,[    2.330452] PX1_CYCLES repeat=15 mode=2 calls=4096 tsc_ticks=74580
+px1-static-call-20261010a/summary.txt,48,field,repeat,15
+px1-static-call-20261010a/summary.txt,48,field,mode,2
+px1-static-call-20261010a/summary.txt,48,field,calls,4096
+px1-static-call-20261010a/summary.txt,48,field,tsc_ticks,74580
+px1-static-call-20261010a/summary.txt,49,observation,text,[    2.335294] PX1_CYCLES repeat=16 mode=1 calls=4096 tsc_ticks=36256
+px1-static-call-20261010a/summary.txt,49,field,repeat,16
+px1-static-call-20261010a/summary.txt,49,field,mode,1
+px1-static-call-20261010a/summary.txt,49,field,calls,4096
+px1-static-call-20261010a/summary.txt,49,field,tsc_ticks,36256
+px1-static-call-20261010a/summary.txt,50,observation,text,[    2.340232] PX1_CYCLES repeat=16 mode=2 calls=4096 tsc_ticks=74558
+px1-static-call-20261010a/summary.txt,50,field,repeat,16
+px1-static-call-20261010a/summary.txt,50,field,mode,2
+px1-static-call-20261010a/summary.txt,50,field,calls,4096
+px1-static-call-20261010a/summary.txt,50,field,tsc_ticks,74558
+px1-static-call-20261010a/summary.txt,51,observation,text,[    2.345085] PX1_CYCLES repeat=16 mode=0 calls=4096 tsc_ticks=89056
+px1-static-call-20261010a/summary.txt,51,field,repeat,16
+px1-static-call-20261010a/summary.txt,51,field,mode,0
+px1-static-call-20261010a/summary.txt,51,field,calls,4096
+px1-static-call-20261010a/summary.txt,51,field,tsc_ticks,89056
+px1-static-call-20261010a/summary.txt,52,observation,text,[    2.350628] PX1_CYCLES repeat=17 mode=2 calls=4096 tsc_ticks=74052
+px1-static-call-20261010a/summary.txt,52,field,repeat,17
+px1-static-call-20261010a/summary.txt,52,field,mode,2
+px1-static-call-20261010a/summary.txt,52,field,calls,4096
+px1-static-call-20261010a/summary.txt,52,field,tsc_ticks,74052
+px1-static-call-20261010a/summary.txt,53,observation,text,[    2.352535] PX1_CYCLES repeat=17 mode=0 calls=4096 tsc_ticks=71786
+px1-static-call-20261010a/summary.txt,53,field,repeat,17
+px1-static-call-20261010a/summary.txt,53,field,mode,0
+px1-static-call-20261010a/summary.txt,53,field,calls,4096
+px1-static-call-20261010a/summary.txt,53,field,tsc_ticks,71786
+px1-static-call-20261010a/summary.txt,54,observation,text,[    2.354330] PX1_CYCLES repeat=17 mode=1 calls=4096 tsc_ticks=35948
+px1-static-call-20261010a/summary.txt,54,field,repeat,17
+px1-static-call-20261010a/summary.txt,54,field,mode,1
+px1-static-call-20261010a/summary.txt,54,field,calls,4096
+px1-static-call-20261010a/summary.txt,54,field,tsc_ticks,35948
+px1-static-call-20261010a/summary.txt,55,observation,text,[    2.359167] PX1_CYCLES repeat=18 mode=0 calls=4096 tsc_ticks=34320
+px1-static-call-20261010a/summary.txt,55,field,repeat,18
+px1-static-call-20261010a/summary.txt,55,field,mode,0
+px1-static-call-20261010a/summary.txt,55,field,calls,4096
+px1-static-call-20261010a/summary.txt,55,field,tsc_ticks,34320
+px1-static-call-20261010a/summary.txt,56,observation,text,[    2.360952] PX1_CYCLES repeat=18 mode=1 calls=4096 tsc_ticks=35640
+px1-static-call-20261010a/summary.txt,56,field,repeat,18
+px1-static-call-20261010a/summary.txt,56,field,mode,1
+px1-static-call-20261010a/summary.txt,56,field,calls,4096
+px1-static-call-20261010a/summary.txt,56,field,tsc_ticks,35640
+px1-static-call-20261010a/summary.txt,57,observation,text,[    2.365873] PX1_CYCLES repeat=18 mode=2 calls=4096 tsc_ticks=74514
+px1-static-call-20261010a/summary.txt,57,field,repeat,18
+px1-static-call-20261010a/summary.txt,57,field,mode,2
+px1-static-call-20261010a/summary.txt,57,field,calls,4096
+px1-static-call-20261010a/summary.txt,57,field,tsc_ticks,74514
+px1-static-call-20261010a/summary.txt,58,observation,text,[    2.367686] PX1_CYCLES repeat=19 mode=1 calls=4096 tsc_ticks=35596
+px1-static-call-20261010a/summary.txt,58,field,repeat,19
+px1-static-call-20261010a/summary.txt,58,field,mode,1
+px1-static-call-20261010a/summary.txt,58,field,calls,4096
+px1-static-call-20261010a/summary.txt,58,field,tsc_ticks,35596
+px1-static-call-20261010a/summary.txt,59,observation,text,[    2.372571] PX1_CYCLES repeat=19 mode=2 calls=4096 tsc_ticks=74558
+px1-static-call-20261010a/summary.txt,59,field,repeat,19
+px1-static-call-20261010a/summary.txt,59,field,mode,2
+px1-static-call-20261010a/summary.txt,59,field,calls,4096
+px1-static-call-20261010a/summary.txt,59,field,tsc_ticks,74558
+px1-static-call-20261010a/summary.txt,60,observation,text,[    2.376432] PX1_CYCLES repeat=19 mode=0 calls=4096 tsc_ticks=34584
+px1-static-call-20261010a/summary.txt,60,field,repeat,19
+px1-static-call-20261010a/summary.txt,60,field,mode,0
+px1-static-call-20261010a/summary.txt,60,field,calls,4096
+px1-static-call-20261010a/summary.txt,60,field,tsc_ticks,34584
+px1-static-call-20261010a/summary.txt,61,observation,text,[    2.381149] PX1_CYCLES repeat=20 mode=2 calls=4096 tsc_ticks=74690
+px1-static-call-20261010a/summary.txt,61,field,repeat,20
+px1-static-call-20261010a/summary.txt,61,field,mode,2
+px1-static-call-20261010a/summary.txt,61,field,calls,4096
+px1-static-call-20261010a/summary.txt,61,field,tsc_ticks,74690
+px1-static-call-20261010a/summary.txt,62,observation,text,[    2.385300] PX1_CYCLES repeat=20 mode=0 calls=4096 tsc_ticks=34782
+px1-static-call-20261010a/summary.txt,62,field,repeat,20
+px1-static-call-20261010a/summary.txt,62,field,mode,0
+px1-static-call-20261010a/summary.txt,62,field,calls,4096
+px1-static-call-20261010a/summary.txt,62,field,tsc_ticks,34782
+px1-static-call-20261010a/summary.txt,63,observation,text,[    2.387097] PX1_CYCLES repeat=20 mode=1 calls=4096 tsc_ticks=35706
+px1-static-call-20261010a/summary.txt,63,field,repeat,20
+px1-static-call-20261010a/summary.txt,63,field,mode,1
+px1-static-call-20261010a/summary.txt,63,field,calls,4096
+px1-static-call-20261010a/summary.txt,63,field,tsc_ticks,35706
+px1-static-call-20261010a/summary.txt,64,observation,text,[    2.391928] PX1_CYCLES repeat=21 mode=0 calls=4096 tsc_ticks=34606
+px1-static-call-20261010a/summary.txt,64,field,repeat,21
+px1-static-call-20261010a/summary.txt,64,field,mode,0
+px1-static-call-20261010a/summary.txt,64,field,calls,4096
+px1-static-call-20261010a/summary.txt,64,field,tsc_ticks,34606
+px1-static-call-20261010a/summary.txt,65,observation,text,[    2.393726] PX1_CYCLES repeat=21 mode=1 calls=4096 tsc_ticks=35684
+px1-static-call-20261010a/summary.txt,65,field,repeat,21
+px1-static-call-20261010a/summary.txt,65,field,mode,1
+px1-static-call-20261010a/summary.txt,65,field,calls,4096
+px1-static-call-20261010a/summary.txt,65,field,tsc_ticks,35684
+px1-static-call-20261010a/summary.txt,66,observation,text,[    2.398722] PX1_CYCLES repeat=21 mode=2 calls=4096 tsc_ticks=74602
+px1-static-call-20261010a/summary.txt,66,field,repeat,21
+px1-static-call-20261010a/summary.txt,66,field,mode,2
+px1-static-call-20261010a/summary.txt,66,field,calls,4096
+px1-static-call-20261010a/summary.txt,66,field,tsc_ticks,74602
+px1-static-call-20261010a/summary.txt,67,observation,text,[    2.403944] PX1_CYCLES repeat=22 mode=1 calls=4096 tsc_ticks=41118
+px1-static-call-20261010a/summary.txt,67,field,repeat,22
+px1-static-call-20261010a/summary.txt,67,field,mode,1
+px1-static-call-20261010a/summary.txt,67,field,calls,4096
+px1-static-call-20261010a/summary.txt,67,field,tsc_ticks,41118
+px1-static-call-20261010a/summary.txt,68,observation,text,[    2.405741] PX1_CYCLES repeat=22 mode=2 calls=4096 tsc_ticks=74514
+px1-static-call-20261010a/summary.txt,68,field,repeat,22
+px1-static-call-20261010a/summary.txt,68,field,mode,2
+px1-static-call-20261010a/summary.txt,68,field,calls,4096
+px1-static-call-20261010a/summary.txt,68,field,tsc_ticks,74514
+px1-static-call-20261010a/summary.txt,69,observation,text,[    2.410583] PX1_CYCLES repeat=22 mode=0 calls=4096 tsc_ticks=34584
+px1-static-call-20261010a/summary.txt,69,field,repeat,22
+px1-static-call-20261010a/summary.txt,69,field,mode,0
+px1-static-call-20261010a/summary.txt,69,field,calls,4096
+px1-static-call-20261010a/summary.txt,69,field,tsc_ticks,34584
+px1-static-call-20261010a/summary.txt,70,observation,text,[    2.412394] PX1_CYCLES repeat=23 mode=2 calls=4096 tsc_ticks=74536
+px1-static-call-20261010a/summary.txt,70,field,repeat,23
+px1-static-call-20261010a/summary.txt,70,field,mode,2
+px1-static-call-20261010a/summary.txt,70,field,calls,4096
+px1-static-call-20261010a/summary.txt,70,field,tsc_ticks,74536
+px1-static-call-20261010a/summary.txt,71,observation,text,[    2.417491] PX1_CYCLES repeat=23 mode=0 calls=4096 tsc_ticks=34584
+px1-static-call-20261010a/summary.txt,71,field,repeat,23
+px1-static-call-20261010a/summary.txt,71,field,mode,0
+px1-static-call-20261010a/summary.txt,71,field,calls,4096
+px1-static-call-20261010a/summary.txt,71,field,tsc_ticks,34584
+px1-static-call-20261010a/summary.txt,72,observation,text,[    2.419361] PX1_CYCLES repeat=23 mode=1 calls=4096 tsc_ticks=35992
+px1-static-call-20261010a/summary.txt,72,field,repeat,23
+px1-static-call-20261010a/summary.txt,72,field,mode,1
+px1-static-call-20261010a/summary.txt,72,field,calls,4096
+px1-static-call-20261010a/summary.txt,72,field,tsc_ticks,35992
+px1-static-call-20261010a/summary.txt,73,observation,text,[    2.424282] PX1_CYCLES repeat=24 mode=0 calls=4096 tsc_ticks=34320
+px1-static-call-20261010a/summary.txt,73,field,repeat,24
+px1-static-call-20261010a/summary.txt,73,field,mode,0
+px1-static-call-20261010a/summary.txt,73,field,calls,4096
+px1-static-call-20261010a/summary.txt,73,field,tsc_ticks,34320
+px1-static-call-20261010a/summary.txt,74,observation,text,[    2.429110] PX1_CYCLES repeat=24 mode=1 calls=4096 tsc_ticks=6700342
+px1-static-call-20261010a/summary.txt,74,field,repeat,24
+px1-static-call-20261010a/summary.txt,74,field,mode,1
+px1-static-call-20261010a/summary.txt,74,field,calls,4096
+px1-static-call-20261010a/summary.txt,74,field,tsc_ticks,6700342
+px1-static-call-20261010a/summary.txt,75,observation,text,[    2.430962] PX1_CYCLES repeat=24 mode=2 calls=4096 tsc_ticks=74602
+px1-static-call-20261010a/summary.txt,75,field,repeat,24
+px1-static-call-20261010a/summary.txt,75,field,mode,2
+px1-static-call-20261010a/summary.txt,75,field,calls,4096
+px1-static-call-20261010a/summary.txt,75,field,tsc_ticks,74602
+px1-static-call-20261010a/summary.txt,76,observation,text,[    2.435808] PX1_CYCLES repeat=25 mode=1 calls=4096 tsc_ticks=35926
+px1-static-call-20261010a/summary.txt,76,field,repeat,25
+px1-static-call-20261010a/summary.txt,76,field,mode,1
+px1-static-call-20261010a/summary.txt,76,field,calls,4096
+px1-static-call-20261010a/summary.txt,76,field,tsc_ticks,35926
+px1-static-call-20261010a/summary.txt,77,observation,text,[    2.440566] PX1_CYCLES repeat=25 mode=2 calls=4096 tsc_ticks=74580
+px1-static-call-20261010a/summary.txt,77,field,repeat,25
+px1-static-call-20261010a/summary.txt,77,field,mode,2
+px1-static-call-20261010a/summary.txt,77,field,calls,4096
+px1-static-call-20261010a/summary.txt,77,field,tsc_ticks,74580
+px1-static-call-20261010a/summary.txt,78,observation,text,[    2.442381] PX1_CYCLES repeat=25 mode=0 calls=4096 tsc_ticks=34584
+px1-static-call-20261010a/summary.txt,78,field,repeat,25
+px1-static-call-20261010a/summary.txt,78,field,mode,0
+px1-static-call-20261010a/summary.txt,78,field,calls,4096
+px1-static-call-20261010a/summary.txt,78,field,tsc_ticks,34584
+px1-static-call-20261010a/summary.txt,79,observation,text,[    2.447295] PX1_CYCLES repeat=26 mode=2 calls=4096 tsc_ticks=74580
+px1-static-call-20261010a/summary.txt,79,field,repeat,26
+px1-static-call-20261010a/summary.txt,79,field,mode,2
+px1-static-call-20261010a/summary.txt,79,field,calls,4096
+px1-static-call-20261010a/summary.txt,79,field,tsc_ticks,74580
+px1-static-call-20261010a/summary.txt,80,observation,text,[    2.449110] PX1_CYCLES repeat=26 mode=0 calls=4096 tsc_ticks=37488
+px1-static-call-20261010a/summary.txt,80,field,repeat,26
+px1-static-call-20261010a/summary.txt,80,field,mode,0
+px1-static-call-20261010a/summary.txt,80,field,calls,4096
+px1-static-call-20261010a/summary.txt,80,field,tsc_ticks,37488
+px1-static-call-20261010a/summary.txt,81,observation,text,[    2.457251] PX1_CYCLES repeat=26 mode=1 calls=4096 tsc_ticks=35684
+px1-static-call-20261010a/summary.txt,81,field,repeat,26
+px1-static-call-20261010a/summary.txt,81,field,mode,1
+px1-static-call-20261010a/summary.txt,81,field,calls,4096
+px1-static-call-20261010a/summary.txt,81,field,tsc_ticks,35684
+px1-static-call-20261010a/summary.txt,82,observation,text,[    2.459142] PX1_CYCLES repeat=27 mode=0 calls=4096 tsc_ticks=34584
+px1-static-call-20261010a/summary.txt,82,field,repeat,27
+px1-static-call-20261010a/summary.txt,82,field,mode,0
+px1-static-call-20261010a/summary.txt,82,field,calls,4096
+px1-static-call-20261010a/summary.txt,82,field,tsc_ticks,34584
+px1-static-call-20261010a/summary.txt,83,observation,text,[    2.460965] PX1_CYCLES repeat=27 mode=1 calls=4096 tsc_ticks=35618
+px1-static-call-20261010a/summary.txt,83,field,repeat,27
+px1-static-call-20261010a/summary.txt,83,field,mode,1
+px1-static-call-20261010a/summary.txt,83,field,calls,4096
+px1-static-call-20261010a/summary.txt,83,field,tsc_ticks,35618
+px1-static-call-20261010a/summary.txt,84,observation,text,[    2.465772] PX1_CYCLES repeat=27 mode=2 calls=4096 tsc_ticks=74008
+px1-static-call-20261010a/summary.txt,84,field,repeat,27
+px1-static-call-20261010a/summary.txt,84,field,mode,2
+px1-static-call-20261010a/summary.txt,84,field,calls,4096
+px1-static-call-20261010a/summary.txt,84,field,tsc_ticks,74008
+px1-static-call-20261010a/summary.txt,85,observation,text,[    2.467611] PX1_CYCLES repeat=28 mode=1 calls=4096 tsc_ticks=35596
+px1-static-call-20261010a/summary.txt,85,field,repeat,28
+px1-static-call-20261010a/summary.txt,85,field,mode,1
+px1-static-call-20261010a/summary.txt,85,field,calls,4096
+px1-static-call-20261010a/summary.txt,85,field,tsc_ticks,35596
+px1-static-call-20261010a/summary.txt,86,observation,text,[    2.472429] PX1_CYCLES repeat=28 mode=2 calls=4096 tsc_ticks=74558
+px1-static-call-20261010a/summary.txt,86,field,repeat,28
+px1-static-call-20261010a/summary.txt,86,field,mode,2
+px1-static-call-20261010a/summary.txt,86,field,calls,4096
+px1-static-call-20261010a/summary.txt,86,field,tsc_ticks,74558
+px1-static-call-20261010a/summary.txt,87,observation,text,[    2.474239] PX1_CYCLES repeat=28 mode=0 calls=4096 tsc_ticks=34320
+px1-static-call-20261010a/summary.txt,87,field,repeat,28
+px1-static-call-20261010a/summary.txt,87,field,mode,0
+px1-static-call-20261010a/summary.txt,87,field,calls,4096
+px1-static-call-20261010a/summary.txt,87,field,tsc_ticks,34320
+px1-static-call-20261010a/summary.txt,88,observation,text,[    2.480222] PX1_CYCLES repeat=29 mode=2 calls=4096 tsc_ticks=74008
+px1-static-call-20261010a/summary.txt,88,field,repeat,29
+px1-static-call-20261010a/summary.txt,88,field,mode,2
+px1-static-call-20261010a/summary.txt,88,field,calls,4096
+px1-static-call-20261010a/summary.txt,88,field,tsc_ticks,74008
+px1-static-call-20261010a/summary.txt,89,observation,text,[    2.481982] PX1_CYCLES repeat=29 mode=0 calls=4096 tsc_ticks=34298
+px1-static-call-20261010a/summary.txt,89,field,repeat,29
+px1-static-call-20261010a/summary.txt,89,field,mode,0
+px1-static-call-20261010a/summary.txt,89,field,calls,4096
+px1-static-call-20261010a/summary.txt,89,field,tsc_ticks,34298
+px1-static-call-20261010a/summary.txt,90,observation,text,[    2.490123] PX1_CYCLES repeat=29 mode=1 calls=4096 tsc_ticks=35706
+px1-static-call-20261010a/summary.txt,90,field,repeat,29
+px1-static-call-20261010a/summary.txt,90,field,mode,1
+px1-static-call-20261010a/summary.txt,90,field,calls,4096
+px1-static-call-20261010a/summary.txt,90,field,tsc_ticks,35706
+px1-static-call-20261010a/summary.txt,91,observation,text,[    2.491920] PX1_CYCLES repeat=30 mode=0 calls=4096 tsc_ticks=34892
+px1-static-call-20261010a/summary.txt,91,field,repeat,30
+px1-static-call-20261010a/summary.txt,91,field,mode,0
+px1-static-call-20261010a/summary.txt,91,field,calls,4096
+px1-static-call-20261010a/summary.txt,91,field,tsc_ticks,34892
+px1-static-call-20261010a/summary.txt,92,observation,text,[    2.497152] PX1_CYCLES repeat=30 mode=1 calls=4096 tsc_ticks=35970
+px1-static-call-20261010a/summary.txt,92,field,repeat,30
+px1-static-call-20261010a/summary.txt,92,field,mode,1
+px1-static-call-20261010a/summary.txt,92,field,calls,4096
+px1-static-call-20261010a/summary.txt,92,field,tsc_ticks,35970
+px1-static-call-20261010a/summary.txt,93,observation,text,[    2.498932] PX1_CYCLES repeat=30 mode=2 calls=4096 tsc_ticks=74052
+px1-static-call-20261010a/summary.txt,93,field,repeat,30
+px1-static-call-20261010a/summary.txt,93,field,mode,2
+px1-static-call-20261010a/summary.txt,93,field,calls,4096
+px1-static-call-20261010a/summary.txt,93,field,tsc_ticks,74052
+px1-static-call-20261010a/summary.txt,94,observation,text,[    2.500708] PX1_CYCLES repeat=31 mode=1 calls=4096 tsc_ticks=35904
+px1-static-call-20261010a/summary.txt,94,field,repeat,31
+px1-static-call-20261010a/summary.txt,94,field,mode,1
+px1-static-call-20261010a/summary.txt,94,field,calls,4096
+px1-static-call-20261010a/summary.txt,94,field,tsc_ticks,35904
+px1-static-call-20261010a/summary.txt,95,observation,text,[    2.505565] PX1_CYCLES repeat=31 mode=2 calls=4096 tsc_ticks=111584
+px1-static-call-20261010a/summary.txt,95,field,repeat,31
+px1-static-call-20261010a/summary.txt,95,field,mode,2
+px1-static-call-20261010a/summary.txt,95,field,calls,4096
+px1-static-call-20261010a/summary.txt,95,field,tsc_ticks,111584
+px1-static-call-20261010a/summary.txt,96,observation,text,[    2.510471] PX1_CYCLES repeat=31 mode=0 calls=4096 tsc_ticks=34562
+px1-static-call-20261010a/summary.txt,96,field,repeat,31
+px1-static-call-20261010a/summary.txt,96,field,mode,0
+px1-static-call-20261010a/summary.txt,96,field,calls,4096
+px1-static-call-20261010a/summary.txt,96,field,tsc_ticks,34562
+px1-static-call-20261010a/summary.txt,97,observation,text,[    2.512297] PX1_CYCLES repeat=32 mode=2 calls=4096 tsc_ticks=73920
+px1-static-call-20261010a/summary.txt,97,field,repeat,32
+px1-static-call-20261010a/summary.txt,97,field,mode,2
+px1-static-call-20261010a/summary.txt,97,field,calls,4096
+px1-static-call-20261010a/summary.txt,97,field,tsc_ticks,73920
+px1-static-call-20261010a/summary.txt,98,observation,text,[    2.517149] PX1_CYCLES repeat=32 mode=0 calls=4096 tsc_ticks=34320
+px1-static-call-20261010a/summary.txt,98,field,repeat,32
+px1-static-call-20261010a/summary.txt,98,field,mode,0
+px1-static-call-20261010a/summary.txt,98,field,calls,4096
+px1-static-call-20261010a/summary.txt,98,field,tsc_ticks,34320
+px1-static-call-20261010a/summary.txt,99,observation,text,[    2.518952] PX1_CYCLES repeat=32 mode=1 calls=4096 tsc_ticks=44946
+px1-static-call-20261010a/summary.txt,99,field,repeat,32
+px1-static-call-20261010a/summary.txt,99,field,mode,1
+px1-static-call-20261010a/summary.txt,99,field,calls,4096
+px1-static-call-20261010a/summary.txt,99,field,tsc_ticks,44946
+px1-static-call-20261010a/summary.txt,100,observation,text,[    2.524130] PX1_CYCLES repeat=33 mode=0 calls=4096 tsc_ticks=34584
+px1-static-call-20261010a/summary.txt,100,field,repeat,33
+px1-static-call-20261010a/summary.txt,100,field,mode,0
+px1-static-call-20261010a/summary.txt,100,field,calls,4096
+px1-static-call-20261010a/summary.txt,100,field,tsc_ticks,34584
+px1-static-call-20261010a/summary.txt,101,observation,text,[    2.525926] PX1_CYCLES repeat=33 mode=1 calls=4096 tsc_ticks=35970
+px1-static-call-20261010a/summary.txt,101,field,repeat,33
+px1-static-call-20261010a/summary.txt,101,field,mode,1
+px1-static-call-20261010a/summary.txt,101,field,calls,4096
+px1-static-call-20261010a/summary.txt,101,field,tsc_ticks,35970
+px1-static-call-20261010a/summary.txt,102,observation,text,[    2.530775] PX1_CYCLES repeat=33 mode=2 calls=4096 tsc_ticks=74492
+px1-static-call-20261010a/summary.txt,102,field,repeat,33
+px1-static-call-20261010a/summary.txt,102,field,mode,2
+px1-static-call-20261010a/summary.txt,102,field,calls,4096
+px1-static-call-20261010a/summary.txt,102,field,tsc_ticks,74492
+px1-static-call-20261010a/summary.txt,103,observation,text,[    2.532577] PX1_CYCLES repeat=34 mode=1 calls=4096 tsc_ticks=35882
+px1-static-call-20261010a/summary.txt,103,field,repeat,34
+px1-static-call-20261010a/summary.txt,103,field,mode,1
+px1-static-call-20261010a/summary.txt,103,field,calls,4096
+px1-static-call-20261010a/summary.txt,103,field,tsc_ticks,35882
+px1-static-call-20261010a/summary.txt,104,observation,text,[    2.537635] PX1_CYCLES repeat=34 mode=2 calls=4096 tsc_ticks=74470
+px1-static-call-20261010a/summary.txt,104,field,repeat,34
+px1-static-call-20261010a/summary.txt,104,field,mode,2
+px1-static-call-20261010a/summary.txt,104,field,calls,4096
+px1-static-call-20261010a/summary.txt,104,field,tsc_ticks,74470
+px1-static-call-20261010a/summary.txt,105,observation,text,[    2.539450] PX1_CYCLES repeat=34 mode=0 calls=4096 tsc_ticks=34518
+px1-static-call-20261010a/summary.txt,105,field,repeat,34
+px1-static-call-20261010a/summary.txt,105,field,mode,0
+px1-static-call-20261010a/summary.txt,105,field,calls,4096
+px1-static-call-20261010a/summary.txt,105,field,tsc_ticks,34518
+px1-static-call-20261010a/summary.txt,106,observation,text,[    2.544449] PX1_CYCLES repeat=35 mode=2 calls=4096 tsc_ticks=74580
+px1-static-call-20261010a/summary.txt,106,field,repeat,35
+px1-static-call-20261010a/summary.txt,106,field,mode,2
+px1-static-call-20261010a/summary.txt,106,field,calls,4096
+px1-static-call-20261010a/summary.txt,106,field,tsc_ticks,74580
+px1-static-call-20261010a/summary.txt,107,observation,text,[    2.546247] PX1_CYCLES repeat=35 mode=0 calls=4096 tsc_ticks=34518
+px1-static-call-20261010a/summary.txt,107,field,repeat,35
+px1-static-call-20261010a/summary.txt,107,field,mode,0
+px1-static-call-20261010a/summary.txt,107,field,calls,4096
+px1-static-call-20261010a/summary.txt,107,field,tsc_ticks,34518
+px1-static-call-20261010a/summary.txt,108,observation,text,[    2.548018] PX1_CYCLES repeat=35 mode=1 calls=4096 tsc_ticks=35684
+px1-static-call-20261010a/summary.txt,108,field,repeat,35
+px1-static-call-20261010a/summary.txt,108,field,mode,1
+px1-static-call-20261010a/summary.txt,108,field,calls,4096
+px1-static-call-20261010a/summary.txt,108,field,tsc_ticks,35684
+px1-static-call-20261010a/summary.txt,109,observation,text,[    2.549821] PX1_CYCLES repeat=36 mode=0 calls=4096 tsc_ticks=34320
+px1-static-call-20261010a/summary.txt,109,field,repeat,36
+px1-static-call-20261010a/summary.txt,109,field,mode,0
+px1-static-call-20261010a/summary.txt,109,field,calls,4096
+px1-static-call-20261010a/summary.txt,109,field,tsc_ticks,34320
+px1-static-call-20261010a/summary.txt,110,observation,text,[    2.551611] PX1_CYCLES repeat=36 mode=1 calls=4096 tsc_ticks=35662
+px1-static-call-20261010a/summary.txt,110,field,repeat,36
+px1-static-call-20261010a/summary.txt,110,field,mode,1
+px1-static-call-20261010a/summary.txt,110,field,calls,4096
+px1-static-call-20261010a/summary.txt,110,field,tsc_ticks,35662
+px1-static-call-20261010a/summary.txt,111,observation,text,[    2.553407] PX1_CYCLES repeat=36 mode=2 calls=4096 tsc_ticks=73986
+px1-static-call-20261010a/summary.txt,111,field,repeat,36
+px1-static-call-20261010a/summary.txt,111,field,mode,2
+px1-static-call-20261010a/summary.txt,111,field,calls,4096
+px1-static-call-20261010a/summary.txt,111,field,tsc_ticks,73986
+px1-static-call-20261010a/summary.txt,112,observation,text,[    2.559579] PX1_CYCLES repeat=37 mode=1 calls=4096 tsc_ticks=35728
+px1-static-call-20261010a/summary.txt,112,field,repeat,37
+px1-static-call-20261010a/summary.txt,112,field,mode,1
+px1-static-call-20261010a/summary.txt,112,field,calls,4096
+px1-static-call-20261010a/summary.txt,112,field,tsc_ticks,35728
+px1-static-call-20261010a/summary.txt,113,observation,text,[    2.561389] PX1_CYCLES repeat=37 mode=2 calls=4096 tsc_ticks=74602
+px1-static-call-20261010a/summary.txt,113,field,repeat,37
+px1-static-call-20261010a/summary.txt,113,field,mode,2
+px1-static-call-20261010a/summary.txt,113,field,calls,4096
+px1-static-call-20261010a/summary.txt,113,field,tsc_ticks,74602
+px1-static-call-20261010a/summary.txt,114,observation,text,[    2.566257] PX1_CYCLES repeat=37 mode=0 calls=4096 tsc_ticks=34584
+px1-static-call-20261010a/summary.txt,114,field,repeat,37
+px1-static-call-20261010a/summary.txt,114,field,mode,0
+px1-static-call-20261010a/summary.txt,114,field,calls,4096
+px1-static-call-20261010a/summary.txt,114,field,tsc_ticks,34584
+px1-static-call-20261010a/summary.txt,115,observation,text,[    2.571123] PX1_CYCLES repeat=38 mode=2 calls=4096 tsc_ticks=74030
+px1-static-call-20261010a/summary.txt,115,field,repeat,38
+px1-static-call-20261010a/summary.txt,115,field,mode,2
+px1-static-call-20261010a/summary.txt,115,field,calls,4096
+px1-static-call-20261010a/summary.txt,115,field,tsc_ticks,74030
+px1-static-call-20261010a/summary.txt,116,observation,text,[    2.572918] PX1_CYCLES repeat=38 mode=0 calls=4096 tsc_ticks=34342
+px1-static-call-20261010a/summary.txt,116,field,repeat,38
+px1-static-call-20261010a/summary.txt,116,field,mode,0
+px1-static-call-20261010a/summary.txt,116,field,calls,4096
+px1-static-call-20261010a/summary.txt,116,field,tsc_ticks,34342
+px1-static-call-20261010a/summary.txt,117,observation,text,[    2.577740] PX1_CYCLES repeat=38 mode=1 calls=4096 tsc_ticks=35992
+px1-static-call-20261010a/summary.txt,117,field,repeat,38
+px1-static-call-20261010a/summary.txt,117,field,mode,1
+px1-static-call-20261010a/summary.txt,117,field,calls,4096
+px1-static-call-20261010a/summary.txt,117,field,tsc_ticks,35992
+px1-static-call-20261010a/summary.txt,118,observation,text,[    2.583224] PX1_CYCLES repeat=39 mode=0 calls=4096 tsc_ticks=34320
+px1-static-call-20261010a/summary.txt,118,field,repeat,39
+px1-static-call-20261010a/summary.txt,118,field,mode,0
+px1-static-call-20261010a/summary.txt,118,field,calls,4096
+px1-static-call-20261010a/summary.txt,118,field,tsc_ticks,34320
+px1-static-call-20261010a/summary.txt,119,observation,text,[    2.585042] PX1_CYCLES repeat=39 mode=1 calls=4096 tsc_ticks=35706
+px1-static-call-20261010a/summary.txt,119,field,repeat,39
+px1-static-call-20261010a/summary.txt,119,field,mode,1
+px1-static-call-20261010a/summary.txt,119,field,calls,4096
+px1-static-call-20261010a/summary.txt,119,field,tsc_ticks,35706
+px1-static-call-20261010a/summary.txt,120,observation,text,[    2.586847] PX1_CYCLES repeat=39 mode=2 calls=4096 tsc_ticks=74580
+px1-static-call-20261010a/summary.txt,120,field,repeat,39
+px1-static-call-20261010a/summary.txt,120,field,mode,2
+px1-static-call-20261010a/summary.txt,120,field,calls,4096
+px1-static-call-20261010a/summary.txt,120,field,tsc_ticks,74580
+px1-static-call-20261010a/summary.txt,121,observation,text,[    2.591679] PX1_CYCLES repeat=40 mode=1 calls=4096 tsc_ticks=35728
+px1-static-call-20261010a/summary.txt,121,field,repeat,40
+px1-static-call-20261010a/summary.txt,121,field,mode,1
+px1-static-call-20261010a/summary.txt,121,field,calls,4096
+px1-static-call-20261010a/summary.txt,121,field,tsc_ticks,35728
+px1-static-call-20261010a/summary.txt,122,observation,text,[    2.596617] PX1_CYCLES repeat=40 mode=2 calls=4096 tsc_ticks=74030
+px1-static-call-20261010a/summary.txt,122,field,repeat,40
+px1-static-call-20261010a/summary.txt,122,field,mode,2
+px1-static-call-20261010a/summary.txt,122,field,calls,4096
+px1-static-call-20261010a/summary.txt,122,field,tsc_ticks,74030
+px1-static-call-20261010a/summary.txt,123,observation,text,[    2.598436] PX1_CYCLES repeat=40 mode=0 calls=4096 tsc_ticks=34320
+px1-static-call-20261010a/summary.txt,123,field,repeat,40
+px1-static-call-20261010a/summary.txt,123,field,mode,0
+px1-static-call-20261010a/summary.txt,123,field,calls,4096
+px1-static-call-20261010a/summary.txt,123,field,tsc_ticks,34320
+px1-static-call-20261010a/summary.txt,124,observation,text,[    2.603240] PX1_CYCLES repeat=41 mode=2 calls=4096 tsc_ticks=74602
+px1-static-call-20261010a/summary.txt,124,field,repeat,41
+px1-static-call-20261010a/summary.txt,124,field,mode,2
+px1-static-call-20261010a/summary.txt,124,field,calls,4096
+px1-static-call-20261010a/summary.txt,124,field,tsc_ticks,74602
+px1-static-call-20261010a/summary.txt,125,observation,text,[    2.608089] PX1_CYCLES repeat=41 mode=0 calls=4096 tsc_ticks=34584
+px1-static-call-20261010a/summary.txt,125,field,repeat,41
+px1-static-call-20261010a/summary.txt,125,field,mode,0
+px1-static-call-20261010a/summary.txt,125,field,calls,4096
+px1-static-call-20261010a/summary.txt,125,field,tsc_ticks,34584
+px1-static-call-20261010a/summary.txt,126,observation,text,[    2.610965] PX1_CYCLES repeat=41 mode=1 calls=4096 tsc_ticks=35728
+px1-static-call-20261010a/summary.txt,126,field,repeat,41
+px1-static-call-20261010a/summary.txt,126,field,mode,1
+px1-static-call-20261010a/summary.txt,126,field,calls,4096
+px1-static-call-20261010a/summary.txt,126,field,tsc_ticks,35728
+px1-static-call-20261010a/summary.txt,127,observation,text,[    2.614860] PX1_CYCLES repeat=42 mode=0 calls=4096 tsc_ticks=34584
+px1-static-call-20261010a/summary.txt,127,field,repeat,42
+px1-static-call-20261010a/summary.txt,127,field,mode,0
+px1-static-call-20261010a/summary.txt,127,field,calls,4096
+px1-static-call-20261010a/summary.txt,127,field,tsc_ticks,34584
+px1-static-call-20261010a/summary.txt,128,observation,text,[    2.616648] PX1_CYCLES repeat=42 mode=1 calls=4096 tsc_ticks=35926
+px1-static-call-20261010a/summary.txt,128,field,repeat,42
+px1-static-call-20261010a/summary.txt,128,field,mode,1
+px1-static-call-20261010a/summary.txt,128,field,calls,4096
+px1-static-call-20261010a/summary.txt,128,field,tsc_ticks,35926
+px1-static-call-20261010a/summary.txt,129,observation,text,[    2.621544] PX1_CYCLES repeat=42 mode=2 calls=4096 tsc_ticks=111606
+px1-static-call-20261010a/summary.txt,129,field,repeat,42
+px1-static-call-20261010a/summary.txt,129,field,mode,2
+px1-static-call-20261010a/summary.txt,129,field,calls,4096
+px1-static-call-20261010a/summary.txt,129,field,tsc_ticks,111606
+px1-static-call-20261010a/summary.txt,130,observation,text,[    2.626402] PX1_CYCLES repeat=43 mode=1 calls=4096 tsc_ticks=35728
+px1-static-call-20261010a/summary.txt,130,field,repeat,43
+px1-static-call-20261010a/summary.txt,130,field,mode,1
+px1-static-call-20261010a/summary.txt,130,field,calls,4096
+px1-static-call-20261010a/summary.txt,130,field,tsc_ticks,35728
+px1-static-call-20261010a/summary.txt,131,observation,text,[    2.628263] PX1_CYCLES repeat=43 mode=2 calls=4096 tsc_ticks=74602
+px1-static-call-20261010a/summary.txt,131,field,repeat,43
+px1-static-call-20261010a/summary.txt,131,field,mode,2
+px1-static-call-20261010a/summary.txt,131,field,calls,4096
+px1-static-call-20261010a/summary.txt,131,field,tsc_ticks,74602
+px1-static-call-20261010a/summary.txt,132,observation,text,[    2.633092] PX1_CYCLES repeat=43 mode=0 calls=4096 tsc_ticks=34320
+px1-static-call-20261010a/summary.txt,132,field,repeat,43
+px1-static-call-20261010a/summary.txt,132,field,mode,0
+px1-static-call-20261010a/summary.txt,132,field,calls,4096
+px1-static-call-20261010a/summary.txt,132,field,tsc_ticks,34320
+px1-static-call-20261010a/summary.txt,133,observation,text,[    2.634898] PX1_CYCLES repeat=44 mode=2 calls=4096 tsc_ticks=74602
+px1-static-call-20261010a/summary.txt,133,field,repeat,44
+px1-static-call-20261010a/summary.txt,133,field,mode,2
+px1-static-call-20261010a/summary.txt,133,field,calls,4096
+px1-static-call-20261010a/summary.txt,133,field,tsc_ticks,74602
+px1-static-call-20261010a/summary.txt,134,observation,text,[    2.639708] PX1_CYCLES repeat=44 mode=0 calls=4096 tsc_ticks=34342
+px1-static-call-20261010a/summary.txt,134,field,repeat,44
+px1-static-call-20261010a/summary.txt,134,field,mode,0
+px1-static-call-20261010a/summary.txt,134,field,calls,4096
+px1-static-call-20261010a/summary.txt,134,field,tsc_ticks,34342
+px1-static-call-20261010a/summary.txt,135,observation,text,[    2.644539] PX1_CYCLES repeat=44 mode=1 calls=4096 tsc_ticks=35684
+px1-static-call-20261010a/summary.txt,135,field,repeat,44
+px1-static-call-20261010a/summary.txt,135,field,mode,1
+px1-static-call-20261010a/summary.txt,135,field,calls,4096
+px1-static-call-20261010a/summary.txt,135,field,tsc_ticks,35684
+px1-static-call-20261010a/summary.txt,136,observation,text,[    2.646356] PX1_CYCLES repeat=45 mode=0 calls=4096 tsc_ticks=34342
+px1-static-call-20261010a/summary.txt,136,field,repeat,45
+px1-static-call-20261010a/summary.txt,136,field,mode,0
+px1-static-call-20261010a/summary.txt,136,field,calls,4096
+px1-static-call-20261010a/summary.txt,136,field,tsc_ticks,34342
+px1-static-call-20261010a/summary.txt,137,observation,text,[    2.651212] PX1_CYCLES repeat=45 mode=1 calls=4096 tsc_ticks=35970
+px1-static-call-20261010a/summary.txt,137,field,repeat,45
+px1-static-call-20261010a/summary.txt,137,field,mode,1
+px1-static-call-20261010a/summary.txt,137,field,calls,4096
+px1-static-call-20261010a/summary.txt,137,field,tsc_ticks,35970
+px1-static-call-20261010a/summary.txt,138,observation,text,[    2.653032] PX1_CYCLES repeat=45 mode=2 calls=4096 tsc_ticks=74030
+px1-static-call-20261010a/summary.txt,138,field,repeat,45
+px1-static-call-20261010a/summary.txt,138,field,mode,2
+px1-static-call-20261010a/summary.txt,138,field,calls,4096
+px1-static-call-20261010a/summary.txt,138,field,tsc_ticks,74030
+px1-static-call-20261010a/summary.txt,139,observation,text,[    2.657852] PX1_CYCLES repeat=46 mode=1 calls=4096 tsc_ticks=35992
+px1-static-call-20261010a/summary.txt,139,field,repeat,46
+px1-static-call-20261010a/summary.txt,139,field,mode,1
+px1-static-call-20261010a/summary.txt,139,field,calls,4096
+px1-static-call-20261010a/summary.txt,139,field,tsc_ticks,35992
+px1-static-call-20261010a/summary.txt,140,observation,text,[    2.662696] PX1_CYCLES repeat=46 mode=2 calls=4096 tsc_ticks=74030
+px1-static-call-20261010a/summary.txt,140,field,repeat,46
+px1-static-call-20261010a/summary.txt,140,field,mode,2
+px1-static-call-20261010a/summary.txt,140,field,calls,4096
+px1-static-call-20261010a/summary.txt,140,field,tsc_ticks,74030
+px1-static-call-20261010a/summary.txt,141,observation,text,[    2.664489] PX1_CYCLES repeat=46 mode=0 calls=4096 tsc_ticks=34540
+px1-static-call-20261010a/summary.txt,141,field,repeat,46
+px1-static-call-20261010a/summary.txt,141,field,mode,0
+px1-static-call-20261010a/summary.txt,141,field,calls,4096
+px1-static-call-20261010a/summary.txt,141,field,tsc_ticks,34540
+px1-static-call-20261010a/summary.txt,142,observation,text,[    2.667773] PX1_CYCLES repeat=47 mode=2 calls=4096 tsc_ticks=74030
+px1-static-call-20261010a/summary.txt,142,field,repeat,47
+px1-static-call-20261010a/summary.txt,142,field,mode,2
+px1-static-call-20261010a/summary.txt,142,field,calls,4096
+px1-static-call-20261010a/summary.txt,142,field,tsc_ticks,74030
+px1-static-call-20261010a/summary.txt,143,observation,text,[    2.671334] PX1_CYCLES repeat=47 mode=0 calls=4096 tsc_ticks=34584
+px1-static-call-20261010a/summary.txt,143,field,repeat,47
+px1-static-call-20261010a/summary.txt,143,field,mode,0
+px1-static-call-20261010a/summary.txt,143,field,calls,4096
+px1-static-call-20261010a/summary.txt,143,field,tsc_ticks,34584
+px1-static-call-20261010a/summary.txt,144,observation,text,[    2.674090] PX1_CYCLES repeat=47 mode=1 calls=4096 tsc_ticks=129778
+px1-static-call-20261010a/summary.txt,144,field,repeat,47
+px1-static-call-20261010a/summary.txt,144,field,mode,1
+px1-static-call-20261010a/summary.txt,144,field,calls,4096
+px1-static-call-20261010a/summary.txt,144,field,tsc_ticks,129778
+px1-static-call-20261010a/summary.txt,145,observation,text,[    2.676473] PX1_CYCLES repeat=48 mode=0 calls=4096 tsc_ticks=34254
+px1-static-call-20261010a/summary.txt,145,field,repeat,48
+px1-static-call-20261010a/summary.txt,145,field,mode,0
+px1-static-call-20261010a/summary.txt,145,field,calls,4096
+px1-static-call-20261010a/summary.txt,145,field,tsc_ticks,34254
+px1-static-call-20261010a/summary.txt,146,observation,text,[    2.679554] PX1_CYCLES repeat=48 mode=1 calls=4096 tsc_ticks=35684
+px1-static-call-20261010a/summary.txt,146,field,repeat,48
+px1-static-call-20261010a/summary.txt,146,field,mode,1
+px1-static-call-20261010a/summary.txt,146,field,calls,4096
+px1-static-call-20261010a/summary.txt,146,field,tsc_ticks,35684
+px1-static-call-20261010a/summary.txt,147,observation,text,[    2.681413] PX1_CYCLES repeat=48 mode=2 calls=4096 tsc_ticks=74030
+px1-static-call-20261010a/summary.txt,147,field,repeat,48
+px1-static-call-20261010a/summary.txt,147,field,mode,2
+px1-static-call-20261010a/summary.txt,147,field,calls,4096
+px1-static-call-20261010a/summary.txt,147,field,tsc_ticks,74030
+px1-static-call-20261010a/summary.txt,148,observation,text,[    2.683362] PX1_CYCLES repeat=49 mode=1 calls=4096 tsc_ticks=35904
+px1-static-call-20261010a/summary.txt,148,field,repeat,49
+px1-static-call-20261010a/summary.txt,148,field,mode,1
+px1-static-call-20261010a/summary.txt,148,field,calls,4096
+px1-static-call-20261010a/summary.txt,148,field,tsc_ticks,35904
+px1-static-call-20261010a/summary.txt,149,observation,text,[    2.685164] PX1_CYCLES repeat=49 mode=2 calls=4096 tsc_ticks=73920
+px1-static-call-20261010a/summary.txt,149,field,repeat,49
+px1-static-call-20261010a/summary.txt,149,field,mode,2
+px1-static-call-20261010a/summary.txt,149,field,calls,4096
+px1-static-call-20261010a/summary.txt,149,field,tsc_ticks,73920
+px1-static-call-20261010a/summary.txt,150,observation,text,[    2.686931] PX1_CYCLES repeat=49 mode=0 calls=4096 tsc_ticks=34276
+px1-static-call-20261010a/summary.txt,150,field,repeat,49
+px1-static-call-20261010a/summary.txt,150,field,mode,0
+px1-static-call-20261010a/summary.txt,150,field,calls,4096
+px1-static-call-20261010a/summary.txt,150,field,tsc_ticks,34276
+px1-static-call-20261010a/summary.txt,151,observation,text,[    2.978625] PX1_PATCH index=0 patch_ns=216560740 grace_ns=25036810
+px1-static-call-20261010a/summary.txt,151,field,index,0
+px1-static-call-20261010a/summary.txt,151,field,patch_ns,216560740
+px1-static-call-20261010a/summary.txt,151,field,grace_ns,25036810
+px1-static-call-20261010a/summary.txt,152,observation,text,[    3.126094] PX1_PATCH index=1 patch_ns=109564890 grace_ns=31423370
+px1-static-call-20261010a/summary.txt,152,field,index,1
+px1-static-call-20261010a/summary.txt,152,field,patch_ns,109564890
+px1-static-call-20261010a/summary.txt,152,field,grace_ns,31423370
+px1-static-call-20261010a/summary.txt,153,observation,text,[    3.335093] PX1_PATCH index=2 patch_ns=193358950 grace_ns=10429730
+px1-static-call-20261010a/summary.txt,153,field,index,2
+px1-static-call-20261010a/summary.txt,153,field,patch_ns,193358950
+px1-static-call-20261010a/summary.txt,153,field,grace_ns,10429730
+px1-static-call-20261010a/summary.txt,154,observation,text,[    3.561103] PX1_PATCH index=3 patch_ns=195163500 grace_ns=26074810
+px1-static-call-20261010a/summary.txt,154,field,index,3
+px1-static-call-20261010a/summary.txt,154,field,patch_ns,195163500
+px1-static-call-20261010a/summary.txt,154,field,grace_ns,26074810
+px1-static-call-20261010a/summary.txt,155,observation,text,[    3.746528] PX1_PATCH index=4 patch_ns=114553220 grace_ns=62121030
+px1-static-call-20261010a/summary.txt,155,field,index,4
+px1-static-call-20261010a/summary.txt,155,field,patch_ns,114553220
+px1-static-call-20261010a/summary.txt,155,field,grace_ns,62121030
+px1-static-call-20261010a/summary.txt,156,observation,text,[    3.942529] PX1_PATCH index=5 patch_ns=151616910 grace_ns=35028710
+px1-static-call-20261010a/summary.txt,156,field,index,5
+px1-static-call-20261010a/summary.txt,156,field,patch_ns,151616910
+px1-static-call-20261010a/summary.txt,156,field,grace_ns,35028710
+px1-static-call-20261010a/summary.txt,157,observation,text,[    4.168088] PX1_PATCH index=6 patch_ns=193688940 grace_ns=11315210
+px1-static-call-20261010a/summary.txt,157,field,index,6
+px1-static-call-20261010a/summary.txt,157,field,patch_ns,193688940
+px1-static-call-20261010a/summary.txt,157,field,grace_ns,11315210
+px1-static-call-20261010a/summary.txt,158,observation,text,[    4.366070] PX1_PATCH index=7 patch_ns=181044930 grace_ns=10712410
+px1-static-call-20261010a/summary.txt,158,field,index,7
+px1-static-call-20261010a/summary.txt,158,field,patch_ns,181044930
+px1-static-call-20261010a/summary.txt,158,field,grace_ns,10712410
+px1-static-call-20261010a/summary.txt,159,observation,text,[    4.812531] PX1_PATCH index=8 patch_ns=362063600 grace_ns=61051950
+px1-static-call-20261010a/summary.txt,159,field,index,8
+px1-static-call-20261010a/summary.txt,159,field,patch_ns,362063600
+px1-static-call-20261010a/summary.txt,159,field,grace_ns,61051950
+px1-static-call-20261010a/summary.txt,160,observation,text,[    4.938529] PX1_PATCH index=9 patch_ns=90922080 grace_ns=29779810
+px1-static-call-20261010a/summary.txt,160,field,index,9
+px1-static-call-20261010a/summary.txt,160,field,patch_ns,90922080
+px1-static-call-20261010a/summary.txt,160,field,grace_ns,29779810
+px1-static-call-20261010a/summary.txt,161,observation,text,[    5.108529] PX1_PATCH index=10 patch_ns=46733180 grace_ns=94838510
+px1-static-call-20261010a/summary.txt,161,field,index,10
+px1-static-call-20261010a/summary.txt,161,field,patch_ns,46733180
+px1-static-call-20261010a/summary.txt,161,field,grace_ns,94838510
+px1-static-call-20261010a/summary.txt,162,observation,text,[    5.211529] PX1_PATCH index=11 patch_ns=67334460 grace_ns=28304280
+px1-static-call-20261010a/summary.txt,162,field,index,11
+px1-static-call-20261010a/summary.txt,162,field,patch_ns,67334460
+px1-static-call-20261010a/summary.txt,162,field,grace_ns,28304280
+px1-static-call-20261010a/summary.txt,163,observation,text,[    5.350959] PX1_PATCH index=12 patch_ns=105697130 grace_ns=29688360
+px1-static-call-20261010a/summary.txt,163,field,index,12
+px1-static-call-20261010a/summary.txt,163,field,patch_ns,105697130
+px1-static-call-20261010a/summary.txt,163,field,grace_ns,29688360
+px1-static-call-20261010a/summary.txt,164,observation,text,[    5.454045] PX1_PATCH index=13 patch_ns=34080120 grace_ns=43432530
+px1-static-call-20261010a/summary.txt,164,field,index,13
+px1-static-call-20261010a/summary.txt,164,field,patch_ns,34080120
+px1-static-call-20261010a/summary.txt,164,field,grace_ns,43432530
+px1-static-call-20261010a/summary.txt,165,observation,text,[    5.505066] PX1_PATCH index=14 patch_ns=15016330 grace_ns=30265110
+px1-static-call-20261010a/summary.txt,165,field,index,14
+px1-static-call-20261010a/summary.txt,165,field,patch_ns,15016330
+px1-static-call-20261010a/summary.txt,165,field,grace_ns,30265110
+px1-static-call-20261010a/summary.txt,166,observation,text,[    5.541526] PX1_PATCH index=15 patch_ns=11468790 grace_ns=17404110
+px1-static-call-20261010a/summary.txt,166,field,index,15
+px1-static-call-20261010a/summary.txt,166,field,patch_ns,11468790
+px1-static-call-20261010a/summary.txt,166,field,grace_ns,17404110
+px1-static-call-20261010a/summary.txt,167,observation,text,[    5.552237] PX1_RESULT workers=4 old_calls=93481204 new_calls=76295514 mixed=0 late=0 static_call_inline=1
+px1-static-call-20261010a/summary.txt,167,field,workers,4
+px1-static-call-20261010a/summary.txt,167,field,old_calls,93481204
+px1-static-call-20261010a/summary.txt,167,field,new_calls,76295514
+px1-static-call-20261010a/summary.txt,167,field,mixed,0
+px1-static-call-20261010a/summary.txt,167,field,late,0
+px1-static-call-20261010a/summary.txt,167,field,static_call_inline,1
+px1-static-call-20261010a/summary.txt,168,observation,text,PX1_EXIT=0
+px1-static-call-20261010a/summary.txt,168,field,PX1_EXIT,0
+px1-static-call-20261010a/console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px1-static-call-20261010a/console.log.gz,350,observation,text,"[    2.065375] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+px1-static-call-20261010a/console.log.gz,352,observation,text,[    2.078698] busybox (68) used greatest stack depth: 13848 bytes left
+px1-static-call-20261010a/console.log.gz,353,observation,text,[    2.089207] busybox (70) used greatest stack depth: 13352 bytes left
+px1-static-call-20261010a/console.log.gz,524,observation,text,[    5.552237] PX1_RESULT workers=4 old_calls=93481204 new_calls=76295514 mixed=0 late=0 static_call_inline=1
+px1-static-call-20261010a/console.log.gz,524,field,workers,4
+px1-static-call-20261010a/console.log.gz,524,field,old_calls,93481204
+px1-static-call-20261010a/console.log.gz,524,field,new_calls,76295514
+px1-static-call-20261010a/console.log.gz,524,field,mixed,0
+px1-static-call-20261010a/console.log.gz,524,field,late,0
+px1-static-call-20261010a/console.log.gz,524,field,static_call_inline,1
+px1-static-call-20261010a/compiler-versions.txt.gz,1,observation,text,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+px1-static-call-20261010a/compiler-versions.txt.gz,2,observation,text,"Copyright (C) 2023 Free Software Foundation, Inc."
+px1-static-call-20261010a/compiler-versions.txt.gz,3,observation,text,This is free software; see the source for copying conditions.  There is NO
+px1-static-call-20261010a/compiler-versions.txt.gz,4,observation,text,warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+px1-static-call-20261010a/compiler-versions.txt.gz,6,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+px1-static-call-20261010a/compiler-versions.txt.gz,7,observation,text,Target: x86_64-pc-linux-gnu
+px1-static-call-20261010a/compiler-versions.txt.gz,8,observation,text,Thread model: posix
+px1-static-call-20261010a/compiler-versions.txt.gz,9,observation,text,InstalledDir: /usr/bin
+px1-static-call-20261010a/analysis.json,0,json,0.min,8.36279296875
+px1-static-call-20261010a/analysis.json,0,json,0.median,8.43798828125
+px1-static-call-20261010a/analysis.json,0,json,0.max,21.7421875
+px1-static-call-20261010a/analysis.json,0,json,1.min,8.6904296875
+px1-static-call-20261010a/analysis.json,0,json,1.median,8.765625
+px1-static-call-20261010a/analysis.json,0,json,1.max,1635.82568359375
+px1-static-call-20261010a/analysis.json,0,json,2.min,18.046875
+px1-static-call-20261010a/analysis.json,0,json,2.median,18.199951171875
+px1-static-call-20261010a/analysis.json,0,json,2.max,1017.3818359375
+px1-static-call-20261010a/analysis.json,0,json,paired_delta.1,0.33837890625
+px1-static-call-20261010a/analysis.json,0,json,paired_delta.2,9.751220703125
+px1-static-call-20261010a/analysis.json,0,json,patch_ms.min,11.46879
+px1-static-call-20261010a/analysis.json,0,json,patch_ms.median,112.059055
+px1-static-call-20261010a/analysis.json,0,json,patch_ms.max,362.0636
+px1-static-call-20261010a/analysis.json,0,json,grace_ms.min,10.42973
+px1-static-call-20261010a/analysis.json,0,json,grace_ms.median,29.734085
+px1-static-call-20261010a/analysis.json,0,json,grace_ms.max,94.83851
