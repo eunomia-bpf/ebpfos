@@ -96,6 +96,44 @@ class Caching(unittest.TestCase):
                 for _ in range(2):self.cache.command(dict(kind='failed',rc=rc),[rc],self.root/'log.gz',{},invoke)
                 self.assertEqual(len(calls),expected)
 
+    def test_binding_reports_follow_preparation_and_cache_reuse(self):
+        calls = []
+        reports = {'static-bindings': b'{"bindings":[{"key":"source-key","complete":false}]}',
+                   'field-bindings': b'{"unresolved_calls":[{"function":"source-caller"}]}'}
+        def invoke(argv, log, env, timeout, input_bytes):
+            calls.append(argv)
+            Path(argv[-1]).write_bytes(b'unchanged prepared IR')
+            for name, variable in [('static-bindings', 'EBPFOS_STATIC_BINDINGS_OUT'),
+                                   ('field-bindings', 'EBPFOS_FIELD_BINDINGS_OUT')]:
+                if variable in env: Path(env[variable]).write_bytes(reports[name])
+            run.packed(log, b'{"rc":0}\nsource binding diagnostics')
+            return 0, 'source binding diagnostics'
+        with patch.object(run, 'CACHE', self.cache), patch.object(run, 'invoke', side_effect=invoke), \
+             patch.object(run, 'environment', return_value={}):
+            # A pre-change record has only IR. Report-output environment
+            # settings must invalidate it rather than reuse absent reports.
+            old = self.root/'legacy'; old.mkdir()
+            (old/'assembly.bc').write_bytes(b'source IR')
+            (old/'bindings.so').write_bytes(b'same compiler')
+            run.cached_command('image/bindings',
+                ['opt-18', '-load-pass-plugin='+str(old/'bindings.so'),
+                 '-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify',
+                 old/'assembly.bc', '-o', old/'bindings.bc'],
+                old/'bindings.gz', {'unit': old/'assembly.bc'}, {'unit': old/'bindings.bc'}, {})
+            for number in range(2):
+                build = self.root/f'build-{number}'; build.mkdir()
+                (build/'assembly.bc').write_bytes(b'source IR')
+                (build/'bindings.so').write_bytes(b'same compiler')
+                result = self.root/f'result-{number}'
+                prepared = run.prepare_call_bindings(build, result)
+                self.assertEqual(prepared.read_bytes(), b'unchanged prepared IR')
+                for name, expected in reports.items():
+                    self.assertEqual(gzip.decompress((result/(name+'.json.gz')).read_bytes()), expected)
+                    self.assertFalse((build/(name+'.json')).exists())
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(self.cache.counts['image/bindings_executed'], 2)
+        self.assertEqual(self.cache.counts['image/bindings_reused'], 1)
+
     def test_loaded_callee_body_prototype_storage_and_kernel_invalidate(self):
         original=b'ELF:entry;callee body;BTF prototype;storage'
         baseline=verdict_key(original,'image','btf','loader',{'level':2})

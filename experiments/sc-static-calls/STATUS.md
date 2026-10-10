@@ -10,6 +10,7 @@
 | Retain code-storage effects through pointer merges and numeric address operations | Pending WK; correctness repair | Not executed |
 | Keep local addresses confined through bounded read-only merges | Pending WK; two false writer effects removed | Not executed |
 | Follow native record elements in arrays when recovering callback containers | Pending WK; two callback producers recovered | Not executed |
+| Retain target-set reports with WK's cached call preparation | 0; evidence retention only | Eight host orchestration checks; KVM not executed |
 
 The source type walk now follows fixed-array record elements and the first
 record in a flexible tail. The canonical tracepoint registration writer gains
@@ -39,3 +40,11 @@ Committed extracts: [source stores](source-effects-20261010.csv),
 [WK counts](wk-001808-summary.csv), [named losses](wk-001808-losses.csv),
 [target verdicts](wk-001808-targets.csv). These summarize the two raw archives
 above; they do not attribute WK gains to the new rule.
+
+WK's next normal run retains `static-bindings.json.gz` and
+`field-bindings.json.gz` from its existing C++ passes, including cache hits.
+These expose unassociated updates, field producers and unresolved call sites
+for the leading hubs. Existing IR-only cache records are recomputed once;
+no compiler pass or admission rule changes. Raw host controls and tested
+sources: `results/sc-wk-binding-reports-20261010.tar.gz`;
+[CSV](wk-binding-report-controls-20261010.csv). No SC image batch was run.

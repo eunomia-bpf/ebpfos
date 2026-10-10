@@ -8,6 +8,19 @@ Grouping each failure by both its cause and the entire idiom set makes one commo
 
 A 2026-10-10 bounded WK checkpoint loaded three newly compiled roots, then its diagnostic publisher raised `KeyError: idiom_candidates`: raw compilation rows had not received the normal report enrichment. [Original failure log](../../results/wk-newly-compiled-stock-20261010/checkpoint.log.gz). Recovery reparsed the retained stock triplets and added actual candidate labels and the complete source graph before clustering. It repeated no KVM loads and independently matched the two reusable verdicts to the parent object keys; the saturated-log verdict stayed uncached. [Recovered rows/audit](../../results/wk-newly-compiled-stock-20261010/summary.json.gz). This report failure did not change the measured loads or turn missing own-body checks into rejections. The reporting helper now obtains absent idiom breakdown labels from the existing source census, preserves supplied annotations (including empty sets), and leaves input rows unchanged. Removing those labels from the retained three-root table reproduces the original input shape; the repaired helper produces the exact published cause/diagnostic/idiom table with zero new stock loads. [Replay evidence](../../results/wk-newly-compiled-stock-20261010/raw-row-cluster-control.json.gz).
 
+WK 001808 retained aggregate call-lowering diagnostics but did not request
+the C++ passes' static/field binding reports. SC consequently had to consult
+older target-set reports to explain its leading hubs. The normal preparation
+now saves both reports as cache outputs and compressed run evidence. Output
+paths also appear as normalized report environment settings in the cache
+recipe: adding output files alone would not distinguish an old IR-only
+record. A host control seeds that old record, requires one recomputation,
+then restores byte-identical report contents under a different build path
+without another invocation. Eight orchestration checks pass; no compiler or
+KVM run. [Analysis and CSV](../../experiments/sc-static-calls/STATUS.md);
+raw `results/sc-wk-binding-reports-20261010.tar.gz` (`controls.log`, tested
+`run.py` and `test_cache.py`).
+
 ## Root cause
 
 Inference: a source pattern annotation was used as part of the causal key although the actual first failure already identified a common compiler barrier.

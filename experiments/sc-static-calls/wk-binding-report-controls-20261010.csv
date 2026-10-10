@@ -1,0 +1,9 @@
+control,verdict,scope,evidence
+test_binding_reports_follow_preparation_and_cache_reuse,pass,host orchestration; mock preparation; no KVM,results/sc-wk-binding-reports-20261010.tar.gz:controls.log
+test_changed_pass_reuses_upstream_and_unchanged_downstream,pass,host orchestration; mock preparation; no KVM,results/sc-wk-binding-reports-20261010.tar.gz:controls.log
+test_explicit_build_selects_both_inputs,pass,host orchestration; mock preparation; no KVM,results/sc-wk-binding-reports-20261010.tar.gz:controls.log
+test_fresh_round_follows_default_pin,pass,host orchestration; mock preparation; no KVM,results/sc-wk-binding-reports-20261010.tar.gz:controls.log
+test_legacy_resume_keeps_original_image,pass,host orchestration; mock preparation; no KVM,results/sc-wk-binding-reports-20261010.tar.gz:controls.log
+test_replay_cannot_rebind_numeric_ids_to_a_different_image,pass,host orchestration; mock preparation; no KVM,results/sc-wk-binding-reports-20261010.tar.gz:controls.log
+test_report_names_actual_target,pass,host orchestration; mock preparation; no KVM,results/sc-wk-binding-reports-20261010.tar.gz:controls.log
+test_resume_restores_recorded_build,pass,host orchestration; mock preparation; no KVM,results/sc-wk-binding-reports-20261010.tar.gz:controls.log

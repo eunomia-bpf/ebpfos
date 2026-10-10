@@ -216,6 +216,27 @@ def environment():
                 P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
 
 
+def prepare_call_bindings(build, run):
+    prepared = build/'bindings.bc'
+    reports = {'static-bindings': build/'static-bindings.json',
+               'field-bindings': build/'field-bindings.json'}
+    env = dict(environment(), EBPFOS_STATIC_BINDINGS_OUT=str(reports['static-bindings']),
+               EBPFOS_FIELD_BINDINGS_OUT=str(reports['field-bindings']))
+    rc, text = cached_command('image/bindings',
+        ['opt-18', '-load-pass-plugin='+str(build/'bindings.so'),
+         '-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify',
+         build/'assembly.bc', '-o', prepared],
+        run/'bindings.gz', {'unit': build/'assembly.bc'}, {'unit': prepared, **reports},
+        env, timeout=1800)
+    if rc: raise RuntimeError('whole-image bindings: '+text[-2000:])
+    # These are compiler outputs of this same preparation, including on cache
+    # reuse. Keep source target sets and refusal sites beside WK's verdicts.
+    for name, path in reports.items():
+        packed(run/(name+'.json.gz'), path.read_bytes())
+        path.unlink()
+    return prepared
+
+
 def stages(build, source, work):
     if FROZEN_STAGES is not None: return FROZEN_STAGES
     early = ['sections', 'clamp', 'fences']
@@ -809,11 +830,7 @@ def run_once(args):
     # Call target sets include the calls and stores emitted by source assembly
     # lifting. The assembly batch excludes static-call trampoline definitions;
     # they acquire only their typed runtime bindings here.
-    prepared = build/'bindings.bc'
-    rc, text = cached_command('image/bindings',['opt-18', '-load-pass-plugin='+str(build/'bindings.so'),
-        '-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify', build/'assembly.bc', '-o', prepared],
-        run/'bindings.gz',{'unit':build/'assembly.bc'},{'unit':prepared},environment(),timeout=1800)
-    if rc: raise RuntimeError('whole-image bindings: '+text[-2000:])
+    prepared = prepare_call_bindings(build, run)
     (build/'assembly.bc').unlink()
     argv = [build/'units','--input',prepared,'--out',build/'prepared','--prepare']
     if CACHE is None: rc,text = invoke(argv,run/'prepare.gz')
