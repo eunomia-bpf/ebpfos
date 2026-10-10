@@ -1,0 +1,732 @@
+member,line_in_preview,record,key,value
+p-port-busybox-20261002/control/work/13178/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
+p-port-busybox-20261002/control/work/13178/btf-lines.log,1,field,duplicate_line_records_removed,0
+p-port-busybox-20261002/control/work/13436/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/13436/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/13436/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/13436.o
+p-port-busybox-20261002/control/work/13436/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/13436/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/13436/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/13436/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/13436/abi.bc'.
+p-port-busybox-20261002/control/work/13436/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@find_filesystem'
+p-port-busybox-20261002/control/work/13436/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/13436/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/13436/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/13436/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/13436/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/13436/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/13436/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/13436/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
+p-port-busybox-20261002/control/work/13436/btf-lines.log,1,field,duplicate_line_records_removed,0
+p-port-busybox-20261002/control/work/13436/codegen-asm.log,1,observation,text,canonicalized_mov32=1
+p-port-busybox-20261002/control/work/13436/codegen-asm.log,1,field,canonicalized_mov32,1
+p-port-busybox-20261002/control/work/3418/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/3418/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/3418/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/3418.o
+p-port-busybox-20261002/control/work/3418/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/3418/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/3418/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/3418/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/3418/abi.bc'.
+p-port-busybox-20261002/control/work/3418/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@move_linked_works'
+p-port-busybox-20261002/control/work/3418/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/3418/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/3418/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/3418/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/3418/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/3418/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/3418/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/3418/btf-lines.log,1,observation,text,duplicate_line_records_removed=1
+p-port-busybox-20261002/control/work/3418/btf-lines.log,1,field,duplicate_line_records_removed,1
+p-port-busybox-20261002/control/work/6452/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/6452/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/6452/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/6452.o
+p-port-busybox-20261002/control/work/6452/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/6452/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/6452/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/6452/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/6452/abi.bc'.
+p-port-busybox-20261002/control/work/6452/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@ktime_get_coarse_real_ts64_mg'
+p-port-busybox-20261002/control/work/6452/p_lower.log,1,observation,text,P_X86_LOWER changed=4 unmapped=0
+p-port-busybox-20261002/control/work/6452/p_lower.log,1,field,changed,4
+p-port-busybox-20261002/control/work/6452/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/6452/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/6452/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/6452/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/6452/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/6452/btf-lines.log,1,observation,text,duplicate_line_records_removed=1
+p-port-busybox-20261002/control/work/6452/btf-lines.log,1,field,duplicate_line_records_removed,1
+p-port-busybox-20261002/control/work/4485/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/4485/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/4485/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/4485.o
+p-port-busybox-20261002/control/work/4485/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/4485/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/4485/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/4485/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/4485/abi.bc'.
+p-port-busybox-20261002/control/work/4485/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@entity_lag'
+p-port-busybox-20261002/control/work/4485/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/4485/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/4485/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/4485/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/4485/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/4485/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/4485/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/4485/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
+p-port-busybox-20261002/control/work/4485/btf-lines.log,1,field,duplicate_line_records_removed,0
+p-port-busybox-20261002/control/work/11935/codegen-mc.log,1,observation,text,/workspaces/repository/results/p-port-busybox-20261002/control/work/11935/codegen.s:230:2: error: invalid register/token name
+p-port-busybox-20261002/control/work/11935/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/11935/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/11935/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/11935.o
+p-port-busybox-20261002/control/work/11935/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/11935/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/11935/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/11935/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/11935/abi.bc'.
+p-port-busybox-20261002/control/work/11935/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@special_mapping_fault'
+p-port-busybox-20261002/control/work/11935/forms.tsv,0,json,rows,0
+p-port-busybox-20261002/control/work/11935/forms.tsv,0,json,columns.length,7
+p-port-busybox-20261002/control/work/11935/forms.tsv,0,json,columns[0],asm
+p-port-busybox-20261002/control/work/11935/forms.tsv,0,json,columns[1],LnB1c2hzZWN0aW9uIC5zbXBfbG9ja3MsImEiCi5iYWxpZ24gNAoubG9uZyA2NzFmIC0gLgoucG9wc2VjdGlvbgo2NzE6Cglsb2NrIGluY2wgJDA=
+p-port-busybox-20261002/control/work/11935/forms.tsv,0,json,columns[2],PSptLCptLH57bWVtb3J5fSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=
+p-port-busybox-20261002/control/work/11935/forms.tsv,0,json,columns[3],dm9pZCAocHRyLCBwdHIp
+p-port-busybox-20261002/control/work/11935/forms.tsv,0,json,columns[4],special_mapping_fault
+p-port-busybox-20261002/control/work/11935/forms.tsv,0,json,columns[5],1
+p-port-busybox-20261002/control/work/11935/forms.tsv,0,json,columns[6],call
+p-port-busybox-20261002/control/work/11935/forms.tsv,0,json,malformed_rows,0
+p-port-busybox-20261002/control/work/11935/forms.tsv,0,json,outcomes.length,0
+p-port-busybox-20261002/control/work/11935/forms.tsv,0,json,small_rows.length,0
+p-port-busybox-20261002/control/work/11935/p_lower.log,1,observation,text,P_X86_LOWER changed=1 unmapped=0
+p-port-busybox-20261002/control/work/11935/p_lower.log,1,field,changed,1
+p-port-busybox-20261002/control/work/11935/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/11935/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/11935/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/11935/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/11935/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/6309/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/6309/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/6309/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/6309.o
+p-port-busybox-20261002/control/work/6309/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/6309/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/6309/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/6309/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/6309/abi.bc'.
+p-port-busybox-20261002/control/work/6309/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@calc_wheel_index'
+p-port-busybox-20261002/control/work/6309/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/6309/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/6309/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/6309/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/6309/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/6309/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/6309/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/6309/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
+p-port-busybox-20261002/control/work/6309/btf-lines.log,1,field,duplicate_line_records_removed,0
+p-port-busybox-20261002/control/work/1354/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/1354/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/1354/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/1354.o
+p-port-busybox-20261002/control/work/1354/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/1354/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/1354/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/1354/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/1354/abi.bc'.
+p-port-busybox-20261002/control/work/1354/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@fpstate_reset'
+p-port-busybox-20261002/control/work/1354/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/1354/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/1354/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/1354/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/1354/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/1354/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/1354/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/1354/btf-lines.log,1,observation,text,duplicate_line_records_removed=1
+p-port-busybox-20261002/control/work/1354/btf-lines.log,1,field,duplicate_line_records_removed,1
+p-port-busybox-20261002/control/work/4483/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/4483/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/4483/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/4483.o
+p-port-busybox-20261002/control/work/4483/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/4483/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/4483/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/4483/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/4483/abi.bc'.
+p-port-busybox-20261002/control/work/4483/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@avg_vruntime'
+p-port-busybox-20261002/control/work/4483/p_lower.log,1,observation,text,P_X86_LOWER changed=1 unmapped=0
+p-port-busybox-20261002/control/work/4483/p_lower.log,1,field,changed,1
+p-port-busybox-20261002/control/work/4483/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/4483/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/4483/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/4483/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/4483/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/4483/btf-lines.log,1,observation,text,duplicate_line_records_removed=2
+p-port-busybox-20261002/control/work/4483/btf-lines.log,1,field,duplicate_line_records_removed,2
+p-port-busybox-20261002/control/work/13458/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/13458/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/13458/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/13458.o
+p-port-busybox-20261002/control/work/13458/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/13458/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/13458/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/13458/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/13458/abi.bc'.
+p-port-busybox-20261002/control/work/13458/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@mnt_add_to_ns'
+p-port-busybox-20261002/control/work/13458/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/13458/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/13458/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/13458/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/13458/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/13458/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/13458/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/13458/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
+p-port-busybox-20261002/control/work/13458/btf-lines.log,1,field,duplicate_line_records_removed,0
+p-port-busybox-20261002/control/work/11515/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/11515/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/11515/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/11515.o
+p-port-busybox-20261002/control/work/11515/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/11515/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/11515/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/11515/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/11515/abi.bc'.
+p-port-busybox-20261002/control/work/11515/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_next_md_free_region'
+p-port-busybox-20261002/control/work/11515/p_lower.log,1,observation,text,P_X86_LOWER changed=2 unmapped=0
+p-port-busybox-20261002/control/work/11515/p_lower.log,1,field,changed,2
+p-port-busybox-20261002/control/work/11515/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/11515/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/11515/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/11515/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/11515/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/11515/btf-lines.log,1,observation,text,duplicate_line_records_removed=1
+p-port-busybox-20261002/control/work/11515/btf-lines.log,1,field,duplicate_line_records_removed,1
+p-port-busybox-20261002/control/work/11515/codegen-asm.log,1,observation,text,canonicalized_mov32=1
+p-port-busybox-20261002/control/work/11515/codegen-asm.log,1,field,canonicalized_mov32,1
+p-port-busybox-20261002/control/work/13165/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/13165/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/13165/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/13165.o
+p-port-busybox-20261002/control/work/13165/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/13165/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/13165/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/13165/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/13165/abi.bc'.
+p-port-busybox-20261002/control/work/13165/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@d_op_flags'
+p-port-busybox-20261002/control/work/13165/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/13165/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/13165/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/13165/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/13165/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/13165/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/13165/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/13165/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
+p-port-busybox-20261002/control/work/13165/btf-lines.log,1,field,duplicate_line_records_removed,0
+p-port-busybox-20261002/control/work/4957/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/4957/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/4957/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/4957.o
+p-port-busybox-20261002/control/work/4957/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/4957/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/4957/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/4957/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/4957/abi.bc'.
+p-port-busybox-20261002/control/work/4957/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@mutex_trylock'
+p-port-busybox-20261002/control/work/4957/p_lower.log,1,observation,text,P_X86_LOWER changed=2 unmapped=0
+p-port-busybox-20261002/control/work/4957/p_lower.log,1,field,changed,2
+p-port-busybox-20261002/control/work/4957/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/4957/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/4957/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/4957/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/4957/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/4957/btf-lines.log,1,observation,text,duplicate_line_records_removed=1
+p-port-busybox-20261002/control/work/4957/btf-lines.log,1,field,duplicate_line_records_removed,1
+p-port-busybox-20261002/control/work/6439/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/6439/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/6439/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/6439.o
+p-port-busybox-20261002/control/work/6439/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/6439/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/6439/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/6439/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/6439/abi.bc'.
+p-port-busybox-20261002/control/work/6439/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@ktime_expiry_to_cycles'
+p-port-busybox-20261002/control/work/6439/p_lower.log,1,observation,text,P_X86_LOWER changed=4 unmapped=0
+p-port-busybox-20261002/control/work/6439/p_lower.log,1,field,changed,4
+p-port-busybox-20261002/control/work/6439/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/6439/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/6439/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/6439/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/6439/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/6439/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
+p-port-busybox-20261002/control/work/6439/btf-lines.log,1,field,duplicate_line_records_removed,0
+p-port-busybox-20261002/control/work/18213/codegen-mc.log,1,observation,text,/workspaces/repository/results/p-port-busybox-20261002/control/work/18213/codegen.s:271:2: error: invalid register/token name
+p-port-busybox-20261002/control/work/18213/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/18213/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/18213/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/18213.o
+p-port-busybox-20261002/control/work/18213/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/18213/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/18213/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/18213/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/18213/abi.bc'.
+p-port-busybox-20261002/control/work/18213/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@memory_open'
+p-port-busybox-20261002/control/work/18213/forms.tsv,0,json,rows,0
+p-port-busybox-20261002/control/work/18213/forms.tsv,0,json,columns.length,0
+p-port-busybox-20261002/control/work/18213/forms.tsv,0,json,malformed_rows,0
+p-port-busybox-20261002/control/work/18213/forms.tsv,0,json,outcomes.length,0
+p-port-busybox-20261002/control/work/18213/forms.tsv,0,json,small_rows.length,0
+p-port-busybox-20261002/control/work/18213/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/18213/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/18213/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/18213/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/18213/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/18213/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/18213/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/13308/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/13308/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/13308/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/13308.o
+p-port-busybox-20261002/control/work/13308/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/13308/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/13308/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/13308/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/13308/abi.bc'.
+p-port-busybox-20261002/control/work/13308/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@inode_init_owner'
+p-port-busybox-20261002/control/work/13308/p_lower.log,1,observation,text,P_X86_LOWER changed=1 unmapped=0
+p-port-busybox-20261002/control/work/13308/p_lower.log,1,field,changed,1
+p-port-busybox-20261002/control/work/13308/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/13308/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/13308/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/13308/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/13308/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/13308/btf-lines.log,1,observation,text,duplicate_line_records_removed=1
+p-port-busybox-20261002/control/work/13308/btf-lines.log,1,field,duplicate_line_records_removed,1
+p-port-busybox-20261002/control/work/14846/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/14846/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/14846/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/14846.o
+p-port-busybox-20261002/control/work/14846/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/14846/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/14846/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/14846/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/14846/abi.bc'.
+p-port-busybox-20261002/control/work/14846/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@tracefs_d_revalidate'
+p-port-busybox-20261002/control/work/14846/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/14846/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/14846/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/14846/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/14846/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/14846/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/14846/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/14846/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
+p-port-busybox-20261002/control/work/14846/btf-lines.log,1,field,duplicate_line_records_removed,0
+p-port-busybox-20261002/control/work/13529/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/13529/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/13529/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/13529.o
+p-port-busybox-20261002/control/work/13529/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/13529/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/13529/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/13529/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/13529/abi.bc'.
+p-port-busybox-20261002/control/work/13529/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@count_mounts'
+p-port-busybox-20261002/control/work/13529/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/13529/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/13529/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/13529/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/13529/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/13529/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/13529/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/13529/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
+p-port-busybox-20261002/control/work/13529/btf-lines.log,1,field,duplicate_line_records_removed,0
+p-port-busybox-20261002/control/work/11294/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/11294/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/11294/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/11294.o
+p-port-busybox-20261002/control/work/11294/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/11294/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/11294/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/11294/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/11294/abi.bc'.
+p-port-busybox-20261002/control/work/11294/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@remap_pfn_range_prepare'
+p-port-busybox-20261002/control/work/11294/p_lower.log,1,observation,text,P_X86_LOWER changed=1 unmapped=0
+p-port-busybox-20261002/control/work/11294/p_lower.log,1,field,changed,1
+p-port-busybox-20261002/control/work/11294/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/11294/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/11294/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/11294/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/11294/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/11294/btf-lines.log,1,observation,text,duplicate_line_records_removed=1
+p-port-busybox-20261002/control/work/11294/btf-lines.log,1,field,duplicate_line_records_removed,1
+p-port-busybox-20261002/control/work/11903/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/11903/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/11903/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/11903.o
+p-port-busybox-20261002/control/work/11903/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/11903/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/11903/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/11903/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/11903/abi.bc'.
+p-port-busybox-20261002/control/work/11903/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@vma_wants_writenotify'
+p-port-busybox-20261002/control/work/11903/p_lower.log,1,observation,text,P_X86_LOWER changed=2 unmapped=0
+p-port-busybox-20261002/control/work/11903/p_lower.log,1,field,changed,2
+p-port-busybox-20261002/control/work/11903/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/11903/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/11903/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/11903/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/11903/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/11903/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
+p-port-busybox-20261002/control/work/11903/btf-lines.log,1,field,duplicate_line_records_removed,0
+p-port-busybox-20261002/control/work/14900/codegen.log,1,observation,text,"error: /workspaces/repository/kernel/fs/xattr.c:446:9: in function __vfs_getxattr i64 (ptr, ptr, ptr, ptr, i64): 0x5d3204549f90: i64,ch = CopyFromReg 0x5d3203f35c10, Register:i64 %2, /workspaces/repository/kernel/fs/xattr.c:446:9 too many arguments"
+p-port-busybox-20261002/control/work/14900/codegen.log,3,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/14900/codegen.log,6,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/14900/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/14900.o
+p-port-busybox-20261002/control/work/14900/codegen.log,6,field,mtriple,bpf
+p-port-busybox-20261002/control/work/14900/codegen.log,6,field,mcpu,v3
+p-port-busybox-20261002/control/work/14900/codegen.log,6,field,filetype,obj
+p-port-busybox-20261002/control/work/14900/codegen.log,7,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/14900/abi.bc'.
+p-port-busybox-20261002/control/work/14900/codegen.log,8,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__vfs_getxattr'
+p-port-busybox-20261002/control/work/14900/forms.tsv,0,json,rows,0
+p-port-busybox-20261002/control/work/14900/forms.tsv,0,json,columns.length,0
+p-port-busybox-20261002/control/work/14900/forms.tsv,0,json,malformed_rows,0
+p-port-busybox-20261002/control/work/14900/forms.tsv,0,json,outcomes.length,0
+p-port-busybox-20261002/control/work/14900/forms.tsv,0,json,small_rows.length,0
+p-port-busybox-20261002/control/work/14900/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/14900/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/14900/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/14900/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/14900/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/14900/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/14900/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/14900/codegen-asm.log,1,observation,text,"error: /workspaces/repository/kernel/fs/xattr.c:446:9: in function __vfs_getxattr i64 (ptr, ptr, ptr, ptr, i64): 0x647b080c1960: i64,ch = CopyFromReg 0x647b07a89950, Register:i64 %2, /workspaces/repository/kernel/fs/xattr.c:446:9 too many arguments"
+p-port-busybox-20261002/control/work/12883/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/12883/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/12883/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/12883.o
+p-port-busybox-20261002/control/work/12883/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/12883/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/12883/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/12883/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/12883/abi.bc'.
+p-port-busybox-20261002/control/work/12883/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@bprm_stack_limits'
+p-port-busybox-20261002/control/work/12883/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/12883/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/12883/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/12883/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/12883/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/12883/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/12883/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/12883/btf-lines.log,1,observation,text,duplicate_line_records_removed=1
+p-port-busybox-20261002/control/work/12883/btf-lines.log,1,field,duplicate_line_records_removed,1
+p-port-busybox-20261002/control/work/11656/codegen-mc.log,1,observation,text,/workspaces/repository/results/p-port-busybox-20261002/control/work/11656/codegen.s:794:2: error: invalid register/token name
+p-port-busybox-20261002/control/work/11656/codegen-mc.log,4,observation,text,/workspaces/repository/results/p-port-busybox-20261002/control/work/11656/codegen.s:1050:2: error: invalid register/token name
+p-port-busybox-20261002/control/work/11656/codegen-mc.log,7,observation,text,/workspaces/repository/results/p-port-busybox-20261002/control/work/11656/codegen.s:1216:2: error: invalid register/token name
+p-port-busybox-20261002/control/work/11656/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/11656/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/11656/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/11656.o
+p-port-busybox-20261002/control/work/11656/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/11656/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/11656/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/11656/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/11656/abi.bc'.
+p-port-busybox-20261002/control/work/11656/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@vma_interval_tree_insert'
+p-port-busybox-20261002/control/work/11656/forms.tsv,0,json,rows,0
+p-port-busybox-20261002/control/work/11656/forms.tsv,0,json,columns.length,0
+p-port-busybox-20261002/control/work/11656/forms.tsv,0,json,malformed_rows,0
+p-port-busybox-20261002/control/work/11656/forms.tsv,0,json,outcomes.length,0
+p-port-busybox-20261002/control/work/11656/forms.tsv,0,json,small_rows.length,0
+p-port-busybox-20261002/control/work/11656/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/11656/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/11656/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/11656/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/11656/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/11656/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/11656/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/11530/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/11530/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/11530/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/11530.o
+p-port-busybox-20261002/control/work/11530/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/11530/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/11530/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/11530/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/11530/abi.bc'.
+p-port-busybox-20261002/control/work/11530/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_next_fit_region'
+p-port-busybox-20261002/control/work/11530/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/11530/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/11530/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/11530/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/11530/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/11530/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/11530/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/11530/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
+p-port-busybox-20261002/control/work/11530/btf-lines.log,1,field,duplicate_line_records_removed,0
+p-port-busybox-20261002/control/work/13390/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/13390/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/13390/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/13390.o
+p-port-busybox-20261002/control/work/13390/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/13390/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/13390/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/13390/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/13390/abi.bc'.
+p-port-busybox-20261002/control/work/13390/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__put_unused_fd'
+p-port-busybox-20261002/control/work/13390/p_lower.log,1,observation,text,P_X86_LOWER changed=3 unmapped=0
+p-port-busybox-20261002/control/work/13390/p_lower.log,1,field,changed,3
+p-port-busybox-20261002/control/work/13390/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/13390/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/13390/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/13390/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/13390/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/13390/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
+p-port-busybox-20261002/control/work/13390/btf-lines.log,1,field,duplicate_line_records_removed,0
+p-port-busybox-20261002/control/work/13390/codegen-asm.log,1,observation,text,canonicalized_mov32=1
+p-port-busybox-20261002/control/work/13390/codegen-asm.log,1,field,canonicalized_mov32,1
+p-port-busybox-20261002/control/work/3931/codegen-mc.log,1,observation,text,/workspaces/repository/results/p-port-busybox-20261002/control/work/3931/codegen.s:223:2: error: invalid register/token name
+p-port-busybox-20261002/control/work/3931/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/3931/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/3931/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/3931.o
+p-port-busybox-20261002/control/work/3931/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/3931/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/3931/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/3931/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/3931/abi.bc'.
+p-port-busybox-20261002/control/work/3931/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__ns_ref_active_put'
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,rows,1
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,columns.length,7
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,columns[0],asm
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,columns[1],LnB1c2hzZWN0aW9uIC5zbXBfbG9ja3MsImEiCi5iYWxpZ24gNAoubG9uZyA2NzFmIC0gLgoucG9wc2VjdGlvbgo2NzE6Cglsb2NrIGRlY2wgJDA=
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,columns[2],PSptLD17QGNjZX0sKm0sfnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,columns[3],aTggKHB0ciwgcHRyKQ==
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,columns[4],__ns_ref_active_put
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,columns[5],1
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,columns[6],call
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,malformed_rows,0
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,outcomes.length,0
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,small_rows.length,1
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,small_rows[0].asm,asm
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,small_rows[0].LnB1c2hzZWN0aW9uIC5zbXBfbG9ja3MsImEiCi5iYWxpZ24gNAoubG9uZyA2NzFmIC0gLgoucG9wc2VjdGlvbgo2NzE6Cglsb2NrIGRlY2wgJDA=,LnB1c2hzZWN0aW9uIC5zbXBfbG9ja3MsImEiCi5iYWxpZ24gNAoubG9uZyA2NzFmIC0gLgoucG9wc2VjdGlvbgo2NzE6Cglsb2NrIGRlY2wgJDA=
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,small_rows[0].PSptLD17QGNjZX0sKm0sfnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,PSptLD17QGNjZX0sKm0sfnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,small_rows[0].aTggKHB0ciwgcHRyKQ==,aTggKHB0ciwgcHRyKQ==
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,small_rows[0].__ns_ref_active_put,__ns_ref_active_put
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,small_rows[0].1,1
+p-port-busybox-20261002/control/work/3931/forms.tsv,0,json,small_rows[0].call,call
+p-port-busybox-20261002/control/work/3931/p_lower.log,1,observation,text,P_X86_LOWER changed=2 unmapped=0
+p-port-busybox-20261002/control/work/3931/p_lower.log,1,field,changed,2
+p-port-busybox-20261002/control/work/3931/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/3931/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/3931/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/3931/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/3931/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/12966/codegen-mc.log,1,observation,text,/workspaces/repository/results/p-port-busybox-20261002/control/work/12966/codegen.s:437:2: error: invalid register/token name
+p-port-busybox-20261002/control/work/12966/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/12966/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/12966/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/12966.o
+p-port-busybox-20261002/control/work/12966/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/12966/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/12966/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/12966/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/12966/abi.bc'.
+p-port-busybox-20261002/control/work/12966/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__lookup_mnt'
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,rows,4
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,columns.length,7
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,columns[0],asm
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,columns[1],
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,columns[2],fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,columns[3],dm9pZCAoKQ==
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,columns[4],__follow_mount_rcu
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,columns[5],1
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,columns[6],call
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,malformed_rows,0
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,outcomes.length,0
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows.length,4
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[0].asm,asm
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[0].,cGF1c2U=
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[0].fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[0].dm9pZCAoKQ==,dm9pZCAoKQ==
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[0].__follow_mount_rcu,__follow_mount_rcu
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[0].1,1
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[0].call,call
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[1].asm,asm
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[1].,
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[1].fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[1].dm9pZCAoKQ==,dm9pZCAoKQ==
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[1].__follow_mount_rcu,__follow_mount_rcu
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[1].1,1
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[1].call,call
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[2].asm,asm
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[2].,
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[2].fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[2].dm9pZCAoKQ==,dm9pZCAoKQ==
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[2].__follow_mount_rcu,__follow_mount_rcu
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[2].1,1
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[2].call,call
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[3].asm,asm
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[3].,
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[3].fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==,fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[3].dm9pZCAoKQ==,dm9pZCAoKQ==
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[3].__follow_mount_rcu,__follow_mount_rcu
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[3].1,1
+p-port-busybox-20261002/control/work/12966/forms.tsv,0,json,small_rows[3].call,call
+p-port-busybox-20261002/control/work/12966/p_lower.log,1,observation,text,P_X86_LOWER changed=5 unmapped=0
+p-port-busybox-20261002/control/work/12966/p_lower.log,1,field,changed,5
+p-port-busybox-20261002/control/work/12966/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/12966/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/12966/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/12966/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/12966/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/11279/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/11279/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/11279/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/11279.o
+p-port-busybox-20261002/control/work/11279/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/11279/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/11279/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/11279/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/11279/abi.bc'.
+p-port-busybox-20261002/control/work/11279/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@shmem_init_inode'
+p-port-busybox-20261002/control/work/11279/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/11279/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/11279/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/11279/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/11279/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/11279/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/11279/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/11279/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
+p-port-busybox-20261002/control/work/11279/btf-lines.log,1,field,duplicate_line_records_removed,0
+p-port-busybox-20261002/control/work/2081/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/2081/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/2081/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/2081.o
+p-port-busybox-20261002/control/work/2081/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/2081/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/2081/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/2081/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/2081/abi.bc'.
+p-port-busybox-20261002/control/work/2081/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@native_send_call_func_single_ipi'
+p-port-busybox-20261002/control/work/2081/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/2081/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/2081/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/2081/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/2081/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/2081/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/2081/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/2081/btf-lines.log,1,observation,text,duplicate_line_records_removed=1
+p-port-busybox-20261002/control/work/2081/btf-lines.log,1,field,duplicate_line_records_removed,1
+p-port-busybox-20261002/control/work/6624/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/6624/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/6624/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/6624.o
+p-port-busybox-20261002/control/work/6624/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/6624/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/6624/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/6624/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/6624/abi.bc'.
+p-port-busybox-20261002/control/work/6624/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@update_vsyscall'
+p-port-busybox-20261002/control/work/6624/p_lower.log,1,observation,text,P_X86_LOWER changed=2 unmapped=1
+p-port-busybox-20261002/control/work/6624/p_lower.log,1,field,changed,2
+p-port-busybox-20261002/control/work/6624/p_lower.log,1,field,unmapped,1
+p-port-busybox-20261002/control/work/6624/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/6624/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/6624/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/6624/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/6624/btf-lines.log,1,observation,text,duplicate_line_records_removed=1
+p-port-busybox-20261002/control/work/6624/btf-lines.log,1,field,duplicate_line_records_removed,1
+p-port-busybox-20261002/control/work/11529/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/11529/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/11529/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/11529.o
+p-port-busybox-20261002/control/work/11529/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/11529/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/11529/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/11529/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/11529/abi.bc'.
+p-port-busybox-20261002/control/work/11529/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_block_refresh_hint'
+p-port-busybox-20261002/control/work/11529/p_lower.log,1,observation,text,P_X86_LOWER changed=4 unmapped=0
+p-port-busybox-20261002/control/work/11529/p_lower.log,1,field,changed,4
+p-port-busybox-20261002/control/work/11529/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/11529/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/11529/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/11529/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=0
+p-port-busybox-20261002/control/work/11529/arena_abi.log,1,field,lowered,0
+p-port-busybox-20261002/control/work/11529/btf-lines.log,1,observation,text,duplicate_line_records_removed=0
+p-port-busybox-20261002/control/work/11529/btf-lines.log,1,field,duplicate_line_records_removed,0
+p-port-busybox-20261002/control/work/11529/codegen-asm.log,1,observation,text,canonicalized_mov32=2
+p-port-busybox-20261002/control/work/11529/codegen-asm.log,1,field,canonicalized_mov32,2
+p-port-busybox-20261002/control/work/4450/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-port-busybox-20261002/control/work/4450/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-port-busybox-20261002/control/work/4450/abi.bc -o /workspaces/repository/results/p-port-busybox-20261002/control/objects/4450.o
+p-port-busybox-20261002/control/work/4450/codegen.log,4,field,mtriple,bpf
+p-port-busybox-20261002/control/work/4450/codegen.log,4,field,mcpu,v3
+p-port-busybox-20261002/control/work/4450/codegen.log,4,field,filetype,obj
+p-port-busybox-20261002/control/work/4450/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-port-busybox-20261002/control/work/4450/abi.bc'.
+p-port-busybox-20261002/control/work/4450/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@vruntime_eligible'
+p-port-busybox-20261002/control/work/4450/p_lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
+p-port-busybox-20261002/control/work/4450/p_lower.log,1,field,changed,0
+p-port-busybox-20261002/control/work/4450/p_lower.log,1,field,unmapped,0
+p-port-busybox-20261002/control/work/4450/p_lower.log,2,observation,text,P_X86_BYVAL changed=0
+p-port-busybox-20261002/control/work/4450/p_lower.log,2,field,changed,0
+p-port-busybox-20261002/control/work/4450/arena_abi.log,1,observation,text,EBPFOS_WIDE_MUL_COMPARE lowered=1
+p-port-busybox-20261002/control/work/4450/arena_abi.log,1,field,lowered,1
+p-port-busybox-20261002/control/work/4450/btf-lines.log,1,observation,text,duplicate_line_records_removed=1
+p-port-busybox-20261002/control/work/4450/btf-lines.log,1,field,duplicate_line_records_removed,1
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,rows,20783
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,columns.length,10
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,columns[0],id
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,columns[1],function
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,columns[2],source
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,columns[3],internal_calls
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,columns[4],internal_callees
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,columns[5],donor_calls
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,columns[6],indirect_calls
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,columns[7],asm_sites
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,columns[8],closure_defs
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,columns[9],unit
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,malformed_rows,0
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,outcomes.length,0
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,numeric.internal_calls.count,20783
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,numeric.internal_calls.min,0.0
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,numeric.internal_calls.max,355.0
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,numeric.internal_calls.sum,60113.0
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,numeric.donor_calls.count,20783
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,numeric.donor_calls.min,0.0
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,numeric.donor_calls.max,27.0
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,numeric.donor_calls.sum,649.0
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,numeric.indirect_calls.count,20783
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,numeric.indirect_calls.min,0.0
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,numeric.indirect_calls.max,85.0
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,numeric.indirect_calls.sum,3426.0
+p-port-busybox-20261002/control/stream/functions.tsv,0,json,small_rows.length,0
+p-port-busybox-20261002/control/coverage.tsv,0,json,rows,1030
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns.length,16
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[0],link_unit
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[1],id
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[2],function
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[3],source
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[4],internal_calls
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[5],internal_callees
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[6],donor_calls
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[7],indirect_calls
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[8],asm_sites
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[9],closure_defs
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[10],bpf_codegen
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[11],guest_load
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[12],verified
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[13],first_failure
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[14],koperation_classes
+p-port-busybox-20261002/control/coverage.tsv,0,json,columns[15],evidence
+p-port-busybox-20261002/control/coverage.tsv,0,json,malformed_rows,0
+p-port-busybox-20261002/control/coverage.tsv,0,json,counts.first_failure.unmapped_x86_operation,898
+p-port-busybox-20261002/control/coverage.tsv,0,json,counts.first_failure.unresolved_external_btf,19
+p-port-busybox-20261002/control/coverage.tsv,0,json,counts.first_failure.verifier_invalid_access,66
+p-port-busybox-20261002/control/coverage.tsv,0,json,counts.first_failure.,15
+p-port-busybox-20261002/control/coverage.tsv,0,json,counts.first_failure.unmapped_inline_asm,20
+p-port-busybox-20261002/control/coverage.tsv,0,json,counts.first_failure.verifier_pointer_type,9
+p-port-busybox-20261002/control/coverage.tsv,0,json,counts.first_failure.bpf_call_abi,2
+p-port-busybox-20261002/control/coverage.tsv,0,json,counts.first_failure.builtin_memcpy,1
+p-port-busybox-20261002/control/coverage.tsv,0,json,outcomes.length,0
+p-port-busybox-20261002/control/coverage.tsv,0,json,numeric.internal_calls.count,1030
+p-port-busybox-20261002/control/coverage.tsv,0,json,numeric.internal_calls.min,0.0
+p-port-busybox-20261002/control/coverage.tsv,0,json,numeric.internal_calls.max,88.0
+p-port-busybox-20261002/control/coverage.tsv,0,json,numeric.internal_calls.sum,4437.0
+p-port-busybox-20261002/control/coverage.tsv,0,json,numeric.donor_calls.count,1030
+p-port-busybox-20261002/control/coverage.tsv,0,json,numeric.donor_calls.min,0.0
+p-port-busybox-20261002/control/coverage.tsv,0,json,numeric.donor_calls.max,2.0
+p-port-busybox-20261002/control/coverage.tsv,0,json,numeric.donor_calls.sum,24.0
+p-port-busybox-20261002/control/coverage.tsv,0,json,numeric.indirect_calls.count,1030
+p-port-busybox-20261002/control/coverage.tsv,0,json,numeric.indirect_calls.min,0.0
+p-port-busybox-20261002/control/coverage.tsv,0,json,numeric.indirect_calls.max,6.0
+p-port-busybox-20261002/control/coverage.tsv,0,json,numeric.indirect_calls.sum,208.0
+p-port-busybox-20261002/control/coverage.tsv,0,json,small_rows.length,0
+p-port-busybox-20261002/control/patterns.tsv,0,json,rows,21
+p-port-busybox-20261002/control/patterns.tsv,0,json,columns.length,2
+p-port-busybox-20261002/control/patterns.tsv,0,json,columns[0],pattern
+p-port-busybox-20261002/control/patterns.tsv,0,json,columns[1],functions
+p-port-busybox-20261002/control/patterns.tsv,0,json,malformed_rows,0
+p-port-busybox-20261002/control/patterns.tsv,0,json,outcomes.length,0
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows.length,21
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[0].pattern,unmapped_x86_operation
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[0].functions,898
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[1].pattern,kop:percpu_access:typed_pointer_proof_needed
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[1].functions,545
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[2].pattern,verifier_invalid_access
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[2].functions,66
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[3].pattern,kop:atomic_or8:descriptor_needed
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[3].functions,32
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[4].pattern,kop:atomic_add32:descriptor_needed
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[4].functions,28
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[5].pattern,unmapped_inline_asm
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[5].functions,20
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[6].pattern,unresolved_external_btf
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[6].functions,19
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[7].pattern,kop:atomic_and8:descriptor_needed
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[7].functions,12
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[8].pattern,verifier_pointer_type
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[8].functions,9
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[9].pattern,kop:atomic_xor8:descriptor_needed
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[9].functions,9
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[10].pattern,kop:memory_barrier:memory_order_proof_needed
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[10].functions,7
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[11].pattern,kop:atomic_cmpxchg64:descriptor_needed
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[11].functions,4
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[12].pattern,bpf_call_abi
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[12].functions,2
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[13].pattern,kop:atomic_dec32:ready
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[13].functions,2
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[14].pattern,kop:atomic_inc32:ready
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[14].functions,2
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[15].pattern,kop:bit64_set_nolock:ready
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[15].functions,2
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[16].pattern,builtin_memcpy
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[16].functions,1
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[17].pattern,kop:atomic_xchg32:descriptor_needed
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[17].functions,1
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[18].pattern,kop:atomic_inc32:descriptor_needed
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[18].functions,1
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[19].pattern,kop:atomic_xadd32:ready
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[19].functions,1
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[20].pattern,kop:pause:ready
+p-port-busybox-20261002/control/patterns.tsv,0,json,small_rows[20].functions,1
+p-port-busybox-20261002/control/p-build.log,1,observation,text,P pass snapshot: /workspaces/repository/results/p-port-busybox-20261002/p.cpp
+p-port-busybox-20261002/control/inventory.log,1,observation,text,parse_seconds=1.091378e+01
+p-port-busybox-20261002/control/inventory.log,1,field,parse_seconds,1.091378e+01
+p-port-busybox-20261002/control/inventory.log,23,observation,text,functions=20783 requested=0
+p-port-busybox-20261002/control/inventory.log,23,field,functions,20783
+p-port-busybox-20261002/control/inventory.log,23,field,requested,0
+p-port-busybox-20261002/control/inputs.json,0,json,revision,01a20ed97cd46f34e7514fc578c90ee0a78b6d2d
+p-port-busybox-20261002/control/inputs.json,0,json,ir,/tmp/p-port-lto-20261002/lto-vmlinux.o.0.4.opt.bc
+p-port-busybox-20261002/control/inputs.json,0,json,image,/tmp/p-trap-kernel-build-20261002/arch/x86/boot/bzImage
+p-port-busybox-20261002/control/inputs.json,0,json,link_unit,vmlinux
+p-port-busybox-20261002/control/inputs.json,0,json,case_timeout,60
+p-port-busybox-20261002/control/inputs.json,0,json,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-port-busybox-20261002/control/inputs.json,0,json,llc,Ubuntu LLVM version 18.1.3
+p-port-busybox-20261002/control/inputs.json,0,json,kop_ids_sha256,671db1277a0c1fa5320d66eeaf22883cc5a5f23b741afe80dc69b9e5413b7efa
+p-port-busybox-20261002/control/inputs.json,0,json,normalize_btf_lines,true
+p-port-busybox-20261002/control/inputs.json,0,json,prune_dead_data,false
+p-port-busybox-20261002/control/inputs.json,0,json,pack_defined_abi,true
+p-port-busybox-20261002/control/inputs.json,0,json,pack_defined_return,true
+p-port-busybox-20261002/control/inputs.json,0,json,lower_wide_mul_compare,true
+p-port-busybox-20261002/control/inputs.json,0,json,machine_imports,false
+p-port-busybox-20261002/inventory.log,1,observation,text,parse_seconds=1.075326e+01
+p-port-busybox-20261002/inventory.log,1,field,parse_seconds,1.075326e+01
+p-port-busybox-20261002/inventory.log,23,observation,text,functions=20783 requested=0
+p-port-busybox-20261002/inventory.log,23,field,functions,20783
+p-port-busybox-20261002/inventory.log,23,field,requested,0
