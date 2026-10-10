@@ -5,7 +5,9 @@ and stack facts. Fixing its GS base while retaining an interrupted user root
 can still reach another physical object; retaining the user stack also lets
 entry state and ordinary compiled locals overwrite user bytes.
 
-## Observed result
+## What happened
+
+On 2026-10-10 [3ce6d537](https://github.com/eunomia-bpf/ebpfos/commit/3ce6d537) published this bounded native entry control. This lesson reviews its evidence; it does not rerun it.
 
 The [partial-entry NMI prototype](../../experiments/proto/nmi-syscall-handoff/README.md)
 executes 64 native CPL-3 SYSCALL/SYSRET round trips plus a terminating reporting
@@ -28,7 +30,7 @@ match the interrupted boundary after all 256 returns; IF/DF remain clear.
 The 32 positive user loops also check the complete 512-byte canary after
 returning to CPL 3. Original frame state and actual root/stack are recorded.
 
-## Mechanism
+## Root cause
 
 Saved privilege is already CPL 0 at all boundaries, including those whose
 RSP still names user storage. With IST disabled the hardware frame and
@@ -63,5 +65,18 @@ before the previous handler returns.
 
 Raw: `results/px3-nmi-syscall-handoff-20261010-01/`, analyzed by the prototype
 README with its neighboring [522-record CSV](../../experiments/proto/nmi-syscall-handoff/measurements.csv).
-See [SYSCALL machine state](syscall-entry-mixed-machine-state.md) and
-[interrupted GS ownership](nmi-interrupted-gs-owner.md).
+## Options and trade-offs
+
+GS-only normalization is small and leaves the observed root/stack errors. Switching a stack immediately before C++ avoids later locals on the old stack but cannot undo the hardware frame and register saves already written there. Hardware IST selection establishes a configured entry stack earlier; selecting kernel CR3 also supplies the intended GS translation. Both need reachable entry code/tables and exact restoration of the interrupted state, with assembly/compiler effort and machine-operation cost. The combined positive mode tests those two changes together; it does not select every possible ordering or measure latency. Trusting CPL 0 to supply all ownership facts changes Linux entry behavior. The faithful option fits [Design P4/P7/P8](../design.md) and unchanged stock semantics, but this native control admits no compiled handler.
+
+## Decision and rule location
+
+[Design Execution and Bootstrap](../design.md) own typed hardware entry and faithful machine state; [AGENTS.md](../../AGENTS.md) owns actual execution evidence. The prototype owns its explicit known-base/root/IST fixture. No new product rule, native coexistence mechanism or gate is added; compiled entry, private BPF stack and recursive-NMI handling remain open.
+
+## Notice it early
+
+Record actual GS, translation root and stack separately at each handoff boundary. Inspect where the hardware frame and register saves land before a C++ call, then compare exact user bytes before/after entry. Test restoration as well as the handler's own read, and retain shared-mapping and RWX limitations.
+
+## Related lessons
+
+[SYSCALL machine state](syscall-entry-mixed-machine-state.md), [interrupted GS ownership](nmi-interrupted-gs-owner.md), [typed execution context](execution-context.md).

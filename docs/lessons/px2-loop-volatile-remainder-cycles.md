@@ -39,7 +39,7 @@ slower (middle half 1.919–4.207; 82/101 pairs slower). Native's corresponding
 middle half spans zero. That result prevents treating fewer source calls
 as a complete timing model.
 
-## Root cause and trade-offs
+## Root cause
 
 Disassembly shows retained volatile stores, one map-address load per shared
 body, and ordinary JIT calls/returns. Sharing more updates amortizes those
@@ -49,11 +49,15 @@ branch tree and calls/returns. The precise cause of the whole-group penalty
 was not isolated; code/data addresses, register allocation, entry/counter
 glue, host scheduling and frequency remain confounders.
 
+## Options and trade-offs
+
 Inlining avoids helper ABI work; sharing more bodies trades text for fewer
 calls. Which wins depends on the input distribution and actual generated
 code. This control does not establish a compiler policy, WK admission gain,
 universal call price or whole-kernel speed. Aggregate matching values do
 not prove individual store events, faults or concurrent observers.
+
+Preserving each source volatile update keeps the tested final-value contract but does not prove every intermediate observation. Dropping updates for arithmetic folding would change that contract. All three forms still need unchanged stock admission; division of source work into helpers affects proof work and machine frames independently. The options fit [Design P2–P4/P6](../design.md), with no measured compiler-policy or whole-image benefit.
 
 ## Decision and rule location
 
