@@ -6,6 +6,8 @@ LLVM opaque pointers can hide a caller/callee disagreement about the layout of t
 
 The 2026-10-05 [LK STATUS archive](../history/toolchain-before-end-state/lk-native-routes/STATUS.md), stale source-pointee layout section, records the old linker accepting a caller storing `{100, 7}` and a callee reading the reversed layout: linked host result 100 versus source result 7. Same-size recursive records and array dimensions reproduced the defect. The repaired comparison refused stale layouts while matching layouts/aliases passed twenty-four host cases. This is observed host miscompilation, not KVM execution.
 
+The same type-identity mistake appeared in the 2026-10-05 [source-record analysis](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/BTF-SOURCE-RECORDS.md): matching names and storage sizes assigned native descriptions to different same-size fields and rejected valid duplicates. The first record-only repair still let typedefs bypass comparison. Eight final structural controls required a unique full graph for records and aliases. Descriptions changed in 23 modules and declined overall; all loaded sections and terminal decisions remained the same across 100 objects, zero admissions. Raw: `results/v-btf-source-records-20261005.tar.gz`. This is a repair of descriptive analysis, not new pointer authority. Early controls must include both direct and typedef-wrapped same-size reordered layouts.
+
 ## Root cause
 
 Opaque LLVM pointer types omitted source pointee structure from ordinary ABI checks. The source report identifies the missing layout comparison.

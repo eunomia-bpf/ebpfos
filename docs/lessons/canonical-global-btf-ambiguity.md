@@ -8,6 +8,8 @@ The 2026-10-10 [671dc7e3 combined control](https://github.com/eunomia-bpf/ebpfos
 
 Evidence: [typed-memory report](../../tests/typed-kernel-memory/README.md), [combined verdicts](../idioms/kernel-writes.md), and `results/u-current-task-control-20261010.tar.gz`. The native oracle uses original IR on a private source-layout task populated from `getpriority`; eBPF reads its live caller. This is bounded valid-priority evidence, with zero WK gain and no product binding adopted.
 
+The earlier 2026-10-05 [native-alias trial](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/BTF-NATIVE-ALIASES.md) found twenty duplicate complete native record names with equivalent inspected graphs. Relaxing the compiler's uniqueness guard changed 25 BTF sections and no executable section in 73 objects. Stock KVM still admitted nine; all twenty changed failures became ambiguous reference types, including STRUCT inode. The candidate was reverted. Raw: `results/v-btf-linkage-20261005.tar.xz`. This demonstrates that graph equality in the compiler does not resolve the checker's name-based candidate set; the record does not explain why the native producer retained duplicates. The old native-boundary route is retired, while the present canonical boundary above remains open.
+
 ## Root cause
 
 The recorded global failure concerns BTF argument reference resolution, which the inlined body does not exercise at that boundary. The report does not establish a complete cause or repair of the ambiguity; attributing it to a particular duplicate type would be inference beyond this evidence.
