@@ -29,4 +29,4 @@ Inspection streamed 22 regular members; 17 selected text observations. Images, I
 
 ## Retention
 
-Raw retained while the active P report publisher still cites it: [publish-configured-image.py](../../../experiments/p-asm-files/publish-configured-image.py). The publisher references have not yet been migrated to the committed data record.
+Raw removed after this analysis and its CSV were pushed (commit `2d208465`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

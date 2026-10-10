@@ -31,4 +31,4 @@ Inspection streamed 25 regular members; 19 selected text observations. Images, I
 
 ## Retention
 
-Raw retained for saved wait-effect reporting inputs named by [wait_effects.py](../../../experiments/m2-busybox-set/wait_effects.py).
+Raw removed after this analysis and its CSV were pushed (commit `2d208465`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
