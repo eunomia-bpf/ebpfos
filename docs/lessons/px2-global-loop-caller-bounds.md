@@ -1,9 +1,18 @@
 # Caller bounds did not constrain an independently verified global loop
 
+Separating a callee for independent stock verification can discard a loop
+bound established by its caller. Equal emitted loop instructions therefore
+need not have equal admission results across static and global linkage.
+
+## What happened
+
 The [global loop-bounds prototype](../../experiments/proto/global-loop-bounds/README.md)
 passed either a masked count (0–63) or constant 63 to an eight-slot unsigned
 recurrence loop. In canonical stock KVM on 2026-10-10, both global versions
 reached 1,000,001 processed instructions and 10,003 total/peak states.
+[54832f2f](https://github.com/eunomia-bpf/ebpfos/commit/54832f2f)
+records LLVM 18.1.3/O2/BPF v3 and stock Linux 7.1.8 #10 (`2d3e88d9f`),
+one-vCPU KVM with ordinary program BTF and a raw `sys_enter` entry.
 
 The static masked-count version had identical emitted loop bytes but loaded
 with 336 processed instructions and eight total/peak states. The static
@@ -13,22 +22,57 @@ Two global source controls, with their own explicit guard or mask, loaded
 with 332 processed instructions each and named global success. All four
 accepted entries matched 2,048 native oracle cases each; rejects never ran.
 
-Ordinary scalar global prototypes did not transport the caller's range into
-independent verification. Static caller context and independent global
-contracts are different proof boundaries, even for equal loop bytes. Splitting code into separately verified pieces can
-therefore lose a bound established before the call boundary. This
-experiment does not test a new scalar-range contract. The explicit source
-guard/mask changes behavior for out-of-range callee inputs; imposing either
-on arbitrary kernel code would violate source equality. Bounds must follow
-source semantics rather than a convenient fixture limit.
-
 Initial level-one logs filled 32 MiB buffers and returned ENOSPC while
 retaining the instruction-budget failure. Statistics-only logging of just
 the two rejected objects returned E2BIG with the same proof counts. Both
-rounds are retained; see the existing [log-capacity lesson](px2-verifier-log-capacity.md).
-This changed diagnostics only, not verifier rules or limits.
+rounds are retained under `results/proto-global-loop-bounds-20261010/`,
+compressed; see the existing [log-capacity lesson](px2-verifier-log-capacity.md).
+This changed diagnostics only, not verifier rules or limits. The
+[history report](../history/2026-10-10-proto-global-loop-bounds-rounds.md)
+retains the recipe and scope.
+
+## Root cause
+
+Ordinary scalar global prototypes did not transport the caller's range into
+independent verification. Static caller context and independent global
+contracts are different proof boundaries, even for equal loop bytes.
+The masked pair isolates this more closely than the constant pair, whose
+LLVM specialization also changed the code. This experiment does not test
+a new scalar-range contract.
+
+## Options and trade-offs
+
+Retaining static linkage carries caller facts into verification and admitted
+this loop without changing source behavior; repeated caller analysis can
+cost proof work, as the [repeated-call control](px2-repeated-loop-proof-work.md)
+measures. Independently verified globals can share proof work but need an
+adequate contract or a bound in their own source. Recovering such a contract
+would require compiler work and a sound argument using what stock BTF and
+verification actually express; it remains unimplemented here. The explicit
+source guard/mask admitted these controls but changes behavior for
+out-of-range callee inputs. Imposing either on arbitrary Linux would break
+[Design P4](../design.md). Equal code size does not isolate runtime speed;
+the experiment measures proof work and correctness only.
+
+## Decision and rule location
 
 No product rule or Linux function admission is claimed. Function/global
-verification boundaries remain in [design.md](../design.md); stock budgets
-and semantic equality in [AGENTS.md](../../AGENTS.md). Raw:
-`results/proto-global-loop-bounds-20261010/`, compressed.
+verification boundaries remain in [Design Compilation and Components](../design.md);
+stock budgets and semantic equality remain in [AGENTS.md](../../AGENTS.md).
+Use static caller context where independent verification lacks the source
+facts; this diagnostic does not authorize a synthetic bound or verifier change.
+
+## Notice it early
+
+Inspect the optimized callee's own inputs and linkage before assuming a
+caller mask reaches its proof. Compare exact callee bytes, BTF/call metadata,
+named successes and processed work; retain rejected logs without executing
+rejected objects. Check specialization before treating a constant-input
+pair as a comparison of verification boundaries alone.
+
+## Related lessons
+
+[Repeated-loop proof work](px2-repeated-loop-proof-work.md),
+[global success attribution](global-verification-attribution.md),
+[log capacity](px2-verifier-log-capacity.md),
+[typed-memory contracts](typed-memory-model.md).

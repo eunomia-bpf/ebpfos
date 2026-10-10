@@ -1,5 +1,11 @@
 # One emitted static callee still incurred proof work at each call site
 
+Sharing one emitted loop body does not necessarily share its verification.
+Caller-context checking can repeat expensive loop analysis even when static
+and independently verified global programs have equal code sizes.
+
+## What happened
+
 The [repeated-loop prototype](../../experiments/proto/repeated-loop-calls/README.md)
 compiled static/global pairs with 1, 2, 8, 32 and 128 call sites to the same
 nine-slot unsigned recurrence loop. Its count mask is part of the toy source
@@ -7,7 +13,11 @@ operation. All ten callee bodies were byte-identical, with one emitted copy
 per object; caller instruction bytes matched within each linkage pair
 before ELF relocations. Linkage and call metadata differed.
 
-On 2026-10-10, canonical stock KVM admitted all ten objects. Static proof
+On 2026-10-10,
+[9af44287](https://github.com/eunomia-bpf/ebpfos/commit/9af44287)
+recorded LLVM 18.1.3/O2/BPF v3, stock Linux 7.1.8 #10 (`2d3e88d9f`),
+one-vCPU KVM, ordinary program BTF and unchanged verifier limits.
+Canonical stock KVM admitted all ten objects. Static proof
 work was 338 / 676 / 2,684 / 10,708 / 42,804 processed instructions, versus
 330 / 337 / 373 / 517 / 1,093 for independently verified globals. Every
 global retained named `recurrence` success. At 128 sites, static total/peak
@@ -15,6 +25,13 @@ states were 854/854 versus 70/70 for global linkage. Emitted/translated
 counts and JIT lengths matched within each pair. All 20,480 executed results
 matched the native oracle; this is a verifier-work experiment, not a cycle
 benchmark.
+
+Raw `results/proto-repeated-loop-calls-20261010/` (~2.9 MiB compressed)
+retains executed sources, optimized IR, symbols, caller byte comparisons,
+KVM serial, verifier logs and every native comparison. All level-one logs
+were complete and under 200 bytes; the 8-MiB capacity did not limit this control.
+
+## Root cause
 
 Sharing a machine-code body does not guarantee that the verifier can share
 its proof across static call sites. In the measured counts from 2 through
@@ -24,14 +41,40 @@ loop analysis while callers still contained and executed every call. This
 is an observed slope for one source shape, not a bound on arbitrary kernel
 functions or a prediction of the first limit a larger example would hit.
 
+## Options and trade-offs
+
 The [caller-bound lesson](px2-global-loop-caller-bounds.md) supplies the other
 half of this trade-off: a global loses ordinary scalar bounds established
 only by its caller. Its independent body must have sufficient information
-for verification. This fixture supplies that information through its own
-source semantics; inserting its mask into Linux would change behavior.
-Neither experiment supplies a product lowering or WK admission credit.
+for verification. Static linkage preserves caller information but repeated
+analysis costs load-time proof work; a global's independent proof reduced
+that work here without reducing executed calls or JIT sizes. This fixture
+supplies its bound through source semantics; inserting its mask into Linux
+would change behavior. Recovering sound independent contracts takes compiler
+effort and must use stock-supported facts under [Design P3/P4/P9](../design.md).
+Neither byte sharing nor this proof-work reduction establishes a runtime
+performance gain. Raising budgets would leave the repeated analysis in place
+and violates the existing repository rule.
+
+## Decision and rule location
 
 The existing source-equality and honest-evidence requirements are in
 [AGENTS.md](../../AGENTS.md); the compilation architecture is in
-[design.md](../design.md). No verifier rule or budget changed. Raw:
-`results/proto-repeated-loop-calls-20261010/`, compressed.
+[design.md](../design.md). Neither experiment supplies a product lowering
+or WK admission credit. Linkage is a proof-boundary choice whose caller facts
+and independent callee obligations both matter; no verifier rule changed.
+
+## Notice it early
+
+Count actual call sites and inspect emitted body multiplicity separately
+from processed instructions/states. Keep source, caller bytes and callee
+bytes equal where possible, and record linkage/relocation differences.
+Measure several finite counts before claiming work is shared; report work
+counts separately from wall time, JIT bytes and execution cycles.
+
+## Related lessons
+
+[Caller bounds across globals](px2-global-loop-caller-bounds.md),
+[global verification attribution](global-verification-attribution.md),
+[proof-driver work before the root](verifier-driver-budget-before-root.md),
+[small-loop proof cost](px2-loop-proof-work.md).

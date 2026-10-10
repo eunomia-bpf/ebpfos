@@ -38,6 +38,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [NULL contracts across argument packing](lessons/nullable-contract-argument-packing.md) — Map source parameters through aggregate and hidden-result lowering.
 - [Bound public aggregate calls still needed ABI lowering](lessons/public-aggregate-call-binding.md) — Public visibility had excluded fixed definitions from faithful result inlining while their standalone export ABI remained unsupported.
 - [Unlifted x86 constraints reached LLVM BPF](lessons/assembly-backend-residue.md) — Register and condition-code errors were lifting failures, not verifier rejections.
+- [Forceattrs retained a native entry string attribute](lessons/native-string-attribute-removal.md) — Direct codegen still carried FEntry instrumentation; the normal C++ diagnostic prefix removed it.
 - [Native entry instrumentation survived BPF retargeting](lessons/native-instrumentation-on-bpf-target.md) — A native fentry backend attribute caused MCInst 26 without source assembly.
 - [Separate architecture source layouts](lessons/arch-port-source-layout.md) — Avoid changing the configured Linux type/effect environment to bypass assembly.
 - [LLVM 18 BPF did not emit a plain fence](lessons/llvm-fence.md) — A memory-ordering operation cannot be discarded to get code generation.
@@ -254,10 +255,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 - [A futex registration carries its own wake mask](lessons/px1-futex-wake-bitset-state.md).
 
-- [One emitted static callee still incurred proof work at each call site](lessons/px2-repeated-loop-proof-work.md).
-
 ## Measurement
 
+- [One emitted static callee still incurred proof work at each call site](lessons/px2-repeated-loop-proof-work.md) — Equal static and global code sizes concealed sharply different repeated loop-analysis work.
 - [A passing matrix could omit planned cases](lessons/passing-matrix-with-missing-cases.md) — A runner can report that all emitted cases passed while never emitting important cases from the intended workload.
 - [Aggregate operation latency included sample output](lessons/sample-output-inside-operation-timer.md) — A timer around an instrumented loop includes formatting and writing observations.
 - [A benchmark oracle contained an unnamed test placeholder](lessons/placeholder-test-name-oracle.md) — An expected-test list containing a placeholder cannot reliably name the behavior it intends to check.
@@ -471,6 +471,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Program descriptor publication added a filesystem boot dependency](lessons/bootstrap-file-descriptor-publication.md) — The public loader wrapper reached anonymous-inode publication before that service had initialized.
 - [The diagnostic’s native triple disabled a BPF-specific pass](lessons/target-triple-before-specific-pass.md) — Matching pass names did not mean the source unit took the intended lowering path.
 - [A scalar diagnostic excluded original narrow arguments](lessons/narrow-scalar-differential-driver.md) — Its width filter blocked execution; the repaired diagnostic also exposed a target already admitted by an earlier rule.
+- [The differential runner expects compressed derived units](lessons/derived-unit-compression-format.md) — Raw bitcode failed before KVM; gzip was an input-format requirement.
 - [A padding control used a layout the pass had already replaced](lessons/padding-control-target-layout.md) — BPF DataLayout conversion invalidated a custom i16-padding fixture before instruction lifting.
 
 
