@@ -7,7 +7,7 @@ PC-relative call operand produces false call targets.
 
 ## What happened
 
-The 2026-10-10
+The 2026-10-10 [df0a7bcb publication](https://github.com/eunomia-bpf/ebpfos/commit/df0a7bcb)
 [volatile-step outlining prototype](../../experiments/proto/loop-volatile-outlining/README.md)
 loaded all eight programs in unchanged stock Linux 7.1.8 #10 KVM and saved
 65,536 matching native comparisons. Its initial audit then failed while
@@ -43,6 +43,8 @@ input. Rewriting input or weakening admission to satisfy a mistaken reader
 would be invalid. These are different representations, not interchangeable
 proofs; the result is specific to the observed stock implementation.
 
+Metadata-based decoding costs reader maintenance and no product instructions. Linux source semantics, actual stock acceptance and runtime speed remain those of the unchanged loaded programs; this audit correction measures none of them anew. Preserving submitted and translated representations separately fits [Design P3/P4 and Measurement](../design.md).
+
 ## Decision and rule location
 
 Only the prototype reader changed. [AGENTS.md](../../AGENTS.md) owns honest
@@ -62,3 +64,5 @@ same evidence when execution itself succeeded.
 [Map loads in public dumps](px2-map-load-dump.md),
 [loaded subprogram partition](loaded-subprogram-partition.md),
 [named global attribution](global-verification-attribution.md).
+
+The [shared-group control](px2-loop-volatile-group-outlining.md) uses the corrected representation and checks every reported call against loaded metadata. Its published code/proof counts remain separate from a runtime-speed measurement.
