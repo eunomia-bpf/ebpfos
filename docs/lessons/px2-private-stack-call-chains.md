@@ -8,6 +8,16 @@ On 2026-10-10 [145c193a](https://github.com/eunomia-bpf/ebpfos/commit/145c193a) 
 
 The program-array map was empty, but verification still accounted for the possible call. No fixture was attached or executed. This lane did not repeat the loads.
 
+The later [live-value prototype](../../experiments/proto/call-live-values/README.md)
+executed spill-heavy callers and exported their exact stock JIT text. Its
+16/48-byte BPF frames used task-stack storage; the 120-byte frame selected
+private storage through a per-CPU `%r9` pointer. The JIT added
+`push %r9; call; pop %r9` around each direct call to preserve that pointer.
+Thus private-stack eligibility also changes machine code and call costs,
+including stack traffic not present in LLVM's BPF frame metadata. Raw:
+`results/proto-call-live-values-shared-20261010/`. This measures the complete
+fixture, not the isolated price of switching stack modes.
+
 ## Root cause
 
 Adaptive private stacks retained the per-frame 512-byte limit for eligible programs; tail-call presence disabled that mode and exposed the combined-stack constraint. The report identifies stock `bpf_enable_priv_stack` and `check_max_stack_depth_subprog` as the relevant paths.
