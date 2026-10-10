@@ -7667,3 +7667,5 @@ p-byte-flags-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/rec
 p-byte-flags-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[645].function,__x64_sys_uname
 p-byte-flags-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[645].lowering_status,not_lowered
 p-byte-flags-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[646].function,__x64_sys_olduname
+p-byte-flags-20261009.tar.gz,0,retention,freed_allocated_bytes,1646592
+p-byte-flags-20261009.tar.gz,0,retention,deleted_after_pushed_commit,d2a6de30c2868565fdc22162467f0a4b174de338

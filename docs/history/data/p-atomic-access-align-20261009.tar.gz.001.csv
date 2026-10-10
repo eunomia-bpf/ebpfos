@@ -8103,3 +8103,5 @@ p-atomic-access-align-20261009/compiler-source/whole_kernel/koperation-inputs-fi
 p-atomic-access-align-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[957].function,find_lowest_rq
 p-atomic-access-align-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[957].lowering_status,not_lowered
 p-atomic-access-align-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[958].function,find_lowest_rq
+p-atomic-access-align-20261009.tar.gz,0,retention,freed_allocated_bytes,1794048
+p-atomic-access-align-20261009.tar.gz,0,retention,deleted_after_pushed_commit,d2a6de30c2868565fdc22162467f0a4b174de338

@@ -7006,3 +7006,5 @@ p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/re
 p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2151].function,htab_lru_map_update_elem
 p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2151].lowering_status,not_lowered
 p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2152].function,htab_lru_map_update_elem
+p-atomic-regions-20261009.tar.gz,0,retention,freed_allocated_bytes,2404352
+p-atomic-regions-20261009.tar.gz,0,retention,deleted_after_pushed_commit,d2a6de30c2868565fdc22162467f0a4b174de338
