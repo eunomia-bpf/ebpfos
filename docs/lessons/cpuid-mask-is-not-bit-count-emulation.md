@@ -5,7 +5,10 @@ CPUID and Linux feature bits without changing TZCNT/LZCNT result or flag
 semantics. A guest configured to advertise an older feature set therefore
 did not test the old hardware interpretation of these instruction bytes.
 
-## Observation
+## What happened
+
+[091c2a96](https://github.com/eunomia-bpf/ebpfos/commit/091c2a96facb58ed24dbcb9df314915421237764)
+published these controls on 2026-10-10.
 
 The [prototype analysis](../../experiments/proto/bit-count-cpuid-mask/README.md)
 and [adjacent CSV](../../experiments/proto/bit-count-cpuid-mask/measurements.csv)
@@ -33,7 +36,7 @@ Both archives pass full checksums; all 1,540 semantic records match the
 1,544-row CSV, which also preserves CPU and exit records. Neither boot
 has a build warning, guest warning, watchdog notice or extraction failure.
 
-## Why this is a trap
+## Root cause
 
 The [Intel TZCNT reference](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2b-manual.pdf#page=683)
 describes interpretation as BSF on processors lacking TZCNT support;
@@ -45,7 +48,20 @@ an incorrect compiler lowering, particularly on zero or flag-sensitive paths.
 The observation does not establish how other instructions or other KVM
 hosts respond to feature masks, and no genuinely older processor ran here.
 
-## Compiler consequence
+## Options and trade-offs
+
+Feature masking is inexpensive and can test configured software selection,
+but these fixed encodings still use the observed host instruction semantics.
+Matching older hardware would test the fallback directly at greater setup
+cost; it was not run. A software instruction model would add a separate
+semantic implementation and would not supply the native Linux oracle or
+stock admission. Portable arithmetic lowering needs its own defined-source
+and backend argument; replacing undefined scan outputs with observed retained
+values could invent verifier bounds. No replacement or speedup was measured.
+[Measured choices and limits](../../experiments/proto/bit-count-cpuid-mask/README.md),
+[Design Compilation](../design.md).
+
+## Decision and rule location
 
 Separate configured feature selection from instruction execution semantics
 when interpreting results. Inspect emitted encodings and compare defining
@@ -57,3 +73,15 @@ Observed legacy zero destinations do not justify a verifier range.
 [Design compilation and KOperations](../design.md) owns configured instruction
 semantics; this lesson records a testing limitation, not a new product rule.
 No verifier, JIT, compiler or kernel source change was made by this prototype.
+
+## Notice it early
+
+Check CPUID and Linux bits on the executing CPU, retain actual encodings,
+and choose values/flags that distinguish count from scan. The [CSV](../../experiments/proto/bit-count-cpuid-mask/measurements.csv)
+keeps 96 ambiguous cases per boot separate from 288 distinguishing ones.
+
+## Related lessons
+
+[Bit-count backend reformation](bit-count-backend-reformation.md),
+[count range reformation](population-count-range-reformation.md),
+[complete register coverage](fixed-register-operand-coverage.md).

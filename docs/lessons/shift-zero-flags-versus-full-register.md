@@ -4,7 +4,10 @@ Treating an effective-zero 32-bit shift as a complete no-op would lose its
 observed upper-register clearing. Recomputing flags from its unchanged low
 value would also lose the source's preserved arithmetic flags.
 
-## Evidence
+## What happened
+
+[494897d3](https://github.com/eunomia-bpf/ebpfos/commit/494897d320db9ff29c5893064af075e6500748b4)
+published these controls on 2026-10-10.
 
 The [prototype analysis](../../experiments/proto/shift-masked-zero/README.md)
 and [adjacent CSV](../../experiments/proto/shift-masked-zero/measurements.csv)
@@ -36,7 +39,26 @@ the 1,732-row CSV; independent analysis iterates bit shifts to reproduce
 results and defined flags. No build warning, guest warning, watchdog notice
 or extraction error occurred.
 
-## Compiler consequence and limits
+## Root cause
+
+The effective count governs low-value movement, while the executed operand
+width still determines complete-register writeback. Zero-count flags retain
+their incoming state instead of being recomputed from that low value.
+Inference: folding solely by movement count would erase the measured upper
+write; no compiler wrong-code incident was run here. [Native controls](../../experiments/proto/shift-masked-zero/README.md).
+
+## Options and trade-offs
+
+Skipping every zero-count operation is simple but loses the observed 32-bit
+writeback. Recomputing flags is equally insufficient when seeded flags disagree
+with the unchanged value. Explicit masked count, width and retained flags cost
+compiler state handling and potentially emitted operations; their performance
+was not measured. Native instruction operations must retain the same defined
+effects if used under [Design KOperations](../design.md); arithmetic lifting
+needs equivalent controls and stock verification, neither supplied by this
+native-only run. [Measured scope](../../experiments/proto/shift-masked-zero/README.md).
+
+## Decision and rule location
 
 Count masking does not settle destination width or flag semantics. Preserve
 all three when lifting the actual source instruction. The
@@ -52,3 +74,14 @@ lesson adds evidence, not a new rule or a product workaround. The
 [fixed-register coverage lesson](fixed-register-operand-coverage.md) records
 the separate historical gap in testing actual CL forms; executing native
 forms here does not close that compiler gap.
+
+## Notice it early
+
+Seed nonzero upper bits and flags inconsistent with the low value; test raw
+0/32/64 aliases and capture the whole register. Exclude undefined flags from
+required results while retaining their observations. [CSV](../../experiments/proto/shift-masked-zero/measurements.csv).
+
+## Related lessons
+
+[Carry-ring counts](carry-rotate-mask-versus-ring-steps.md), [ordinary full
+turns](full-turn-rotate-is-not-flag-noop.md), [fixed-register forms](fixed-register-operand-coverage.md).
