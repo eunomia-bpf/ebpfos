@@ -12,6 +12,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Moving the verifier frontier did not compile Linux](lessons/successor-verifier-frontier.md) — The execve successor accumulated bytecode repairs and verifier changes without passing BusyBox.
 - [Product generators reappeared after removal](lessons/product-generators.md) — Python and regex code generation needed replacement by LLVM and BTF compiler passes.
 - [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior.
+- [Empty assembly was counted as an unmapped machine instruction](lessons/empty-asm-preflight.md) — Correcting 49 excluded closures repaired the original global census.
 - [Whole closures hid local compiler progress](lessons/per-function-compilation.md) — Per-function units expose failures while complete callee closure remains a separate requirement.
 - [Separate census and execution pipelines produced incomparable counts](lessons/two-pipelines.md) — One compiler path needed to carry the same source object through measurement.
 - [Per-message fixes did not generalize Linux idioms](lessons/idiom-census-before-patches.md) — Generic designs must distinguish candidate patterns from actual failure causes.
@@ -34,6 +35,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Optimization reconstructed an unsupported dynamic copy intrinsic](lessons/memory-loop-idiom-reformation.md) — O2 recreated memcpy or overlapping memmove after the first expansion.
 - [A helper scratch slot became a dynamic BPF stack allocation](lessons/static-helper-scratch-allocation.md) — DIV remainder storage at conditional callsites failed backend emission.
 - [Equivalent loop counts lost verifier index bounds](lessons/loop-scalar-range.md) — Pointer-loop normalization could break a scalar countdown that already carried useful bounds.
+- [A valid FIFO occupancy check did not establish the copy index bound](lessons/kfifo-variable-copy-bounds.md) — Specialized local copies passed while persistent variable-length copies still rejected.
 - [Re-entering a loop could reload a value the source captured once](lessons/checkpoint-scalar-snapshots.md) — Mutable pre-loop loads and calls needed retained scalar snapshots.
 - [An iterator exhaustion edge left loop exit PHIs incomplete](lessons/checkpoint-exit-phi.md) — Added cleanup predecessors needed the source's last-iteration values.
 - [Bounded lowering truncated valid Linux I/O](lessons/loop-caps-short-io.md) — Source quantum limits needed faithful continuation rather than shorter results.
@@ -165,9 +167,11 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Synthetic probes were counted as source admission](lessons/source-less-admissions.md) — Specialized or empty entries did not establish the original function body.
 - [The verifier checked a different program from the one executed](lessons/verified-executed-program-divergence.md) — Substituted pointer values and missing calls invalidated the successor’s claimed verifier progress.
 - [Different cohorts and recipes were compared as one compiler delta](lessons/measurement-identity-drift.md) — Changing inputs, source selection or execution windows invalidated causal gains.
+- [Two assembly scanners classified the same instruction differently](lessons/assembly-census-class-parity.md) — Correct totals concealed inconsistent subtotals and stale prose.
 - [Interrupted or interleaved serial output changed verdict accounting](lessons/guest-output-attribution.md) — Missing records and printk fragments were not compiler rejections.
 - [Stale BTF IDs could bind the wrong KOperation](lessons/descriptor-id-drift.md) — Raw load success with an old numeric descriptor was not semantic admission.
 - [An adapter or fixture failure was not an application result](lessons/workload-oracle-boundaries.md) — Earlier workload repairs showed why complete semantic observations matter.
+- [Background packets contaminated a deterministic network oracle](lessons/network-background-counters.md) — Device counters included ARP and IPv6 frames outside the submitted trace.
 - [Call-shape and noisy timings did not establish product speed](lessons/performance-attribution.md) — Clock selection, baseline compilation and workload windows affected comparisons.
 - [Experiment caches had to retain the actual stock evidence](lessons/offline-cache-validity.md) — Unchanged source labels were insufficient for safe verdict reuse.
 - [Direct binding and retirement are different performance questions](lessons/px1-direct-binding-retirement-cost.md) — cheap ordinary direct dispatch and expensive patch/drain work are separate performance properties.
