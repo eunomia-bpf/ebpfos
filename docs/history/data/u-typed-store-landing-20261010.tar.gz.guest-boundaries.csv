@@ -1,0 +1,25 @@
+phase,guest,record
+before,candidate,c[?7l[2JLinux (none) 7.1.8+ #2 SMP PREEMPT Sat Oct 10 18:06:21 UTC 2026 x86_64 GNU/Linux
+before,candidate,CONTROL_COMPLETE
+before,native,c[?7l[2JLinux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+before,native,NATIVE_RC=0
+before,native,NATIVE_LISTS_RC=0
+before,native,CONTROL_COMPLETE
+after,candidate,c[?7l[2JLinux (none) 7.1.8+ #3 SMP PREEMPT Sat Oct 10 18:47:06 UTC 2026 x86_64 GNU/Linux
+after,candidate,CONTROL_COMPLETE
+after,native,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+after,native,NATIVE_RC=0
+after,native,NATIVE_LISTS_RC=0
+after,native,CONTROL_COMPLETE
+retained-scope,candidate,c[?7l[2JLinux (none) 7.1.8+ #3 SMP PREEMPT Sat Oct 10 18:47:06 UTC 2026 x86_64 GNU/Linux
+retained-scope,candidate,CONTROL_COMPLETE
+retained-scope,native,c[?7l[2JLinux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+retained-scope,native,NATIVE_RC=0
+retained-scope,native,NATIVE_LISTS_RC=0
+retained-scope,native,CONTROL_COMPLETE
+final,candidate,c[?7l[2JLinux (none) 7.1.8+ #4 SMP PREEMPT Sat Oct 10 19:03:03 UTC 2026 x86_64 GNU/Linux
+final,candidate,CONTROL_COMPLETE
+final,native,c[?7l[2JLinux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+final,native,NATIVE_RC=0
+final,native,NATIVE_LISTS_RC=0
+final,native,CONTROL_COMPLETE

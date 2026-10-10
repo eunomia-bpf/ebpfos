@@ -1,0 +1,2 @@
+candidate_image,candidate_sha256,native_image_sha256,vcpus,limits_changed,kernel,fixture_sha256,annotations,admitted,rejected,not_tested,read_pairs,insertion_pairs
+/workspaces/repository/.build/u-nullable-store-kernel/arch/x86/boot/bzImage,d7a6013c3bba320f0d666013b8bb17eec5ceb52eae5f763d0213d682761d32a5,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,4,False,094d11884c9d6c038aa5d55c0b821d88e0166aa5,edecf6f0ed8c41d0c28912a4f5c781b070d8ac5c042587b3b4294360dd15390e,0,12,38,2,64,64
