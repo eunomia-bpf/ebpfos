@@ -78,6 +78,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Correct source types disappeared during LLVM transformations](lessons/debug-type-recovery.md) — Metadata repair needed to preserve compile units, scopes and actual optimized ABIs.
 - [Loop-carried pointer type recovery](lessons/pointer-type-recovery-cycles.md) — Validate every backedge under a known anchor before publishing a descriptive fact.
 - [Substring parsing changed unsigned BTF enums into signed values](lessons/btf-integer-encoding.md) — The SIGNED test also matched UNSIGNED in 28 historical signatures.
+- [Wrapped offsets were parsed in the wrong integer domain](lessons/unsigned-layout-offset-parsing.md) — Unsigned bit representations needed explicit extent classification.
 - [Stale purity attributes erased real call effects](lessons/optimizer-attributes-effects.md) — Dead returns and old memory(none) promises did not justify removing work.
 - [Debug storage extents did not always match linked ELF](lessons/btf-storage-extent.md) — Discarded variables, duplicate DATASEC entries and pre-LTO sizes broke BTF loads.
 - [Globalizing maps did not repair section relocations](lessons/map-section-relocations.md) — Two-map controls caught a relocation still naming the wrong storage object.
@@ -344,6 +345,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A partial run overwrote the complete result table](lessons/partial-run-overwrites-complete-report.md) — Historical pass tables concealed loss of the current report's later-stage outcomes.
 - [A report check ran before regeneration](lessons/checking-reports-before-generation.md) — Dependency order and meaningful values mattered beyond byte-identical stale output.
 - [A report comparison used the staging index as its baseline](lessons/git-diff-reference-plane.md) — Staging hid committed drift or produced a false mismatch.
+- [A source check required a generated library archive](lessons/source-check-build-artifacts.md) — A clean pre-build checkout exposed an archive mistaken for committed source.
 - [The wrong symbol table made source bodies collapse to fault returns](lessons/runtime-symbol-table-body-collapse.md) — Inflated admission totals were excluded after an unchanged control reproduced the collapse.
 - [Restoring a base archive overwrote newer compiled objects](lessons/archive-overlay-order.md) — Wrong extraction order replaced 66 deltas before the replay was corrected.
 - [Two assembly scanners classified the same instruction differently](lessons/assembly-census-class-parity.md) — Correct totals concealed inconsistent subtotals and stale prose.

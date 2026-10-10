@@ -4,6 +4,8 @@ A selected subset can provide useful stock-verifier feedback while the complete 
 
 ## What happened
 
+On 2026-10-05 the [incomplete combined checkpoint](../history/m2-busybox-unified-rounds.md#20556063ed76--incomplete-combined-checkpoint), frozen at `20556063ed76`, had 101 completed compiler outcomes and 930 pending roots in its 1,031-root cohort. The first comparison counted 990 changed outcomes by including those 930 unknowns. The reporter correction excluded a comparison when either compiler outcome was pending: 60 known changes remained, all 1,031 rows stayed in `end-to-end.tsv`, and compiler totals, admission and running deltas remained unknown. Evidence: `results/m2-unified-combined-20261005/combined-partial/report/{summary.json,changes.tsv,end-to-end.tsv}` and `report-tests.log` (18 host reporting tests). The snapshot identifies the frozen compiler; the archive does not identify a separate correction commit. No guest result was claimed for that checkpoint.
+
 On 2026-10-10 [47b094c2](https://github.com/eunomia-bpf/ebpfos/commit/47b094c2) published early stock results for 512 prepared original entries, selected by new compilation, changed instruction count, prior admission and then ID. The checkpoint admitted 115 own bodies in 248.930 seconds: six gained and nine lost versus the completed `212020` run within that selected cohort. Six losses were own CPU-offset rejections; three were unmeasured. Eighteen saturated 8-MiB logs stayed uncached, while 494 raw verdicts were available for reuse. The complete admission/closure delta remained pending.
 
 [d201500e](https://github.com/eunomia-bpf/ebpfos/commit/d201500e) corrected M2's description from active compilation-only results to active partial results, retaining its completed stock coverage. Evidence: `results/wk-early-stock-20261010T0144/summary.json.gz`, [WK report](../../experiments/wk-whole-kernel/STATUS.md), [M2 report](../../experiments/m2-busybox-set/STATUS.md), and [retained WK rounds](../history/2026-10-10-wk-whole-kernel-rounds.md). The lessons lane read the compressed summary; it did not rerun the loads.
@@ -12,7 +14,7 @@ A later overlap checkpoint, published on 2026-10-10 in [9c63f046](https://github
 
 ## Root cause
 
-The checkpoints have incomplete global coverage: the first prioritized selected entries, while the ready-object snapshot excludes unprepared and incomplete groups. Inference: treating those rows as a new headline would conflate early feedback with the fixed whole-image denominator; multiple compiler changes also prevent single-rule attribution.
+The checkpoints have incomplete global coverage: the October 5 snapshot lacked compiler outcomes, the first October 10 stock checkpoint prioritized selected entries, and the ready-object snapshot excludes unprepared and incomplete groups. Missing outcomes cannot be compared as measured failures. Inference: treating those rows as a new headline would conflate early feedback with the fixed whole-image denominator; multiple compiler changes also prevent single-rule attribution.
 
 ## Options and trade-offs
 
