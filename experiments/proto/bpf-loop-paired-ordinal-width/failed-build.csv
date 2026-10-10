@@ -1,0 +1,2 @@
+raw_path,stage,rc,diagnostic,kvm_runs
+results/proto-bpf-loop-paired-ordinal-width-20261010,harness-build,1,unknown type name 'uinn32_t'; entry-name substring replacement changed uint32_t,0
