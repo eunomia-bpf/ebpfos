@@ -1,23 +1,29 @@
-# Native extension promises did not bound independent scalar inputs
+# Native extension promises did not bound independent global inputs
 
-WK `212020` rejected `inat_get_opcode_attribute` and
-`inat_get_last_prefix_id` at unbounded immutable-table reads. Their real LLVM
-formals were `i8 zeroext`. LLVM 18 emitted a 32-bit register copy rather than
-a byte mask: it relied on caller extension, while stock independent global
-verification started with an unconstrained scalar.
+A narrow source parameter may arrive at independent global verification as an unconstrained BPF scalar even when LLVM’s native calling convention promises a pre-extended value. Relying on that promise can erase the operation that implements the source integer width.
 
-Removing the global definition's extension attribute after optimization makes
-LLVM emit `r1 &= 255`. Both real functions keep their original instruction
-counts (7 and 11), source prototype and table. This differs from inventing an
-index bound: the mask implements the source integer width. Static callers and
-extern interfaces retain their ABI. The rule lives in
-[scalar entry extension](../idioms/scalar-entry-extension.md).
+## What happened
 
-The first generic KVM control independently admitted its byte reader, then
-rejected a signed-index table address: LLVM had folded the positive bias into
-the load displacement and stock reasoning lost bounds across the negative
-shift/add. It executed zero eBPF cases. The revised control tests signed value
-extension separately from that unrelated address calculation; both attempts
-are retained. Evidence: `results/v-table-fields-20261010.tar.gz` (focused WK
-stages, baseline/candidate assembly, host checks and separate KVM logs).
-Full-image admission gains remain WK's measurement.
+On 2026-10-10 [2e0fe919](https://github.com/eunomia-bpf/ebpfos/commit/2e0fe919) traces WK `212020` failures in `inat_get_opcode_attribute` and `inat_get_last_prefix_id` to real `i8 zeroext` formals. LLVM 18 emitted a 32-bit copy instead of a byte mask. Removing extension attributes at independently checked global definitions after optimization caused `r1 &= 255`; the two real functions retained their source prototypes, tables and instruction counts (7/11). Static callers and extern interfaces retained their ABI. See [the idiom](../idioms/scalar-entry-extension.md) and `results/v-table-fields-20261010.tar.gz`.
+
+A first generic KVM attempt admitted the byte reader but then failed a separate signed-index address calculation and executed zero cases. Revised controls isolate signed value extension; both logs remain. That failure is not evidence that the byte normalization failed. Whole-image gains remain WK’s measurement; this lane reran none.
+
+## Root cause
+
+LLVM’s parameter extension promise assumed a conforming native caller, while stock independent global verification had no corresponding input bound.
+
+## Options and trade-offs
+
+Trusting the attribute is cheap but omits a necessary width operation at this boundary. Normalizing source-width inputs at independent definitions requires generic ABI care and leaves real source values unchanged; it must not invent an index bound or change static/extern caller conventions. Unnecessary masks can cost instructions, so the boundary rule matters. P2/P3/P4 require source integer fidelity and unchanged verifier reasoning; full-image admission and performance remain separate measurements.
+
+## Decision and rule location
+
+[The scalar-entry idiom](../idioms/scalar-entry-extension.md) owns the boundary normalization; [design Compilation/Verification](../design.md) owns generic source-faithful lowering and stock admission.
+
+## Notice it early
+
+Compare real formal width/attributes with emitted BPF at the independently verified entry, using upper-bit-set inputs and separate signed-value/address controls.
+
+## Related lessons
+
+[immutable table bounds](immutable-table-bounds.md), [bpf call abi](bpf-call-abi.md), [loop scalar range](loop-scalar-range.md).

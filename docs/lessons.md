@@ -53,6 +53,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Spills preserved a register class but lost its caller-frame identity](lessons/caller-frame-origin-through-spills.md) — An effect tracker stopped attributing the callee write after a frame pointer was spilled and reloaded.
 - [Widening an unsigned value lost the intended 32-bit sign](lessons/signed-width-after-widening.md) — The retired executor treated signed 32-bit shifts and comparisons as positive 64-bit values.
 - [Internal device numbers did not match the userspace map-key ABI](lessons/device-number-abi-encoding.md) — Kernel s_dev and stat st_dev encoded the same device differently.
+- [LLVM’s stack diagnostic included the valid 512-byte boundary](lessons/px2-stack-diagnostic-boundary.md) — Three diagnosed frames equalled the stock limit rather than exceeding it.
+- [Native extension promises did not bound independent global inputs](lessons/scalar-entry-extension.md) — LLVM relied on zeroext callers while independent stock verification supplied an unconstrained scalar.
 
 ## Verification model
 
@@ -111,6 +113,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Queued callbacks retain code and captured state layout](lessons/px1-queued-callback-state.md) — An RCU grace period completed while queued jobs still held old code and old-layout payloads.
 - [Placed JIT instructions also needed matching fault fixups](lessons/jit-fault-fixup-placement.md) — Resolving text operands alone omitted the exception metadata required at the final address.
 - [An invalidation reply did not establish pathname withdrawal](lessons/fuse-invalidation-visible-state.md) — Targeted FUSE notification errors coexisted with a still-visible stale cached entry.
+- [A workqueue flush did not finish a self-rearming chain](lessons/px1-work-flush-generations.md) — A later work generation survived the flush that drained the preceding generation.
 
 ## Measurement
 
