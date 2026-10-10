@@ -1,5 +1,11 @@
 # An interrupted SMAP access window does not become the callback's state
 
+An interrupt's saved access flag describes what to restore to the caller, while the callback runs with separately normalized live flags. Using either as the other would propagate an interrupted user-access window into unrelated work or lose that window on return.
+
+## What happened
+
+On 2026-10-10, [88f886f9](https://github.com/eunomia-bpf/ebpfos/commit/88f886f937c5ee595afa1cbf7df67d4b00c78fd6) published this native four-vCPU KVM control. The tested Linux #63 image was built with GCC 13.3/ld 2.42; QEMU was 8.2.2. Eleven compressed raw files and a 133-row/19,376-byte CSV retain the run; no compiler/verifier/JIT or compiled component ran. [Identity and data](../../experiments/proto/interrupt-smap-access-flag/README.md).
+
 The [native access-flag control](../../experiments/proto/interrupt-smap-access-flag/README.md)
 sets or leaves clear the x86 AC bit in a bounded assembly window while a
 pinned hard timer is armed. CR4.SMAP is enabled. No worker C call occurs
@@ -16,6 +22,10 @@ pass and the guest exits zero. The neighboring
 retains each case, setup/result and the clock-watchdog notice; the README
 analyzes the compressed raw directory.
 
+## Root cause
+
+Saved return state and current execution state serve different purposes. The measured saved/live/resumed values show their distinction; the source below explains it without an instruction-by-instruction trace.
+
 The [Intel STAC/CLAC reference](https://cdrdv2-public.intel.com/789581/325383-sdm-vol-2abcd.pdf)
 explains AC's role in overriding SMAP for explicit supervisor accesses to
 user pages. The image-revision
@@ -25,6 +35,10 @@ executes `ASM_CLAC` before calling C. Its
 select CLAC when SMAP is supported. That source explains the measurements;
 this fixture does not trace individual entry/return instructions or establish
 which instruction first changes the live flag.
+
+## Options and trade-offs
+
+Preserving live normalization and saved return state separately costs faithful entry/return compilation and explicit state transport. Propagating saved AC into callback work is simpler but changes its access state; retaining only cleared live AC loses the caller's window. A generic machine KOperation must preserve the actual state transition under [Design P1/P2/P4](../design.md), while stock memory checks still need valid pointer/bounds/lifetime/write authority. The kernel-only checksum measures none of those user-memory permissions. Entry/runtime performance of compiled alternatives remains unmeasured.
 
 Compiler consequence: current access state and the interrupted frame's
 saved state have different roles. Treating the saved AC bit as the callback's
@@ -48,5 +62,15 @@ timer. A pre-setup clock-watchdog timeout and waits up to 11.272 ms remain
 recorded. No build warning or guest BUG/WARNING was found. No isolated
 instruction cost or end-state performance follows from those guest timings.
 
-Related: [saved direction flag at interrupt entry](interrupt-direction-flag-versus-saved-frame.md),
+## Decision and rule location
+
+[Design hardware entry and KOperations](../design.md) owns preservation of live entry state and saved return state; [AGENTS.md](../../AGENTS.md) owns bounded native versus compiled evidence. The [prototype analysis](../../experiments/proto/interrupt-smap-access-flag/README.md) retains the observation without adding a verifier rule or adopting a compiler lowering.
+
+## Notice it early
+
+Record flags before entry, in the saved frame, live around callback work and after return. Keep access state distinct from IRQ state: this CSV's `*_irq` fields are IF bits, with one meaning enabled. Close the assembly AC window before C resumes and join the timer before reusing its observation storage, as this control did. Tested kernel-word reads supply no user-access permission result.
+
+## Related lessons
+
+[Saved direction flag at interrupt entry](interrupt-direction-flag-versus-saved-frame.md),
 [SMAP before exception fixup](smap-before-exception-fixup.md).
