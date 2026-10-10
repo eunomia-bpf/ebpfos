@@ -267,6 +267,9 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Components and switching
 
+- [Disarming a timer left its running callback able to rearm](lessons/px1-timer-rearm-after-disarm.md) — Draining or serializing the active producer closed a rearm interval that a stop flag alone left open.
+- [Kernel timer deletion drained a callback but left rearm valid](lessons/px1-kernel-timer-drain-and-shutdown.md) — Current callback draining and future arm suppression required distinct Linux API semantics.
+
 - [Deleting a POSIX timer did not drain its running callback](lessons/px1-posix-timer-running-callback.md) — A stopped one-shot registration left its entered callback using captured old state while a replacement completed.
 - [One timer registration left three active callbacks](lessons/px1-periodic-callback-multiplicity.md) — Periodic overlap required observing every entered invocation rather than one registration or the first completion.
 - [The publication model excluded new operations after rollback](lessons/model-excluded-post-rollback-acquisition.md) — A model cannot establish post-rollback service if its transition guards prohibit acquiring a new operation after rollback.
