@@ -1,40 +1,12 @@
 # Native scratch-array placement with fixed code
 
-**Question.** Does changing only the scratch-array address change a native
-loop's cycle cost, with branch form and code placement fixed?
+Two fixed assembly functions fill/fold sixteen eight-byte words, `sum = sum * 33 ^ word`; caller supplies array-end pointer. Backedges: backward `jne`, or exit `je` plus backward `jmp`. Code/addresses fixed, loop heads aligned 64 bytes, short branches, 36/38-byte folds; no BPF text.
 
-**Setup.** A follow-up to [native loop placement](../native-loop-placement/README.md).
-Two fixed assembly functions fill and fold sixteen eight-byte words through
-`sum = sum * 33 ^ word`. The caller supplies the array-end pointer. The fold
-backedge is either one backward `jne`, or an exit `je` plus backward `jmp`.
-Each function's code/addresses stay fixed; both loop heads align to 64 bytes,
-with local short branches and fold text sizes 36/38 bytes. No BPF text is used.
+Page-aligned 8 KiB static buffer: starts at 1,024/3,968 plus shifts 0/1/7/8/15/16/56/63. First cohort stays inside 4 KiB; second ends at boundary for zero, crosses when shifted. Unaligned shifts split two words across 64-byte boundaries; second cohort splits one across 4 KiB. Aligned shifts split none. Virtual geometry, not measured translation-page size.
 
-A page-aligned 8 KiB static buffer supplies array starts at offsets
-1,024 or 3,968, plus shifts 0, 1, 7, 8, 15, 16, 56 and 63. The first cohort
-stays within one 4 KiB interval; the second ends at its boundary when shift
-is zero, and crosses it when shifted. Unaligned shifts split two of the
-sixteen word accesses across 64-byte boundaries; in the boundary cohort,
-one also crosses a 4 KiB boundary. Eight-byte-aligned shifts split no word.
-These describe virtual address geometry, not measured translation-page size.
+Clang/LLVM 18.1.3 static executable; one-vCPU KVM, host CPU, 2 GiB, canonical stock Linux 7.1.8 #10 (`2d3e88d9f`), AMD EPYC 7R12. Both boundary sides touched. Harness checks 1,024 unsigned inputs/case, sixteen words via byte-safe copies, outside bytes; 4,096 indirect calls/batch, input 255. 101 rounds rotate 32 cases/alternate baseline order; two warmup batches/address; zero shift compares same pointer. Task cycles include user/kernel, exclude hypervisor, subtract empty brackets; paired differences cancel brackets. Call/batch costs included, TSC separate.
 
-The C++ harness checks 1,024 varied unsigned inputs per case, all sixteen
-stored words using byte-safe copies, and the bytes immediately outside the
-array. One common batch function makes 4,096 native indirect calls on input
-255. Across 101 rounds it rotates the 32 cases and alternates shifted/baseline
-order, warming each measured address with two batches. Every timed sum is
-checked. Shift zero compares the same pointer twice as a timing control.
-Hardware task cycles include user/kernel time, exclude the hypervisor and
-subtract an empty measurement bracket. Paired differences cancel the bracket;
-TSC ticks remain separate. Totals include the common call and batch-loop costs.
-
-Clang/LLVM 18.1.3, native static executable; real one-vCPU KVM, `-cpu host`,
-2 GiB, canonical stock Linux 7.1.8 #10 (source `2d3e88d9f`, image read in place),
-AMD EPYC 7R12 host. Both sides of the boundary are touched before timing.
-
-**Result (2026-10-10).** All 32,768 input/content/boundary-byte checks and all
-6,464 timed sums matched. Paired extra hardware cycles per call relative to
-shift zero; parentheses give the middle half of the 101 paired samples:
+**Result:** 32,768 input/content/boundary checks and 6,464 timed sums match. Extra cycles/call relative to zero shift; parentheses: middle half of 101 paired samples.
 
 | Byte shift | Inside, `jne` | Inside, exit + jump | Boundary, `jne` (middle half) | Boundary, exit + jump (middle half) |
 |---|---:|---:|---:|---:|
@@ -47,33 +19,12 @@ shift zero; parentheses give the middle half of the 101 paired samples:
 | 56 | -0.147 | -0.145 | +0.083 (-1.071 to +1.142) | -0.171 (-0.452 to +0.481) |
 | 63 | +1.999 | -0.858 | +9.697 (+8.011 to +11.376) | +8.049 (+4.528 to +8.569) |
 
-All aligned shifts (8, 16, 56) and same-pointer controls had middle-half
-ranges crossing zero in both cohorts/forms. All four unaligned shifts had
-positive boundary-cohort ranges: median penalties 7.001–9.697 cycles for
-`jne`, 4.679–8.049 for exit/jump. The within-page penalties were smaller
-and inconsistent across forms; only `jne` shifts 15/63 had positive ranges.
+Aligned shifts 8/16/56 and same-pointer controls cross zero in both cohorts/forms. All unaligned boundary ranges positive: median penalties `jne` 7.001–9.697, exit/jump 4.679–8.049 cycles. Inside-cohort penalties smaller/inconsistent; only `jne` 15/63 positive.
 
-**What it teaches.** The same emitted instructions can have different costs
-on valid addresses. Access width, alignment and boundary crossing belong in
-code-quality measurements alongside instruction/stack counts. This small
-control does not isolate cache, store-forwarding or translation mechanisms,
-prove a universal boundary cost, or justify changing source data layout.
-Host scheduling/frequency and temporal effects remain uncontrolled.
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| Include access geometry in code-quality measurements | 0 | Native value/storage/timing controls above |
 
-This is static native storage, not the stock JIT's per-CPU private storage.
-The earlier [resident-JIT control](../jit-load-placement/README.md) recorded
-8-byte-aligned private-frame address operands; it did not observe the resolved
-per-CPU pointers. No causal explanation of its timing reversal follows here.
-There is no stock-verifier admission claim or product compiler change.
+**Open:** no isolated cache/store-forwarding/translation mechanism, universal cost or source-layout justification. Scheduling/frequency/time effects uncontrolled. Static native storage differs from JIT per-CPU private storage: [resident JIT](../jit-load-placement/README.md) observed eight-byte-aligned frame operands, not resolved pointers. No causal explanation of its reversal or verifier-admission/product-change claim. [Existing lesson](../../../docs/lessons/px2-native-scratch-access-boundaries.md).
 
-**Raw path.** `results/proto-native-scratch-placement-20261010/` (about 1.9 MiB,
-compressed): KVM serial/CPU identity, 6,464 timing samples, observed data/code
-addresses, geometry, paired spreads, frozen sources, object relocations,
-linked executable and disassembly. Canonical inputs were not copied.
-
-```sh
-python3 experiments/proto/native-scratch-placement/run.py --out results/proto-native-scratch-placement-NEW
-```
-
-Next question: do branch-prediction histories from other component entries
-change the cost of an otherwise fixed native loop and aligned scratch array?
+[Compressed raw](../../../results/proto-native-scratch-placement-20261010/) (~1.9 MiB): identity/serial, 6,464 samples, addresses/geometry/spreads, frozen sources/relocations/executable/disassembly. Image read in place; no canonical copies. [Full report/reproduction/next question](../../../docs/history/2026-10-10-proto-native-scratch-placement-rounds.md). [Preservation audit](../../../results/docs-cleanup-native-scratch-placement-20261010.tar.gz).
