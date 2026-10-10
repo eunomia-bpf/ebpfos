@@ -16,6 +16,36 @@ On 2026-10-03 be605af8 reported the 999-root combined U section-convention/P MC-
 
 ## Root cause
 
+On 2026-10-10 [9cb9fd7d](https://github.com/eunomia-bpf/ebpfos/commit/9cb9fd7d)'s
+[completed `035509` delta](../history/wk-runs/wk-20261010T035509Z-delta.md)
+retains all gains and losses despite net +24 compiled/+27 admitted/+34
+closure-complete. SHA loses compilation at the backend stack limit; its
+earlier body was already unchecked after a driver instruction-budget stop.
+`btf_resolve_size` and `calculate_node_totalpages` lose measured own-body
+admission because their loads stop before those bodies at instruction/jump
+limits. `inat_get_avx_attribute` instead has an actual own-body map access
+rejection (`value_size=1024 off=8160 size=8`), also the sole closure loss.
+These are distinct failure stages, not four equivalent rejected bodies.
+Raw named rows and `whole-run-audit.json.gz` remain under
+`results/wk-20261010T035509Z/`; the adjacent delta CSV keeps both snapshots.
+
+[9b59fc20](https://github.com/eunomia-bpf/ebpfos/commit/9b59fc20)'s
+[saved U comparison](../../experiments/u-imports/wk-035509-effects-20261010.md)
+confirms `copy_irq_alloc_info` restored from a store rejection to named global
+admission and closure-complete, with its existing 512/512 complete 72-byte
+native/BPF outputs. Scalar packet lifetime repairs restore two compilations
+but leave both bodies unchecked on externs. Later SHA/subtraction repairs
+remain for the next frozen WK snapshot; scoped static SHA execution cannot
+repair the original global result retroactively. Full-round totals span
+multiple changes, so they supply no exclusive rule attribution. Limits and
+load ordering stay unchanged rather than recovering counts by hiding stops.
+
+These current diagnoses extend the existing [implementation regression rule](../implementation.md).
+Inspecting each named loss and its first failure stage costs modest saved-row
+analysis and focused compiler work; accepting only the net gain would lose
+real regressions. Faithful source lowering and unchanged stock proof remain
+required by [design P3/P4/P9](../design.md), with no execution-speed claim.
+
 The recorded loop defect came from cleanup applied beyond the transformation’s actual scope. Inference: pass-local success and net counts were insufficient to detect changed pointer facts across the pipeline.
 
 The reports explicitly leave the compilation regression causes unresolved. Unchanged support plugins and absence of the new form narrow attribution; they do not prove that the broader pipeline or compilation environment was unchanged in every relevant respect. Inferring a particular optimizer, race or stale object would go beyond this evidence. [MUL32 whole report](https://github.com/eunomia-bpf/ebpfos/blob/0163df21/experiments/u-imports/BUSYBOX-MUL32.md), [INC32 whole report](https://github.com/eunomia-bpf/ebpfos/blob/9904142a/experiments/u-imports/BUSYBOX-PERCPU-INC32.md), [nested-alternatives whole report](https://github.com/eunomia-bpf/ebpfos/blob/4be10083/experiments/u-imports/SECTION-CONVENTIONS-NESTED-ALTERNATIVES.md).

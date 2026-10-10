@@ -56,7 +56,8 @@ normalization observation: signed `BPF_PROBE_MEMSX` opcodes survived the
 public dump in the same image. Its real guard-page faults still returned
 zero. Do not extend the unsigned-mode conversion to every internal load mode.
 
-The [syscall-register control](../../experiments/proto/syscall-task-registers/README.md)
+The 2026-10-10 [1da808fc](https://github.com/eunomia-bpf/ebpfos/commit/1da808fc)
+[syscall-register control](../../experiments/proto/syscall-task-registers/README.md)
 provides a further live-image comparison. Its first KVM run executes 192
 matching syscall entries. The second, load-only run exports two readers:
 the ordinary helper-returned `ptr_pt_regs` reader is 799 JIT bytes and has
@@ -67,6 +68,13 @@ settle the native code difference. Raw inspection:
 `results/px3-syscall-task-registers-20261010-02/`; combined
 [CSV](../../experiments/proto/syscall-task-registers/measurements.csv).
 No faulting register frame or isolated latency is measured.
+The separate [typed-frame lesson](syscall-task-register-pointer-types.md)
+owns actual entry/helper pointer authority, negative stores and the limits of
+frame self-comparison. Here, identical unsigned public load counts conceal
+different actual JIT checks; they do not establish equivalent pointer trust,
+equal native code or the cost of thirteen checks in isolation. Keep the two
+loads and 192 actual entry samples as separate cohorts rather than counting
+the load-only inspection as further execution.
 
 ## Related lessons
 
