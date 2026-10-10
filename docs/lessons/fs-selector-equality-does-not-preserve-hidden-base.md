@@ -1,5 +1,16 @@
 # Equal FS selectors do not establish equal full segment state
 
+Visible selector equality can hide a changed segment base. Removing a
+same-selector write or reordering selector/base restoration therefore needs
+the complete machine-state contract, not just equal visible registers.
+
+## What happened
+
+On 2026-10-10 [004cd46bb](https://github.com/eunomia-bpf/ebpfos/commit/004cd46bb1872da73311187a07d8723fda910c36)
+published these native controls. The [saved-run assessment](../history/data/px3-fs-selector-base-restore-20261010-01.md)
+retains frozen `b809cfaaf37b` source/headers, GCC 13.3.0/GNU ld 2.42,
+native Linux build #63, QEMU 8.2.2 and AMD EPYC 7R12.
+
 The [native selector/base prototype](../../experiments/proto/fs-selector-base-restore/README.md)
 executed 256 calls in a four-vCPU KVM guest, including 128 hard-timer calls.
 Its analysis cites `results/px3-fs-selector-base-restore-20261010-01/`; the
@@ -35,3 +46,48 @@ inputs do not justify removing it, and selector/base restores must keep
 their source order. This follows the existing instruction-semantics and
 context obligations in [design.md](../design.md); it adds no verifier rule.
 No BPF admission or whole-kernel execution was tested.
+
+## Root cause
+
+A segment-selector load updates hidden descriptor/base state as well as
+the visible selector. The paired restore orders and nonzero bases expose
+the loss; zero-only tests would mask it. The measured guest's null-segment
+behavior is bounded to its reported CPU condition. Inferring all processors
+or Linux's full scheduler switch from this contained native window would
+exceed the [complete state audit](../../experiments/proto/fs-selector-base-restore/README.md).
+
+## Options and trade-offs
+
+These compiler choices are inferred from the ordered controls. Treating
+equal selector values as a removable assignment simplifies IR but loses
+hidden effects. Modeling the selector load and base write separately, in
+source order, preserves Linux's machine state with descriptor/CPU-condition
+and restoration proof effort. Saving only the visible selector uses less
+state but cannot restore the installed base; always replaying an invented
+restore sequence can likewise change source behavior. A scalar base read
+grants no stock pointer authority. [Design P1/P4/P7/P8](../design.md) requires
+faithful KOperations and entry state; this control supplies no compiled
+admission or product rule. Timing windows include save/install/read/cleanup
+and clocks, so no standalone cost or optimized restore preference follows.
+
+## Decision and rule location
+
+The existing [instruction/context design](../design.md) owns complete state
+and source ordering. The [native probe](../../experiments/proto/fs-selector-base-restore/probe.c)
+records intermediate selectors/bases and restores actual state before C
+resumes. It is a bounded oracle for future lifting, not a scheduler-switch,
+user-entry or NMI protocol.
+
+## Notice it early
+
+Use nonzero high-bit bases and inspect both intermediate and final selector/base
+values. Pair null reload, nonnull-then-null and opposite restore orders; retain
+original/restored RDMSR checks and CPU null-segment status. The
+[CSV](../../experiments/proto/fs-selector-base-restore/measurements.csv) keeps
+the watchdog notice and untraced timing outliers rather than declaring bounds.
+
+## Related lessons
+
+[FS-base width and authority](fsbase-width-and-canonicality-do-not-grant-pointer-authority.md),
+[selector fault recovery](fs-selector-fault-recovery-changes-hidden-base.md),
+[active GS ownership](swapgs-active-base-state.md).
