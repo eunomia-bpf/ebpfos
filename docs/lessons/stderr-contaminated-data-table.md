@@ -8,11 +8,15 @@ The 2026-10-05 c775 handoff records a temporary BTF driver mixing reader stderr 
 
 ## Root cause
 
+On 2026-10-10 [2fd4a2c8](https://github.com/eunomia-bpf/ebpfos/commit/2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28) retains a structured-stream recurrence in the final no-execution typed-store probe: an unmatched `*.jit` tar glob prints stderr inside the serial base64 archive. Filtering base64-only lines recovers the full verifier archive, while original contaminated bytes and serial remain. The wrong-value admission is not rerun or executed. Raw `results/u-typed-pointer-stores-20261010.tar.gz`, root summary/serial/archive; [recovery and exact outcome](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+
 The records identify mixed reader streams, rather than an invalid BTF operation ID. Inference: convenient combined logging was reused as structured compiler input. [Whole canonical handoff](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/REPIN.md), [Python boundary record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/PRODUCT-PYTHON.md).
 
 ## Options and trade-offs
 
 Separate stdout data and stderr diagnostics is small orchestration effort and preserves both original streams. Dropping stderr hides failures; filtering arbitrary lines from a combined stream risks accepting partial output. Check the producer's exit separately from table parsing. This changes no source semantics, verifier rules or runtime speed; it fits today's C++ product with Python reports/orchestration. [Whole canonical handoff](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/REPIN.md), [Python boundary record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/PRODUCT-PYTHON.md).
+
+Expanding only existing archive inputs avoids this observed missing-glob diagnostic at small runner effort. Recovering a complete retained encoded payload can preserve the real outcome without another guest; arbitrary filtering cannot repair missing encoded bytes. Repeating a known unsafe control to improve transport would add risk without establishing a better safety argument. None changes verifier admission or establishes writer execution. [Actual recovery](../../experiments/u-imports/typed-pointer-stores-20261010.md).
 
 ## Decision and rule location
 
@@ -21,3 +25,9 @@ The retained orchestration kept diagnostics outside numeric IDs and restored no 
 ## Notice it early
 
 Exercise a reader that writes a diagnostic and exits unsuccessfully while also emitting partial data. Retain its original output and error; neither a parseable prefix nor missing error rows means success. [Whole canonical handoff](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/REPIN.md), [Python boundary record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/PRODUCT-PYTHON.md).
+
+Check an optional output glob when the guest intentionally runs no program and emits no JIT dump. Treat archive diagnostics, decoded verdicts and actual program executions as separate evidence. [No-JIT probe](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+
+## Related lessons
+
+[Guest output attribution](guest-output-attribution.md), [interleaved serial records](interleaved-serial-records.md), [typed-store read facts](typed-store-read-facts.md), [headerless result tables](headerless-result-tables.md).

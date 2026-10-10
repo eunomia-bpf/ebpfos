@@ -14,6 +14,8 @@ On October 6 [8de8e4de](https://github.com/eunomia-bpf/ebpfos/commit/8de8e4de) r
 
 ## Root cause
 
+On 2026-10-10 [2fd4a2c8](https://github.com/eunomia-bpf/ebpfos/commit/2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28) records the opposite diagnostic recurrence: changing the LRU writer to external LLVM linkage still leaves DWARF `SPFlagLocalToUnit` and static BTF. The first static-LRU attempt is excluded; existing `normalizeDebugLinkage` makes the actual final BTF global, and the full matrix independently validates the real LRU body before rejecting unmodeled publication at 13 processed instructions. No pointer writer executes. Raw `results/u-typed-pointer-stores-20261010.tar.gz`, `initial-static-lru-attempt/` and `global-matrix-complete-attempt/`; [actual identities, exclusions and verdicts](../../experiments/u-imports/typed-pointer-stores-20261010.md). A source linkage edit alone did not establish the independent-verification boundary.
+
 Lowering introduced a callable definition after earlier extraction/finalization. Ordinary compiler retention did not ensure the loader-visible symbol and BTF linkage matched that definition. The divergent component and per-function recipes exposed the missing late compiler step. [Archived finalizer design](../history/toolchain-before-end-state/component_link/README.md)
 
 ## Options and trade-offs
@@ -27,3 +29,9 @@ The historical recipes used the same C++ finalizer after the last helper-produci
 ## Notice it early
 
 Inspect the actual relocation target and FUNC symbols when libbpf reports absent text. Exercise a real helper-producing pass through the frozen production order; compare executable sections and retain the next stock failure. [LK reports](../history/toolchain-before-end-state/lk-native-routes/STATUS.md)
+
+For an independently checked control, inspect final debug locality and `BTF_FUNC_GLOBAL` together with the named validation log. Do not credit a static fallback as a successful global contract. [Corrected LRU control](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+
+## Related lessons
+
+[Named global attribution](global-verification-attribution.md), [extracted definitions](extracted-global-definition.md), [physical void result BTF](physical-void-result-btf.md), [typed-store read facts](typed-store-read-facts.md).
