@@ -6,7 +6,7 @@ The [case extract](px3-bzhi-index-domain-20261010-01.cases.csv) preserves 32/64-
 
 The [terminal verdict](px3-bzhi-index-domain-20261010-01.verdict.csv) reports the intended discriminating cases without workload errors or timeout. The [original extracts](INDEX.md) preserve setup and build observations. Elapsed values include instrumentation and instruction-sequence dispatch; hard-timer waiting is a separate interval, not instruction latency.
 
-Current assessment: that unconditional shifted-mask substitution is not equivalent across the measured index domain or when defined flags are observed. A compiler needs the correct index semantics and flag lowering or justified source preconditions. This is native instruction evidence, with no compiler repair, BPF admission or WK gain. The [lesson](../../lessons/bzhi-index-domain-and-defined-flags.md) records the lowering trap.
+Current assessment: that unconditional shifted-mask substitution is not equivalent across the measured index domain or when defined flags are observed. A compiler needs the correct index semantics and flag lowering or justified source preconditions. This is native instruction evidence, with no compiler repair, BPF admission or WK gain. The [lesson](../../lessons/bzhi-index-does-not-wrap-at-register-width.md) records the lowering trap.
 
 Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
