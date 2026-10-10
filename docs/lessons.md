@@ -6,6 +6,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Compilation and lifting
 
+- [A bounded stack index became a prohibited pointer OR](lessons/bpf-stack-index-or-selection.md) — Backend address selection made the no-atomic control fail before it could test the barrier.
 - [Checked multiplication acquired a wide libcall after IR lowering](lessons/backend-overflow-libcalls.md) — Backend expansion of a narrow overflow intrinsic needed faithful two-result lowering before code generation. LLVM BPF expanded scalar overflow intrinsics after the pass for explicit wide operations had run.
 - [Selected constant-table pointers escaped the read lowering](lessons/selected-constant-table-addresses.md) — A pointer-select table form still lost stock-verifier bounds after the arithmetic control was isolated.
 - [Operator precedence made a register guard reject every normal opcode](lessons/generated-guard-precedence.md) — A generated predicate can look like a list of valid opcode cases while its final condition applies to only the last case.
@@ -97,6 +98,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
+- [A value-preserving stack atomic lost its verifier range](lessons/stack-atomic-range-loss.md) — Atomic OR-by-zero kept executed values but erased bounds needed by a later indexed access.
 - [The launch closure exceeded the stock BPF call depth](lessons/stock-call-depth-versus-generated-depth.md) — A source call graph that compiles is not necessarily callable under the stock BPF frame limit.
 - [A basename or broad parent rule selected the wrong sibling](lessons/path-selection-key-scope.md) — A component name alone does not identify a path within multiple directories.
 - [Inherited protection does not own a local unlock](lessons/inherited-protection-and-local-unlock.md) — Entry protection did not authorize an unmatched local RCU release or IRQ restore.
@@ -146,6 +148,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Components and switching
 
+- [Unmapping a private futex word did not remove its queued waiter](lessons/px1-futex-unmap-registration.md) — An old address-keyed registration survived unmap and consumed a replacement object's first wake.
+- [Stack barrier storage survived actual hard-interrupt re-entry](lessons/stack-barrier-nested-entry.md) — Per-call storage preserved tested nested state while an aliased shared-word control exposed corruption.
 - [Reusing an address let an old waker reach a new object's waiter](lessons/px1-futex-address-reuse.md) — An empty retired wait queue did not drain an actor holding the same private futex address.
 - [Futex restart retained the deadline but returned to the old address](lessons/px1-futex-restart-address-deadline.md) — Kernel restart used saved original arguments after the queued registration had moved.
 - [Retrying a full futex timeout extended the original wait](lessons/futex-relative-timeout-replay.md) — A fresh relative duration discarded time already spent in the outstanding wait.
