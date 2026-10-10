@@ -1,5 +1,11 @@
 # BTF layout information does not supply live-object ownership
 
+The recorded failure or scope limit shows why bTF layout information does not supply live-object ownership.
+
+## What happened
+
+On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
+
 A BTF-derived name/offset/integer-width migration retained all four fields
 of 100,000 objects (including signed widening) in native KVM, with no bad
 objects. Copying took 4.08 ms; waiting for the access lock took 45.05 ms.
@@ -10,3 +16,25 @@ and exclusive publication. BTF supplied none of their ownership or semantic
 conditions, and relocated objects do not establish preservation of interior
 pointers. `docs/design.md` (Components, data and versions; Safety) owns the
 end-state migration requirements. This measures one supported layout case.
+
+## Root cause
+
+Inference: offsets and widths describe a transform but supply neither stable source memory nor a complete live-object registry.
+
+## Options and trade-offs
+
+BTF-generated copying reduces hand-written migration effort but cannot infer semantic field identity or ownership. Supplied registries/shadow storage make a useful native prototype, with memory and drain cost. Compiled migration and complete holders remain needed under P4/P5; this result is not stock eBPF admission.
+
+## Decision and rule location
+
+The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and prototype scope) and [design.md](../design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
+
+Prototype work is listed in [implementation.md](../implementation.md); native/host controls do not establish compiled component execution.
+
+## Notice it early
+
+Separate copy time from lock wait and enumerate aliases before publishing new storage.
+
+## Related lessons
+
+[stale pointee layouts](stale-pointee-layouts.md), [px1 migration interior pointers](px1-migration-interior-pointers.md).
