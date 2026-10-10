@@ -113,6 +113,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-26:** [Relative artifact paths changed meaning inside workload children](../lessons/workload-artifact-path-bases.md) — Fixed in the recorded scope.
 - **07-26:** [Per-component BPF counters changed the measured policy](../lessons/bpf-measurement-counters-perturbed-policy.md) — Instrumented full run invalidated; fresh minimal-policy measurements required.
 - **07-26:** [The benchmark label did not identify the actual operation](../lessons/benchmark-label-versus-source-operation.md) — Historical plan corrected to pinned source operations; general performance claims remain bounded.
+- **07-26:** [Parent wait4 did not account for unreaped FxMark workers](../lessons/wait4-without-reaped-workers-omitted-client-work.md) — Aggregate client resource claim withheld; missing worker reaping preserved as source limitation.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
 - **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.
 - **07-27:** [Pretty-printed JSON objects violated the line-record format](../lessons/pretty-json-in-jsonl.md) — Fixed in the recorded scope.
@@ -147,6 +148,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-28:** [Published analysis bundles omitted their replay inputs](../lessons/published-summary-without-replay-inputs.md) — Historical publication repaired; host replay supplies no new guest execution.
 - **07-28:** [Recursive evidence counts escaped direct-boot validation](../lessons/recursive-evidence-count-versus-direct-validation.md) — Historical boot-boundary validator repaired and bounded Agent preflight passed.
 - **07-28:** [An HTTP response did not prove configuration reload](../lessons/service-response-without-reload-evidence.md) — Plan corrected; full service-rotation execution remains open.
+- **07-28:** [An unreadable error log was treated as containing no error](../lessons/unreadable-log-treated-as-no-error.md) — Tri-state log observation repaired before dependency execution.
+- **07-28:** [The worker I/O probe ran before nginx started](../lessons/worker-probe-before-worker-start.md) — Worker probe moved after actual process/readiness prerequisites.
 - **07-29:** [Root reads did not test ConfigMap’s permission behavior](../lessons/configmap-consumer-credentials.md) — Fixed in the recorded scope.
 - **07-29:** [The oracle parser required a JUnit attribute pytest did not emit](../lessons/optional-junit-file-attribute.md) — Fixed in the recorded scope.
 - **07-29:** [Readdir policy invocations exceeded the names returned](../lessons/readdir-candidate-retries.md) — Fixed in the recorded scope.

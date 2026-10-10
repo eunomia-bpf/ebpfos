@@ -319,6 +319,8 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Measurement
 
+- [Parent wait4 did not account for unreaped FxMark workers](lessons/wait4-without-reaped-workers-omitted-client-work.md) — A parent process resource record is not automatically the aggregate work of a multiprocess benchmark.
+- [An unreadable error log was treated as containing no error](lessons/unreadable-log-treated-as-no-error.md) — A log search needs to distinguish no matching error from failure to read the log.
 - [Filesystem initialization could continue inside a timed condition](lessons/filesystem-lazy-initialization-in-timing.md) — Formatting a filesystem can leave inode-table or journal initialization for later execution.
 - [An uncollected counter was emitted as zero](lessons/uncollected-counter-reported-as-zero.md) — A default zero after an early failure is not a measured counter value.
 - [Registry reuse turned insertion timing into replacement timing](lessons/reused-registry-compared-insertion-with-replacement.md) — A scalar-versus-batch comparison using the same live target IDs can charge the later arm for replacing existing registrations.
@@ -499,6 +501,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Infrastructure
 
+- [The worker I/O probe ran before nginx started](lessons/worker-probe-before-worker-start.md) — A worker-specific probe cannot test the intended process before it has been spawned and discovered.
 - [Successful printing masked a failed report expression](lessons/command-substitution-error-masked-by-output.md) — A shell command that prints the result of a failed command substitution can itself succeed.
 - [Cached FUSE backing descriptors exceeded inherited file limits](lessons/fuse-descriptor-cache-inherited-rlimits.md) — An optimized FUSE baseline can retain a descriptor for each cached inode and exhaust its inherited open-file budget.
 - [A long guest command displaced the root-mount arguments](lessons/encoded-guest-command-truncated-boot-arguments.md) — Passing repeated long artifact paths through an encoded guest command can exhaust the kernel command line.
