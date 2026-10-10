@@ -6,6 +6,8 @@ Collapsing early child exit, readiness timeout and failed postconditions into EI
 
 The [July 28 attempt-2 record](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-build-action-rq2-kvm-preflight-attempt-2.md) reports empty Bazel logs and no action markers: after chdir, relative execl failed, but the parent surfaced only EIO. Raw `results/experiments/build-action-rq2-preflight/20260729T023952Z-build-action-rq2-preflight-v2/`. The [July 28 attempt-3 record](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-build-action-rq2-kvm-preflight-attempt-3.md) reached successful Bazel completion yet again emitted generic run-stage EIO for the marker mismatch. It explicitly required stage-specific runtime evidence in a future dependency plan. The underlying repairs belong to [path bases](workload-artifact-path-bases.md) and [marker bytes](marker-newline-versus-exact-oracle.md); this is the separate observation defect.
 
+The July 29 [source-task attempt 2 review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-29-agent-workspace-source-task-rq1-preflight-attempt-2-review.md) found prepare_environment combined cgroup movement, credentials, path construction and environment changes but assigned every failure to move_errno. The repair separated the actual cgroup operation from internal_errno. This was a source-review attribution defect; it does not establish an observed cgroup failure or change the correct task outcomes recorded in that run.
+
 ## Root cause
 
 The parent’s error interface discarded the child exit and specific failed predicate. Both attempt reviews identify this evidence limitation.

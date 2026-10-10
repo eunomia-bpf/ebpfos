@@ -8,6 +8,8 @@ The 2026-08-15 [historical experiment-real-file-20260815T025641-0700/plan-review
 
 An earlier, related [June 14 cache content review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-14-w4-cache-content-oracle-review.md) explicitly withheld a real content-hash-mismatch claim: userspace copied the same TSV SHA256 prefix into both expected_hash[0] and observed_hash[0]. The corrected map-dispatch fixture under `results/phase1/20260614T-w4-cache-content-map/` passed, but equal copied values only witnessed its state-dispatch setup. Independently hashing the actual selected bytes would test content integrity at extra read/compute cost; retaining the narrower dispatch claim requires no such measurement. This is a diagnosed observation limit, not a report of actual corrupted-cache acceptance.
 
+The July 28 [service implementation review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-service-config-rotation-implementation-review.md) found another observation-only defect: the runner checked HTTP bytes internally but wrote the expected response label into raw state. It was changed to record actual bytes from a new request, with JSON-safe encoding. The record identifies a review defect, not a guest wrong-body acceptance. An internal comparison can support bounded correctness while still leaving an independently unrecomputable raw claim; preserving the consumed bytes adds small request/record effort.
+
 ## Root cause
 
 The proposed evidence and the mechanism shared the same reporting source, so a reporting error could agree with the claim without witnessing actual state.
