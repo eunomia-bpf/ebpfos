@@ -1,0 +1,20 @@
+scope,metric,value,detail
+queued request,active_parent_restarted,False,no replay compiler/KVM call or timing yet
+queued request,baseline_plugin,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,no replay compiler/KVM call or timing yet
+queued request,canonical_inputs_copied,False,no replay compiler/KVM call or timing yet
+queued request,expected_baseline,wk-20261010T132432Z,no replay compiler/KVM call or timing yet
+queued request,observed_unix,1791639970.645972,no replay compiler/KVM call or timing yet
+queued request,parent,results/wk-20261010T132432Z,no replay compiler/KVM call or timing yet
+queued request,preceding_measurement_seconds,2106.159049632959,no replay compiler/KVM call or timing yet
+queued request,preceding_run,results/wk-20261010T103220Z,no replay compiler/KVM call or timing yet
+queued request,replacement_plugin,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb,no replay compiler/KVM call or timing yet
+queued request,request,"{""plugin"": ""loop-counts.so"", ""purpose"": ""after the completed 132432 canonical cache migration: repeat the recorded prior-loop-plugin-only full-image latency control; freeze all other baseline artifacts/pass order and canonical inputs; selected artifact comparison, not an isolated heuristic or typical-change distribution"", ""replacement"": ""/workspaces/repository/.build/wk-whole-kernel/post-cache-loop-replay/loop-counts.so""}",no replay compiler/KVM call or timing yet
+queued request,scope,queued sequential whole-image one-plugin timing; no replay compiler/KVM call yet,no replay compiler/KVM call or timing yet
+queued request,starts,existing single_pass_benchmark.pending hook after the sole active canonical full run finishes and publishes,no replay compiler/KVM call or timing yet
+preceding completed replay,compilation,653.9650302128866,seconds; complete prior scope only
+preceding completed replay,load_preparation,317.78399855829775,seconds; complete prior scope only
+preceding completed replay,stock_verdicts,690.6575101017952,seconds; complete prior scope only
+preceding completed replay,audit,91.06691349484026,seconds; complete prior scope only
+preceding completed replay,stock_load_reused,13701,prior actual stock operation count
+preceding completed replay,stock_load_executed,336,prior actual stock operation count
+queued artifact,compressed bytes,31408,generated plugin; canonical assets never copied
