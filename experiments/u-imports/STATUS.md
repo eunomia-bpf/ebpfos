@@ -19,8 +19,12 @@ Later WK timing comparison `103220Z` deliberately replays the prior loop plugin:
 +5 admissions overall, -1 closure (`tk_xtime_add` rejects infinite loop).
 The [artifact check/CSV](subtraction-loops-20261010.md) confirms the replacement
 lacks the subtraction pass; the admitted-run artifact and current source retain
-it. This replay loss does not require changing the current rule. No independent
-batch or new KVM run was launched.
+it. Completed frozen-input replay `155611Z` reproduces the same old-plugin
+loss at instruction 35 (six admission gains, one loss; 25.34 minutes).
+Saved plugin hashes match the previously checked artifacts; active current-source
+`162136Z` restores the admitted-run plugin, with its verdict still pending.
+This replay loss does not require changing the current rule. No independent
+batch, compiler change or new U KVM run was launched.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |

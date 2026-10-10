@@ -14,6 +14,16 @@ LLVM 18 accepts `ebpfos-subtraction-loops` from the admitted-run plugin
 This diagnoses the replay's loss; it does not repair or claim admission for
 that deliberately older artifact. No compiler change or new KVM run occurred.
 
+WK's completed [frozen-input replay `155611Z`](../../docs/history/wk-runs/wk-20261010T155611Z-delta.md)
+reproduces that loss at instruction 35. Direct SHA-256 readback of saved
+plugins matches the two already checked artifacts: canonical `132432Z`
+uses `fcdfd7aa…`; the diagnostic replay uses `87d2925b…`. The five-row CSV
+also records that active current-source `162136Z` restores `fcdfd7aa…`;
+its verdict is pending, not claimed admitted. No registration test was rerun.
+The replay takes 25.34 minutes, has six admission gains and one loss, and
+changes a plugin containing two passes. It does not establish a new U gain
+or a regression in the current rule.
+
 The generic C++ rule is in `subtraction_loops.h`, called by the existing
 finite-effect pass; WK's recipe requires no change. It selects only pure
 single-block loops with an entry proof `x >= divisor` and recurrence
