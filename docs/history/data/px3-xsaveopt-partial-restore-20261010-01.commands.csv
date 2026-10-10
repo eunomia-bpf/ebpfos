@@ -1,0 +1,23 @@
+source,sequence,argv
+commands.json.gz,0,"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""b809cfaaf37b"", ""Makefile"", ""Kbuild"", ""include"", ""arch/x86"", ""scripts"", ""mm/vmalloc.c""]"
+commands.json.gz,1,"[""make"", ""-s"", ""-C"", ""/workspaces/repository/results/px3-xsaveopt-partial-restore-20261010-01/build-qj4_n4q1/source"", ""O=/workspaces/repository/results/px3-xsaveopt-partial-restore-20261010-01/build-qj4_n4q1/prepared"", ""M=/workspaces/repository/results/px3-xsaveopt-partial-restore-20261010-01/build-qj4_n4q1/module"", ""-j2"", ""modules""]"
+commands.json.gz,2,"[""objdump"", ""-dr"", ""/workspaces/repository/results/px3-xsaveopt-partial-restore-20261010-01/build-qj4_n4q1/module/probe.o""]"
+commands.json.gz,3,"[""gcc"", ""--version""]"
+commands.json.gz,4,"[""uname"", ""-a""]"
+commands.json.gz,5,"[""qemu-system-x86_64"", ""--version""]"
+linux-command.json.gz,0,qemu-system-x86_64
+linux-command.json.gz,1,-enable-kvm
+linux-command.json.gz,2,-cpu
+linux-command.json.gz,3,host
+linux-command.json.gz,4,-smp
+linux-command.json.gz,5,4
+linux-command.json.gz,6,-m
+linux-command.json.gz,7,512
+linux-command.json.gz,8,-kernel
+linux-command.json.gz,9,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+linux-command.json.gz,10,-initrd
+linux-command.json.gz,11,/workspaces/repository/results/px3-xsaveopt-partial-restore-20261010-01/px3-mcdgg2a_/initrd.gz
+linux-command.json.gz,12,-append
+linux-command.json.gz,13,console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init log_buf_len=8M
+linux-command.json.gz,14,-nographic
+linux-command.json.gz,15,-no-reboot
