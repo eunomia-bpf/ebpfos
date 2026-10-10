@@ -803,6 +803,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Restoring a base archive overwrote newer compiled objects](lessons/archive-overlay-order.md) — Wrong extraction order replaced 66 deltas before the replay was corrected.
 - [Rebuilding mutable outputs overwrote their hardlinked snapshots](lessons/hardlinked-output-snapshots.md) — Shared inodes did not preserve independent control artifacts.
 - [One field observation changed the chosen component boundary](lessons/weighted-cut-tie-instability.md) — A weighted-cut cost tie and one sparse trace observation changed ten pipe placements.
+- [A reused counter mislabeled the planner summary](lessons/planner-taxonomy-reused-counter.md) — The printed taxonomy contained proposed composition edges rather than coverage reasons; the separately written tables stayed correct.
 - [Earlier field trace offsets no longer matched the planner's source layout](lessons/field-trace-key-layout-drift.md) — Seventeen recorded executions remained unmatched rather than being transferred across changed offsets.
 - [Two assembly scanners classified the same instruction differently](lessons/assembly-census-class-parity.md) — Correct totals concealed inconsistent subtotals and stale prose.
 - [Missing inline sites were mistaken for multi-instruction-only forms](lessons/assembly-form-coverage-set-direction.md) — A reverse set difference does not explain why a source form is absent.
