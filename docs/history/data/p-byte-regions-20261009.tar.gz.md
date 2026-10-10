@@ -1,34 +1,38 @@
-# p-byte-regions-20261009.tar.gz
+# Byte logical updates in source-owned word regions: historical evidence
 
-Reviewed 2026-10-10 from `results/p-byte-regions-20261009.tar.gz`; named run date 2026-10-09. No new execution.
+Raw: `results/p-byte-regions-20261009.tar.gz`. Original key data: [p-byte-regions-20261009.tar.gz.key.csv](p-byte-regions-20261009.tar.gz.key.csv).
+[Source/schema extract](p-byte-regions-20261009.tar.gz.schema.csv) preserves all four original tables,
+actual saved writers/consumers, small saved JSON and the previous analysis's
+technical observations. This review ran no compiler, verifier or guest.
 
-## Scope
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Byte logical updates in source-owned word regions | Unmeasured; no Linux-function/WK credit | Two saved nested attempts report 1,024 native/eBPF pairs each, zero differences; native aliasing limits these to diagnostics. |
 
-Retained p byte regions 20261009 experiment output.
+## Current result and open problems
 
-No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
+Saved MC replay lowers OR8mi sites and removes eight functions from remaining inline assembly, including three CORE names, with no entering functions. Those compiler changes establish no stock admission gain. LLVM 18.1.3 identities distinguish canonical native/admission image b068d04 from U execution image eeb5abc. The saved alias-fixture note says earlier controls read a 64-bit object through an unsigned pointer; their native comparisons are diagnostics only. It reports a later control using separate unsigned and unsigned-long arrays, but this archive's nested attempts do not establish that later control's execution. [Native oracle limitation](../../lessons/native-word-array-alias-oracle.md), source-owned region proof and pointer-type refusals and Linux/WK admission remain separate obligations.
+Nested saved logs: [p-byte-regions-20261009.tar.gz.nested-kvm.001.csv](p-byte-regions-20261009.tar.gz.nested-kvm.001.csv), [p-byte-regions-20261009.tar.gz.nested-kvm.002.csv](p-byte-regions-20261009.tar.gz.nested-kvm.002.csv). They preserve archive/member coordinates, commands, verifier results and saved observations. Alias-fixture and pre-pointer-control attempts remain separately named; independent complete saved CASE comparisons agree with their summaries. This checks saved observations and does not cure the recorded source aliasing violation or establish atomic concurrency.
+Source/compiler identities, commands and failed attempts remain in CSV.
+Host replay, source inventories and artifact/ELF classifications are build
+diagnostics, with no boot/BusyBox or concurrency proof. Original large lists
+retain their selected counts/distributions; repeated log lines retain
+occurrence/first-last information rather than full repetition order.
 
-Retained compiler preparation and source snapshot: the original assembly baseline records 27,324 inline sites, 27,292 decoded sites and one failure form. Four archived source-input tables retain unresolved schemas. This is historical compiler diagnostic evidence, not a new WK run or admission gain.
+## Table meaning
 
-## Observations
-
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `p-byte-regions-20261009/baseline-mc.log` | `diagnostic` | P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2 |
-| `p-byte-regions-20261009/baseline-mc.log` | `diagnostic` | P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed |
-| `p-byte-regions-20261009/baseline-mc.log` | `diagnostic` | P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed |
-| `p-byte-regions-20261009/baseline-mc.json` | `failure_forms\[0].asm` | .byte 0xf3,0x0f,0xa6,0xd0 |
-| `p-byte-regions-20261009/baseline-mc.json` | `failure_forms\[0].constraints` | ={ax},={cx},={si},{di},0,1,2,~{memory},~{dirflag},~{fpsr},~{flags} |
-| `p-byte-regions-20261009/baseline-mc.json` | `failure_forms\[0].first_function` | sha256_blocks_phe |
-
-
-[Key extract](p-byte-regions-20261009.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
-
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
-
-Inspection streamed 585 regular members; 46 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+The ownership declarations and decimal expected IDs match historical
+`e3a8a9736` and `1f8543dc9`: owned pointer/count declarations and `zero owner
+field` are distinct directives; IDs belong to the historical fixture image.
+The other two tables already have explicit distinct named headers. Their
+saved C++ writer and image-ID consumer confirm recipe/opcode/encoding,
+operation, descriptor, service and ABI fields. Recipe proof/hash labels
+record historical catalog data; they establish no new proof, admission or
+current-image identity. Exact fixture-table comparison also matches
+`1f8543dc9`. The removed migration route is not restored.
 
 ## Retention
 
-Raw retained: 4 extraction limitations. p-byte-regions-20261009/compiler-source/migrate/rules.tsv: column meanings unknown; row count includes the first positional record. p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: column meanings unknown; row count includes the first positional record. p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+All four table-schema holds are resolved. Raw remains until this analysis
+and every companion CSV are pushed. Earlier positional observations remain
+alongside the named recovery.

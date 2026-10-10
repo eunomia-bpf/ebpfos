@@ -1,0 +1,698 @@
+member,line_in_preview,record,key,value
+docs/history/data/p-byte-regions-20261009.tar.gz.md,1,prior_analysis,text,# p-byte-regions-20261009.tar.gz
+docs/history/data/p-byte-regions-20261009.tar.gz.md,2,prior_analysis,text,
+docs/history/data/p-byte-regions-20261009.tar.gz.md,3,prior_analysis,text,Reviewed 2026-10-10 from `results/p-byte-regions-20261009.tar.gz`; named run date 2026-10-09. No new execution.
+docs/history/data/p-byte-regions-20261009.tar.gz.md,4,prior_analysis,text,
+docs/history/data/p-byte-regions-20261009.tar.gz.md,5,prior_analysis,text,## Scope
+docs/history/data/p-byte-regions-20261009.tar.gz.md,6,prior_analysis,text,
+docs/history/data/p-byte-regions-20261009.tar.gz.md,7,prior_analysis,text,Retained p byte regions 20261009 experiment output.
+docs/history/data/p-byte-regions-20261009.tar.gz.md,8,prior_analysis,text,
+docs/history/data/p-byte-regions-20261009.tar.gz.md,9,prior_analysis,text,"No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV."
+docs/history/data/p-byte-regions-20261009.tar.gz.md,10,prior_analysis,text,
+docs/history/data/p-byte-regions-20261009.tar.gz.md,11,prior_analysis,text,"Retained compiler preparation and source snapshot: the original assembly baseline records 27,324 inline sites, 27,292 decoded sites and one failure form. Four archived source-input tables retain unresolved schemas. This is historical compiler diagnostic evidence, not a new WK run or admission gain."
+docs/history/data/p-byte-regions-20261009.tar.gz.md,12,prior_analysis,text,
+docs/history/data/p-byte-regions-20261009.tar.gz.md,13,prior_analysis,text,## Observations
+docs/history/data/p-byte-regions-20261009.tar.gz.md,14,prior_analysis,text,
+docs/history/data/p-byte-regions-20261009.tar.gz.md,15,prior_analysis,text,| Raw member | Recorded field | Value |
+docs/history/data/p-byte-regions-20261009.tar.gz.md,16,prior_analysis,text,|---|---|---|
+docs/history/data/p-byte-regions-20261009.tar.gz.md,17,prior_analysis,text,| `p-byte-regions-20261009/baseline-mc.log` | `diagnostic` | P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2 |
+docs/history/data/p-byte-regions-20261009.tar.gz.md,18,prior_analysis,text,| `p-byte-regions-20261009/baseline-mc.log` | `diagnostic` | P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed |
+docs/history/data/p-byte-regions-20261009.tar.gz.md,19,prior_analysis,text,| `p-byte-regions-20261009/baseline-mc.log` | `diagnostic` | P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed |
+docs/history/data/p-byte-regions-20261009.tar.gz.md,20,prior_analysis,text,"| `p-byte-regions-20261009/baseline-mc.json` | `failure_forms\[0].asm` | .byte 0xf3,0x0f,0xa6,0xd0 |"
+docs/history/data/p-byte-regions-20261009.tar.gz.md,21,prior_analysis,text,"| `p-byte-regions-20261009/baseline-mc.json` | `failure_forms\[0].constraints` | ={ax},={cx},={si},{di},0,1,2,~{memory},~{dirflag},~{fpsr},~{flags} |"
+docs/history/data/p-byte-regions-20261009.tar.gz.md,22,prior_analysis,text,| `p-byte-regions-20261009/baseline-mc.json` | `failure_forms\[0].first_function` | sha256_blocks_phe |
+docs/history/data/p-byte-regions-20261009.tar.gz.md,23,prior_analysis,text,
+docs/history/data/p-byte-regions-20261009.tar.gz.md,24,prior_analysis,text,
+docs/history/data/p-byte-regions-20261009.tar.gz.md,25,prior_analysis,text,"[Key extract](p-byte-regions-20261009.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries."
+docs/history/data/p-byte-regions-20261009.tar.gz.md,26,prior_analysis,text,
+docs/history/data/p-byte-regions-20261009.tar.gz.md,27,prior_analysis,text,"Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence."
+docs/history/data/p-byte-regions-20261009.tar.gz.md,28,prior_analysis,text,
+docs/history/data/p-byte-regions-20261009.tar.gz.md,29,prior_analysis,text,"Inspection streamed 585 regular members; 46 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions."
+docs/history/data/p-byte-regions-20261009.tar.gz.md,30,prior_analysis,text,
+docs/history/data/p-byte-regions-20261009.tar.gz.md,31,prior_analysis,text,## Retention
+docs/history/data/p-byte-regions-20261009.tar.gz.md,32,prior_analysis,text,
+docs/history/data/p-byte-regions-20261009.tar.gz.md,33,prior_analysis,text,Raw retained: 4 extraction limitations. p-byte-regions-20261009/compiler-source/migrate/rules.tsv: column meanings unknown; row count includes the first positional record. p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: column meanings unknown; row count includes the first positional record. p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
+docs/history/data/p-byte-regions-20261009.tar.gz.md,34,prior_analysis,text,
+p-byte-regions-20261009/alias-fixture-note.txt,1,saved_note,text,Earlier fixtures read a 64-bit object through an unsigned pointer. Those native comparisons are diagnostics only. The final fixture uses separate unsigned and unsigned-long arrays and is rerun in KVM.
+p-byte-regions-20261009/assembly-exit.json,0,complete_saved_json,data,"{""rc"": 0}"
+p-byte-regions-20261009/baseline-mc-exit.json,0,complete_saved_json,data,"{""rc"": 0}"
+p-byte-regions-20261009/candidate-mc-exit.json,0,complete_saved_json,data,"{""rc"": 0}"
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,0,source_schema,exact_table_source,e3a8a9736:tools/componentizer/migrate/rules.tsv
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,0,source_schema,historical_consumer_evidence,docs/history/data/v-global-address-words-20261009.tar.gz.schema.csv
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,1,original,text,"# Owned array cardinality is a semantic ownership fact, not encoded in BTF."
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,2,original,text,# owner_type pointer_field scalar_count_field
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,3,original,text,pipe_inode_info bufs ring_size
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,3,source_defined,record_kind,owned_array_cardinality
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,3,source_defined,owner_type,pipe_inode_info
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,3,source_defined,pointer_field,bufs
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,3,source_defined,scalar_count_field,ring_size
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,4,original,text,"# BTF calls private an integer, but pipe_buf_operations can use it as an"
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,5,original,text,# opaque pointer. Only the zero-valued anonymous-buffer case is portable.
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,6,original,text,zero pipe_buffer private
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,6,source_defined,record_kind,zero_only
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,6,source_defined,owner_type,pipe_buffer
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,6,source_defined,field,private
+p-byte-regions-20261009/compiler-source/migrate/rules.tsv,6,source_defined,generator_field_kind,GM_ZERO
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,410,actual_saved_writer,text,"        hex(instruction.bytes), status, requirement});"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,411,actual_saved_writer,text,  }
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,412,actual_saved_writer,text,"  write(directory, ""candidate-opcodes.tsv"", text);"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,413,actual_saved_writer,text,}
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,414,actual_saved_writer,text,
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,415,actual_saved_writer,text,inline void emitOpcodes(StringRef directory) {
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,416,actual_saved_writer,text,"  std::string header = banner(), manifest;"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,417,actual_saved_writer,text,"  raw_string_ostream out(header), report(manifest);"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,418,actual_saved_writer,text,"  out << ""/* Include after linux/bpf.h and crypto/sha2.h. */\nenum ebpfos_kop_opcode_index {\n"";"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,419,actual_saved_writer,text,  unsigned index = 0;
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,420,actual_saved_writer,text,  for (const auto &row : opcodeRecipes())
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,421,actual_saved_writer,text,"    out << ""\tEBPFOS_KOP_OPCODE_"" << row.id << "" = "" << index++ << "",\n"";"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,422,actual_saved_writer,text,"  out << ""};\nenum ebpfos_kop_opcode_proof_kind {\n\tEBPFOS_KOP_PROOF_RETURN_ZERO = 1,\n\tEBPFOS_KOP_PROOF_TYPED_EFFECT = 2,\n};\n"""
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,423,actual_saved_writer,text,"      << ""struct ebpfos_kop_opcode_spec {\n\tconst char *opcode;\n\tu8 native_len;\n\tu8 native[48];\n\tu8 semantic_sha256[SHA256_DIGEST_SIZE];\n\tu8 proof_kind;\n\tu8 proof_len;\n\tstruct bpf_insn proof[8];\n};\n"""
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,424,actual_saved_writer,text,"      << ""static const struct ebpfos_kop_opcode_spec ebpfos_kop_opcode_specs[] = {\n"";"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,425,actual_saved_writer,text,"  report << ""recipe_id\tmc_opcode\tabi_asm\tinstruction_hex\tnative_hex\tproof\tsemantic_sha256\tkfunc_name\tkfunc_abi\tsource_requirement\thost_guard\n"";"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,426,actual_saved_writer,text,  for (unsigned i = 0; i < opcodeRecipes().size(); ++i) {
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,427,actual_saved_writer,text,    const auto &row = opcodeRecipes()[i];
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,428,actual_saved_writer,text,    const auto &instruction = opcodeEncodings()[i];
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,429,actual_saved_writer,text,    auto native = nativeBytes(row.native);
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,430,actual_saved_writer,text,"    if (native.size() > 48) report_fatal_error(""KOperation native exceeds descriptor"");"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,431,actual_saved_writer,text,"    bool pause = row.id == ""PAUSE"";"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,432,actual_saved_writer,text,"    out << ""\t{\n\t\t.opcode = \"""" << row.opcode << ""\"",\n\t\t.native_len = "" << native.size()"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,433,actual_saved_writer,text,"        << "",\n\t\t.native = { "" << cBytes(native) << "" },\n\t\t.semantic_sha256 = { "" << cBytes(digest(row.semantic))"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,434,actual_saved_writer,text,"        << "" },\n\t\t.proof_kind = EBPFOS_KOP_PROOF_"" << (pause ? ""RETURN_ZERO"" : ""TYPED_EFFECT"")"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,435,actual_saved_writer,text,"        << "",\n\t\t.proof_len = 1,\n\t\t.proof = { """
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,436,actual_saved_writer,text,"        << (pause ? ""BPF_MOV64_IMM(BPF_REG_0, 0)"" : ""BPF_RAW_INSN(BPF_JMP | BPF_CALL, 0, BPF_PSEUDO_KFUNC_CALL, 0, 0)"")"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,437,actual_saved_writer,text,"        << "" },\n\t},\n"";"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,438,actual_saved_writer,text,    report << row.id << '\t' << row.opcode << '\t' << row.instruction << '\t' << hex(instruction.bytes)
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,439,actual_saved_writer,text,"           << '\t' << hex(native) << '\t' << (pause ? ""return_zero"" : ""typed_effect"") << '\t' << hex(digest(row.semantic))"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,440,actual_saved_writer,text,"           << ""\tbpf_ebpfos_kop_"" << row.kfunc << '\t' << row.abi << '\t' << row.requirement << '\t' << row.guard << '\n';"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,441,actual_saved_writer,text,  }
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,442,actual_saved_writer,text,"  out << ""};\n#ifdef CONFIG_X86\n#define EBPFOS_KOP_HOST_RDTSCP boot_cpu_has(X86_FEATURE_RDTSCP)\n#define EBPFOS_KOP_HOST_RDSEED boot_cpu_has(X86_FEATURE_RDSEED)\n#define EBPFOS_KOP_HOST_CLFLUSH boot_cpu_has(X86_FEATURE_CLFLUSH)\n#else\n#define EBPFOS_KOP_HOST_RDTSCP false\n#define EBPFOS_KOP_HOST_RDSEED false\n#define EBPFOS_KOP_HOST_CLFLUSH false\n#endif\n"";"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,443,actual_saved_writer,text,"  for (bool x86 : {false, true}) {"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,444,actual_saved_writer,text,"    out << ""#define EBPFOS_KOP_TYPED_"" << (x86 ? ""X86"" : ""PORTABLE"") << ""_ROWS(X) \\\n"";"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,445,actual_saved_writer,text,    SmallVector<const OpcodeRecipe *> selected;
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,446,actual_saved_writer,text,    for (const auto &row : opcodeRecipes())
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,447,actual_saved_writer,text,"      if (row.id != ""PAUSE"" && row.x86Only == x86) selected.push_back(&row);"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,448,actual_saved_writer,text,    for (unsigned i = 0; i < selected.size(); ++i) {
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,449,actual_saved_writer,text,      const auto &row = *selected[i];
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,450,actual_saved_writer,text,"      out << ""\tX("" << row.kfunc << "", "" << row.id << "", "" << row.guard << "");"";"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,451,actual_saved_writer,text,"      out << (i + 1 == selected.size() ? ""\n"" : "" \\\n"");"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,452,actual_saved_writer,text,    }
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,453,actual_saved_writer,text,  }
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,454,actual_saved_writer,text,"  write(directory, ""koperation_opcode.generated.h"", header);"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,455,actual_saved_writer,text,"  write(directory, ""opcode-manifest.tsv"", manifest);"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,456,actual_saved_writer,text,}
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,457,actual_saved_writer,text,
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,458,actual_saved_writer,text,"struct AtomicRecipe { StringRef name, meaning, assembly; };"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,459,actual_saved_writer,text,inline void emitPointerTagBtfBinding(raw_ostream &out);
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,460,actual_saved_writer,text,inline void emitCoreBtfBindings(StringRef directory) {
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,461,actual_saved_writer,text,  static const StringRef operations[] = {
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,462,actual_saved_writer,text,"      ""xadd64"", ""atomic64"", ""atomic32"", ""bit64"", ""compiler_barrier"","
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,463,actual_saved_writer,text,"      ""tzcnt64"", ""load32"", ""current_task"", ""cmp_mask"", ""local_add32"", ""local_add64"","
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,464,actual_saved_writer,text,"      ""local_cmpxchg32"", ""local_cmpxchg64""};"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,465,actual_saved_writer,text,  std::string text;
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,466,actual_saved_writer,text,  raw_string_ostream out(text);
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,467,actual_saved_writer,text,"  out << ""operation\tdescriptor\n"";"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,468,actual_saved_writer,text,  for (StringRef operation : operations)
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,469,actual_saved_writer,text,"    out << operation << ""\tbpf_ebpfos_kop_"" << operation << '\n';"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,470,actual_saved_writer,text,"  write(directory, ""core-btf-bindings.tsv"", text);"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,471,actual_saved_writer,text,}
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,472,actual_saved_writer,text,// Compiler-emitted descriptor/service bindings. The source binder still
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,473,actual_saved_writer,text,// establishes the recipe's requirement; a BTF match alone grants no scope.
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,474,actual_saved_writer,text,inline void emitBtfBindings(StringRef directory) {
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,475,actual_saved_writer,text,  std::string text; raw_string_ostream out(text);
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,476,actual_saved_writer,text,"  out << ""recipe_id\tmc_opcode\tencoding_hex\toperation\tdescriptor\tservice\tabi\n"";"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,477,actual_saved_writer,text,  for (unsigned i = 0; i < opcodeRecipes().size(); ++i) {
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,478,actual_saved_writer,text,    const auto &row = opcodeRecipes()[i];
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,479,actual_saved_writer,text,"    // PAUSE uses the compiler-barrier descriptor's hint payload, rather"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,480,actual_saved_writer,text,    // than a separately registered typed-effect descriptor.
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,481,actual_saved_writer,text,"    if (row.id == ""PAUSE"") continue;"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,482,actual_saved_writer,text,    const auto &instruction = opcodeEncodings()[i];
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,483,actual_saved_writer,text,"    std::string service = ""bpf_ebpfos_x86_"" + row.kfunc.str();"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,484,actual_saved_writer,text,"    if (row.id == ""CLI"") service = ""bpf_local_irq_save"";"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,485,actual_saved_writer,text,"    if (row.id == ""POPF64"" || row.id == ""STI"") service = ""bpf_local_irq_restore"";"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,486,actual_saved_writer,text,    out << row.id << '\t' << instruction.opcode << '\t'
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,487,actual_saved_writer,text,        << hex(instruction.bytes) << '\t' << row.kfunc << '\t'
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,488,actual_saved_writer,text,"        << ""bpf_ebpfos_kop_"" << row.kfunc << '\t' << service << '\t'"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,489,actual_saved_writer,text,        << row.abi << '\n';
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,490,actual_saved_writer,text,  }
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,491,actual_saved_writer,text,  emitPointerTagBtfBinding(out);
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,492,actual_saved_writer,text,"  write(directory, ""btf-bindings.tsv"", text);"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,493,actual_saved_writer,text,  emitCoreBtfBindings(directory);
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,494,actual_saved_writer,text,}
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,495,actual_saved_writer,text,
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,496,actual_saved_writer,text,"inline void emitAtomic(StringRef directory, unsigned bits) {"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,497,actual_saved_writer,text,"  std::string family = ""atomic"" + std::to_string(bits), size = std::to_string(bits);"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,498,actual_saved_writer,text,"  std::string src = bits == 64 ? ""%rsi"" : ""%esi"", dst = bits == 64 ? ""%rax"" : ""%eax"";"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,499,actual_saved_writer,text,"  std::string suffix = bits == 64 ? ""q"" : ""l"", word = ""u"" + size;"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,500,actual_saved_writer,text,"  std::string cmpSource = bits == 64 ? ""%rdx"" : ""%edx"";"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,501,actual_saved_writer,text,"  std::vector<std::array<std::string, 3>> owned;"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,502,actual_saved_writer,text,"  auto add = [&](StringRef name, std::string meaning, std::string assembly) {"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,503,actual_saved_writer,text,"    owned.push_back({name.str(), std::move(meaning), std::move(assembly)});"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,504,actual_saved_writer,text,  };
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,505,actual_saved_writer,text,"  add(""xchg"", ""old=atomic_exchange_""+word+""(ptr,value)"", ""mov""+suffix+"" ""+src+"", ""+dst+""\nxchg""+suffix+"" ""+dst+"", (%rdi)"");"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,506,actual_saved_writer,text,"  add(""cmpxchg"", ""old=atomic_cmpxchg_""+word+""(ptr,expected,value)"", ""mov""+suffix+"" ""+cmpSource+"", ""+dst+""\nlock cmpxchg""+suffix+"" ""+src+"", (%rdi)"");"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,507,actual_saved_writer,text,"  add(""add"", ""old=atomic_fetch_add_""+word+""(ptr,value)"", ""mov""+suffix+"" ""+src+"", ""+dst+""\nlock xadd""+suffix+"" ""+dst+"", (%rdi)"");"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,508,actual_saved_writer,text,"  for (auto item : {std::make_pair(""inc"", ""1""), std::make_pair(""dec"", ""-1"")})"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,509,actual_saved_writer,text,"    add(item.first, ""old=atomic_fetch_add_""+word+""(ptr,""+item.second+"")"", ""mov""+suffix+"" $""+item.second+"", ""+dst+""\nlock xadd""+suffix+"" ""+dst+"", (%rdi)"");"
+p-byte-regions-20261009/compiler-source/plan/koperation_data.h,510,actual_saved_writer,text,"  for (StringRef operation : {StringRef(""and""), StringRef(""or"")})"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,1,actual_saved_consumer,text,#!/bin/sh
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,2,actual_saved_consumer,text,# SPDX-License-Identifier: GPL-2.0-only
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,3,actual_saved_consumer,text,# Read KOperation BTF IDs from the image that will actually boot in KVM.
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,4,actual_saved_consumer,text,set -eu
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,5,actual_saved_consumer,text,"root=$(CDPATH='' cd -- ""$(dirname -- ""$0"")/../../.."" && pwd)"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,6,actual_saved_consumer,text,image=${1:?kernel bzImage required}
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,7,actual_saved_consumer,text,bindings=${2:-}
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,8,actual_saved_consumer,text,scratch=$(mktemp -d)
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,9,actual_saved_consumer,text,"trap 'rm -rf ""$scratch""' EXIT HUP INT TERM"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,10,actual_saved_consumer,text,core_bindings=
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,11,actual_saved_consumer,text,"if [ -n ""$bindings"" ]; then"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,12,actual_saved_consumer,text,"  core_bindings=$(dirname -- ""$bindings"")/core-btf-bindings.tsv"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,13,actual_saved_consumer,text,fi
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,14,actual_saved_consumer,text,"if [ -z ""$bindings"" ] || [ ! -f ""$core_bindings"" ]; then"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,15,actual_saved_consumer,text,  # Use the lifter's MC catalog even before the compiler driver has built
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,16,actual_saved_consumer,text,  # its plugin. Older supplied manifests also use this compiler-emitted
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,17,actual_saved_consumer,text,  # required baseline; their optional manifest remains the caller's input.
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,18,actual_saved_consumer,text,"  clang++ -O2 ""$root/tools/componentizer/plan/koperation_bindings.cpp"" \"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,19,actual_saved_consumer,text,"    -o ""$scratch/bindings"" \"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,20,actual_saved_consumer,text,"    $(llvm-config --cxxflags --ldflags --libs core passes mc mcparser x86) -Wl,-z,defs"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,21,actual_saved_consumer,text,"  ""$scratch/bindings"" ""$scratch"""
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,22,actual_saved_consumer,text,"  if [ -z ""$bindings"" ]; then bindings=$scratch/btf-bindings.tsv; fi"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,23,actual_saved_consumer,text,  core_bindings=$scratch/core-btf-bindings.tsv
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,24,actual_saved_consumer,text,fi
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,25,actual_saved_consumer,text,"""$root/kernel/scripts/extract-vmlinux"" ""$image"" > ""$scratch/vmlinux"""
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,26,actual_saved_consumer,text,"cc -O2 -Wall -Wextra -Werror -I ""$root/kernel/tools/lib"" \"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,27,actual_saved_consumer,text,"  -o ""$scratch/btf-id"" ""$root/tools/componentizer/plan/koperation_btf_id.c"" \"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,28,actual_saved_consumer,text,  -l:libbpf.so.1 -lelf -lz
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,29,actual_saved_consumer,text,tab=$(printf '\t')
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,30,actual_saved_consumer,text,"while IFS=""$tab"" read -r operation descriptor; do"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,31,actual_saved_consumer,text,"  [ ""$operation"" != operation ] || continue"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,32,actual_saved_consumer,text,"  id=$(""$scratch/btf-id"" ""$scratch/vmlinux"" ""$descriptor"")"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,33,actual_saved_consumer,text,"  printf '%s\t%s\n' ""$operation"" ""$id"""
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,34,actual_saved_consumer,text,"done < ""$core_bindings"""
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,35,actual_saved_consumer,text,# The C++ catalog supplies opcode descriptors and their proof ABIs.
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,36,actual_saved_consumer,text,# Missing symbols or incompatible ABIs leave those optional operations absent.
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,37,actual_saved_consumer,text,"while IFS=""$tab"" read -r recipe opcode encoding operation descriptor service abi; do"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,38,actual_saved_consumer,text,"  [ ""$recipe"" != recipe_id ] || continue"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,39,actual_saved_consumer,text,"  if id=$(""$scratch/btf-id"" ""$scratch/vmlinux"" ""$descriptor"" ""$abi"") &&"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,40,actual_saved_consumer,text,"     { [ ""$service"" = - ] ||"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,41,actual_saved_consumer,text,"       ""$scratch/btf-id"" ""$scratch/vmlinux"" ""$service"" ""$abi"" >/dev/null; }; then"
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,42,actual_saved_consumer,text,"    printf '%s\t%s\n' ""$operation"" ""$id"""
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,43,actual_saved_consumer,text,  fi
+p-byte-regions-20261009/compiler-source/plan/koperation_image_ids.sh,44,actual_saved_consumer,text,"done < ""$bindings"""
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,source_schema,exact_table_source,1f8543dc9:tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,source_schema,historical_consumer_evidence,docs/history/data/v-global-address-words-20261009.tar.gz.schema.csv
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,original,text,xadd64	29746
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,source_defined,operation,xadd64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,source_defined,fixture_image_btf_function_id_decimal,29746
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,original,text,atomic64	29723
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,source_defined,operation,atomic64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,source_defined,fixture_image_btf_function_id_decimal,29723
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,original,text,atomic32	29722
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,source_defined,operation,atomic32
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,source_defined,fixture_image_btf_function_id_decimal,29722
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,original,text,bit64	29724
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,source_defined,operation,bit64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,source_defined,fixture_image_btf_function_id_decimal,29724
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,original,text,compiler_barrier	29730
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,source_defined,operation,compiler_barrier
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,source_defined,fixture_image_btf_function_id_decimal,29730
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,original,text,tzcnt64	29745
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,source_defined,operation,tzcnt64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,source_defined,fixture_image_btf_function_id_decimal,29745
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,original,text,load32	29734
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,source_defined,operation,load32
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,source_defined,fixture_image_btf_function_id_decimal,29734
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,original,text,current_task	29732
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,source_defined,operation,current_task
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,source_defined,fixture_image_btf_function_id_decimal,29732
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,original,text,cmp_mask	29729
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,source_defined,operation,cmp_mask
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,source_defined,fixture_image_btf_function_id_decimal,29729
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,original,text,pushf64	29738
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,source_defined,operation,pushf64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,source_defined,fixture_image_btf_function_id_decimal,29738
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,original,text,cli_save	29727
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,source_defined,operation,cli_save
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,source_defined,fixture_image_btf_function_id_decimal,29727
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,original,text,popf64_restore	29735
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,source_defined,operation,popf64_restore
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,source_defined,fixture_image_btf_function_id_decimal,29735
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,original,text,read_cr3	29743
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,source_defined,operation,read_cr3
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,source_defined,fixture_image_btf_function_id_decimal,29743
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,original,text,read_cr0	29741
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,source_defined,operation,read_cr0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,source_defined,fixture_image_btf_function_id_decimal,29741
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,original,text,read_cr2	29742
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,source_defined,operation,read_cr2
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,source_defined,fixture_image_btf_function_id_decimal,29742
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,original,text,read_cr4	29744
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,source_defined,operation,read_cr4
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,source_defined,fixture_image_btf_function_id_decimal,29744
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,original,text,rdtsc	29739
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,source_defined,operation,rdtsc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,source_defined,fixture_image_btf_function_id_decimal,29739
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,original,text,rdtscp	29740
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,source_defined,operation,rdtscp
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,source_defined,fixture_image_btf_function_id_decimal,29740
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,original,text,cpuid	29731
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,source_defined,operation,cpuid
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,source_defined,fixture_image_btf_function_id_decimal,29731
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,original,text,clflush	29725
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,source_defined,operation,clflush
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,source_defined,fixture_image_btf_function_id_decimal,29725
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,original,text,clflushopt	29726
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,source_defined,operation,clflushopt
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,source_defined,fixture_image_btf_function_id_decimal,29726
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,original,text,clwb	29728
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,source_defined,operation,clwb
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,source_defined,fixture_image_btf_function_id_decimal,29728
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,original,text,prefetcht0	29736
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,source_defined,operation,prefetcht0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,source_defined,fixture_image_btf_function_id_decimal,29736
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,original,text,prefetchw	29737
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,source_defined,operation,prefetchw
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,source_defined,fixture_image_btf_function_id_decimal,29737
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,source_defined,scope,historical fixture image; not run-image or current-image ID discovery
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,source_schema,exact_table_source,1f8543dc9:tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,source_schema,historical_consumer_evidence,docs/history/data/v-global-address-words-20261009.tar.gz.schema.csv
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,1,original,text,recipe_id	mc_opcode	encoding_hex	operation	descriptor	service	abi
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,2,original,text,PUSHF64	PUSHF64	9c	pushf64	bpf_ebpfos_kop_pushf64	bpf_ebpfos_x86_pushf64	u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,2,named_table,recipe_id,PUSHF64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,2,named_table,mc_opcode,PUSHF64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,2,named_table,encoding_hex,9c
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,2,named_table,operation,pushf64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,2,named_table,descriptor,bpf_ebpfos_kop_pushf64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,2,named_table,service,bpf_ebpfos_x86_pushf64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,2,named_table,abi,u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,3,original,text,CLI	CLI	fa	cli_save	bpf_ebpfos_kop_cli_save	bpf_local_irq_save	void(unsigned long*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,3,named_table,recipe_id,CLI
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,3,named_table,mc_opcode,CLI
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,3,named_table,encoding_hex,fa
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,3,named_table,operation,cli_save
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,3,named_table,descriptor,bpf_ebpfos_kop_cli_save
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,3,named_table,service,bpf_local_irq_save
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,3,named_table,abi,void(unsigned long*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,4,original,text,POPF64	POPF64	9d	popf64_restore	bpf_ebpfos_kop_popf64_restore	bpf_local_irq_restore	void(unsigned long*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,4,named_table,recipe_id,POPF64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,4,named_table,mc_opcode,POPF64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,4,named_table,encoding_hex,9d
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,4,named_table,operation,popf64_restore
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,4,named_table,descriptor,bpf_ebpfos_kop_popf64_restore
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,4,named_table,service,bpf_local_irq_restore
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,4,named_table,abi,void(unsigned long*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,5,original,text,STI	STI	fb	sti_restore	bpf_ebpfos_kop_sti_restore	bpf_local_irq_restore	void(unsigned long*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,5,named_table,recipe_id,STI
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,5,named_table,mc_opcode,STI
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,5,named_table,encoding_hex,fb
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,5,named_table,operation,sti_restore
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,5,named_table,descriptor,bpf_ebpfos_kop_sti_restore
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,5,named_table,service,bpf_local_irq_restore
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,5,named_table,abi,void(unsigned long*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,6,original,text,MOV64rc	MOV64rc	0f20d8	read_cr3	bpf_ebpfos_kop_read_cr3	bpf_ebpfos_x86_read_cr3	u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,6,named_table,recipe_id,MOV64rc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,6,named_table,mc_opcode,MOV64rc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,6,named_table,encoding_hex,0f20d8
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,6,named_table,operation,read_cr3
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,6,named_table,descriptor,bpf_ebpfos_kop_read_cr3
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,6,named_table,service,bpf_ebpfos_x86_read_cr3
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,6,named_table,abi,u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,7,original,text,READ_CR0	MOV64rc	0f20c0	read_cr0	bpf_ebpfos_kop_read_cr0	bpf_ebpfos_x86_read_cr0	u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,7,named_table,recipe_id,READ_CR0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,7,named_table,mc_opcode,MOV64rc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,7,named_table,encoding_hex,0f20c0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,7,named_table,operation,read_cr0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,7,named_table,descriptor,bpf_ebpfos_kop_read_cr0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,7,named_table,service,bpf_ebpfos_x86_read_cr0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,7,named_table,abi,u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,8,original,text,READ_CR2	MOV64rc	0f20d0	read_cr2	bpf_ebpfos_kop_read_cr2	bpf_ebpfos_x86_read_cr2	u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,8,named_table,recipe_id,READ_CR2
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,8,named_table,mc_opcode,MOV64rc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,8,named_table,encoding_hex,0f20d0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,8,named_table,operation,read_cr2
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,8,named_table,descriptor,bpf_ebpfos_kop_read_cr2
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,8,named_table,service,bpf_ebpfos_x86_read_cr2
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,8,named_table,abi,u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,9,original,text,READ_CR4	MOV64rc	0f20e0	read_cr4	bpf_ebpfos_kop_read_cr4	bpf_ebpfos_x86_read_cr4	u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,9,named_table,recipe_id,READ_CR4
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,9,named_table,mc_opcode,MOV64rc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,9,named_table,encoding_hex,0f20e0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,9,named_table,operation,read_cr4
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,9,named_table,descriptor,bpf_ebpfos_kop_read_cr4
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,9,named_table,service,bpf_ebpfos_x86_read_cr4
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,9,named_table,abi,u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,10,original,text,RELOAD_CR3	MOV64cr	0f22d8	reload_cr3	bpf_ebpfos_kop_reload_cr3	bpf_ebpfos_x86_reload_cr3	u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,10,named_table,recipe_id,RELOAD_CR3
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,10,named_table,mc_opcode,MOV64cr
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,10,named_table,encoding_hex,0f22d8
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,10,named_table,operation,reload_cr3
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,10,named_table,descriptor,bpf_ebpfos_kop_reload_cr3
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,10,named_table,service,bpf_ebpfos_x86_reload_cr3
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,10,named_table,abi,u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,11,original,text,RDTSC	RDTSC	0f31	rdtsc	bpf_ebpfos_kop_rdtsc	bpf_ebpfos_x86_rdtsc	u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,11,named_table,recipe_id,RDTSC
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,11,named_table,mc_opcode,RDTSC
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,11,named_table,encoding_hex,0f31
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,11,named_table,operation,rdtsc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,11,named_table,descriptor,bpf_ebpfos_kop_rdtsc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,11,named_table,service,bpf_ebpfos_x86_rdtsc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,11,named_table,abi,u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,12,original,text,RDTSCP	RDTSCP	0f01f9	rdtscp	bpf_ebpfos_kop_rdtscp	bpf_ebpfos_x86_rdtscp	u64(u32*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,12,named_table,recipe_id,RDTSCP
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,12,named_table,mc_opcode,RDTSCP
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,12,named_table,encoding_hex,0f01f9
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,12,named_table,operation,rdtscp
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,12,named_table,descriptor,bpf_ebpfos_kop_rdtscp
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,12,named_table,service,bpf_ebpfos_x86_rdtscp
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,12,named_table,abi,u64(u32*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,13,original,text,RDSEED64	RDSEED64r	480fc7f8	rdseed64	bpf_ebpfos_kop_rdseed64	bpf_ebpfos_x86_rdseed64	u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,13,named_table,recipe_id,RDSEED64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,13,named_table,mc_opcode,RDSEED64r
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,13,named_table,encoding_hex,480fc7f8
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,13,named_table,operation,rdseed64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,13,named_table,descriptor,bpf_ebpfos_kop_rdseed64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,13,named_table,service,bpf_ebpfos_x86_rdseed64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,13,named_table,abi,u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,14,original,text,"CPUID	CPUID	0fa2	cpuid	bpf_ebpfos_kop_cpuid	bpf_ebpfos_x86_cpuid	u64(u32,u32,u64*)"
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,14,named_table,recipe_id,CPUID
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,14,named_table,mc_opcode,CPUID
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,14,named_table,encoding_hex,0fa2
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,14,named_table,operation,cpuid
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,14,named_table,descriptor,bpf_ebpfos_kop_cpuid
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,14,named_table,service,bpf_ebpfos_x86_cpuid
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,14,named_table,abi,"u64(u32,u32,u64*)"
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,15,original,text,CLFLUSH	CLFLUSH	0fae3f	clflush	bpf_ebpfos_kop_clflush	bpf_ebpfos_x86_clflush	u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,15,named_table,recipe_id,CLFLUSH
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,15,named_table,mc_opcode,CLFLUSH
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,15,named_table,encoding_hex,0fae3f
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,15,named_table,operation,clflush
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,15,named_table,descriptor,bpf_ebpfos_kop_clflush
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,15,named_table,service,bpf_ebpfos_x86_clflush
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,15,named_table,abi,u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,16,original,text,CLFLUSHOPT	CLFLUSHOPT	660fae3f	clflushopt	bpf_ebpfos_kop_clflushopt	bpf_ebpfos_x86_clflushopt	u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,16,named_table,recipe_id,CLFLUSHOPT
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,16,named_table,mc_opcode,CLFLUSHOPT
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,16,named_table,encoding_hex,660fae3f
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,16,named_table,operation,clflushopt
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,16,named_table,descriptor,bpf_ebpfos_kop_clflushopt
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,16,named_table,service,bpf_ebpfos_x86_clflushopt
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,16,named_table,abi,u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,17,original,text,CLWB	CLWB	660fae37	clwb	bpf_ebpfos_kop_clwb	bpf_ebpfos_x86_clwb	u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,17,named_table,recipe_id,CLWB
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,17,named_table,mc_opcode,CLWB
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,17,named_table,encoding_hex,660fae37
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,17,named_table,operation,clwb
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,17,named_table,descriptor,bpf_ebpfos_kop_clwb
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,17,named_table,service,bpf_ebpfos_x86_clwb
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,17,named_table,abi,u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,18,original,text,INVLPG	INVLPG	0f013f	invlpg	bpf_ebpfos_kop_invlpg	bpf_ebpfos_x86_invlpg	u64(u64)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,18,named_table,recipe_id,INVLPG
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,18,named_table,mc_opcode,INVLPG
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,18,named_table,encoding_hex,0f013f
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,18,named_table,operation,invlpg
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,18,named_table,descriptor,bpf_ebpfos_kop_invlpg
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,18,named_table,service,bpf_ebpfos_x86_invlpg
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,18,named_table,abi,u64(u64)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,19,original,text,PREFETCHT0	PREFETCHT0	0f180f	prefetcht0	bpf_ebpfos_kop_prefetcht0	bpf_ebpfos_x86_prefetcht0	u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,19,named_table,recipe_id,PREFETCHT0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,19,named_table,mc_opcode,PREFETCHT0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,19,named_table,encoding_hex,0f180f
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,19,named_table,operation,prefetcht0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,19,named_table,descriptor,bpf_ebpfos_kop_prefetcht0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,19,named_table,service,bpf_ebpfos_x86_prefetcht0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,19,named_table,abi,u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,20,original,text,PREFETCHW	PREFETCHW	0f0d0f	prefetchw	bpf_ebpfos_kop_prefetchw	bpf_ebpfos_x86_prefetchw	u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,20,named_table,recipe_id,PREFETCHW
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,20,named_table,mc_opcode,PREFETCHW
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,20,named_table,encoding_hex,0f0d0f
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,20,named_table,operation,prefetchw
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,20,named_table,descriptor,bpf_ebpfos_kop_prefetchw
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,20,named_table,service,bpf_ebpfos_x86_prefetchw
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,20,named_table,abi,u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,source_schema,exact_table_source,1f8543dc9:tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,source_schema,historical_consumer_evidence,docs/history/data/v-global-address-words-20261009.tar.gz.schema.csv
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,1,original,text,recipe_id	mc_opcode	abi_asm	instruction_hex	native_hex	proof	semantic_sha256	kfunc_name	kfunc_abi	source_requirement	host_guard
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,2,original,text,PAUSE	PAUSE	pause	f390	f39031c0	return_zero	32a287c7ed51c7937122ef585ae13c2e8ef734a0a80308fbbf55806df580ba37	bpf_ebpfos_kop_compiler_barrier	void()	bind_recipe_abi	true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,2,named_table,recipe_id,PAUSE
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,2,named_table,mc_opcode,PAUSE
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,2,named_table,abi_asm,pause
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,2,named_table,instruction_hex,f390
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,2,named_table,native_hex,f39031c0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,2,named_table,proof,return_zero
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,2,named_table,semantic_sha256,32a287c7ed51c7937122ef585ae13c2e8ef734a0a80308fbbf55806df580ba37
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,2,named_table,kfunc_name,bpf_ebpfos_kop_compiler_barrier
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,2,named_table,kfunc_abi,void()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,2,named_table,source_requirement,bind_recipe_abi
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,2,named_table,host_guard,true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,3,original,text,PUSHF64	PUSHF64	pushfq	9c	9c58	typed_effect	2cab840c2f09a6e04a93daada1a9d485eba4768596502c5a6227098d2bc16980	bpf_ebpfos_kop_pushf64	u64()	modeled_stack_push	true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,3,named_table,recipe_id,PUSHF64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,3,named_table,mc_opcode,PUSHF64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,3,named_table,abi_asm,pushfq
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,3,named_table,instruction_hex,9c
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,3,named_table,native_hex,9c58
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,3,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,3,named_table,semantic_sha256,2cab840c2f09a6e04a93daada1a9d485eba4768596502c5a6227098d2bc16980
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,3,named_table,kfunc_name,bpf_ebpfos_kop_pushf64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,3,named_table,kfunc_abi,u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,3,named_table,source_requirement,modeled_stack_push
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,3,named_table,host_guard,true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,4,original,text,CLI	CLI	cli	fa	9c58488907fa	typed_effect	0101e2434f932a0db55c5c9fa4bf475b816574c379c052f004e4895755ad023e	bpf_ebpfos_kop_cli_save	void(unsigned long*)	matched_irq_save_restore_region	true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,4,named_table,recipe_id,CLI
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,4,named_table,mc_opcode,CLI
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,4,named_table,abi_asm,cli
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,4,named_table,instruction_hex,fa
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,4,named_table,native_hex,9c58488907fa
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,4,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,4,named_table,semantic_sha256,0101e2434f932a0db55c5c9fa4bf475b816574c379c052f004e4895755ad023e
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,4,named_table,kfunc_name,bpf_ebpfos_kop_cli_save
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,4,named_table,kfunc_abi,void(unsigned long*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,4,named_table,source_requirement,matched_irq_save_restore_region
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,4,named_table,host_guard,true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,5,original,text,POPF64	POPF64	popfq	9d	488b07509d	typed_effect	d128d44ee8edf5ce74fa4ac702b7b5b7962fb9e658e250ab7b9477303fc044f8	bpf_ebpfos_kop_popf64_restore	void(unsigned long*)	same_verified_irq_token	true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,5,named_table,recipe_id,POPF64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,5,named_table,mc_opcode,POPF64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,5,named_table,abi_asm,popfq
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,5,named_table,instruction_hex,9d
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,5,named_table,native_hex,488b07509d
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,5,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,5,named_table,semantic_sha256,d128d44ee8edf5ce74fa4ac702b7b5b7962fb9e658e250ab7b9477303fc044f8
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,5,named_table,kfunc_name,bpf_ebpfos_kop_popf64_restore
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,5,named_table,kfunc_abi,void(unsigned long*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,5,named_table,source_requirement,same_verified_irq_token
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,5,named_table,host_guard,true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,6,original,text,STI	STI	sti	fb	fbb800000000	typed_effect	a611effba8b066617bc8b9ecd158e1e92b5fde8f05ff91157aa440ec8d202635	bpf_ebpfos_kop_sti_restore	void(unsigned long*)	same_verified_irq_token_and_initial_IF_enabled	true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,6,named_table,recipe_id,STI
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,6,named_table,mc_opcode,STI
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,6,named_table,abi_asm,sti
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,6,named_table,instruction_hex,fb
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,6,named_table,native_hex,fbb800000000
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,6,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,6,named_table,semantic_sha256,a611effba8b066617bc8b9ecd158e1e92b5fde8f05ff91157aa440ec8d202635
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,6,named_table,kfunc_name,bpf_ebpfos_kop_sti_restore
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,6,named_table,kfunc_abi,void(unsigned long*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,6,named_table,source_requirement,same_verified_irq_token_and_initial_IF_enabled
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,6,named_table,host_guard,true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,7,original,text,"MOV64rc	MOV64rc	mov %cr3, %rax	0f20d8	0f20d8	typed_effect	3bd85dc6c766312b03e3b3a51252311e88c44f78c9ef312efcdae5d02b9eccd2	bpf_ebpfos_kop_read_cr3	u64()	bind_recipe_abi	true"
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,7,named_table,recipe_id,MOV64rc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,7,named_table,mc_opcode,MOV64rc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,7,named_table,abi_asm,"mov %cr3, %rax"
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,7,named_table,instruction_hex,0f20d8
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,7,named_table,native_hex,0f20d8
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,7,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,7,named_table,semantic_sha256,3bd85dc6c766312b03e3b3a51252311e88c44f78c9ef312efcdae5d02b9eccd2
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,7,named_table,kfunc_name,bpf_ebpfos_kop_read_cr3
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,7,named_table,kfunc_abi,u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,7,named_table,source_requirement,bind_recipe_abi
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,7,named_table,host_guard,true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,8,original,text,"READ_CR0	MOV64rc	mov %cr0, %rax	0f20c0	0f20c0	typed_effect	24d38824cac96139cf85a17251f6a766b6dc6c97c5487b3c52ba9a8abf3cfc46	bpf_ebpfos_kop_read_cr0	u64()	bind_recipe_abi	true"
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,8,named_table,recipe_id,READ_CR0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,8,named_table,mc_opcode,MOV64rc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,8,named_table,abi_asm,"mov %cr0, %rax"
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,8,named_table,instruction_hex,0f20c0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,8,named_table,native_hex,0f20c0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,8,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,8,named_table,semantic_sha256,24d38824cac96139cf85a17251f6a766b6dc6c97c5487b3c52ba9a8abf3cfc46
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,8,named_table,kfunc_name,bpf_ebpfos_kop_read_cr0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,8,named_table,kfunc_abi,u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,8,named_table,source_requirement,bind_recipe_abi
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,8,named_table,host_guard,true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,9,original,text,"READ_CR2	MOV64rc	mov %cr2, %rax	0f20d0	0f20d0	typed_effect	6722e35033eb959791c7df422c86ece760bdb7d79fba7a1008fe632da622ce87	bpf_ebpfos_kop_read_cr2	u64()	bind_recipe_abi	true"
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,9,named_table,recipe_id,READ_CR2
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,9,named_table,mc_opcode,MOV64rc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,9,named_table,abi_asm,"mov %cr2, %rax"
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,9,named_table,instruction_hex,0f20d0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,9,named_table,native_hex,0f20d0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,9,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,9,named_table,semantic_sha256,6722e35033eb959791c7df422c86ece760bdb7d79fba7a1008fe632da622ce87
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,9,named_table,kfunc_name,bpf_ebpfos_kop_read_cr2
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,9,named_table,kfunc_abi,u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,9,named_table,source_requirement,bind_recipe_abi
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,9,named_table,host_guard,true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,10,original,text,"READ_CR4	MOV64rc	mov %cr4, %rax	0f20e0	0f20e0	typed_effect	fcbf8f3641d9c567431db3306d2bfe3d0375fa68f87fb1a82409b6492423f234	bpf_ebpfos_kop_read_cr4	u64()	bind_recipe_abi	true"
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,10,named_table,recipe_id,READ_CR4
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,10,named_table,mc_opcode,MOV64rc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,10,named_table,abi_asm,"mov %cr4, %rax"
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,10,named_table,instruction_hex,0f20e0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,10,named_table,native_hex,0f20e0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,10,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,10,named_table,semantic_sha256,fcbf8f3641d9c567431db3306d2bfe3d0375fa68f87fb1a82409b6492423f234
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,10,named_table,kfunc_name,bpf_ebpfos_kop_read_cr4
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,10,named_table,kfunc_abi,u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,10,named_table,source_requirement,bind_recipe_abi
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,10,named_table,host_guard,true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,11,original,text,"RELOAD_CR3	MOV64cr	mov %rax, %cr3	0f22d8	0f20d80f22d831c0	typed_effect	0fc65bffaa3f8f37959b6fc7695043b6e9283632b887364bb711b9ccca202e16	bpf_ebpfos_kop_reload_cr3	u64()	adjacent_CR3_read_value_only	true"
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,11,named_table,recipe_id,RELOAD_CR3
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,11,named_table,mc_opcode,MOV64cr
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,11,named_table,abi_asm,"mov %rax, %cr3"
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,11,named_table,instruction_hex,0f22d8
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,11,named_table,native_hex,0f20d80f22d831c0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,11,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,11,named_table,semantic_sha256,0fc65bffaa3f8f37959b6fc7695043b6e9283632b887364bb711b9ccca202e16
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,11,named_table,kfunc_name,bpf_ebpfos_kop_reload_cr3
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,11,named_table,kfunc_abi,u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,11,named_table,source_requirement,adjacent_CR3_read_value_only
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,11,named_table,host_guard,true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,12,original,text,RDTSC	RDTSC	rdtsc	0f31	0f3148c1e2204809d0	typed_effect	54f7b3178ddf6fc81f248f261a2414df85bb418dc135527525e8231baaaa55aa	bpf_ebpfos_kop_rdtsc	u64()	bind_recipe_abi	true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,12,named_table,recipe_id,RDTSC
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,12,named_table,mc_opcode,RDTSC
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,12,named_table,abi_asm,rdtsc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,12,named_table,instruction_hex,0f31
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,12,named_table,native_hex,0f3148c1e2204809d0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,12,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,12,named_table,semantic_sha256,54f7b3178ddf6fc81f248f261a2414df85bb418dc135527525e8231baaaa55aa
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,12,named_table,kfunc_name,bpf_ebpfos_kop_rdtsc
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,12,named_table,kfunc_abi,u64()
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,12,named_table,source_requirement,bind_recipe_abi
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,12,named_table,host_guard,true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,13,original,text,RDTSCP	RDTSCP	rdtscp	0f01f9	0f01f9890f48c1e2204809d0	typed_effect	feccf08ea7ff3a6d32195367a248e9edfdb03def7e4e52a3da0d5222ae75c450	bpf_ebpfos_kop_rdtscp	u64(u32*)	bind_recipe_abi	EBPFOS_KOP_HOST_RDTSCP
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,13,named_table,recipe_id,RDTSCP
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,13,named_table,mc_opcode,RDTSCP
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,13,named_table,abi_asm,rdtscp
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,13,named_table,instruction_hex,0f01f9
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,13,named_table,native_hex,0f01f9890f48c1e2204809d0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,13,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,13,named_table,semantic_sha256,feccf08ea7ff3a6d32195367a248e9edfdb03def7e4e52a3da0d5222ae75c450
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,13,named_table,kfunc_name,bpf_ebpfos_kop_rdtscp
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,13,named_table,kfunc_abi,u64(u32*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,13,named_table,source_requirement,bind_recipe_abi
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,13,named_table,host_guard,EBPFOS_KOP_HOST_RDTSCP
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,14,original,text,RDSEED64	RDSEED64r	rdseed %rax	480fc7f8	480fc7f80f9207	typed_effect	db3634697f6c8a293c6a063b157915087adb642c46bb4961e4746baf9d465d49	bpf_ebpfos_kop_rdseed64	u64(u8*)	bind_recipe_abi	EBPFOS_KOP_HOST_RDSEED
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,14,named_table,recipe_id,RDSEED64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,14,named_table,mc_opcode,RDSEED64r
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,14,named_table,abi_asm,rdseed %rax
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,14,named_table,instruction_hex,480fc7f8
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,14,named_table,native_hex,480fc7f80f9207
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,14,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,14,named_table,semantic_sha256,db3634697f6c8a293c6a063b157915087adb642c46bb4961e4746baf9d465d49
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,14,named_table,kfunc_name,bpf_ebpfos_kop_rdseed64
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,14,named_table,kfunc_abi,u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,14,named_table,source_requirement,bind_recipe_abi
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,14,named_table,host_guard,EBPFOS_KOP_HOST_RDSEED
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,15,original,text,"CPUID	CPUID	cpuid	0fa2	5389f889f14989d00fa248c1e3204809d848c1e2204809d14989085b	typed_effect	c2d94051dda2011fb8a9fdbc16b124fc6ee336d74f58a6678501b76a07ae01cb	bpf_ebpfos_kop_cpuid	u64(u32,u32,u64*)	bind_recipe_abi	true"
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,15,named_table,recipe_id,CPUID
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,15,named_table,mc_opcode,CPUID
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,15,named_table,abi_asm,cpuid
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,15,named_table,instruction_hex,0fa2
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,15,named_table,native_hex,5389f889f14989d00fa248c1e3204809d848c1e2204809d14989085b
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,15,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,15,named_table,semantic_sha256,c2d94051dda2011fb8a9fdbc16b124fc6ee336d74f58a6678501b76a07ae01cb
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,15,named_table,kfunc_name,bpf_ebpfos_kop_cpuid
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,15,named_table,kfunc_abi,"u64(u32,u32,u64*)"
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,15,named_table,source_requirement,bind_recipe_abi
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,15,named_table,host_guard,true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,16,original,text,CLFLUSH	CLFLUSH	clflush (%rdi)	0fae3f	0fae3f31c0	typed_effect	4509269603b79330ec17915a5a403333b599b7cf53818dce7a42c72404c40a2e	bpf_ebpfos_kop_clflush	u64(u8*)	bind_recipe_abi	EBPFOS_KOP_HOST_CLFLUSH
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,16,named_table,recipe_id,CLFLUSH
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,16,named_table,mc_opcode,CLFLUSH
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,16,named_table,abi_asm,clflush (%rdi)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,16,named_table,instruction_hex,0fae3f
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,16,named_table,native_hex,0fae3f31c0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,16,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,16,named_table,semantic_sha256,4509269603b79330ec17915a5a403333b599b7cf53818dce7a42c72404c40a2e
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,16,named_table,kfunc_name,bpf_ebpfos_kop_clflush
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,16,named_table,kfunc_abi,u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,16,named_table,source_requirement,bind_recipe_abi
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,16,named_table,host_guard,EBPFOS_KOP_HOST_CLFLUSH
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,17,original,text,CLFLUSHOPT	CLFLUSHOPT	clflushopt (%rdi)	660fae3f	660fae3f31c0	typed_effect	43fc7afeeda5cfa770141de794bdffe14d4469a0d96697422887f0ff290f9482	bpf_ebpfos_kop_clflushopt	u64(u8*)	bind_recipe_abi	boot_cpu_has(X86_FEATURE_CLFLUSHOPT)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,17,named_table,recipe_id,CLFLUSHOPT
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,17,named_table,mc_opcode,CLFLUSHOPT
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,17,named_table,abi_asm,clflushopt (%rdi)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,17,named_table,instruction_hex,660fae3f
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,17,named_table,native_hex,660fae3f31c0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,17,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,17,named_table,semantic_sha256,43fc7afeeda5cfa770141de794bdffe14d4469a0d96697422887f0ff290f9482
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,17,named_table,kfunc_name,bpf_ebpfos_kop_clflushopt
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,17,named_table,kfunc_abi,u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,17,named_table,source_requirement,bind_recipe_abi
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,17,named_table,host_guard,boot_cpu_has(X86_FEATURE_CLFLUSHOPT)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,18,original,text,CLWB	CLWB	clwb (%rdi)	660fae37	660fae3731c0	typed_effect	3245742ef1d4e24cde49e83d7b8cde415aef405879e161a7c708463caa5ddc48	bpf_ebpfos_kop_clwb	u64(u8*)	bind_recipe_abi	boot_cpu_has(X86_FEATURE_CLWB)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,18,named_table,recipe_id,CLWB
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,18,named_table,mc_opcode,CLWB
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,18,named_table,abi_asm,clwb (%rdi)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,18,named_table,instruction_hex,660fae37
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,18,named_table,native_hex,660fae3731c0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,18,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,18,named_table,semantic_sha256,3245742ef1d4e24cde49e83d7b8cde415aef405879e161a7c708463caa5ddc48
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,18,named_table,kfunc_name,bpf_ebpfos_kop_clwb
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,18,named_table,kfunc_abi,u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,18,named_table,source_requirement,bind_recipe_abi
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,18,named_table,host_guard,boot_cpu_has(X86_FEATURE_CLWB)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,19,original,text,INVLPG	INVLPG	invlpg (%rdi)	0f013f	0f013f31c0	typed_effect	cddbf18028c122ee7458fd6ed5aad2f7b957a7e0164f0ea5012b39117a595337	bpf_ebpfos_kop_invlpg	u64(u64)	address_scalar_preserved	true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,19,named_table,recipe_id,INVLPG
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,19,named_table,mc_opcode,INVLPG
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,19,named_table,abi_asm,invlpg (%rdi)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,19,named_table,instruction_hex,0f013f
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,19,named_table,native_hex,0f013f31c0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,19,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,19,named_table,semantic_sha256,cddbf18028c122ee7458fd6ed5aad2f7b957a7e0164f0ea5012b39117a595337
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,19,named_table,kfunc_name,bpf_ebpfos_kop_invlpg
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,19,named_table,kfunc_abi,u64(u64)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,19,named_table,source_requirement,address_scalar_preserved
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,19,named_table,host_guard,true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,20,original,text,PREFETCHT0	PREFETCHT0	prefetcht0 (%rdi)	0f180f	0f180f31c0	typed_effect	5154470a91036df75966fd54c311f66940deda5ce4f588d301bc42eaf88d5eed	bpf_ebpfos_kop_prefetcht0	u64(u8*)	bind_recipe_abi	true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,20,named_table,recipe_id,PREFETCHT0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,20,named_table,mc_opcode,PREFETCHT0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,20,named_table,abi_asm,prefetcht0 (%rdi)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,20,named_table,instruction_hex,0f180f
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,20,named_table,native_hex,0f180f31c0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,20,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,20,named_table,semantic_sha256,5154470a91036df75966fd54c311f66940deda5ce4f588d301bc42eaf88d5eed
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,20,named_table,kfunc_name,bpf_ebpfos_kop_prefetcht0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,20,named_table,kfunc_abi,u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,20,named_table,source_requirement,bind_recipe_abi
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,20,named_table,host_guard,true
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,21,original,text,PREFETCHW	PREFETCHW	prefetchw (%rdi)	0f0d0f	0f0d0f31c0	typed_effect	2187be46ceff1ef439a877b514328d5d63b9643ceb57d893f9daffbc74831274	bpf_ebpfos_kop_prefetchw	u64(u8*)	bind_recipe_abi	boot_cpu_has(X86_FEATURE_3DNOWPREFETCH)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,21,named_table,recipe_id,PREFETCHW
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,21,named_table,mc_opcode,PREFETCHW
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,21,named_table,abi_asm,prefetchw (%rdi)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,21,named_table,instruction_hex,0f0d0f
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,21,named_table,native_hex,0f0d0f31c0
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,21,named_table,proof,typed_effect
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,21,named_table,semantic_sha256,2187be46ceff1ef439a877b514328d5d63b9643ceb57d893f9daffbc74831274
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,21,named_table,kfunc_name,bpf_ebpfos_kop_prefetchw
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,21,named_table,kfunc_abi,u64(u8*)
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,21,named_table,source_requirement,bind_recipe_abi
+p-byte-regions-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,21,named_table,host_guard,boot_cpu_has(X86_FEATURE_3DNOWPREFETCH)
+p-byte-regions-20261009/identities.json,0,complete_saved_json,data,"{""admission"": ""representative byte-logical family only; WK whole-image admission pending"", ""canonical_btf"": ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""canonical_ir"": ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""compiler_sha256"": ""8977ead2ac2eff2344b81627a6990baeb52b05e2a273f44d4578f7aa8bd5f1eb"", ""execution_image"": ""/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage"", ""execution_image_sha256"": ""eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436"", ""kernel_checkout_git"": ""b2d4ace48f2330cd551d4a8b68bbeb1b8bcb9f7d"", ""llvm"": ""Ubuntu clang version 18.1.3 (1ubuntu1)"", ""native_and_admission_image"": ""/workspaces/canonical/20261006-2d3e88d9f/image.bzImage"", ""native_and_admission_image_sha256"": ""b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3"", ""prepared_input"": ""/workspaces/repository/.build/wk-whole-kernel/20261009T035116Z/prepared/linked.bc"", ""prepared_input_sha256"": ""7cf70c5ffc62e16f74685d711a2018c58d32c49e4b5f81918c1d2bf619aa903e"", ""tested_head"": ""910f8bd3d100eb834f93fb14d8ec836520e841b7""}"
+p-byte-regions-20261009/mc-delta.json,0,complete_saved_json,data,"{""after_functions"": 5881, ""before_functions"": 5889, ""core_leaving"": [""__cpa_process_fault"", ""alloc_pmd_page"", ""alloc_pte_page""], ""core_opcode_owners_leaving"": [""__cpa_process_fault"", ""__p4d_alloc"", ""__pmd_alloc"", ""__pud_alloc"", ""alloc_pmd_page"", ""alloc_pte_page"", ""get_page_from_freelist"", ""inode_io_list_move_locked""], ""functions_entering_inline_assembly"": [], ""functions_leaving_inline_assembly"": [""__cpa_process_fault"", ""__group_cpus_evenly"", ""acpi_battery_update"", ""acpi_ec_setup"", ""alloc_pmd_page"", ""alloc_pte_page"", ""fw_devlink_parse_fwtree"", ""pgd_alloc""], ""measurement"": ""MC lowering only; WK whole-image stock admission pending"", ""net_inline_site_difference"": 62, ""net_inline_site_note"": ""Each lowered source site introduces two empty compiler barriers; nonempty assembly and MC opcode counts measure the lowering."", ""opcode_changes"": [{""core_functions"": [""__cpa_process_fault"", ""__p4d_alloc"", ""__pmd_alloc"", ""__pud_alloc"", ""alloc_pmd_page"", ""alloc_pte_page"", ""get_page_from_freelist"", ""inode_io_list_move_locked""], ""functions_leaving_opcode"": [""__cpa_process_fault"", ""__fw_devlink_relax_cycles"", ""__group_cpus_evenly"", ""__p4d_alloc"", ""__pmd_alloc"", ""__pte_alloc_kernel"", ""__pud_alloc"", ""acpi_battery_update"", ""acpi_ec_mask_events"", ""acpi_ec_setup"", ""acpi_ec_stop"", ""acpi_processor_ffh_cstate_enter"", ""alloc_pmd_page"", ""alloc_pte_page"", ""arch_uprobe_optimize"", ""check_move_unevictable_folios"", ""event_enable_count_probe"", ""filemap_get_pages"", ""fw_devlink_parse_fwtree"", ""get_page_from_freelist"", ""inode_init_always_gfp"", ""inode_io_list_move_locked"", ""kthread_park"", ""mwait_idle"", ""perf_ibs_stop"", ""pgd_alloc"", ""pty_open"", ""queue_io"", ""shmem_get_folio_gfp"", ""shmem_write_end"", ""simple_read_folio"", ""simple_write_end"", ""trace_event_enable_cmd_record"", ""trace_event_enable_tgid_record"", ""tty_port_open"", ""tty_throttle_safe"", ""uart_resume_port"", ""uart_set_info_user"", ""uart_suspend_port""], ""opcode"": ""OR8mi"", ""sites_lowered"": 62}, {""core_functions"": [], ""functions_leaving_opcode"": [], ""opcode"": ""OR8mr"", ""sites_lowered"": 0}, {""core_functions"": [], ""functions_leaving_opcode"": [], ""opcode"": ""AND8mi"", ""sites_lowered"": 0}, {""core_functions"": [], ""functions_leaving_opcode"": [], ""opcode"": ""AND8mr"", ""sites_lowered"": 0}, {""core_functions"": [], ""functions_leaving_opcode"": [], ""opcode"": ""XOR8mi"", ""sites_lowered"": 0}, {""core_functions"": [], ""functions_leaving_opcode"": [], ""opcode"": ""XOR8mr"", ""sites_lowered"": 0}], ""sites_lowered"": 62}"
