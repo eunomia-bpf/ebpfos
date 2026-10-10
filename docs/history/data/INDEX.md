@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T14:21:16.317555+00:00. 2926 entries.
+Inventory updated 2026-10-10T14:21:20.273039+00:00. 2926 entries.
 
 Recorded retained storage: 21,737,992,192 allocated bytes (20.245 GiB). Raw storage freed and recorded in this inventory: 62,722,539,520 allocated bytes (58.415 GiB).
 
@@ -2889,7 +2889,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-record-array-20261010 | 46,342,144 | 2026-10-10 | V: v-record-array-20261010 | [v-record-array-20261010.md](../../../docs/history/data/v-record-array-20261010.md) | [v-record-array-20261010.001.csv](../../../docs/history/data/v-record-array-20261010.001.csv) | missing since prior inventory (removed outside DA) |
 | v-record-array-20261010.tar.gz | 25,305,088 | 2026-10-10 | V: v-record-array-20261010 | [v-record-array-20261010.tar.gz.md](../../../docs/history/data/v-record-array-20261010.tar.gz.md) | [v-record-array-20261010.tar.gz.001.csv](../../../docs/history/data/v-record-array-20261010.tar.gz.001.csv), [RECORD-ARRAY-BOUNDS-20261010.csv](../../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.csv) | retained archive |
 | v-record-fragments-20261010 | 81,063,936 | 2026-10-10 | V: v-record-fragments-20261010 | [v-record-fragments-20261010.md](../../../docs/history/data/v-record-fragments-20261010.md) | [v-record-fragments-20261010.001.csv](../../../docs/history/data/v-record-fragments-20261010.001.csv), [v-record-fragments-20261010.commands.csv](../../../docs/history/data/v-record-fragments-20261010.commands.csv) | retained directory (further review: preparation only; later ABI outcomes not captured) |
-| v-record-fragments-20261010.tar.gz | 42,115,072 | 2026-10-10 | V: v-record-fragments-20261010 |  |  | retained archive |
+| v-record-fragments-20261010.tar.gz | 42,115,072 | 2026-10-10 | V: v-record-fragments-20261010 | [v-record-fragments-20261010.tar.gz.md](../../../docs/history/data/v-record-fragments-20261010.tar.gz.md) | [v-record-fragments-20261010.tar.gz.001.csv](../../../docs/history/data/v-record-fragments-20261010.tar.gz.001.csv) | retained archive |
 | v-record-prototypes-20261010 | 10,223,616 | 2026-10-10 | V: v-record-prototypes-20261010 | [v-record-prototypes-20261010.md](../../../docs/history/data/v-record-prototypes-20261010.md) | [v-record-prototypes-20261010.001.csv](../../../docs/history/data/v-record-prototypes-20261010.001.csv) | missing since prior inventory (removed outside DA) |
 | v-record-prototypes-20261010.tar.gz | 3,588,096 | 2026-10-10 | V: v-record-prototypes-20261010 | [v-record-prototypes-20261010.tar.gz.md](../../../docs/history/data/v-record-prototypes-20261010.tar.gz.md) | [v-record-prototypes-20261010.tar.gz.001.csv](../../../docs/history/data/v-record-prototypes-20261010.tar.gz.001.csv) | retained archive |
 | v-register-results-20261010.tar.gz | 41,369,600 | 2026-10-10 | V: v-register-results-20261010 | [v-register-results-20261010.tar.gz.md](../../../docs/history/data/v-register-results-20261010.tar.gz.md) | [v-register-results-20261010.tar.gz.001.csv](../../../docs/history/data/v-register-results-20261010.tar.gz.001.csv) | retained archive |
