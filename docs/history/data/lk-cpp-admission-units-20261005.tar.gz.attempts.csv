@@ -1,0 +1,16 @@
+source,scope,observation
+lk-cpp-admission-units-20261005/artifact-final/stale-refusal.log,"saved host diagnostic, not KVM","compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
+"
+lk-cpp-admission-units-20261005/paired-final/stale-refusal.log,"saved host diagnostic, not KVM","compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
+"
+lk-cpp-admission-units-20261005/resumable/internal-refusal.log,"saved host diagnostic, not KVM","/workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/resumable/manifest.json --component resumable --units /workspaces/repository/.build/lk-component-linker/resumable/units.tsv --compiled-entries --out /workspaces/repository/.build/lk-component-linker/resumable/linked.bc --graph /workspaces/repository/results/lk-cpp-admission-units-20261005/resumable/calls.tsv --layout /workspaces/repository/results/lk-cpp-admission-units-20261005/resumable/layout.tsv --entries-out /workspaces/repository/results/lk-cpp-admission-units-20261005/resumable/entries.tsv
+entry-only member must be an export: retry
+"
+lk-cpp-admission-units-20261005/resumable/oracle.log,"saved host diagnostic, not KVM","/workspaces/repository/.build/lk-component-linker/resumable/oracle
+LK_RESUMABLE_NATIVE_PASS cases=224 result=final-only
+"
+lk-cpp-admission-units-20261005/resumable/caller-refusal.log,"saved host diagnostic, not KVM","/workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/resumable/manifest.json --component resumable --units /workspaces/repository/.build/lk-component-linker/resumable/units.tsv --compiled-entries --out /workspaces/repository/.build/lk-component-linker/resumable/linked.bc --graph /workspaces/repository/results/lk-cpp-admission-units-20261005/resumable/calls.tsv --layout /workspaces/repository/results/lk-cpp-admission-units-20261005/resumable/layout.tsv --entries-out /workspaces/repository/results/lk-cpp-admission-units-20261005/resumable/entries.tsv
+entry-only member has ordinary caller: retry
+"
+lk-cpp-admission-units-20261005/final/stale-refusal.log,"saved host diagnostic, not KVM","compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
+"

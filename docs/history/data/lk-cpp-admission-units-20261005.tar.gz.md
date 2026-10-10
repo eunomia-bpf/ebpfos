@@ -1,60 +1,13 @@
-# lk-cpp-admission-units-20261005.tar.gz
+# Distinct program roots and typed exports survive multi-entry unit assembly
 
-Recorded 2026-10-10 from `results/lk-cpp-admission-units-20261005.tar.gz`. Run date 2026-10-05 (name); lane LK; stored allocation 57,344 bytes.
+Recorded from `results/lk-cpp-admission-units-20261005.tar.gz`. Historical LK compiles C fixtures through actual C++ U cuts and I entry/publication passes, then assembles their LLVM units with LK. Saved commands use Clang O1 with debug information, pahole, opt verification and llc BPF v3; these are host diagnostics. The [program sections](lk-cpp-admission-units-20261005.tar.gz.program-sections.csv) record libbpf opening one ELF with separate fentry roots, not loading those programs. The [entry pairs](lk-cpp-admission-units-20261005.tar.gz.entry-pairs.csv) identify each load root and native-signature typed export separately.
 
-The existing committed analysis describes the experiment and its inputs:
+The [link tables](lk-cpp-admission-units-20261005.tar.gz.link-tables.csv) preserve a shared source body, namespaced callable exports, global/static source policy and whole-module re-extraction. The [historical host fixture](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-admission-units.py) checks emitted BTF return/argument descriptions and native results on negative, zero and wide inputs. Its root returns zero while its typed implementation returns the source result; those have different roles. The [producer handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) reports passing completed controls and an earlier BTF-name lookup failure. The saved paired command log stops after emission and contains no lookup traceback; it is not counted as another passing completed assessment.
 
-From [docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md](../../../docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md):
+The [synthetic addresses](lk-cpp-admission-units-20261005.tar.gz.synthetic-addresses.csv) use the headerless symbol/hexadecimal-address schema of the [legacy host writer](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-units.py). They are constructed identity inputs, not addresses measured from a booted image or current pointer authority. The [host observations](lk-cpp-admission-units-20261005.tar.gz.host-observations.csv) retain ABI/address refusal paths. The [attempts](lk-cpp-admission-units-20261005.tar.gz.attempts.csv) preserve stale root/export contract rejection, entry-only member/caller refusals and the resumable final-only native oracle. Resumable host code generation and final agreement establish no guest admission, intermediate-effect equivalence or safe replacement. Import-effect tables retain pending component calls through ordinary optimization; the [contract-loss lesson](../../lessons/component-call-contract-loss.md) applies.
 
-> Actual C++ U/entry/publication controls: one ELF, two fentry roots, two distinct
-> native-signature BTF exports, one shared source ELF body; ten host result cases
-> pass, source-static/export-global policy preserved, whole-module re-extraction
-> agrees. Existing context/resumable/import-effects controls pass. Raw
-> `results/lk-cpp-admission-units-20261005/`; initial BTF-name lookup failure is
-> retained in paired/, final ELF controls in artifact-final/. No deleted generator
-> restored/called. No new KVM loads, admissions or costs; full canonical composed
-> count unmeasured. Latest retained fixture: 2 active/6 cumulative programs,
-> 3 admitted global members (0 static), duplication 4/3; body-inclusive costs
-> 2.77/18.75/18.48 ns native/owned/borrowed, BusyBox composed 0.
+Current assessment: separating the load root from its typed implementation remains necessary, as explained by the [root/export lesson](../../lessons/program-root-versus-typed-export.md). These completed host interface controls do not establish stock admission or published execution. There is no new KVM run or measured runtime cost in this archive; the producer's quoted earlier runtime fixture belongs to separate evidence. Native coexistence is retired today. Complete compiled linking, Linux closure admission and eBPF BusyBox boot remain outside this run, with no WK gain.
 
-Recorded command/input/tool observations:
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
 
-- `lk-cpp-admission-units-20261005/paired/commands.log`: COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-admission-units-2da70cgt/source.c -o /tmp/lk-admission-units-2da70cgt/source.bc
-- `lk-cpp-admission-units-20261005/paired/commands.log`: COMMAND clang -O1 -g -c /tmp/lk-admission-units-2da70cgt/source.c -o /tmp/lk-admission-units-2da70cgt/image.o
-- `lk-cpp-admission-units-20261005/paired/commands.log`: COMMAND pahole -J /tmp/lk-admission-units-2da70cgt/image.o
-
-Observed results (source statements, including failed attempts):
-
-- `lk-cpp-admission-units-20261005/artifact-final/commands.log`: compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
-- `lk-cpp-admission-units-20261005/artifact-final/stale-refusal.log`: compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
-- `lk-cpp-admission-units-20261005/paired/layout.tsv`: rows=7
-- `lk-cpp-admission-units-20261005/paired/commands.log`: COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-admission-units-2da70cgt/cut/units/0.bc -o /tmp/lk-admission-units-2da70cgt/first.bc
-- `lk-cpp-admission-units-20261005/paired/commands.log`: {"first":{"arguments":["i64"],"btf_func":3,"btf_proto":2,"entry":"ebpfos_function_entry","entry_calling_convention":0,"result":"i64","source_calling_convention":0}}
-- `lk-cpp-admission-units-20261005.tar.gz:artifact-counts`: member_bytes=359831
-- `lk-cpp-admission-units-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=10
-- `lk-cpp-admission-units-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_1=2
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 145 regular files and read 107 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- lk-cpp-admission-units-20261005/legacy-final/addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- lk-cpp-admission-units-20261005/legacy-units/addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [lk-cpp-admission-units-20261005.tar.gz.001.csv](lk-cpp-admission-units-20261005.tar.gz.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

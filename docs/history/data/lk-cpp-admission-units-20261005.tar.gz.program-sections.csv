@@ -1,0 +1,13 @@
+source,program,section,scope
+lk-cpp-admission-units-20261005/paired/programs.json,ebpfos_program_a7937b64b8ca,fentry/first,libbpf open enumeration; no load
+lk-cpp-admission-units-20261005/paired/programs.json,ebpfos_program_16367aacb67a,fentry/second,libbpf open enumeration; no load
+lk-cpp-admission-units-20261005/before/programs.json,ebpfos_entry_a7937b64b8ca,.text.ebpfos.entry,libbpf open enumeration; no load
+lk-cpp-admission-units-20261005/before/programs.json,ebpfos_entry_16367aacb67a,.text.ebpfos.entry,libbpf open enumeration; no load
+lk-cpp-admission-units-20261005/after/programs.json,ebpfos_program_a7937b64b8ca,fentry/first,libbpf open enumeration; no load
+lk-cpp-admission-units-20261005/after/programs.json,ebpfos_program_16367aacb67a,fentry/second,libbpf open enumeration; no load
+lk-cpp-admission-units-20261005/artifact-final/programs.json,ebpfos_program_a7937b64b8ca,fentry/first,libbpf open enumeration; no load
+lk-cpp-admission-units-20261005/artifact-final/programs.json,ebpfos_program_16367aacb67a,fentry/second,libbpf open enumeration; no load
+lk-cpp-admission-units-20261005/paired-final/programs.json,ebpfos_program_a7937b64b8ca,fentry/first,libbpf open enumeration; no load
+lk-cpp-admission-units-20261005/paired-final/programs.json,ebpfos_program_16367aacb67a,fentry/second,libbpf open enumeration; no load
+lk-cpp-admission-units-20261005/final/programs.json,ebpfos_program_a7937b64b8ca,fentry/first,libbpf open enumeration; no load
+lk-cpp-admission-units-20261005/final/programs.json,ebpfos_program_16367aacb67a,fentry/second,libbpf open enumeration; no load

@@ -1,0 +1,42 @@
+source,source_line,scope,observation
+lk-cpp-admission-units-20261005/paired/commands.log,1,saved host diagnostic only,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-admission-units-2da70cgt/source.c -o /tmp/lk-admission-units-2da70cgt/source.bc
+lk-cpp-admission-units-20261005/paired/commands.log,3,saved host diagnostic only,COMMAND clang -O1 -g -c /tmp/lk-admission-units-2da70cgt/source.c -o /tmp/lk-admission-units-2da70cgt/image.o
+lk-cpp-admission-units-20261005/before/commands.log,1,saved host diagnostic only,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-admission-units-ga4m7zcl/source.c -o /tmp/lk-admission-units-ga4m7zcl/source.bc
+lk-cpp-admission-units-20261005/before/commands.log,3,saved host diagnostic only,COMMAND clang -O1 -g -c /tmp/lk-admission-units-ga4m7zcl/source.c -o /tmp/lk-admission-units-ga4m7zcl/image.o
+lk-cpp-admission-units-20261005/after/commands.log,1,saved host diagnostic only,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-admission-units-5unn7xxs/source.c -o /tmp/lk-admission-units-5unn7xxs/source.bc
+lk-cpp-admission-units-20261005/after/commands.log,3,saved host diagnostic only,COMMAND clang -O1 -g -c /tmp/lk-admission-units-5unn7xxs/source.c -o /tmp/lk-admission-units-5unn7xxs/image.o
+lk-cpp-admission-units-20261005/artifact-final/commands.log,1,saved host diagnostic only,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-admission-units-rwp7hd7d/source.c -o /tmp/lk-admission-units-rwp7hd7d/source.bc
+lk-cpp-admission-units-20261005/artifact-final/commands.log,3,saved host diagnostic only,COMMAND clang -O1 -g -c /tmp/lk-admission-units-rwp7hd7d/source.c -o /tmp/lk-admission-units-rwp7hd7d/image.o
+lk-cpp-admission-units-20261005/artifact-final/commands.log,52,saved host diagnostic only,COMMAND clang -shared -fPIC /tmp/lk-admission-units-rwp7hd7d/linked.bc -o /tmp/lk-admission-units-rwp7hd7d/linked.so
+lk-cpp-admission-units-20261005/artifact-final/commands.log,156,saved host diagnostic only,compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
+lk-cpp-admission-units-20261005/artifact-final/stale-refusal.log,1,saved host diagnostic only,compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
+lk-cpp-admission-units-20261005/legacy-final/controls.log,1,saved host diagnostic only,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cpp-units-u4e90cev/source.c -o /tmp/lk-cpp-units-u4e90cev/source.bc
+lk-cpp-admission-units-20261005/legacy-final/controls.log,3,saved host diagnostic only,COMMAND clang -g -O1 -c /tmp/lk-cpp-units-u4e90cev/source.c -o /tmp/lk-cpp-units-u4e90cev/image.o
+lk-cpp-admission-units-20261005/legacy-final/controls.log,150,saved host diagnostic only,COMMAND clang -shared -fPIC /tmp/lk-cpp-units-u4e90cev/linked.bc -o /tmp/lk-cpp-units-u4e90cev/linked.so
+lk-cpp-admission-units-20261005/legacy-final/controls.log,168,saved host diagnostic only,component member address identity mismatch or unavailable: shared
+lk-cpp-admission-units-20261005/legacy-final/controls.log,171,saved host diagnostic only,component member address identity mismatch or unavailable: shared
+lk-cpp-admission-units-20261005/legacy-final/controls.log,173,saved host diagnostic only,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cpp-units-u4e90cev/bad.c -o /tmp/lk-cpp-units-u4e90cev/bad.bc
+lk-cpp-admission-units-20261005/legacy-final/controls.log,176,saved host diagnostic only,component unit ABI mismatch: shared
+lk-cpp-admission-units-20261005/legacy-final/controls.log,178,saved host diagnostic only,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cpp-units-u4e90cev/state.c -o /tmp/lk-cpp-units-u4e90cev/state.bc
+lk-cpp-admission-units-20261005/legacy-final/controls.log,185,saved host diagnostic only,COMMAND clang -g -O1 -emit-llvm -S /tmp/lk-cpp-units-u4e90cev/context.c -o /tmp/lk-cpp-units-u4e90cev/context.ll
+lk-cpp-admission-units-20261005/paired-final/commands.log,1,saved host diagnostic only,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-admission-units-8e_pngqt/source.c -o /tmp/lk-admission-units-8e_pngqt/source.bc
+lk-cpp-admission-units-20261005/paired-final/commands.log,3,saved host diagnostic only,COMMAND clang -O1 -g -c /tmp/lk-admission-units-8e_pngqt/source.c -o /tmp/lk-admission-units-8e_pngqt/image.o
+lk-cpp-admission-units-20261005/paired-final/commands.log,44,saved host diagnostic only,COMMAND clang -shared -fPIC /tmp/lk-admission-units-8e_pngqt/linked.bc -o /tmp/lk-admission-units-8e_pngqt/linked.so
+lk-cpp-admission-units-20261005/paired-final/commands.log,146,saved host diagnostic only,compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
+lk-cpp-admission-units-20261005/paired-final/stale-refusal.log,1,saved host diagnostic only,compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
+lk-cpp-admission-units-20261005/legacy-units/controls.log,1,saved host diagnostic only,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cpp-units-52kxpqsk/source.c -o /tmp/lk-cpp-units-52kxpqsk/source.bc
+lk-cpp-admission-units-20261005/legacy-units/controls.log,3,saved host diagnostic only,COMMAND clang -g -O1 -c /tmp/lk-cpp-units-52kxpqsk/source.c -o /tmp/lk-cpp-units-52kxpqsk/image.o
+lk-cpp-admission-units-20261005/legacy-units/controls.log,150,saved host diagnostic only,COMMAND clang -shared -fPIC /tmp/lk-cpp-units-52kxpqsk/linked.bc -o /tmp/lk-cpp-units-52kxpqsk/linked.so
+lk-cpp-admission-units-20261005/legacy-units/controls.log,168,saved host diagnostic only,component member address identity mismatch or unavailable: shared
+lk-cpp-admission-units-20261005/legacy-units/controls.log,171,saved host diagnostic only,component member address identity mismatch or unavailable: shared
+lk-cpp-admission-units-20261005/legacy-units/controls.log,173,saved host diagnostic only,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cpp-units-52kxpqsk/bad.c -o /tmp/lk-cpp-units-52kxpqsk/bad.bc
+lk-cpp-admission-units-20261005/legacy-units/controls.log,176,saved host diagnostic only,component unit ABI mismatch: shared
+lk-cpp-admission-units-20261005/legacy-units/controls.log,178,saved host diagnostic only,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cpp-units-52kxpqsk/state.c -o /tmp/lk-cpp-units-52kxpqsk/state.bc
+lk-cpp-admission-units-20261005/legacy-units/controls.log,185,saved host diagnostic only,COMMAND clang -g -O1 -emit-llvm -S /tmp/lk-cpp-units-52kxpqsk/context.c -o /tmp/lk-cpp-units-52kxpqsk/context.ll
+lk-cpp-admission-units-20261005/import-effects/commands.log,1,saved host diagnostic only,COMMAND clang -g -O0 -Xclang -disable-O0-optnone -emit-llvm -c /tmp/lk-import-effects-v2l150h_/source.c -o /tmp/lk-import-effects-v2l150h_/source.bc
+lk-cpp-admission-units-20261005/resumable/oracle.log,2,saved host diagnostic only,LK_RESUMABLE_NATIVE_PASS cases=224 result=final-only
+lk-cpp-admission-units-20261005/final/commands.log,1,saved host diagnostic only,COMMAND clang -O1 -g -emit-llvm -c /tmp/lk-admission-units-jr5unho6/source.c -o /tmp/lk-admission-units-jr5unho6/source.bc
+lk-cpp-admission-units-20261005/final/commands.log,3,saved host diagnostic only,COMMAND clang -O1 -g -c /tmp/lk-admission-units-jr5unho6/source.c -o /tmp/lk-admission-units-jr5unho6/image.o
+lk-cpp-admission-units-20261005/final/commands.log,50,saved host diagnostic only,COMMAND clang -shared -fPIC /tmp/lk-admission-units-jr5unho6/linked.bc -o /tmp/lk-admission-units-jr5unho6/linked.so
+lk-cpp-admission-units-20261005/final/commands.log,154,saved host diagnostic only,compiled admission/export mismatch: ebpfos_program_a7937b64b8ca
+lk-cpp-admission-units-20261005/final/stale-refusal.log,1,saved host diagnostic only,compiled admission/export mismatch: ebpfos_program_a7937b64b8ca

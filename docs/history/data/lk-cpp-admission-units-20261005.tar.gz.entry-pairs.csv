@@ -1,0 +1,13 @@
+source,source_line,symbol,entry,typed_entry
+lk-cpp-admission-units-20261005/paired/entry-pairs.tsv,2,second,ebpfos_program_16367aacb67a,ebpfos_entry_16367aacb67a
+lk-cpp-admission-units-20261005/paired/entry-pairs.tsv,3,first,ebpfos_program_a7937b64b8ca,ebpfos_entry_a7937b64b8ca
+lk-cpp-admission-units-20261005/artifact-final/entry-pairs.tsv,2,second,ebpfos_program_16367aacb67a,ebpfos_entry_16367aacb67a
+lk-cpp-admission-units-20261005/artifact-final/entry-pairs.tsv,3,first,ebpfos_program_a7937b64b8ca,ebpfos_entry_a7937b64b8ca
+lk-cpp-admission-units-20261005/artifact-final/whole-pairs.tsv,2,second,ebpfos_program_16367aacb67a,ebpfos_entry_16367aacb67a
+lk-cpp-admission-units-20261005/artifact-final/whole-pairs.tsv,3,first,ebpfos_program_a7937b64b8ca,ebpfos_entry_a7937b64b8ca
+lk-cpp-admission-units-20261005/paired-final/entry-pairs.tsv,2,second,ebpfos_program_16367aacb67a,ebpfos_entry_16367aacb67a
+lk-cpp-admission-units-20261005/paired-final/entry-pairs.tsv,3,first,ebpfos_program_a7937b64b8ca,ebpfos_entry_a7937b64b8ca
+lk-cpp-admission-units-20261005/final/entry-pairs.tsv,2,second,ebpfos_program_16367aacb67a,ebpfos_entry_16367aacb67a
+lk-cpp-admission-units-20261005/final/entry-pairs.tsv,3,first,ebpfos_program_a7937b64b8ca,ebpfos_entry_a7937b64b8ca
+lk-cpp-admission-units-20261005/final/whole-pairs.tsv,2,second,ebpfos_program_16367aacb67a,ebpfos_entry_16367aacb67a
+lk-cpp-admission-units-20261005/final/whole-pairs.tsv,3,first,ebpfos_program_a7937b64b8ca,ebpfos_entry_a7937b64b8ca

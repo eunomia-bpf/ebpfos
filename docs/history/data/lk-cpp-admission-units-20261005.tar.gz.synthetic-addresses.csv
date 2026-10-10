@@ -1,0 +1,9 @@
+source,source_line,function,synthetic_address_hex,scope
+lk-cpp-admission-units-20261005/legacy-final/addresses.tsv,1,first,1000,host identity fixture; not a real native-image address
+lk-cpp-admission-units-20261005/legacy-final/addresses.tsv,2,second,2000,host identity fixture; not a real native-image address
+lk-cpp-admission-units-20261005/legacy-final/addresses.tsv,3,shared,3000,host identity fixture; not a real native-image address
+lk-cpp-admission-units-20261005/legacy-final/addresses.tsv,4,unrelated,4000,host identity fixture; not a real native-image address
+lk-cpp-admission-units-20261005/legacy-units/addresses.tsv,1,first,1000,host identity fixture; not a real native-image address
+lk-cpp-admission-units-20261005/legacy-units/addresses.tsv,2,second,2000,host identity fixture; not a real native-image address
+lk-cpp-admission-units-20261005/legacy-units/addresses.tsv,3,shared,3000,host identity fixture; not a real native-image address
+lk-cpp-admission-units-20261005/legacy-units/addresses.tsv,4,unrelated,4000,host identity fixture; not a real native-image address
