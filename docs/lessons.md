@@ -1104,7 +1104,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 - [A private native call referenced an unavailable module thunk](lessons/private-kernel-call-module-thunk.md) — The generated private call failed module linking despite a usable address and matching compiler version.
 
-- [A reduced reproducer omitted the provenance relation machinery](lessons/minimal-fixture-omitted-provenance-relations.md) — A small fixture that reproduces a call shape may still omit the analysis inputs needed to run the real pass.
+- [A reduced reproducer omitted the provenance relation machinery](lessons/minimal-fixture-omitted-provenance-relations.md) — Mandatory positive relation populations could stop a reduced input before its target failure; the later shape reference was explicitly non-runnable.
 - [A shadowed local variable stopped slab image generation](lessons/generator-variable-shadowing.md) — An orchestration generator can fail before producing an image because a local variable accidentally replaces another value.
 - [Whole-image cleanup lacked publication of its analysis and CSV](lessons/raw-retention-before-data-publication.md) — September test cleanup could erase its sole console; October retention publishes analysis/CSV before deletion and preserves payloads on publication failure.
 - [Refreshing absent raw replaced published observations](lessons/refresh-overwrote-published-observations.md) — A later absence-marker refresh deleted recovered key fields and misdescribed the retired archive as reread.
