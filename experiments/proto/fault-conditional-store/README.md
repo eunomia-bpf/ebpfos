@@ -1,8 +1,5 @@
 # A fault flag controls a later store
 
-Question: can an admitted recovered load value replace the source fault
-flag when that flag controls whether a later store happens?
-
 Setup: one native module allocates a `vmalloc` page and confirms its guard
 is unmapped. Six addresses contain a nonzero word, zero, the source load's
 initial sentinel, the destination's initial value, an unmapped word and a
@@ -36,8 +33,7 @@ missed 128 valid stores while leaving exactly the expected final destination:
 the valid word equaled that destination's initial value. Comparing final
 values alone would miss those effects. Saved bytecode and JIT text retain
 the volatile destination stores; the status control branches around the
-conditional store when the helper fails. Sizes include instrumentation;
-there is no timing claim.
+conditional store when the helper fails. Instrumentation included; no timing claim.
 
 What it teaches: preserve the source success/fault decision and effect
 multiplicity, not a guessed classification of the recovered value. Valid
@@ -48,7 +44,7 @@ source contract that observes those exact fault results. This is a private
 memory/volatile-store control, not MMIO, concurrent publication, general
 fault recovery, object-lifetime proof or an eBPF kernel boot.
 
-Image: existing Linux `7.1.8-00269-gb809cfaaf37b-dirty`, build #63,
+Image: Linux `7.1.8-00269-gb809cfaaf37b-dirty`, build #63,
 GCC 13.3 / GNU ld 2.42. Components: Clang 18.1.3; controller: C++ and
 libbpf's C API. The image and running BTF were read in place.
 
@@ -56,9 +52,7 @@ Raw: `results/px3-fault-conditional-store-20261010-01/` contains compressed
 build/object disassembly, serial, verifier logs, own objects, admitted
 machine bytes and JIT disassembly. The committed
 [CSV extract](measurements.csv) retains admission, sizes and every native
-and compiled count/value/status record. This sole run passed: the measured
-differences are expected negative-control results, with zero unexpected errors.
+and compiled count/value/status record. Measured negative controls had zero unexpected errors.
 
-```sh
-python3 experiments/proto/fault-conditional-store/run.py --out results/px3-store-repeat
-```
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-fault-conditional-store-rounds.md).
+[Cleanup audit](../../../results/docs-cleanup-fault-conditional-store-20261010.tar.gz); [CSV](cleanup-fault-conditional-store.csv).
