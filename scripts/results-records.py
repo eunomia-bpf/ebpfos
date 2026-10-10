@@ -45,7 +45,7 @@ def named_header(cells):
              "bytes", "time", "elapsed", "duration", "component", "path", "source", "operation", "seq",
              "cpu", "event", "number", "module", "site", "caller", "callee", "experiment", "metric",
              "item", "target", "table", "object", "import", "link_unit", "pattern", "semantic_class",
-             "form_id", "form_sha256", "object_type", "type_version", "entry", "program", "test", "recipe_id"}
+             "form_id", "form_sha256", "object_type", "type_version", "entry", "program", "test", "recipe_id", "service"}
     if not cells or not all(cells) or len(set(cells)) != len(cells):
         return False
     identifiers = all(re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", h) for h in cells)
