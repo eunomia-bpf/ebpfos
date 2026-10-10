@@ -1,0 +1,16 @@
+source,function,indirect,direct,lines
+before-counts.json,sort,0,"[""__sort_r""]",18
+before-counts.json,sort_r,0,"[""__sort_r""]",12
+before-counts.json,sort_extable,0,"[""__sort_r""]",24
+before-counts.json,__sort_r,8,"[""do_swap""]",298
+before-counts.json,do_swap,2,[],79
+after-counts.json,sort,12,[],541
+after-counts.json,sort_r,0,"[""__sort_r""]",12
+after-counts.json,sort_extable,8,[],369
+after-counts.json,__sort_r,8,"[""do_swap""]",298
+after-counts.json,do_swap,2,[],79
+final-counts.json,sort,12,[],533
+final-counts.json,sort_r,0,"[""__sort_r""]",12
+final-counts.json,sort_extable,0,"[""cmp_ex_sort"", ""swap_ex""]",238
+final-counts.json,__sort_r,8,"[""do_swap""]",298
+final-counts.json,do_swap,2,[],79

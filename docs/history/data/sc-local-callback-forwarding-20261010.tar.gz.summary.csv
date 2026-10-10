@@ -1,0 +1,10 @@
+source,field,value
+summary.json,selected_functions,8
+summary.json,helper_calls_inlined,25
+summary.json,source_callers_losing_helper_dependencies,"[""static_call_init"", ""groups_sort"", ""sort_extable"", ""sort_main_extable""]"
+summary.json,compiler_controls,7
+summary.json,static_suite,pass
+summary.json,indirect_suite,pass
+summary.json,LLVM_verify,pass
+summary.json,WK_acceptance,pending
+summary.json,KVM_differential,not_run

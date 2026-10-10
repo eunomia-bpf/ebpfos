@@ -1,0 +1,48 @@
+source,line,text
+commands.md,1,# Host diagnostics and scope
+commands.md,2,
+commands.md,3,Canonical inputs were read in place:
+commands.md,4,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+commands.md,5,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+commands.md,6,"No canonical IR, BTF or image was copied. The lazy C++ readers materialize only"
+commands.md,7,"five bodies initially, then eight affected bodies in query-scoped.cpp. Printed"
+commands.md,8,"text is those selected functions, not a copied linked module. No verifier load,"
+commands.md,9,"source-body execution, closure fixture or whole-image round occurred."
+commands.md,10,
+commands.md,11,"Queries built with clang++ -O1, -I kernel/tools/lib and llvm-config flags for"
+commands.md,12,"core analysis passes transformutils irreader mc mcparser x86, linking"
+commands.md,13,"libbpf.so.1, elf and z. Actual binaries are retained in tools/."
+commands.md,14,query.cpp uses source-before and prints before.txt.
+commands.md,15,"query-after.cpp and its tool produced the first diagnostic after.txt, before"
+commands.md,16,store forwarding was added. Its complete intermediate source snapshot was not
+commands.md,17,"retained before source-after was updated; the actual binary/output are retained,"
+commands.md,18,and no source-pinned intermediate comparison is claimed.
+commands.md,19,query-final.cpp uses the updated source-after and prints final.txt with LLVM verify.
+commands.md,20,query-scoped.cpp uses source-final and prints both phases in scoped.txt with LLVM
+commands.md,21,"verify. It selects sort, sort_r, sort_extable, __sort_r, do_swap, static_call_init,"
+commands.md,22,"groups_sort and sort_main_extable. These are real source functions, chosen from"
+commands.md,23,WK's saved sorting-helper users; transformation rules contain no function cases.
+commands.md,24,The scoped reader uses the final product rule. controls-source-final.cpp records
+commands.md,25,the subsequently refined control source that clears stale readonly promises in
+commands.md,26,the intentionally mutated writer case; source-final predates that refinement.
+commands.md,27,
+commands.md,28,"The live product plugin was built with tools/componentizer/static_calls/build.sh,"
+commands.md,29,then the existing static_calls/test.py and indirect_calls/test.py ran with that
+commands.md,30,plugin and --out pointing at static-controls/ and indirect-controls/. Both
+commands.md,31,"completed with status zero. Actual plugins, control binaries and logs are retained;"
+commands.md,32,these suites use the shared live compiler dependencies at build time.
+commands.md,33,
+commands.md,34,A final test_callback_values.cpp control was compiled with clang++ -O1 and the
+commands.md,35,"same LLVM/libbpf libraries and run against argument_escape_fixture-lowered.bc,"
+commands.md,36,argument_escape_fixture.bc/.o and argument_taken_fixture.bc/.o from the existing
+commands.md,37,indirect suite. It passed all seven local-record variants plus existing controls.
+commands.md,38,The final product plugin was rebuilt after adding its count to the JSON report.
+commands.md,39,EBPFOS_STATIC_CALL_BTF=indirect-controls/argument_escape_fixture.o
+commands.md,40,EBPFOS_FIELD_BINDINGS_OUT=final-bindings.json
+commands.md,41,"opt -load-pass-plugin=tools/static-calls-final.so -passes=ebpfos-indirect-lower,verify indirect-controls/argument_escape_fixture.bc -o final-control.bc"
+commands.md,42,The report records two local-record helpers inlined; LLVM verify passes.
+commands.md,43,
+commands.md,44,extract.py extracts the small CSV. One earlier console-only count script had an
+commands.md,45,unmatched closing parenthesis and produced no counts; the corrected script and
+commands.md,46,paired reader outputs are retained. WK summary/delta/audit copies are previously
+commands.md,47,"completed stock-verifier evidence from 162136, not acceptance of this new rule."
