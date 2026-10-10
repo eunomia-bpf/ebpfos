@@ -107,6 +107,19 @@ Using a candidate with concurrent work saves preparation time but loses single-r
 Projecting saved verdicts by name gives quick compiler priorities with little guest effort. A matching-source rebuild/load costs substantially more and is needed for current-image admission; a paired common recipe isolates a rule at further effort. Honest projection labels preserve the old observations without assigning their verifier facts to different Linux layouts. Stock checks remain unchanged, and these counts supply no performance result under [Design Measurement](../design.md). [Then-current comparison limits](https://github.com/eunomia-bpf/ebpfos/blob/5ea936efb916ed8744e03387259719fa67cca811/experiments/m2-busybox-set/current.md).
 
 Preserving the original image hash and marking the source reconstruction incomplete costs reporting effort and keeps the actual guest observation. Recovering the then-built small source delta, if available, or a fresh matching-source build/run would improve attribution at preparation/guest cost; merely changing the old label supplies neither. This affects Linux/compiler comparison, not stock-verifier rules or product admission, and measures no runtime cost. [August evidence](https://github.com/eunomia-bpf/ebpfos/blob/c4dd0784984763aa8f488f34f6f40191e9987f8d/results/selfhost-nolibc-retirement-authoritative-20260826a/evidence.env), [Design Measurement](../design.md). The historical exact-source reconstruction remains **open**.
+For the L1 rendering recurrence, deriving the rerun arguments from the recorded
+image path costs a small reporting change and preserves the intended verifier.
+A default-stock command is shorter but silently changes that input; replaying
+the original frozen stock comparison on every watch round instead would
+misstate later compiler-change scope. The first paired comparison retains both
+arms, while later rounds use current compiler changes on the same L1 image.
+Shell argument quoting preserves a path with spaces. These choices affect
+reporting and orchestration only: the 124 host tests contain mocks, and no new
+Linux behavior, verifier budget, admission count or runtime cost follows.
+This fits [Design Measurement](../design.md#measurement-and-testing) and
+[AGENTS.md's actual-verifier reporting obligation](../../AGENTS.md).
+[2026-10-10 report source and controls](https://github.com/eunomia-bpf/ebpfos/commit/d1a06bad5fb482f9b949e6a56d798c6613dc8310).
+
 ## Decision and rule location
 
 [Design Measurement](../design.md) requires a full rerun for canonical changes; [AGENTS.md](../../AGENTS.md) requires real compiler/verifier identities.
@@ -138,6 +151,13 @@ Inspect the actual source snapshots of both arms before assigning gained objects
 Compare the traced image with the IR/load image before promoting an exact-name join to admission. List all changed passes before assigning a lost or gained root to one rule. [Recorded October 1 comparison](https://github.com/eunomia-bpf/ebpfos/blob/5ea936efb916ed8744e03387259719fa67cca811/experiments/m2-busybox-set/current.md).
 
 Compare the ABI and behavior visible in saved records with the features actually present in the named source revision. Keep the original identity and image hash; state the missing dirty delta instead of silently assigning the experiment to its eventual commit. [August source/record discrepancy](https://github.com/eunomia-bpf/ebpfos/commit/c4dd0784984763aa8f488f34f6f40191e9987f8d), [saved identity](https://github.com/eunomia-bpf/ebpfos/blob/c4dd0784984763aa8f488f34f6f40191e9987f8d/results/selfhost-nolibc-retirement-authoritative-20260826a/evidence.env).
+Inspect both the rendered verifier name and the parsed rerun arguments for
+canonical stock, the first paired L1 arm and a subsequent L1-only round.
+Removing `stock_baseline` must not change the selected image; a path with
+spaces must remain one argument. The existing host controls catch the observed
+reporting bug before any new guest claim. They do not establish a paired
+verifier result. [Image/report control and CSV](../history/wk-runs/wk-typed-store-image-094d11884.md).
+
 ## Related lessons
 
 [test snapshot runtime fixtures](test-snapshot-runtime-fixtures.md), [changed vmlinux](changed-vmlinux.md), [descriptor id drift](descriptor-id-drift.md), [performance attribution](performance-attribution.md).

@@ -33,6 +33,20 @@ These alternatives explain the bounded native result; none was measured as a
 compiled runtime or a stock-verifier gain.
 [2026-10-10 source and measurements](../../experiments/proto/exit-rcu-descendants/analysis.md).
 
+The 2026-10-10 timer control distinguishes consumer drain from producer
+shutdown. `timer_delete_sync` stops the current timer while requiring the
+caller to prevent restart; `timer_shutdown_sync` closes that rearm path but
+does not disable an independent RCU producer. Closing timer rearming and
+draining the known RCU root before the final work drain costs synchronization
+and preserves this fixture's completion boundary. Both orders between those
+two producer operations are measured. Replacing an ordinary Linux deletion
+with shutdown merely to simplify compilation would change future source
+behavior. The compiled removal protocol must instead satisfy the source's
+actual registration and lifetime contracts under
+[Design Safety](../design.md#safety). The parked, nonfiring timer control
+measures no actively rearming cycle, runtime speedup or verifier gain.
+[Protocol comparison and source contracts](../../experiments/proto/rcu-work-timer-shutdown/analysis.md).
+
 ## Decision and rule location
 
 [Design Safety effect ledger and quiescence](../design.md) owns retirement; [switching obligations](../idioms/component-switching.md) states contexts and liveness requirements.
@@ -49,6 +63,16 @@ with an extra final barrier and resident code; these observations expose the
 obligation but do not prove general drain liveness.
 [Published in a554703c, 2026-10-10](https://github.com/eunomia-bpf/ebpfos/commit/a554703cc2537ca1b2fb656feb131436ade5ada2),
 [full analysis and CSV](../../experiments/proto/exit-rcu-descendants/analysis.md).
+
+Notice rearm hazards by retaining one actual work invocation at its source
+wait immediately before the timer operation, then checking pending state and
+stored function after the drain. A zero `mod_timer` return does not separate
+activation from suppressed rearm here, and a false `cancel_work_sync` return
+does not mean no invocation existed. The recorded 24-case control retains
+those outcomes and the still-allocated work object's function; no code is
+freed while it is inspected.
+[33e6ed15 publication, 2026-10-10](https://github.com/eunomia-bpf/ebpfos/commit/33e6ed1561776392bc027fa37e66030c24f52fea),
+[analysis and key CSV](../../experiments/proto/rcu-work-timer-shutdown/analysis.md).
 
 ## Related lessons
 
