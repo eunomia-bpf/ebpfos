@@ -1,25 +1,11 @@
-# proto-core-verifier-loop-cuts-20261010
+# Active basic-block outlining diagnostic has host build evidence
 
-Recorded 2026-10-10 from `results/proto-core-verifier-loop-cuts-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-core-verifier-loop-cuts-20261010/` during active prototype work. [Host builds](proto-core-verifier-loop-cuts-20261010.host-builds.csv) preserve LLVM/Clang 18.1.3 tool identity, successful C++ diagnostic builds and their actual argv. Frozen diagnostic source accompanies the logs; these builds establish no transformed-source correctness, KVM execution or stock verifier result.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto core verifier loop cuts 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The candidate outlines a whole eligible integer-only basic-block payload into a helper, leaving PHIs, branches and loop edges with their caller. Source exclusions reject pointers, memory effects, calls and incompatible aggregate/multiple-output interfaces. The companion query measures LLVM values live across control-flow edges, including PHI incoming values. Those source definitions describe the intended diagnostic; they are not an executed kernel admission or measured improvement.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+At this inspection no terminal producer assessment, completed boundary/cut table, stock load or paired KVM outcome is available. Current assessment: active preparation supplies no verifier complexity reduction, source-effect preservation proof, new closure, boot or BusyBox result. Any later conclusion must retain unchanged verifier semantics/budgets and actual source loop structure. Raw remains held for its producer's completed experiment.
 
-No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 9 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [proto-core-verifier-loop-cuts-20261010.001.csv](proto-core-verifier-loop-cuts-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

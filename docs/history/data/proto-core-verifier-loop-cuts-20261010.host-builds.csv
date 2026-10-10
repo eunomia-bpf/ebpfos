@@ -1,0 +1,7 @@
+source,argv,rc,diagnostic,scope
+compiler.gz,"[""clang-18"", ""--version""]",0,"Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin",host tool build; no KVM or stock verifier outcome
+cuts-build.gz,"[""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/core-verifier-loop-cuts/cuts.cpp"", ""-o"", ""/workspaces/repository/results/proto-core-verifier-loop-cuts-20261010/work/cuts""]",0,,host tool build; no KVM or stock verifier outcome
+boundaries-build.gz,"[""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/core-verifier-loop-cuts/boundaries.cpp"", ""-o"", ""/workspaces/repository/results/proto-core-verifier-loop-cuts-20261010/work/boundaries""]",0,,host tool build; no KVM or stock verifier outcome
