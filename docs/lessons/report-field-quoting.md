@@ -27,3 +27,7 @@ Round-trip fields containing delimiters and embedded quotes. Compare recovered b
 ## Related lessons
 
 [Stale output files](stale-output-files.md), [guest output attribution](guest-output-attribution.md), [explicit relocations](explicit-relocations.md).
+
+## Retained CSV comparison
+
+The [static-field correction record](../history/data/m2-static-field-correction-20261007.tar.gz.md) also exposed a readback error: feeding `blob.splitlines()` to `csv.reader` stripped embedded newlines from the quoted `compiler_diagnostic` value in `closure-compilation-attempts.json`. The comparison reported lost observations even though the extract retained them. Reading the complete blob through `io.StringIO` preserves those characters and confirms all original observations remain. This was a reporting comparison failure, not a compiler or experiment failure.

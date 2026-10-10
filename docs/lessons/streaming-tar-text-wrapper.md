@@ -17,6 +17,8 @@ File "/usr/lib/python3.12/tarfile.py", line 647, in seekable
 AttributeError: '_Stream' object has no attribute 'seekable'
 ```
 
+The [static-field correction record](../history/data/m2-static-field-correction-20261007.tar.gz.md) hit the same pre-read exception during retained-data review. Decoded-line iteration recovered its named outcome and assembly-edge categories; its extract records the adapter failure separately from historical experiment outcomes.
+
 ## Root cause
 
 The failure occurred in report orchestration before the table was read;
