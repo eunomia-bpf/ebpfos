@@ -68,7 +68,7 @@ Three exact printk insertions split record 4 (mouse input notice) and record
 exact strings in its parsing view, then checks all 36 complete records and
 the success terminal record. Raw console and runner summary remain unchanged;
 `analysis.json` records the full removed strings. No records were dropped.
-This is the existing [serial-attribution trap](../lessons/guest-output-attribution.md).
+This is the existing [serial-attribution trap](../lessons/interleaved-serial-records.md).
 
 Publishing check: Python's default CSV writer emitted CRLF, which
 `git diff --cached --check` rejected as trailing whitespace on all 37 lines.

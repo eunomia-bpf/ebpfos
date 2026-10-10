@@ -131,6 +131,6 @@ the terminal counts. Unknown interruptions remain errors. Neither compressed
 raw output nor the runner's summary is edited; the summary consequently
 contains the split fragment, and `console.log.gz` is the source for CSV
 extraction. This is the already-known
-[serial attribution issue](../lessons/guest-output-attribution.md).
+[serial attribution issue](../lessons/interleaved-serial-records.md).
 CSV line endings are LF. Both analysis and extract are committed together;
 the compressed raw directory remains retained.
