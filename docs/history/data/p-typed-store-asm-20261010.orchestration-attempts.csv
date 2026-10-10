@@ -1,0 +1,9 @@
+member,detail
+rebind-first.log,"Traceback (most recent call last):
+  File ""/workspaces/repository/results/p-typed-store-asm-20261010/rebind.py"", line 10, in <module>
+    rc,text=w.invoke(['opt-18','-load-pass-plugin='+str(b/'kop-bindings.so'),'-load-pass-plugin='+str(b/'asm-files.so'),'-passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify','-disable-output',w.CANONICAL/'linked-ir.bc'],r/'assembly.gz',env=env,input=image)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: invoke() got an unexpected keyword argument 'input'
+"
+rebind.log,"{'selected': 120, 'lifted': 35, 'assembly_aliases': 47, 'unavailable': 38, 'caller_variants': 5, 'native_inline_register_sites': 79}
+"

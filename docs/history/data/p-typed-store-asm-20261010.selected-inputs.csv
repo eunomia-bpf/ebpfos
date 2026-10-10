@@ -1,0 +1,11 @@
+id,function,callees,indirect,assembly
+0,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2,,0,1
+1,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_0_1001,,0,1
+2,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1000_1001,,0,1
+3,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1_1001,,0,1
+6,copy_to_nontemporal,,0,34
+7,csum_partial_copy_generic,,0,29
+8,rdmsr_safe_regs,,0,1
+9,wrmsr_safe_regs,,0,1
+38,rep_movs_alternative,,0,7
+39,rep_stos_alternative,,0,10
