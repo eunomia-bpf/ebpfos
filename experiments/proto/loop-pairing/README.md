@@ -1,8 +1,5 @@
 # Pairing recurrence steps
 
-**Question:** Does performing two recurrence steps per loop iteration,
-with an odd final step, reduce stock verifier work or JIT size?
-
 **Setup:** Eight programs: single/paired countdown × ascending masks
 `[1,3,7,15,23,31,47,63]` or reversed masks × static/global linkage.
 Eight branches select mask, mixed seed and result addition before one
@@ -42,10 +39,7 @@ All four globals report independent `recurrence` success; no limit reached
 static/global. Load return zero; saved errno 22 does not indicate failure.
 Cycles, load time and internal callee visit counts were not measured.
 
-**What it teaches:** This pairing lowers proof work while increasing code
-size and static peak states. Fewer source iterations do not imply smaller
-code; optimization and constant materialization matter. This is bounded
-execution evidence, not a product lowering or WK gain;
+**Open:** Pairing lowers proof work, increases code/static peak states. Optimization/constants matter; bounded evidence, no product rule/WK gain;
 [lesson](../../../docs/lessons/px2-loop-pairing.md).
 
 **Data:** [results.csv](results.csv) contains the eight measured verdicts,
@@ -55,13 +49,7 @@ counts, state statistics, JIT sizes, coverage and IR constants (under 1 MB).
 contains ~4.4 MiB of compressed sources, IR, objects/disassembly, commands, full KVM
 serial/archive and verifier logs, translated BPF, comparisons and audit.
 Canonical image/library read in place; no whole-image compilation or load.
-Original work files are retained until this analysis and CSV are pushed;
-their compressed archive is retained afterward.
 
-```sh
-python3 experiments/proto/loop-pairing/run.py --out results/proto-loop-pairing-rerun
-python3 experiments/proto/loop-pairing/extract.py --out results/proto-loop-pairing-rerun --csv experiments/proto/loop-pairing/results-rerun.csv
-```
 
-**Next question:** Does moving the odd step before the paired loop change
-proof work or code size for this same pure recurrence?
+
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-loop-pairing-rounds.md). [Cleanup audit](../../../results/docs-cleanup-loop-pairing-20261010.tar.gz); [CSV](cleanup-loop-pairing.csv).
