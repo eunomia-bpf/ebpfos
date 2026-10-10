@@ -48,6 +48,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A resolved branch erased valid register facts](lessons/mc-branch-register-facts.md) — MC’s broad unmodeled-effect flag discarded facts that the known direct CFG edge preserved.
 - [Canonicalizing unselected loops broke a later field proof](lessons/unselected-loop-canonicalization.md) — LCSSA introduced pointer PHIs even when the effect pass unrolled nothing.
 - [An undefined LLVM integer argument still needed a BPF scalar](lessons/undefined-integer-call-operands.md) — Optimization left a literal undefined operand while the call prototype still required a scalar register.
+- [Nested table indices describe one modular address](lessons/nested-table-modular-addresses.md) — Flattening immutable arrays must preserve row-crossing and wrapped addresses, rather than bound each index separately.
 
 
 ## Verification model

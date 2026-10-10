@@ -14,16 +14,6 @@ new memory contracts; source values and modular addresses remain unchanged.
 Evidence: `results/v-packed-tables-20261010.tar.gz`; rule and limits:
 [immutable integer tables](../idioms/constant-tables.md). Full WK gain is pending.
 
-The next focused check found that `inat_get_escape_attribute` and
-`inat_get_group_attribute` used nested array GEPs, including row-base loads
-with implicit trailing zeroes. The former one-dimensional matcher skipped
-both pointer selections. Flattening the complete modular offset removes four
-table reads; clamping each index separately would change valid LLVM row-crossing
-and wrapped addresses. Bodies grow 38→103 and 43→432 instruction slots.
-Evidence: `results/v-nested-tables-20261010.tar.gz`; 181 host pairs include
-dependent lookup indices, and 4,096 separate native/eBPF KVM pairs match.
-Three globals independently admitted; WK image gain remains pending.
-
 ## Root cause
 
 Inference: the verifier did not retain the scalar quotient/remainder relation needed for decpair bounds; the compiler separately limited table folding to thirty-two selections.
@@ -42,4 +32,4 @@ Inspect index ranges at the lookup and the compiler’s logical versus physical 
 
 ## Related lessons
 
-[loop scalar range](loop-scalar-range.md), [source less admissions](source-less-admissions.md), [zero gain probes](zero-gain-probes.md).
+[nested table modular addresses](nested-table-modular-addresses.md), [loop scalar range](loop-scalar-range.md), [source less admissions](source-less-admissions.md), [zero gain probes](zero-gain-probes.md).

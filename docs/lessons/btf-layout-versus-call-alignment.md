@@ -4,7 +4,7 @@ A size-and-offset type comparison is not always enough to establish a callable m
 
 ## What happened
 
-On 2026-10-06 [176cca97](https://github.com/eunomia-bpf/ebpfos/commit/176cca97) found that the old native-boundary model accepted BTF-identical layouts with different register/MEMORY, hidden-return or stack-padding conventions. The repair conservatively rejected ambiguous placements and added nested over-alignment/stack-padding controls. Its historical four-vCPU KVM run reported all twelve new cases and lifecycle regressions passing, with old-image diagnostic failures retained and no unsafe signature invoked. Raw: `results/s-record-alignment-20261006.tar.gz`; [the retained performance/runtime archive](../history/toolchain-before-end-state/s-composed-perf/README.md) describes that removed architecture.
+On 2026-10-06 [176cca97](https://github.com/eunomia-bpf/ebpfos/commit/176cca97) found that the old native-boundary model accepted BTF-identical layouts with different register/MEMORY, hidden-return or stack-padding conventions. The repair conservatively rejected ambiguous placements and added nested over-alignment/stack-padding controls. Its historical four-vCPU KVM run reported all twelve new cases and lifecycle regressions passing, with old-image diagnostic failures retained and no unsafe signature invoked. Raw: `results/s-record-alignment-20261006.tar.gz`; [the retained performance/runtime archive](../history/retired-experiments/s-composed-perf/README.md) describes that removed architecture.
 
 Native lease/argument bridges are retired. This lane did not repeat the historical controls, and they establish no end-state component admission or speedup.
 
