@@ -1,15 +1,15 @@
 # Retired descriptor binding route
 
-[Original report](../../docs/history/toolchain-before-end-state/kfifo-lifecycle/DESCRIPTOR-BINDING.md)
+[Original report](../../toolchain-before-end-state/kfifo-lifecycle/DESCRIPTOR-BINDING.md)
 is archived unchanged. Its recipes and measurements are historical.
 
 The Python/DWARF descriptor bind/commit producer and frozen-loader,
 post-codegen ELF-rewrite launcher are removed. No replacement adapter exists.
-The read-only C++ [extent diagnostic](../kfifo-ir-capacity/extract.cpp) and
+The read-only C++ [extent diagnostic](../../../../experiments/kfifo-ir-capacity/extract.cpp) and
 manual source fixtures remain; an extent fact grants no pointer ownership or
 verifier permission. Complete source closures and KVM differential tests are
-required by the [end-state design](../../docs/design.md).
+required by the [end-state design](../../../design.md).
 
 The foreign-edited variable-element launcher and probe still contain retired
-producer references; the [removal inventory](../../docs/history/2026-10-06-transitional-removal.md)
+producer references; the [removal inventory](../../2026-10-06-transitional-removal.md)
 records that shared-checkout constraint. They are not current product recipes.
