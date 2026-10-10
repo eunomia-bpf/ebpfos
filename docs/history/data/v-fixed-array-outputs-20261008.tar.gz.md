@@ -33,5 +33,5 @@ Inspection streamed 166 regular members; 103 selected text observations. Images,
 
 ## Retention
 
-Raw retained: 1 extraction limitations. v-fixed-array-outputs-20261008/changed-contracts.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
+Raw retained for the linked historical report. The archived `changed-contracts.cpp` writer declares function, zero-based argument index and writable byte extent; all ten headerless rows now have named cells in the CSV. Earlier positional cells remain. Original `get_avenrun` admission and execution remain unmeasured; contract rows add no admissions.
 
