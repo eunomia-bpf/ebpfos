@@ -26,9 +26,14 @@ Historical HChaCha/event join: 16 closure-complete roots and 9 completed tests. 
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
-Inspection streamed 51 regular members; 40 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Inspection streamed 51 regular members; 40 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. The original reader skipped the large JSON member; the follow-up below resolves that skip. Other original text coordinates remain unchanged. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+
+## Structured-member review
+
+[Structured key data](m2-hchacha-event-join-20261007.tar.gz.structured.csv) records the previously skipped `closures.json` after a complete in-memory parse. JSON-pointer paths retain exact saved scalar fields and small lists; larger lists retain collection lengths and per-field aggregates. Aggregate sums run over saved rows, may overlap, and are not distinct-function coverage. Full dependency/witness lists are summarized rather than reproduced. Null/false fields remain explicit.
+
+These are the original snapshot's observations, including legacy and scoped-admission fields; they are not fresh source analysis, current WK verdicts or new execution. Different candidate snapshots are not merged into a new coverage claim.
 
 ## Retention
 
-Raw retained: 1 extraction limitations. m2-hchacha-event-join-20261007/closures.json: 69241763 Full limitation fields are in the CSV.
-
+The structured-member skip is resolved. Raw can be retired after this analysis, key extract and structured key-data CSV are pushed. Historical raw paths identify the original run.
