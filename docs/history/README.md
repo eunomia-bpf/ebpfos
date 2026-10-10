@@ -28,6 +28,7 @@ Current results stay under `experiments/`. Complete technical content and round 
 | Exclusive-wait ordering prototype | [Record](2026-10-10-proto-exclusive-wait-order-rounds.md) |
 | Timer deadline migration prototype | [Record](2026-10-10-proto-timer-deadline-migration-rounds.md) |
 | Call live values prototype | [Record](2026-10-10-proto-call-live-values-rounds.md) |
+| Bootstrap loader stages prototype | [Record](2026-10-10-proto-bootstrap-loader-stages-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
