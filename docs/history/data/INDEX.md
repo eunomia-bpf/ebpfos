@@ -1814,32 +1814,32 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-readonly-chains-20261008.tar.gz | 442,368 | 2026-10-08 | V: v-readonly-chains-20261008 | [analysis](v-readonly-chains-20261008.tar.gz.md) | [CSV](v-readonly-chains-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | v-readonly-memory-20261008.tar.gz | 286,720 | 2026-10-08 | V: v-readonly-memory-20261008 | [analysis](v-readonly-memory-20261008.tar.gz.md) | [CSV](v-readonly-memory-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | v-readonly-record-20261008.tar.gz | 704,512 | 2026-10-08 | V: v-readonly-record-20261008 | [analysis](v-readonly-record-20261008.tar.gz.md) | [CSV](v-readonly-record-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| v-readonly-views-20261008.tar.gz | 430,080 | 2026-10-08 | V: v-readonly-views-20261008 |  |  | retained archive |
-| v-register-addresses-20261008.tar.gz | 4,825,088 | 2026-10-08 | V: v-register-addresses-20261008 |  |  | retained archive |
-| v-scalar-atomics-20261008.tar.gz | 380,928 | 2026-10-08 | V: v-scalar-atomics-20261008 |  |  | retained archive |
-| v-scalar-member-calls-20261008.tar.gz | 921,600 | 2026-10-08 | V: v-scalar-member-calls-20261008 |  |  | retained archive |
-| v-scalar-outputs-20261008.tar.gz | 237,568 | 2026-10-08 | V: v-scalar-outputs-20261008 |  |  | retained archive |
-| v-scalar-pointer-registers-20261008.tar.gz | 212,992 | 2026-10-08 | V: v-scalar-pointer-registers-20261008 |  |  | retained archive |
-| v-scalar-value-abi-20261008.tar.gz | 401,408 | 2026-10-08 | V: v-scalar-value-abi-20261008 |  |  | retained archive |
-| v-source-names-20261008.tar.gz | 8,781,824 | 2026-10-08 | V: v-source-names-20261008 |  |  | retained archive |
-| v-source-null-slots-20261008.tar.gz | 1,556,480 | 2026-10-08 | V: v-source-null-slots-20261008 |  |  | retained archive |
-| v-source-records-20261008.tar.gz | 1,011,712 | 2026-10-08 | V: v-source-records-20261008 |  |  | retained archive |
-| v-tagged-reads-20261008.tar.gz | 1,847,296 | 2026-10-08 | V: v-tagged-reads-20261008 |  |  | retained archive |
-| v-type-writer-spans-20261008.tar.gz | 1,712,128 | 2026-10-08 | V: v-type-writer-spans-20261008 |  |  | retained archive |
-| v-unused-pointee-20261008.tar.gz | 9,420,800 | 2026-10-08 | V: v-unused-pointee-20261008 |  |  | retained archive |
-| v-unused-pointer-args-20261008.tar.gz | 5,619,712 | 2026-10-08 | V: v-unused-pointer-args-20261008 |  |  | retained archive |
-| v-volatile-readonly-20261008.tar.gz | 671,744 | 2026-10-08 | V: v-volatile-readonly-20261008 |  |  | retained archive |
-| v-wide-integers-20261008.tar.gz | 344,064 | 2026-10-08 | V: v-wide-integers-20261008 |  |  | retained archive |
-| v-writer-observations-20261008.tar.gz | 5,705,728 | 2026-10-08 | V: v-writer-observations-20261008 |  |  | retained archive |
-| v-zero-extent-arguments-20261008.tar.gz | 274,432 | 2026-10-08 | V: v-zero-extent-arguments-20261008 |  |  | retained archive |
+| v-readonly-views-20261008.tar.gz | 430,080 | 2026-10-08 | V: v-readonly-views-20261008 | [analysis](v-readonly-views-20261008.tar.gz.md) | [CSV](v-readonly-views-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-register-addresses-20261008.tar.gz | 4,825,088 | 2026-10-08 | V: v-register-addresses-20261008 | [analysis](v-register-addresses-20261008.tar.gz.md) | [CSV](v-register-addresses-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-scalar-atomics-20261008.tar.gz | 380,928 | 2026-10-08 | V: v-scalar-atomics-20261008 | [analysis](v-scalar-atomics-20261008.tar.gz.md) | [CSV](v-scalar-atomics-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-scalar-member-calls-20261008.tar.gz | 921,600 | 2026-10-08 | V: v-scalar-member-calls-20261008 | [analysis](v-scalar-member-calls-20261008.tar.gz.md) | [CSV](v-scalar-member-calls-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| v-scalar-outputs-20261008.tar.gz | 237,568 | 2026-10-08 | V: v-scalar-outputs-20261008 | [analysis](v-scalar-outputs-20261008.tar.gz.md) | [CSV](v-scalar-outputs-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-scalar-pointer-registers-20261008.tar.gz | 212,992 | 2026-10-08 | V: v-scalar-pointer-registers-20261008 | [analysis](v-scalar-pointer-registers-20261008.tar.gz.md) | [CSV](v-scalar-pointer-registers-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-scalar-value-abi-20261008.tar.gz | 401,408 | 2026-10-08 | V: v-scalar-value-abi-20261008 | [analysis](v-scalar-value-abi-20261008.tar.gz.md) | [CSV](v-scalar-value-abi-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-source-names-20261008.tar.gz | 8,781,824 | 2026-10-08 | V: v-source-names-20261008 | [analysis](v-source-names-20261008.tar.gz.md) | [CSV](v-source-names-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| v-source-null-slots-20261008.tar.gz | 1,556,480 | 2026-10-08 | V: v-source-null-slots-20261008 | [analysis](v-source-null-slots-20261008.tar.gz.md) | [CSV](v-source-null-slots-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| v-source-records-20261008.tar.gz | 1,011,712 | 2026-10-08 | V: v-source-records-20261008 | [analysis](v-source-records-20261008.tar.gz.md) | [CSV](v-source-records-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-tagged-reads-20261008.tar.gz | 1,847,296 | 2026-10-08 | V: v-tagged-reads-20261008 | [analysis](v-tagged-reads-20261008.tar.gz.md) | [CSV](v-tagged-reads-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-type-writer-spans-20261008.tar.gz | 1,712,128 | 2026-10-08 | V: v-type-writer-spans-20261008 | [analysis](v-type-writer-spans-20261008.tar.gz.md) | [CSV](v-type-writer-spans-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| v-unused-pointee-20261008.tar.gz | 9,420,800 | 2026-10-08 | V: v-unused-pointee-20261008 | [analysis](v-unused-pointee-20261008.tar.gz.md) | [CSV](v-unused-pointee-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-unused-pointer-args-20261008.tar.gz | 5,619,712 | 2026-10-08 | V: v-unused-pointer-args-20261008 | [analysis](v-unused-pointer-args-20261008.tar.gz.md) | [CSV](v-unused-pointer-args-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| v-volatile-readonly-20261008.tar.gz | 671,744 | 2026-10-08 | V: v-volatile-readonly-20261008 | [analysis](v-volatile-readonly-20261008.tar.gz.md) | [CSV](v-volatile-readonly-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-wide-integers-20261008.tar.gz | 344,064 | 2026-10-08 | V: v-wide-integers-20261008 | [analysis](v-wide-integers-20261008.tar.gz.md) | [CSV](v-wide-integers-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-writer-observations-20261008.tar.gz | 5,705,728 | 2026-10-08 | V: v-writer-observations-20261008 | [analysis](v-writer-observations-20261008.tar.gz.md) | [CSV](v-writer-observations-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| v-zero-extent-arguments-20261008.tar.gz | 274,432 | 2026-10-08 | V: v-zero-extent-arguments-20261008 | [analysis](v-zero-extent-arguments-20261008.tar.gz.md) | [CSV](v-zero-extent-arguments-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | wk-full-audit-20261008.py | 12,288 | 2026-10-08 | WK: wk-full-audit-20261008.py |  |  | retained WK (excluded from cleanup) |
 | wk-section-controls-20261008.tar.gz | 2,695,168 | 2026-10-08 | WK: wk-section-controls-20261008 |  |  | retained WK (excluded from cleanup) |
 | wk-subprogram-controls-20261008.tar.gz | 16,384 | 2026-10-08 | WK: wk-subprogram-controls-20261008 |  |  | retained WK (excluded from cleanup) |
 | wk-transport-state-controls-20261008.tar.gz | 32,768 | 2026-10-08 | WK: wk-transport-state-controls-20261008 |  |  | retained WK (excluded from cleanup) |
 | .wk-retention.lock | 0 | 2026-10-08T12:37:42.464775+00:00 | .WK: .wk-retention.lock |  |  | retained WK (excluded from cleanup) |
 | wk-20261008T190326Z.tar.gz | 81,162,240 | 2026-10-08T19:03:26Z | WK: wk-20261008T190326Z |  |  | retained WK (excluded from cleanup) |
-| p-mc-configured-20261008T233556Z-execution.log | 16,384 | 2026-10-08T23:35:56Z | P: p-mc-configured-20261008T233556Z-execution.log |  |  | retained file |
-| p-mc-configured-20261008T233556Z-retry.log | 8,192 | 2026-10-08T23:35:56Z | P: p-mc-configured-20261008T233556Z-retry.log |  |  | retained file |
+| p-mc-configured-20261008T233556Z-execution.log | 16,384 | 2026-10-08T23:35:56Z | P: p-mc-configured-20261008T233556Z-execution.log | [analysis](p-mc-configured-20261008T233556Z-execution.log.md) | [CSV](p-mc-configured-20261008T233556Z-execution.log.key.csv) | retained; M2 reviewed; removal review |
+| p-mc-configured-20261008T233556Z-retry.log | 8,192 | 2026-10-08T23:35:56Z | P: p-mc-configured-20261008T233556Z-retry.log | [analysis](p-mc-configured-20261008T233556Z-retry.log.md) | [CSV](p-mc-configured-20261008T233556Z-retry.log.key.csv) | retained; M2 reviewed; removal review |
 | p-mc-configured-20261008T233556Z.tar.gz | 201,486,336 | 2026-10-08T23:35:56Z | P: p-mc-configured-20261008T233556Z |  |  | retained archive |
 | m2-core-wk-004617-20261009.tar.gz | 241,664 | 2026-10-09 | M2: m2-core-wk-004617-20261009 |  |  | retained archive |
 | m2-core-wk-035116-20261009.tar.gz | 241,664 | 2026-10-09 | M2: m2-core-wk-035116-20261009 |  |  | retained archive |
