@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T13:39:48.930905+00:00. 2899 entries.
+Inventory updated 2026-10-10T13:39:54.257768+00:00. 2899 entries.
 
 Recorded retained storage: 24,170,471,424 allocated bytes (22.511 GiB). Raw storage freed and recorded in this inventory: 57,379,749,888 allocated bytes (53.439 GiB).
 
@@ -2852,7 +2852,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-integer-observations-20261010 | 88,199,168 | 2026-10-10 | V: v-integer-observations-20261010 | [v-integer-observations-20261010.md](../../../docs/history/data/v-integer-observations-20261010.md) | [v-integer-observations-20261010.001.csv](../../../docs/history/data/v-integer-observations-20261010.001.csv) | missing since prior inventory (removed outside DA) |
 | v-integer-observations-20261010.tar.gz | 46,673,920 | 2026-10-10 | V: v-integer-observations-20261010 | [v-integer-observations-20261010.tar.gz.md](../../../docs/history/data/v-integer-observations-20261010.tar.gz.md) | [v-integer-observations-20261010.tar.gz.001.csv](../../../docs/history/data/v-integer-observations-20261010.tar.gz.001.csv), [INTEGER-FIELD-OBSERVATIONS-20261010.csv](../../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.csv) | retained archive |
 | v-integer-results-20261010 | 88,391,680 | 2026-10-10 | V: v-integer-results-20261010 | [v-integer-results-20261010.md](../../../docs/history/data/v-integer-results-20261010.md) | [v-integer-results-20261010.001.csv](../../../docs/history/data/v-integer-results-20261010.001.csv) | retained directory (integer-result work and raw collection incomplete; further review retained) |
-| v-integer-results-20261010.tar.gz | 46,985,216 | 2026-10-10 | V: v-integer-results-20261010 |  |  | retained archive |
+| v-integer-results-20261010.tar.gz | 46,985,216 | 2026-10-10 | V: v-integer-results-20261010 | [v-integer-results-20261010.tar.gz.md](../../../docs/history/data/v-integer-results-20261010.tar.gz.md) | [v-integer-results-20261010.tar.gz.001.csv](../../../docs/history/data/v-integer-results-20261010.tar.gz.001.csv) | retained archive |
 | v-loop-array-bounds-20261010 | 320,995,328 | 2026-10-10 | V: v-loop-array-bounds-20261010 | [v-loop-array-bounds-20261010.md](../../../docs/history/data/v-loop-array-bounds-20261010.md) | [v-loop-array-bounds-20261010.001.csv](../../../docs/history/data/v-loop-array-bounds-20261010.001.csv) | missing since prior inventory (removed outside DA) |
 | v-loop-array-bounds-20261010.tar.gz | 84,684,800 | 2026-10-10 | V: v-loop-array-bounds-20261010 | [v-loop-array-bounds-20261010.tar.gz.md](../../../docs/history/data/v-loop-array-bounds-20261010.tar.gz.md) | [v-loop-array-bounds-20261010.tar.gz.001.csv](../../../docs/history/data/v-loop-array-bounds-20261010.tar.gz.001.csv), [LOOP-ARRAY-BOUNDS-20261010.csv](../../../experiments/v-verifier/LOOP-ARRAY-BOUNDS-20261010.csv) | retained archive |
 | v-nested-tables-20261010.tar.gz | 12,148,736 | 2026-10-10 | V: v-nested-tables-20261010 | [v-nested-tables-20261010.tar.gz.md](../../../docs/history/data/v-nested-tables-20261010.tar.gz.md) | [v-nested-tables-20261010.tar.gz.001.csv](../../../docs/history/data/v-nested-tables-20261010.tar.gz.001.csv) | retained archive |
