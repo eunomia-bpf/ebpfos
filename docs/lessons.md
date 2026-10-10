@@ -543,7 +543,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 - [A two-digit writer label violated the workload’s fixed record format](lessons/fixed-width-workload-records.md) — A failing correctness oracle can originate in invalid new fixture data before the new mechanism is exercised.
 - [Image-wide roles were checked against a different request’s bound](lessons/resource-bound-scope.md) — A size limit applies to the object it protects.
 - [A file mapping did not freeze the ELF bytes being validated](lessons/loader-input-snapshot.md) — MAP_PRIVATE is not an immutable read snapshot of a concurrently changeable file.
-- [Delaying affinity verification did not repair malformed QMP requests](lessons/vcpu-affinity-control.md) — A timing delay cannot fix a controller that never completes its protocol.
+- [Delaying verification did not repair asynchronous vCPU pinning](lessons/vcpu-affinity-control.md) — A delay cannot by itself repair a failed asynchronous pinning path.
 - [Generated dependency files retained the old workspace path](lessons/dependency-files-old-workspace.md) — A relocatable source checkout can reuse nonrelocatable generated dependency files.
 - [An earlier root build left generated files unwritable](lessons/generated-build-file-ownership.md) — Reusing generated products across users can stop an otherwise valid experiment before compilation or guest execution.
 - [New test definitions appeared after the test runner started](lessons/tests-after-runner-entry.md) — A source file can contain the intended tests while its normal execution never collects them.

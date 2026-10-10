@@ -166,7 +166,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-29:** [A suite passed direct boot files as the nested-evidence count](../lessons/direct-files-passed-as-nested-evidence-count.md) — Caller repaired; failed original root retained and excluded from formal results.
 - **07-29:** [Selected-target traversal skipped completed symlink cleanup](../lessons/selected-target-skipped-symlink-stack-cleanup.md) — Historical lifetime branch repaired and bounded functional cases passed.
 - **07-29:** [Inherited pipe ends prevented a barrier from seeing child failure](../lessons/inherited-barrier-pipe-writers-hid-child-failure.md) — Historical controller repaired; paired start is not measured overlap.
-- **07-30:** [Delaying affinity verification did not repair malformed QMP requests](../lessons/vcpu-affinity-control.md) — Fixed in the recorded scope.
+- **07-30:** [Delaying verification did not repair asynchronous vCPU pinning](../lessons/vcpu-affinity-control.md) — Replacement pinning/read-back observed; original QMP server-close cause remains open historically.
 - **07-30:** [One read did not establish complete payload contents](../lessons/single-read-versus-complete-payload.md) — Both historical controllers repaired and bounded complete-byte source comparison passed.
 - **07-30:** [mdtest could report a rate after failed stat operations](../lessons/mdtest-warnings-counted-as-work.md) — Historical protocol repaired; initial guest attempts executed no mdtest phases.
 - **07-30:** [The reported Mean was not the mean of rank rates](../lessons/slowest-rank-throughput-aggregate.md) — Historical statistic/parser corrected; host feasibility is not a guest rate result.
