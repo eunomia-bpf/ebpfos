@@ -89,3 +89,5 @@ Inspect the staged diff inside shared files, including new headers and called fu
 ## Related lessons
 
 [transitional removal](transitional-removal.md), [duplicate image batches](duplicate-image-batches.md), [archive relocation](archive-relocation.md).
+
+M2's SC local-storage index updates on 2026-10-10 also exposed a host patch-order constraint. Selected `apply_patch` hunks listed the archive row before the audit and publication rows that precede it in `INDEX.md`. The tool reported “Failed to find expected lines” for the earlier audit row even though an exact readback found that line. Ordering the same selected hunks by current file position applied successfully, preserving all unrelated rows. The [distinct-site analysis/source CSVs](../history/data/sc-optimized-local-storage-site-counts-20261009.tar.gz.md) identify the three records being indexed. This is a documentation tool failure and repair, not a compiler or guest result; subsequent publication remained explicit-path and followed successful patch verification.
