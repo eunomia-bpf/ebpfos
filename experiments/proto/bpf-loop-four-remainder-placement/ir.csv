@@ -1,0 +1,7 @@
+entry,shape,style,dispatch,switches,conditional_branches,profile_weights
+q34_guard_inline,q34,inline,guard,7,7,
+q35_guard_inline,q35,inline,guard,7,7,
+q36_guard_inline,q36,inline,guard,7,7,
+l34_guard_inline,l34,inline,guard,7,7,
+l35_guard_inline,l35,inline,guard,7,7,
+l36_guard_inline,l36,inline,guard,7,7,

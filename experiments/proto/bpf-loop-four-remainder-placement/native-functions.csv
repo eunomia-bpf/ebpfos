@@ -1,0 +1,15 @@
+name,address,bytes,direct_calls,conditional_branches
+inline_rec0,4220288,425,0,7
+inline_rec1,4220720,425,0,7
+inline_rec2,4221152,425,0,7
+inline_rec3,4221584,425,0,7
+inline_rec4,4222016,425,0,7
+inline_rec5,4222448,425,0,7
+inline_rec6,4222880,425,0,7
+inline_rec7,4223312,425,0,7
+l34_guard_inline_entry,4227968,1323,56,56
+l35_guard_inline_entry,4229296,1323,56,56
+l36_guard_inline_entry,4230624,1323,56,56
+q34_guard_inline_entry,4223744,1407,56,59
+q35_guard_inline_entry,4225152,1407,56,59
+q36_guard_inline_entry,4226560,1407,56,59
