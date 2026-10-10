@@ -1,0 +1,9 @@
+source,selection,arm,id,function,compiled,stage,message,whole_image_batch,actual_input_function,successful_intermediates_equal_to_baseline
+initial-index-summary.json,initial,baseline,15487,sha256_blocks_phe,True,compiled,,False,sha256_blocks_ssse3,True
+initial-index-summary.json,initial,baseline,20913,delay_halt_tpause,False,assembly-requirements,error: unlowered x86 assembly: MC instruction parse failed in delay_halt_tpause at line 3748100,False,delay_halt_tpause,True
+initial-index-summary.json,initial,candidate,15487,sha256_blocks_phe,True,compiled,,False,sha256_blocks_ssse3,True
+initial-index-summary.json,initial,candidate,20913,delay_halt_tpause,False,assembly-requirements,error: unlowered x86 assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE in delay_halt_tpause at line 3748100,False,delay_halt_tpause,True
+summary.json,corrected,baseline,15484,sha256_blocks_phe,False,assembly-requirements,error: unlowered x86 assembly: MC instruction parse failed in sha256_blocks_phe at line 5204825,False,sha256_blocks_phe,True
+summary.json,corrected,baseline,20913,delay_halt_tpause,False,assembly-requirements,error: unlowered x86 assembly: MC instruction parse failed in delay_halt_tpause at line 3748100,False,delay_halt_tpause,True
+summary.json,corrected,candidate,15484,sha256_blocks_phe,False,assembly-requirements,error: unlowered x86 assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256 in sha256_blocks_phe at line 5204825,False,sha256_blocks_phe,True
+summary.json,corrected,candidate,20913,delay_halt_tpause,False,assembly-requirements,error: unlowered x86 assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE in delay_halt_tpause at line 3748100,False,delay_halt_tpause,True

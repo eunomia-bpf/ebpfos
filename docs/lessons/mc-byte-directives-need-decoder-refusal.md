@@ -1,0 +1,5 @@
+# Encoded assembly bytes need the decoder's actual refusal
+
+In the [encoded-refusal record](../history/data/p-encoded-refusals-20261010.tar.gz.md), source assembly byte directives emit real instructions while LLVM MC's recording parser supplies no instruction callbacks. The earlier residual reports therefore said only that parsing failed. The retained LLVM 18.1.3 candidate keeps the object decoder's actual failed instruction and reason: TPAUSE and XSHA256 still require effect lowerings.
+
+The scoped old/new intermediate outputs remain equal; the change identifies missing compiler work without implementing either operation. Encoded instruction, truncated-byte and unknown-entry controls pass as host diagnostics. No KVM or admission result follows. A diagnostic should preserve the actual failing decoder attempt when emitted bytes, rather than source mnemonics, supply the instruction stream. The separate [template-entry lesson](mc-refusal-versus-template-entry-opcode.md) covers a supported first instruction masking a later refusal; the [local function-ID lesson](function-unit-ids-follow-the-input-module.md) covers this run's initial wrong-body selection.

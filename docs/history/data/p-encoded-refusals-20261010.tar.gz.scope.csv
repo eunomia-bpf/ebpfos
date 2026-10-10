@@ -1,0 +1,2 @@
+source,compiler,wk_stages,canonical,mc_source_base,whole_image_batch,kvm,instruction_semantics_changed
+identity.json,Ubuntu LLVM version 18.1.3,wk-20261010T110731Z,/workspaces/canonical/20261006-2d3e88d9f,6ffc41e91,False,False,False
