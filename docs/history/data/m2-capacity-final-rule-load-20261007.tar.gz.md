@@ -18,7 +18,7 @@ This archive records the separate canonical stock load for exact-object capacity
 | `m2-capacity-final-rule-load-20261007/canonical.json` | `count` | 1012 |
 | `m2-capacity-final-rule-load-20261007/stock-verifier.log` | `diagnostic` | processed 169 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0 |
 
-[Key extract](m2-capacity-final-rule-load-20261007.tar.gz.key.csv): 80 rows, 8,927 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-capacity-final-rule-load-20261007.tar.gz.key.csv): 82 rows, 9,106 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

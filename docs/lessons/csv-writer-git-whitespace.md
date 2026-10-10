@@ -40,3 +40,9 @@ Inspect the writer dialect as well as the stream's newline setting. Run the exis
 ## Related lessons
 
 [Timer notification invalidation](px1-posix-timer-pending-invalidation.md), [streaming CSV extraction](streaming-tar-text-wrapper.md), [archive relocation](archive-relocation.md).
+
+## CSV amendments left displayed totals stale
+
+The October 10 M2 data review found 80 analyses whose displayed extract row/byte totals lagged their adjacent CSVs: 73 had two added retention records; seven had recovered evidence. The [null-slot analysis](../history/data/v-source-null-slots-20261008.tar.gz.md) was one of the latter. Its comma-formatted `2,831 rows` did not match a repair expression accepting only digits, leaving the summary unchanged after 152 named cells were added. The retirement helper also appended CSV records without updating the displayed totals.
+
+The corrections count parsed CSV records, measure the actual file bytes and update only each analysis's summary line. CSV values, historical outcomes and raw-retention decisions remain unchanged. Comma-formatted counts must be accepted when editing an existing summary; appending metadata also changes an extract's size. Neither discrepancy supplies new compiler or verifier evidence. This is the same publication-record consistency concern as the line-ending case above, with evidence in the adjacent committed extracts; no new repository gate is introduced.

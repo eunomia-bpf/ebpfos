@@ -22,7 +22,7 @@ The canonical stock load processed 573 instructions. The original join first ref
 | `m2-clone-write-canonical-load-20261007/joined-outcomes.json` | `results[0].compiled_source_functions[1]` | reusable_anon_vma |
 | `m2-clone-write-canonical-load-20261007/joined-outcomes.json` | `results[0].admitted_source_functions[0]` | is_mergeable_anon_vma |
 
-[Key extract](m2-clone-write-canonical-load-20261007.tar.gz.key.csv): 563 rows, 73,164 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-clone-write-canonical-load-20261007.tar.gz.key.csv): 565 rows, 73,347 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
