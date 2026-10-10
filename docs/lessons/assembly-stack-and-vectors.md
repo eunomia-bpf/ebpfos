@@ -50,6 +50,19 @@ MIR supplies the measured spill counts. Neither trial is a product rule,
 stock-verifier rejection or executed differential test. Do not repeat stack
 representation probes merely because an IR allocation disappears.
 
+The earlier [helper-inlining snapshot](../history/data/p-sha-inline-20261010.md)
+and its [pre-frame objects](../history/data/p-sha-inline-20261010.pre-frame-objects.csv)
+describe preparation for this same diagnostic, not a second execution. Pre-frame
+local allocations and spill objects are not a final allocated frame. The
+[completed 2026-10-10 assessment](https://github.com/eunomia-bpf/ebpfos/commit/a9c82cda3401c835f2ed0d01d82db978c7b63f10)
+keeps both candidates withheld and retains failed setup attempts. Actual source
+frame bounds must be discharged before scalarizing storage; eliminating an
+allocation alone proves neither improved backend allocation nor preserved
+effects for arbitrary entries. The [caller/PHI-bound lesson](assembly-frame-bounds-need-path-and-phi-correlations.md)
+owns that distinct proof obligation. Core exception and per-CPU binding stops
+in the adjacent pressure CSV remain independent; more spill probes do not
+supply their missing source contracts or a memory-model permission.
+
 [AGENTS.md](../../AGENTS.md) keeps verifier budgets unchanged; [design Compilation/Execution](../design.md) allows generic transformations and faithful bounded re-entry.
 
 ## Notice it early
@@ -58,6 +71,4 @@ Measure actual emitted stack size after optimization, not source local size or a
 
 ## Related lessons
 
-[bpf call abi](bpf-call-abi.md), [loop scalar range](loop-scalar-range.md), [configured machine features](configured-machine-features.md).
-
-The [SHA helper-inlining snapshot](../history/data/p-sha-inline-20261010.md) compares outlined helpers with a host trial making local opcode helpers always-inline. Its [backend outcomes](../history/data/p-sha-inline-20261010.backend-outcomes.csv) retain stack-limit failure in both representations, while the original C caller still requires unsupported stack arguments. The [pre-frame objects](../history/data/p-sha-inline-20261010.pre-frame-objects.csv) distinguish native local allocations and compiler spill slots before prologue allocation; they do not supply a final emitted frame. A different call/IR shape alone is no stack repair or admission gain. This is a retained active diagnostic, with no guest execution or published general inlining rule.
+[bpf call abi](bpf-call-abi.md), [loop scalar range](loop-scalar-range.md), [configured machine features](configured-machine-features.md), [caller/PHI frame bounds](assembly-frame-bounds-need-path-and-phi-correlations.md).

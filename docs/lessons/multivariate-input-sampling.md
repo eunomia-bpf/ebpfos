@@ -27,6 +27,17 @@ For returned records, observing every actual output word costs more extraction t
 
 ## Decision and rule location
 
+The 2026-10-10 [pruned-result comparison](../../experiments/v-verifier/PRUNED-INTEGER-RESULT-20261010.md)
+uses identical caller masks on two frame arguments to keep native shifts
+defined. Its 4,096 matching pairs and 45 results describe that valid sampled
+domain, while the Linux global's independent scalar admission is unrestricted.
+Explicit diagnostic masks cost driver/extraction effort but make the oracle
+domain meaningful; hiding them overstates coverage, and inserting such masks
+into product code to obtain admission would change the source problem.
+The [request-word lesson](differential-request-words-versus-call-arguments.md)
+records the actual input-label repair. This supplies no exhaustive equivalence,
+isolated timing or containing WK credit.
+
 The diagnostic offers a seed stride. [AGENTS.md](../../AGENTS.md) owns honest bounded evidence and [design P4](../design.md) owns differential comparisons.
 
 ## Notice it early
