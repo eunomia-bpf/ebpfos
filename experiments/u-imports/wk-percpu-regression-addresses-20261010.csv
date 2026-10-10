@@ -1,0 +1,3 @@
+function,saved_unit,unit_sha256,template_symbol,source_section,offset_table_entries,address_expression,access,observation
+init_cea_offsets,results/wk-20261010T073245Z/units/2541.bc.gz,fe85a68beeea19385e6357fc61d89f4d57df3da82eb869ff9bce286bfbb65053,_cea_offset,.data..percpu..read_mostly,8,__per_cpu_offset[cpu] + template_address(_cea_offset),store i64,constant offset-table slots feed scalar CPU-area delta; diagnostic IR inspection only
+nr_processes,results/wk-20261010T073245Z/units/2725.bc.gz,cf6b711ab11bc41aecb62337cab3934b064fd71f424c53e915c2f51efc572674,process_counts,.data..percpu,8,__per_cpu_offset[cpu] + template_address(process_counts),read_64_a8,constant offset-table slots feed scalar CPU-area delta; diagnostic IR inspection only
