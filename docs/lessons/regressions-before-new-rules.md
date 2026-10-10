@@ -25,6 +25,18 @@ hashes; no new compiler/KVM run or admission gain is claimed.
 
 ## Root cause
 
+The [completed `073245` named delta and CSV](../history/wk-runs/wk-20261010T073245Z-delta.md)
+adds +10 compiled/+16 admitted/+11 closure-complete on the same canonical
+stock cohort, yet `init_scattered_cpuid_features` loses both admission and
+closure with `R2 bitwise operator |= on pointer prohibited`. It still
+compiles and its own body is rejected; this differs from a load stopping
+before the body is checked. All ten compilation gains remain outside
+own-body admission (eight dependencies, one nullable-pointer rejection,
+one entry-budget stop). The full 14,037-load audit and saved-name join
+retain these distinctions; concurrent compiler changes prevent isolated
+rule attribution. Raw: `results/wk-20261010T073245Z/`, with analysis/CSV
+pushed before payload retirement. Net gains do not close this regression.
+
 On 2026-10-10 [9cb9fd7d](https://github.com/eunomia-bpf/ebpfos/commit/9cb9fd7d)'s
 [completed `035509` delta](../history/wk-runs/wk-20261010T035509Z-delta.md)
 retains all gains and losses despite net +24 compiled/+27 admitted/+34

@@ -2,7 +2,7 @@
 
 Last completed run: compiled **13885/20,965**; own-body admitted **2856/20,965**; closure-complete **2650/20,965**. All-eBPF boot/BusyBox untested.
 
-Delta from previous full run on the same IR/BTF/guest image: compiled +10 (10 gained/0 lost); own-body admitted +16 (17 gained/1 lost); closure-complete +11 (12 gained/1 lost). No per-rule attribution.
+Delta from previous full run on the same IR/BTF/guest image: compiled +10 (10 gained/0 lost); own-body admitted +16 (17 gained/1 lost); closure-complete +11 (12 gained/1 lost). No per-rule attribution. `init_scattered_cpuid_features` loses admission/closure: its own body rejects pointer bitwise OR. All ten new compilations remain unadmitted. [Named delta/CSV](../../docs/history/wk-runs/wk-20261010T073245Z-delta.md).
 
 Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
@@ -35,4 +35,4 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261010T073245Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores). Single-pass loop-rule timing queued after initial cache population.
+Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores). Post-cache one-plugin replay running in `results/wk-20261010T103220Z/`; new timing pending. Stock retained: U's typed-store rule has not landed; frozen-compiler stock/L1 comparison is ready when it does. [Full analysis/CSV](../../docs/history/wk-runs/wk-20261010T073245Z.md).
