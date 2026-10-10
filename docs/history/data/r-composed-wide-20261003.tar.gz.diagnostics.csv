@@ -1,0 +1,477 @@
+member,source_line,record,field,value
+kop-current.tsv,1,image_btf_function_id,xadd64,28166
+kop-current.tsv,2,image_btf_function_id,atomic64,28159
+kop-current.tsv,3,image_btf_function_id,atomic32,28158
+kop-current.tsv,4,image_btf_function_id,bit64,28160
+kop-current.tsv,5,image_btf_function_id,compiler_barrier,28162
+kop-current.tsv,6,image_btf_function_id,tzcnt64,28165
+kop-current.tsv,7,image_btf_function_id,load32,28164
+kop-current.tsv,8,image_btf_function_id,current_task,28163
+kop-current.tsv,9,image_btf_function_id,cmp_mask,28161
+all-build.tsv,2,build_outcome,symbol,irq_fpu_usable
+all-build.tsv,2,build_outcome,compile,pass
+all-build.tsv,2,build_outcome,entry,pass
+all-build.tsv,2,build_outcome,detail,
+all-build.tsv,3,build_outcome,symbol,fpstate_reset
+all-build.tsv,3,build_outcome,compile,pass
+all-build.tsv,3,build_outcome,entry,pass
+all-build.tsv,3,build_outcome,detail,
+all-build.tsv,4,build_outcome,symbol,sighand_ctor
+all-build.tsv,4,build_outcome,compile,pass
+all-build.tsv,4,build_outcome,entry,pass
+all-build.tsv,4,build_outcome,detail,
+all-build.tsv,5,build_outcome,symbol,ksoftirqd_should_run
+all-build.tsv,5,build_outcome,compile,pass
+all-build.tsv,5,build_outcome,entry,pass
+all-build.tsv,5,build_outcome,detail,
+all-build.tsv,6,build_outcome,symbol,sigaction_compat_abi
+all-build.tsv,6,build_outcome,compile,pass
+all-build.tsv,6,build_outcome,entry,pass
+all-build.tsv,6,build_outcome,detail,
+all-build.tsv,7,build_outcome,symbol,pid_vnr
+all-build.tsv,7,build_outcome,compile,pass
+all-build.tsv,7,build_outcome,entry,pass
+all-build.tsv,7,build_outcome,detail,
+all-build.tsv,8,build_outcome,symbol,get_pid_task
+all-build.tsv,8,build_outcome,compile,pass
+all-build.tsv,8,build_outcome,entry,pass
+all-build.tsv,8,build_outcome,detail,
+all-build.tsv,9,build_outcome,symbol,__x64_sys_rseq
+all-build.tsv,9,build_outcome,compile,pass
+all-build.tsv,9,build_outcome,entry,pass
+all-build.tsv,9,build_outcome,detail,
+all-build.tsv,10,build_outcome,symbol,notifier_call_chain
+all-build.tsv,10,build_outcome,compile,pass
+all-build.tsv,10,build_outcome,entry,fail
+all-build.tsv,10,build_outcome,detail,"llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=asm', '/workspaces/repository/.build/r-composed-wide/all-objects/function-trimmed.bc', '-o', '/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s')' returned non-zero exit status 1. "
+all-build.tsv,11,build_outcome,symbol,sched_use_asym_prio
+all-build.tsv,11,build_outcome,compile,pass
+all-build.tsv,11,build_outcome,entry,pass
+all-build.tsv,11,build_outcome,detail,
+all-build.tsv,12,build_outcome,symbol,arch_cpu_idle_exit
+all-build.tsv,12,build_outcome,compile,pass
+all-build.tsv,12,build_outcome,entry,pass
+all-build.tsv,12,build_outcome,detail,
+all-build.tsv,13,build_outcome,symbol,__accumulate_pelt_segments
+all-build.tsv,13,build_outcome,compile,pass
+all-build.tsv,13,build_outcome,entry,pass
+all-build.tsv,13,build_outcome,detail,
+all-build.tsv,14,build_outcome,symbol,calc_global_load
+all-build.tsv,14,build_outcome,compile,pass
+all-build.tsv,14,build_outcome,entry,pass
+all-build.tsv,14,build_outcome,detail,
+all-build.tsv,15,build_outcome,symbol,calc_global_load_tick
+all-build.tsv,15,build_outcome,compile,pass
+all-build.tsv,15,build_outcome,entry,pass
+all-build.tsv,15,build_outcome,detail,
+all-build.tsv,16,build_outcome,symbol,rcu_is_cpu_rrupt_from_idle
+all-build.tsv,16,build_outcome,compile,pass
+all-build.tsv,16,build_outcome,entry,pass
+all-build.tsv,16,build_outcome,detail,
+all-build.tsv,17,build_outcome,symbol,rcu_gpnum_ovf
+all-build.tsv,17,build_outcome,compile,pass
+all-build.tsv,17,build_outcome,entry,pass
+all-build.tsv,17,build_outcome,detail,
+all-build.tsv,18,build_outcome,symbol,set_normalized_timespec64
+all-build.tsv,18,build_outcome,compile,pass
+all-build.tsv,18,build_outcome,entry,pass
+all-build.tsv,18,build_outcome,detail,
+all-build.tsv,19,build_outcome,symbol,calc_wheel_index
+all-build.tsv,19,build_outcome,compile,pass
+all-build.tsv,19,build_outcome,entry,pass
+all-build.tsv,19,build_outcome,detail,
+all-build.tsv,20,build_outcome,symbol,__hrtimer_get_next_event
+all-build.tsv,20,build_outcome,compile,pass
+all-build.tsv,20,build_outcome,entry,pass
+all-build.tsv,20,build_outcome,detail,
+all-build.tsv,21,build_outcome,symbol,shmem_file_open
+all-build.tsv,21,build_outcome,compile,pass
+all-build.tsv,21,build_outcome,entry,pass
+all-build.tsv,21,build_outcome,detail,
+all-build.tsv,22,build_outcome,symbol,shmem_init_inode
+all-build.tsv,22,build_outcome,compile,pass
+all-build.tsv,22,build_outcome,entry,pass
+all-build.tsv,22,build_outcome,detail,
+all-build.tsv,23,build_outcome,symbol,pcpu_block_update
+all-build.tsv,23,build_outcome,compile,pass
+all-build.tsv,23,build_outcome,entry,pass
+all-build.tsv,23,build_outcome,detail,
+all-build.tsv,24,build_outcome,symbol,workingset_activation
+all-build.tsv,24,build_outcome,compile,pass
+all-build.tsv,24,build_outcome,entry,pass
+all-build.tsv,24,build_outcome,detail,
+all-build.tsv,25,build_outcome,symbol,is_valid_gup_args
+all-build.tsv,25,build_outcome,compile,pass
+all-build.tsv,25,build_outcome,entry,pass
+all-build.tsv,25,build_outcome,detail,
+all-build.tsv,26,build_outcome,symbol,vm_stat_account
+all-build.tsv,26,build_outcome,compile,pass
+all-build.tsv,26,build_outcome,entry,pass
+all-build.tsv,26,build_outcome,detail,
+all-build.tsv,27,build_outcome,symbol,__zone_watermark_ok
+all-build.tsv,27,build_outcome,compile,pass
+all-build.tsv,27,build_outcome,entry,fail
+all-build.tsv,27,build_outcome,detail,"llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=asm', '/workspaces/repository/.build/r-composed-wide/all-objects/function-trimmed.bc', '-o', '/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s')' returned non-zero exit status 1. "
+all-build.tsv,28,build_outcome,symbol,kernel_init_pages
+all-build.tsv,28,build_outcome,compile,pass
+all-build.tsv,28,build_outcome,entry,pass
+all-build.tsv,28,build_outcome,detail,
+all-build.tsv,29,build_outcome,symbol,prep_compound_page
+all-build.tsv,29,build_outcome,compile,pass
+all-build.tsv,29,build_outcome,entry,pass
+all-build.tsv,29,build_outcome,detail,
+all-build.tsv,30,build_outcome,symbol,memfd_check_seals_mmap
+all-build.tsv,30,build_outcome,compile,pass
+all-build.tsv,30,build_outcome,entry,pass
+all-build.tsv,30,build_outcome,detail,
+all-build.tsv,31,build_outcome,symbol,rw_verify_area
+all-build.tsv,31,build_outcome,compile,pass
+all-build.tsv,31,build_outcome,entry,pass
+all-build.tsv,31,build_outcome,detail,
+all-build.tsv,32,build_outcome,symbol,init_file
+all-build.tsv,32,build_outcome,compile,pass
+all-build.tsv,32,build_outcome,entry,pass
+all-build.tsv,32,build_outcome,detail,
+all-build.tsv,33,build_outcome,symbol,exact_match
+all-build.tsv,33,build_outcome,compile,pass
+all-build.tsv,33,build_outcome,entry,pass
+all-build.tsv,33,build_outcome,detail,
+all-build.tsv,34,build_outcome,symbol,exact_lock
+all-build.tsv,34,build_outcome,compile,pass
+all-build.tsv,34,build_outcome,entry,pass
+all-build.tsv,34,build_outcome,detail,
+all-build.tsv,35,build_outcome,symbol,bprm_stack_limits
+all-build.tsv,35,build_outcome,compile,pass
+all-build.tsv,35,build_outcome,entry,pass
+all-build.tsv,35,build_outcome,detail,
+all-build.tsv,36,build_outcome,symbol,d_op_flags
+all-build.tsv,36,build_outcome,compile,pass
+all-build.tsv,36,build_outcome,entry,pass
+all-build.tsv,36,build_outcome,detail,
+all-build.tsv,37,build_outcome,symbol,d_flags_for_inode
+all-build.tsv,37,build_outcome,compile,pass
+all-build.tsv,37,build_outcome,entry,pass
+all-build.tsv,37,build_outcome,detail,
+all-build.tsv,38,build_outcome,symbol,find_submount
+all-build.tsv,38,build_outcome,compile,pass
+all-build.tsv,38,build_outcome,entry,pass
+all-build.tsv,38,build_outcome,detail,
+all-build.tsv,39,build_outcome,symbol,inode_just_drop
+all-build.tsv,39,build_outcome,compile,pass
+all-build.tsv,39,build_outcome,entry,pass
+all-build.tsv,39,build_outcome,detail,
+all-build.tsv,40,build_outcome,symbol,inode_init_owner
+all-build.tsv,40,build_outcome,compile,pass
+all-build.tsv,40,build_outcome,entry,pass
+all-build.tsv,40,build_outcome,detail,
+all-build.tsv,41,build_outcome,symbol,__file_ref_put
+all-build.tsv,41,build_outcome,compile,pass
+all-build.tsv,41,build_outcome,entry,pass
+all-build.tsv,41,build_outcome,detail,
+all-build.tsv,42,build_outcome,symbol,count_mounts
+all-build.tsv,42,build_outcome,compile,pass
+all-build.tsv,42,build_outcome,entry,pass
+all-build.tsv,42,build_outcome,detail,
+all-build.tsv,43,build_outcome,symbol,kernfs_active
+all-build.tsv,43,build_outcome,compile,pass
+all-build.tsv,43,build_outcome,entry,pass
+all-build.tsv,43,build_outcome,detail,
+all-build.tsv,44,build_outcome,symbol,chacha_permute
+all-build.tsv,44,build_outcome,compile,pass
+all-build.tsv,44,build_outcome,entry,pass
+all-build.tsv,44,build_outcome,detail,
+all-build.tsv,45,build_outcome,symbol,chacha_block_generic
+all-build.tsv,45,build_outcome,compile,pass
+all-build.tsv,45,build_outcome,entry,pass
+all-build.tsv,45,build_outcome,detail,
+all-build.tsv,46,build_outcome,symbol,do_output_char
+all-build.tsv,46,build_outcome,compile,pass
+all-build.tsv,46,build_outcome,entry,fail
+all-build.tsv,46,build_outcome,detail,"llvm-mc', '-triple=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s', '-o', '/workspaces/repository/.build/r-composed-wide/all-objects/do_output_char.o')' returned non-zero exit status 1. "
+all-build.tsv,47,build_outcome,symbol,__uart_start
+all-build.tsv,47,build_outcome,compile,pass
+all-build.tsv,47,build_outcome,entry,fail
+all-build.tsv,47,build_outcome,detail,"('llvm-mc', '-triple=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/.build/r-composed-wide/all-objects/function-entry.s', '-o', '/workspaces/repository/.build/r-composed-wide/all-objects/__uart_start.o')' returned non-zero exit status 1. "
+all-build.tsv,48,build_outcome,symbol,fast_mix
+all-build.tsv,48,build_outcome,compile,pass
+all-build.tsv,48,build_outcome,entry,pass
+all-build.tsv,48,build_outcome,detail,
+admitted11/console.log,10,guest_observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+admitted11/console.log,276,guest_observation,text,COMPOSED_RESULT selected=11 substituted=11 compiled_calls=699 trace_calls=43534 native_trace_calls=39385 share=0.016056 first_divergence=-1
+admitted11/console.log,277,guest_observation,text,COMPOSED_DONE
+admitted11/console.log,278,guest_observation,text,COMPOSED_GUEST_EXIT 0
+admitted11/guest-result.txt,1,runner_observation,text,done_second=9
+llvm-seven-stubs/console.log,10,guest_observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT Sat Oct  3 18:55:33 UTC 2026"
+llvm-seven-stubs/console.log,203,guest_observation,text,COMPOSED_UNAVAILABLE symbol=__hrtimer_get_next_event errno=2
+llvm-seven-stubs/console.log,234,guest_observation,text,COMPOSED_REJECT symbol=rw_verify_area rc=-13
+llvm-seven-stubs/console.log,384,guest_observation,text,COMPOSED_UNAVAILABLE symbol=rw_verify_area errno=13
+llvm-seven-stubs/console.log,398,guest_observation,text,COMPOSED_RESULT selected=7 substituted=5 compiled_calls=396 trace_calls=40785 native_trace_calls=39175 share=0.009709 first_divergence=-1
+llvm-seven-stubs/console.log,399,guest_observation,text,COMPOSED_DONE
+llvm-seven-stubs/console.log,400,guest_observation,text,COMPOSED_GUEST_EXIT 0
+llvm-seven-stubs/guest-result.txt,1,runner_observation,text,done_second=6
+debug/console.log,10,guest_observation,text,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #6 SMP PREEMPT Sat Oct  3 18:44:43 UTC 2026"
+exercised-counter/console.log,10,guest_observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+exercised-counter/console.log,233,guest_observation,text,COMPOSED_RESULT selected=4 substituted=4 exercised=3 compiled_calls=125 trace_calls=39785 native_trace_calls=38580 share=0.003142 first_divergence=-1
+exercised-counter/console.log,234,guest_observation,text,COMPOSED_DONE
+exercised-counter/console.log,235,guest_observation,text,COMPOSED_GUEST_EXIT 0
+exercised-counter/guest-result.txt,1,runner_observation,text,done_second=4
+llvm-four/console.log,10,guest_observation,text,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT Sat Oct  3 18:52:23 UTC 2026"
+llvm-four/console.log,233,guest_observation,text,COMPOSED_RESULT selected=4 substituted=4 compiled_calls=139 trace_calls=39753 native_trace_calls=38305 share=0.003497 first_divergence=-1
+llvm-four/console.log,234,guest_observation,text,COMPOSED_DONE
+llvm-four/console.log,235,guest_observation,text,COMPOSED_GUEST_EXIT 0
+llvm-four/guest-result.txt,1,runner_observation,text,done_second=4
+all43-pointer-result/console.log,10,guest_observation,text,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+all43-pointer-result/console.log,213,guest_observation,text,COMPOSED_REJECT symbol=__file_ref_put rc=-13
+all43-pointer-result/console.log,397,guest_observation,text,COMPOSED_UNAVAILABLE symbol=__file_ref_put errno=13
+all43-pointer-result/console.log,405,guest_observation,text,COMPOSED_REJECT symbol=__hrtimer_get_next_event rc=-13
+all43-pointer-result/console.log,1392,guest_observation,text,COMPOSED_UNAVAILABLE symbol=__hrtimer_get_next_event errno=13
+all43-pointer-result/console.log,1410,guest_observation,text,COMPOSED_REJECT symbol=bprm_stack_limits rc=-13
+all43-pointer-result/console.log,1605,guest_observation,text,COMPOSED_UNAVAILABLE symbol=bprm_stack_limits errno=13
+all43-pointer-result/console.log,1613,guest_observation,text,COMPOSED_REJECT symbol=calc_global_load rc=-22
+all43-pointer-result/console.log,1800,guest_observation,text,COMPOSED_UNAVAILABLE symbol=calc_global_load errno=22
+all43-pointer-result/console.log,1808,guest_observation,text,COMPOSED_REJECT symbol=calc_global_load_tick rc=-13
+all43-pointer-result/console.log,1985,guest_observation,text,COMPOSED_UNAVAILABLE symbol=calc_global_load_tick errno=13
+all43-pointer-result/console.log,1993,guest_observation,text,COMPOSED_REJECT symbol=calc_wheel_index rc=-13
+all43-pointer-result/console.log,2379,guest_observation,text,COMPOSED_UNAVAILABLE symbol=calc_wheel_index errno=13
+all43-pointer-result/console.log,2387,guest_observation,text,COMPOSED_REJECT symbol=chacha_block_generic rc=-13
+all43-pointer-result/console.log,4344,guest_observation,text,COMPOSED_UNAVAILABLE symbol=chacha_block_generic errno=13
+all43-pointer-result/console.log,4352,guest_observation,text,COMPOSED_REJECT symbol=chacha_permute rc=-13
+all43-pointer-result/console.log,5856,guest_observation,text,COMPOSED_UNAVAILABLE symbol=chacha_permute errno=13
+all43-pointer-result/console.log,5864,guest_observation,text,COMPOSED_REJECT symbol=count_mounts rc=-22
+all43-pointer-result/console.log,6109,guest_observation,text,COMPOSED_UNAVAILABLE symbol=count_mounts errno=22
+all43-pointer-result/console.log,6117,guest_observation,text,COMPOSED_REJECT symbol=d_flags_for_inode rc=-13
+all43-pointer-result/console.log,6341,guest_observation,text,COMPOSED_UNAVAILABLE symbol=d_flags_for_inode errno=13
+all43-pointer-result/console.log,6354,guest_observation,text,COMPOSED_REJECT symbol=exact_lock rc=-13
+all43-pointer-result/console.log,6591,guest_observation,text,COMPOSED_UNAVAILABLE symbol=exact_lock errno=13
+all43-pointer-result/console.log,6599,guest_observation,text,COMPOSED_REJECT symbol=exact_match rc=-22
+all43-pointer-result/console.log,6777,guest_observation,text,COMPOSED_UNAVAILABLE symbol=exact_match errno=22
+all43-pointer-result/console.log,6785,guest_observation,text,COMPOSED_REJECT symbol=fast_mix rc=-13
+all43-pointer-result/console.log,7172,guest_observation,text,COMPOSED_UNAVAILABLE symbol=fast_mix errno=13
+all43-pointer-result/console.log,7180,guest_observation,text,COMPOSED_REJECT symbol=find_submount rc=-13
+all43-pointer-result/console.log,7364,guest_observation,text,COMPOSED_UNAVAILABLE symbol=find_submount errno=13
+all43-pointer-result/console.log,7372,guest_observation,text,COMPOSED_REJECT symbol=fpstate_reset rc=-13
+all43-pointer-result/console.log,7619,guest_observation,text,COMPOSED_UNAVAILABLE symbol=fpstate_reset errno=13
+all43-pointer-result/console.log,7627,guest_observation,text,COMPOSED_REJECT symbol=get_pid_task rc=-13
+all43-pointer-result/console.log,7862,guest_observation,text,COMPOSED_UNAVAILABLE symbol=get_pid_task errno=13
+all43-pointer-result/console.log,7870,guest_observation,text,COMPOSED_REJECT symbol=init_file rc=-13
+all43-pointer-result/console.log,8155,guest_observation,text,COMPOSED_UNAVAILABLE symbol=init_file errno=13
+all43-pointer-result/console.log,8163,guest_observation,text,COMPOSED_REJECT symbol=inode_init_owner rc=-13
+all43-pointer-result/console.log,8505,guest_observation,text,COMPOSED_UNAVAILABLE symbol=inode_init_owner errno=13
+all43-pointer-result/console.log,8523,guest_observation,text,COMPOSED_REJECT symbol=is_valid_gup_args rc=-13
+all43-pointer-result/console.log,8860,guest_observation,text,COMPOSED_UNAVAILABLE symbol=is_valid_gup_args errno=13
+all43-pointer-result/console.log,8868,guest_observation,text,COMPOSED_REJECT symbol=kernel_init_pages rc=-13
+all43-pointer-result/console.log,10571,guest_observation,text,COMPOSED_UNAVAILABLE symbol=kernel_init_pages errno=13
+all43-pointer-result/console.log,10589,guest_observation,text,COMPOSED_REJECT symbol=memfd_check_seals_mmap rc=-22
+all43-pointer-result/console.log,10820,guest_observation,text,COMPOSED_UNAVAILABLE symbol=memfd_check_seals_mmap errno=22
+all43-pointer-result/console.log,10828,guest_observation,text,COMPOSED_REJECT symbol=pcpu_block_update rc=-13
+all43-pointer-result/console.log,11338,guest_observation,text,COMPOSED_UNAVAILABLE symbol=pcpu_block_update errno=13
+all43-pointer-result/console.log,11346,guest_observation,text,COMPOSED_REJECT symbol=pid_vnr rc=-13
+all43-pointer-result/console.log,11527,guest_observation,text,COMPOSED_UNAVAILABLE symbol=pid_vnr errno=13
+all43-pointer-result/console.log,11535,guest_observation,text,COMPOSED_REJECT symbol=prep_compound_page rc=-13
+all43-pointer-result/console.log,11790,guest_observation,text,COMPOSED_UNAVAILABLE symbol=prep_compound_page errno=13
+all43-pointer-result/console.log,11798,guest_observation,text,COMPOSED_REJECT symbol=rcu_gpnum_ovf rc=-22
+all43-pointer-result/console.log,12013,guest_observation,text,COMPOSED_UNAVAILABLE symbol=rcu_gpnum_ovf errno=22
+all43-pointer-result/console.log,12031,guest_observation,text,COMPOSED_REJECT symbol=sched_use_asym_prio rc=-22
+all43-pointer-result/console.log,12421,guest_observation,text,COMPOSED_UNAVAILABLE symbol=sched_use_asym_prio errno=22
+all43-pointer-result/console.log,12429,guest_observation,text,COMPOSED_REJECT symbol=set_normalized_timespec64 rc=-13
+all43-pointer-result/console.log,12608,guest_observation,text,COMPOSED_UNAVAILABLE symbol=set_normalized_timespec64 errno=13
+all43-pointer-result/console.log,12616,guest_observation,text,COMPOSED_REJECT symbol=shmem_file_open rc=-13
+all43-pointer-result/console.log,12799,guest_observation,text,COMPOSED_UNAVAILABLE symbol=shmem_file_open errno=13
+all43-pointer-result/console.log,12807,guest_observation,text,COMPOSED_REJECT symbol=shmem_init_inode rc=-13
+all43-pointer-result/console.log,13203,guest_observation,text,COMPOSED_UNAVAILABLE symbol=shmem_init_inode errno=13
+all43-pointer-result/console.log,13216,guest_observation,text,COMPOSED_REJECT symbol=sighand_ctor rc=-13
+all43-pointer-result/console.log,13345,guest_observation,text,COMPOSED_UNAVAILABLE symbol=sighand_ctor errno=13
+all43-pointer-result/console.log,13353,guest_observation,text,COMPOSED_REJECT symbol=vm_stat_account rc=-13
+all43-pointer-result/console.log,13540,guest_observation,text,COMPOSED_UNAVAILABLE symbol=vm_stat_account errno=13
+all43-pointer-result/console.log,13548,guest_observation,text,COMPOSED_REJECT symbol=workingset_activation rc=-22
+all43-pointer-result/console.log,13712,guest_observation,text,COMPOSED_UNAVAILABLE symbol=workingset_activation errno=22
+all43-pointer-result/console.log,13732,guest_observation,text,COMPOSED_RESULT selected=43 substituted=11 compiled_calls=1841 trace_calls=44052 native_trace_calls=41020 share=0.041792 first_divergence=-1
+all43-pointer-result/console.log,13733,guest_observation,text,COMPOSED_DONE
+all43-pointer-result/console.log,13734,guest_observation,text,COMPOSED_GUEST_EXIT 0
+all43-pointer-result/guest-result.txt,1,runner_observation,text,done_second=26
+four/console.log,10,guest_observation,text,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #5 SMP PREEMPT Sat Oct  3 18:42:45 UTC 2026"
+typed-wide-rebound/console.log,10,guest_observation,text,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #12 SMP PREEMPT Sat Oct  3 19:06:18 UTC 2026"
+typed-wide-rebound/console.log,213,guest_observation,text,COMPOSED_REJECT symbol=__hrtimer_get_next_event rc=-2
+typed-wide-rebound/console.log,219,guest_observation,text,COMPOSED_UNAVAILABLE symbol=__hrtimer_get_next_event errno=2
+typed-wide-rebound/console.log,259,guest_observation,text,COMPOSED_RESULT selected=7 substituted=6 compiled_calls=364 trace_calls=47846 native_trace_calls=41571 share=0.007608 first_divergence=-1
+typed-wide-rebound/console.log,260,guest_observation,text,COMPOSED_DONE
+typed-wide-rebound/console.log,261,guest_observation,text,COMPOSED_GUEST_EXIT 0
+typed-wide-rebound/guest-result.txt,1,runner_observation,text,done_second=12
+all43-strict/console.log,10,guest_observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+all43-strict/console.log,207,guest_observation,text,COMPOSED_REJECT symbol=__file_ref_put rc=-13
+all43-strict/console.log,391,guest_observation,text,COMPOSED_UNAVAILABLE symbol=__file_ref_put errno=13
+all43-strict/console.log,399,guest_observation,text,COMPOSED_REJECT symbol=__hrtimer_get_next_event rc=-13
+all43-strict/console.log,1387,guest_observation,text,COMPOSED_UNAVAILABLE symbol=__hrtimer_get_next_event errno=13
+all43-strict/console.log,1405,guest_observation,text,COMPOSED_REJECT symbol=bprm_stack_limits rc=-13
+all43-strict/console.log,1600,guest_observation,text,COMPOSED_UNAVAILABLE symbol=bprm_stack_limits errno=13
+all43-strict/console.log,1611,guest_observation,text,COMPOSED_REJECT symbol=calc_global_load rc=-22
+all43-strict/console.log,1798,guest_observation,text,COMPOSED_UNAVAILABLE symbol=calc_global_load errno=22
+all43-strict/console.log,1806,guest_observation,text,COMPOSED_REJECT symbol=calc_global_load_tick rc=-13
+all43-strict/console.log,1983,guest_observation,text,COMPOSED_UNAVAILABLE symbol=calc_global_load_tick errno=13
+all43-strict/console.log,1991,guest_observation,text,COMPOSED_REJECT symbol=calc_wheel_index rc=-13
+all43-strict/console.log,2377,guest_observation,text,COMPOSED_UNAVAILABLE symbol=calc_wheel_index errno=13
+all43-strict/console.log,2385,guest_observation,text,COMPOSED_REJECT symbol=chacha_block_generic rc=-13
+all43-strict/console.log,4342,guest_observation,text,COMPOSED_UNAVAILABLE symbol=chacha_block_generic errno=13
+all43-strict/console.log,4350,guest_observation,text,COMPOSED_REJECT symbol=chacha_permute rc=-13
+all43-strict/console.log,5854,guest_observation,text,COMPOSED_UNAVAILABLE symbol=chacha_permute errno=13
+all43-strict/console.log,5862,guest_observation,text,COMPOSED_REJECT symbol=count_mounts rc=-22
+all43-strict/console.log,6107,guest_observation,text,COMPOSED_UNAVAILABLE symbol=count_mounts errno=22
+all43-strict/console.log,6115,guest_observation,text,COMPOSED_REJECT symbol=d_flags_for_inode rc=-13
+all43-strict/console.log,6339,guest_observation,text,COMPOSED_UNAVAILABLE symbol=d_flags_for_inode errno=13
+all43-strict/console.log,6352,guest_observation,text,COMPOSED_REJECT symbol=exact_lock rc=-13
+all43-strict/console.log,6589,guest_observation,text,COMPOSED_UNAVAILABLE symbol=exact_lock errno=13
+all43-strict/console.log,6597,guest_observation,text,COMPOSED_REJECT symbol=exact_match rc=-22
+all43-strict/console.log,6775,guest_observation,text,COMPOSED_UNAVAILABLE symbol=exact_match errno=22
+all43-strict/console.log,6783,guest_observation,text,COMPOSED_REJECT symbol=fast_mix rc=-13
+all43-strict/console.log,7170,guest_observation,text,COMPOSED_UNAVAILABLE symbol=fast_mix errno=13
+all43-strict/console.log,7178,guest_observation,text,COMPOSED_REJECT symbol=find_submount rc=-13
+all43-strict/console.log,7362,guest_observation,text,COMPOSED_UNAVAILABLE symbol=find_submount errno=13
+all43-strict/console.log,7370,guest_observation,text,COMPOSED_REJECT symbol=fpstate_reset rc=-13
+all43-strict/console.log,7617,guest_observation,text,COMPOSED_UNAVAILABLE symbol=fpstate_reset errno=13
+all43-strict/console.log,7625,guest_observation,text,COMPOSED_REJECT symbol=get_pid_task rc=-13
+all43-strict/console.log,7860,guest_observation,text,COMPOSED_UNAVAILABLE symbol=get_pid_task errno=13
+all43-strict/console.log,7868,guest_observation,text,COMPOSED_REJECT symbol=init_file rc=-13
+all43-strict/console.log,8153,guest_observation,text,COMPOSED_UNAVAILABLE symbol=init_file errno=13
+all43-strict/console.log,8161,guest_observation,text,COMPOSED_REJECT symbol=inode_init_owner rc=-13
+all43-strict/console.log,8503,guest_observation,text,COMPOSED_UNAVAILABLE symbol=inode_init_owner errno=13
+all43-strict/console.log,8521,guest_observation,text,COMPOSED_REJECT symbol=is_valid_gup_args rc=-13
+all43-strict/console.log,8858,guest_observation,text,COMPOSED_UNAVAILABLE symbol=is_valid_gup_args errno=13
+all43-strict/console.log,8866,guest_observation,text,COMPOSED_REJECT symbol=kernel_init_pages rc=-13
+all43-strict/console.log,10569,guest_observation,text,COMPOSED_UNAVAILABLE symbol=kernel_init_pages errno=13
+all43-strict/console.log,10587,guest_observation,text,COMPOSED_REJECT symbol=memfd_check_seals_mmap rc=-22
+all43-strict/console.log,10818,guest_observation,text,COMPOSED_UNAVAILABLE symbol=memfd_check_seals_mmap errno=22
+all43-strict/console.log,10826,guest_observation,text,COMPOSED_REJECT symbol=pcpu_block_update rc=-13
+all43-strict/console.log,11342,guest_observation,text,COMPOSED_UNAVAILABLE symbol=pcpu_block_update errno=13
+all43-strict/console.log,11350,guest_observation,text,COMPOSED_REJECT symbol=pid_vnr rc=-13
+all43-strict/console.log,11531,guest_observation,text,COMPOSED_UNAVAILABLE symbol=pid_vnr errno=13
+all43-strict/console.log,11539,guest_observation,text,COMPOSED_REJECT symbol=prep_compound_page rc=-13
+all43-strict/console.log,11794,guest_observation,text,COMPOSED_UNAVAILABLE symbol=prep_compound_page errno=13
+all43-strict/console.log,11802,guest_observation,text,COMPOSED_REJECT symbol=rcu_gpnum_ovf rc=-22
+all43-strict/console.log,12017,guest_observation,text,COMPOSED_UNAVAILABLE symbol=rcu_gpnum_ovf errno=22
+all43-strict/console.log,12035,guest_observation,text,COMPOSED_REJECT symbol=sched_use_asym_prio rc=-22
+all43-strict/console.log,12425,guest_observation,text,COMPOSED_UNAVAILABLE symbol=sched_use_asym_prio errno=22
+all43-strict/console.log,12433,guest_observation,text,COMPOSED_REJECT symbol=set_normalized_timespec64 rc=-13
+all43-strict/console.log,12612,guest_observation,text,COMPOSED_UNAVAILABLE symbol=set_normalized_timespec64 errno=13
+all43-strict/console.log,12620,guest_observation,text,COMPOSED_REJECT symbol=shmem_file_open rc=-13
+all43-strict/console.log,12803,guest_observation,text,COMPOSED_UNAVAILABLE symbol=shmem_file_open errno=13
+all43-strict/console.log,12811,guest_observation,text,COMPOSED_REJECT symbol=shmem_init_inode rc=-13
+all43-strict/console.log,13207,guest_observation,text,COMPOSED_UNAVAILABLE symbol=shmem_init_inode errno=13
+all43-strict/console.log,13220,guest_observation,text,COMPOSED_REJECT symbol=sighand_ctor rc=-13
+all43-strict/console.log,13349,guest_observation,text,COMPOSED_UNAVAILABLE symbol=sighand_ctor errno=13
+all43-strict/console.log,13357,guest_observation,text,COMPOSED_REJECT symbol=vm_stat_account rc=-13
+all43-strict/console.log,13544,guest_observation,text,COMPOSED_UNAVAILABLE symbol=vm_stat_account errno=13
+all43-strict/console.log,13552,guest_observation,text,COMPOSED_REJECT symbol=workingset_activation rc=-22
+all43-strict/console.log,13716,guest_observation,text,COMPOSED_UNAVAILABLE symbol=workingset_activation errno=22
+all43-strict/console.log,13736,guest_observation,text,COMPOSED_RESULT selected=43 substituted=11 compiled_calls=716 trace_calls=45168 native_trace_calls=39351 share=0.015852 first_divergence=-1
+all43-strict/console.log,13737,guest_observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+all43-strict/console.log,13738,guest_observation,text,COMPOSED_GUEST_EXIT 1
+all43/console.log,10,guest_observation,text,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #14 SMP PREEMPT Sat Oct  3 19:15:18 UTC 2026"
+all43/console.log,209,guest_observation,text,COMPOSED_REJECT symbol=__file_ref_put rc=-13
+all43/console.log,394,guest_observation,text,COMPOSED_UNAVAILABLE symbol=__file_ref_put errno=13
+all43/console.log,402,guest_observation,text,COMPOSED_REJECT symbol=__hrtimer_get_next_event rc=-13
+all43/console.log,1393,guest_observation,text,COMPOSED_UNAVAILABLE symbol=__hrtimer_get_next_event errno=13
+all43/console.log,1411,guest_observation,text,COMPOSED_REJECT symbol=bprm_stack_limits rc=-13
+all43/console.log,1606,guest_observation,text,COMPOSED_UNAVAILABLE symbol=bprm_stack_limits errno=13
+all43/console.log,1614,guest_observation,text,COMPOSED_REJECT symbol=calc_global_load rc=-22
+all43/console.log,1801,guest_observation,text,COMPOSED_UNAVAILABLE symbol=calc_global_load errno=22
+all43/console.log,1809,guest_observation,text,COMPOSED_REJECT symbol=calc_global_load_tick rc=-13
+all43/console.log,1986,guest_observation,text,COMPOSED_UNAVAILABLE symbol=calc_global_load_tick errno=13
+all43/console.log,1994,guest_observation,text,COMPOSED_REJECT symbol=calc_wheel_index rc=-13
+all43/console.log,2380,guest_observation,text,COMPOSED_UNAVAILABLE symbol=calc_wheel_index errno=13
+all43/console.log,2388,guest_observation,text,COMPOSED_REJECT symbol=chacha_block_generic rc=-13
+all43/console.log,4345,guest_observation,text,COMPOSED_UNAVAILABLE symbol=chacha_block_generic errno=13
+all43/console.log,4353,guest_observation,text,COMPOSED_REJECT symbol=chacha_permute rc=-13
+all43/console.log,5857,guest_observation,text,COMPOSED_UNAVAILABLE symbol=chacha_permute errno=13
+all43/console.log,5865,guest_observation,text,COMPOSED_REJECT symbol=count_mounts rc=-22
+all43/console.log,6110,guest_observation,text,COMPOSED_UNAVAILABLE symbol=count_mounts errno=22
+all43/console.log,6118,guest_observation,text,COMPOSED_REJECT symbol=d_flags_for_inode rc=-13
+all43/console.log,6342,guest_observation,text,COMPOSED_UNAVAILABLE symbol=d_flags_for_inode errno=13
+all43/console.log,6355,guest_observation,text,COMPOSED_REJECT symbol=exact_lock rc=-13
+all43/console.log,6592,guest_observation,text,COMPOSED_UNAVAILABLE symbol=exact_lock errno=13
+all43/console.log,6600,guest_observation,text,COMPOSED_REJECT symbol=exact_match rc=-22
+all43/console.log,6778,guest_observation,text,COMPOSED_UNAVAILABLE symbol=exact_match errno=22
+all43/console.log,6786,guest_observation,text,COMPOSED_REJECT symbol=fast_mix rc=-13
+all43/console.log,7173,guest_observation,text,COMPOSED_UNAVAILABLE symbol=fast_mix errno=13
+all43/console.log,7181,guest_observation,text,COMPOSED_REJECT symbol=find_submount rc=-13
+all43/console.log,7365,guest_observation,text,COMPOSED_UNAVAILABLE symbol=find_submount errno=13
+all43/console.log,7373,guest_observation,text,COMPOSED_REJECT symbol=fpstate_reset rc=-13
+all43/console.log,7620,guest_observation,text,COMPOSED_UNAVAILABLE symbol=fpstate_reset errno=13
+all43/console.log,7628,guest_observation,text,COMPOSED_REJECT symbol=get_pid_task rc=-13
+all43/console.log,7863,guest_observation,text,COMPOSED_UNAVAILABLE symbol=get_pid_task errno=13
+all43/console.log,7871,guest_observation,text,COMPOSED_REJECT symbol=init_file rc=-13
+all43/console.log,8156,guest_observation,text,COMPOSED_UNAVAILABLE symbol=init_file errno=13
+all43/console.log,8164,guest_observation,text,COMPOSED_REJECT symbol=inode_init_owner rc=-13
+all43/console.log,8506,guest_observation,text,COMPOSED_UNAVAILABLE symbol=inode_init_owner errno=13
+all43/console.log,8524,guest_observation,text,COMPOSED_REJECT symbol=is_valid_gup_args rc=-13
+all43/console.log,8861,guest_observation,text,COMPOSED_UNAVAILABLE symbol=is_valid_gup_args errno=13
+all43/console.log,8869,guest_observation,text,COMPOSED_REJECT symbol=kernel_init_pages rc=-13
+all43/console.log,10572,guest_observation,text,COMPOSED_UNAVAILABLE symbol=kernel_init_pages errno=13
+all43/console.log,10590,guest_observation,text,COMPOSED_REJECT symbol=memfd_check_seals_mmap rc=-22
+all43/console.log,10821,guest_observation,text,COMPOSED_UNAVAILABLE symbol=memfd_check_seals_mmap errno=22
+all43/console.log,10829,guest_observation,text,COMPOSED_REJECT symbol=pcpu_block_update rc=-13
+all43/console.log,11339,guest_observation,text,COMPOSED_UNAVAILABLE symbol=pcpu_block_update errno=13
+all43/console.log,11347,guest_observation,text,COMPOSED_REJECT symbol=pid_vnr rc=-13
+all43/console.log,11528,guest_observation,text,COMPOSED_UNAVAILABLE symbol=pid_vnr errno=13
+all43/console.log,11536,guest_observation,text,COMPOSED_REJECT symbol=prep_compound_page rc=-13
+all43/console.log,11791,guest_observation,text,COMPOSED_UNAVAILABLE symbol=prep_compound_page errno=13
+all43/console.log,11799,guest_observation,text,COMPOSED_REJECT symbol=rcu_gpnum_ovf rc=-22
+all43/console.log,12014,guest_observation,text,COMPOSED_UNAVAILABLE symbol=rcu_gpnum_ovf errno=22
+all43/console.log,12032,guest_observation,text,COMPOSED_REJECT symbol=sched_use_asym_prio rc=-22
+all43/console.log,12422,guest_observation,text,COMPOSED_UNAVAILABLE symbol=sched_use_asym_prio errno=22
+all43/console.log,12430,guest_observation,text,COMPOSED_REJECT symbol=set_normalized_timespec64 rc=-13
+all43/console.log,12609,guest_observation,text,COMPOSED_UNAVAILABLE symbol=set_normalized_timespec64 errno=13
+all43/console.log,12617,guest_observation,text,COMPOSED_REJECT symbol=shmem_file_open rc=-13
+all43/console.log,12800,guest_observation,text,COMPOSED_UNAVAILABLE symbol=shmem_file_open errno=13
+all43/console.log,12808,guest_observation,text,COMPOSED_REJECT symbol=shmem_init_inode rc=-13
+all43/console.log,13204,guest_observation,text,COMPOSED_UNAVAILABLE symbol=shmem_init_inode errno=13
+all43/console.log,13217,guest_observation,text,COMPOSED_REJECT symbol=sighand_ctor rc=-13
+all43/console.log,13346,guest_observation,text,COMPOSED_UNAVAILABLE symbol=sighand_ctor errno=13
+all43/console.log,13354,guest_observation,text,COMPOSED_REJECT symbol=vm_stat_account rc=-13
+all43/console.log,13541,guest_observation,text,COMPOSED_UNAVAILABLE symbol=vm_stat_account errno=13
+all43/console.log,13549,guest_observation,text,COMPOSED_REJECT symbol=workingset_activation rc=-22
+all43/console.log,13713,guest_observation,text,COMPOSED_UNAVAILABLE symbol=workingset_activation errno=22
+all43/console.log,13733,guest_observation,text,COMPOSED_RESULT selected=43 substituted=11 compiled_calls=327 trace_calls=41983 native_trace_calls=39154 share=0.007789 first_divergence=-1
+all43/console.log,13734,guest_observation,text,COMPOSED_DONE
+all43/console.log,13735,guest_observation,text,COMPOSED_GUEST_EXIT 0
+all43/guest-result.txt,1,runner_observation,text,done_second=26
+llvm-seven/console.log,10,guest_observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT Sat Oct  3 18:52:23 UTC 2026"
+llvm-seven/console.log,201,guest_observation,text,COMPOSED_UNAVAILABLE symbol=__hrtimer_get_next_event errno=2
+llvm-seven/console.log,206,guest_observation,text,COMPOSED_UNAVAILABLE symbol=arch_cpu_idle_exit errno=2
+llvm-seven/console.log,231,guest_observation,text,COMPOSED_REJECT symbol=rw_verify_area rc=-13
+llvm-seven/console.log,381,guest_observation,text,COMPOSED_UNAVAILABLE symbol=rw_verify_area errno=13
+llvm-seven/console.log,397,guest_observation,text,COMPOSED_RESULT selected=7 substituted=4 compiled_calls=326 trace_calls=39295 native_trace_calls=41112 share=0.008296 first_divergence=-1
+llvm-seven/console.log,398,guest_observation,text,COMPOSED_DONE
+llvm-seven/console.log,399,guest_observation,text,COMPOSED_GUEST_EXIT 0
+llvm-seven/guest-result.txt,1,runner_observation,text,done_second=4
+first/console.log,10,guest_observation,text,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT Sat Oct  3 18:35:41 UTC 2026"
+typed-wide-kop/console.log,10,guest_observation,text,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #13 SMP PREEMPT Sat Oct  3 19:13:18 UTC 2026"
+typed-wide-kop/console.log,207,guest_observation,text,COMPOSED_REJECT symbol=__hrtimer_get_next_event rc=-13
+typed-wide-kop/console.log,1195,guest_observation,text,COMPOSED_UNAVAILABLE symbol=__hrtimer_get_next_event errno=13
+typed-wide-kop/console.log,1238,guest_observation,text,COMPOSED_RESULT selected=7 substituted=6 compiled_calls=246 trace_calls=41383 native_trace_calls=42918 share=0.005944 first_divergence=-1
+typed-wide-kop/console.log,1239,guest_observation,text,COMPOSED_DONE
+typed-wide-kop/console.log,1240,guest_observation,text,COMPOSED_GUEST_EXIT 0
+typed-wide-kop/guest-result.txt,1,runner_observation,text,done_second=6
+typed-rw/console.log,10,guest_observation,text,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #10 SMP PREEMPT Sat Oct  3 18:59:16 UTC 2026"
+typed-rw/console.log,208,guest_observation,text,COMPOSED_UNAVAILABLE symbol=__hrtimer_get_next_event errno=2
+typed-rw/console.log,233,guest_observation,text,COMPOSED_REJECT symbol=rw_verify_area rc=-22
+typed-rw/console.log,237,guest_observation,text,COMPOSED_UNAVAILABLE symbol=rw_verify_area errno=22
+typed-rw/console.log,251,guest_observation,text,COMPOSED_RESULT selected=7 substituted=5 compiled_calls=325 trace_calls=43686 native_trace_calls=42293 share=0.007439 first_divergence=-1
+typed-rw/console.log,252,guest_observation,text,COMPOSED_DONE
+typed-rw/console.log,253,guest_observation,text,COMPOSED_GUEST_EXIT 0
+typed-rw/guest-result.txt,1,runner_observation,text,done_second=13
+typed-wide/console.log,10,guest_observation,text,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #11 SMP PREEMPT Sat Oct  3 19:02:50 UTC 2026"
+typed-wide/console.log,211,guest_observation,text,COMPOSED_REJECT symbol=__hrtimer_get_next_event rc=-2
+typed-wide/console.log,217,guest_observation,text,COMPOSED_UNAVAILABLE symbol=__hrtimer_get_next_event errno=2
+typed-wide/console.log,257,guest_observation,text,COMPOSED_RESULT selected=7 substituted=6 compiled_calls=640 trace_calls=41408 native_trace_calls=42135 share=0.015456 first_divergence=-1
+typed-wide/console.log,258,guest_observation,text,COMPOSED_DONE
+typed-wide/console.log,259,guest_observation,text,COMPOSED_GUEST_EXIT 0
+typed-wide/guest-result.txt,1,runner_observation,text,done_second=7
+typed-rw-fullbtf/console.log,10,guest_observation,text,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #10 SMP PREEMPT Sat Oct  3 18:59:16 UTC 2026"
+typed-rw-fullbtf/console.log,211,guest_observation,text,COMPOSED_UNAVAILABLE symbol=__hrtimer_get_next_event errno=2
+typed-rw-fullbtf/console.log,257,guest_observation,text,COMPOSED_RESULT selected=7 substituted=6 compiled_calls=540 trace_calls=41580 native_trace_calls=39934 share=0.012987 first_divergence=-1
+typed-rw-fullbtf/console.log,258,guest_observation,text,COMPOSED_DONE
+typed-rw-fullbtf/console.log,259,guest_observation,text,COMPOSED_GUEST_EXIT 0
+typed-rw-fullbtf/guest-result.txt,1,runner_observation,text,done_second=9
+control/console.log,10,guest_observation,text,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #7 SMP PREEMPT Sat Oct  3 18:46:30 UTC 2026"
+admitted11/console.log,0,workload_comparison,native_and_compiled_output_blocks,identical after console CR normalization
+admitted11/console.log,0,provider_comparison,compiled_calls_sum_matches_result,True
