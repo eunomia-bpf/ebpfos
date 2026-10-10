@@ -11,3 +11,5 @@ sc-bounded-write-effects-20261009-commit.json,0,json,verified_paths[4],experimen
 sc-bounded-write-effects-20261009-commit.json:artifact-counts,0,json,regular_files,1
 sc-bounded-write-effects-20261009-commit.json:artifact-counts,0,json,member_bytes,516
 sc-bounded-write-effects-20261009-commit.json:artifact-counts,0,json,extensions..json,1
+sc-bounded-write-effects-20261009-commit.json,0,retention,freed_allocated_bytes,4096
+sc-bounded-write-effects-20261009-commit.json,0,retention,deleted_after_pushed_commit,77edebb4dc34a979c701900d6481c02f6f53566a
