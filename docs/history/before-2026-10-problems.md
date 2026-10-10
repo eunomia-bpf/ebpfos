@@ -16,6 +16,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-13:** [Clang combined byte writes into a wider context store](../lessons/coalesced-context-stores.md) — Safe output widths repaired in the retired custom context ABI; stock target remains unchanged.
 - **06-13:** [Kernel command-line text was counted as a panic](../lessons/kernel-commandline-versus-failure-record.md) — Historical false panic matches repaired; full raw logs retained.
 - **06-13:** [The static-library target omitted changed source dependencies](../lessons/static-library-source-dependencies.md) — Actual libbpf source prerequisites added to the reusable archive.
+- **06-14:** [A workload build searched the parent repository](../lessons/parent-git-discovery-pollutes-build-trace.md) — Historical recipe repaired; comparable workload input remains required.
+- **06-14:** [Ordinary build cleanup included experiment results](../lessons/build-clean-included-results.md) — Historical cleanup repaired; raw-result preservation remains required.
+- **06-14:** [The nginx source check used a nonexistent configure path](../lessons/upstream-source-layout-assumption.md) — Historical source-layout check repaired.
 - **06-15:** [A quantile of batch averages was called syscall tail latency](../lessons/batch-quantiles-versus-call-latency.md) — Batch-mean scope corrected; individual syscall tails were not measured.
 - **06-15:** [A basename or broad parent rule selected the wrong sibling](../lessons/path-selection-key-scope.md) — Fixed in the recorded scope.
 - **06-15:** [Several policy objects did not establish a need for programmable selection](../lessons/policy-count-without-algorithmic-necessity.md) — Necessity claim withheld; the old selection route was retired.

@@ -375,6 +375,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [The nginx source check used a nonexistent configure path](lessons/upstream-source-layout-assumption.md) — An orchestration check can reject valid upstream source when it assumes the wrong release-tree layout.
+- [Ordinary build cleanup included experiment results](lessons/build-clean-included-results.md) — A cleanup target that removes saved observations along with rebuildable outputs destroys the evidence needed to review a run.
+- [A workload build searched the parent repository](lessons/parent-git-discovery-pollutes-build-trace.md) — A source tree extracted inside another repository can discover the outer Git metadata.
 - [The static-library target omitted changed source dependencies](lessons/static-library-source-dependencies.md) — A runner can link an existing library archive even after its source has changed when the build graph omits those dependencies.
 - [Kernel command-line text was counted as a panic](lessons/kernel-commandline-versus-failure-record.md) — Searching boot logs for a failure word can match configuration text rather than a failure event.
 - [Repeated run-ID expansion could split host and guest outputs](lessons/recursive-run-id-expansion.md) — A dynamically generated Make variable can produce different values at separate expansions.
