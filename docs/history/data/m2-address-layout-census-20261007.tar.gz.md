@@ -33,4 +33,4 @@ The archived trace parser and edge writer establish caller, callee and observed 
 
 ## Retention
 
-The saved JSON/schema holds are resolved. Raw can be retired after this analysis and all linked CSVs are pushed. Historical paths identify the original run.
+Raw removed after this analysis and all linked CSVs were pushed (commit `e4c6ed26`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
