@@ -1,27 +1,29 @@
 # Reused output directories retained an obsolete optional report
 
-A runner using an existing output directory can leave a previous optional file behind when the new invocation has no corresponding input.
+A runner using an existing output directory can leave a previous optional file behind when the new invocation has no corresponding input. [Observed reuse and repair](https://github.com/eunomia-bpf/ebpfos/commit/219f5f477ecd7a2adf99bb433186a9bc7699ca89).
 
 ## What happened
 
-The 2026-10-05 [opcode archive](../history/2026-10-10-p-planner-kop-opcodes-rounds.md) records removal of stale `candidate-opcodes.tsv` when optional input is absent. Raw `results/q-kop-stale-report-20261005/` contains twenty host controls. The original lesson identifies this as reporting behavior, not a compiler or KVM admission gain.
+At 09:08 UTC on October 5, [219f5f477](https://github.com/eunomia-bpf/ebpfos/commit/219f5f477ecd7a2adf99bb433186a9bc7699ca89) records two consecutive C++ data-pass runs: the first emitted 39 candidate rows; the second had no candidate input but left those rows in `candidate-opcodes.tsv`. The repair removed only that owned file when `P_X86_KOP_CANDIDATES` was absent or empty. Its regression exercised both settings, retained an unrelated log and compared generated headers unchanged; all twenty host tests passed. Raw: `results/q-kop-stale-report-20261005/`. [Whole dated report](https://github.com/eunomia-bpf/ebpfos/blob/219f5f477ecd/experiments/p-planner/kop-opcodes/STATUS.md), [binding manual](https://github.com/eunomia-bpf/ebpfos/blob/219f5f477ecd/tools/componentizer/plan/koperation-data.md).
+
+The report also records fresh data emission for a newly pinned 992-root IR: eleven headers and four constant manifests matched recorded bytes, while the intrinsic-site report was refreshed for that IR. It expressly makes no cross-cohort admission comparison. The unchanged intrinsic fixture separately passed stock admission and 64 executions in four-vCPU KVM with LLVM 18.1.3 and a Linux 7.1.8+ development image; the scalar cache-pointer control remained rejected at -13. No full census was repeated and no additional admitted or composed function was established. The stale-report repair changes diagnostic lifecycle, not those fixture bodies. [Whole dated report](https://github.com/eunomia-bpf/ebpfos/blob/219f5f477ecd/experiments/p-planner/kop-opcodes/STATUS.md).
 
 ## Root cause
 
-Inference: output validity was tied to file existence rather than the current invocation’s actual inputs. Directory reuse preserved an old measurement artifact.
+The C++ pass emitted candidate output only when input existed, without removing output on the other path. Inference: file existence was treated as evidence of the current invocation's inputs. [Source repair](https://github.com/eunomia-bpf/ebpfos/commit/219f5f477ecd7a2adf99bb433186a9bc7699ca89).
 
 ## Options and trade-offs
 
-Always creating new directories reduces stale risk but adds disk/output overhead. Reusing directories is efficient if optional outputs are explicitly removed when not produced. Broad deletion risks unrelated or other-lane files. Removing only owned stale outputs is low effort, preserves current source/stock results and fits honest measurement without a new admission gate.
+Always creating new directories reduces stale risk but adds disk/output overhead. Reuse is efficient if optional outputs are explicitly removed when not produced. Broad deletion risks unrelated or other-lane files. Removing only owned stale output costs small reporting work and preserves Linux behavior, unchanged stock-verifier outcomes and truthful measurement without adding an admission gate. No runtime performance improvement was measured. [Repair and retained-file control](https://github.com/eunomia-bpf/ebpfos/commit/219f5f477ecd7a2adf99bb433186a9bc7699ca89), [Design Measurement](../design.md).
 
 ## Decision and rule location
 
-[AGENTS.md evidence and shared-checkout rules](../../AGENTS.md) require honest output and protect others’ files; the C++ report emitter owns this specific deletion behavior.
+The observed defect was fixed in the C++ data-pass output lifecycle. [AGENTS.md Execution evidence and Git workflow](../../AGENTS.md) own truthful evidence and protection of others' files; current raw-run deletion also requires pushed analysis and CSV. That current requirement is distinct from retiring an obsolete generated optional report. [Historical scoped deletion](https://github.com/eunomia-bpf/ebpfos/commit/219f5f477ecd7a2adf99bb433186a9bc7699ca89).
 
 ## Notice it early
 
-Run once with optional input and again without it in the same directory. Assert the old optional report is absent rather than silently selecting it.
+Run once with optional input, then with the variable absent and with it empty in the same directory. Check that the old report is absent, headers are unchanged and unrelated logs remain. These are the historical regression's three separate observations. [Original control](https://github.com/eunomia-bpf/ebpfos/commit/219f5f477ecd7a2adf99bb433186a9bc7699ca89).
 
 ## Related lessons
 
-[report field quoting](report-field-quoting.md), [disk pressure](disk-pressure.md), [offline cache validity](offline-cache-validity.md).
+[Report field quoting](report-field-quoting.md), [disk pressure](disk-pressure.md), [offline cache validity](offline-cache-validity.md).
