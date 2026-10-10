@@ -29,9 +29,12 @@ The private unreserved-chunk accounting control records 4 admitted functions, 1,
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
-Inspection streamed 277 regular members; 196 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Images, IR/BTF and objects were not copied. Original observations retain normalized source coordinates; new extracts use streamed source lines or JSON pointers.
+
+## Saved-data review
+
+Adjacent [structured CSV pages](INDEX.md) retain complete JSON parses as scalar fields, small lists and larger collection aggregates; named-table distributions; and selected diagnostic statements from full text streams. Paging removes the former cumulative cap. Graph/witness lists remain summarized and table sums may overlap; they do not establish distinct coverage or new admission. Repeated statements retain occurrence counts and first/last source coordinates. Original non-limitation observations remain in the key extract.
 
 ## Retention
 
-Raw retained: 10 extraction limitations. m2-population-page-round-20261007/census.json: 135814219 m2-population-page-round-20261007/closures.json: 186414833 m2-population-page-round-20261007/compiled-census.json: 144678480 Full limitation fields are in the CSV.
-
+All original extraction limitations are resolved. Raw can be retired after this analysis and every adjacent extract page are pushed. Historical paths identify the original run; no rerun is claimed.
