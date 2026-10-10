@@ -9,6 +9,13 @@ only their existing constant data addresses or NULL in CFG/PHI form. Adjacent
 equal cells share a branch. The masked lane keeps every shift below 64,
 independently of byte order.
 
+Packed integer results retain the initializer's actual unsigned maximum.
+When it is below the type's full range, the compiler emits an identity
+remainder by `maximum + 1`; every packed lane, including fallback lanes,
+already lies in that range. This changes no defined result and lets the
+verifier bound a subsequent indexed read. Zero folds to zero; a full-width
+maximum adds no remainder. This supplies no fact about mutable initializers.
+
 Nested indices are sign-extended or truncated individually to the GEP index
 width, multiplied by their array strides, added and normalized as one modular
 offset. A GEP to a row base may load its first scalar cell without spelling
@@ -18,6 +25,10 @@ Planned indices follow LLVM value replacement when another table folds first.
 
 A scalar read through a pointer select between two immutable allocations can
 be distributed over the two complete GEP address chains (at most eight GEPs).
+The same rule accepts a two-input pointer PHI whose incoming addresses are
+constants: a Boolean PHI preserves the original predecessor choice, while
+all index computations remain at the original load. Predecessor-local
+computed pointers and PHIs with more inputs remain excluded.
 Both arms must pass the existing array, dense-storage or scalar-field matcher;
 each retains its own allocation extent and 32-word budget. The pass folds both
 temporary reads before returning, then selects their scalar values with the

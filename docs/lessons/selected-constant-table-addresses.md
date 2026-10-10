@@ -18,7 +18,7 @@ Carry each source storage origin and modular offset through the selection, then 
 
 ## Decision and rule location
 
-The original overflow-control failure remains retained. The 2026-10-10 rule below handles a single select whose two arms independently satisfy the existing immutable scalar-table matcher; general pointer merges remain outside it. The complete-address argument lives in [the constant-table idiom](../idioms/constant-tables.md); the product pass is [constant_table_loads.cpp](../../tools/componentizer/idioms/constant_table_loads.cpp). Apply the faithful static-lowering requirement in [Design Verification](../design.md#verification), and distinguish focused admission from WK's pending full-image measurement.
+The original overflow-control failure remains retained. The 2026-10-10 rule handles a single select, or a two-input PHI of constant addresses, whose two arms independently satisfy the existing immutable scalar-table matcher; general pointer merges remain outside it. The complete-address argument lives in [the constant-table idiom](../idioms/constant-tables.md); the product pass is [constant_table_loads.cpp](../../tools/componentizer/idioms/constant_table_loads.cpp). Apply the faithful static-lowering requirement in [Design Verification](../design.md#verification), and distinguish focused admission from WK's pending full-image measurement.
 
 ## Notice it early
 
@@ -49,3 +49,15 @@ eight exclusions. Raw: `results/v-selected-address-20261010.tar.gz`.
 The expected WK gain is one function; its full-run delta remains pending.
 
 Both candidate reads fold to scalars within the pass, so selection introduces no speculative memory read from the unselected allocation. Actual extents may differ; mutable, unknown, interposable, volatile/atomic or undefined arms exclude the entire transformation. The 20→48-slot body costs text/proof work to expose stock bounds, with no runtime timing measured. All 146 defined/wrapped host comparisons and eight exclusions remain diagnostic evidence; the separate 4,096-pair KVM control establishes only its tested values/effects.
+
+The later [packed-result repair/CSVs](../../experiments/v-verifier/PACKED-CELL-BOUNDS-20261010.md)
+extends this same closed choice to two constant PHI inputs. The real ACPI
+opcode-name reader joins 256-byte and 137-byte immutable allocations before
+the load. A Boolean edge PHI preserves the choice; indices computed after
+the join stay at the original load, and both temporary reads fold completely.
+Host controls retain 191 defined/wrapped/effect comparisons and 18 exclusions,
+including predecessor-local pointer computations and three-input PHIs.
+The separate 8,192-pair KVM control preserves volatile choice effects and
+reads mutable payload initialized through its own compiled export. The
+additional result-maximum invariant is needed for the focused admission;
+PHI folding alone supplies no gain. Whole-image measurement remains WK's.

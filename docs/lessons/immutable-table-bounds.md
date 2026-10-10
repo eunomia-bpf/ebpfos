@@ -14,6 +14,18 @@ new memory contracts; source values and modular addresses remain unchanged.
 Evidence: `results/v-packed-tables-20261010.tar.gz`; rule and limits:
 [immutable integer tables](../idioms/constant-tables.md). Full WK gain is pending.
 
+The [packed-result repair/CSVs](../../experiments/v-verifier/PACKED-CELL-BOUNDS-20261010.md)
+finds another loss after packing: the shifted byte is bounded by 255 even
+though every actual opcode index is at most 130. Folding the incoming table
+PHI alone still rejects `acpi_ps_get_opcode_name` on `off=6120`, with the
+3,144-byte record allocation. An identity remainder by the actual unsigned
+maximum plus one exposes the invariant: the same body independently admits
+on canonical stock KVM (963 processed instructions). Its argument-reader
+counterpart still exceeds the 8,193-jump limit; no admission is credited there.
+The generic mutable-payload control matches 8,192 separate native/eBPF pairs;
+the containing WK delta remains pending. Raw:
+`results/v-packed-cell-bounds-20261010.tar.gz`.
+
 ## Root cause
 
 Inference: the verifier did not retain the scalar quotient/remainder relation needed for decpair bounds; the compiler separately limited table folding to thirty-two selections.

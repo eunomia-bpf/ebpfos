@@ -258,11 +258,21 @@ unsigned distributeSelectedTables(Function &function, const DataLayout &layout) 
       chain.push_back(gep); base = gep->getPointerOperand();
     }
     auto *choice = dyn_cast<SelectInst>(base);
-    if (chain.empty() || !choice || !choice->getCondition()->getType()->isIntegerTy(1))
-      continue;
+    auto *phi = dyn_cast<PHINode>(base);
+    // Constant incoming addresses need no predecessor-local computation.
+    // Carry the original edge choice as a Boolean PHI, and fold both reads
+    // at the original load. No memory read is speculated: both alternatives
+    // must match complete immutable allocations before this is committed.
+    bool phiChoice = phi && phi->getNumIncomingValues() == 2 &&
+        isa<Constant>(phi->getIncomingValue(0)) &&
+        isa<Constant>(phi->getIncomingValue(1));
+    if (chain.empty() || (!choice && !phiChoice)) continue;
+    SmallVector<Value *, 2> arms;
+    if (choice) arms = {choice->getTrueValue(), choice->getFalseValue()};
+    else arms = {phi->getIncomingValue(0), phi->getIncomingValue(1)};
     SmallVector<LoadInst *, 2> reads;
     bool matched = true;
-    for (Value *arm : {choice->getTrueValue(), choice->getFalseValue()}) {
+    for (Value *arm : arms) {
       Value *address = arm;
       for (GEPOperator *gep : reverse(chain)) {
         SmallVector<Value *, 8> indices(gep->idx_begin(), gep->idx_end());
@@ -287,7 +297,15 @@ unsigned distributeSelectedTables(Function &function, const DataLayout &layout) 
       continue;
     }
     IRBuilder<> builder(load); builder.SetCurrentDebugLocation(load->getDebugLoc());
-    Value *value = builder.CreateSelect(choice->getCondition(), reads[0], reads[1],
+    Value *condition = choice ? choice->getCondition() : nullptr;
+    if (phiChoice) {
+      auto *edge = PHINode::Create(builder.getInt1Ty(), 2, "table.selected.edge", phi);
+      edge->setDebugLoc(phi->getDebugLoc());
+      edge->addIncoming(builder.getTrue(), phi->getIncomingBlock(0));
+      edge->addIncoming(builder.getFalse(), phi->getIncomingBlock(1));
+      condition = edge;
+    }
+    Value *value = builder.CreateSelect(condition, reads[0], reads[1],
         "table.selected.value");
     auto *address = cast<Instruction>(load->getPointerOperand());
     load->replaceAllUsesWith(value); load->eraseFromParent();
@@ -424,6 +442,19 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
             // integer values, independent of the source target's byte order.
             result = builder.CreateTrunc(builder.CreateLShr(word, shift), resultType,
                 "table.cell");
+            // The verifier sees the packed word and shift, not the finite
+            // set of cell values. Expose the actual unsigned maximum with
+            // an identity remainder. Every lane (including fallback lanes)
+            // is at most this maximum, so no defined result changes.
+            APInt maximum(bits, 0);
+            for (Constant *value : source->values) {
+              const APInt &cell = cast<ConstantInt>(value)->getValue();
+              if (cell.ugt(maximum)) maximum = cell;
+            }
+            if (maximum.isZero()) result = ConstantInt::get(resultType, 0);
+            else if (!maximum.isAllOnes())
+              result = builder.CreateURem(result,
+                  ConstantInt::get(module.getContext(), maximum + 1), "table.cell.bounded");
           } else {
             for (unsigned i = 0; i < source->values.size(); ++i) {
               if (!source->reachable[i]) continue;

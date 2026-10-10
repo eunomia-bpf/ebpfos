@@ -1,7 +1,46 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Generic controls: immutable integer cells and pointers to real mutable data.
 typedef unsigned long word;
-#ifdef ZERO_RECORD_SENTINELS
+#ifdef PACKED_CELL_BOUNDS
+#define CELLS 0, 1, 7, 19, 31, 47, 63, 79, 97, 113, 127, 130, 107, 23, 2, 61
+static const unsigned char packed_first[256] = {
+  CELLS, CELLS, CELLS, CELLS, CELLS, CELLS, CELLS, CELLS,
+  CELLS, CELLS, CELLS, CELLS, CELLS, CELLS, CELLS, CELLS
+};
+static const unsigned char packed_second[137] = {
+  CELLS, CELLS, CELLS, CELLS, CELLS, CELLS, CELLS, CELLS,
+  130, 127, 113, 97, 79, 63, 47, 31, 19
+};
+#undef CELLS
+static word packed_payload[131];
+static volatile word packed_effect;
+__attribute__((noinline)) void packed_configure(word salt) {
+  for (word i = 0; i < 131; ++i) packed_payload[i] = salt ^ (i * 1009 + 17);
+}
+__attribute__((noinline)) word packed_lookup(word index, word condition) {
+  const unsigned char *table;
+  if (condition & 1) {
+    table = packed_first;
+    index &= 255;
+    packed_effect = condition + 17;
+  } else {
+    table = packed_second;
+    index %= 137;
+    packed_effect = condition + 31;
+  }
+  return packed_payload[table[index]] ^ packed_effect;
+}
+struct input { word argument[5]; word result; };
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *input) {
+  packed_configure(input->argument[1]);
+  word a = packed_lookup(input->argument[0], input->argument[2]);
+  word b = packed_lookup(input->argument[3], input->argument[2] ^ 1);
+  input->argument[3] = a;
+  input->argument[4] = b;
+  input->result = a + 17*b;
+  return 0;
+}
+#elif defined(ZERO_RECORD_SENTINELS)
 // The allocation continues past each real terminator. Stopping at its size
 // would visit extra rows and produce different first/last/missing results.
 static const char record_marker;

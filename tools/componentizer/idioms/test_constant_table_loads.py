@@ -221,6 +221,51 @@ def main():
             for index, expected in enumerate(values):
                 for function in functions: assert function(base + index) == expected, (bits, base, index)
                 packed_cases += 1
+    # Small actual maxima must survive packing, including a partial last
+    # word. Zero and full-width maxima must not create a zero divisor; use
+    # unsigned maxima so high-bit values are not mistaken for negatives.
+    bounded_ir = 'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\ntarget triple = "bpf"\n'
+    bounded_values = {}
+    for bits in (4, 8, 16, 32):
+        for maximum in (0, 1, (1 << (bits-1)) + 1, (1 << bits)-2, (1 << bits)-1):
+            name = f'bounded_{bits}_{maximum}'
+            values = [0 if not maximum else (i*13+3) % (maximum+1) for i in range(33)]
+            values[-1] = maximum
+            bounded_values[name] = values
+            array = f'[33 x i{bits}]'
+            bounded_ir += f'@{name} = internal constant {array} [' + ', '.join(f'i{bits} {v}' for v in values) + ']\n'
+            bounded_ir += f'''define i64 @read_{name}(i64 %index) {{
+ %p = getelementptr {array}, ptr @{name}, i64 0, i64 %index
+ %v = load i{bits}, ptr %p
+ %answer = zext i{bits} %v to i64
+ ret i64 %answer
+}}
+'''
+    (a.out / 'bounded-source.ll').write_text(bounded_ir)
+    run('bounded-assemble', ['llvm-as-18', a.out / 'bounded-source.ll', '-o', a.out / 'bounded-source.bc'])
+    counts = json.loads(run('bounded-lower', [*opt, a.out / 'bounded-source.bc', '-o', a.out / 'bounded-fixed.bc']))
+    assert counts['integer_table_loads'] == len(bounded_values), counts
+    bounded_text = run('bounded-fixed-ir', ['llvm-dis-18', a.out / 'bounded-fixed.bc', '-o', '-'])
+    for name in bounded_values:
+        _, width, maximum = name.split('_'); width, maximum = int(width), int(maximum)
+        body = bounded_text.split('@read_' + name + '(', 1)[1].split('\n}', 1)[0]
+        assert 'load ' not in body, name
+        assert ('urem ' in body) == (0 < maximum < (1 << width)-1), name
+    assert not any(json.loads(run('bounded-repeat', [*opt, a.out / 'bounded-fixed.bc', '-o', a.out / 'bounded-twice.bc'])).values())
+    libraries = []
+    for label in ('bounded-source', 'bounded-fixed'):
+        run(label + '-object', ['llc-18', '-mtriple=x86_64-pc-linux-gnu', '-relocation-model=pic', '-filetype=obj', a.out / (label + '.bc'), '-o', a.out / (label + '.o')])
+        run(label + '-library', ['clang-18', '-shared', a.out / (label + '.o'), '-o', a.out / (label + '.so')])
+        libraries.append(ctypes.CDLL(str((a.out / (label + '.so')).resolve())))
+    bounded_cases = 0
+    for name, values in bounded_values.items():
+        width = int(name.split('_')[1]); period = 64 - (max(1, (width+7)//8).bit_length()-1)
+        for base in ([0] if period == 64 else [0, 1 << period, -(1 << period)]):
+            for index, expected in enumerate(values):
+                for lib in libraries:
+                    f = getattr(lib, 'read_' + name); f.argtypes, f.restype = [ctypes.c_int64], ctypes.c_uint64
+                    assert f(base+index) == expected, (name, base, index)
+                bounded_cases += 1
     summary = dict(pointer_origins_preserved=True, scalar_values_preserved=True,
         modular_gep_indices_preserved=True, host_comparisons=4*len(cases)+3,
         source_index_based_null_test_preserved=True,
@@ -228,6 +273,7 @@ def main():
         actual_allocation_preserved_through_array_views=True,
         function_tables_excluded=True, native_unchanged=True, idempotent=True,
         packed_integer_host_cases=packed_cases, packed_selection_limit=32,
+        bounded_cell_host_cases=bounded_cases,
         packed_capacity_partial_volatile_atomic_excluded=True, stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
