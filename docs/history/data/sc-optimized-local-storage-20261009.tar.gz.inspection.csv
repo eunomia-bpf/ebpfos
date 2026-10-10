@@ -1,0 +1,1175 @@
+member,line,record,key,value
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,1,prior_analysis,text,# sc-optimized-local-storage-20261009.tar.gz
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,2,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,3,prior_analysis,text,"Recorded 2026-10-10 from `results/sc-optimized-local-storage-20261009.tar.gz`. Run date 2026-10-09 (name); lane SC; stored allocation 20,041,728 bytes."
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,4,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,5,prior_analysis,text,"No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc optimized local storage 20261009. The commands, tables and diagnostics below define the recoverable scope."
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,6,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,7,prior_analysis,text,Recorded command/input/tool observations:
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,8,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,9,prior_analysis,text,"- `sc-optimized-local-storage-20261009/static_calls-suite/__SCK__open-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-optimized-local-storage-20261009/static_calls-suite/lowered.bc -disable-output"
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,10,prior_analysis,text,"- `sc-optimized-local-storage-20261009/static_calls-suite/__SCK__sample-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-optimized-local-storage-20261009/static_calls-suite/lowered.bc -disable-output"
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,11,prior_analysis,text,"- `sc-optimized-local-storage-20261009/static_calls-suite/field-selection-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-optimized-local-storage-20261009/static_calls-suite/fields-lowered.bc -disable-output"
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,12,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,13,prior_analysis,text,"Observed results (source statements, including failed attempts):"
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,14,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,15,prior_analysis,text,- `sc-optimized-local-storage-20261009/baseline-control/indirect_calls/README.md`: Unknown writes/values are rejected by completeness analysis before this
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,16,prior_analysis,text,- `sc-optimized-local-storage-20261009/checks.json`: previous_analysis_control_fails_on_observed_bug=true
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,17,prior_analysis,text,- `sc-optimized-local-storage-20261009/baseline-control/indirect_calls/README.md`: this summary does not lower an instruction or grant pointer authority.
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,18,prior_analysis,text,"- `sc-optimized-local-storage-20261009/baseline-control/indirect_calls/README.md`: For a copy from a known global object, the source summary includes only that"
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,19,prior_analysis,text,- `sc-optimized-local-storage-20261009/baseline-control/indirect_calls/README.md`: mappings are not guessed. An IR ABI verdict is only reported for an actual
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,20,prior_analysis,text,- `sc-optimized-local-storage-20261009.tar.gz:artifact-counts`: member_bytes=318566864
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,21,prior_analysis,text,- `sc-optimized-local-storage-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=5
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,22,prior_analysis,text,- `sc-optimized-local-storage-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=27
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,23,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,24,prior_analysis,text,"The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle."
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,25,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,26,prior_analysis,text,"Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence."
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,27,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,28,prior_analysis,text,"Inspection listed 631 regular files and read 148 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,29,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,30,prior_analysis,text,Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,31,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,32,prior_analysis,text,"Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied."
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,33,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,34,prior_analysis,text,Key-data format revision: 2.
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,35,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,36,prior_analysis,text,Reader inspection version: 9.
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,37,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,38,prior_analysis,text,Table format revision: 2.
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,39,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,40,prior_analysis,text,"This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here."
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,41,prior_analysis,text,
+docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,42,prior_analysis,text,"CSV extracts: [sc-optimized-local-storage-20261009.tar.gz.001.csv](sc-optimized-local-storage-20261009.tar.gz.001.csv), [sc-optimized-local-storage-20261009.tar.gz.002.csv](sc-optimized-local-storage-20261009.tar.gz.002.csv), [sc-optimized-local-storage-20261009.tar.gz.003.csv](sc-optimized-local-storage-20261009.tar.gz.003.csv), [sc-optimized-local-storage-20261009.tar.gz.004.csv](sc-optimized-local-storage-20261009.tar.gz.004.csv), [sc-optimized-local-storage-20261009.tar.gz.005.csv](sc-optimized-local-storage-20261009.tar.gz.005.csv)."
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][0]","""clang++-18"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][1]","""-O1"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][2]","""-I"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][3]","""kernel/tools/lib"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][4]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/baseline-control/static_calls/test_object_types.cpp"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][5]","""-o"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][6]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/before-object-types"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][7]","""-I/usr/lib/llvm-18/include"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][8]","""-std=c++17"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][9]","""-fno-exceptions"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][10]","""-funwind-tables"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][11]","""-D_GNU_SOURCE"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][12]","""-D__STDC_CONSTANT_MACROS"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][13]","""-D__STDC_FORMAT_MACROS"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][14]","""-D__STDC_LIMIT_MACROS"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][15]","""-L/usr/lib/llvm-18/lib"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][16]","""-lLLVM-18"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][17]","""-l:libbpf.so.1"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][18]","""-lelf"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""argv""][19]","""-lz"""
+sc-optimized-local-storage-20261009/before-object-types-build.json,0,saved_json,"$[""exit""]",0
+sc-optimized-local-storage-20261009/before-object-types-build.log,0,saved_empty_output,bytes,0
+sc-optimized-local-storage-20261009/before-object-types-run.json,0,saved_json,"$[""argv""][0]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/before-object-types"""
+sc-optimized-local-storage-20261009/before-object-types-run.json,0,saved_json,"$[""argv""][1]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/fixture.bc"""
+sc-optimized-local-storage-20261009/before-object-types-run.json,0,saved_json,"$[""argv""][2]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/fixture.o"""
+sc-optimized-local-storage-20261009/before-object-types-run.json,0,saved_json,"$[""exit""]",1
+sc-optimized-local-storage-20261009/before-object-types.log,1,saved_host_log,text,object_types expected=16 same=16 frozen=16 seeded=16 seedless=0 different=0 erased=0 nullable=0 links=88 loaded=88 mismatched=0
+sc-optimized-local-storage-20261009/before-object-types.log,2,saved_host_log,text,readonly_stack safe=1 readnone=1 captured=0 writable=0 alias=0 bundle=0 code=0 native=0
+sc-optimized-local-storage-20261009/before-object-types.log,3,saved_host_log,text,joined_spans data=1 frozen=1 loop=1 advancing=0 interior=0 crossing=0 negative=0 code=0 unknown=0 null=0 typed_unknown=0 typed_code=0 other_space=0
+sc-optimized-local-storage-20261009/before-object-types.log,4,saved_host_log,text,storage_effect_views=1 object=0 field=0 erased=0 data=1 crossing=0 code=0 wrong_views=0
+sc-optimized-local-storage-20261009/before-object-types.log,5,saved_host_log,text,optimized_storage_number=0 record=0 code=0
+sc-optimized-local-storage-20261009/before-object-types.log,6,saved_host_log,text,optimized storage address lost native callback identity or admitted an incomplete description
+sc-optimized-local-storage-20261009/before-object-types.log,7,saved_host_log,text,"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass"
+sc-optimized-local-storage-20261009/before-object-types.log,8,saved_host_log,text,"Native stack storage effects stop at pointer members; full call identities, code/data distinctions, partial callback writes and allocation bounds retained: pass"
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""argv""][0]","""opt-18"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""argv""][1]","""-load-pass-plugin=/workspaces/repository/results/sc-core-write-provenance-20261009/guarded.so"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""argv""][2]","""-load-pass-plugin=/workspaces/repository/results/sc-core-write-provenance-20261009/kop-bindings.so"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""argv""][3]","""-load-pass-plugin=/workspaces/repository/results/sc-core-write-provenance-20261009/asm-files.so"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""argv""][4]","""-passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,ebpfos-static-call-lower,ebpfos-indirect-lower,ebpfos-indirect-discovery,verify"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""argv""][5]","""-disable-output"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""argv""][6]","""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""exit""]",0
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""elapsed_seconds""]",154.40444364584982
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""compiler_inputs""][""guarded.so""]","""71b71e24dc9f6c51e7929455a117edb6abb97f2155e4cce0933815bdd8946fc6"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""compiler_inputs""][""kop-bindings.so""]","""40b40fe6cef2f553105caab88672afafbb761dc93a196fb8062e2dc7016747c2"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""compiler_inputs""][""asm-files.so""]","""9791230b4516631ddd447a63137a2ad496b05df702441c112bbfe3354015868d"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""compiler_inputs""][""guarded-compiler/indirect_calls/asm_control_effects.h""]","""d9c38705d91734364a8e246614cd195cb1dfa4df33afe88e7b9ab5d02c7c7070"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""compiler_inputs""][""guarded-compiler/static_calls/indirect_calls.h""]","""9c807fdf5b106947ec7abb499d5a611eaa8e8f4b94e602300120332ecf372cf7"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""compiler_inputs""][""guarded-compiler/indirect_calls/lower.h""]","""c86e0b725191f3468bd0692c61956b67302e2943aec3346665e5e37db4932275"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""compiler_inputs""][""guarded-compiler/static_calls/pass.cpp""]","""6dd8b4897783586abd262d9a599931fade59a0ba1fe577ffcd94e3c44b8e2e37"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""compiler_inputs_unchanged""]",true
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""compiler_source""]","""ba3e7697 fixed-dependency baseline plus storage-only pointer graphs and fixed native stack slots"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""environment""][""EBPFOS_STATIC_CALL_BTF""]","""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""environment""][""EBPFOS_TYPE_BTF""]","""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""environment""][""EBPFOS_INDIRECT_OUT""]","""/workspaces/repository/results/sc-core-write-provenance-20261009/guarded-discovery.json"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""environment""][""EBPFOS_STATIC_BINDINGS_OUT""]","""/workspaces/repository/results/sc-core-write-provenance-20261009/guarded-static.json"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""environment""][""EBPFOS_FIELD_BINDINGS_OUT""]","""/workspaces/repository/results/sc-core-write-provenance-20261009/guarded-fields.json"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""environment""][""EBPFOS_ASM_FILES_CATALOG""]","""/workspaces/repository/results/sc-core-write-provenance-20261009/catalog.json"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""environment""][""EBPFOS_ASM_FILES_FEATURES""]","""/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""environment""][""EBPFOS_ASM_FILES_IMAGE""]","""-"""
+sc-optimized-local-storage-20261009/before-run.json,0,saved_json,"$[""environment""][""EBPFOS_ASM_FILES_REPORT""]","""/workspaces/repository/results/sc-core-write-provenance-20261009/guarded-assembly.json"""
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""canonical_verification_exit_zero""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""candidate_inputs_unchanged""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""static_controls_pass""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""indirect_controls_pass""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""previous_analysis_control_builds""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""previous_analysis_control_fails_on_observed_bug""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""merged_product_build_pass""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""product_source_matches_frozen_candidate""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""core_sites_resolved""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""additional_core_uncertainty_kept""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""native_field_identity_set_unchanged""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""native_field_targets_and_prototypes_unchanged""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""field_uncertainty_retained""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""field_nullable_values_retained""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""field_source_producers_retained""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""no_fields_closed""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""call_site_identity_set_unchanged""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""call_targets_prototypes_and_closure_flags_unchanged""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""call_uncertainty_retained""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""object_residence_identity_set_unchanged""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""object_targets_and_uncertainty_retained""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""scoped_writes_and_native_fields_retained""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""static_binding_report_unchanged""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""field_binding_identity_set_unchanged""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""binding_changes_only_republish_additional_writers""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""parameter_bindings_unchanged""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""dispatches_and_specializations_unchanged""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""core_membership_frozen""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""baseline_plugin_matches_measured_input""]",true
+sc-optimized-local-storage-20261009/checks.json,0,saved_json,"$[""baseline_native_source_bytes_match""]",true
+sc-optimized-local-storage-20261009/commit-paths.json,0,saved_json,$[0],"""tools/componentizer/static_calls/pass.cpp"""
+sc-optimized-local-storage-20261009/commit-paths.json,0,saved_json,$[1],"""tools/componentizer/static_calls/test_object_types.cpp"""
+sc-optimized-local-storage-20261009/commit-paths.json,0,saved_json,$[2],"""tools/componentizer/indirect_calls/README.md"""
+sc-optimized-local-storage-20261009/commit-paths.json,0,saved_json,$[3],"""experiments/sc-static-calls/STATUS.md"""
+sc-optimized-local-storage-20261009/commit-paths.json,0,saved_json,$[4],"""experiments/sc-static-calls/PRIORITY.md"""
+sc-optimized-local-storage-20261009/comparison-development-failures.json,0,saved_json,"$[0][""diagnostic""]","""KeyError: field"""
+sc-optimized-local-storage-20261009/comparison-development-failures.json,0,saved_json,"$[0][""reason""]","""field discovery records use name, not field"""
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""rule""]","""Complete optimized debug address declarations use the existing native allocation/type storage proof"""
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""product_paths""][0]","""tools/componentizer/static_calls/pass.cpp"""
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""product_paths""][1]","""tools/componentizer/static_calls/test_object_types.cpp"""
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""canonical_unattributed_writes""][0]",22238
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""canonical_unattributed_writes""][1]",19406
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""resolved_sites""]",2948
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""additional_uncertain_sites""]",116
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""resolved_core_sites""]",264
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""resolved_core_writers""]",137
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""additional_core_uncertain_sites""]",3
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""core_additional_writers""][0]","""print_worker_info"""
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""core_additional_writers""][1]","""bitmap_list_string"""
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""core_additional_writers""][2]","""bitmap_string"""
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""apic_and_clocksource_sets""]","""open; unattributed effects remain"""
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""dispatches_unchanged""]",true
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""credited_admissions""]",0
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""acceptance""]","""next whole-image stock KVM run pending"""
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""native_vs_bpf_differential""]","""not executed"""
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""existing_compiler_controls""]","""pass; previous analysis fails new positive control"""
+sc-optimized-local-storage-20261009/decision.json,0,saved_json,"$[""no_new_closure_fixture""]",true
+sc-optimized-local-storage-20261009/early-run-failure.json,0,saved_json,"$[""status""]","""diagnostic failure before opt execution"""
+sc-optimized-local-storage-20261009/early-run-failure.json,0,saved_json,"$[""reason""]","""guarded.so did not exist because compiler build was still running"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][0]","""clang++-18"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][1]","""-O2"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][2]","""-shared"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][3]","""-fPIC"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][4]","""-I"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][5]","""kernel/tools/lib"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][6]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][7]","""-o"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][8]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded.so"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][9]","""-I/usr/lib/llvm-18/include"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][10]","""-std=c++17"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][11]","""-fno-exceptions"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][12]","""-funwind-tables"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][13]","""-D_GNU_SOURCE"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][14]","""-D__STDC_CONSTANT_MACROS"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][15]","""-D__STDC_FORMAT_MACROS"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][16]","""-D__STDC_LIMIT_MACROS"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][17]","""-L/usr/lib/llvm-18/lib"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][18]","""-lLLVM-18"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][19]","""-l:libbpf.so.1"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][20]","""-lelf"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""argv""][21]","""-lz"""
+sc-optimized-local-storage-20261009/guarded-build.json,0,saved_json,"$[""exit""]",0
+sc-optimized-local-storage-20261009/guarded-build.log,0,saved_empty_output,bytes,0
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,416,saved_rule_source,text,      if(record && !record->isForwardDecl() && record->getSizeInBits() &&
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,417,saved_rule_source,text,         (record->getTag()==dwarf::DW_TAG_structure_type || record->getTag()==dwarf::DW_TAG_union_type))
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,418,saved_rule_source,text,        for(auto id:types.image.find(record->getTag()==dwarf::DW_TAG_structure_type ?
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,419,saved_rule_source,text,"            BTF_KIND_STRUCT : BTF_KIND_UNION,record->getName())) {"
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,420,saved_rule_source,text,"          std::set<std::pair<unsigned,DIType *>> seen;"
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,421,saved_rule_source,text,"          if(!types.declarationTags.count(id) && effectStorageDescription(types,id,recordSource,seen))"
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,422,saved_rule_source,text,            candidates.push_back(id);
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,423,saved_rule_source,text,        }
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,424,saved_rule_source,text,"      return effectCandidates.try_emplace(source,std::move(candidates)).first->second;"
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,425,saved_rule_source,text,    };
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,426,saved_rule_source,text,    for(auto &f:m)for(auto &i:instructions(f)) {
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,427,saved_rule_source,text,      Value *address=nullptr;DILocalVariable *variable=nullptr;DIExpression *expression=nullptr;bool wholeStorage=false;
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,428,saved_rule_source,text,      if(auto *decl=dyn_cast<DbgDeclareInst>(&i)) {
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,429,saved_rule_source,text,        if(decl->getNumVariableLocationOps()!=1)continue;
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,430,saved_rule_source,text,        address=decl->getAddress();variable=decl->getVariable();expression=decl->getExpression();wholeStorage=expression->getNumElements()==0;
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,431,saved_rule_source,text,      } else if(auto *assignment=dyn_cast<DbgAssignIntrinsic>(&i)) {
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,432,saved_rule_source,text,        // Assignment tracking also records the source object at an alloca.
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,433,saved_rule_source,text,        // A fragment or an address adjustment does not describe its whole
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,434,saved_rule_source,text,"        // storage, just as for a debug declaration."
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,435,saved_rule_source,text,        if(assignment->getAddressExpression()->getNumElements()!=0)continue;
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,436,saved_rule_source,text,        address=assignment->getAddress();variable=assignment->getVariable();expression=assignment->getExpression();wholeStorage=expression->getNumElements()==0;
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,437,saved_rule_source,text,      } else if(auto *value=dyn_cast<DbgValueInst>(&i)) {
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,438,saved_rule_source,text,        // Optimized debug values describe the allocation's contents only
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,439,saved_rule_source,text,        // when their complete expression dereferences that exact address.
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,440,saved_rule_source,text,        // An ordinary pointer value is not a declaration of its pointee.
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,441,saved_rule_source,text,        if(value->getNumVariableLocationOps()!=1)continue;
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,442,saved_rule_source,text,        expression=value->getExpression();
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,443,saved_rule_source,text,        if(expression->getNumElements()==0 || expression->getElement(0)!=dwarf::DW_OP_deref)continue;
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,444,saved_rule_source,text,        address=value->getValue();variable=value->getVariable();
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,445,saved_rule_source,text,        wholeStorage=expression->getNumElements()==1;
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,446,saved_rule_source,text,      } else continue;
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,447,saved_rule_source,text,      auto *local=address ? dyn_cast<AllocaInst>(address->stripPointerCasts()) : nullptr;
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,448,saved_rule_source,text,      if(!local)continue;
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,449,saved_rule_source,text,      auto *count=dyn_cast<ConstantInt>(local->getArraySize());
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,450,saved_rule_source,text,      auto &records=recordCandidates(variable->getType());
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,451,saved_rule_source,text,      bool effectValid=wholeStorage && local->getAddressSpace()==0 &&
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,452,saved_rule_source,text,        count && count->isOne() && !records.empty();
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,453,saved_rule_source,text,"      for(auto record:records)effectValid &= matchesStorage(types,local->getAllocatedType(),record);"
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,454,saved_rule_source,text,      if(!effectValid)effectRejected.insert(local);
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,455,saved_rule_source,text,      else for(auto record:records) {
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,456,saved_rule_source,text,        auto &views=localEffectStorage[local];
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,457,saved_rule_source,text,"        if(!llvm::is_contained(views,record))views.push_back(record);"
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,458,saved_rule_source,text,      }
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,459,saved_rule_source,text,      unsigned candidate=types.debugStorageRecord(variable->getType());
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,460,saved_rule_source,text,      if(!candidate)candidate=types.fromDebug(variable->getType());
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,461,saved_rule_source,text,      bool valid=wholeStorage && local->getAddressSpace()==0 &&
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,462,saved_rule_source,text,"        count && count->isOne() && candidate && matchesStorage(types,local->getAllocatedType(),candidate);"
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,463,saved_rule_source,text,      candidate=btf.strip(candidate);
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,464,saved_rule_source,text,      if(!valid)rejected.insert(local);
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,465,saved_rule_source,text,      else {
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,466,saved_rule_source,text,        auto found=matched.find(local);
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,467,saved_rule_source,text,        if(found!=matched.end() && found->second!=candidate) {
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,468,saved_rule_source,text,          rejected.insert(local);localConflicts.insert(local);
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,469,saved_rule_source,text,        }
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,470,saved_rule_source,text,        matched[local]=candidate;
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,471,saved_rule_source,text,      }
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,472,saved_rule_source,text,      localStorage[local]=candidate;
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,473,saved_rule_source,text,    }
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,474,saved_rule_source,text,    for(auto *local:rejected)localStorage[local]=0;
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,475,saved_rule_source,text,    for(auto *local:effectRejected)localEffectStorage.erase(local);
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,476,saved_rule_source,text,  }
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,477,saved_rule_source,text,  bool conflictingLocal(Value *address) {
+sc-optimized-local-storage-20261009/guarded-compiler/static_calls/pass.cpp,478,saved_rule_source,text,    std::set<Value *> seen;
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""argv""][0]","""opt-18"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""argv""][1]","""-load-pass-plugin=/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded.so"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""argv""][2]","""-load-pass-plugin=/workspaces/repository/results/sc-optimized-local-storage-20261009/kop-bindings.so"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""argv""][3]","""-load-pass-plugin=/workspaces/repository/results/sc-optimized-local-storage-20261009/asm-files.so"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""argv""][4]","""-passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,ebpfos-static-call-lower,ebpfos-indirect-lower,ebpfos-indirect-discovery,verify"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""argv""][5]","""-disable-output"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""argv""][6]","""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""exit""]",0
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""elapsed_seconds""]",158.95083005260676
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""compiler_inputs""][""guarded.so""]","""13a901be1f7c81aa83372d7ff00972565a7a5308119d0d49cadb4ad955d47cdf"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""compiler_inputs""][""kop-bindings.so""]","""40b40fe6cef2f553105caab88672afafbb761dc93a196fb8062e2dc7016747c2"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""compiler_inputs""][""asm-files.so""]","""9791230b4516631ddd447a63137a2ad496b05df702441c112bbfe3354015868d"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""compiler_inputs""][""guarded-compiler/indirect_calls/asm_control_effects.h""]","""d9c38705d91734364a8e246614cd195cb1dfa4df33afe88e7b9ab5d02c7c7070"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""compiler_inputs""][""guarded-compiler/static_calls/indirect_calls.h""]","""9c807fdf5b106947ec7abb499d5a611eaa8e8f4b94e602300120332ecf372cf7"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""compiler_inputs""][""guarded-compiler/indirect_calls/lower.h""]","""c86e0b725191f3468bd0692c61956b67302e2943aec3346665e5e37db4932275"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""compiler_inputs""][""guarded-compiler/static_calls/pass.cpp""]","""3a3a8714b9c20fc7eb6450db71e1ee5cbbbd037d0994fab674c27bae88092607"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""compiler_inputs_unchanged""]",true
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""compiler_source""]","""5865b17e fixed-dependency baseline plus optimized whole-storage address declarations"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""environment""][""EBPFOS_STATIC_CALL_BTF""]","""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""environment""][""EBPFOS_TYPE_BTF""]","""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""environment""][""EBPFOS_INDIRECT_OUT""]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded-discovery.json"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""environment""][""EBPFOS_STATIC_BINDINGS_OUT""]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded-static.json"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""environment""][""EBPFOS_FIELD_BINDINGS_OUT""]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded-fields.json"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""environment""][""EBPFOS_ASM_FILES_CATALOG""]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/catalog.json"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""environment""][""EBPFOS_ASM_FILES_FEATURES""]","""/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""environment""][""EBPFOS_ASM_FILES_IMAGE""]","""-"""
+sc-optimized-local-storage-20261009/guarded-run.json,0,saved_json,"$[""environment""][""EBPFOS_ASM_FILES_REPORT""]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded-assembly.json"""
+sc-optimized-local-storage-20261009/indirect_calls-suite-run.json,0,saved_json,"$[""argv""][0]","""/usr/bin/python3"""
+sc-optimized-local-storage-20261009/indirect_calls-suite-run.json,0,saved_json,"$[""argv""][1]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded-compiler/indirect_calls/test.py"""
+sc-optimized-local-storage-20261009/indirect_calls-suite-run.json,0,saved_json,"$[""argv""][2]","""--plugin"""
+sc-optimized-local-storage-20261009/indirect_calls-suite-run.json,0,saved_json,"$[""argv""][3]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded.so"""
+sc-optimized-local-storage-20261009/indirect_calls-suite-run.json,0,saved_json,"$[""argv""][4]","""--out"""
+sc-optimized-local-storage-20261009/indirect_calls-suite-run.json,0,saved_json,"$[""argv""][5]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite"""
+sc-optimized-local-storage-20261009/indirect_calls-suite-run.json,0,saved_json,"$[""exit""]",0
+sc-optimized-local-storage-20261009/indirect_calls-suite-run.json,0,saved_json,"$[""elapsed_seconds""]",89.53738400246948
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,1,saved_host_log,text,"MC callback memory effects: scalar and bit-string footprints, per-CPU operands, changed/indexed refusals and existing controls pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,2,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/read-effect.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,3,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,4,saved_host_log,text,indirect_calls_lowered=7 unresolved_or_unsupported=3 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,5,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/write-effect.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,6,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,7,saved_host_log,text,indirect_calls_lowered=4 unresolved_or_unsupported=6 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,8,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/bytes-effect.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,9,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,10,saved_host_log,text,indirect_calls_lowered=4 unresolved_or_unsupported=6 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,11,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/bound-read-effect.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,12,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,13,saved_host_log,text,indirect_calls_lowered=7 unresolved_or_unsupported=3 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,14,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/bound-write-effect.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,15,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,16,saved_host_log,text,indirect_calls_lowered=4 unresolved_or_unsupported=6 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,17,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/unclobbered-write-effect.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,18,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,19,saved_host_log,text,indirect_calls_lowered=4 unresolved_or_unsupported=6 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,20,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/register-effect.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,21,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,22,saved_host_log,text,indirect_calls_lowered=10 unresolved_or_unsupported=0 encoded_fields=7 field_binding_entries=9 encoded_parameters=4 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,23,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/register-only.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,24,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,25,saved_host_log,text,indirect_calls_lowered=10 unresolved_or_unsupported=0 encoded_fields=7 field_binding_entries=9 encoded_parameters=4 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,26,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/opaque-writer.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,27,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,28,saved_host_log,text,indirect_calls_lowered=4 unresolved_or_unsupported=6 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,29,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/register-target.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,30,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,31,saved_host_log,text,indirect_calls_lowered=4 unresolved_or_unsupported=7 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,32,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/register-store.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,33,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,34,saved_host_log,text,indirect_calls_lowered=4 unresolved_or_unsupported=6 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,35,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/register-observer.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,36,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,37,saved_host_log,text,indirect_calls_lowered=8 unresolved_or_unsupported=2 encoded_fields=6 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,38,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/constant-effects.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,39,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,40,saved_host_log,text,indirect_calls_lowered=4 unresolved_or_unsupported=6 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,41,saved_host_log,text,object_types expected=16 same=16 frozen=16 seeded=16 seedless=0 different=0 erased=0 nullable=0 links=88 loaded=88 mismatched=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,42,saved_host_log,text,readonly_stack safe=1 readnone=1 captured=0 writable=0 alias=0 bundle=0 code=0 native=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,43,saved_host_log,text,joined_spans data=1 frozen=1 loop=1 advancing=0 interior=0 crossing=0 negative=0 code=0 unknown=0 null=0 typed_unknown=0 typed_code=0 other_space=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,44,saved_host_log,text,storage_effect_views=1 object=0 field=0 erased=0 data=1 crossing=0 code=0 wrong_views=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,45,saved_host_log,text,optimized_storage_number=1 record=114 code=114
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,46,saved_host_log,text,aggregate_callback_domains destination=1 source=1 ordinary=1 zero=1 refused_clears=1
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,47,saved_host_log,text,native_parent_callback_scope=1
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,48,saved_host_log,text,"equal_child_spans types=178,178 prefix=1 data=1 bounded=1 overlay_prefix=1 code=0 bounded_code=0 negative=0 overrun=0"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,49,saved_host_log,text,equal_child_write_scope=1
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,50,saved_host_log,text,equal_child_merged_view_data=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,51,saved_host_log,text,equal_child_nested_view_data=0 scoped=1
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,52,saved_host_log,text,phi_edge_spans data=1 overlay_data=0 scoped=1 overrun=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,53,saved_host_log,text,phi_edge_span_refusals_and_write_overlays=pass
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,54,saved_host_log,text,nested_phi_spans data=1 code_data=0 scoped=1
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,55,saved_host_log,text,nested_phi_intermediate_overlays_refusals=pass
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,56,saved_host_log,text,private_parameter_spans overlay_data=0 data=1 scoped=1
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,57,saved_host_log,text,native_assembly_scope rows=5 global=0 reads=1
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,58,saved_host_log,text,assembly_body_call reads=1 writes=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,59,saved_host_log,text,erased_storage_scope=1
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,60,saved_host_log,text,erased_address_native_view_scope=1
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,61,saved_host_log,text,"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,62,saved_host_log,text,"Native stack storage effects stop at pointer members; full call identities, code/data distinctions, partial callback writes and allocation bounds retained: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,63,saved_host_log,text,"Ambiguous native SSA declarations constrain all memory views without selecting callees; code uses, overlays, overruns and dominance retained: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,64,saved_host_log,text,Ambiguous native SSA writes retain unknown values on every callback field without selecting callees: pass
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,65,saved_host_log,text,"Exact code transport retains all native field alternatives; crossing, undominated and incomplete views keep whole storage open: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,66,saved_host_log,text,"Native containing records retain unknown callback writes before/after a child; ambiguous, smaller, non-dominating parents and overruns refused without partial effects: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,67,saved_host_log,text,"Aggregate callback copies preserve both containing domains; full zero clears publish NULL for every prototype overlay, partial/nonzero/overrunning clears publish nothing: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,68,saved_host_log,text,"Erased addresses retain unknown effects on complete dominating native views; containing callback overlays preserved, conflicting/missing/non-dominating views and overruns refused: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,69,saved_host_log,text,"Unknown code bits retain their bounded native storage field without a guessed prototype or binding; callback overlays preserved, overruns and unknown addresses refused: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,70,saved_host_log,text,"Single MC/ELF direct CALL delegates to a complete zero-argument BTF body; stores and opaque effects retained; frame, stack-input, mixed/literal/offset, bundle, argument, missing-body and missing-prototype refusals: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,71,saved_host_log,text,Closed private pointer inputs preserve every actual native parent's callback overlays and formal declarations; unknown/cyclic/external inputs remain open: pass
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,72,saved_host_log,text,"Common native child merges preserve every incoming parent's constant/bounded data spans and callback overlays; merged declarations, overruns and partial code writes remain protected: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,73,saved_host_log,text,"Decoded MC writes retain unknown values on every native callback span; multiple operands, union overlays and read effects preserved, mixed overruns/changed addresses remain global: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,74,saved_host_log,text,"Bounded partial stores retain unknown producers on every native callback overlay; unrelated ops remain independent, overruns and erased inputs remain global: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,75,saved_host_log,text,"Ambiguous native record allocations exclude effects only across every matching source view; callback/erased slots, fragments, physical drift, multiple objects and overruns remain unknown: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,76,saved_host_log,text,Native first-member container declarations retain enclosing data spans and callback overlays; unrelated records and overruns refused: pass
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,77,saved_host_log,text,Union code stores use the unique overlapping native callback field; data spans check every applicable parent; ambiguous/incompatible/non-dominating/unembedded views refused: pass
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,78,saved_host_log,text,Containing native source views combine only at exact embedded offsets; constant/bounded spans preserve callbacks and refuse unrelated views/overruns: pass
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,79,saved_host_log,text,"Complete native bitfield storage retains per-CPU data/callback spans; overlapping bits/code, narrow integers and pointer/byte-array replacements refused: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,80,saved_host_log,text,"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,81,saved_host_log,text,Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,82,saved_host_log,text,Definition source contract without native FUNC recovered; reduced specialization retains source contract; changed IR ABI refused: pass
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,83,saved_host_log,text,"Array/nested data spans and memory intrinsics distinguished; crossing, union callback and unknown-source effects retained: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,84,saved_host_log,text,"Bounded variable GEP spans avoid callback slots; crossing, partial code, negative, overrun, unbounded and erased-root accesses refused: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,85,saved_host_log,text,"Complete callback slots copied through nested records and arrays; partial slots, union views, incompatible prototypes and erased sources refused: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,86,saved_host_log,text,"MC memory operands retain callback reads/writes, actual widths and source identities; native data/per-CPU spans excluded without changing assembly: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,87,saved_host_log,text,"Complete zeroed callback slots produce NULL; arrays/nested records resolved, partial/nonzero/unknown/erased/overrun clears leave no partial producer: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,88,saved_host_log,text,Named register reads/writes have no addressable callback effect; instructions and conservative LLVM attributes retained: pass
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,89,saved_host_log,text,"Complete native stack declarations recover scalar and unnamed record storage; callbacks retained, fragments/size drift/multiple/dynamic/conflicting/erased objects refused: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,90,saved_host_log,text,"Private address parameters retain every actual object/span; mixed, unknown, public, address-taken, recursive and crossing flows stay unresolved; callback fields retained: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,91,saved_host_log,text,Seeded native record strides preserve nominal types; changed and byte strides refused; erased callee/store slots retain code effects without guessed prototypes: pass
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,92,saved_host_log,text,Local callback/key merge backedges retain all finite inputs; undefined seeds and mutable memory remain unresolved: pass
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,93,saved_host_log,text,Indexed aggregate fields retain native BTF identity; layout-only producer guesses and changed physical storage refused: pass
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,94,saved_host_log,text,"Exact current CPU rebasing retains native fields and spans; unknown selectors, changed GS loads, non-CPU templates and code/crossing spans refused: pass"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,95,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/copy-callback-copy.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,96,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,97,saved_host_log,text,indirect_calls_lowered=2 unresolved_or_unsupported=0 encoded_fields=2 field_binding_entries=2 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,98,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/move-callback-copy.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,99,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,100,saved_host_log,text,indirect_calls_lowered=2 unresolved_or_unsupported=0 encoded_fields=2 field_binding_entries=2 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,101,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/observed-callback-copy.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,102,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,103,saved_host_log,text,indirect_calls_lowered=0 unresolved_or_unsupported=2 encoded_fields=0 field_binding_entries=2 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,104,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/partial-callback-copy.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,105,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,106,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/overrun-callback-copy.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,107,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,108,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/clear-callback.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,109,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,110,saved_host_log,text,indirect_calls_lowered=2 unresolved_or_unsupported=0 encoded_fields=2 field_binding_entries=2 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,111,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/clear-observed-callback.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,112,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,113,saved_host_log,text,indirect_calls_lowered=1 unresolved_or_unsupported=1 encoded_fields=0 field_binding_entries=2 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,114,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/clear-partial-callback.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,115,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,116,saved_host_log,text,indirect_calls_lowered=0 unresolved_or_unsupported=2 encoded_fields=0 field_binding_entries=2 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,117,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/clear-overrun-callback.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,118,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,119,saved_host_log,text,indirect_calls_lowered=0 unresolved_or_unsupported=2 encoded_fields=0 field_binding_entries=2 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,120,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/clear-bits-callback.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,121,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,122,saved_host_log,text,indirect_calls_lowered=0 unresolved_or_unsupported=2 encoded_fields=0 field_binding_entries=2 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,123,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/clear-source_add.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,124,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,125,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/clear-source_xor.ll' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,126,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,127,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/masked_store.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,128,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,129,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/cross_field_store.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,130,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,131,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/cross_field_read.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,132,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,133,saved_host_log,text,indirect_calls_lowered=7 unresolved_or_unsupported=3 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,134,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/data-spans.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,135,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,136,saved_host_log,text,indirect_calls_lowered=10 unresolved_or_unsupported=0 encoded_fields=7 field_binding_entries=9 encoded_parameters=4 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,137,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/data-unknown-read.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,138,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,139,saved_host_log,text,indirect_calls_lowered=7 unresolved_or_unsupported=3 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,140,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/bounded-data.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,141,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,142,saved_host_log,text,indirect_calls_lowered=10 unresolved_or_unsupported=0 encoded_fields=7 field_binding_entries=9 encoded_parameters=4 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,143,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/bounded-code.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,144,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,145,saved_host_log,text,indirect_calls_lowered=4 unresolved_or_unsupported=6 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,146,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/bounded-overrun.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,147,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,148,saved_host_log,text,indirect_calls_lowered=4 unresolved_or_unsupported=6 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,149,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/assembly-data.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,150,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,151,saved_host_log,text,indirect_calls_lowered=10 unresolved_or_unsupported=0 encoded_fields=7 field_binding_entries=9 encoded_parameters=4 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,152,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/assembly-code.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,153,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,154,saved_host_log,text,indirect_calls_lowered=4 unresolved_or_unsupported=6 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,155,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/assembly-overrun.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,156,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,157,saved_host_log,text,indirect_calls_lowered=4 unresolved_or_unsupported=6 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,158,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/assembly-changed.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,159,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,160,saved_host_log,text,indirect_calls_lowered=4 unresolved_or_unsupported=6 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,161,saved_host_log,text,indirect_calls_lowered=4 unresolved_or_unsupported=6 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,162,saved_host_log,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/sc-optimized-local-storage-20261009/indirect_calls-suite/partial_store.bc' is '' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,163,saved_host_log,text,
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,164,saved_host_log,text,indirect_calls_lowered=4 unresolved_or_unsupported=6 encoded_fields=0 field_binding_entries=9 encoded_parameters=3 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,165,saved_host_log,text,indirect_calls_lowered=10 unresolved_or_unsupported=0 encoded_fields=7 field_binding_entries=9 encoded_parameters=4 encoded_tables=3 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,166,saved_host_log,text,indirect_calls_lowered=0 unresolved_or_unsupported=4 encoded_fields=0 field_binding_entries=1 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,167,saved_host_log,text,indirect_calls_lowered=0 unresolved_or_unsupported=1 encoded_fields=0 field_binding_entries=1 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,168,saved_host_log,text,indirect_calls_lowered=0 unresolved_or_unsupported=1 encoded_fields=0 field_binding_entries=1 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,169,saved_host_log,text,indirect_calls_lowered=1 unresolved_or_unsupported=1 encoded_fields=0 field_binding_entries=1 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,170,saved_host_log,text,indirect_calls_lowered=0 unresolved_or_unsupported=1 encoded_fields=0 field_binding_entries=1 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,171,saved_host_log,text,indirect_calls_lowered=0 unresolved_or_unsupported=2 encoded_fields=0 field_binding_entries=1 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,172,saved_host_log,text,indirect_calls_lowered=1 unresolved_or_unsupported=0 encoded_fields=0 field_binding_entries=0 encoded_parameters=2 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,173,saved_host_log,text,indirect_calls_lowered=2 unresolved_or_unsupported=5 encoded_fields=0 field_binding_entries=1 encoded_parameters=3 encoded_tables=0 callback_specializations=13 specialized_calls=17
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,174,saved_host_log,text,indirect_calls_lowered=1 unresolved_or_unsupported=5 encoded_fields=0 field_binding_entries=1 encoded_parameters=0 encoded_tables=0 callback_specializations=7 specialized_calls=9
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,175,saved_host_log,text,indirect_calls_lowered=0 unresolved_or_unsupported=1 encoded_fields=0 field_binding_entries=2 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,176,saved_host_log,text,indirect_calls_lowered=1 unresolved_or_unsupported=0 encoded_fields=1 field_binding_entries=2 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,177,saved_host_log,text,indirect_calls_lowered=2 unresolved_or_unsupported=0 encoded_fields=2 field_binding_entries=2 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,178,saved_host_log,text,indirect_calls_lowered=0 unresolved_or_unsupported=1 encoded_fields=0 field_binding_entries=2 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,179,saved_host_log,text,indirect_calls_lowered=0 unresolved_or_unsupported=1 encoded_fields=0 field_binding_entries=2 encoded_parameters=0 encoded_tables=0 callback_specializations=0 specialized_calls=0
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,180,saved_host_log,text,Redirected private registration inputs retained; public inputs stay open; reduced actual positions preserved: pass
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,181,saved_host_log,text,"{""code_address_observations"":1,""code_pointer_stores"":2,""null_pointer_stores"":1,""source_loaded_callback"":1}"
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,182,saved_host_log,text,Read-only discovery; nominal fields; two/single target sets; null; open parameter and erased-store refusals: pass
+sc-optimized-local-storage-20261009/indirect_calls-suite.log,183,saved_host_log,text,Direct dispatch/singleton; both target closures; singleton preserves address observation; open writes refused: pass
+sc-optimized-local-storage-20261009/input-provenance.json,0,saved_json,"$[""canonical""][""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc""][""sha256""]","""d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea"""
+sc-optimized-local-storage-20261009/input-provenance.json,0,saved_json,"$[""canonical""][""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc""][""bytes""]",140173176
+sc-optimized-local-storage-20261009/input-provenance.json,0,saved_json,"$[""canonical""][""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf""][""sha256""]","""2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798"""
+sc-optimized-local-storage-20261009/input-provenance.json,0,saved_json,"$[""canonical""][""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf""][""bytes""]",2573062
+sc-optimized-local-storage-20261009/input-provenance.json,0,saved_json,"$[""canonical""][""/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv""][""sha256""]","""20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321"""
+sc-optimized-local-storage-20261009/input-provenance.json,0,saved_json,"$[""canonical""][""/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv""][""bytes""]",9254
+sc-optimized-local-storage-20261009/input-provenance.json,0,saved_json,"$[""assembly_image""][""reference""]","""results/p-asm-files-20261007.tar.gz:p-asm-files-20261007/image.elf"""
+sc-optimized-local-storage-20261009/input-provenance.json,0,saved_json,"$[""assembly_image""][""sha256""]","""6fd788c7198253fb35302a571326f4990274b97eafbde2c6642ad769b7c7a0c4"""
+sc-optimized-local-storage-20261009/input-provenance.json,0,saved_json,"$[""assembly_image""][""used_in_memory_only""]",true
+sc-optimized-local-storage-20261009/input-provenance.json,0,saved_json,"$[""assembly_image""][""same_before_after""]",true
+sc-optimized-local-storage-20261009/input-provenance.json,0,saved_json,"$[""canonical_native_image""][""reference""]","""/workspaces/canonical/20261006-2d3e88d9f/vmlinux"""
+sc-optimized-local-storage-20261009/input-provenance.json,0,saved_json,"$[""canonical_native_image""][""sha256""]","""ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b"""
+sc-optimized-local-storage-20261009/input-provenance.json,0,saved_json,"$[""images_equal""]",false
+sc-optimized-local-storage-20261009/input-provenance.json,0,saved_json,"$[""limitation""]","""Assembly-file lifting uses the identical pre-existing P ELF before and after; its identity differs from canonical native vmlinux. No native/BPF execution or admission attributed to this measurement."""
+sc-optimized-local-storage-20261009/input-provenance.json,0,saved_json,"$[""canonical_copied""]",false
+sc-optimized-local-storage-20261009/inspect-locals.cpp,1,saved_source,text,"#include ""guarded-compiler/static_calls/pass.cpp"""
+sc-optimized-local-storage-20261009/inspect-locals.cpp,2,saved_source,text,"#include ""llvm/IRReader/IRReader.h"""
+sc-optimized-local-storage-20261009/inspect-locals.cpp,3,saved_source,text,"#include ""llvm/Support/SourceMgr.h"""
+sc-optimized-local-storage-20261009/inspect-locals.cpp,4,saved_source,text,"int main(int argc,char **argv) {"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,5,saved_source,text,  if(argc!=4)return 2;
+sc-optimized-local-storage-20261009/inspect-locals.cpp,6,saved_source,text,  LLVMContext context;SMDiagnostic diagnostic;
+sc-optimized-local-storage-20261009/inspect-locals.cpp,7,saved_source,text,"  auto module=parseIRFile(argv[1],diagnostic,context);"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,8,saved_source,text,"  if(!module){diagnostic.print(argv[0],errs());return 2;}"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,9,saved_source,text,  auto input=MemoryBuffer::getFile(argv[3]);if(!input)return 2;
+sc-optimized-local-storage-20261009/inspect-locals.cpp,10,saved_source,text,  auto parsed=json::parse((*input)->getBuffer());if(!parsed){consumeError(parsed.takeError());return 2;}
+sc-optimized-local-storage-20261009/inspect-locals.cpp,11,saved_source,text,"  errs()<<""parsed canonical IR\n"";"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,12,saved_source,text,"  Analysis a(*module,argv[2],false);errs()<<""indexed source storage\n"";"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,13,saved_source,text,"  ImageTypes types(argv[2],module->getDataLayout());"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,14,saved_source,text,  std::set<std::string> selected;
+sc-optimized-local-storage-20261009/inspect-locals.cpp,15,saved_source,text,"  for(auto &row:*parsed->getAsArray())selected.insert(row.getAsObject()->getString(""function"")->str());"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,16,saved_source,text,  json::Array rows;
+sc-optimized-local-storage-20261009/inspect-locals.cpp,17,saved_source,text,  for(auto &name:selected)if(auto *f=module->getFunction(name))for(auto &i:instructions(f)) {
+sc-optimized-local-storage-20261009/inspect-locals.cpp,18,saved_source,text,    auto *decl=dyn_cast<DbgVariableIntrinsic>(&i);if(!decl || decl->getNumVariableLocationOps()!=1)continue;
+sc-optimized-local-storage-20261009/inspect-locals.cpp,19,saved_source,text,    auto *location=decl->getVariableLocationOp(0);if(!location)continue;
+sc-optimized-local-storage-20261009/inspect-locals.cpp,20,saved_source,text,    auto *local=dyn_cast<AllocaInst>(location->stripPointerCasts());if(!local)continue;
+sc-optimized-local-storage-20261009/inspect-locals.cpp,21,saved_source,text,    auto *source=dyn_cast<DICompositeType>(decl->getVariable()->getType());if(!source)continue;
+sc-optimized-local-storage-20261009/inspect-locals.cpp,22,saved_source,text,    json::Array candidates;
+sc-optimized-local-storage-20261009/inspect-locals.cpp,23,saved_source,text,    unsigned kind=source->getTag()==dwarf::DW_TAG_structure_type ? BTF_KIND_STRUCT : BTF_KIND_UNION;
+sc-optimized-local-storage-20261009/inspect-locals.cpp,24,saved_source,text,"    if(source->getTag()==dwarf::DW_TAG_structure_type || source->getTag()==dwarf::DW_TAG_union_type)for(unsigned id:types.image.find(kind,source->getName())) {"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,25,saved_source,text,"      auto *native=types.image.type(id);std::set<std::pair<unsigned,DIType *>> seen;"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,26,saved_source,text,      json::Array fields;
+sc-optimized-local-storage-20261009/inspect-locals.cpp,27,saved_source,text,      unsigned index=0;
+sc-optimized-local-storage-20261009/inspect-locals.cpp,28,saved_source,text,      for(auto *element:source->getElements())if(auto *member=dyn_cast<DIDerivedType>(element);member && member->getTag()==dwarf::DW_TAG_member && index<btf_vlen(native)) {
+sc-optimized-local-storage-20261009/inspect-locals.cpp,29,saved_source,text,"        auto nf=btf_members(native)[index];std::set<std::pair<unsigned,DIType *>> fieldSeen;"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,30,saved_source,text,"        fields.push_back(json::Object{{""index"",index},{""name"",member->getName()},"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,31,saved_source,text,"          {""source_bits"",member->getSizeInBits()},{""native_bytes"",btf__resolve_size(types.image.data,nf.type)},"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,32,saved_source,text,"          {""source_offset_bits"",member->getOffsetInBits()},{""native_offset_bits"",btf_member_bit_offset(native,index)},"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,33,saved_source,text,"          {""type_matches"",types.describes(nf.type,member->getBaseType(),fieldSeen,true,true)}});++index;"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,34,saved_source,text,      }
+sc-optimized-local-storage-20261009/inspect-locals.cpp,35,saved_source,text,"      candidates.push_back(json::Object{{""record"",id},{""source_matches"",types.describes(id,source,seen,true,true)},"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,36,saved_source,text,"        {""physical_matches"",matchesStorage(types,local->getAllocatedType(),id)},{""fields"",std::move(fields)}});"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,37,saved_source,text,    }
+sc-optimized-local-storage-20261009/inspect-locals.cpp,38,saved_source,text,    json::Array native;for(auto record:a.localEffectStorage[local])native.push_back(record);
+sc-optimized-local-storage-20261009/inspect-locals.cpp,39,saved_source,text,    std::string expression;raw_string_ostream stream(expression);decl->print(stream);
+sc-optimized-local-storage-20261009/inspect-locals.cpp,40,saved_source,text,"    rows.push_back(json::Object{{""function"",f->getName()},{""local"",a.operand(local)},{""source_name"",source->getName()},"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,41,saved_source,text,"      {""primary"",a.objectType(local)},{""native_alternatives"",std::move(native)},{""expression"",expression},{""candidates"",std::move(candidates)}});"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,42,saved_source,text,  }
+sc-optimized-local-storage-20261009/inspect-locals.cpp,43,saved_source,text,"  outs()<<formatv(""{0:2}\n"",json::Value(std::move(rows)));return 0;"
+sc-optimized-local-storage-20261009/inspect-locals.cpp,44,saved_source,text,}
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[0][""candidates""]",[]
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[0][""expression""]","""  call void @llvm.dbg.value(metadata ptr %15, metadata !3034158, metadata !DIExpression(DW_OP_deref)), !dbg !3034164"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[0][""function""]","""__change_page_attr_set_clr"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[0][""local""]","""__change_page_attr_set_clr:instruction:13"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[0][""native_alternatives""]",[]
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[0][""primary""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[0][""source_name""]","""pg_level"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][0][""index""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][0][""name""]","""vaddr"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][0][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][0][""native_offset_bits""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][0][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][0][""source_offset_bits""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][0][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][1][""index""]",1
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][1][""name""]","""pgd"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][1][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][1][""native_offset_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][1][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][1][""source_offset_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][1][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][2][""index""]",2
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][2][""name""]","""mask_set"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][2][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][2][""native_offset_bits""]",128
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][2][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][2][""source_offset_bits""]",128
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][2][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][3][""index""]",3
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][3][""name""]","""mask_clr"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][3][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][3][""native_offset_bits""]",192
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][3][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][3][""source_offset_bits""]",192
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][3][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][4][""index""]",4
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][4][""name""]","""numpages"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][4][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][4][""native_offset_bits""]",256
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][4][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][4][""source_offset_bits""]",256
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][4][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][5][""index""]",5
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][5][""name""]","""curpage"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][5][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][5][""native_offset_bits""]",320
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][5][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][5][""source_offset_bits""]",320
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][5][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][6][""index""]",6
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][6][""name""]","""pfn"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][6][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][6][""native_offset_bits""]",384
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][6][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][6][""source_offset_bits""]",384
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][6][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][7][""index""]",7
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][7][""name""]","""flags"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][7][""native_bytes""]",4
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][7][""native_offset_bits""]",448
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][7][""source_bits""]",32
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][7][""source_offset_bits""]",448
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][7][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][8][""index""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][8][""name""]","""force_split"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][8][""native_bytes""]",4
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][8][""native_offset_bits""]",480
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][8][""source_bits""]",1
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][8][""source_offset_bits""]",480
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][8][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][9][""index""]",9
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][9][""name""]","""force_static_prot"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][9][""native_bytes""]",4
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][9][""native_offset_bits""]",481
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][9][""source_bits""]",1
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][9][""source_offset_bits""]",481
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][9][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][10][""index""]",10
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][10][""name""]","""force_flush_all"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][10][""native_bytes""]",4
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][10][""native_offset_bits""]",482
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][10][""source_bits""]",1
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][10][""source_offset_bits""]",482
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][10][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][11][""index""]",11
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][11][""name""]","""pages"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][11][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][11][""native_offset_bits""]",512
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][11][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][11][""source_offset_bits""]",512
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""fields""][11][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""physical_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""record""]",36482
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""candidates""][0][""source_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""expression""]","""  call void @llvm.dbg.declare(metadata ptr %3, metadata !3034891, metadata !DIExpression()), !dbg !3034902"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""function""]","""__change_page_attr_set_clr"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""local""]","""__change_page_attr_set_clr:instruction:1"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""native_alternatives""][0]",36482
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""primary""]",36482
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[1][""source_name""]","""cpa_data"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""fields""][0][""index""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""fields""][0][""name""]","""next"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""fields""][0][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""fields""][0][""native_offset_bits""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""fields""][0][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""fields""][0][""source_offset_bits""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""fields""][0][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""fields""][1][""index""]",1
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""fields""][1][""name""]","""prev"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""fields""][1][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""fields""][1][""native_offset_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""fields""][1][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""fields""][1][""source_offset_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""fields""][1][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""physical_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""record""]",45461
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""candidates""][0][""source_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""expression""]","""  call void @llvm.dbg.declare(metadata ptr %3, metadata !3865870, metadata !DIExpression()), !dbg !3865890"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""function""]","""decay_va_pool_node"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""local""]","""decay_va_pool_node:instruction:1"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""native_alternatives""][0]",45461
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""primary""]",45461
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[2][""source_name""]","""list_head"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""candidates""][0][""fields""][0][""index""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""candidates""][0][""fields""][0][""name""]","""rb_node"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""candidates""][0][""fields""][0][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""candidates""][0][""fields""][0][""native_offset_bits""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""candidates""][0][""fields""][0][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""candidates""][0][""fields""][0][""source_offset_bits""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""candidates""][0][""fields""][0][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""candidates""][0][""physical_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""candidates""][0][""record""]",50724
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""candidates""][0][""source_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""expression""]","""  call void @llvm.dbg.declare(metadata ptr %4, metadata !3865871, metadata !DIExpression()), !dbg !3865892"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""function""]","""decay_va_pool_node"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""local""]","""decay_va_pool_node:instruction:2"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""native_alternatives""][0]",50724
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""primary""]",50724
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[3][""source_name""]","""rb_root"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""fields""][0][""index""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""fields""][0][""name""]","""next"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""fields""][0][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""fields""][0][""native_offset_bits""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""fields""][0][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""fields""][0][""source_offset_bits""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""fields""][0][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""fields""][1][""index""]",1
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""fields""][1][""name""]","""prev"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""fields""][1][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""fields""][1][""native_offset_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""fields""][1][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""fields""][1][""source_offset_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""fields""][1][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""physical_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""record""]",45461
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""candidates""][0][""source_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""expression""]","""  call void @llvm.dbg.declare(metadata ptr %5, metadata !3865877, metadata !DIExpression()), !dbg !3865894"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""function""]","""decay_va_pool_node"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""local""]","""decay_va_pool_node:instruction:3"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""native_alternatives""][0]",45461
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""primary""]",45461
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[4][""source_name""]","""list_head"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][0][""index""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][0][""name""]","""xa"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][0][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][0][""native_offset_bits""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][0][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][0][""source_offset_bits""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][0][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][1][""index""]",1
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][1][""name""]","""xa_index"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][1][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][1][""native_offset_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][1][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][1][""source_offset_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][1][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][2][""index""]",2
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][2][""name""]","""xa_shift"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][2][""native_bytes""]",1
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][2][""native_offset_bits""]",128
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][2][""source_bits""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][2][""source_offset_bits""]",128
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][2][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][3][""index""]",3
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][3][""name""]","""xa_sibs"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][3][""native_bytes""]",1
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][3][""native_offset_bits""]",136
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][3][""source_bits""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][3][""source_offset_bits""]",136
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][3][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][4][""index""]",4
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][4][""name""]","""xa_offset"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][4][""native_bytes""]",1
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][4][""native_offset_bits""]",144
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][4][""source_bits""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][4][""source_offset_bits""]",144
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][4][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][5][""index""]",5
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][5][""name""]","""xa_pad"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][5][""native_bytes""]",1
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][5][""native_offset_bits""]",152
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][5][""source_bits""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][5][""source_offset_bits""]",152
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][5][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][6][""index""]",6
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][6][""name""]","""xa_node"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][6][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][6][""native_offset_bits""]",192
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][6][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][6][""source_offset_bits""]",192
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][6][""type_matches""]",false
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][7][""index""]",7
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][7][""name""]","""xa_alloc"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][7][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][7][""native_offset_bits""]",256
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][7][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][7][""source_offset_bits""]",256
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][7][""type_matches""]",false
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][8][""index""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][8][""name""]","""xa_update"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][8][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][8][""native_offset_bits""]",320
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][8][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][8][""source_offset_bits""]",320
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][8][""type_matches""]",false
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][9][""index""]",9
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][9][""name""]","""xa_lru"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][9][""native_bytes""]",8
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][9][""native_offset_bits""]",384
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][9][""source_bits""]",64
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][9][""source_offset_bits""]",384
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""fields""][9][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""physical_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""record""]",59180
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""candidates""][0][""source_matches""]",false
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""expression""]","""  call void @llvm.dbg.declare(metadata ptr %3, metadata !3705802, metadata !DIExpression()), !dbg !3705813"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""function""]","""delete_from_page_cache_batch"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""local""]","""delete_from_page_cache_batch:instruction:1"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""native_alternatives""]",[]
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""primary""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[5][""source_name""]","""xa_state"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[6][""candidates""]",[]
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[6][""expression""]","""  call void @llvm.dbg.declare(metadata ptr %3, metadata !4616544, metadata !DIExpression()), !dbg !4616555"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[6][""function""]","""ip6_compressed_string"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[6][""local""]","""ip6_compressed_string:instruction:1"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[6][""native_alternatives""]",[]
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[6][""primary""]",11941
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[6][""source_name""]",""""""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""candidates""][0][""fields""][0][""index""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""candidates""][0][""fields""][0][""name""]","""in6_u"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""candidates""][0][""fields""][0][""native_bytes""]",16
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""candidates""][0][""fields""][0][""native_offset_bits""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""candidates""][0][""fields""][0][""source_bits""]",128
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""candidates""][0][""fields""][0][""source_offset_bits""]",0
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""candidates""][0][""fields""][0][""type_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""candidates""][0][""physical_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""candidates""][0][""record""]",43009
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""candidates""][0][""source_matches""]",true
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""expression""]","""  call void @llvm.dbg.declare(metadata ptr %4, metadata !4616552, metadata !DIExpression()), !dbg !4616557"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""function""]","""ip6_compressed_string"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""local""]","""ip6_compressed_string:instruction:2"""
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""native_alternatives""][0]",43009
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""primary""]",43009
+sc-optimized-local-storage-20261009/inspected-locals.json,0,saved_json,"$[7][""source_name""]","""in6_addr"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][0]","""clang++-18"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][1]","""-O2"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][2]","""-shared"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][3]","""-fPIC"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][4]","""-I"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][5]","""kernel/tools/lib"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][6]","""tools/componentizer/static_calls/pass.cpp"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][7]","""-o"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][8]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/merged.so"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][9]","""-I/usr/lib/llvm-18/include"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][10]","""-std=c++17"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][11]","""-fno-exceptions"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][12]","""-funwind-tables"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][13]","""-D_GNU_SOURCE"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][14]","""-D__STDC_CONSTANT_MACROS"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][15]","""-D__STDC_FORMAT_MACROS"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][16]","""-D__STDC_LIMIT_MACROS"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][17]","""-L/usr/lib/llvm-18/lib"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][18]","""-lLLVM-18"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][19]","""-l:libbpf.so.1"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][20]","""-lelf"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""argv""][21]","""-lz"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""exit""]",0
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""own_source_hashes""][""pass.cpp""]","""3a3a8714b9c20fc7eb6450db71e1ee5cbbbd037d0994fab674c27bae88092607"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""own_source_hashes""][""indirect_calls.h""]","""9c807fdf5b106947ec7abb499d5a611eaa8e8f4b94e602300120332ecf372cf7"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""own_source_hashes""][""test_object_types.cpp""]","""2ec856148fc53756a57f195281b2ac3784205914661b4e47a9263e00f6097d7a"""
+sc-optimized-local-storage-20261009/merged-build.json,0,saved_json,"$[""own_inputs_unchanged""]",true
+sc-optimized-local-storage-20261009/merged-build.log,0,saved_empty_output,bytes,0
+sc-optimized-local-storage-20261009/regression-review.json,0,saved_json,"$[""completed""]","""wk-20261009T121314Z"""
+sc-optimized-local-storage-20261009/regression-review.json,0,saved_json,"$[""completed_admission_losses""]",31
+sc-optimized-local-storage-20261009/regression-review.json,0,saved_json,"$[""completed_loss_owners""][0]","""U"""
+sc-optimized-local-storage-20261009/regression-review.json,0,saved_json,"$[""completed_loss_owners""][1]","""V"""
+sc-optimized-local-storage-20261009/regression-review.json,0,saved_json,"$[""completed_sc_owned_losses""]",0
+sc-optimized-local-storage-20261009/regression-review.json,0,saved_json,"$[""latest_compiler_run""]","""wk-20261009T151459Z"""
+sc-optimized-local-storage-20261009/regression-review.json,0,saved_json,"$[""compiler_losses_previously_admitted""]",0
+sc-optimized-local-storage-20261009/regression-review.json,0,saved_json,"$[""latest_compiler_losses""]",32
+sc-optimized-local-storage-20261009/regression-review.json,0,saved_json,"$[""latest_loss_causes""][""assembly: typed CPU/context storage binding required""]",32
+sc-optimized-local-storage-20261009/regression-review.json,0,saved_json,"$[""stock_admission_pending""]",true
+sc-optimized-local-storage-20261009/regression-review.json,0,saved_json,"$[""source""]","""experiments/wk-whole-kernel/STATUS.md and results/wk-20261009T151459Z/compiler-function-delta.json.gz"""
+sc-optimized-local-storage-20261009/static_calls-suite-run.json,0,saved_json,"$[""argv""][0]","""/usr/bin/python3"""
+sc-optimized-local-storage-20261009/static_calls-suite-run.json,0,saved_json,"$[""argv""][1]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded-compiler/static_calls/test.py"""
+sc-optimized-local-storage-20261009/static_calls-suite-run.json,0,saved_json,"$[""argv""][2]","""--plugin"""
+sc-optimized-local-storage-20261009/static_calls-suite-run.json,0,saved_json,"$[""argv""][3]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded.so"""
+sc-optimized-local-storage-20261009/static_calls-suite-run.json,0,saved_json,"$[""argv""][4]","""--out"""
+sc-optimized-local-storage-20261009/static_calls-suite-run.json,0,saved_json,"$[""argv""][5]","""/workspaces/repository/results/sc-optimized-local-storage-20261009/static_calls-suite"""
+sc-optimized-local-storage-20261009/static_calls-suite-run.json,0,saved_json,"$[""exit""]",0
+sc-optimized-local-storage-20261009/static_calls-suite-run.json,0,saved_json,"$[""elapsed_seconds""]",2.781488763168454
+sc-optimized-local-storage-20261009/static_calls-suite.log,1,saved_host_log,text,static_calls_lowered=2 blocked_prototypes=0 binding_entries=2
+sc-optimized-local-storage-20261009/static_calls-suite.log,2,saved_host_log,text,static_binding_selections=1
+sc-optimized-local-storage-20261009/static_calls-suite.log,3,saved_host_log,text,static_calls_lowered=2 blocked_prototypes=0 binding_entries=2
+sc-optimized-local-storage-20261009/static_calls-suite.log,4,saved_host_log,text,static_calls_lowered=0 blocked_prototypes=0 binding_entries=2
+sc-optimized-local-storage-20261009/static_calls-suite.log,5,saved_host_log,text,static_calls_lowered=0 blocked_prototypes=0 binding_entries=2
+sc-optimized-local-storage-20261009/static_calls-suite.log,6,saved_host_log,text,static_calls_lowered=0 blocked_prototypes=0 binding_entries=2
+sc-optimized-local-storage-20261009/static_calls-suite.log,7,saved_host_log,text,static_calls_lowered=0 blocked_prototypes=0 binding_entries=2
+sc-optimized-local-storage-20261009/static_calls-suite.log,8,saved_host_log,text,static_calls_lowered=2 blocked_prototypes=0 binding_entries=2
+sc-optimized-local-storage-20261009/static_calls-suite.log,9,saved_host_log,text,static_calls_lowered=2 blocked_prototypes=0 binding_entries=2
+sc-optimized-local-storage-20261009/static_calls-suite.log,10,saved_host_log,text,"Typed lowering, permitted target selection, unpermitted/open refusals: pass"
+sc-optimized-local-storage-20261009/static_calls-suite.log,11,saved_host_log,text,"Read-only discovery, both select targets, prototype, callers, updates, open parameter: pass"
+sc-optimized-local-storage-20261009/static_calls-suite.log,12,saved_host_log,text,Field initializers/stores/arguments retained; distinct fields/objects separated; mutable selection refused: pass
+sc-optimized-local-storage-20261009/static_calls-suite.log,13,saved_host_log,text,"Actual argument/return effects preserve paired keys, probes and targets through private wrappers: pass"
+sc-optimized-local-storage-20261009/static_calls-suite.log,14,saved_host_log,text,Mixed/externally writable key destinations stay open; private nonescaping key slots include every stored key: pass
+sc-optimized-local-storage-20261009/static_calls-suite.log,15,saved_host_log,text,Constant descriptor projections preserve paired tracepoints/probes; mutable descriptors stay open: pass
+sc-optimized-local-storage-20261009/static_calls-suite.log,16,saved_host_log,text,Mutable callback initializers/stores remain paired to actual objects; binding stays open: pass
+sc-optimized-local-storage-20261009/static_calls-suite.log,17,saved_host_log,text,Static update uses copied source field effects; unknown writers remain open: pass
+sc-optimized-local-storage-20261009/static_calls-suite.log,18,saved_host_log,text,Nested record/union initializer leaves and nested source stores retained: pass
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""unattributed_before""]",22238
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""unattributed_after""]",19406
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""resolved""]",2948
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""newly_retained""]",116
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""resolved_writers""]",1463
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_sites""]",264
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_writers""]",137
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_newly_retained_sites""]",3
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""scoped_before""]",641
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""scoped_after""]",642
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""closed_field_sets""]",0
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""field_sets""]",1608
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""unresolved_calls""]",3514
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__change_page_attr_set_clr""]",11
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__console_rewind_all""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__filemap_fdatawait_range""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__find_next_entry""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__folio_put""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__get_user_pages""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__hrtimer_get_next_event""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__mod_timer""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__nbcon_atomic_flush_pending""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__rb_reserve_next""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__show_trace_log_lvl""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__sprint_symbol""]",5
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__timer_delete""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__try_to_del_timer_sync""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__wb_calc_thresh""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""__zap_vma_range""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""_prb_read_valid""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""_vm_unmap_aliases""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""add_timer_on""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""address_val""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""bitmap_list_string""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""bitmap_string""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""calc_timer_values""]",3
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""calc_wheel_index""]",10
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""check_pointer""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""console_flush_on_panic""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""console_unlock""]",3
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""dentry_name""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""desc_read_finalized_seq""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""desc_update_last_finalized""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""do_send_sig_info""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""dump_mapping""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""escaped_string""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""file_dentry_name""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""filemap_add_folio""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""flags_string""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""folios_put_refs""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""fourcc_string""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""free_uid""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""ftrace_dump""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""fwnode_string""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""get_data""]",3
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""get_perf_callchain""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""gup_fast_fallback""]",5
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""gup_fast_pud_leaf""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""gup_vma_lookup""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""hex_string""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""hrtimer_bases_first""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""hrtimer_start_range_ns""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""hrtimer_try_to_cancel""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""internal_add_timer""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""ip_addr_string""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""isolate_lru_folios""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""kmalloc_fix_flags""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""kthread_probe_data""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""ktime_get_real_ts64""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""ktime_get_real_ts64_mg""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""lock_hrtimer_base""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""lock_timer_base""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""mac_address_string""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""mas_prev""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""mas_prev_setup""]",3
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""mod_delayed_work_on""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""nbcon_emit_one""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""netdev_bits""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""out_of_memory""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""pcpu_chunk_refresh_hint""]",4
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""pcpu_next_md_free_region""]",6
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_callchain""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_callchain_deferred_output""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_event_update_userpage""]",3
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_bpf_trace_printk""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_bpf_xdp_link_attach_failed""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_cdev_update""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_console""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_dev_pm_qos_request""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_devres""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_dma_alloc_class""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_dma_alloc_sgt""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_dma_free_class""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_dma_free_sgt""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_dma_map""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_dma_map_sg""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_dma_map_sg_err""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_dma_sync_sg""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_dma_sync_single""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_dma_unmap""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_dma_unmap_sg""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_initcall_level""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_ipi_send_cpumask""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_irq_handler_entry""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_kmem_cache_alloc""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_kmem_cache_free""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_mark_victim""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_mm_setup_per_zone_lowmem_reserve""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_mm_setup_per_zone_wmarks""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_pci_hp_event""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_pcie_link_event""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_pcie_ltssm_state_transition""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_sched_kthread_stop""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_sched_migrate_task""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_sched_pi_setprio""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_sched_prepare_exec""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_sched_process_exec""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_sched_process_fork""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_sched_process_template""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_sched_process_wait""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_sched_stat_runtime""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_swiotlb_bounced""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_thermal_temperature""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_thermal_zone_trip""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_wakeup_source""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""perf_trace_workqueue_queue_work""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""pick_next_task_fair""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""pointer""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""prb_first_seq""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""prb_reserve_in_last""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""print_worker_info""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""printk_get_next_message""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""printk_sprint""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""range_string""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""rb_add_timestamp""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""resource_string""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""set_normalized_timespec64""]",3
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""shrink_folio_list""]",7
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""shrink_node""]",3
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""static_protections""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""string""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""time_and_date""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""trace_print_lat_context""]",2
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""truncate_inode_pages_range""]",3
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""try_to_wake_up""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""uuid_string""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""vprintk_store""]",4
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""warn_alloc""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""work_grab_pending""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""core_resolved_by_function""][""workingset_refault""]",1
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""binding_writer_expansions""][0][""field""]","""struct callback_head.func"""
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""binding_writer_expansions""][0][""added_writers""][0]","""sysctl_head_finish"""
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""lower_callback_clears_before""]",257
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""lower_callback_clears_after""]",257
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""acceptance""]","""WK full-run admission and native/BPF differential pending; APIC/clocksource remain open"""
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""changed_calls""]",54
+sc-optimized-local-storage-20261009/summary.json,0,saved_json,"$[""additional_scoped_sites""]",1
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""previous""]","""results/wk-20261009T121314Z"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""compiled""]",13890
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""net""]",91
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][0]","""__fget_files_rcu"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][1]","""__free_pages_core"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][2]","""__free_pages_ok"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][3]","""__free_pages_prepare"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][4]","""__get_file_rcu"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][5]","""__page_frag_alloc_align"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][6]","""__page_frag_cache_drain"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][7]","""__put_unused_fd"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][8]","""__pwq_activate_work"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][9]","""__radix_tree_delete"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][10]","""acpi_ec_start"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][11]","""acpi_extract_apple_properties"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][12]","""acpi_get_psd_map"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][13]","""acpi_processor_throttling_init"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][14]","""add_cpu_dev_symlink"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][15]","""alps_set_abs_params_semi_mt"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][16]","""alps_set_abs_params_st"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][17]","""amd_pmu_cpu_prepare"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][18]","""anon_pipe_buf_try_steal"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][19]","""assign_cpus_to_groups"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][20]","""asym_cpu_capacity_scan"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][21]","""atkbd_receive_byte"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][22]","""atkbd_set_device_attrs"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][23]","""atkbd_set_keycode_table"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][24]","""bitmap_remap"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][25]","""bpf_cpumask_clear_cpu"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][26]","""bpf_cpumask_set_cpu"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][27]","""bpf_cpumask_test_and_clear_cpu"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][28]","""bpf_cpumask_test_and_set_cpu"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][29]","""bpf_prog_add"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][30]","""clear_pfnblock_bit"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][31]","""close_pipe_on_cpu"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][32]","""cortron_detect"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][33]","""cpu_attach_domain"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][34]","""cpu_vm_stats_fold"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][35]","""cpudl_clear"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][36]","""cpudl_find"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][37]","""cpudl_set"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][38]","""cpupri_set"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][39]","""cypress_init"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][40]","""dequeue_pushable_dl_task"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][41]","""dequeue_pushable_task"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][42]","""detach_if_pending"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][43]","""detect_cache_attributes"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][44]","""dirty_sched_domain_sysctl"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][45]","""do_dup2"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][46]","""drain_zonestat"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][47]","""dup_fd"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][48]","""enqueue_pushable_dl_task"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][49]","""enqueue_pushable_task"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][50]","""enqueue_task_rt"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][51]","""enqueue_timer"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][52]","""exit_creds"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][53]","""file_free"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][54]","""filemap_add_folio"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][55]","""filemap_dirty_folio"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][56]","""flush_smp_call_function_queue"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][57]","""focaltech_init"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][58]","""folio_add_file_rmap_ptes"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][59]","""folio_add_lru_vma"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][60]","""folio_remove_rmap_ptes"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][61]","""free_cache_attributes"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][62]","""free_pages_prepare"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][63]","""free_pgd_range"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][64]","""generic_pipe_buf_try_steal"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][65]","""genius_detect"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][66]","""gup_put_folio"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][67]","""hid_map_usage_clear"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][68]","""ida_alloc_range"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][69]","""ida_free"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][70]","""im_explorer_detect"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][71]","""init_rt_rq"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][72]","""init_scattered_cpuid_features"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][73]","""init_unavailable_range"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][74]","""input_default_setkeycode"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][75]","""input_ff_create"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][76]","""input_mt_init_slots"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][77]","""input_set_abs_params"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][78]","""input_set_capability"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][79]","""intel_pmu_cpu_dead"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][80]","""intellimouse_detect"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][81]","""irq_matrix_free"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][82]","""irq_matrix_remove_managed"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][83]","""matrix_alloc_area"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][84]","""memmap_init_reserved_range"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][85]","""node_tag_clear"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][86]","""pcpu_alloc_area"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][87]","""perf_mmap_unaccount"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][88]","""pmd_install"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][89]","""pnpacpi_parse_ext_irq_option"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][90]","""populate_cache_leaves"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][91]","""prep_compound_page"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][92]","""prepare_kernel_cred"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][93]","""psmouse_apply_defaults"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][94]","""queue_delayed_work_on"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][95]","""queue_rcu_work"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][96]","""queue_work_on"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][97]","""queued_read_lock_slowpath"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][98]","""quirk_cmi8330_resources"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][99]","""readahead_expand"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][100]","""remap_pfn_range"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][101]","""remap_pfn_range_prepare"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][102]","""reusable_anon_vma"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][103]","""rq_offline_dl"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][104]","""rq_offline_rt"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][105]","""rq_online_dl"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][106]","""rq_online_rt"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][107]","""set_cpu_sibling_map"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][108]","""set_pfnblock_bit"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][109]","""simple_xattr_set_limited"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][110]","""synaptics_init_ps2"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][111]","""sys_info_parse_param"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][112]","""tasklet_kill"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][113]","""thinking_detect"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][114]","""trace_pid_list_set"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][115]","""trackpoint_detect"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][116]","""update_sched_domain_debugfs"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][117]","""vma_merge_new_range"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][118]","""vma_modify"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][119]","""vsscanf"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][120]","""wake_page_function"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][121]","""workingset_age_nonresident"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained""][122]","""zone_pcp_reset"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][0]","""__put_task_struct"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][1]","""__schedule_bug"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][2]","""alloc_frozen_pages_nolock_noprof"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][3]","""arch_syscall_is_vdso_sigreturn"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][4]","""bpf_get_attach_cookie_kprobe_multi"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][5]","""bpf_get_func_ip_kprobe_multi"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][6]","""check_flush_dependency"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][7]","""check_vma_flags"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][8]","""ct_kernel_exit"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][9]","""dma_pool_alloc"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][10]","""do_preadv"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][11]","""do_pwritev"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][12]","""do_sendfile"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][13]","""ebpfos_executor_root_slot_get"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][14]","""exit_pi_state_list"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][15]","""filemap_splice_read"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][16]","""filename_mkdirat"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][17]","""filename_mknodat"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][18]","""fixup_iopl_exception"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][19]","""mm_alloc"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][20]","""post_alloc_hook"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][21]","""prep_new_page"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][22]","""seq_read"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][23]","""set_current_groups"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][24]","""set_kthread_struct"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][25]","""show_trace_log_lvl"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][26]","""slab_alloc_node"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][27]","""trace_syscall_enter"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][28]","""x86_fsbase_write_task"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][29]","""x86_gsbase_write_task"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][30]","""x86_virt_spec_ctrl"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost""][31]","""xa_insert"""
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""gained_from_causes""][""codegen: x86 inline assembly reached BPF backend""]",123
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""lost_to_causes""][""assembly: typed CPU/context storage binding required""]",32
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""compiler_losses_previously_admitted""]",[]
+sc-optimized-local-storage-20261009/wk-compiler-delta.json,0,saved_json,"$[""compiler_losses_previously_closure_complete""]",[]

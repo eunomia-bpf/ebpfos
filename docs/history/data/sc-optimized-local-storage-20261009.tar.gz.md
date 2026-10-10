@@ -1,42 +1,23 @@
-# sc-optimized-local-storage-20261009.tar.gz
+# Optimized local-storage effect attribution
 
-Recorded 2026-10-10 from `results/sc-optimized-local-storage-20261009.tar.gz`. Run date 2026-10-09 (name); lane SC; stored allocation 20,041,728 bytes.
+Raw: `results/sc-optimized-local-storage-20261009.tar.gz`. [Saved comparison and controls](sc-optimized-local-storage-20261009.tar.gz.inspection.csv) preserves the commands, per-function attribution, diagnostic attempts, compiler-source rule and prior report. [Original CSV companions](INDEX.md) retain the earlier extracted tables. This is a review of saved evidence; no compiler, verifier or guest is launched.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc optimized local storage 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Complete optimized debug address declarations use the existing allocation/type storage proof | 0 credited | Previous host analysis fails the positive control; repaired static/indirect controls pass. Stock WK admission pending; native/BPF differential not executed |
 
-Recorded command/input/tool observations:
+## Current result and open problems
 
-- `sc-optimized-local-storage-20261009/static_calls-suite/__SCK__open-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-optimized-local-storage-20261009/static_calls-suite/lowered.bc -disable-output
-- `sc-optimized-local-storage-20261009/static_calls-suite/__SCK__sample-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-optimized-local-storage-20261009/static_calls-suite/lowered.bc -disable-output
-- `sc-optimized-local-storage-20261009/static_calls-suite/field-selection-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-optimized-local-storage-20261009/static_calls-suite/fields-lowered.bc -disable-output
+The comparison CSV records fewer unattributed writes and the per-function CORE changes. These are effect-description improvements, not admissions. It retains newly uncertain effects in `print_worker_info`, `bitmap_list_string` and `bitmap_string`. No field set closes; APIC and clock-source obligations remain open.
 
-Observed results (source statements, including failed attempts):
+The saved source recognizes whole-storage `dbg.declare`, assignment-tracking addresses and optimized `dbg.value` only when its complete expression dereferences the exact allocation address. It requires one constant allocation in the native address space and matching native storage/type views. Fragments, adjusted addresses, conflicting descriptions and ordinary pointer values do not establish whole pointee storage. The CSV preserves the original source lines and inspected local layouts.
 
-- `sc-optimized-local-storage-20261009/baseline-control/indirect_calls/README.md`: Unknown writes/values are rejected by completeness analysis before this
-- `sc-optimized-local-storage-20261009/checks.json`: previous_analysis_control_fails_on_observed_bug=true
-- `sc-optimized-local-storage-20261009/baseline-control/indirect_calls/README.md`: this summary does not lower an instruction or grant pointer authority.
-- `sc-optimized-local-storage-20261009/baseline-control/indirect_calls/README.md`: For a copy from a known global object, the source summary includes only that
-- `sc-optimized-local-storage-20261009/baseline-control/indirect_calls/README.md`: mappings are not guessed. An IR ABI verdict is only reported for an actual
-- `sc-optimized-local-storage-20261009.tar.gz:artifact-counts`: member_bytes=318566864
-- `sc-optimized-local-storage-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=5
-- `sc-optimized-local-storage-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=27
+Saved checks retain native field identities, targets/prototypes, uncertainty, nullable values, source producers, call identities/targets/closure flags, object residence and parameter contracts. Writer publication expands for `struct callback_head.func`; call effects also change. The comparison is not a claim that every output is identical. Dispatches and specializations remain unchanged.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The first attempt failed before opt execution because its plugin build was still running. A comparison script separately used `field` instead of the actual `name` key. Both failed attempts remain in the CSV alongside successful canonical verification and merged-product host build. The previous object-type control exits with failure; its optimized-storage outputs remain separate from the repaired passing control.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+Canonical IR/BTF were read in place. Assembly lifting references the identical pre-existing P ELF before/after, which differs from canonical native vmlinux; no execution or admission is attributed to that image comparison. Saved baseline/candidate identities and WK compiler gains/losses remain scoped to those historical inputs. The WK delta is a separate multi-rule compiler comparison, not isolated admission credit for this rule. Kernel boot, BusyBox, whole-image stock admission and native/BPF differential remain unestablished here.
 
-Inspection listed 631 regular files and read 148 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+## Retention
 
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-optimized-local-storage-20261009.tar.gz.001.csv](sc-optimized-local-storage-20261009.tar.gz.001.csv), [sc-optimized-local-storage-20261009.tar.gz.002.csv](sc-optimized-local-storage-20261009.tar.gz.002.csv), [sc-optimized-local-storage-20261009.tar.gz.003.csv](sc-optimized-local-storage-20261009.tar.gz.003.csv), [sc-optimized-local-storage-20261009.tar.gz.004.csv](sc-optimized-local-storage-20261009.tar.gz.004.csv), [sc-optimized-local-storage-20261009.tar.gz.005.csv](sc-optimized-local-storage-20261009.tar.gz.005.csv).
+Raw remains until this report and every companion CSV are pushed and actual file/member timestamps are older than a day. [INDEX](INDEX.md) records retirement. Historical raw paths identify the original evidence.

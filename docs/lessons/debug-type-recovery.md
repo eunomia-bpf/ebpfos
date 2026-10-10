@@ -51,3 +51,5 @@ retains the October 10 fixed-varargs fixture's missing declaration description,
 its host refusal and the corrected matching/different-width comparisons.
 
 [loaded pointer is scalar](loaded-pointer-is-scalar.md), [bpf call abi](bpf-call-abi.md), [btf storage extent](btf-storage-extent.md).
+
+The [optimized local-storage record](../history/data/sc-optimized-local-storage-20261009.tar.gz.md) preserves a related source-description omission: the previous analysis failed its optimized-storage positive control, while the repaired host controls passed. Its [comparison/source CSV](../history/data/sc-optimized-local-storage-20261009.tar.gz.inspection.csv) records whole-address assignment tracking and `dbg.value` with an exact dereference expression. Ordinary pointer values, fragments and adjusted addresses do not declare a complete pointee allocation; native layout, allocation extent and conflicting views remain checked. The saved CORE effect descriptions improve without admission credit, and APIC/clock-source effects remain open. These host diagnostics do not establish stock admission or native/BPF execution.
