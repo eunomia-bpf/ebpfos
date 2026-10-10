@@ -1,5 +1,7 @@
 # October 6–10 problems and lessons
 
+The [binding identities and measured replay follow-up](2026-10-10-lessons-bindings-and-replay-followup.md) continues through source `9606dcfe6`: one separate function-value trap, eight completed lessons, two related updates and one duplicate consolidation. Nine manual index additions include five later publications read only for indexing. Its adjacent CSV and retained compressed checks preserve source/publication boundaries and the completed prior-plugin comparison's gain, loss and timing limits.
+
 The [scalar bounds and continuing ownership follow-up](2026-10-10-lessons-scalar-and-ownership-followup.md) continues through source `f4a0b12b`: one separated preparation trap, four completed lessons and two related updates. Six manual index additions include three later publications read only for indexing. Its adjacent CSV and retained compressed checks separate private-call admission, native ownership/atomicity observations and a corrected replay start without a new KVM result.
 
 The [completion, atomic-effects and generated-input follow-up](2026-10-10-lessons-completion-and-inputs-followup.md) continues through source `dbb92c34`: one separated dependency trap, five completed lessons and three related updates. Six manual index additions include two later publications read only for indexing. Its adjacent CSV and retained compressed checks distinguish fixed source, publication membership and execution limits; the interrupted replay supplies no new KVM result.

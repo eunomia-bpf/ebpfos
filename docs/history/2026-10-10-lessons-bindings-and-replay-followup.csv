@@ -20,13 +20,13 @@ check,removed_publication_lesson_files,0
 check,indexed_live,1251
 check,indexed_source,1246
 check,later_index_targets_excluded_from_link_scope,1
-check,document_links_anchors,15205
+check,document_links_anchors,15221
 check,commit_references,1774
 check,historical_git_paths,1180
 check,historical_structure_paths,4
 check,historical_document_targets_unavailable_live,1
 check,historical_raw_paths_missing_not_asserted,2
-check,foreign_dirty_documents_checked_at_publication,4
+check,foreign_dirty_documents_checked_at_publication,2
 check,new_lane_files,1
 check,completed_lane_files,8
 check,updated_lane_files,2
@@ -34,4 +34,4 @@ check,consolidated_duplicate_files,1
 reading,changed_data_analyses,24
 reading,complete_paragraphs,224
 raw,gzip_files,12
-raw,compressed_bytes,1074639
+raw,compressed_bytes,1074607
