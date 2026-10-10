@@ -1,0 +1,115 @@
+scope,metric,value
+original_ir,denominator,20965
+original_ir,measured,20965
+original_ir,compiled,13875
+original_ir,admitted,2840
+original_ir,closure_complete,2639
+auxiliary,measured,357
+auxiliary,compiled,226
+auxiliary,admitted,11
+auxiliary,closure_complete,10
+configured_image,total,21462
+configured_image,measured,20994
+configured_image,admitted,2848
+configured_image,closure_complete,2647
+core,total,1928
+core,measured,1926
+core,compiled,776
+core,admitted,72
+core,closure_complete,58
+batch_comparison,admissions_added,30
+batch_comparison,admissions_removed,3
+batch_comparison,admission_net,27
+batch_comparison,closures_added,35
+batch_comparison,closures_removed,1
+batch_comparison,shared_state_visibility_changed,False
+failure:libbpf_failure,unresolved_symbol,9464
+failure:assembly-requirements,assembly: typed CPU/context storage binding required,3711
+failure:types,LLVM ERROR: unresolved indirect call target set before BPF code generation,2168
+failure:not_checked,load_entry,408
+failure:verifier_failure,pointer_provenance,372
+failure:assembly-requirements,assembly: opcode=TRAP; instruction or operand lowering required,252
+failure:verifier_failure,loop_bound,182
+failure:verifier_failure,no_diagnostic_store,145
+failure:verifier_failure,offset_bounds,139
+failure:codegen,unimplemented opcode,106
+failure:codegen,unsupported argument ABI,90
+failure:assembly-requirements,assembly: opcode=STAC; instruction or operand lowering required,89
+failure:assembly-requirements,"assembly: Linux exception recovery (RDMSR, type 9)",68
+failure:verifier_failure,memory_bounds,65
+failure:verifier_failure,return_abi,64
+failure:verifier_failure,other,63
+failure:link_failure,linked_types,63
+failure:assembly-requirements,assembly: opcode=OR8mi; instruction or operand lowering required,61
+failure:assembly-requirements,assembly: opcode=CLI; instruction or operand lowering required,60
+failure:assembly-requirements,assembly: opcode=CALL64pcrel32; instruction or operand lowering required,50
+failure:verifier_failure,verifier_limit,38
+failure:codegen,aggregate returns are not supported,37
+failure:assembly-requirements,"assembly: Linux exception recovery (WRMSR, type 8)",31
+failure:assembly-requirements,assembly: opcode=AND8mi; instruction or operand lowering required,29
+failure:codegen,only small returns supported,28
+failure:assembly-requirements,assembly: opcode=OUT8rr; instruction or operand lowering required,23
+failure:assembly-requirements,assembly: opcode=STI; instruction or operand lowering required,22
+failure:assembly-requirements,assembly: opcode=OUT8ir; instruction or operand lowering required,21
+failure:assembly-requirements,assembly: opcode=IN8rr; instruction or operand lowering required,20
+failure:libbpf_failure,elf_section,18
+failure:assembly-requirements,assembly: opcode=XOR8mi; instruction or operand lowering required,18
+failure:codegen,BPF stack limit exceeded,17
+failure:codegen,unsupported LLVM opcode,17
+failure:assembly-requirements,"assembly: Linux exception recovery (RDMSR, type 11)",13
+failure:assembly-requirements,assembly: opcode=IN32rr; instruction or operand lowering required,12
+failure:assembly-requirements,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,12
+failure:assembly-requirements,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,11
+failure:assembly-requirements,assembly: opcode=IN8ri; instruction or operand lowering required,8
+failure:assembly-requirements,assembly: opcode=OUT32rr; instruction or operand lowering required,8
+failure:assembly-requirements,assembly: opcode=OUT16rr; instruction or operand lowering required,8
+failure:assembly-requirements,"assembly: Linux exception recovery (WRMSR, type 10)",7
+failure:assembly-requirements,"assembly: Linux exception recovery (MOV64rm, type 20)",7
+failure:assembly-requirements,assembly: opcode=MOV32rs; instruction or operand lowering required,6
+failure:assembly-requirements,assembly: opcode=MOV64cr; instruction or operand lowering required,5
+failure:verifier_failure,stack,5
+failure:assembly-requirements,assembly: opcode=XADD64rm; KOperation binding missing: local_add64,5
+failure:verifier_failure,no_diagnostic,5
+failure:assembly-requirements,assembly: opcode=CMPXCHG64rm; KOperation binding missing: local_cmpxchg64,4
+failure:assembly-requirements,assembly: opcode=LIDT64m; instruction or operand lowering required,4
+failure:assembly-requirements,"assembly: Linux exception recovery (MOV32rm, type 3)",4
+failure:assembly-requirements,assembly: opcode=INC64m; KOperation binding missing: local_add64,4
+failure:assembly-requirements,assembly: opcode=VERWm; instruction or operand lowering required,3
+failure:assembly-requirements,assembly: opcode=LGDT64m; instruction or operand lowering required,3
+failure:assembly-requirements,assembly: opcode=RDRAND64r; instruction or operand lowering required,3
+failure:assembly-requirements,assembly: opcode=BTS64mr; KOperation binding missing: local_bit64_carry,3
+failure:assembly-requirements,assembly: opcode=WBINVD; instruction or operand lowering required,3
+failure:assembly-requirements,assembly: opcode=ADD64mr; KOperation binding missing: local_add64,2
+failure:assembly-requirements,assembly: opcode=SWAPGS; instruction or operand lowering required,2
+failure:assembly-requirements,assembly: opcode=MOV64rd; instruction or operand lowering required,2
+failure:assembly-requirements,assembly: opcode=LEA64r; instruction or operand lowering required,2
+failure:assembly-requirements,"assembly: Linux exception recovery (XRSTORS64, type 15)",2
+failure:verifier_failure,btf_prototype,2
+failure:assembly-requirements,assembly: MC instruction parse failed,2
+failure:assembly-requirements,assembly: opcode=IN16rr; instruction or operand lowering required,2
+failure:assembly-requirements,assembly: opcode=SGDT64m; instruction or operand lowering required,2
+failure:assembly-requirements,assembly: opcode=RDPMC; instruction or operand lowering required,1
+failure:assembly-requirements,assembly: opcode=FXSAVE; instruction or operand lowering required,1
+failure:assembly-requirements,assembly: opcode=FNINIT; instruction or operand lowering required,1
+failure:assembly-requirements,"assembly: Linux exception recovery (XSAVE64, type 17)",1
+failure:assembly-requirements,assembly: opcode=XSETBV; instruction or operand lowering required,1
+failure:assembly-requirements,"assembly: Linux exception recovery (XSAVES64, type 15)",1
+failure:assembly-requirements,"assembly: Linux exception recovery (MOV32sr, type 5)",1
+failure:verifier_failure,lock_state,1
+failure:assembly-requirements,assembly: opcode=ADD64mi32; KOperation binding missing: local_add64,1
+failure:assembly-requirements,"assembly: Linux exception recovery (WAIT, type 1)",1
+failure:assembly-requirements,assembly: opcode=MOV64rc; instruction or operand lowering required,1
+failure:assembly-requirements,assembly: opcode=DEC64m; KOperation binding missing: local_add64,1
+failure:assembly-requirements,assembly: opcode=XOR8mr; instruction or operand lowering required,1
+failure:codegen,unsupported variadic function ABI,1
+failure:assembly-requirements,assembly: opcode=CMPXCHG16B; instruction or operand lowering required,1
+failure:assembly-requirements,assembly: opcode=OUTSB; instruction or operand lowering required,1
+failure:assembly-requirements,assembly: opcode=OUTSL; instruction or operand lowering required,1
+failure:assembly-requirements,assembly: opcode=OUTSW; instruction or operand lowering required,1
+failure:assembly-requirements,assembly: opcode=INSB; instruction or operand lowering required,1
+failure:assembly-requirements,assembly: opcode=INSL; instruction or operand lowering required,1
+failure:assembly-requirements,assembly: opcode=INSW; instruction or operand lowering required,1
+failure:assembly-requirements,assembly: opcode=BTC64mr; KOperation binding missing: local_btc64,1
+failure:not_global,global_linkage,1
+failure:assembly-requirements,assembly: opcode=BTR64mr; KOperation binding missing: local_bit64_carry,1
+failure:assembly-requirements,assembly: opcode=MOV64rm; instruction or operand lowering required,1
