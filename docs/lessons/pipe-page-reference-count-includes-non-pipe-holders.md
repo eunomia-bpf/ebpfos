@@ -1,0 +1,7 @@
+# A pipe page can have references outside the pipe
+
+The [tee lifetime run](../history/data/px1-tee-pipe-buffer-lifetime-20261010a.md) retains a failed host extraction assumption: its first file-backed page snapshot had three references where the parser assumed two. The [case extract](../history/data/px1-tee-pipe-buffer-lifetime-20261010a.cases.csv) preserves that failed check separately from the passing native guest and subsequent extraction. The original parser and traceback remain compressed in the run.
+
+The fixture obtains file-backed pages through `splice` from a memfd. Pipe references are only part of the page's ownership; the file mapping and other holders can contribute. The corrected reader uses the observed baseline and checks the extra reference from `tee`, the drop after each owner closes, and the surviving pipe's final reference. A hard-coded total cannot substitute for those observed changes. The saved snapshot does not identify every holder individually.
+
+A completed `synchronize_rcu()` also leaves the queued pipe buffer's page and stored confirm/release methods intact. The last pipe can still read shared file-page mutation after the original owners close. This extends the [published-reference lesson](px1-rollback-published-reference.md): a grace period joins covered readers but does not consume independently owned queued objects. No code was unloaded, migrated or replaced in this fixture, so the result is a lifetime obligation rather than a tested replacement mechanism. LS owns the lesson index.
