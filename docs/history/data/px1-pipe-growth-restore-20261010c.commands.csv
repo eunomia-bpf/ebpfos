@@ -1,0 +1,5 @@
+argv
+"[""make"", ""-s"", ""-C"", ""/workspaces/repository/kernel"", ""O=/workspaces/repository/.build/kvm-test-kernel-x86_64"", ""M=/workspaces/repository/results/px1-pipe-growth-restore-20261010c/px1-i9z16oy0/module"", ""-j2"", ""modules""]"
+"[""g++"", ""-std=c++17"", ""-O2"", ""-static"", ""-pthread"", ""-Wall"", ""-Wextra"", ""-Werror"", ""/workspaces/repository/experiments/proto/pipe-growth-restore/client.cpp"", ""-o"", ""/workspaces/repository/results/px1-pipe-growth-restore-20261010c/px1-i9z16oy0/root/client""]"
+"[""cpio"", ""--null"", ""-o"", ""-H"", ""newc"", ""--quiet""]"
+"[""qemu-system-x86_64"", ""-enable-kvm"", ""-cpu"", ""host"", ""-smp"", ""4"", ""-m"", ""512"", ""-kernel"", ""/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage"", ""-initrd"", ""/workspaces/repository/results/px1-pipe-growth-restore-20261010c/px1-i9z16oy0/initrd.gz"", ""-append"", ""console=ttyS0 loglevel=7 panic=-1 kunit.enable=0"", ""-nographic"", ""-no-reboot""]"
