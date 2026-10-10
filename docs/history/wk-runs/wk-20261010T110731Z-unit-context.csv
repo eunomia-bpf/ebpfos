@@ -153,3 +153,11 @@ independent host readback,compiler_calls_during_readback,,,0,,no compilation/KVM
 independent host readback,elapsed_seconds,,,0.17225824017077684,,no compilation/KVM calls
 retained failed diagnostic,direct_codegen_rc,,,-6,,MCInst 26; native fentry retained; normal six-stage pipeline succeeds
 retained failed fixture,first_fixture_rc,,,1,,expected unsupported arbitrary global metadata copy; corrected to supported source attachment
+post-push generated-output cleanup,files_and_bytes,,results/wk-20261010T110731Z/unit-context/units,132,12138234,after analysis/CSV push 4daa068c0; actual controls retained compressed
+post-push generated-output cleanup,files_and_bytes,,results/wk-20261010T110731Z/unit-context/terminal-restored,8,7119,after analysis/CSV push 4daa068c0; actual controls retained compressed
+post-push generated-output cleanup,files_and_bytes,,.build/wk-whole-kernel/unit-context-110731,167,22898590,after analysis/CSV push 4daa068c0; actual controls retained compressed
+post-push generated-output cleanup,files_and_bytes,,results/wk-20261010T110731Z/unit-context/before-input.bc.gz,1,3731,after analysis/CSV push 4daa068c0; actual controls retained compressed
+post-push generated-output cleanup,files_and_bytes,,results/wk-20261010T110731Z/unit-context/before-normalized.bc.gz,1,3333,after analysis/CSV push 4daa068c0; actual controls retained compressed
+post-push generated-output cleanup,files_and_bytes,,results/wk-20261010T110731Z/unit-context/after-input.bc.gz,1,3691,after analysis/CSV push 4daa068c0; actual controls retained compressed
+post-push generated-output cleanup,files_and_bytes,,results/wk-20261010T110731Z/unit-context/after-normalized.bc.gz,1,3333,after analysis/CSV push 4daa068c0; actual controls retained compressed
+post-push generated-output cleanup,files_and_bytes,,results/wk-20261010T110731Z/unit-context/sample.o.gz,1,1455,after analysis/CSV push 4daa068c0; actual controls retained compressed
