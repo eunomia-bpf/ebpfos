@@ -4,7 +4,10 @@ SHLD/SHRD do not share one operand-width modulo rule with ordinary funnel
 shifts. At 16 bits, count 16 is a defined transfer of the other source;
 masked counts 17–31 have undefined destination and arithmetic flags.
 
-## Evidence
+## What happened
+
+[Commit e4bbb316](https://github.com/eunomia-bpf/ebpfos/commit/e4bbb316225595122cc17c54c275a853dc55199b)
+published the native boundary experiment on 2026-10-10.
 
 The [prototype analysis](../../experiments/proto/double-shift-count-domain/README.md)
 and [adjacent CSV](../../experiments/proto/double-shift-count-domain/measurements.csv)
@@ -38,7 +41,7 @@ archive passes its checksum; all 722 semantic records match the combined
 728-row CSV. Independent concatenated-word shifts reproduce the defined
 results/flags, and source/context checks cover the undefined calls too.
 
-## Compiler consequence and limits
+## Root cause
 
 The [Intel instruction reference](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2b-manual.pdf#page=613)
 provides the count domain and whole-word transfer. The
@@ -50,9 +53,34 @@ was compiled or executed here. Defined boundary cases need explicit
 preservation; undefined samples do not become proof facts. Flags, source
 preservation and full-register writeback also need their source contract.
 
+## Options and trade-offs
+
+A single modulo-width funnel shift is compact and cheap to emit, but loses the
+defined word-width transfer; the comparison above is an inference from the two
+contracts, not an executed LLVM lowering. Preserving width, masked count,
+defined boundary cases and flag effects requires more compiler cases and may
+emit more instructions. It fits [design compilation](../design.md), which
+requires Linux's defined machine behavior. Sampling an undefined count is
+cheap but supplies no permissible verifier range or semantic contract. Neither
+option has a measured BPF instruction cost or stock-admission result here.
+
+## Decision and rule location
+
 [Design compilation](../design.md) owns faithful machine semantics. This
 lesson records native evidence and a documented-semantics comparison, not
 a compiler fix or BPF admission. Immediate, memory, aliased-register forms,
-other processors and compiled replacements remain unmeasured. The related
-[masked-zero shift lesson](shift-zero-flags-versus-full-register.md) records
-the full-register effect separately.
+other processors and compiled replacements remain unmeasured.
+
+## Notice it early
+
+Before selecting a common shift intrinsic, test counts zero, one, operand
+width and both sides of that width, recording the full registers and only
+defined flags. Keep undefined observations separately labeled, as in the
+linked CSV, so a repeated value never becomes a compiler or verifier fact.
+
+## Related lessons
+
+[Masked-zero shifts](shift-zero-flags-versus-full-register.md) record the
+full-register effect; [carry folding](carry-folding-loses-arithmetic-flags.md)
+shows equal destinations hiding changed flags; [the build failure](kbuild-misleading-switch-break.md)
+separates an unexecuted attempt from this guest result.
