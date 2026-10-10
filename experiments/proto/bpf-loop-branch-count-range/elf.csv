@@ -1,0 +1,7 @@
+entry,instructions,slots,conditional_branches,direct_calls,call_order
+m7_guard_inline,61,65,11,8,inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6
+m15_guard_inline,61,65,11,8,inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6
+m31_guard_inline,61,65,11,8,inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6
+m63_guard_inline,61,65,11,8,inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6
+m127_guard_inline,61,65,11,8,inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6
+m255_guard_inline,61,65,11,8,inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6

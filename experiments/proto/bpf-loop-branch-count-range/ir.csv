@@ -1,0 +1,7 @@
+entry,shape,style,dispatch,switches,conditional_branches,profile_weights
+m7_guard_inline,m7,inline,guard,1,3,
+m15_guard_inline,m15,inline,guard,1,3,
+m31_guard_inline,m31,inline,guard,1,3,
+m63_guard_inline,m63,inline,guard,1,3,
+m127_guard_inline,m127,inline,guard,1,3,
+m255_guard_inline,m255,inline,guard,1,3,

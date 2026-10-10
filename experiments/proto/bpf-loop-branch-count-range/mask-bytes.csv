@@ -1,0 +1,6 @@
+left_max,right_max,text_bytes,equal_relocations,changed_bytes,byte_offsets,left_values,right_values
+15,7,520,1,1,52,0f,07
+31,15,520,1,1,52,1f,0f
+63,31,520,1,1,52,3f,1f
+127,63,520,1,1,52,7f,3f
+255,127,520,1,1,52,ff,7f
