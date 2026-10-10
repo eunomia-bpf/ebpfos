@@ -58,3 +58,9 @@ Raw: `results/sc-core-code-producers-20261010.tar.gz` (`probe.cpp`, build
 logs, `command.json`, `stores.jsonl`, `checks.json`);
 [CSV](core-code-producers-20261010.csv). No product change. WK 035509's new
 source reports are available; its admission results remain pending.
+
+[Core write-domain check](merge-write-domains.md): retaining a verified
+pointer-merge type changed none of 81 stores in three core functions.
+Candidate withheld; no product change or KVM run. Raw:
+`results/sc-merge-write-domains-20261010.tar.gz`;
+[CSV](merge-write-domains-20261010.csv). APIC and clock remain open.

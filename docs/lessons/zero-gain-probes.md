@@ -25,6 +25,15 @@ building a compiler-control fixture or claiming an admission gain. Raw:
 `results/sc-core-code-producers-20261010.tar.gz` (`command.json`,
 `stores.jsonl`, `checks.json`, `probe.cpp`); [analysis and CSV](../../experiments/sc-static-calls/STATUS.md).
 
+A further scoped C++ check supplied the verified nominal record type while
+walking a pointer merge's write domain, matching the existing data-span
+walk's treatment of pointer-load backedges. None of 81 stores in three core
+functions changed, including fourteen with such a type. The other span and
+source checks still refused the same writes. The candidate was withheld.
+[Analysis and CSV](../../experiments/sc-static-calls/merge-write-domains.md)
+cite `results/sc-merge-write-domains-20261010.tar.gz`; no product, admission or
+KVM change is claimed.
+
 The earlier [September 8 stored-pointer rule](https://github.com/eunomia-bpf/ebpfos/blob/a04d0378/results/source-pointer-storage-execution-20260908-v1/scope.md) passed 21 host tests and matched the previously executed fixture bytes, but applied to zero loads in the actual BusyBox closure. Full v75 code/state/constant bytes equalled v72b, whose retained scalar-pointer compiler failure remained. The report therefore avoided a redundant VM run and withheld BusyBox admission/execution credit. This is an observed zero-applicability result, not proof that the rule is semantically useless; a fixture success must be reported separately from movement of the actual source image.
 
 ## Root cause

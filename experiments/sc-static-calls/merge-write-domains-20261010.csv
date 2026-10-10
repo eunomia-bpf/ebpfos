@@ -1,0 +1,4 @@
+function,stores,native_merge_seeds,baseline_scoped,candidate_scoped,changed_stores,candidate,KVM_executed
+__dequeue_entity,35,6,16,16,0,withheld,no
+reclaim_list_global,31,6,15,15,0,withheld,no
+__free_one_page,15,2,3,3,0,withheld,no
