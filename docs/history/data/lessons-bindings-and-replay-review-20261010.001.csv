@@ -1,0 +1,1371 @@
+member,line_in_preview,record,key,value
+lessons-bindings-and-replay-review-20261010/delta-commit-bodies.txt.gz,3,observation,text,v: verify pending integer result ABI on four core bodies
+lessons-bindings-and-replay-review-20261010/delta-commit-bodies.txt.gz,71,observation,text,docs: retain corrected replay start and invalid-attempt cleanup scope
+lessons-bindings-and-replay-review-20261010/delta-commit-bodies.txt.gz,127,observation,text,docs(data): condense typed exception-load result and preserve prior evidence
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,source,9606dcfe6a813db2c9561a838f885ea1126b9157
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths.length,26
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[0].path,docs/history/data/INDEX.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[0].paragraphs,6
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[1].path,docs/history/data/RETIREMENT.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[1].paragraphs,50
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].path,docs/history/data/lessons-completion-and-inputs-review-20261010.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].paragraphs,6
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].text,"# Completed completion-result, atomic-effect and prepared-input source review
+
+Recorded from `results/lessons-completion-and-inputs-review-20261010/`. The [source scope](lessons-completion-and-inputs-review-20261010.review-scope.csv) and [selected analyses](lessons-completion-and-inputs-review-20261010.changed-analysis.csv) identify the fixed committed delta from `03b7c8ff5` through `dbb92c34f`. Compressed complete delta bodies and era/owner/idiom changes remain reading inputs. The producer has now pushed its [completed assessment](../2026-10-10-lessons-completion-and-inputs-followup.md) and [publication extract](../2026-10-10-lessons-completion-and-inputs-followup.csv), resolving the earlier collection hold.
+
+The assessment separates complete selected prose/patch readings from large inventories and scoped locators. It retains private-step early-stop/returned-flag admission effects, implicit memory exchange, existing pipe-buffer modes, used-initializer dependencies and frozen replay input repair. Its [documentation checks](lessons-completion-and-inputs-review-20261010.documentation-checks.csv) preserve publication and historical availability scope; membership totals cannot establish fresh reading of every inventoried data cell. The [failed extraction](lessons-completion-and-inputs-review-20261010.extract-attempt.csv) preserves a temporary orchestration path retaining the previous suffix, separately from later completed output. This is no compiler or guest failure.
+
+Current assessment: the published reading report supports releasing the collection hold. This documentation review itself ran no compiler, stock verifier or guest and establishes no new admission, runtime replacement or WK result. Later owner publications remain outside its fixed source claims.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].path,docs/history/data/lessons-scalar-and-ownership-review-20261010.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].paragraphs,6
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].text,"# Completed scalar-progress, queued-ownership and preparation source review
+
+Recorded from `results/lessons-scalar-and-ownership-review-20261010/`. The [review scope](lessons-scalar-and-ownership-review-20261010.review-scope.csv), [selected analyses](lessons-scalar-and-ownership-review-20261010.changed-analysis.csv) and [publication scope](lessons-scalar-and-ownership-review-20261010.publication-scope.csv) retain the fixed delta from `dbb92c34f` through `f4a0b12b0`. Compressed complete delta bodies, era/owner/idiom changes and supplemental prose are reading inputs.
+
+The producer has now pushed its [completed assessment](../2026-10-10-lessons-scalar-and-ownership-followup.md) and [publication extract](../2026-10-10-lessons-scalar-and-ownership-followup.csv). It separates complete selected readings from inventories and scoped locators. Findings cover returned cursor and captured end, retained spliced-page ownership, native XADD tickets, required source-object preparation and frozen replay inputs. Later distinct-bit, page-reference and carried-cursor readings serve indexing only and do not expand its fixed-source completion claim. The [documentation checks](lessons-scalar-and-ownership-review-20261010.documentation-checks.csv) retain publication, historical availability and validator scope.
+
+Current assessment: publication of the completed reading resolves the collection hold. Source membership and expanded sizes remain inventory quantities, not evidence of fresh reading of every retained data cell. LS itself ran no compiler, stock verifier or guest and supplies no new admission, runtime replacement or WK result. Each executed experiment retains its producing lane's analysis and bounded conclusions.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].path,docs/history/data/lk-caller-context-cpp-20261005.tar.gz.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].paragraphs,8
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].text,"# C++ linkage-only caller-context retry and stock fixture execution
+
+Recorded from `results/lk-caller-context-cpp-20261005.tar.gz`. Historical LK uses Clang/LLVM 18.1.3 to compile a C fixture whose two syscall entries call the same array reader with fixed indices. The C++ retry changes one existing global member's LLVM/BTF linkage to static. It refuses roots, imports, already-static members and typed publication boundaries. The Python adapter reads verifier feedback and invokes the C++ linker and ordinary llc; no source-text or ELF repair producer is restored.
+
+The [measured scope](lk-caller-context-cpp-20261005.tar.gz.measured-scope.csv), [layout](lk-caller-context-cpp-20261005.tar.gz.link-layout.csv) and [planning controls](lk-caller-context-cpp-20261005.tar.gz.planning.csv) separate host checks from guest measurements. Source cache, prototypes and executable sections remain unchanged; LLVM/BTF linkage changes the checker contract. Planned copies and duplication describe caller-context checking, rather than independent function implementations or measured execution costs. Refusal and stale-feedback controls retain honest failure paths.
+
+Four-vCPU KVM runs unchanged GCC 13.3.0/GNU ld 2.42 Linux 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC with libbpf v1.8 and zero loader flags. The [guest identities](lk-caller-context-cpp-20261005.tar.gz.guest-scope.csv), [verdicts and invocations](lk-caller-context-cpp-20261005.tar.gz.guest-verdicts.csv) and [verifier work](lk-caller-context-cpp-20261005.tar.gz.verifier-work.csv) preserve the global reader's unbounded-access rejection and the static retry's admission and matching CPU 0–3 test-run invocations. The [expected-return inputs](lk-caller-context-cpp-20261005.tar.gz.expected-returns.csv) follow the whitespace-separated function/value schema written by the [historical fixture](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-caller-context.py) and consumed by [component-admit.c](../../../experiments/lk-component-linker/component-admit.c). Those inputs alone are not observed results. Guest exit zero also accompanies the intended failed load and cannot imply admission.
+
+The [attempts](lk-caller-context-cpp-20261005.tar.gz.attempts.csv) retain failed shared-oracle preparation and stale-feedback controls separately. The expanded [PIC lesson](../../lessons/pic-libbpf-shared-llvm-plugin.md) explains the host binding choice; the [global-caller lesson](../../lessons/btf-global-caller-range-loss.md) explains why independent global verification and checking with genuine caller bounds differ.
+
+Current assessment: the [producer handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) records a real bounded fixture retry, not a cohort improvement. Its general compiled linking/publication and per-call costs remain unmeasured; independent historical R totals belong to other runs. Native coexistence is retired today. This run establishes neither complete Linux closure admission nor eBPF BusyBox boot or WK gain.
+
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].path,docs/history/data/lk-compiled-cut-20261005.tar.gz.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].paragraphs,8
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].text,"# Compiler-derived cut groups precede independent stock admission
+
+Recorded from `results/lk-compiled-cut-20261005.tar.gz`. Historical LK's C++ `--derive-cut-components --cut-selection compiled` groups unassigned functions with emitted-object evidence before admission; default admitted selection stays unchanged. The frozen `6dff` M3/BTF/unit inputs and [per-function census](lk-compiled-cut-20261005.tar.gz.census.csv) retain the original compilation and admission outcomes. The [measured scope](lk-compiled-cut-20261005.tar.gz.measured-scope.csv) shows that compiled selection produces more and larger prospective groups without changing that baseline. Membership, ownership and available exports are not admitted authority.
+
+The [planning controls](lk-compiled-cut-20261005.tar.gz.planning.csv) and [link tables](lk-compiled-cut-20261005.tar.gz.link-tables.csv) retain compiled/admitted selection, pending/provider imports, scope joins, layout and diagnostic entry subsets. Provider controls count ordinary native host calls, with no dynamic compiled publication. Compiler-emitted selection excludes failed code generation; neither grouping nor a successful host oracle proves guest admission.
+
+A separate native-cut fixture joins the array reader and its two callers, using Clang/LLVM 18.1.3 and BPF v3. Four-vCPU KVM runs unchanged GCC 13.3.0/GNU ld 2.42 Linux #108 with libbpf v1.8 and zero loader flags. The [guest identities](lk-compiled-cut-20261005.tar.gz.guest-scope.csv), [verdicts and comparisons](lk-compiled-cut-20261005.tar.gz.guest-verdicts.csv) and [stock work](lk-compiled-cut-20261005.tar.gz.verifier-work.csv) show global unbounded-access rejection followed by admitted static caller-context execution matching the oracle on CPUs 0–3. The [expected returns](lk-compiled-cut-20261005.tar.gz.expected-returns.csv) are whitespace-separated inputs, following the [fixture writer](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-caller-context.py); they are not execution verdicts. The entries are a diagnostic subset of the manifest exports, with no Linux publication or timing of per-call overhead.
+
+The actual Linux `cut:_raw_read_lock` build fails in llc on `_raw_read_unlock`'s x86 `{@cce}`/`{rsp}` assembly constraints. The [attempt extract](lk-compiled-cut-20261005.tar.gz.attempts.csv) preserves that host code-generation failure: there is no emitted ELF, load or execution of this cut. A later section-fact repair described by the producer belongs to a separate run and supplies no admission here.
+
+Current assessment: the [compiled-cut handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) accurately separates compiler grouping, a bounded fixture retry and the original Linux code-generation barrier. The [caller-contract lesson](../../lessons/btf-global-caller-range-loss.md) remains relevant; planned groups and copies cannot be counted as running Linux. Historical native-import/coexistence machinery is retired, and independent R results remain separate. No current closure-wide admission, eBPF BusyBox boot or WK gain follows.
+
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].path,docs/history/data/lk-cpp-admission-units-20261005.tar.gz.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].paragraphs,7
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].text,"# Distinct program roots and typed exports survive multi-entry unit assembly
+
+Recorded from `results/lk-cpp-admission-units-20261005.tar.gz`. Historical LK compiles C fixtures through actual C++ U cuts and I entry/publication passes, then assembles their LLVM units with LK. Saved commands use Clang O1 with debug information, pahole, opt verification and llc BPF v3; these are host diagnostics. The [program sections](lk-cpp-admission-units-20261005.tar.gz.program-sections.csv) record libbpf opening one ELF with separate fentry roots, not loading those programs. The [entry pairs](lk-cpp-admission-units-20261005.tar.gz.entry-pairs.csv) identify each load root and native-signature typed export separately.
+
+The [link tables](lk-cpp-admission-units-20261005.tar.gz.link-tables.csv) preserve a shared source body, namespaced callable exports, global/static source policy and whole-module re-extraction. The [historical host fixture](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-admission-units.py) checks emitted BTF return/argument descriptions and native results on negative, zero and wide inputs. Its root returns zero while its typed implementation returns the source result; those have different roles. The [producer handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) reports passing completed controls and an earlier BTF-name lookup failure. The saved paired command log stops after emission and contains no lookup traceback; it is not counted as another passing completed assessment.
+
+The [synthetic addresses](lk-cpp-admission-units-20261005.tar.gz.synthetic-addresses.csv) use the headerless symbol/hexadecimal-address schema of the [legacy host writer](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-units.py). They are constructed identity inputs, not addresses measured from a booted image or current pointer authority. The [host observations](lk-cpp-admission-units-20261005.tar.gz.host-observations.csv) retain ABI/address refusal paths. The [attempts](lk-cpp-admission-units-20261005.tar.gz.attempts.csv) preserve stale root/export contract rejection, entry-only member/caller refusals and the resumable final-only native oracle. Resumable host code generation and final agreement establish no guest admission, intermediate-effect equivalence or safe replacement. Import-effect tables retain pending component calls through ordinary optimization; the [contract-loss lesson](../../lessons/component-call-contract-loss.md) applies.
+
+Current assessment: separating the load root from its typed implementation remains necessary, as explained by the [root/export lesson](../../lessons/program-root-versus-typed-export.md). These completed host interface controls do not establish stock admission or published execution. There is no new KVM run or measured runtime cost in this archive; the producer's quoted earlier runtime fixture belongs to separate evidence. Native coexistence is retired today. Complete compiled linking, Linux closure admission and eBPF BusyBox boot remain outside this run, with no WK gain.
+
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].path,docs/history/data/p-fault-loads-20261009.tar.gz.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].paragraphs,9
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].text,"# Typed exception loads: saved control
+
+Raw: `results/p-fault-loads-20261009.tar.gz`. [Key CSV](p-fault-loads-20261009.tar.gz.001.csv) preserves saved commands, identities, verdicts and prior technical observations. This review uses saved evidence; it launches no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| MC MOV64rm type 20 keeps the typed eight-byte source and original zero-padding handler | 0 in the saved scoped check; WK attribution unmeasured | Saved family-final-v3: 1,024 separate native/eBPF KVM pairs, zero differences; seven-byte map and null source rejected. |
+
+## Current result and open problems
+
+The source-derived exception-load rule compiles `sized_strscpy` in the saved WK pipeline; its independent check still rejects nullable-pointer arithmetic. `copy_from_kernel_nofault` retains type-3 register/recovery and GS-storage obligations. The archived hub replay preserves each before/after compiler result, not an admitted-function delta. File lifting adds `csum_partial_copy_generic` with no lost lifted rows; aliases and unavailable bodies remain explicit. Lifting and overlapping blocked-closure rankings are not admissions.
+
+The final family control exercises readable typed sources with no native faults. Type-3 recovery and page-crossing type-20 recovery remain untested; unknown kernel addresses and P7 incoming register context remain open. Null-source and undersized-source stock rejection are separate negative controls. No probe-read substitution is inferred. The CSV retains final control scope, compiler commands, generated guest image identities, hub replay and initial failed attempts, plus the prior report. Its native and BPF guests use separately recorded images; neither substitutes for canonical WK's image or establishes whole-kernel boot/BusyBox. Existing host controls are diagnostic; M2 launched no execution.
+
+Missing identities remain unknown. Extracted log repetitions retain occurrence counts and source coordinates, with no claim to preserve their full ordering. Historical raw paths identify the original record.
+
+## Retention
+
+Raw remains until this short analysis and every companion CSV are pushed and actual file/member timestamps are older than a day. The [INDEX](INDEX.md) records retention.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].path,docs/history/data/p-sparse-frame-20261010.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].paragraphs,6
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].text,"# Sparse caller range leaves the assembly frame bound unresolved
+
+Recorded from `results/p-sparse-frame-20261010/`. A C++ LLVM 18 probe uses retained source-scope bitcode, the SHA256 assembly object and canonical feature descriptions in place. The selected assembly target is `sha256_ni_finup2x`, called by `sha256_finup_2x`. This is host compiler diagnostics, with no KVM, BPF object load or Linux execution.
+
+The [lift outcomes](p-sparse-frame-20261010.lift-outcomes.csv) compare baseline and argument-range context. Both refuse the indexed local memory access at `pc.2042` because its frame bound is unproved. The caller's argument range does not close the access; the [probe diagnostics and invocation](p-sparse-frame-20261010.probe-scope.csv) retain the inferred broad range and actual LLVM build/probe commands. Refusal is preserved rather than turned into a guessed memory extent.
+
+Current assessment: supplying this sparse caller range does not make the selected assembly access safe to lift. The failed lift emits no admitted body and gives no compiler coverage or WK gain. It does not identify every required caller fact or authorize narrowing the source's values. The retained invocation is a diagnostic snapshot of P's ongoing assembly work.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].path,docs/history/data/proto-bpf-private-continuation-byte-progress-20261010.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].paragraphs,15
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].text,"# proto-bpf-private-continuation-byte-progress-20261010
+
+Recorded 2026-10-10 from `results/proto-bpf-private-continuation-byte-progress-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf private continuation byte progress 20261010. The commands, tables and diagnostics below define the recoverable scope.
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+Observed results (source statements, including failed attempts):
+
+- `proto-bpf-private-continuation-byte-progress-20261010/checks.txt.gz`: libbpf: prog 'wide1_entry': BPF program load failed: -E2BIG
+- `proto-bpf-private-continuation-byte-progress-20261010/checks.txt.gz`: libbpf: prog 'wide1_entry': failed to load: -E2BIG
+- `proto-bpf-private-continuation-byte-progress-20261010/checks.txt.gz`: libbpf: failed to load object '/objects/0.o'
+- `proto-bpf-private-continuation-byte-progress-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
+- `proto-bpf-private-continuation-byte-progress-20261010/btf-functions.csv.gz`: numeric.arg_count.max=4.0
+- `proto-bpf-private-continuation-byte-progress-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=64.0
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 141 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+CSV extracts: [proto-bpf-private-continuation-byte-progress-20261010.001.csv](proto-bpf-private-continuation-byte-progress-20261010.001.csv).
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].path,docs/history/data/proto-bpf-private-continuation-carried-cursor-20261010.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].paragraphs,7
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].text,"# Carried cursor reduces stock work despite larger compiled code
+
+Recorded from `results/proto-bpf-private-continuation-carried-cursor-20261010/`. Clang/LLVM 18.1.3 compiles C at BPF v3 with `-O2 -g -fno-jump-tables -fno-strict-overflow`; a C++ libbpf harness runs in one-vCPU/4-GiB KVM on canonical Linux 7.1.8 #10 SMP PREEMPT. Stock verifier, JIT and budgets are unchanged. Private scalar continuation state, captured end, direct static steps and the record-pointer dispatcher feed the same global recurrences. Steps cover one/four/sixteen/forty visits with bounded outer calls, including one call for count zero.
+
+The [load verdicts and work](proto-bpf-private-continuation-carried-cursor-20261010.admission.csv) retain loader returns, errno and stock counters. Incidental errno with successful return is not load failure, and work-limit prefixes cannot estimate completed checking. The [final comparisons](proto-bpf-private-continuation-carried-cursor-20261010.checks.csv) preserve count, recurrence and command-pattern samples: native and admitted BPF agree with the single-visit oracle. Rejected BPF never executes. The [run scope](proto-bpf-private-continuation-carried-cursor-20261010.run-scope.csv) separates harness and guest completion. No timings or intermediate observations are measured.
+
+Both callers return unsigned cursor and pass captured end. The carried form passes the previous cursor return into the next step instead of reloading private volatile cursor. State/result stores and final publication remain. Carrying lowers processed work at one/four/sixteen visits without changing their admission; both forty-visit forms reach the unchanged work limit. Total state counts increase in some smaller cases despite less processed work. The [producer report](../../../experiments/proto/bpf-private-continuation-carried-cursor/README.md) records larger entry/step code and changed register placement, with unchanged frames and dispatcher bytes.
+
+Current assessment: removing a private read can change stock checking without shrinking code or admitting the largest step. It isolates neither load cost nor a pruning mechanism. The [carried-cursor lesson](../../lessons/px2-carried-cursor-reduces-work-with-larger-code.md) applies. Final snapshots establish no Linux volatile history, faults, concurrency, lock/IRQ/RCU continuation safety, pointer authority, product transformation or WK gain.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].path,docs/history/data/proto-bpf-private-continuation-packed-progress-20261010.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].paragraphs,8
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].text,"# Packing cursor and index loses private-step admission
+
+Recorded from `results/proto-bpf-private-continuation-packed-progress-20261010/`. Clang/LLVM 18.1.3 compiles C at BPF v3 with `-O2 -g -fno-jump-tables -fno-strict-overflow`; a C++ libbpf harness runs in one-vCPU/4-GiB KVM on canonical Linux 7.1.8 #10 SMP PREEMPT. Stock verifier, JIT and budgets are unchanged. Private scalar continuation state, captured end, direct static steps and the record-pointer dispatcher feed the same global recurrences. Steps cover one/four/sixteen/forty visits with bounded outer calls, including one call for count zero.
+
+The [load verdicts and work](proto-bpf-private-continuation-packed-progress-20261010.admission.csv) retain loader returns, errno and stock counters. Incidental errno with successful return is not load failure, and work-limit prefixes cannot estimate completed checking. The [final comparisons](proto-bpf-private-continuation-packed-progress-20261010.checks.csv) preserve count, recurrence and command-pattern samples: native and admitted BPF agree with the single-visit oracle. Rejected BPF never executes. The [run scope](proto-bpf-private-continuation-packed-progress-20261010.run-scope.csv) separates harness and guest completion. No timings or intermediate observations are measured.
+
+The cursor-only control carries unsigned cursor but reloads private volatile index. The packed form returns a 64-bit word containing cursor in its low half and index in its high half, passing both into the next step. Both start progress at zero and retain continuation/result stores and final publication. The compressed source explicitly masks the indexed record access and decodes both halves after each call.
+
+Cursor-only controls admit at one/four/sixteen visits and reject at forty, reproducing the carried-cursor run. Every packed form reaches the unchanged work limit, including the formerly admitted smaller steps. Native packed final comparisons pass, but no packed BPF entry executes. Fewer private state reads therefore do not predict stock admission. Passing index and changing return width/value flow also change the checking problem; this does not isolate one instruction or establish why the checker grows.
+
+Current assessment: the packed result is a source-fixture observation, with no product rule or exact threshold. Final agreement cannot justify deleting volatile index reads in Linux or establish intermediate effects, faults, concurrency, lock/IRQ/RCU state, pointer authority or replacement safety. The extended [progress-transport lesson](../../lessons/px2-carried-cursor-reduces-work-with-larger-code.md) retains this contrary result. No runtime speed or WK gain follows.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].path,docs/history/data/proto-bpf-private-continuation-scalar-end-20261010.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].paragraphs,7
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].text,"# Captured end argument restores admission of a private sixteen-visit step
+
+Recorded from `results/proto-bpf-private-continuation-scalar-end-20261010/`. Clang/LLVM 18.1.3 compiles a C fixture at BPF v3 with `-O2 -g -fno-jump-tables -fno-strict-overflow`; a C++ libbpf harness runs it in one-vCPU/4-GiB KVM on canonical Linux 7.1.8 #10 SMP PREEMPT. Stock verifier, JIT and budgets are unchanged. Both callers mask the record end, initialize private scalar stack state and receive the unsigned cursor from a static step. The caller stops at its captured end, retaining one call for count zero. Paired steps perform one/four/sixteen/forty visits with corresponding bounded outer loops.
+
+The argument form passes the captured end into the step instead of reloading volatile private `state->end`. Final end publication remains, as do the static record-pointer dispatcher and global recurrences. The [load verdicts and work](proto-bpf-private-continuation-scalar-end-20261010.admission.csv) show slightly worse one-visit work, better four-visit work, and restored sixteen-visit admission. Both forty-visit forms exhaust the unchanged work limit. Nonzero errno alongside a successful loader return remains success; capped failed work is no estimate of eventual completed checking. The [producer report](../../../experiments/proto/bpf-private-continuation-scalar-end/README.md) records equal dispatcher bytes and changed register/spill placement, with unchanged frame sizes. This does not isolate the cost of the removed stack read or identify the verifier mechanism.
+
+The [final comparisons](proto-bpf-private-continuation-scalar-end-20261010.checks.csv) preserve sampled counts, command patterns and recurrence distributions. Native and admitted BPF agree with the single-visit oracle; rejected BPF never executes. The [run scope](proto-bpf-private-continuation-scalar-end-20261010.run-scope.csv) records guest and harness completion. No timings, intermediate observations or call-count instrumentation are retained.
+
+Current assessment: a captured scalar can change stock admission for this private fixture, without a public continuation guard or pointer-authority change. Removing a volatile read changes source history; final agreement cannot justify a Linux transformation involving faults, concurrency, lock/IRQ/RCU state or replacement. The [scalar-end lesson](../../lessons/px2-scalar-end-restores-private-sixteen-visit-admission.md) applies. No universal improvement, exact admission threshold, product lowering, whole-kernel execution or WK gain follows.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].path,docs/history/data/px1-tee-operations-rebind-20261010a.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].paragraphs,16
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].text,"# px1-tee-operations-rebind-20261010a
+
+Recorded 2026-10-10 from `results/px1-tee-operations-rebind-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 tee operations rebind 20261010a. The commands, tables and diagnostics below define the recoverable scope.
+
+Recorded command/input/tool observations:
+
+- `px1-tee-operations-rebind-20261010a/console.log.gz`: Booting from ROM...
+[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+
+Observed results (source statements, including failed attempts):
+
+- `px1-tee-operations-rebind-20261010a/summary.txt`: PX1_ROW index=0 kind=0 method=0 bytes=1 offset=0 order=0 repeat=0 start_source_slots=1 start_source_len=1 start_source_offset=0 start_source_flags=16 start_source_refs=1 start_source_mapping=0 start_source_version=1 start_copy_slots=0 start_copy_len=0 start_copy_offset=0 start_copy_flags=0 start_copy_refs=0 start_copy_mapping=0 start_copy_version=0 start_old_gets=0 start_old_confirms=0 start_old_releases=0 start_old_steals=0 start_old_confirm_ns=0 start_old_release_ns=0 start_new_gets=0 start_new_confirms=0 start_new_releases=0 start_new_steals=0 start_new_confirm_ns=0 start_new_release_ns=0 start_observed_ns=873318500 before_source
+- `px1-tee-operations-rebind-20261010a/summary.txt`: PX1_ROW index=1 kind=0 method=0 bytes=1 offset=0 order=0 repeat=1 start_source_slots=1 start_source_len=1 start_source_offset=0 start_source_flags=16 start_source_refs=1 start_source_mapping=0 start_source_version=1 start_copy_slots=0 start_copy_len=0 start_copy_offset=0 start_copy_flags=0 start_copy_refs=0 start_copy_mapping=0 start_copy_version=0 start_old_gets=0 start_old_confir[    1.411313] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
+- `px1-tee-operations-rebind-20261010a/summary.txt`: PX1_ROW index=2 kind=0 method=0 bytes=1 offset=0 order=1 repeat=0 start_source_slots=1 start_source_len=1 start_source_offset=0 start_source_flags=16 start_source_refs=1 start_source_mapping=0 start_source_version=1 start_copy_slots=0 start_copy_len=0 start_copy_offset=0 start_copy_flags=0 start_copy_refs=0 start_copy_mapping=0 start_copy_version=0 start_old_gets=0 start_old_confirms=0 start_old_releases=0 start_old_steals=0 start_old_confirm_ns=0 start_old_release_ns=0 start_new_gets=0 start_new_confirms=0 start_new_releases=0 start_new_steals=0 start_new_confirm_ns=0 start_new_release_ns=0 start_observed_ns=1161945670 before_sourc
+- `px1-tee-operations-rebind-20261010a/summary.txt.gz`: PX1_CLIENT cases=72 old_future_cases=24 old_releases=24 new_releases=120 received_bytes=196992 status=pass
+- `px1-tee-operations-rebind-20261010a/summary.txt.gz`: [   11.586627] PX1_RESULT cases=72 calls=672 active=0 status=pass
+- `px1-tee-operations-rebind-20261010a/summary.txt.gz`: PX1_EXIT=0
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 7 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+CSV extracts: [px1-tee-operations-rebind-20261010a.001.csv](px1-tee-operations-rebind-20261010a.001.csv), [px1-tee-operations-rebind-20261010a.002.csv](px1-tee-operations-rebind-20261010a.002.csv), [px1-tee-operations-rebind-20261010a.003.csv](px1-tee-operations-rebind-20261010a.003.csv), [px1-tee-operations-rebind-20261010a.004.csv](px1-tee-operations-rebind-20261010a.004.csv), [px1-tee-operations-rebind-20261010a.005.csv](px1-tee-operations-rebind-20261010a.005.csv), [px1-tee-operations-rebind-20261010a.006.csv](px1-tee-operations-rebind-20261010a.006.csv).
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].path,docs/history/data/px1-tee-pipe-buffer-lifetime-20261010a.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].paragraphs,8
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].text,"# Duplicated pipe pages and stored methods survive owner close and RCU
+
+Recorded from `results/px1-tee-pipe-buffer-lifetime-20261010a/`. GCC/G++ 13.3.0 build a native module and C++ client; four-vCPU KVM with QEMU 8.2.2 runs Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC, built with GNU ld 2.42. No BPF compilation, verifier load or kernel change is tested.
+
+Fresh pipes contain anonymous written bytes or file-backed bytes spliced from a memfd. The client duplicates the buffer with `tee` or writes an independent copy, mutates the source file, then closes the source pipe and file in both orders. Snapshots under the pipe mutex observe page identity, offset, flags, reference count and stored methods. After a completed `synchronize_rcu()` and a scheduled hold, the survivor reads one byte and drains to EOF.
+
+The [cases, snapshots and verdicts](px1-tee-pipe-buffer-lifetime-20261010a.cases.csv) show that tee adds a reference and preserves the original page and methods. Once the original owners close, the survivor retains the last page reference even after the grace period. File-backed tee buffers still carry confirm/release methods and expose the source mutation; independent written copies expose the original bytes. Tee clears the copied buffer's merge flag while retaining its source offset. The designed sequential histories pass; read return and queue removal agree for this ordinary-pipe fixture.
+
+The extract retains its initial host failure from assuming a fixed file-page reference count. Its corrected reading checks the observed baseline and owner-specific changes; see the [reference-count lesson](../../lessons/pipe-page-reference-count-includes-non-pipe-holders.md). It reassembles only the specifically observed clocksource insertions, including a split timestamp, and retains their fragments. Raw is unchanged; the [serial-record lesson](../../lessons/interleaved-serial-records.md) applies.
+
+Current assessment: closing the initial owners and waiting for RCU does not retire an independently queued pipe buffer. This is a concrete page/data/method lifetime observation. Code remains resident throughout; no component publication, code reclamation, migration, concurrent reader or Linux transaction guarantee is tested. Timings include syscalls, instrumentation, scheduling and clocksource disturbances, so they establish no isolated operation cost, general grace-period bound or WK gain.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].path,docs/history/data/px3-bit-update-shared-word-20261010-01.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].paragraphs,7
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].text,"# Concurrent distinct-bit updates can lose changes in one shared word
+
+Recorded from `results/px3-bit-update-shared-word-20261010-01/`. GCC 13.3.0 builds a native module against frozen `b809cfaaf37b` headers. QEMU 8.2.2 runs four-vCPU/512-MiB KVM on existing Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC, built with GNU ld 2.42; the guest reports AMD EPYC 7R12. This is native instruction execution, with no LLVM lowering, BPF verifier or JIT result.
+
+Workers pinned to CPUs 0–3 begin together, execute one 64-bit register-indexed BTS/BTR/BTC with or without LOCK, then immediately capture CF. They select either the same bit or distinct low bits in the same aligned ordinary-RAM word. Guards, unrelated bits and context are checked; completion and joins precede removal. Native and independent saved analysis enumerate every worker order and compare the complete final word together with every returned old-bit carry.
+
+The [trial observations](px3-bit-update-shared-word-20261010-01.cases.csv) and [grouped audit](px3-bit-update-shared-word-20261010-01.grouped-audit.csv) retain memory, carries, worker assignments, guards, timings and verdicts. All LOCK observations fit a complete serial order. An unprefixed distinct-bit BTR case returns each correct old bit but loses some clears; unprefixed shared-bit BTC cases also fit no serial order. Other unprefixed samples fitting an order do not grant atomicity. Correct carry values alone cannot establish that all memory changes survived. The [producer report](../../../experiments/proto/bit-update-shared-word/README.md) and [shared-word lesson](../../lessons/distinct-bit-updates-share-a-memory-word.md) retain that distinction.
+
+Current assessment: distinct logical bits share a read/modify/write footprint. The compiler must preserve opcode, prefix, selected bit, carry and memory effects together; adding LOCK changes an unlocked source contract. This bounded sample establishes no universal frequency, software expansion equivalence, other widths, faults, MMIO, interrupt entry or compiled replacement. Operation windows include dispatch, SETC, clocks and contention, with zero-resolution readings and untraced outliers; they establish no cycle cost, speed ranking, native/BPF overhead or WK gain.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].path,docs/history/data/px3-cache-hint-fault-contract-20261010-01.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].paragraphs,17
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].text,"# px3-cache-hint-fault-contract-20261010-01
+
+Recorded 2026-10-10 from `results/px3-cache-hint-fault-contract-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+The existing committed document records experiment context and inputs:
+
+Experiment context and CSV data: [experiments/proto/cache-hint-fault-contract/README.md](../../../experiments/proto/cache-hint-fault-contract/README.md).
+
+Recorded command/input/tool observations:
+
+- `px3-cache-hint-fault-contract-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+- `px3-cache-hint-fault-contract-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+
+Observed results (source statements, including failed attempts):
+
+- `px3-cache-hint-fault-contract-20261010-01/audit-summary.json.gz`: totals.failures=0
+- `px3-cache-hint-fault-contract-20261010-01/probe-disassembly.log.gz`: 4f7: R_X86_64_PLT32	__stack_chk_fail-0x4
+- `px3-cache-hint-fault-contract-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
+- `px3-cache-hint-fault-contract-20261010-01/audit-summary.json.gz`: totals.cases=320
+- `px3-cache-hint-fault-contract-20261010-01/audit-summary.json.gz`: totals.interrupts=160
+- `px3-cache-hint-fault-contract-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.385341] PX3_CACHEFAULT_TAIL context=1 kind=4 source_slot=3 trial=7 value_errors=0 flag_errors=0 fault_errors=0 elapsed_ns=4700 wait_ns=532160 context_errors=0 timeout=0
+- `px3-cache-hint-fault-contract-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.385342] PX3_CACHEFAULT_RESULT cases=320 interrupts=160 faults=112 page_faults=64 successes=208 failures=0
+- `px3-cache-hint-fault-contract-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.424525] busybox (73) used greatest stack depth: 13800 bytes left
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+CSV extracts: [px3-cache-hint-fault-contract-20261010-01.001.csv](px3-cache-hint-fault-contract-20261010-01.001.csv), [px3-cache-hint-fault-contract-20261010-01.002.csv](px3-cache-hint-fault-contract-20261010-01.002.csv).
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].path,docs/history/data/px3-xadd-memory-ticket-races-20261010-02.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].paragraphs,7
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].text,"# Memory XADD needs LOCK to allocate unique shared tickets
+
+Recorded from `results/px3-xadd-memory-ticket-races-20261010-02/`. GCC/G++ 13.3.0 and GNU ld 2.42 build against frozen `b809cfaaf37b` headers. QEMU 8.2.2 runs four-vCPU/512-MiB KVM on existing Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC; the guest reports AMD EPYC 7R12. This is native execution, with no LLVM/BPF/verifier/JIT result. The [producer report](../../../experiments/proto/xadd-memory-ticket-races/README.md) retains disassembly and the complete ticket audit.
+
+Four pinned workers begin together and each performs a fixed loop of XADD increments on aligned ordinary RAM. Unprefixed and explicit LOCK forms run at narrow and wide widths. Each worker saves the complete returned register into private storage; release/acquire completion and joins precede export. Guards, context and narrow high halves are checked. There is no inner-loop synchronization or forced mid-instruction schedule.
+
+The [guest records](px3-xadd-memory-ticket-races-20261010-02.records.csv) and [trial audit](px3-xadd-memory-ticket-races-20261010-02.trial-audit.csv) preserve final counters, unique tickets, missing values and failures. LOCK returns every expected old value once and reaches the expected final count. Unprefixed trials lose increments and repeat tickets; these are distinct quantities. The [grouped audit](px3-xadd-memory-ticket-races-20261010-02.grouped-audit.csv) preserves their observed distributions. The [worker streams](px3-xadd-memory-ticket-races-20261010-02.worker-streams.csv) show returns beyond the final counter snapshot and some repeated/decreasing returns within a worker: that final snapshot is not an upper bound on values already returned. Narrow returned registers are zero-extended while memory's upper half is retained. Flags are unmeasured.
+
+Current assessment: the [shared-ticket lesson](../../lessons/memory-xadd-needs-lock-for-shared-tickets.md) accurately distinguishes unprefixed read/modify/write from LOCK semantics. The failed [first build](px3-xadd-memory-ticket-races-20261010-01.md) remains separate. No fault/MMIO/unaligned behavior, universal race frequency, software expansion equivalence, interrupt entry or compiled replacement is established. Worker timings include the loop, ticket stores, dispatch clocks, scheduling and contention; the unlocked form does different work semantically and cannot establish a performance advantage, instruction-cycle cost, native/BPF overhead or WK gain.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].path,docs/history/data/sc-binding-values-20261010.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].paragraphs,6
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].text,"# Static-call binding-value host controls in progress
+
+Recorded from `results/sc-binding-values-20261010/`. The [binding observations](sc-binding-values-20261010.bindings.csv) retain source/IR/BTF descriptions, initial and updated targets, nullable/unknown flows and fixture call sites. An initial sample describes a known add target and an update selecting add or xor; an open update retains parameter-flow uncertainty. These describe possible values and signatures, rather than executed targets or current pointer authority.
+
+The directory has grown to include corrected host controls and selected fixture preparation while the producing SC lane is still working. This review does not infer success from an IR or bitcode filename, and the recorded observations are a snapshot rather than a terminal assessment. No KVM load, stock verdict, runtime binding or replacement measurement is retained in this snapshot.
+
+Current assessment: active compiler diagnostics only, with raw held for the producer's completed report. These controls establish no Linux closure admission, BusyBox boot or WK gain.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].path,docs/history/data/sc-binding-values-20261010.tar.gz.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].paragraphs,20
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].text,"# sc-binding-values-20261010.tar.gz
+
+Recorded 2026-10-10 from `results/sc-binding-values-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+The existing committed document records experiment context and inputs:
+
+From [experiments/sc-static-calls/BINDING-VALUES-20261010.md](../../../experiments/sc-static-calls/BINDING-VALUES-20261010.md):
+
+> Key CSV. Raw:
+> `results/sc-binding-values-20261010.tar.gz` (`reference_probe.cpp`, selected
+> inputs, `reference-query-final.json`, `static-tests-final.log`, `static-controls-final/`,
+> `indirect-tests.log`, `indirect-controls/`, `codegen-counts.json`, `bound.o`,
+> `codegen.txt`, build logs and frozen source). Failed discovery/expectation checks
+> and the metadata-losing intermediate IR are retained. LLVM 18.1.3; canonical
+> IR/BTF read in place. WK `132432` remains **2,904 admitted / 2,696 complete**;
+> clock is still first in the saved ranking.
+
+Recorded command/input/tool observations:
+
+- `sc-binding-values-20261010/clang-version.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
+- `sc-binding-values-20261010/commands.txt`: Build: sh tools/componentizer/static_calls/build.sh .build/sc-binding-values-20261010/static-calls.so
+- `sc-binding-values-20261010/commands.txt`: Static: python3 tools/componentizer/static_calls/test.py --plugin .build/sc-binding-values-20261010/static-calls.so --out results/sc-binding-values-20261010/static-controls-final
+
+Observed results (source statements, including failed attempts):
+
+- `sc-binding-values-20261010/checks.json`: read_only_failure=metadata kind interning; fixed
+- `sc-binding-values-20261010/checks.json`: rebind_failure=deleteBody removed metadata; fixed
+- `sc-binding-values-20261010/build-final.log`: In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:
+- `sc-binding-values-20261010/build-fixed.log`: In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:
+- `sc-binding-values-20261010/build.log`: In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:
+- `sc-binding-values-20261010/static-tests.log`: Initialized key/value reads stay paired; key stores and unknown public inputs remain open: pass
+- `sc-binding-values-20261010/static-tests.log`: Static update uses copied source field effects; unknown writers remain open: pass
+- `sc-binding-values-20261010/static-tests.log`: Nested record/union initializer leaves and nested source stores retained: pass
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 467 regular files and read 179 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+Extraction limitations (current raw availability is recorded in the inventory):
+
+- sc-binding-values-20261010/selected-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+CSV extracts: [sc-binding-values-20261010.tar.gz.001.csv](sc-binding-values-20261010.tar.gz.001.csv), [sc-binding-values-20261010.tar.gz.002.csv](sc-binding-values-20261010.tar.gz.002.csv), [sc-binding-values-20261010.tar.gz.003.csv](sc-binding-values-20261010.tar.gz.003.csv), [sc-binding-values-20261010.tar.gz.004.csv](sc-binding-values-20261010.tar.gz.004.csv), [sc-binding-values-20261010.tar.gz.005.csv](sc-binding-values-20261010.tar.gz.005.csv), [sc-binding-values-20261010.tar.gz.006.csv](sc-binding-values-20261010.tar.gz.006.csv), [sc-binding-values-20261010.tar.gz.007.csv](sc-binding-values-20261010.tar.gz.007.csv), [sc-binding-values-20261010.tar.gz.008.csv](sc-binding-values-20261010.tar.gz.008.csv).
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].path,docs/history/data/sc-bitfield-code-transport-20261009-archive-audit.json.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].paragraphs,8
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].text,"# Deferred bitfield-code archive audit
+
+Raw: `results/sc-bitfield-code-transport-20261009-archive-audit.json`. [Key CSV](sc-bitfield-code-transport-20261009-archive-audit.json.001.csv) preserves saved commands, identities, verdicts and prior technical observations. This review uses saved evidence; it launches no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Saved archive and compiler-effect checks | None; bookkeeping only | No differential execution. |
+
+## Current result and open problems
+
+The CSV preserves saved inventory, source ownership and compiler checks, including retained target/call sets and added writer accounting. The [compiler record](sc-bitfield-code-transport-20261009.tar.gz.md) owns the substantive deferred decision; archive hashes and artifact counts establish no admission or guest execution.
+
+Missing identities remain unknown. Extracted log repetitions retain occurrence counts and source coordinates, with no claim to preserve their full ordering. Historical raw paths identify the original record.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `a99b0e26`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[21].path,docs/history/data/sc-bitfield-code-transport-20261009-commit.json.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[21].paragraphs,8
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[21].text,"# Deferred bitfield-code publication record
+
+Raw: `results/sc-bitfield-code-transport-20261009-commit.json`. [Key CSV](sc-bitfield-code-transport-20261009-commit.json.001.csv) preserves saved commands, identities, verdicts and prior technical observations. This review uses saved evidence; it launches no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Historical publication of deferred report | None; bookkeeping only | No differential execution. |
+
+## Current result and open problems
+
+The CSV preserves source commit `b0232b932d7d1bc444f3173ce126214e02865ed7`, archive path, reported push/owned-path checks and expanded-raw removal statement. These are historical publication observations. The [compiler record](sc-bitfield-code-transport-20261009.tar.gz.md) keeps the candidate deferred and unshipped; this record supplies no new compiler behavior or admission.
+
+Missing identities remain unknown. Extracted log repetitions retain occurrence counts and source coordinates, with no claim to preserve their full ordering. Historical raw paths identify the original record.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `9d77236d`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[22].path,docs/history/data/sc-bitfield-code-transport-20261009.tar.gz.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[22].paragraphs,10
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[22].text,"# Non-overlapping native bitfields: deferred code transport
+
+Raw: `results/sc-bitfield-code-transport-20261009.tar.gz`. [Key CSV](sc-bitfield-code-transport-20261009.tar.gz.001.csv); [all companion CSVs](INDEX.md) preserves saved commands, identities, verdicts and prior technical observations. This review uses saved evidence; it launches no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Non-overlapping native bitfields retain exact code slots; candidate not shipped | 0 credited; no closed target set or call lowering | Saved host build and static/indirect compiler suites pass; KVM differential not executed. |
+
+## Current result and open problems
+
+The saved decision defers the candidate: there is no closed target set, no call lowering and no CORE member effect site. It repairs neither prioritized APIC-read nor clocksource-read hub. Its owned product source was restored to the committed baseline; the historical publication shipped only the report.
+
+Against SC baseline `ba3e7697`, 22 previously unassigned writes become 18 data writes and four scoped callback writes in device construction. Seven object summaries expand; no new field, target producer, null producer, copy source or closed field is credited. Existing fields, targets, prototypes, callback arguments, source identities, assembly body calls, object effects and static bindings remain retained. Field-binding rows retain every target and add writer accounting; the final checks do not claim identical report bytes. These are compiler effects, not newly admitted functions.
+
+The initial comparison-attempt check has `field_binding_targets_and_calls_unchanged=false`; the final checks explicitly separate preserved target/call sets from added writers. Saved guarded build, compiler discovery and static/indirect suites pass. Original commands, image comparisons, early missing-file and assembly failures remain in the CSV. This is historical LLVM 18.1.3 host evidence, with no original Linux-function execution, stock admission or KVM differential inferred. Pending full-WK language in the summary does not override the later deferred/not-shipped decision or attribute today's gains to this candidate. Bounded source checks establish no semantic proof or boot/BusyBox result.
+
+Missing identities remain unknown. Extracted log repetitions retain occurrence counts and source coordinates, with no claim to preserve their full ordering. Historical raw paths identify the original record.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `a99b0e26`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[23].path,docs/history/data/v-core-integer-abi-20261010.tar.gz.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[23].paragraphs,7
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[23].text,"# Integer result description recovery emits scoped original Linux bodies
+
+Recorded from `results/v-core-integer-abi-20261010.tar.gz`. LLVM 18.1.3 targets BPF v3 using canonical `20261006-2d3e88d9f` references and a previously prepared linked module in place. This archive runs scoped host compilation of `inode_set_ctime_current`, `inode_set_ctime_to_ts`, `fill_from_stack` and `bpf_get_inode`, preserving frozen-reader/ABI failures beside current emission. DA reads the archive only and does not access active WK data or canonical payloads.
+
+The [per-function outcomes](v-core-integer-abi-20261010.tar.gz.outcomes.csv) retain aggregate-return/only-small-return failures, current emitted object outcomes and final prototypes. The [scope checks](v-core-integer-abi-20261010.tar.gz.scope-checks.csv) record matching private result layout between separate caller and callee descriptions. Recovering the ordinary callee's integer-result description is necessary: changing only the ABI plugin cannot recover information omitted by the frozen reader. Logical source types remain, while physical integer results use explicit output storage. The pointer-returning caller's barrier can arise from a callee's aggregate result rather than its own visible pointer return.
+
+The [input and tool scope](v-core-integer-abi-20261010.tar.gz.references.csv) identifies the prepared-input selection and referenced frozen tools. The [producer report](../../../experiments/v-verifier/INTEGER-ABI-CORE-20261010.md) distinguishes this scoped emission from its earlier independently published integer-record KVM control, which is not rerun here. The [integer-argument lesson](../../lessons/scalarized-integer-record-arguments.md) and [aggregate-result lesson](../../lessons/native-sret-is-still-an-aggregate-result.md) retain the underlying calling-convention obligations.
+
+Current assessment: this is successful host emission and matching result-layout evidence for the selected originals. Stock admission and Linux execution remain unmeasured, and a concurrent containing WK run is separate evidence. It adds no new memory contract, verifier rule, whole-image result or WK gain.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[24].path,docs/history/data/v-cursor-member-regression-20261009.tar.gz.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[24].paragraphs,10
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[24].text,"# Preserve non-null memory through constant offsets and pointer joins: historical evidence
+
+Raw: `results/v-cursor-member-regression-20261009.tar.gz`. Original key data: [v-cursor-member-regression-20261009.tar.gz.001.csv](v-cursor-member-regression-20261009.tar.gz.001.csv), [v-cursor-member-regression-20261009.tar.gz.002.csv](v-cursor-member-regression-20261009.tar.gz.002.csv), [v-cursor-member-regression-20261009.tar.gz.003.csv](v-cursor-member-regression-20261009.tar.gz.003.csv).
+[Source/schema extract](v-cursor-member-regression-20261009.tar.gz.schema.csv) preserves all four original tables,
+actual saved writers/consumers, small saved JSON and the previous analysis's
+technical observations. This review ran no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Preserve non-null memory through constant offsets and pointer joins | Historical WK `181325` restores `proc_pid_arch_status`; no isolated rule delta or new admission here | Saved `v_cursor_member_outputs`: 4,096 paired native/eBPF KVM cases, zero differences; both globals independently accepted. Earlier variants reject; stock out-of-object negative remains rejected |
+
+## Current result and open problems
+
+Compiler base `6b4b2c09` plus the memory-call-contract repair; other lowering binaries frozen from WK `151459`. The archived summary still says admission pending; the later [V history](../2026-10-10-v-verifier-rounds.md) confirms caller recovery in mixed WK `181325`, without isolated attribution. The second `seq_put_decimal_ull` caller shares this repair/evidence but its callee still rejects. Core execution remains unmeasured. Completed control uses four vCPUs on execution image #108 (`7ed99443…`), distinct from the canonical WK image. Old checker rejects `buffer + 8`; dynamic nullable arguments remain excluded. Initial invalid-register diagnostics and earlier rejected differential variants remain in the original extracts; only `differential-complete` supplies the saved paired result. The source/schema CSV independently compares its saved native/eBPF payloads and preserves each earlier guest outcome. The out-of-object negative is not executed.
+
+Source/compiler identities, commands and failed attempts remain in CSV.
+Host replay, source inventories and artifact/ELF classifications are build
+diagnostics, with no boot/BusyBox or concurrency proof. Original large lists
+retain their selected counts/distributions; repeated log lines retain
+occurrence/first-last information rather than full repetition order.
+
+## Table meaning
+
+The ownership declarations and decimal expected IDs match historical
+`e3a8a9736` and `1f8543dc9`: owned pointer/count declarations and `zero owner
+field` are distinct directives; IDs belong to the historical fixture image.
+The other two tables already have explicit distinct named headers. Their
+saved C++ writer and image-ID consumer confirm recipe/opcode/encoding,
+operation, descriptor, service and ABI fields. Recipe proof/hash labels
+record historical catalog data; they establish no new proof, admission or
+current-image identity. Exact fixture-table comparison also matches
+`1f8543dc9`. The removed migration route is not restored.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `220d1f2d`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[25].path,docs/history/data/wk-20261010T162136Z.md
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[25].paragraphs,13
+lessons-bindings-and-replay-review-20261010/changed-analysis-scope.json.gz,0,json,paths[25].text,"# wk-20261010T162136Z
+
+Recorded 2026-10-10 from `results/wk-20261010T162136Z`. Run date 2026-10-10T16:21:36Z (name); lane WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is wk 20261010T162136Z. The commands, tables and diagnostics below define the recoverable scope.
+
+Recorded command/input/tool observations:
+
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+
+No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
+
+Key-data format revision: 2.
+
+Reader inspection version: 1.
+
+Extraction limitations (current raw availability is recorded in the inventory):
+
+- No regular raw files were inspected; excluded targets and absent raw supply no execution evidence.
+
+CSV extracts: [wk-20261010T162136Z.001.csv](wk-20261010T162136Z.001.csv).
+"
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,summary.source,9606dcfe6a813db2c9561a838f885ea1126b9157
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,summary.base,f4a0b12b035fd53c2241a403dcceb7e105bb4660
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,64
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,7921
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,4863
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,summary.history_files,13722
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3577
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6405353254
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,127
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,records.length,13754
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,chronology.length,7921
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,64
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],ec05dbc4d8fb954e8b35d48c4b380113fce378f8 2026-10-10 v: verify pending integer result ABI on four core bodies
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],5a62187d899fbc9a6bf1afd967da4408852410db 2026-10-10 docs: complete cursor and scalar-bound transport lessons
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],c16bcb9ea841d1a7c9b79d9bc50111c097a36c32 2026-10-10 docs(data): resolve cursor regression source schemas and preserve paired evidence
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],184aff38fe501973b2287537ca05d50ae46026b6 2026-10-10 wk: publish completed frozen-replay compilation checkpoint
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],d829d86a2cd7f34a416709f43c7cfac4677a0d6a 2026-10-10 docs: extend completed October history review through latest publications
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],b4ddd24ed4ebfe44fcc12f136e8fd835ec665ab1 2026-10-10 docs(m2): record published cursor schema recovery and retention cutoffs
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],d73a31862207de854fb72e9fd97271023cba5556 2026-10-10 proto: measure carry and shared-word bit-update races
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],9ba68150bd77e432ed9a57e438df7376ddb808b5 2026-10-10 docs: complete spliced-page ownership and XADD ticket lessons
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],e7a551c4c87632009a10d7ad98948f75ef68fe1c 2026-10-10 docs: distinguish kernel CPU capacity from guest test topology
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],370e2e1b054441e1ed6c5cb845af3c31fdb11908 2026-10-10 proto: measure carrying cursor across private BPF steps
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],bb58de6947fe5b5526f0c8df99e072585b6fe021 2026-10-10 docs(data): preserve measured outcomes for proto-bpf-private-continuation-scalar-end-20261010
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],8e8c251f1dd00a8ec80862aa75d2aec17acb9b65 2026-10-10 docs(data): preserve measured outcomes for px1-tee-pipe-buffer-lifetime-20261010a
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],648d3a8d80ba81003d4320367e4cfd3d1e9222b4 2026-10-10 docs(data): preserve measured outcomes for px3-xadd-memory-ticket-races-20261010-02
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],41775d6ceef9167266567b260435b0367bb27997 2026-10-10 docs(data): preserve measured outcomes for sc-binding-values-20261010
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],06876786e8a5425d3eaa985290ca6336fba6b1f4 2026-10-10 docs(m2): track pushed cursor recovery and remaining retention cutoffs
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],2e109fd386fc790113b0b7a6c7ec2dc9863d29fa 2026-10-10 docs: scope compiler guest outcome replay and failure text
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],3806adf4c50036ccd17936f929e3f07d150c65f8 2026-10-10 docs: separate silent missing-object fallback from relocation loss
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],a99b0e26f7a1b7224da4773c54fce2c05f3b6d74 2026-10-10 docs: retain corrected replay start and invalid-attempt cleanup scope
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],6248d781754573a1459d9fddf5574c32e64f8c02 2026-10-10 docs: record CPU capacity and guest outcome history audit
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],7e363c6b2f821902c220e8d2d63b7a028e310bcf 2026-10-10 docs(data): retire aged bitfield archive and audit after pushed extracts
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],8f9e5ce23287f3888b1abfcea71251769c8d0222 2026-10-10 docs(m2): record bitfield archive retirement and pending publication cutoff
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],56b29b54f00da03f7ef8e381193eff348f1457dc 2026-10-10 docs(data): resolve October 5 evidence for lk-caller-context-cpp-20261005.tar.gz
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],1a439ab2526b25d7a9d5cb4c790514c121b9900d 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],921de87748beae435f3bc16c431b8aebd8b315da 2026-10-10 docs(data): resolve October 5 evidence for lk-compiled-cut-20261005.tar.gz
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],dd1433a46e9d4db153f21793342cb948d3cdd10f 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],1584cfdca5815abf53ac5a99205c4c00606a117d 2026-10-10 docs(data): resolve October 5 evidence for lk-cpp-admission-units-20261005.tar.gz
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],10662ca70372746a46dddad62c264eee3ec12d6c 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],242af4b00b92107007e68d5bef8f9cbd08813aa0 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],b80fb98cceb204f07958ff96e0279025d5105640 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],7cede4bec76f1e1d1c00d9af9a06faab991e7d17 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],e54b658efb447a0706a2b8e10d8d86c28900ace6 2026-10-10 proto: measure tee buffer lifetime after owner close and RCU
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],c693844f36aa9f3dc394274b8849de9b0a33850a 2026-10-10 docs(data): condense typed exception-load result and preserve prior evidence
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],ef2e3f36adae4525c6d0863fd20b0b9170dd8d51 2026-10-10 WK: publish measured analysis and CSV before retention
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],1a99dc7728a1778705628b12de11a55c26576b27 2026-10-10 proto: measure packed cursor and index returns in BPF steps
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],9d77236db6dbb8ec802d219d21d00ecff44473ad 2026-10-10 docs(data): preserve measured outcomes for lessons-completion-and-inputs-review-20261010
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],d933d0fb03a5e579d75bc893da3587449df1f705 2026-10-10 docs(data): preserve measured outcomes for lessons-scalar-and-ownership-review-20261010
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],86d785e2201d4875c92f4f4bd03305c7c3f25c02 2026-10-10 docs(data): preserve measured outcomes for p-sparse-frame-20261010
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],00a9e2ce6b65fb638d6695980818c190384cf258 2026-10-10 docs(data): preserve measured outcomes for proto-bpf-private-continuation-carried-cursor-20261010
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],d49db236c370a6531def7a7cb8b2652f0c329591 2026-10-10 docs(data): preserve measured outcomes for proto-bpf-private-continuation-packed-progress-20261010
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],5f1cd414caa7643d2d93771a96e6ab77e34afc52 2026-10-10 docs(data): retire aged bitfield publication raw after pushed evidence
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],43d1d9174bf53874f7f0b8dafec11571aca5f6ff 2026-10-10 docs(data): preserve measured outcomes for px3-bit-update-shared-word-20261010-01
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],389c89a5520a3211c38feffca18488b7f59cca54 2026-10-10 docs(data): preserve measured outcomes for v-core-integer-abi-20261010.tar.gz
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],f485318055792bf2f51f2c0da0b60d7c136349bd 2026-10-10 WK: publish measured analysis and CSV before retention
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],46166928c014640260147a66348bd2eb333d07f1 2026-10-10 docs(data): link caller-context handoff to its historical document
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],33bcb798e40388d3c2d6f0806da6815cd5e7cfc3 2026-10-10 WK: publish whole-image compilation and stock admission results
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],e8723ecbb1fa34cb4522684cfa58a772ff575bc3 2026-10-10 docs: scope fetched-atomic target selection and guest evidence
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],eac990b5fb016a47de1eb91fa266b17507565af1 2026-10-10 docs(m2): record complete bitfield retirement and prepared fault-load record
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],fc2355d0e591e3b8cc3af13573caf7270eec4d01 2026-10-10 docs(data): record linkage and compiled-cut archive retirements
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],ceec01bc15673e4f3bf54022752750485e5080e2 2026-10-10 proto: measure cache hint and flush address faults
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],482b7191594bdb3e92f65ae72b1784434c1a2be8 2026-10-10 docs: publish scalar and ownership lesson review with check data
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],e04638c332298c77e99896ae57bf418b4a9d2438 2026-10-10 docs: index scalar and ownership lessons with owned hunks
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],fe420416bdb3d1a78d9f8abca89addf39c74ed81 2026-10-10 docs: distinguish source load alignment from pointee admission
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],36bf558903efc9f546fee56f81b6ba4fcc59e6e7 2026-10-10 docs(data): preserve measured outcomes for lessons-scalar-and-ownership-review-20261010
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],f9435801ddba2bce8463e269de2e7c4107d04b16 2026-10-10 docs: record atomic target and load alignment history audit
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],1f0b6db49d2850fccd470ea0c276bf9d12b36100 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],220d1f2d66bca3b497866b7ecf4f9e9152e31f85 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],49244d034efa940fd90f8153d155b33904e9d68d 2026-10-10 docs: record LS staged-file capture and refresh review checks
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],97b3550aafda2314ae8d90b225576dff57143bb5 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[58],4134986316320fae3bbdb916ef6cc1ac86162edd 2026-10-10 docs(data): retire aged cursor regression raw after pushed schema and evidence
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[59],3b8be8d61ad8a993e0b8e12de3dfde44961ccb5c 2026-10-10 sc: normalize static binding value check extract
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[60],8f93b678cb29da778ef741bf6dddc178b1317578 2026-10-10 docs: update LS scalar and ownership review status
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[61],dadfb9a52770b1ce2c08583a46dc388115a226d0 2026-10-10 wk: publish audited replay timing and current-source handoff
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[62],a61a9e9da155e5bd9e96dbba43574de528414fe3 2026-10-10 docs(m2): record cursor retirement and pending WK comparison publication
+lessons-bindings-and-replay-review-20261010/source-inventory.json.gz,0,json,delta_chronology[63],9606dcfe6a813db2c9561a838f885ea1126b9157 2026-10-10 docs(m2): join completed prior-plugin verdicts without replacing canonical coverage
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,31,observation,text,- **09-08:** [A newer LLVM reader rejected legacy textual constant expressions](../lessons/llvm-text-ir-version-upgrade.md) — LLVM 18 PHI-edge expressions required upstream bitcode upgrading for LLVM 19; parsing and emission supplied no pointer authority.
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,35,observation,text,+- **09-08:** [The generic BPF target could not emit atomic fetched results](../lessons/atomic-return-required-bpf-isa-target.md) — v3 repaired the observed compiler failure; helper defaults/reuse and modified-kernel sequential fixture scoped. Complete faithful stock-admitted workload remains **open**.
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,36,observation,text,+- **09-08:** [Weak alignment split a full-width per-CPU read](../lessons/source-load-width-and-alignment.md) — Explicit/implicit controls and four image groups scoped; actual wide-load result still failed scalar dereference. Faithful complete typed-memory admission remains **open**.
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,39,observation,text,- **09-08:** [A focused copy fixture bypassed the full pass’s earlier lowering](../lessons/fixture-bypassed-production-pass-order.md) — Production stack-copy route repaired; exact unchanged operation reused earlier bounded KVM evidence.
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,43,observation,text,"- **09-09:** [A struct-only storage analysis missed pointer-array slots](../lessons/nested-pointer-array-analysis-gap.md) — Nested slot traversal repaired; live-load controls passed on host, but actual-image materialization stayed zero and exported dynamic table authority remains **open**."
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,50,observation,text,- **09-20:** [Native JIT bytes depended on their final addresses](../lessons/jit-image-bytes-depend-on-final-address.md) — Final-address displacements explain cross-boot native hashes; no failed equality gate is invented; complete compiled loading remains open.
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,54,observation,text,- **09-21:** [The CPU handoff replaced its real failure status with -1](../lessons/cpu-failure-status-collapsed.md) — Actual signed error retained; old executor retired; full compiled CPU bootstrap remains **open**.
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,55,observation,text,- **09-21:** [Rollback did not retain which package admission stage failed](../lessons/rollback-lost-admission-stage.md) — Stage/error retained after candidate cleanup; real compiled switching failure paths remain **open**.
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,64,observation,text,"-The [collection](before-2026-10-problems.md) contains 367 individually documented problems bearing on the compiler, kernel/BPF, stock verifier, KVM, workspace/build infrastructure and organization, plus three summaries of unrelated historical work. The [consolidation table](before-2026-10-consolidation.csv) preserves the 99 workload, evaluation-harness and test-patch/trajectory problems absorbed into those summaries, including their dates, verdicts and immutable links to the previously published detail. This reorganizes the original 359-problem reading pass; it does not discard its source coverage. Each current chronological target appears once in the grouped index. The lesson files contain evidence, root cause, options, current rule and early detection. Historical questions left unexecuted or undiagnosed remain marked open; completing this documentation lane does not complete the compiler or revive the retired architectures."
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,65,observation,text,"+The [collection](before-2026-10-problems.md) contains 368 individually documented problems bearing on the compiler, kernel/BPF, stock verifier, KVM, workspace/build infrastructure and organization, plus three summaries of unrelated historical work. The [consolidation table](before-2026-10-consolidation.csv) preserves the 99 workload, evaluation-harness and test-patch/trajectory problems absorbed into those summaries, including their dates, verdicts and immutable links to the previously published detail. This reorganizes the original 359-problem reading pass; it does not discard its source coverage. Each current chronological target appears once in the grouped index. The lesson files contain evidence, root cause, options, current rule and early detection. Historical questions left unexecuted or undiagnosed remain marked open; completing this documentation lane does not complete the compiler or revive the retired architectures."
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,67,observation,text,"The lane read all 1,203 full commit messages selected through `2026-09-30T23:59:59Z`, from the first commit, [4918f885](https://github.com/eunomia-bpf/ebpfos/commit/4918f885), to the September 30 history. Git's date filter determines membership; the collection explains its calendar-date convention. The initial phase/history/operator documents and whole historical design snapshots were read, followed by the remaining experiment and review documents. The [path-level reading register](before-2026-10-reading.csv) accounts for all **940 distinct Markdown paths** touched by that era's log. Nine are identical archived copies of already-read documents; the register identifies their source. Recorded continuation references identify the whole snapshot read; empty reference fields identify the initial reading pass, without inventing an exact revision record. This is coverage of retained documents and selected whole snapshots, not a claim that every historical edit of every document was independently reread."
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,72,observation,text,"Validation at [9d13596bff3b](https://github.com/eunomia-bpf/ebpfos/commit/9d13596bff3b) passed for **370 chronological targets**, **1,566 parent-repository and 88 kernel Git objects**, sorted dates, one grouped-index entry and all five sections per target, resolving local/consolidation links, all 99 exact original mappings, all 940 reading paths and all 1,203 parent-era commit memberships. Both existing CSVs remain below 1 MB. Concurrent dirty Markdown was checked at its committed version. This follow-up created no results directory or execution dataset, ran no compiler/host/KVM control, deleted no raw, copied no canonical IR/BTF/image and changed no product code. Small batches staged and pushed only explicit owned paths/hunks while preserving concurrent work."
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,83,observation,text,"+Whole retained September 9 outcome README and six-row checks.json were read. Whole September 20 authentic-request diagnosis, command and identity records were also read; their BTF mismatch is already documented and supplies no separate capacity-repair witness. The large historical TODO was a scoped locator read, not a fresh whole-document claim; neither its large raw guest stream nor a binary request/image was copied or executed. Whole existing QEMU-outcome, requested-versus-online CPU, verifier-memory and load-versus-execution lessons were read. AGENTS/current design were read whole; current index/TODO/chronology were scoped. Original completed coverage remains **940 whole-document paths, 1,203 full parent bodies and 103 project-kernel bodies**."
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,85,observation,text,"+The new lesson distinguishes a dedicated builder's chosen CONFIG_NR_CPUS=4 from a general runner's needed capacity of at least four. The September 20 patch fixes that lower-bound prerequisite while preserving the actual four-vCPU request and boot observation. Its terse one-file change adds no dedicated fixture, blocked larger-capacity run or paired repaired guest; a capacity-eight example is an explicit source-predicate illustration. Neither configured capacity nor four-online boot proves workers ran on all CPUs, SMP ordering or complete compiled initialization. The later ACPI discovery omission and earlier secondary-CPU data initialization are different problems and are linked rather than duplicated. No unsupported CPU gate, verifier change, timing benefit or stock-admission gain is proposed."
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,85,field,CONFIG_NR_CPUS,4
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,87,observation,text,"+The outcome extension ties the six replay decisions to their actual extract: one retained-v82 text input and five controlled shell cases, with normal-stage acceptance still awaiting artifact checks. These are not six KVM runs. The September 19 added prefix check rejects one diagnostic spelling while retaining the other status/CPU/token conditions; it adds no dedicated witness and is not an exhaustive verifier parser. Guest observations, emulator exit, load verdict and completed artifact remain separate. The historical native/arena service and its exported bytes are retired diagnostic infrastructure, not a complete current Linux closure or compiled BusyBox result."
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,89,observation,text,"+Validation at [2e109fd386fc](https://github.com/eunomia-bpf/ebpfos/commit/2e109fd386fc790113b0b7a6c7ec2dc9863d29fa) passed for **371 chronological targets**, **1,573 parent-repository and 89 kernel Git objects**, sorted dates, one grouped-index entry and all five sections per target, resolving local/consolidation links, all 99 exact original mappings, all 940 reading paths and all 1,203 parent-era commit memberships. Both existing CSVs remain below 1 MB. Concurrent dirty Markdown was checked at its committed version. This follow-up created no results directory or execution dataset, ran no compiler/host/KVM control, deleted no raw, copied no canonical IR/BTF/image and changed no product code. Small batches staged and pushed only explicit owned paths/hunks while preserving concurrent work."
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,94,observation,text,"+A September 8 backend review on 2026-10-10 extends two existing problems: [fetched-atomic target selection](../lessons/atomic-return-required-bpf-isa-target.md), pushed in [e8723ecbb](https://github.com/eunomia-bpf/ebpfos/commit/e8723ecbb), and [source-load alignment](../lessons/source-load-width-and-alignment.md), pushed in [fe420416b](https://github.com/eunomia-bpf/ebpfos/commit/fe420416bdb3). Each batch updates its matching single grouped-index and chronological line. The ordinary atomic result-layout repair, consumed condition flags, provider-accounting repair, backend call encoding and pointer authority already have lessons and receive no duplicate files. The collection remains **371 targets: 368 detailed lessons and three unrelated-topic summaries**, preserving all 99 original mappings."
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,96,observation,text,"+Six distinct complete parent bodies were reread in three full-body selections using `git log --reverse --format='%H%n%cI%n%B'`: two bodies with `--since=2026-08-25T00:00:00Z --until=2026-09-09T00:00:00Z -- tools/component-gen/stack_local_lowering.inc tools/component-gen/source_pointer_storage.inc tools/component-gen/source_asm_lifting.inc`; three with `--since=2026-09-07T00:00:00Z --until=2026-09-10T00:00:00Z -- results/llvm-source-atomic-execution-20260908-v72 tests/llvm-source-atomics tools/component-gen/source_atomic_lowering.inc`; and one with `--since=2026-09-07T00:00:00Z --until=2026-09-09T00:00:00Z -- results/pointer-load-alignment-20260908`. Those memberships are a04d0378, de0c47de, 53612f78, 1f31fab7, 213ca7ee and 04cb96a0. A queried path need not exist in the snapshot; the result-path selections locate the actual atomic implementation. These supplemental reads do not add members to the original full-era register."
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,96,field,format,'%H%n%cI%n%B'`:
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,96,field,since,2026-08-25T00:00:00Z
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,96,field,until,2026-09-09T00:00:00Z
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,96,field,since,2026-09-07T00:00:00Z
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,96,field,until,2026-09-10T00:00:00Z
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,96,field,since,2026-09-07T00:00:00Z
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,96,field,until,2026-09-09T00:00:00Z
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,100,observation,text,"+Whole initial and later atomic reviews, original generic-backend failure, identity/command records, host logs and 197-line atomic guest stream were read. Whole alignment report, before/after compiler extract, four-group image extract, source identities, generator command and generation/portal/request/test logs were read, along with the failed 283-line v58 guest stream and its identity/command/status records. Bounded displays recovered combined output clips; neither a binary operation nor a canonical image/IR/BTF was copied. Whole existing target, load-alignment, result-layout, optimizer-effect, call-encoding and source-versus-storage lessons were read. AGENTS/current design were read whole; current index/TODO/chronology and reading checkpoint were scoped bookkeeping reads. Original completed coverage remains **940 whole-document paths, 1,203 full parent bodies and 103 project-kernel bodies**."
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,102,observation,text,"+The atomic extension connects the retained XADD-return compiler failure to explicit v3 selection, distinguishing the image command-line default from the helper's generic default. The reuse control treats an absent historical target as generic; it refuses that object for v3, rather than refusing every historical object regardless of the requested ISA. The selected Clang-19 path and LLVM-18 transformation are recorded as source facts, without inventing a missing compiler version banner. Its guest has four online CPUs but one sequential ARRAY-map test invocation on modified Linux 7.1.8+; no simultaneous contention, arbitrary object authority, separately compiled native-assembly oracle or unchanged-stock-kernel comparison is supplied. The existing result-layout lesson retains the old-value and flag details. Today's faithful C++ compilation, complete memory effects and real stock admission remain the product obligations."
+lessons-bindings-and-replay-review-20261010/era-owner-idiom-patch.txt.gz,106,observation,text,"+Validation at [fe420416bdb3](https://github.com/eunomia-bpf/ebpfos/commit/fe420416bdb3) passed for **371 chronological targets**, **1,584 parent-repository and 89 kernel Git objects**, sorted dates, one grouped-index entry and all five sections per target, resolving local/consolidation links, all 99 exact original mappings, all 940 reading paths and all 1,203 parent-era commit memberships. Both existing CSVs remain below 1 MB. Concurrent dirty Markdown was checked at its committed version. This follow-up created no results directory or execution dataset, ran no compiler/host/KVM control, deleted no raw, copied no canonical IR/BTF/image and changed no product code. Small batches staged and pushed only explicit owned paths/hunks while preserving concurrent work. An index-lock collision was retried after checking that only this lane's three paths were staged; other lanes' staged batches were allowed to finish before later mutations."
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,source,9606dcfe6a813db2c9561a838f885ea1126b9157
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths.length,24
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[0].path,docs/history/data/lessons-completion-and-inputs-review-20261010.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[0].paragraphs,6
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[0].text,"# Completed completion-result, atomic-effect and prepared-input source review
+
+Recorded from `results/lessons-completion-and-inputs-review-20261010/`. The [source scope](lessons-completion-and-inputs-review-20261010.review-scope.csv) and [selected analyses](lessons-completion-and-inputs-review-20261010.changed-analysis.csv) identify the fixed committed delta from `03b7c8ff5` through `dbb92c34f`. Compressed complete delta bodies and era/owner/idiom changes remain reading inputs. The producer has now pushed its [completed assessment](../2026-10-10-lessons-completion-and-inputs-followup.md) and [publication extract](../2026-10-10-lessons-completion-and-inputs-followup.csv), resolving the earlier collection hold.
+
+The assessment separates complete selected prose/patch readings from large inventories and scoped locators. It retains private-step early-stop/returned-flag admission effects, implicit memory exchange, existing pipe-buffer modes, used-initializer dependencies and frozen replay input repair. Its [documentation checks](lessons-completion-and-inputs-review-20261010.documentation-checks.csv) preserve publication and historical availability scope; membership totals cannot establish fresh reading of every inventoried data cell. The [failed extraction](lessons-completion-and-inputs-review-20261010.extract-attempt.csv) preserves a temporary orchestration path retaining the previous suffix, separately from later completed output. This is no compiler or guest failure.
+
+Current assessment: the published reading report supports releasing the collection hold. This documentation review itself ran no compiler, stock verifier or guest and establishes no new admission, runtime replacement or WK result. Later owner publications remain outside its fixed source claims.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[1].path,docs/history/data/lessons-scalar-and-ownership-review-20261010.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[1].paragraphs,6
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[1].text,"# Completed scalar-progress, queued-ownership and preparation source review
+
+Recorded from `results/lessons-scalar-and-ownership-review-20261010/`. The [review scope](lessons-scalar-and-ownership-review-20261010.review-scope.csv), [selected analyses](lessons-scalar-and-ownership-review-20261010.changed-analysis.csv) and [publication scope](lessons-scalar-and-ownership-review-20261010.publication-scope.csv) retain the fixed delta from `dbb92c34f` through `f4a0b12b0`. Compressed complete delta bodies, era/owner/idiom changes and supplemental prose are reading inputs.
+
+The producer has now pushed its [completed assessment](../2026-10-10-lessons-scalar-and-ownership-followup.md) and [publication extract](../2026-10-10-lessons-scalar-and-ownership-followup.csv). It separates complete selected readings from inventories and scoped locators. Findings cover returned cursor and captured end, retained spliced-page ownership, native XADD tickets, required source-object preparation and frozen replay inputs. Later distinct-bit, page-reference and carried-cursor readings serve indexing only and do not expand its fixed-source completion claim. The [documentation checks](lessons-scalar-and-ownership-review-20261010.documentation-checks.csv) retain publication, historical availability and validator scope.
+
+Current assessment: publication of the completed reading resolves the collection hold. Source membership and expanded sizes remain inventory quantities, not evidence of fresh reading of every retained data cell. LS itself ran no compiler, stock verifier or guest and supplies no new admission, runtime replacement or WK result. Each executed experiment retains its producing lane's analysis and bounded conclusions.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[2].path,docs/history/data/lk-caller-context-cpp-20261005.tar.gz.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[2].paragraphs,8
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[2].text,"# C++ linkage-only caller-context retry and stock fixture execution
+
+Recorded from `results/lk-caller-context-cpp-20261005.tar.gz`. Historical LK uses Clang/LLVM 18.1.3 to compile a C fixture whose two syscall entries call the same array reader with fixed indices. The C++ retry changes one existing global member's LLVM/BTF linkage to static. It refuses roots, imports, already-static members and typed publication boundaries. The Python adapter reads verifier feedback and invokes the C++ linker and ordinary llc; no source-text or ELF repair producer is restored.
+
+The [measured scope](lk-caller-context-cpp-20261005.tar.gz.measured-scope.csv), [layout](lk-caller-context-cpp-20261005.tar.gz.link-layout.csv) and [planning controls](lk-caller-context-cpp-20261005.tar.gz.planning.csv) separate host checks from guest measurements. Source cache, prototypes and executable sections remain unchanged; LLVM/BTF linkage changes the checker contract. Planned copies and duplication describe caller-context checking, rather than independent function implementations or measured execution costs. Refusal and stale-feedback controls retain honest failure paths.
+
+Four-vCPU KVM runs unchanged GCC 13.3.0/GNU ld 2.42 Linux 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC with libbpf v1.8 and zero loader flags. The [guest identities](lk-caller-context-cpp-20261005.tar.gz.guest-scope.csv), [verdicts and invocations](lk-caller-context-cpp-20261005.tar.gz.guest-verdicts.csv) and [verifier work](lk-caller-context-cpp-20261005.tar.gz.verifier-work.csv) preserve the global reader's unbounded-access rejection and the static retry's admission and matching CPU 0–3 test-run invocations. The [expected-return inputs](lk-caller-context-cpp-20261005.tar.gz.expected-returns.csv) follow the whitespace-separated function/value schema written by the [historical fixture](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-caller-context.py) and consumed by [component-admit.c](../../../experiments/lk-component-linker/component-admit.c). Those inputs alone are not observed results. Guest exit zero also accompanies the intended failed load and cannot imply admission.
+
+The [attempts](lk-caller-context-cpp-20261005.tar.gz.attempts.csv) retain failed shared-oracle preparation and stale-feedback controls separately. The expanded [PIC lesson](../../lessons/pic-libbpf-shared-llvm-plugin.md) explains the host binding choice; the [global-caller lesson](../../lessons/btf-global-caller-range-loss.md) explains why independent global verification and checking with genuine caller bounds differ.
+
+Current assessment: the [producer handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) records a real bounded fixture retry, not a cohort improvement. Its general compiled linking/publication and per-call costs remain unmeasured; independent historical R totals belong to other runs. Native coexistence is retired today. This run establishes neither complete Linux closure admission nor eBPF BusyBox boot or WK gain.
+
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[3].path,docs/history/data/lk-compiled-cut-20261005.tar.gz.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[3].paragraphs,8
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[3].text,"# Compiler-derived cut groups precede independent stock admission
+
+Recorded from `results/lk-compiled-cut-20261005.tar.gz`. Historical LK's C++ `--derive-cut-components --cut-selection compiled` groups unassigned functions with emitted-object evidence before admission; default admitted selection stays unchanged. The frozen `6dff` M3/BTF/unit inputs and [per-function census](lk-compiled-cut-20261005.tar.gz.census.csv) retain the original compilation and admission outcomes. The [measured scope](lk-compiled-cut-20261005.tar.gz.measured-scope.csv) shows that compiled selection produces more and larger prospective groups without changing that baseline. Membership, ownership and available exports are not admitted authority.
+
+The [planning controls](lk-compiled-cut-20261005.tar.gz.planning.csv) and [link tables](lk-compiled-cut-20261005.tar.gz.link-tables.csv) retain compiled/admitted selection, pending/provider imports, scope joins, layout and diagnostic entry subsets. Provider controls count ordinary native host calls, with no dynamic compiled publication. Compiler-emitted selection excludes failed code generation; neither grouping nor a successful host oracle proves guest admission.
+
+A separate native-cut fixture joins the array reader and its two callers, using Clang/LLVM 18.1.3 and BPF v3. Four-vCPU KVM runs unchanged GCC 13.3.0/GNU ld 2.42 Linux #108 with libbpf v1.8 and zero loader flags. The [guest identities](lk-compiled-cut-20261005.tar.gz.guest-scope.csv), [verdicts and comparisons](lk-compiled-cut-20261005.tar.gz.guest-verdicts.csv) and [stock work](lk-compiled-cut-20261005.tar.gz.verifier-work.csv) show global unbounded-access rejection followed by admitted static caller-context execution matching the oracle on CPUs 0–3. The [expected returns](lk-compiled-cut-20261005.tar.gz.expected-returns.csv) are whitespace-separated inputs, following the [fixture writer](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-caller-context.py); they are not execution verdicts. The entries are a diagnostic subset of the manifest exports, with no Linux publication or timing of per-call overhead.
+
+The actual Linux `cut:_raw_read_lock` build fails in llc on `_raw_read_unlock`'s x86 `{@cce}`/`{rsp}` assembly constraints. The [attempt extract](lk-compiled-cut-20261005.tar.gz.attempts.csv) preserves that host code-generation failure: there is no emitted ELF, load or execution of this cut. A later section-fact repair described by the producer belongs to a separate run and supplies no admission here.
+
+Current assessment: the [compiled-cut handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) accurately separates compiler grouping, a bounded fixture retry and the original Linux code-generation barrier. The [caller-contract lesson](../../lessons/btf-global-caller-range-loss.md) remains relevant; planned groups and copies cannot be counted as running Linux. Historical native-import/coexistence machinery is retired, and independent R results remain separate. No current closure-wide admission, eBPF BusyBox boot or WK gain follows.
+
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[4].path,docs/history/data/lk-cpp-admission-units-20261005.tar.gz.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[4].paragraphs,7
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[4].text,"# Distinct program roots and typed exports survive multi-entry unit assembly
+
+Recorded from `results/lk-cpp-admission-units-20261005.tar.gz`. Historical LK compiles C fixtures through actual C++ U cuts and I entry/publication passes, then assembles their LLVM units with LK. Saved commands use Clang O1 with debug information, pahole, opt verification and llc BPF v3; these are host diagnostics. The [program sections](lk-cpp-admission-units-20261005.tar.gz.program-sections.csv) record libbpf opening one ELF with separate fentry roots, not loading those programs. The [entry pairs](lk-cpp-admission-units-20261005.tar.gz.entry-pairs.csv) identify each load root and native-signature typed export separately.
+
+The [link tables](lk-cpp-admission-units-20261005.tar.gz.link-tables.csv) preserve a shared source body, namespaced callable exports, global/static source policy and whole-module re-extraction. The [historical host fixture](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-admission-units.py) checks emitted BTF return/argument descriptions and native results on negative, zero and wide inputs. Its root returns zero while its typed implementation returns the source result; those have different roles. The [producer handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) reports passing completed controls and an earlier BTF-name lookup failure. The saved paired command log stops after emission and contains no lookup traceback; it is not counted as another passing completed assessment.
+
+The [synthetic addresses](lk-cpp-admission-units-20261005.tar.gz.synthetic-addresses.csv) use the headerless symbol/hexadecimal-address schema of the [legacy host writer](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-units.py). They are constructed identity inputs, not addresses measured from a booted image or current pointer authority. The [host observations](lk-cpp-admission-units-20261005.tar.gz.host-observations.csv) retain ABI/address refusal paths. The [attempts](lk-cpp-admission-units-20261005.tar.gz.attempts.csv) preserve stale root/export contract rejection, entry-only member/caller refusals and the resumable final-only native oracle. Resumable host code generation and final agreement establish no guest admission, intermediate-effect equivalence or safe replacement. Import-effect tables retain pending component calls through ordinary optimization; the [contract-loss lesson](../../lessons/component-call-contract-loss.md) applies.
+
+Current assessment: separating the load root from its typed implementation remains necessary, as explained by the [root/export lesson](../../lessons/program-root-versus-typed-export.md). These completed host interface controls do not establish stock admission or published execution. There is no new KVM run or measured runtime cost in this archive; the producer's quoted earlier runtime fixture belongs to separate evidence. Native coexistence is retired today. Complete compiled linking, Linux closure admission and eBPF BusyBox boot remain outside this run, with no WK gain.
+
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[5].path,docs/history/data/p-fault-loads-20261009.tar.gz.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[5].paragraphs,9
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[5].text,"# Typed exception loads: saved control
+
+Raw: `results/p-fault-loads-20261009.tar.gz`. [Key CSV](p-fault-loads-20261009.tar.gz.001.csv) preserves saved commands, identities, verdicts and prior technical observations. This review uses saved evidence; it launches no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| MC MOV64rm type 20 keeps the typed eight-byte source and original zero-padding handler | 0 in the saved scoped check; WK attribution unmeasured | Saved family-final-v3: 1,024 separate native/eBPF KVM pairs, zero differences; seven-byte map and null source rejected. |
+
+## Current result and open problems
+
+The source-derived exception-load rule compiles `sized_strscpy` in the saved WK pipeline; its independent check still rejects nullable-pointer arithmetic. `copy_from_kernel_nofault` retains type-3 register/recovery and GS-storage obligations. The archived hub replay preserves each before/after compiler result, not an admitted-function delta. File lifting adds `csum_partial_copy_generic` with no lost lifted rows; aliases and unavailable bodies remain explicit. Lifting and overlapping blocked-closure rankings are not admissions.
+
+The final family control exercises readable typed sources with no native faults. Type-3 recovery and page-crossing type-20 recovery remain untested; unknown kernel addresses and P7 incoming register context remain open. Null-source and undersized-source stock rejection are separate negative controls. No probe-read substitution is inferred. The CSV retains final control scope, compiler commands, generated guest image identities, hub replay and initial failed attempts, plus the prior report. Its native and BPF guests use separately recorded images; neither substitutes for canonical WK's image or establishes whole-kernel boot/BusyBox. Existing host controls are diagnostic; M2 launched no execution.
+
+Missing identities remain unknown. Extracted log repetitions retain occurrence counts and source coordinates, with no claim to preserve their full ordering. Historical raw paths identify the original record.
+
+## Retention
+
+Raw remains until this short analysis and every companion CSV are pushed and actual file/member timestamps are older than a day. The [INDEX](INDEX.md) records retention.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[6].path,docs/history/data/p-sparse-frame-20261010.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[6].paragraphs,6
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[6].text,"# Sparse caller range leaves the assembly frame bound unresolved
+
+Recorded from `results/p-sparse-frame-20261010/`. A C++ LLVM 18 probe uses retained source-scope bitcode, the SHA256 assembly object and canonical feature descriptions in place. The selected assembly target is `sha256_ni_finup2x`, called by `sha256_finup_2x`. This is host compiler diagnostics, with no KVM, BPF object load or Linux execution.
+
+The [lift outcomes](p-sparse-frame-20261010.lift-outcomes.csv) compare baseline and argument-range context. Both refuse the indexed local memory access at `pc.2042` because its frame bound is unproved. The caller's argument range does not close the access; the [probe diagnostics and invocation](p-sparse-frame-20261010.probe-scope.csv) retain the inferred broad range and actual LLVM build/probe commands. Refusal is preserved rather than turned into a guessed memory extent.
+
+Current assessment: supplying this sparse caller range does not make the selected assembly access safe to lift. The failed lift emits no admitted body and gives no compiler coverage or WK gain. It does not identify every required caller fact or authorize narrowing the source's values. The retained invocation is a diagnostic snapshot of P's ongoing assembly work.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[7].path,docs/history/data/proto-bpf-private-continuation-byte-progress-20261010.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[7].paragraphs,15
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[7].text,"# proto-bpf-private-continuation-byte-progress-20261010
+
+Recorded 2026-10-10 from `results/proto-bpf-private-continuation-byte-progress-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf private continuation byte progress 20261010. The commands, tables and diagnostics below define the recoverable scope.
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+Observed results (source statements, including failed attempts):
+
+- `proto-bpf-private-continuation-byte-progress-20261010/checks.txt.gz`: libbpf: prog 'wide1_entry': BPF program load failed: -E2BIG
+- `proto-bpf-private-continuation-byte-progress-20261010/checks.txt.gz`: libbpf: prog 'wide1_entry': failed to load: -E2BIG
+- `proto-bpf-private-continuation-byte-progress-20261010/checks.txt.gz`: libbpf: failed to load object '/objects/0.o'
+- `proto-bpf-private-continuation-byte-progress-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
+- `proto-bpf-private-continuation-byte-progress-20261010/btf-functions.csv.gz`: numeric.arg_count.max=4.0
+- `proto-bpf-private-continuation-byte-progress-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=64.0
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 141 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+CSV extracts: [proto-bpf-private-continuation-byte-progress-20261010.001.csv](proto-bpf-private-continuation-byte-progress-20261010.001.csv).
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[8].path,docs/history/data/proto-bpf-private-continuation-carried-cursor-20261010.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[8].paragraphs,7
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[8].text,"# Carried cursor reduces stock work despite larger compiled code
+
+Recorded from `results/proto-bpf-private-continuation-carried-cursor-20261010/`. Clang/LLVM 18.1.3 compiles C at BPF v3 with `-O2 -g -fno-jump-tables -fno-strict-overflow`; a C++ libbpf harness runs in one-vCPU/4-GiB KVM on canonical Linux 7.1.8 #10 SMP PREEMPT. Stock verifier, JIT and budgets are unchanged. Private scalar continuation state, captured end, direct static steps and the record-pointer dispatcher feed the same global recurrences. Steps cover one/four/sixteen/forty visits with bounded outer calls, including one call for count zero.
+
+The [load verdicts and work](proto-bpf-private-continuation-carried-cursor-20261010.admission.csv) retain loader returns, errno and stock counters. Incidental errno with successful return is not load failure, and work-limit prefixes cannot estimate completed checking. The [final comparisons](proto-bpf-private-continuation-carried-cursor-20261010.checks.csv) preserve count, recurrence and command-pattern samples: native and admitted BPF agree with the single-visit oracle. Rejected BPF never executes. The [run scope](proto-bpf-private-continuation-carried-cursor-20261010.run-scope.csv) separates harness and guest completion. No timings or intermediate observations are measured.
+
+Both callers return unsigned cursor and pass captured end. The carried form passes the previous cursor return into the next step instead of reloading private volatile cursor. State/result stores and final publication remain. Carrying lowers processed work at one/four/sixteen visits without changing their admission; both forty-visit forms reach the unchanged work limit. Total state counts increase in some smaller cases despite less processed work. The [producer report](../../../experiments/proto/bpf-private-continuation-carried-cursor/README.md) records larger entry/step code and changed register placement, with unchanged frames and dispatcher bytes.
+
+Current assessment: removing a private read can change stock checking without shrinking code or admitting the largest step. It isolates neither load cost nor a pruning mechanism. The [carried-cursor lesson](../../lessons/px2-carried-cursor-reduces-work-with-larger-code.md) applies. Final snapshots establish no Linux volatile history, faults, concurrency, lock/IRQ/RCU continuation safety, pointer authority, product transformation or WK gain.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[9].path,docs/history/data/proto-bpf-private-continuation-packed-progress-20261010.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[9].paragraphs,8
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[9].text,"# Packing cursor and index loses private-step admission
+
+Recorded from `results/proto-bpf-private-continuation-packed-progress-20261010/`. Clang/LLVM 18.1.3 compiles C at BPF v3 with `-O2 -g -fno-jump-tables -fno-strict-overflow`; a C++ libbpf harness runs in one-vCPU/4-GiB KVM on canonical Linux 7.1.8 #10 SMP PREEMPT. Stock verifier, JIT and budgets are unchanged. Private scalar continuation state, captured end, direct static steps and the record-pointer dispatcher feed the same global recurrences. Steps cover one/four/sixteen/forty visits with bounded outer calls, including one call for count zero.
+
+The [load verdicts and work](proto-bpf-private-continuation-packed-progress-20261010.admission.csv) retain loader returns, errno and stock counters. Incidental errno with successful return is not load failure, and work-limit prefixes cannot estimate completed checking. The [final comparisons](proto-bpf-private-continuation-packed-progress-20261010.checks.csv) preserve count, recurrence and command-pattern samples: native and admitted BPF agree with the single-visit oracle. Rejected BPF never executes. The [run scope](proto-bpf-private-continuation-packed-progress-20261010.run-scope.csv) separates harness and guest completion. No timings or intermediate observations are measured.
+
+The cursor-only control carries unsigned cursor but reloads private volatile index. The packed form returns a 64-bit word containing cursor in its low half and index in its high half, passing both into the next step. Both start progress at zero and retain continuation/result stores and final publication. The compressed source explicitly masks the indexed record access and decodes both halves after each call.
+
+Cursor-only controls admit at one/four/sixteen visits and reject at forty, reproducing the carried-cursor run. Every packed form reaches the unchanged work limit, including the formerly admitted smaller steps. Native packed final comparisons pass, but no packed BPF entry executes. Fewer private state reads therefore do not predict stock admission. Passing index and changing return width/value flow also change the checking problem; this does not isolate one instruction or establish why the checker grows.
+
+Current assessment: the packed result is a source-fixture observation, with no product rule or exact threshold. Final agreement cannot justify deleting volatile index reads in Linux or establish intermediate effects, faults, concurrency, lock/IRQ/RCU state, pointer authority or replacement safety. The extended [progress-transport lesson](../../lessons/px2-carried-cursor-reduces-work-with-larger-code.md) retains this contrary result. No runtime speed or WK gain follows.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[10].path,docs/history/data/proto-bpf-private-continuation-scalar-end-20261010.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[10].paragraphs,7
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[10].text,"# Captured end argument restores admission of a private sixteen-visit step
+
+Recorded from `results/proto-bpf-private-continuation-scalar-end-20261010/`. Clang/LLVM 18.1.3 compiles a C fixture at BPF v3 with `-O2 -g -fno-jump-tables -fno-strict-overflow`; a C++ libbpf harness runs it in one-vCPU/4-GiB KVM on canonical Linux 7.1.8 #10 SMP PREEMPT. Stock verifier, JIT and budgets are unchanged. Both callers mask the record end, initialize private scalar stack state and receive the unsigned cursor from a static step. The caller stops at its captured end, retaining one call for count zero. Paired steps perform one/four/sixteen/forty visits with corresponding bounded outer loops.
+
+The argument form passes the captured end into the step instead of reloading volatile private `state->end`. Final end publication remains, as do the static record-pointer dispatcher and global recurrences. The [load verdicts and work](proto-bpf-private-continuation-scalar-end-20261010.admission.csv) show slightly worse one-visit work, better four-visit work, and restored sixteen-visit admission. Both forty-visit forms exhaust the unchanged work limit. Nonzero errno alongside a successful loader return remains success; capped failed work is no estimate of eventual completed checking. The [producer report](../../../experiments/proto/bpf-private-continuation-scalar-end/README.md) records equal dispatcher bytes and changed register/spill placement, with unchanged frame sizes. This does not isolate the cost of the removed stack read or identify the verifier mechanism.
+
+The [final comparisons](proto-bpf-private-continuation-scalar-end-20261010.checks.csv) preserve sampled counts, command patterns and recurrence distributions. Native and admitted BPF agree with the single-visit oracle; rejected BPF never executes. The [run scope](proto-bpf-private-continuation-scalar-end-20261010.run-scope.csv) records guest and harness completion. No timings, intermediate observations or call-count instrumentation are retained.
+
+Current assessment: a captured scalar can change stock admission for this private fixture, without a public continuation guard or pointer-authority change. Removing a volatile read changes source history; final agreement cannot justify a Linux transformation involving faults, concurrency, lock/IRQ/RCU state or replacement. The [scalar-end lesson](../../lessons/px2-scalar-end-restores-private-sixteen-visit-admission.md) applies. No universal improvement, exact admission threshold, product lowering, whole-kernel execution or WK gain follows.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[11].path,docs/history/data/px1-tee-operations-rebind-20261010a.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[11].paragraphs,16
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[11].text,"# px1-tee-operations-rebind-20261010a
+
+Recorded 2026-10-10 from `results/px1-tee-operations-rebind-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 tee operations rebind 20261010a. The commands, tables and diagnostics below define the recoverable scope.
+
+Recorded command/input/tool observations:
+
+- `px1-tee-operations-rebind-20261010a/console.log.gz`: Booting from ROM...
+[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+
+Observed results (source statements, including failed attempts):
+
+- `px1-tee-operations-rebind-20261010a/summary.txt`: PX1_ROW index=0 kind=0 method=0 bytes=1 offset=0 order=0 repeat=0 start_source_slots=1 start_source_len=1 start_source_offset=0 start_source_flags=16 start_source_refs=1 start_source_mapping=0 start_source_version=1 start_copy_slots=0 start_copy_len=0 start_copy_offset=0 start_copy_flags=0 start_copy_refs=0 start_copy_mapping=0 start_copy_version=0 start_old_gets=0 start_old_confirms=0 start_old_releases=0 start_old_steals=0 start_old_confirm_ns=0 start_old_release_ns=0 start_new_gets=0 start_new_confirms=0 start_new_releases=0 start_new_steals=0 start_new_confirm_ns=0 start_new_release_ns=0 start_observed_ns=873318500 before_source
+- `px1-tee-operations-rebind-20261010a/summary.txt`: PX1_ROW index=1 kind=0 method=0 bytes=1 offset=0 order=0 repeat=1 start_source_slots=1 start_source_len=1 start_source_offset=0 start_source_flags=16 start_source_refs=1 start_source_mapping=0 start_source_version=1 start_copy_slots=0 start_copy_len=0 start_copy_offset=0 start_copy_flags=0 start_copy_refs=0 start_copy_mapping=0 start_copy_version=0 start_old_gets=0 start_old_confir[    1.411313] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
+- `px1-tee-operations-rebind-20261010a/summary.txt`: PX1_ROW index=2 kind=0 method=0 bytes=1 offset=0 order=1 repeat=0 start_source_slots=1 start_source_len=1 start_source_offset=0 start_source_flags=16 start_source_refs=1 start_source_mapping=0 start_source_version=1 start_copy_slots=0 start_copy_len=0 start_copy_offset=0 start_copy_flags=0 start_copy_refs=0 start_copy_mapping=0 start_copy_version=0 start_old_gets=0 start_old_confirms=0 start_old_releases=0 start_old_steals=0 start_old_confirm_ns=0 start_old_release_ns=0 start_new_gets=0 start_new_confirms=0 start_new_releases=0 start_new_steals=0 start_new_confirm_ns=0 start_new_release_ns=0 start_observed_ns=1161945670 before_sourc
+- `px1-tee-operations-rebind-20261010a/summary.txt.gz`: PX1_CLIENT cases=72 old_future_cases=24 old_releases=24 new_releases=120 received_bytes=196992 status=pass
+- `px1-tee-operations-rebind-20261010a/summary.txt.gz`: [   11.586627] PX1_RESULT cases=72 calls=672 active=0 status=pass
+- `px1-tee-operations-rebind-20261010a/summary.txt.gz`: PX1_EXIT=0
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 7 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+CSV extracts: [px1-tee-operations-rebind-20261010a.001.csv](px1-tee-operations-rebind-20261010a.001.csv), [px1-tee-operations-rebind-20261010a.002.csv](px1-tee-operations-rebind-20261010a.002.csv), [px1-tee-operations-rebind-20261010a.003.csv](px1-tee-operations-rebind-20261010a.003.csv), [px1-tee-operations-rebind-20261010a.004.csv](px1-tee-operations-rebind-20261010a.004.csv), [px1-tee-operations-rebind-20261010a.005.csv](px1-tee-operations-rebind-20261010a.005.csv), [px1-tee-operations-rebind-20261010a.006.csv](px1-tee-operations-rebind-20261010a.006.csv).
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[12].path,docs/history/data/px1-tee-pipe-buffer-lifetime-20261010a.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[12].paragraphs,8
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[12].text,"# Duplicated pipe pages and stored methods survive owner close and RCU
+
+Recorded from `results/px1-tee-pipe-buffer-lifetime-20261010a/`. GCC/G++ 13.3.0 build a native module and C++ client; four-vCPU KVM with QEMU 8.2.2 runs Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC, built with GNU ld 2.42. No BPF compilation, verifier load or kernel change is tested.
+
+Fresh pipes contain anonymous written bytes or file-backed bytes spliced from a memfd. The client duplicates the buffer with `tee` or writes an independent copy, mutates the source file, then closes the source pipe and file in both orders. Snapshots under the pipe mutex observe page identity, offset, flags, reference count and stored methods. After a completed `synchronize_rcu()` and a scheduled hold, the survivor reads one byte and drains to EOF.
+
+The [cases, snapshots and verdicts](px1-tee-pipe-buffer-lifetime-20261010a.cases.csv) show that tee adds a reference and preserves the original page and methods. Once the original owners close, the survivor retains the last page reference even after the grace period. File-backed tee buffers still carry confirm/release methods and expose the source mutation; independent written copies expose the original bytes. Tee clears the copied buffer's merge flag while retaining its source offset. The designed sequential histories pass; read return and queue removal agree for this ordinary-pipe fixture.
+
+The extract retains its initial host failure from assuming a fixed file-page reference count. Its corrected reading checks the observed baseline and owner-specific changes; see the [reference-count lesson](../../lessons/pipe-page-reference-count-includes-non-pipe-holders.md). It reassembles only the specifically observed clocksource insertions, including a split timestamp, and retains their fragments. Raw is unchanged; the [serial-record lesson](../../lessons/interleaved-serial-records.md) applies.
+
+Current assessment: closing the initial owners and waiting for RCU does not retire an independently queued pipe buffer. This is a concrete page/data/method lifetime observation. Code remains resident throughout; no component publication, code reclamation, migration, concurrent reader or Linux transaction guarantee is tested. Timings include syscalls, instrumentation, scheduling and clocksource disturbances, so they establish no isolated operation cost, general grace-period bound or WK gain.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[13].path,docs/history/data/px3-bit-update-shared-word-20261010-01.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[13].paragraphs,7
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[13].text,"# Concurrent distinct-bit updates can lose changes in one shared word
+
+Recorded from `results/px3-bit-update-shared-word-20261010-01/`. GCC 13.3.0 builds a native module against frozen `b809cfaaf37b` headers. QEMU 8.2.2 runs four-vCPU/512-MiB KVM on existing Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC, built with GNU ld 2.42; the guest reports AMD EPYC 7R12. This is native instruction execution, with no LLVM lowering, BPF verifier or JIT result.
+
+Workers pinned to CPUs 0–3 begin together, execute one 64-bit register-indexed BTS/BTR/BTC with or without LOCK, then immediately capture CF. They select either the same bit or distinct low bits in the same aligned ordinary-RAM word. Guards, unrelated bits and context are checked; completion and joins precede removal. Native and independent saved analysis enumerate every worker order and compare the complete final word together with every returned old-bit carry.
+
+The [trial observations](px3-bit-update-shared-word-20261010-01.cases.csv) and [grouped audit](px3-bit-update-shared-word-20261010-01.grouped-audit.csv) retain memory, carries, worker assignments, guards, timings and verdicts. All LOCK observations fit a complete serial order. An unprefixed distinct-bit BTR case returns each correct old bit but loses some clears; unprefixed shared-bit BTC cases also fit no serial order. Other unprefixed samples fitting an order do not grant atomicity. Correct carry values alone cannot establish that all memory changes survived. The [producer report](../../../experiments/proto/bit-update-shared-word/README.md) and [shared-word lesson](../../lessons/distinct-bit-updates-share-a-memory-word.md) retain that distinction.
+
+Current assessment: distinct logical bits share a read/modify/write footprint. The compiler must preserve opcode, prefix, selected bit, carry and memory effects together; adding LOCK changes an unlocked source contract. This bounded sample establishes no universal frequency, software expansion equivalence, other widths, faults, MMIO, interrupt entry or compiled replacement. Operation windows include dispatch, SETC, clocks and contention, with zero-resolution readings and untraced outliers; they establish no cycle cost, speed ranking, native/BPF overhead or WK gain.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[14].path,docs/history/data/px3-cache-hint-fault-contract-20261010-01.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[14].paragraphs,17
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[14].text,"# px3-cache-hint-fault-contract-20261010-01
+
+Recorded 2026-10-10 from `results/px3-cache-hint-fault-contract-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+The existing committed document records experiment context and inputs:
+
+Experiment context and CSV data: [experiments/proto/cache-hint-fault-contract/README.md](../../../experiments/proto/cache-hint-fault-contract/README.md).
+
+Recorded command/input/tool observations:
+
+- `px3-cache-hint-fault-contract-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+- `px3-cache-hint-fault-contract-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+
+Observed results (source statements, including failed attempts):
+
+- `px3-cache-hint-fault-contract-20261010-01/audit-summary.json.gz`: totals.failures=0
+- `px3-cache-hint-fault-contract-20261010-01/probe-disassembly.log.gz`: 4f7: R_X86_64_PLT32	__stack_chk_fail-0x4
+- `px3-cache-hint-fault-contract-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
+- `px3-cache-hint-fault-contract-20261010-01/audit-summary.json.gz`: totals.cases=320
+- `px3-cache-hint-fault-contract-20261010-01/audit-summary.json.gz`: totals.interrupts=160
+- `px3-cache-hint-fault-contract-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.385341] PX3_CACHEFAULT_TAIL context=1 kind=4 source_slot=3 trial=7 value_errors=0 flag_errors=0 fault_errors=0 elapsed_ns=4700 wait_ns=532160 context_errors=0 timeout=0
+- `px3-cache-hint-fault-contract-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.385342] PX3_CACHEFAULT_RESULT cases=320 interrupts=160 faults=112 page_faults=64 successes=208 failures=0
+- `px3-cache-hint-fault-contract-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.424525] busybox (73) used greatest stack depth: 13800 bytes left
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+CSV extracts: [px3-cache-hint-fault-contract-20261010-01.001.csv](px3-cache-hint-fault-contract-20261010-01.001.csv), [px3-cache-hint-fault-contract-20261010-01.002.csv](px3-cache-hint-fault-contract-20261010-01.002.csv).
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[15].path,docs/history/data/px3-xadd-memory-ticket-races-20261010-02.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[15].paragraphs,7
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[15].text,"# Memory XADD needs LOCK to allocate unique shared tickets
+
+Recorded from `results/px3-xadd-memory-ticket-races-20261010-02/`. GCC/G++ 13.3.0 and GNU ld 2.42 build against frozen `b809cfaaf37b` headers. QEMU 8.2.2 runs four-vCPU/512-MiB KVM on existing Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC; the guest reports AMD EPYC 7R12. This is native execution, with no LLVM/BPF/verifier/JIT result. The [producer report](../../../experiments/proto/xadd-memory-ticket-races/README.md) retains disassembly and the complete ticket audit.
+
+Four pinned workers begin together and each performs a fixed loop of XADD increments on aligned ordinary RAM. Unprefixed and explicit LOCK forms run at narrow and wide widths. Each worker saves the complete returned register into private storage; release/acquire completion and joins precede export. Guards, context and narrow high halves are checked. There is no inner-loop synchronization or forced mid-instruction schedule.
+
+The [guest records](px3-xadd-memory-ticket-races-20261010-02.records.csv) and [trial audit](px3-xadd-memory-ticket-races-20261010-02.trial-audit.csv) preserve final counters, unique tickets, missing values and failures. LOCK returns every expected old value once and reaches the expected final count. Unprefixed trials lose increments and repeat tickets; these are distinct quantities. The [grouped audit](px3-xadd-memory-ticket-races-20261010-02.grouped-audit.csv) preserves their observed distributions. The [worker streams](px3-xadd-memory-ticket-races-20261010-02.worker-streams.csv) show returns beyond the final counter snapshot and some repeated/decreasing returns within a worker: that final snapshot is not an upper bound on values already returned. Narrow returned registers are zero-extended while memory's upper half is retained. Flags are unmeasured.
+
+Current assessment: the [shared-ticket lesson](../../lessons/memory-xadd-needs-lock-for-shared-tickets.md) accurately distinguishes unprefixed read/modify/write from LOCK semantics. The failed [first build](px3-xadd-memory-ticket-races-20261010-01.md) remains separate. No fault/MMIO/unaligned behavior, universal race frequency, software expansion equivalence, interrupt entry or compiled replacement is established. Worker timings include the loop, ticket stores, dispatch clocks, scheduling and contention; the unlocked form does different work semantically and cannot establish a performance advantage, instruction-cycle cost, native/BPF overhead or WK gain.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[16].path,docs/history/data/sc-binding-values-20261010.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[16].paragraphs,6
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[16].text,"# Static-call binding-value host controls in progress
+
+Recorded from `results/sc-binding-values-20261010/`. The [binding observations](sc-binding-values-20261010.bindings.csv) retain source/IR/BTF descriptions, initial and updated targets, nullable/unknown flows and fixture call sites. An initial sample describes a known add target and an update selecting add or xor; an open update retains parameter-flow uncertainty. These describe possible values and signatures, rather than executed targets or current pointer authority.
+
+The directory has grown to include corrected host controls and selected fixture preparation while the producing SC lane is still working. This review does not infer success from an IR or bitcode filename, and the recorded observations are a snapshot rather than a terminal assessment. No KVM load, stock verdict, runtime binding or replacement measurement is retained in this snapshot.
+
+Current assessment: active compiler diagnostics only, with raw held for the producer's completed report. These controls establish no Linux closure admission, BusyBox boot or WK gain.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[17].path,docs/history/data/sc-binding-values-20261010.tar.gz.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[17].paragraphs,20
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[17].text,"# sc-binding-values-20261010.tar.gz
+
+Recorded 2026-10-10 from `results/sc-binding-values-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+The existing committed document records experiment context and inputs:
+
+From [experiments/sc-static-calls/BINDING-VALUES-20261010.md](../../../experiments/sc-static-calls/BINDING-VALUES-20261010.md):
+
+> Key CSV. Raw:
+> `results/sc-binding-values-20261010.tar.gz` (`reference_probe.cpp`, selected
+> inputs, `reference-query-final.json`, `static-tests-final.log`, `static-controls-final/`,
+> `indirect-tests.log`, `indirect-controls/`, `codegen-counts.json`, `bound.o`,
+> `codegen.txt`, build logs and frozen source). Failed discovery/expectation checks
+> and the metadata-losing intermediate IR are retained. LLVM 18.1.3; canonical
+> IR/BTF read in place. WK `132432` remains **2,904 admitted / 2,696 complete**;
+> clock is still first in the saved ranking.
+
+Recorded command/input/tool observations:
+
+- `sc-binding-values-20261010/clang-version.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
+- `sc-binding-values-20261010/commands.txt`: Build: sh tools/componentizer/static_calls/build.sh .build/sc-binding-values-20261010/static-calls.so
+- `sc-binding-values-20261010/commands.txt`: Static: python3 tools/componentizer/static_calls/test.py --plugin .build/sc-binding-values-20261010/static-calls.so --out results/sc-binding-values-20261010/static-controls-final
+
+Observed results (source statements, including failed attempts):
+
+- `sc-binding-values-20261010/checks.json`: read_only_failure=metadata kind interning; fixed
+- `sc-binding-values-20261010/checks.json`: rebind_failure=deleteBody removed metadata; fixed
+- `sc-binding-values-20261010/build-final.log`: In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:
+- `sc-binding-values-20261010/build-fixed.log`: In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:
+- `sc-binding-values-20261010/build.log`: In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:
+- `sc-binding-values-20261010/static-tests.log`: Initialized key/value reads stay paired; key stores and unknown public inputs remain open: pass
+- `sc-binding-values-20261010/static-tests.log`: Static update uses copied source field effects; unknown writers remain open: pass
+- `sc-binding-values-20261010/static-tests.log`: Nested record/union initializer leaves and nested source stores retained: pass
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 467 regular files and read 179 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+Extraction limitations (current raw availability is recorded in the inventory):
+
+- sc-binding-values-20261010/selected-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+CSV extracts: [sc-binding-values-20261010.tar.gz.001.csv](sc-binding-values-20261010.tar.gz.001.csv), [sc-binding-values-20261010.tar.gz.002.csv](sc-binding-values-20261010.tar.gz.002.csv), [sc-binding-values-20261010.tar.gz.003.csv](sc-binding-values-20261010.tar.gz.003.csv), [sc-binding-values-20261010.tar.gz.004.csv](sc-binding-values-20261010.tar.gz.004.csv), [sc-binding-values-20261010.tar.gz.005.csv](sc-binding-values-20261010.tar.gz.005.csv), [sc-binding-values-20261010.tar.gz.006.csv](sc-binding-values-20261010.tar.gz.006.csv), [sc-binding-values-20261010.tar.gz.007.csv](sc-binding-values-20261010.tar.gz.007.csv), [sc-binding-values-20261010.tar.gz.008.csv](sc-binding-values-20261010.tar.gz.008.csv).
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[18].path,docs/history/data/sc-bitfield-code-transport-20261009-archive-audit.json.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[18].paragraphs,8
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[18].text,"# Deferred bitfield-code archive audit
+
+Raw: `results/sc-bitfield-code-transport-20261009-archive-audit.json`. [Key CSV](sc-bitfield-code-transport-20261009-archive-audit.json.001.csv) preserves saved commands, identities, verdicts and prior technical observations. This review uses saved evidence; it launches no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Saved archive and compiler-effect checks | None; bookkeeping only | No differential execution. |
+
+## Current result and open problems
+
+The CSV preserves saved inventory, source ownership and compiler checks, including retained target/call sets and added writer accounting. The [compiler record](sc-bitfield-code-transport-20261009.tar.gz.md) owns the substantive deferred decision; archive hashes and artifact counts establish no admission or guest execution.
+
+Missing identities remain unknown. Extracted log repetitions retain occurrence counts and source coordinates, with no claim to preserve their full ordering. Historical raw paths identify the original record.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `a99b0e26`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[19].path,docs/history/data/sc-bitfield-code-transport-20261009-commit.json.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[19].paragraphs,8
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[19].text,"# Deferred bitfield-code publication record
+
+Raw: `results/sc-bitfield-code-transport-20261009-commit.json`. [Key CSV](sc-bitfield-code-transport-20261009-commit.json.001.csv) preserves saved commands, identities, verdicts and prior technical observations. This review uses saved evidence; it launches no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Historical publication of deferred report | None; bookkeeping only | No differential execution. |
+
+## Current result and open problems
+
+The CSV preserves source commit `b0232b932d7d1bc444f3173ce126214e02865ed7`, archive path, reported push/owned-path checks and expanded-raw removal statement. These are historical publication observations. The [compiler record](sc-bitfield-code-transport-20261009.tar.gz.md) keeps the candidate deferred and unshipped; this record supplies no new compiler behavior or admission.
+
+Missing identities remain unknown. Extracted log repetitions retain occurrence counts and source coordinates, with no claim to preserve their full ordering. Historical raw paths identify the original record.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `9d77236d`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[20].path,docs/history/data/sc-bitfield-code-transport-20261009.tar.gz.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[20].paragraphs,10
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[20].text,"# Non-overlapping native bitfields: deferred code transport
+
+Raw: `results/sc-bitfield-code-transport-20261009.tar.gz`. [Key CSV](sc-bitfield-code-transport-20261009.tar.gz.001.csv); [all companion CSVs](INDEX.md) preserves saved commands, identities, verdicts and prior technical observations. This review uses saved evidence; it launches no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Non-overlapping native bitfields retain exact code slots; candidate not shipped | 0 credited; no closed target set or call lowering | Saved host build and static/indirect compiler suites pass; KVM differential not executed. |
+
+## Current result and open problems
+
+The saved decision defers the candidate: there is no closed target set, no call lowering and no CORE member effect site. It repairs neither prioritized APIC-read nor clocksource-read hub. Its owned product source was restored to the committed baseline; the historical publication shipped only the report.
+
+Against SC baseline `ba3e7697`, 22 previously unassigned writes become 18 data writes and four scoped callback writes in device construction. Seven object summaries expand; no new field, target producer, null producer, copy source or closed field is credited. Existing fields, targets, prototypes, callback arguments, source identities, assembly body calls, object effects and static bindings remain retained. Field-binding rows retain every target and add writer accounting; the final checks do not claim identical report bytes. These are compiler effects, not newly admitted functions.
+
+The initial comparison-attempt check has `field_binding_targets_and_calls_unchanged=false`; the final checks explicitly separate preserved target/call sets from added writers. Saved guarded build, compiler discovery and static/indirect suites pass. Original commands, image comparisons, early missing-file and assembly failures remain in the CSV. This is historical LLVM 18.1.3 host evidence, with no original Linux-function execution, stock admission or KVM differential inferred. Pending full-WK language in the summary does not override the later deferred/not-shipped decision or attribute today's gains to this candidate. Bounded source checks establish no semantic proof or boot/BusyBox result.
+
+Missing identities remain unknown. Extracted log repetitions retain occurrence counts and source coordinates, with no claim to preserve their full ordering. Historical raw paths identify the original record.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `a99b0e26`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[21].path,docs/history/data/v-core-integer-abi-20261010.tar.gz.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[21].paragraphs,7
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[21].text,"# Integer result description recovery emits scoped original Linux bodies
+
+Recorded from `results/v-core-integer-abi-20261010.tar.gz`. LLVM 18.1.3 targets BPF v3 using canonical `20261006-2d3e88d9f` references and a previously prepared linked module in place. This archive runs scoped host compilation of `inode_set_ctime_current`, `inode_set_ctime_to_ts`, `fill_from_stack` and `bpf_get_inode`, preserving frozen-reader/ABI failures beside current emission. DA reads the archive only and does not access active WK data or canonical payloads.
+
+The [per-function outcomes](v-core-integer-abi-20261010.tar.gz.outcomes.csv) retain aggregate-return/only-small-return failures, current emitted object outcomes and final prototypes. The [scope checks](v-core-integer-abi-20261010.tar.gz.scope-checks.csv) record matching private result layout between separate caller and callee descriptions. Recovering the ordinary callee's integer-result description is necessary: changing only the ABI plugin cannot recover information omitted by the frozen reader. Logical source types remain, while physical integer results use explicit output storage. The pointer-returning caller's barrier can arise from a callee's aggregate result rather than its own visible pointer return.
+
+The [input and tool scope](v-core-integer-abi-20261010.tar.gz.references.csv) identifies the prepared-input selection and referenced frozen tools. The [producer report](../../../experiments/v-verifier/INTEGER-ABI-CORE-20261010.md) distinguishes this scoped emission from its earlier independently published integer-record KVM control, which is not rerun here. The [integer-argument lesson](../../lessons/scalarized-integer-record-arguments.md) and [aggregate-result lesson](../../lessons/native-sret-is-still-an-aggregate-result.md) retain the underlying calling-convention obligations.
+
+Current assessment: this is successful host emission and matching result-layout evidence for the selected originals. Stock admission and Linux execution remain unmeasured, and a concurrent containing WK run is separate evidence. It adds no new memory contract, verifier rule, whole-image result or WK gain.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[22].path,docs/history/data/v-cursor-member-regression-20261009.tar.gz.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[22].paragraphs,10
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[22].text,"# Preserve non-null memory through constant offsets and pointer joins: historical evidence
+
+Raw: `results/v-cursor-member-regression-20261009.tar.gz`. Original key data: [v-cursor-member-regression-20261009.tar.gz.001.csv](v-cursor-member-regression-20261009.tar.gz.001.csv), [v-cursor-member-regression-20261009.tar.gz.002.csv](v-cursor-member-regression-20261009.tar.gz.002.csv), [v-cursor-member-regression-20261009.tar.gz.003.csv](v-cursor-member-regression-20261009.tar.gz.003.csv).
+[Source/schema extract](v-cursor-member-regression-20261009.tar.gz.schema.csv) preserves all four original tables,
+actual saved writers/consumers, small saved JSON and the previous analysis's
+technical observations. This review ran no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Preserve non-null memory through constant offsets and pointer joins | Historical WK `181325` restores `proc_pid_arch_status`; no isolated rule delta or new admission here | Saved `v_cursor_member_outputs`: 4,096 paired native/eBPF KVM cases, zero differences; both globals independently accepted. Earlier variants reject; stock out-of-object negative remains rejected |
+
+## Current result and open problems
+
+Compiler base `6b4b2c09` plus the memory-call-contract repair; other lowering binaries frozen from WK `151459`. The archived summary still says admission pending; the later [V history](../2026-10-10-v-verifier-rounds.md) confirms caller recovery in mixed WK `181325`, without isolated attribution. The second `seq_put_decimal_ull` caller shares this repair/evidence but its callee still rejects. Core execution remains unmeasured. Completed control uses four vCPUs on execution image #108 (`7ed99443…`), distinct from the canonical WK image. Old checker rejects `buffer + 8`; dynamic nullable arguments remain excluded. Initial invalid-register diagnostics and earlier rejected differential variants remain in the original extracts; only `differential-complete` supplies the saved paired result. The source/schema CSV independently compares its saved native/eBPF payloads and preserves each earlier guest outcome. The out-of-object negative is not executed.
+
+Source/compiler identities, commands and failed attempts remain in CSV.
+Host replay, source inventories and artifact/ELF classifications are build
+diagnostics, with no boot/BusyBox or concurrency proof. Original large lists
+retain their selected counts/distributions; repeated log lines retain
+occurrence/first-last information rather than full repetition order.
+
+## Table meaning
+
+The ownership declarations and decimal expected IDs match historical
+`e3a8a9736` and `1f8543dc9`: owned pointer/count declarations and `zero owner
+field` are distinct directives; IDs belong to the historical fixture image.
+The other two tables already have explicit distinct named headers. Their
+saved C++ writer and image-ID consumer confirm recipe/opcode/encoding,
+operation, descriptor, service and ABI fields. Recipe proof/hash labels
+record historical catalog data; they establish no new proof, admission or
+current-image identity. Exact fixture-table comparison also matches
+`1f8543dc9`. The removed migration route is not restored.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `220d1f2d`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[23].path,docs/history/data/wk-20261010T162136Z.md
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[23].paragraphs,13
+lessons-bindings-and-replay-review-20261010/selected-analysis-scope.json.gz,0,json,paths[23].text,"# wk-20261010T162136Z
+
+Recorded 2026-10-10 from `results/wk-20261010T162136Z`. Run date 2026-10-10T16:21:36Z (name); lane WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is wk 20261010T162136Z. The commands, tables and diagnostics below define the recoverable scope.
+
+Recorded command/input/tool observations:
+
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+
+No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
+
+Key-data format revision: 2.
+
+Reader inspection version: 1.
+
+Extraction limitations (current raw availability is recorded in the inventory):
+
+- No regular raw files were inspected; excluded targets and absent raw supply no execution evidence.
+
+CSV extracts: [wk-20261010T162136Z.001.csv](wk-20261010T162136Z.001.csv).
+"
+lessons-bindings-and-replay-review-20261010:artifact-counts,0,json,regular_files,5
+lessons-bindings-and-replay-review-20261010:artifact-counts,0,json,member_bytes,1044056
+lessons-bindings-and-replay-review-20261010:artifact-counts,0,json,extensions..gz,5
