@@ -1,0 +1,31 @@
+# A fixed-array index refinement needs the actual access domain
+
+An allocated array's extent can justify refining the index of a defined, full-cell access, but it cannot justify changing an escaping pointer, a partial access or arithmetic that wraps back into the allocation. A compiler that treats every declared extent as permission to mask an index can change valid Linux behavior before the verifier sees it. The distinction is explicit in the [fixed-array rule and controls](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md).
+
+## What happened
+
+On 2026-10-10, [2ef57894](https://github.com/eunomia-bpf/ebpfos/commit/2ef57894) added a C++ LLVM rule for direct scalar-cell accesses to actual initialized fixed globals. It requires an `inbounds` GEP or a nonwrapping signed scale, follows only supported pointer PHIs/selects to full-cell loads/stores, and inserts an unsigned remainder of the allocated extent. Weak/external extents, pointer escapes, further arithmetic, atomic and per-CPU storage stay excluded. [Implementation](../../tools/componentizer/idioms/fixed_global_array_indices.h).
+
+The [analysis and CSV](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md) retain five supported host functions, fifteen exclusions, repeat stability and 100 comparisons, including forty wrapping accesses. Scoped Linux compilation bounded three GEPs in `open_softirq` and `amd_pmu_addr_offset`; both already compiled. Four fixture exports independently verified with 480 processed instructions. Separate native and BPF KVM guests produced 4,096 matching pairs across six output words, including installed slots and both updated caches. LLVM was 18.1.3/BPF v3; verifier rules and budgets stayed stock. Raw is `results/v-array-offsets-20261010/`, archived as `results/v-array-offsets-20261010.tar.gz`. Linux admission and WK's changed-rule delta remained pending at this source cut. These are fixture comparisons, not execution of those Linux bodies. [Report scope](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md).
+
+## Root cause
+
+The actual allocation and executed access determine the defined index domain. A non-`inbounds` wide index can wrap to a valid cell; replacing it with a remainder of the array length need not preserve that address. An escaping pointer has no immediate full-cell access establishing the same domain. This is the rule's semantic argument, rather than an observed published wrong-code incident. The wrapping controls deliberately exercise this distinction. [Compiler conditions and test](../../tools/componentizer/idioms/fixed_global_array_indices.h), [controls](../../tools/componentizer/idioms/test_fixed_global_array_indices.py).
+
+## Options and trade-offs
+
+Leaving indices unchanged preserves source behavior with little compiler work but retains unbounded offsets that stock checking may reject. Masking every declared array index is easy and offers an apparent range, but can change defined wrapping accesses and does not establish pointer lifetime or field authority. Adding runtime fallback would change the approved admission model. [Design P3/P4](../design.md).
+
+The chosen narrow refinement requires more use-chain and arithmetic analysis, preserves memory operations and ordering for its supported defined accesses, and gives the verifier a bounded index without new authority. It excludes useful harder cases until their source argument exists. Remainder computation may cost instructions, particularly for non-power-of-two extents; this report measured neither runtime cost nor a whole-image gain. Extending the rule to escapes or partial accesses would require a separate semantic argument and controls, not a wider pattern match. [Rule and measured limits](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md).
+
+## Decision and rule location
+
+The implementation lives in [fixed_global_array_indices.h](../../tools/componentizer/idioms/fixed_global_array_indices.h), invoked by the constant-pointer-offset pass. [Design Compilation and Verification](../design.md) owns faithful generic lowering; [implementation.md](../implementation.md) requires WK admission evidence before crediting progress. This scalar index rule does not resolve held pointer-provenance or write-authority contracts. [Published boundary](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md).
+
+## Notice it early
+
+Check the actual initialized allocation, cell width, every pointer use and scaling overflow before inserting a bound. Retain wrapping, escaping, partial, atomic and per-CPU negatives alongside a non-power-of-two positive. Verify emitted IR after optimization and a repeated pass, then inspect the named stock rejection separately from fixture agreement. These checks caught real control and repeat-pass failures in the cited report; wider coverage remains proposed. [Controls and failures](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md).
+
+## Related lessons
+
+[Known bits versus intervals](known-bits-remainder-interval.md), [callee bounds before masking](callee-return-bounds-before-masking.md), [checked address reassociation](checked-sum-address-reassociation.md), [source-width index flow](truncated-index-check-copy.md).

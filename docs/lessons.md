@@ -240,6 +240,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [An undefined LLVM integer argument still needed a BPF scalar](lessons/undefined-integer-call-operands.md) — Optimization left a literal undefined operand while the call prototype still required a scalar register.
 - [Nested table indices describe one modular address](lessons/nested-table-modular-addresses.md) — Preserve row-crossing and wrapped addresses; a 24-byte record stride can wrap onto another field.
 - [Known bits do not retain the exact remainder interval](lessons/known-bits-remainder-interval.md) — A modulo-ten result needed divisor recognition to keep the bounds pass stable on repeated runs.
+- [A fixed-array index refinement needs the actual access domain](lessons/fixed-array-access-domain-before-refinement.md) — Full-cell access and nonwrapping arithmetic justify the narrow refinement; a declared extent alone does not.
 - [Source alignment and verifier storage rules are different obligations](lessons/source-alignment-versus-verifier-storage.md) — Unlocked x86 word instructions allow addresses that the stock BPF stack rules can still reject.
 - [Kernel module flags misaligned the separate userspace oracle](lessons/native-oracle-module-stack-alignment.md) — The kernel’s eight-byte stack override was incompatible with the wrapper’s libc calls.
 - [Weak alignment split a full-width per-CPU read](lessons/source-load-width-and-alignment.md) — Alignment one changed a source eight-byte GS read into byte loads.
