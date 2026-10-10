@@ -238,6 +238,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A containing record was mistaken for an accessed Linux idiom](lessons/layout-presence-versus-access-path.md) — A nested type must be on the actual access path before it supplies an idiom label.
 - [A select condition was mistaken for the selected value's origin](lessons/value-flow-versus-control-dependence.md) — Census ancestry confused select conditions and GEP indexes with value transfer.
 - [Static-call trampolines are mutable bindings](lessons/static-call-bindings.md) — Decoding an initial trampoline target did not close Linux’s runtime target set.
+- [Static-call function values must retain the binding's identity](lessons/static-call-function-values-retain-binding-identity.md) — Translating direct calls alone misses address-bearing references, and selecting the same target does not merge distinct mutable binding identities.
 - [Callback catalogs grew with unrelated metadata](lessons/callback-catalog-scope.md) — Extraction needed complete per-site reachable graphs rather than every adapter catalog.
 - [LTO suffixes did not preserve source function identity](lessons/local-function-address-identity.md) — Origin matching resolved instrumentation renaming without guessing a callback address.
 - [One LLVM module did not contain every possible callback](lessons/module-local-callback-closure.md) — A linked two-module counterexample disproved signature-wide dispatch over one module’s candidates.
