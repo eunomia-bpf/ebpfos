@@ -40,6 +40,10 @@ missing directory names to retained archives and streams members. Original
 commands continue to work without expanding raw outputs or copying canonical
 inputs. This follow-up repaired navigation; no compiler or KVM run occurred.
 
+On 2026-10-10 the H1 consolidation check found a newly published [data report](../history/data/docs-cleanup-overflow-lesson-index-20261010.tar.gz.md) copied links from an archived lessons index verbatim. Those relative targets now resolved below the data-report directory, and one target named a deleted detailed DMTCP lesson. The report had been published by [b1302b2c](https://github.com/eunomia-bpf/ebpfos/commit/b1302b2c6146ee87fbb6046edec60542fac96bd3). Current lesson links now use the report's actual relative base; the consolidated item links its [immutable original](https://github.com/eunomia-bpf/ebpfos/blob/4505a83a/docs/lessons/dmtcp-shared-result-mapping.md). The [existing CSV](../history/data/docs-cleanup-overflow-lesson-index-20261010.tar.gz.001.csv) retains the original extracted strings unchanged. No raw output was created, deleted or rerun for this navigation repair.
+
+Relocated source excerpts can contain meaningful historical text and unusable live navigation at once. Updating rendered targets costs a small documentation change; retaining immutable originals preserves the old evidence without recreating retired files. Treating every copied relative URL as current breaks navigation, while changing the extracted source records would alter the archival observation. This repair affects report readability, not source semantics, verifier admission or performance; [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) owns preservation of the actual observations.
+
 ## Notice it early
 
 Run both original and archived paths; check resolved working directory before touching outputs.
@@ -47,3 +51,5 @@ Run both original and archived paths; check resolved working directory before to
 ## Related lessons
 
 [transitional removal](transitional-removal.md), [canonical inputs tmp](canonical-inputs-tmp.md).
+
+Check copied index links from the report's actual directory, including targets consolidated after the source snapshot. Keep the source extract intact while fixing presentation links. [Observed report](../history/data/docs-cleanup-overflow-lesson-index-20261010.tar.gz.md), [consolidation mapping](../history/before-2026-10-consolidation.csv).
