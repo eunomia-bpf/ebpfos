@@ -1,0 +1,25 @@
+source,path,scope
+changed-analysis-scope.json.gz,docs/history/data/i-embedded-var-btf-20261005.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/i-entry-bridge-20261005.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/i-flexible-var-btf-20261005.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/lessons-continuation-and-results-review-20261010.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/p-shuffle-pressure-20261010.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/proto-bpf-private-record-continuation-20261010.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/px1-rollback-packet-pipe-drain-20261010a.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/px1-sleeping-pipe-packet-mode-20261010a.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/px3-movbe-fault-conversion-20261010-01.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/px3-word-byte-swap-carry-20261010-01.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/sc-code-dependencies-20261010.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/sc-code-transport-fields-20261009-archive-audit.json.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/sc-code-transport-fields-20261009-commit.json.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/sc-code-transport-fields-20261009.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/sc-merged-storage-effects-20261009.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/sc-native-source-contracts-20261009.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/sc-source-domains-20261009.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/u-register-feedback-20261004.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/v-offset-next-20261010.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/v-sret-results-20261010.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/v-sret-results-20261010.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/v-type-writer-spans-20261008.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/v-wk-type-regressions-20261009.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/wk-20261010T152947Z.md,retained source prose selected for LS reading
