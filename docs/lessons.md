@@ -32,6 +32,7 @@ The [code and queued-owners review](history/2026-10-10-lessons-code-and-queued-o
 
 ## Compilation and lifting
 
+- [Copy bounds and word width did not establish the whole memory contract](lessons/copy-bounds-versus-memory-contract.md) — LLVM intrinsic restoration retained the source copy relation; a bounded pointer-copy self-check supplied no general lifetime or closure proof.
 - [A stack byval argument was bound as a GP register](lessons/asm-stack-byval-register-slots.md) — An aggregate stack argument did not consume a scalar register slot, so unsupported attributes had to remain explicit.
 
 - [A later dereference did not make every machine result a pointer](lessons/koperation-result-width-versus-pointer-use.md) — Void/narrow result ABIs needed producer-based classification; pointer-sized bits still supplied no authority.
