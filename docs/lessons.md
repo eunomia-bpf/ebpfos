@@ -1029,6 +1029,6 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [New rules accumulated while old admissions regressed](lessons/regressions-before-new-rules.md) — Broad pass cleanup and changed contracts could invalidate formerly admitted bodies.
 - [A successful retry inherited the failed base verdict](lessons/retry-selection-coverage-consistency.md) — Select and describe the actual admitted retry, including when the original root failed compilation.
 - [Removing an architecture required removing its consumers](lessons/transitional-removal.md) — Retired recipes and adapters could restore deleted transitional mechanisms.
-- [Checks without a safety property obstructed delivery](lessons/unnecessary-admission-gates.md) — Signed admission and identity machinery repeated a retired gating pattern.
+- [Checks without a safety property obstructed delivery](lessons/unnecessary-admission-gates.md) — Retired signatures, unrelated digests and a byte-distinct role rule exceeded the actual safety properties their controls checked.
 - [Concurrent Git operations needed explicit-path commits and retries](lessons/shared-checkout-commits.md) — Index locks and remote ref races occurred during this documentation lane.
 - [Adding timing overflowed the compact cause-ranked report](lessons/report-timing-page-budget.md) — Appending another section exceeded the existing one-page publication limit.

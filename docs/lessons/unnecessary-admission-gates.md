@@ -12,11 +12,17 @@ The [July 25 cleanup record](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53
 
 The [July 16 experiment checklist](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/全面实验清单-Motivation-Eval-概念PoC-2026-07-16.md) proposes stopping later interpretation when the PASS/native threshold fails; the accompanying [concern review](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/技术担忧清单-2026-07-16.md) nevertheless explicitly retains the direction of the scoped FUSE comparison while leaving the clean PASS residual unknown. These are review proposals, not evidence that this new stop rule actually discarded a run. Inference: a performance target tests a hypothesis; failing it can be a valid negative result rather than an invalid experiment. Missing prerequisites or mismatched subjects can invalidate a comparison for a concrete reason. Keeping those reasons separate avoids replacing scientific outcomes with unrelated publication thresholds or another mandatory gate.
 
+On September 22 [fb9f56fe](https://github.com/eunomia-bpf/ebpfos/commit/fb9f56fec6a2c815681efb5a24315961a10d00f8) added a role-set emitter that refused two byte-identical emitted programs, claiming equal bytes meant one program under two handles and could not represent independently verified members. The complete patch indexes `seen_programs` by the emitted body bytes. Its positive control deliberately uses different bodies; its duplicate negative gives both identities the same entry. It does not test two distinct source entries whose complete emitted closures happen to match. Inference: that negative detects the intended same-entry case but does not justify banning every equal-byte pair. Two different source functions can implement the same operation, and content equality alone does not establish role identity, load count or which verifier input was checked. No such pair was executed or falsely refused in this review; this is an inferred gate defect from the retained implementation.
+
+The pinned kernel's [program-ID allocator and successful-load call site](https://github.com/eunomia-bpf/ebpfos-linux/blob/4136bd83a52e0a718be1f56f64eb4664b176424d/kernel/bpf/syscall.c) provide a separate fact: after `bpf_check`, `bpf_prog_alloc_id` registers the actual program object with `idr_alloc_cyclic`, without using code bytes as its key. Equal emitted content therefore is not the definition of one kernel program instance. This audit read that whole allocator and the scoped load call site, not a fresh whole reading of the large syscall file or a duplicate-load KVM experiment. [Parent pin and original claim](https://github.com/eunomia-bpf/ebpfos/commit/fb9f56fec6a2c815681efb5a24315961a10d00f8).
+
 The October 1 [E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md) preserves `results/e3-kernel-20261001/build.log`, stopped at “admission provenance does not cover the exact public file set”. The lane left the profile directory and its credential files untouched. A direct substrate image ran the native 30,000-record baseline in `results/e3-20261001T075311Z/`; the repaired wrapper later built the routed image in `results/e3-repair-20261001/routed-build.log`. These baselines establish fixture operation, not replacement. The initial error alone does not prove a check is unnecessary; [648f44a1's audit/removal](https://github.com/eunomia-bpf/ebpfos/commit/648f44a1) supplies that decision.
 
 ## Root cause
 
 Inference: procedural completeness and self-declared identity became substitutes for the actual safety invariant. Repetition across two architectures shows this was a process trap as well as implementation overhead.
+
+The [September emitter](https://github.com/eunomia-bpf/ebpfos/commit/fb9f56fec6a2c815681efb5a24315961a10d00f8) inferred instance and source identity from content equality, rather than checking the concrete wrong-role binding it wanted to exclude. Its same-entry fixture left the broader equal-content restriction without a discriminating control.
 
 ## Options and trade-offs
 
@@ -24,13 +30,17 @@ Extra signatures and provenance gates can protect a defined adversarial property
 
 Repairing unrelated signed metadata would add effort while retaining the audited non-safety gate; deleting that gate lets real compiler and guest failures remain visible. Using the available direct image was a bounded diagnostic with a different identified image, rather than a passing wrapper build. Neither path authorizes credential edits or weakens stock verification, and neither baseline demonstrates a speed gain. [E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md), [removal](https://github.com/eunomia-bpf/ebpfos/commit/648f44a1).
 
+A distinct-byte rule is simple but excludes valid equal-content implementations and can pressure a compiler to perturb otherwise faithful code just to change a digest. Checking actual source-entry/role correspondence and the exact typed load input costs compiler/linking work and addresses wrong bindings directly. Reusing a compilation result when its full relevant contracts match can save build effort; retaining separate program instances or shared content must still preserve the actual call, type, memory and epoch contracts. Equal bytes alone prove neither those contracts nor Linux equivalence, and no speedup was measured by the [September gate](https://github.com/eunomia-bpf/ebpfos/commit/fb9f56fec6a2c815681efb5a24315961a10d00f8). Today's [design Loading/linking and content-addressed verification](../design.md) and [AGENTS.md](../../AGENTS.md) require the real safety property without reviving that Python emitter.
+
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) forbids checks without a real safety property or observed bug. [Design Safety](../design.md) specifies the properties to protect.
+[AGENTS.md Execution evidence](../../AGENTS.md) forbids checks without a real safety property or observed bug. [Design Safety](../design.md) specifies the properties to protect. The September byte-distinct gate is retired with its emitter; its cited controls leave the equal-content case historically untested.
 
 ## Notice it early
 
 For every check, name the bad execution it excludes and evidence that it is not already excluded. Archive retired claim systems instead of retaining active failing defaults.
+
+Include two distinct source entries that emit the same complete body alongside the genuinely wrong same-entry binding. Compare source correspondence, typed verifier inputs and actual live program objects before deciding whether reuse is valid; these are proposed controls, not execution claimed here. [Original limited fixture](https://github.com/eunomia-bpf/ebpfos/commit/fb9f56fec6a2c815681efb5a24315961a10d00f8), [actual program-ID allocation](https://github.com/eunomia-bpf/ebpfos-linux/blob/4136bd83a52e0a718be1f56f64eb4664b176424d/kernel/bpf/syscall.c).
 
 ## Related lessons
 
