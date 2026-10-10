@@ -1,8 +1,10 @@
 # Different branch directions did not establish a relative dispatch penalty
 
+Linked code showed different branch directions for two equally dominant native targets, but the measured change in relative dispatch cost remained inconclusive. Reading a penalty from disassembly would turn an observed path into an unsupported timing claim; reading the inconclusive contrast as equality would make the opposite error. [Analysis](../../experiments/proto/native-dispatch-hot-position/README.md).
+
 ## What happened
 
-The 2026-10-10 [analysis](../../experiments/proto/native-dispatch-hot-position/README.md),
+The 2026-10-10 [publication fb0a629d](https://github.com/eunomia-bpf/ebpfos/commit/fb0a629d3c0c3b42d1509d0285461f4ad7925518), [analysis](../../experiments/proto/native-dispatch-hot-position/README.md),
 [summary](../../experiments/proto/native-dispatch-hot-position/results.csv),
 [target-position contrasts](../../experiments/proto/native-dispatch-hot-position/position.csv),
 [dispatch pairs](../../experiments/proto/native-dispatch-hot-position/dispatch.csv),
@@ -57,11 +59,11 @@ Zero-step replayed inline costs rise for hot7 in both forms: table +0.742
 change is −0.484 (−1.254 to +0.461), computed from four windows per trial.
 Marginal timing changes can coexist with an inconclusive relative comparison.
 
-## Causes and limits
+## Root cause
 
 Branch directions differ, but a penalty cannot be read from them alone.
 The target swap also weights different callee constants/addresses and table
-destinations. Physical branch-prediction/cache causes remain unisolated.
+destinations. Physical branch-prediction/cache causes remain unisolated; naming them would be an inference.
 Dispatch forms have different entry frames, registers, loop code and layout.
 Code is held fixed across workloads, not across dispatch forms.
 
@@ -77,16 +79,26 @@ contrasts; separate windows still have noise. Hardware cycles and TSC ticks
 stay separate; guest clocksource was unobserved. Matching aggregates does not
 establish every volatile store, fault or concurrent observation.
 
-## Options and rule location
+## Options and trade-offs
 
 Measure the specific target paths rather than assigning costs from branch
 directions or target-set size. A branch-probability hint is a further compiler
 control, requiring inspection of what actually changes before measuring it.
 No general dispatch/placement policy, BPF JIT gap, kernel-function speed or
 WK gain follows. Changing selectors is a workload variation, not a permitted
-source transformation. [Design P2–P4/P6/P9](../design.md) owns semantics and
+source transformation.
+
+Inspecting branch paths is cheap and identifies a concrete control; it cannot price those paths. Paired target swaps cost more executions and distinct output oracles while keeping compiled code fixed. A larger or more controlled study might narrow uncertainty at greater effort; this run justifies neither a universal penalty nor equal cost. Probability hints would change compiled code and need their own admission and semantic checks before product use. Faithful Linux target selection and effects remain mandatory, and native timing provides no stock-verifier result under [the design](../design.md).
+
+## Decision and rule location
+
+Retain every contrast and report that this control did not establish a consistent relative change. The [analysis](../../experiments/proto/native-dispatch-hot-position/README.md) records the decision; [Design P2–P4/P6/P9](../design.md) owns semantics and
 performance; [AGENTS.md](../../AGENTS.md) owns evidence scope. No product or
 kernel change and no new product check.
+
+## Notice it early
+
+Separate the path inferred from disassembly, measured absolute costs, and paired relative contrast. Check all cells rather than choosing a positive median, and define an equivalence bound before claiming equal cost. The [position contrasts](../../experiments/proto/native-dispatch-hot-position/position.csv) and [absolute identity pairs](../../experiments/proto/native-dispatch-hot-position/identity.csv) make those different conclusions visible.
 
 ## Related lessons
 

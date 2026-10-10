@@ -1,8 +1,10 @@
 # Uniform target counts did not price a skewed native dispatch workload
 
+A closed set of eight targets does not have one dispatch cost: changing their frequencies changed the size and direction of the native table-versus-tree comparison despite common compiled code and matched timed seed order. Uniform counts would have missed this workload dependence. [Analysis](../../experiments/proto/native-dispatch-skew/README.md).
+
 ## What happened
 
-The 2026-10-10 [prototype analysis](../../experiments/proto/native-dispatch-skew/README.md),
+The 2026-10-10 [publication e9a41016](https://github.com/eunomia-bpf/ebpfos/commit/e9a410162ed97713c5433db259d645eb7509775d), [prototype analysis](../../experiments/proto/native-dispatch-skew/README.md),
 [summary](../../experiments/proto/native-dispatch-skew/results.csv),
 [dispatch pairs](../../experiments/proto/native-dispatch-skew/dispatch.csv),
 [frequency changes in dispatch cost](../../experiments/proto/native-dispatch-skew/skew.csv),
@@ -48,16 +50,16 @@ Fresh shared 112-step tree-minus-table cost changes from +5.055 (+3.562 to
 on count, body placement and immediate history. Changes whose middle halves
 cross zero remain inconclusive by this descriptive measure; all are retained.
 
-## Causes and limits
+## Root cause
 
 All four entries are the same functions across distributions. Default entries
 have one indirect jump; branch entries have nine conditional branches,
 including context/loop control. Target 0 still reaches its direct call through
 three dispatch conditions, all not taken: the compiler creates no one-test
-hot-target shortcut. Hot target 7 or profile-guided layout is not measured.
+hot-target shortcut. Hot target 7 or profile-guided layout is not measured in this control; the [later target-position control](px2-native-dispatch-hot-position.md) addresses the former separately.
 Frequency weights different branch paths and distinct callee addresses and
 constants. Common code removes recompilation as an explanation, while
-prediction/cache causes and the physical mechanism remain unisolated.
+prediction/cache causes and the physical mechanism remain unisolated. Naming such a mechanism would be an inference.
 
 Dispatch variants have different entry frames, registers, induction code and
 layout. Earlier variants may have executed the timed order; fresh describes
@@ -72,7 +74,7 @@ with no filtering, scaling or timed-variant multiplexing. Hardware cycles and
 TSC ticks stay separate; guest clocksource was unobserved. Matching aggregate
 outputs does not establish every volatile store or concurrent observation.
 
-## Options and rule location
+## Options and trade-offs
 
 Measure target frequencies as well as closed-set size when studying dispatch
 cost; a uniform workload can miss both a reduced advantage and a reversal.
@@ -80,9 +82,19 @@ Changing the hot identity is another concrete control, since branch direction
 and code location differ. Neither control chooses a general dispatch or
 placement policy, proves a BPF JIT gap, or predicts kernel-function/WK gains.
 Workload variations do not license reordering kernel effects or changing
-source selectors. [Design P2–P4/P6/P9](../design.md) owns compiler semantics
+source selectors.
+
+Uniform workloads are cheap and cover every target but give all paths equal weight. Matched skew controls cost additional executions and independent output checks; they keep compiled code fixed while changing selectors and target constants. Probability hints or profile-guided layout require separate code inspection and measurement. A product optimization must preserve Linux target selection and effects; native timing neither discharges that requirement nor demonstrates stock-verifier acceptance under [the design](../design.md).
+
+## Decision and rule location
+
+Report the frequency-dependent comparisons and defer a general dispatch policy. The [analysis](../../experiments/proto/native-dispatch-skew/README.md) owns this control's scope; [Design P2–P4/P6/P9](../design.md) owns compiler semantics
 and performance; [AGENTS.md](../../AGENTS.md) owns evidence scope. No product
 or kernel change and no new product check.
+
+## Notice it early
+
+Record per-target counts, keep absolute costs beside relative contrasts, and inspect whether a supposed hot path gets a shorter branch route. Here [inputs](../../experiments/proto/native-dispatch-skew/inputs.csv), [frequency pairs](../../experiments/proto/native-dispatch-skew/frequency.csv) and [dispatch contrasts](../../experiments/proto/native-dispatch-skew/skew.csv) show that a smaller advantage need not mean either implementation became faster.
 
 ## Related lessons
 
