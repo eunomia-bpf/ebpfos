@@ -1285,26 +1285,26 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | m2-folded-avx-review-20261007.tar.gz | 5,128,192 | 2026-10-07 | M2: m2-folded-avx-review-20261007 | [analysis](m2-folded-avx-review-20261007.tar.gz.md) | [CSV](m2-folded-avx-review-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | m2-global-load-canonical-20261007.tar.gz | 2,502,656 | 2026-10-07 | M2: m2-global-load-canonical-20261007 | [analysis](m2-global-load-canonical-20261007.tar.gz.md) | [CSV](m2-global-load-canonical-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | m2-global-load-source-20261007.tar.gz | 11,862,016 | 2026-10-07 | M2: m2-global-load-source-20261007 | [analysis](m2-global-load-source-20261007.tar.gz.md) | [CSV](m2-global-load-source-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| m2-hchacha-event-join-20261007.tar.gz | 26,279,936 | 2026-10-07 | M2: m2-hchacha-event-join-20261007 |  |  | retained archive |
-| m2-inline-owners-20261007.tar.gz | 26,279,936 | 2026-10-07 | M2: m2-inline-owners-20261007 |  |  | retained archive |
-| m2-inline-source-round-20261007.tar.gz | 146,821,120 | 2026-10-07 | M2: m2-inline-source-round-20261007 |  |  | retained archive |
-| m2-inode-count-canonical-load-20261007.tar.gz | 2,494,464 | 2026-10-07 | M2: m2-inode-count-canonical-load-20261007 |  |  | retained archive |
-| m2-inode-count-source-20261007.tar.gz | 16,416,768 | 2026-10-07 | M2: m2-inode-count-source-20261007 |  |  | retained archive |
-| m2-key-erasure-round-20261007.tar.gz | 288,714,752 | 2026-10-07 | M2: m2-key-erasure-round-20261007 |  |  | retained archive |
-| m2-kfifo-round-20261007.tar.gz | 140,193,792 | 2026-10-07 | M2: m2-kfifo-round-20261007 |  |  | retained archive |
-| m2-known-target-round-20261007.tar.gz | 21,024,768 | 2026-10-07 | M2: m2-known-target-round-20261007 |  |  | retained archive |
-| m2-linear-sha-round-20261007.tar.gz | 109,719,552 | 2026-10-07 | M2: m2-linear-sha-round-20261007 |  |  | retained archive |
-| m2-load-export-canonical-20261007.tar.gz | 2,519,040 | 2026-10-07 | M2: m2-load-export-canonical-20261007 |  |  | retained archive |
-| m2-load-export-round-20261007.tar.gz | 21,905,408 | 2026-10-07 | M2: m2-load-export-round-20261007 |  |  | retained archive |
-| m2-load-export-source-20261007.tar.gz | 21,368,832 | 2026-10-07 | M2: m2-load-export-source-20261007 |  |  | retained archive |
-| m2-load-tick-canonical-20261007.tar.gz | 2,519,040 | 2026-10-07 | M2: m2-load-tick-canonical-20261007 |  |  | retained archive |
-| m2-load-tick-source-20261007.tar.gz | 21,299,200 | 2026-10-07 | M2: m2-load-tick-source-20261007 |  |  | retained archive |
-| m2-local-layout-round-20261007.tar.gz | 21,282,816 | 2026-10-07 | M2: m2-local-layout-round-20261007 |  |  | retained archive |
-| m2-local-layouts-20261007.tar.gz | 188,416 | 2026-10-07 | M2: m2-local-layouts-20261007 |  |  | retained archive |
-| m2-masked-blake-round-20261007.tar.gz | 155,176,960 | 2026-10-07 | M2: m2-masked-blake-round-20261007 |  |  | retained archive |
-| m2-merge-layout-census-20261007.tar.gz | 23,384,064 | 2026-10-07 | M2: m2-merge-layout-census-20261007 |  |  | retained archive |
-| m2-migration-closure-20261007.tar.gz | 25,391,104 | 2026-10-07 | M2: m2-migration-closure-20261007 |  |  | retained archive |
-| m2-migration-lemmas-20261007.tar.gz | 24,576 | 2026-10-07 | M2: m2-migration-lemmas-20261007 |  |  | retained archive |
+| m2-hchacha-event-join-20261007.tar.gz | 26,279,936 | 2026-10-07 | M2: m2-hchacha-event-join-20261007 | [analysis](m2-hchacha-event-join-20261007.tar.gz.md) | [CSV](m2-hchacha-event-join-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| m2-inline-owners-20261007.tar.gz | 26,279,936 | 2026-10-07 | M2: m2-inline-owners-20261007 | [analysis](m2-inline-owners-20261007.tar.gz.md) | [CSV](m2-inline-owners-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| m2-inline-source-round-20261007.tar.gz | 146,821,120 | 2026-10-07 | M2: m2-inline-source-round-20261007 | [analysis](m2-inline-source-round-20261007.tar.gz.md) | [CSV](m2-inline-source-round-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| m2-inode-count-canonical-load-20261007.tar.gz | 2,494,464 | 2026-10-07 | M2: m2-inode-count-canonical-load-20261007 | [analysis](m2-inode-count-canonical-load-20261007.tar.gz.md) | [CSV](m2-inode-count-canonical-load-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| m2-inode-count-source-20261007.tar.gz | 16,416,768 | 2026-10-07 | M2: m2-inode-count-source-20261007 | [analysis](m2-inode-count-source-20261007.tar.gz.md) | [CSV](m2-inode-count-source-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| m2-key-erasure-round-20261007.tar.gz | 288,714,752 | 2026-10-07 | M2: m2-key-erasure-round-20261007 | [analysis](m2-key-erasure-round-20261007.tar.gz.md) | [CSV](m2-key-erasure-round-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| m2-kfifo-round-20261007.tar.gz | 140,193,792 | 2026-10-07 | M2: m2-kfifo-round-20261007 | [analysis](m2-kfifo-round-20261007.tar.gz.md) | [CSV](m2-kfifo-round-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| m2-known-target-round-20261007.tar.gz | 21,024,768 | 2026-10-07 | M2: m2-known-target-round-20261007 | [analysis](m2-known-target-round-20261007.tar.gz.md) | [CSV](m2-known-target-round-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| m2-linear-sha-round-20261007.tar.gz | 109,719,552 | 2026-10-07 | M2: m2-linear-sha-round-20261007 | [analysis](m2-linear-sha-round-20261007.tar.gz.md) | [CSV](m2-linear-sha-round-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| m2-load-export-canonical-20261007.tar.gz | 2,519,040 | 2026-10-07 | M2: m2-load-export-canonical-20261007 | [analysis](m2-load-export-canonical-20261007.tar.gz.md) | [CSV](m2-load-export-canonical-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| m2-load-export-round-20261007.tar.gz | 21,905,408 | 2026-10-07 | M2: m2-load-export-round-20261007 | [analysis](m2-load-export-round-20261007.tar.gz.md) | [CSV](m2-load-export-round-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| m2-load-export-source-20261007.tar.gz | 21,368,832 | 2026-10-07 | M2: m2-load-export-source-20261007 | [analysis](m2-load-export-source-20261007.tar.gz.md) | [CSV](m2-load-export-source-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| m2-load-tick-canonical-20261007.tar.gz | 2,519,040 | 2026-10-07 | M2: m2-load-tick-canonical-20261007 | [analysis](m2-load-tick-canonical-20261007.tar.gz.md) | [CSV](m2-load-tick-canonical-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| m2-load-tick-source-20261007.tar.gz | 21,299,200 | 2026-10-07 | M2: m2-load-tick-source-20261007 | [analysis](m2-load-tick-source-20261007.tar.gz.md) | [CSV](m2-load-tick-source-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| m2-local-layout-round-20261007.tar.gz | 21,282,816 | 2026-10-07 | M2: m2-local-layout-round-20261007 | [analysis](m2-local-layout-round-20261007.tar.gz.md) | [CSV](m2-local-layout-round-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| m2-local-layouts-20261007.tar.gz | 188,416 | 2026-10-07 | M2: m2-local-layouts-20261007 | [analysis](m2-local-layouts-20261007.tar.gz.md) | [CSV](m2-local-layouts-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| m2-masked-blake-round-20261007.tar.gz | 155,176,960 | 2026-10-07 | M2: m2-masked-blake-round-20261007 | [analysis](m2-masked-blake-round-20261007.tar.gz.md) | [CSV](m2-masked-blake-round-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| m2-merge-layout-census-20261007.tar.gz | 23,384,064 | 2026-10-07 | M2: m2-merge-layout-census-20261007 | [analysis](m2-merge-layout-census-20261007.tar.gz.md) | [CSV](m2-merge-layout-census-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| m2-migration-closure-20261007.tar.gz | 25,391,104 | 2026-10-07 | M2: m2-migration-closure-20261007 | [analysis](m2-migration-closure-20261007.tar.gz.md) | [CSV](m2-migration-closure-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| m2-migration-lemmas-20261007.tar.gz | 24,576 | 2026-10-07 | M2: m2-migration-lemmas-20261007 | [analysis](m2-migration-lemmas-20261007.tar.gz.md) | [CSV](m2-migration-lemmas-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | m2-milestone-entry-frontier-20261007.tar.gz | 9,121,792 | 2026-10-07 | M2: m2-milestone-entry-frontier-20261007 |  |  | retained archive |
 | m2-minmax-canonical-load-20261007.tar.gz | 2,449,408 | 2026-10-07 | M2: m2-minmax-canonical-load-20261007 |  |  | retained archive |
 | m2-minmax-join-20261007.tar.gz | 20,656,128 | 2026-10-07 | M2: m2-minmax-join-20261007 |  |  | retained archive |
