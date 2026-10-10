@@ -1,42 +1,13 @@
-# proto-bpf-private-continuation-carried-cursor-20261010
+# Carried cursor reduces stock work despite larger compiled code
 
-Recorded 2026-10-10 from `results/proto-bpf-private-continuation-carried-cursor-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-private-continuation-carried-cursor-20261010/`. Clang/LLVM 18.1.3 compiles C at BPF v3 with `-O2 -g -fno-jump-tables -fno-strict-overflow`; a C++ libbpf harness runs in one-vCPU/4-GiB KVM on canonical Linux 7.1.8 #10 SMP PREEMPT. Stock verifier, JIT and budgets are unchanged. Private scalar continuation state, captured end, direct static steps and the record-pointer dispatcher feed the same global recurrences. Steps cover one/four/sixteen/forty visits with bounded outer calls, including one call for count zero.
 
-The existing committed document records experiment context and inputs:
+The [load verdicts and work](proto-bpf-private-continuation-carried-cursor-20261010.admission.csv) retain loader returns, errno and stock counters. Incidental errno with successful return is not load failure, and work-limit prefixes cannot estimate completed checking. The [final comparisons](proto-bpf-private-continuation-carried-cursor-20261010.checks.csv) preserve count, recurrence and command-pattern samples: native and admitted BPF agree with the single-visit oracle. Rejected BPF never executes. The [run scope](proto-bpf-private-continuation-carried-cursor-20261010.run-scope.csv) separates harness and guest completion. No timings or intermediate observations are measured.
 
-From [experiments/proto/bpf-private-continuation-carried-cursor/README.md](../../../experiments/proto/bpf-private-continuation-carried-cursor/README.md):
+Both callers return unsigned cursor and pass captured end. The carried form passes the previous cursor return into the next step instead of reloading private volatile cursor. State/result stores and final publication remain. Carrying lowers processed work at one/four/sixteen visits without changing their admission; both forty-visit forms reach the unchanged work limit. Total state counts increase in some smaller cases despite less processed work. The [producer report](../../../experiments/proto/bpf-private-continuation-carried-cursor/README.md) records larger entry/step code and changed register placement, with unchanged frames and dispatcher bytes.
 
-> **Raw:** `results/proto-bpf-private-continuation-carried-cursor-20261010/`. This
-> analysis and 13 adjacent CSVs (17,226 bytes total) cover the successful KVM run
-> and host build/code diagnostics. Full stock logs, KVM output, source snapshots,
-> BPF/native/JIT code and byte-exact archived scratch remain compressed. Only
-> archived duplicate scratch retires after the analysis and extracts are pushed.
+Current assessment: removing a private read can change stock checking without shrinking code or admitting the largest step. It isolates neither load cost nor a pruning mechanism. The [carried-cursor lesson](../../lessons/px2-carried-cursor-reduces-work-with-larger-code.md) applies. Final snapshots establish no Linux volatile history, faults, concurrency, lock/IRQ/RCU continuation safety, pointer authority, product transformation or WK gain.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `proto-bpf-private-continuation-carried-cursor-20261010/checks.txt.gz`: libbpf: prog 'reload40_entry': BPF program load failed: -E2BIG
-- `proto-bpf-private-continuation-carried-cursor-20261010/checks.txt.gz`: libbpf: prog 'reload40_entry': failed to load: -E2BIG
-- `proto-bpf-private-continuation-carried-cursor-20261010/checks.txt.gz`: libbpf: failed to load object '/objects/0.o'
-- `proto-bpf-private-continuation-carried-cursor-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-private-continuation-carried-cursor-20261010/btf-functions.csv.gz`: numeric.arg_count.max=3.0
-- `proto-bpf-private-continuation-carried-cursor-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=52.0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 175 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-private-continuation-carried-cursor-20261010.001.csv](proto-bpf-private-continuation-carried-cursor-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
