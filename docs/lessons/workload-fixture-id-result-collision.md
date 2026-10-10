@@ -1,0 +1,25 @@
+# Workload fixture IDs split or shared a result directory
+
+A workload ID was used both as a shell-loop item and as a result-path component. Space-joining IDs changed one declared workload into several invocations, while duplicate IDs directed repeated invocations into one directory. That obscured which test produced the evidence before any compiler or guest verdict could be assessed. [September 25 repair](https://github.com/eunomia-bpf/ebpfos/commit/3360cf4e853982374a9ab48ac09b240668447d7a).
+
+## What happened
+
+On September 25 at 00:09 UTC, [3360cf4e](https://github.com/eunomia-bpf/ebpfos/commit/3360cf4e853982374a9ab48ac09b240668447d7a) reports that run-kvm-test-busybox joined fixture IDs with spaces and word-split them. A whitespace ID produced several bogus workloads; a duplicate ran the same workload twice into one result directory. The commit identifies no retained failed guest run or overwritten raw file, so actual data loss is not established here. This is the compiler workload runner, separate from the retired external application surveys summarized in [historical workloads](historical-workload-oracles.md).
+
+The full patch requires nonempty string IDs without whitespace or a leading dash, checks uniqueness and emits one ID per line. Its fixture tries `busybox echo`, two `busybox-echo` records and an empty ID; each must refuse without invoking the stub stage or emitting workload PASS. These are host orchestration controls, not compiler execution or KVM results. The same commit separately repairs workload mode and verdict selection, recorded in [publication/workload observations](publication-workload-oracle.md).
+
+## Root cause
+
+The producer's string list and the shell consumer's whitespace tokenization had different record boundaries. Duplicate path names also made the declared list-to-result mapping nonunique. The patch validates the actual naming uses before launch instead of trusting a fixture's artifact label. [Complete producer/consumer and fixture correction](https://github.com/eunomia-bpf/ebpfos/commit/3360cf4e853982374a9ab48ac09b240668447d7a).
+
+## Options and trade-offs
+
+Restricting names and requiring uniqueness is inexpensive and avoids both observed failures while retaining one result directory per declared workload. Preserving arbitrary names requires a record-safe transport and separately assigned output names, with more orchestration and migration effort. Accepting duplicates would require explicitly distinct attempt directories rather than merging observations. Silently sanitizing IDs can create new collisions. These choices change no Linux effects or stock verifier rule; correct run grouping is necessary for honest source and performance comparisons, not itself evidence of either. [Repair](https://github.com/eunomia-bpf/ebpfos/commit/3360cf4e853982374a9ab48ac09b240668447d7a), [Design Measurement](../design.md).
+
+## Decision and rule location
+
+September 25 adopted restricted unique IDs and line-separated emission in the historical runner. The recorded shapes were repaired; no general arbitrary-path safety claim follows. Today's [AGENTS.md Execution evidence](../../AGENTS.md) owns attributable run output and useful checks. This validation addresses a concrete record/path bug and does not add a product identity gate or resolve the open compiled BusyBox milestone. [Historical implementation](https://github.com/eunomia-bpf/ebpfos/blob/3360cf4e853982374a9ab48ac09b240668447d7a/scripts/run-kvm-test-busybox.sh).
+
+## Notice it early
+
+Compare the original fixture record count and IDs with the invocations and output paths the actual runner will produce. Exercise whitespace, empty and duplicate IDs before any guest starts, and check refusal rather than an empty passing matrix. The [retained fixture](https://github.com/eunomia-bpf/ebpfos/blob/3360cf4e853982374a9ab48ac09b240668447d7a/tests/kvm-test-busybox/check.sh) checks those malformed shapes with a stage stub; a real workload verdict still needs its guest oracle.

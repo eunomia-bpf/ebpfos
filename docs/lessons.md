@@ -828,6 +828,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [Workload fixture IDs split or shared a result directory](lessons/workload-fixture-id-result-collision.md) — Whitespace tokenization and duplicate path names changed invocation grouping before any guest verdict.
 - [A prepared retry reused an obsolete native oracle](lessons/prepared-native-oracle.md) — Rebuilding the changed native initializer restored 64/64 insertion snapshots; cached preparation had retained an earlier executable.
 - [Linking a few functions still read every image body](lessons/eager-image-reading-for-selected-functions.md) — Lazy body materialization reduced selected host link time while preserving actual prototypes, storage and output bytes.
 - [Report workers need an importable module](lessons/report-worker-module-import.md) — A dynamic module alias failed multiprocessing lookup after inventory publication; the normal CLI completed the report batch.
