@@ -9,7 +9,7 @@
 # Prints A_ASM_CHECK_PASS on success.
 set -eu
 HERE=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
-ROOT=$(CDPATH='' cd -- "$HERE/../.." && pwd)
+ROOT=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 cd "$HERE"
 LOG=$(mktemp -d)
 
