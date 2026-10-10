@@ -154,6 +154,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-29:** [Selecting a generation root pinned old directory descriptors](../lessons/generation-root-selection-pinned-directory-descriptor.md) — Historical payload-view policy repaired; complete compiled Linux descriptor fidelity remains open.
 - **07-29:** [Rolling back payload bytes did not restore the original inode](../lessons/rollback-payload-versus-object-identity.md) — Oracle corrected to the tested common payload contract; full state equivalence remains open.
 - **07-29:** [Publisher-private files were included in the common payload oracle](../lessons/private-publication-files-versus-payload-namespace.md) — Historical comparison narrowed explicitly; full source topology is outside that result.
+- **07-29:** [Multiline Make arguments gained leading whitespace](../lessons/multiline-make-call-leading-whitespace.md) — Historical helper repaired with host rendering controls; no new KVM result.
+- **07-29:** [Read probes changed access time in a preservation oracle](../lessons/read-access-time-versus-object-preservation.md) — Preservation oracle corrected; full compiled timestamp fidelity remains open.
+- **07-29:** [The declared-input map could not hold the planned workload](../lessons/policy-map-capacity-versus-workload-scale.md) — Historical plan capacity repaired; full-scale execution must be observed separately.
 - **07-30:** [Delaying affinity verification did not repair malformed QMP requests](../lessons/vcpu-affinity-control.md) — Fixed in the recorded scope.
 - **07-31:** [Concurrent lookup did not demonstrate survival of an old borrowed path](../lessons/borrowed-target-overlap-oracle.md) — Oracle repaired in scope; the full sanitizer matrix remained negative.
 - **07-31:** [A PTY put the VM launcher into a stopped process group](../lessons/pty-background-guest-launch.md) — Fixed in the recorded scope.

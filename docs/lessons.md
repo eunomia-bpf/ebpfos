@@ -294,6 +294,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Measurement
 
+- [Read probes changed access time in a preservation oracle](lessons/read-access-time-versus-object-preservation.md) — Requiring every timestamp to remain unchanged after reading files or enumerating directories can mistake normal Linux access-time updates for mutation by the mechanism under test.
 - [Publisher-private files were included in the common payload oracle](lessons/private-publication-files-versus-payload-namespace.md) — A filesystem publisher’s private generation directories and control symlinks need not appear in another mechanism’s user-visible payload view.
 - [Rolling back payload bytes did not restore the original inode](lessons/rollback-payload-versus-object-identity.md) — Two mechanisms can restore identical payload bytes, modes and membership while allocating different objects.
 - [An HTTP response did not prove configuration reload](lessons/service-response-without-reload-evidence.md) — A service can return expected bytes without loading a new configuration, particularly when the test changes response files directly or an old worker keeps serving them.
@@ -439,6 +440,8 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Infrastructure
 
+- [The declared-input map could not hold the planned workload](lessons/policy-map-capacity-versus-workload-scale.md) — A workload can be correct at small scale while its policy representation cannot encode the full planned input set.
+- [Multiline Make arguments gained leading whitespace](lessons/multiline-make-call-leading-whitespace.md) — A multiline Make call can pass indentation as literal argument bytes.
 - [Recursive evidence counts escaped direct-boot validation](lessons/recursive-evidence-count-versus-direct-validation.md) — A validator can count recursively discovered files while checking only direct boot directories.
 - [Published analysis bundles omitted their replay inputs](lessons/published-summary-without-replay-inputs.md) — A tracked summary and analyzer are insufficient for reproducible analysis when raw inputs are absent or the manifest points only to one host’s absolute paths.
 - [An analyzer failure rewrote completed collection as failed](lessons/analysis-failure-versus-collected-run.md) — Expensive guest collection and repeatable analysis have separate failure boundaries.
