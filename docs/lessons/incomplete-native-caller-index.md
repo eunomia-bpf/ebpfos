@@ -8,7 +8,21 @@ On 2026-10-10 [133e258d](https://github.com/eunomia-bpf/ebpfos/commit/133e258d) 
 
 ## Root cause
 
-The compiler needed a complete incoming-transfer set to intersect register facts, while its actual decoder did not accept one executable extent. [NativeCallerRegisters](../../tools/componentizer/plan/asm_caller_registers.h) marks that index invalid; [NativeCEntryRegisters](../../tools/componentizer/plan/asm_file_batch.h) refuses entry facts from it. Inference: stopping the proof prevents unknown code from being silently treated as a non-caller. The evidence establishes this decoder gap, not the behavior of another LLVM version or every LKGS encoding.
+A subsequent [MC-index probe](../../experiments/p-asm-files/BATCH.md) and
+[CSV](../../experiments/p-asm-files/mc-index-20261010.csv), raw
+`results/p-mc-index-20261010.tar.gz`, used LLVM 20.1.2 in an isolated MC helper.
+It decoded nine LKGS sites and completed the index; unknown opcodes still
+supplied no register-transfer semantics. `proof-detail.json` then showed no
+incoming direct caller for `copy_mc_to_kernel`: its entry RDX remained unknown.
+Three other formal-register facts improved, but the all-120 overlay stayed
+byte-identical at 35 definitions/47 aliases/38 unavailable plus one variant.
+The candidate was withdrawn. Index completeness is necessary, not sufficient:
+an unobserved entry does not establish a register value. No KVM run or original
+admission gain was claimed. `probe-build.log` also records that the complete
+LLVM 18 compiler headers do not build unchanged against LLVM 20 APIs; the
+standalone decoder's MC success does not establish compiler-version support.
+
+The compiler needed a complete incoming-transfer set to intersect register facts, while its actual decoder did not accept one executable extent. [NativeCallerRegisters](../../tools/componentizer/plan/asm_caller_registers.h) marks that index invalid; [NativeCEntryRegisters](../../tools/componentizer/plan/asm_file_batch.h) refuses entry facts from it. Inference: stopping the proof prevents unknown code from being silently treated as a non-caller. The initial evidence establishes the LLVM 18 decoder gap; the later probe establishes LLVM 20 decoding only for the recorded sites, not every LKGS encoding.
 
 ## Options and trade-offs
 

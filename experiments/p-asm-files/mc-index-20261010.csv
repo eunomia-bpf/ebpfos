@@ -1,0 +1,31 @@
+kind,subject,before,candidate,raw_evidence
+assembly_batch,selected,120,120,prior-all-120.json;all-120.json
+assembly_batch,lifted,35,35,prior-all-120.json;all-120.json
+assembly_batch,assembly_aliases,47,47,prior-all-120.json;all-120.json
+assembly_batch,unavailable,38,38,prior-all-120.json;all-120.json
+assembly_batch,caller_variants,1,1,prior-all-120.json;all-120.json
+assembly_batch,native_inline_register_sites,79,79,prior-all-120.json;all-120.json
+native_index,complete,False,True,proof-baseline.json;proof-detail.json
+entry_register_fact,copy_mc_enhanced_fast_string,0,0,proof-baseline.json;proof-detail.json (mask bit 2 = RDX)
+native_direct_calls,copy_mc_enhanced_fast_string,10,10,proof-baseline.json;proof-detail.json (index validity required)
+entry_register_fact,copy_mc_to_kernel,0,0,proof-baseline.json;proof-detail.json (mask bit 2 = RDX)
+native_direct_calls,copy_mc_to_kernel,0,0,proof-baseline.json;proof-detail.json (index validity required)
+entry_register_fact,copy_mc_to_user,0,4,proof-baseline.json;proof-detail.json (mask bit 2 = RDX)
+native_direct_calls,copy_mc_to_user,2,2,proof-baseline.json;proof-detail.json (index validity required)
+unknown_entry,copy_mc_to_kernel,no incoming direct caller,no incoming direct caller,proof-detail.json; source IR .discard.addressable user
+new_argument_fact,blake2s_compress_avx512,None,[3],all-120.json (argument 3; no IR change)
+new_argument_fact,blake2s_compress_ssse3,None,[3],all-120.json (argument 3; no IR change)
+new_argument_fact,sha256_ni_finup2x,None,[3],all-120.json (argument 3; no IR change)
+secondary_MC_decode,FFFFFFFF81224B5A,LLVM18 refuses,LLVM20 LKGS16r size 4,all-120.log;lkgs-control.json
+secondary_MC_decode,FFFFFFFF8125B470,LLVM18 refuses,LLVM20 LKGS16r size 4,all-120.log;lkgs-control.json
+secondary_MC_decode,FFFFFFFF812249B3,LLVM18 refuses,LLVM20 LKGS16r size 4,all-120.log;lkgs-control.json
+secondary_MC_decode,FFFFFFFF81224A13,LLVM18 refuses,LLVM20 LKGS16r size 4,all-120.log;lkgs-control.json
+secondary_MC_decode,FFFFFFFF81224A22,LLVM18 refuses,LLVM20 LKGS16r size 4,all-120.log;lkgs-control.json
+secondary_MC_decode,FFFFFFFF81224AA4,LLVM18 refuses,LLVM20 LKGS16r size 4,all-120.log;lkgs-control.json
+secondary_MC_decode,FFFFFFFF81223EF5,LLVM18 refuses,LLVM20 LKGS16r size 4,all-120.log;lkgs-control.json
+secondary_MC_decode,FFFFFFFF81223F12,LLVM18 refuses,LLVM20 LKGS16r size 4,all-120.log;lkgs-control.json
+secondary_MC_decode,FFFFFFFF81224D07,LLVM18 refuses,LLVM20 LKGS16r size 4,all-120.log;lkgs-control.json
+output_identity,assembly overlay,0e4b80c1eb8ff448973648211196e9e5000f7746ed0330be2c4fca91a5cf4ee5,same (240032 bytes),comparison.json;prior.bc;candidate.bc
+measurement,new bodies/variants,0,0,all-120.json; comparison.json
+measurement,new admissions,not run,not run,unchanged IR; no KVM run
+measurement,new differential pairs,not run,not run,candidate withdrawn; no KVM run

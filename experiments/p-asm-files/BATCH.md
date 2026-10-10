@@ -5,6 +5,14 @@ Completed WK `073245`: **13,885/20,965 compiled; 2,856 own-body admitted;
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
+[MC-index CSV](mc-index-20261010.csv) cites
+[`results/p-mc-index-20261010.tar.gz`](../../results/p-mc-index-20261010.tar.gz)
+(expanded run `results/p-mc-index-20261010/`): primary LLVM 18.1.3, isolated MC
+20.1.2, frozen compiler and matching 77-descriptor BTF. All-120 overlay remains
+byte-identical: **35 definitions/47 aliases/38 unavailable plus one variant**,
+79 inline bindings. Candidate withdrawn; no full-image compile/load or KVM run.
+WK `110731` compilation losses are argument-ABI failures, not P regressions.
+
 [Protected REP MOVSQ/CSV](rep-words-20261010.csv) cites
 [`results/p-rep-word-20261010.tar.gz`](../../results/p-rep-word-20261010.tar.gz)
 (expanded run `results/p-rep-word-20261010/`): LLVM 18.1.3, frozen compiler,
@@ -32,6 +40,7 @@ has no P-owned admission loss. Raw includes failed setup, controls and patch.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Newer LLVM MC incoming-index candidate withheld | **0 new bodies/bindings.** Nine LKGS sites decode; three formal-register facts improve. `copy_mc_to_kernel` has no observed incoming direct caller, so entry RDX remains unknown and still blocks `copy_mc_enhanced_fast_string` | Host index/byte comparison only; no new differential execution or admission claim |
 | Protected REP MOVSQ, Linux exception types 3/14; byte footprints proven nonoverflowing, RCX word progress and byte index advancement retained | **0 original admissions; one newly lifted body:** `rep_movs_alternative` (41 MC instructions). Next barrier: BPF aggregate-return ABI. WK pending | **1,024 matching KVM pairs**, counts 0–3 words, overlapping/unaligned buffers, guards and CF/ZF/SF/OF/PF; stock admits family (989 processed instructions), rejects null destination and source/destination eight-byte overruns. 25 REP controls, 33 refusal controls, 50 report tests |
 | Configured Linux BUG-table interpretation: candidate withheld | **0.** Canonical `CONFIG_BUG` disabled; ELF has no `__bug_table`. All 382 residual TRAP sites in the selected 252 originals lack records | 15 section/constraint controls, 33 refusal controls, 50 report tests. Scoped IR unchanged after removing diagnostic metadata; all-120 overlay byte-identical. No differential execution: no semantic rule retained |
 | Keep the failed MC opcode and prefix flags in residual-site diagnostics, including multi-instruction sites | **0 new admissions.** Host check: 22 originals, 53 residual sites, 35 clearer requirements; six name a later opcode. Core hubs retain their descriptor/U/V blockers; WK pending | Diagnostic change: 33 MC controls and 50 report tests; LLVM IR byte-identical after removing only refusal metadata, successful BPF object byte-identical. No new instruction semantics or KVM execution |
