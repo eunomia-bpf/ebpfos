@@ -250,6 +250,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 - [Native history effects depended on the complete batch call structure](lessons/px2-direct-history-batch-context.md) — Making the measured call direct left surrounding control flow and addresses as timing variables.
 
+- [A futex registration carries its own wake mask](lessons/px1-futex-wake-bitset-state.md).
+
 ## Measurement
 
 - [A passing matrix could omit planned cases](lessons/passing-matrix-with-missing-cases.md) — A runner can report that all emitted cases passed while never emitting important cases from the intended workload.

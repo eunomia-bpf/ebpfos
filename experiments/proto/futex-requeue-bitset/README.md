@@ -1,25 +1,20 @@
 # Selective futex wakes across requeue and rollback
 
-**Question:** does requeue preserve a waiter's selective wake mask, including
-after rollback? Is copying the word and rebuilding the wait enough?
+Native C++17; four-vCPU KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63;
+GCC 13.3.0, QEMU 8.2.2. Two candidates sleep in
+`FUTEX_WAIT_BITSET_PRIVATE`: disjoint masks 1/2, expected word 7, individual
+absolute monotonic one-second deadlines. Mask 1 queues before creating mask 2.
+Proc state/syscall arguments/wait channel confirm sleep and captured masks.
+Each case has an untouched reference pair with masks 1/2.
 
-**Setup:** native C++17 in four-vCPU KVM Linux
-`7.1.8-00269-gb809cfaaf37b-dirty` #63; GCC 13.3.0, QEMU 8.2.2.
-Two candidate threads sleep in `FUTEX_WAIT_BITSET_PRIVATE`, with disjoint masks
-1 and 2, expected word 7 and individual absolute monotonic one-second deadlines.
-The mask-1 candidate is observed queued before creating mask 2. Proc state,
-syscall arguments and wait channel confirm actual sleep and captured masks.
-Each case also has an untouched reference pair with masks 1 and 2.
+Keep registrations; `FUTEX_CMP_REQUEUE_PRIVATE` moves both (wake zero, move two);
+or move/reverse before any wake. Negative control: handled `SIGUSR1` interrupts
+both waits; observe `EINTR`/empty original queue, explicitly retry at new word
+with `FUTEX_BITSET_MATCH_ANY`, preserving original absolute deadlines. Three
+words remain alive/value 7. Eight sequential cases/policy, 32 total.
 
-Keep the candidate registrations, move both with `FUTEX_CMP_REQUEUE_PRIVATE`
-(wake zero, move two), or move and immediately reverse them before any wake.
-A negative control interrupts both original waits with handled `SIGUSR1`,
-observes `EINTR` and an empty original queue, then explicitly retries at the new
-word with `FUTEX_BITSET_MATCH_ANY`, retaining each original absolute deadline.
-All three words stay alive and contain 7. Eight sequential cases/policy, 32 total.
-
-**Result:** all 32 cases passed, 128 waiter threads joined, final wakes found
-zero registrations and no waiter remained live.
+**Result:** 32 cases pass; 128 waiter threads joined; final wakes find zero
+registrations, no live waiter.
 
 | Candidate policy | Wake with mask 4, 8/8 cases | Subsequent selective wakes |
 |---|---:|---|
@@ -28,44 +23,34 @@ zero registrations and no waiter remained live.
 | Requeue and reverse | 0 | Same selection |
 | Recreate with default mask | 2 | Both already returned from mask 4 |
 
-Every reference rejected mask 4 and selected waiter 2 then waiter 1. After the
-first selective wake, proc confirms the mask-1 waiter remains asleep across
-a deliberate 5 ms observation. Woken calls returned 0 and read original value
-7; this checks wake selection, not completion of an application predicate.
+Every reference rejects mask 4 and selects waiter 2 then 1. After first
+selective wake, proc confirms mask-1 waiter asleep across deliberate 5 ms.
+Woken calls return 0/read original 7: selection, not application predicate completion.
 
-Forward requeue took 2.24–2.96 us in the move cases (median 2.66 us), and
-1.76–36.24 us in rollback cases (median 2.42 us). Reverse took 0.51–1.27 us
-(median 0.57 us). Signal/retry setup plus proc checks took 123.46–5878.65 us
-(median 133.65 us); the long first case is retained. Mask-4 observation windows
-took 5.20–5.76 ms. Candidate selective sequences took 5.42–7.95 ms and reference
-sequences 5.37–8.01 ms, including the deliberate 5 ms sleep, proc reads and joins.
-These are measured syscall/test costs with clocks and scheduling, not switch
-latency bounds. The guest selected `kvm-clock` and reported one remote-CPU
-clocksource watchdog timeout; it is retained in raw output.
+Forward requeue: move 2.24–2.96 us (median 2.66); rollback 1.76–36.24 us
+(median 2.42). Reverse 0.51–1.27 us (median 0.57).
+Signal/retry/proc checks 123.46–5878.65 us (median 133.65), long first case
+retained. Mask-4 observation 5.20–5.76 ms; candidate selective sequences
+5.42–7.95 ms, reference 5.37–8.01 ms, including deliberate 5 ms sleep,
+proc reads/joins. Clock/scheduling/syscall/test costs, not switching bounds.
+Guest uses `kvm-clock`; remote-CPU clocksource watchdog timeout retained.
 
-**What it teaches:** the word's bytes and queue address omit each registration's
-wake mask. Native requeue retained that state, and reversal preserved it in
-this empty-destination setup. Recreating a wait with a default mask changed
-observable wake selection despite unchanged values and deadlines.
+**Finding/open:** word bytes/queue address omit each registration's wake mask.
+Requeue/reversal preserve it with empty destination; default-mask recreation
+changes selection despite equal values/deadlines.
 [Lesson](../../../docs/lessons/px1-futex-wake-bitset-state.md).
+Next: with existing destination waiters/partial source move, does reversal
+restore the original next recipient?
 
-**Limits:** native diagnostic, zero eBPF admission; no BTF migration, code
-replacement, application progress, storage retirement, automatic signal restart,
-shared/PI futexes or concurrent arrivals during rollback. The negative control
-uses an explicit user retry after EINTR; it is not transparent Linux restart.
+Native diagnostic, zero eBPF admissions. No BTF migration, code replacement,
+application progress, storage retirement, automatic restart, shared/PI futexes,
+or concurrent rollback arrivals. Negative control explicitly retries after
+EINTR; not transparent Linux restart.
 
-**Raw:** [compressed console/build/identity logs, commands and checked analysis](../../../results/px1-futex-requeue-bitset-20261010a/).
-Two input-device notices split record 4; a watchdog notice split record 27.
-`analysis.json` records their exact removal only from the parsing view and
-checks all 32 complete records; raw and the runner's partial summary are unchanged.
-Results untracked; existing image read in place; temporary executable/initramfs
-removed. No whole-image batch ran.
-
-```sh
-python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/futex-requeue-bitset \
-  --out results/px1-futex-requeue-bitset-REPEAT
-```
-
-**Next question:** when the destination already has waiters and only some source
-waiters move, does reversing requeue restore the original next wake recipient?
+[Compressed raw logs, commands and checked analysis](../../../results/px1-futex-requeue-bitset-20261010a/).
+Two input-device notices split record 4; watchdog splits record 27.
+`analysis.json` records exact removal only from parsing view and checks all
+32 complete records; raw/runner's partial summary unchanged. Results untracked;
+image read in place; temporary executable/initramfs removed; no batch.
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-futex-requeue-bitset-rounds.md).
+[Preservation audit](../../../results/docs-cleanup-futex-requeue-bitset-20261010.tar.gz).
