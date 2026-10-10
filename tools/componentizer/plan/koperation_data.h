@@ -153,6 +153,12 @@ inline ArrayRef<OpcodeRecipe> opcodeRecipes() {
     {"PREFETCHW", "PREFETCHW", "prefetchw (%rdi)", "prefetchw (%rdi)\nxor %eax, %eax", "kop-prefetchw-v1:prefetchw(*ptr);return=0", "prefetchw", "u64(u8*)", "boot_cpu_has(X86_FEATURE_3DNOWPREFETCH)", "bind_recipe_abi", true},
     {"LFENCE", "LFENCE", "lfence", "lfence\nxor %eax, %eax", "kop-lfence-v1:source-load-and-execution-ordering;source-registers-and-RFLAGS-preserved;abi-return=0", "lfence", "u64()", "boot_cpu_has(X86_FEATURE_XMM2)", "bind_recipe_abi", true},
     {"RDRAND64", "RDRAND64r", "rdrand %rax", "rdrand %rax\nsetc (%rdi)", "kop-rdrand64-v1:u64=rdrand();*success=CF;OF=SF=ZF=AF=PF=0;DF-preserved", "rdrand64", "u64(u8*)", "boot_cpu_has(X86_FEATURE_RDRAND)", "bind_recipe_abi", true},
+    {"IN8rr", "IN8rr", "inb %dx, %al", "movw %di, %dx\nmovl $0, %eax\ninb %dx, %al", "kop-in8-v1:single-IN8rr;port=low16(arg0);u64=zero-extended-port-value;source-RFLAGS-preserved", "in8", "u64(u64)", "true", "bind_register_port_abi", true},
+    {"OUT8rr", "OUT8rr", "outb %al, %dx", "movw %di, %dx\nmovl %esi, %eax\noutb %al, %dx\nmovl $0, %eax", "kop-out8-v1:single-OUT8rr;port=low16(arg0);value=low8(arg1);u64=0;source-RFLAGS-preserved", "out8", "u64(u64,u64)", "true", "bind_register_port_abi", true},
+    {"IN16rr", "IN16rr", "inw %dx, %ax", "movw %di, %dx\nmovl $0, %eax\ninw %dx, %ax", "kop-in16-v1:single-IN16rr;port=low16(arg0);u64=zero-extended-port-value;source-RFLAGS-preserved", "in16", "u64(u64)", "true", "bind_register_port_abi", true},
+    {"OUT16rr", "OUT16rr", "outw %ax, %dx", "movw %di, %dx\nmovl %esi, %eax\noutw %ax, %dx\nmovl $0, %eax", "kop-out16-v1:single-OUT16rr;port=low16(arg0);value=low16(arg1);u64=0;source-RFLAGS-preserved", "out16", "u64(u64,u64)", "true", "bind_register_port_abi", true},
+    {"IN32rr", "IN32rr", "inl %dx, %eax", "movw %di, %dx\nmovl $0, %eax\ninl %dx, %eax", "kop-in32-v1:single-IN32rr;port=low16(arg0);u64=zero-extended-port-value;source-RFLAGS-preserved", "in32", "u64(u64)", "true", "bind_register_port_abi", true},
+    {"OUT32rr", "OUT32rr", "outl %eax, %dx", "movw %di, %dx\nmovl %esi, %eax\noutl %eax, %dx\nmovl $0, %eax", "kop-out32-v1:single-OUT32rr;port=low16(arg0);value=low32(arg1);u64=0;source-RFLAGS-preserved", "out32", "u64(u64,u64)", "true", "bind_register_port_abi", true},
   };
   return rows;
 }

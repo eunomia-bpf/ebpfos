@@ -14,6 +14,13 @@
 #include "koperation_emitter.h"
 
 namespace asm_lifter {
+inline unsigned registerPortWidth(StringRef opcode) {
+  for (unsigned bits:{8U,16U,32U})
+    if (opcode=="IN"+std::to_string(bits)+"rr" ||
+        opcode=="OUT"+std::to_string(bits)+"rr") return bits;
+  return 0;
+}
+
 struct FunctionInstruction {
   uint64_t offset=0, size=0;
   MCInst inst;
@@ -1161,6 +1168,27 @@ public:
           koperation_data::emitKoperation(builder,descriptor,descriptor,{},64,true);
           // Native return-register bookkeeping is internal to the KOperation
           // ABI. The source instruction changes no register or flag value.
+          continue;
+        }
+        if (unsigned bits=registerPortWidth(opcode)) {
+          if (inst.getNumOperands() || (inst.getFlags() &&
+              !(bits==16 && inst.getFlags()==decoder.operandSizePrefix)))
+            return fail("invalid register-port instruction operands");
+          bool input=opcode.starts_with("IN");
+          std::string operation=(input?"in":"out")+std::to_string(bits);
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),operation);
+          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
+          Value *port=read(registerNumber("DX"));if (!port) return fail(error);
+          SmallVector<Value *> arguments{builder.CreateZExt(port,builder.getInt64Ty())};
+          const char *accumulator=bits==8?"AL":bits==16?"AX":"EAX";
+          if (!input) {
+            Value *value=read(registerNumber(accumulator));if (!value) return fail(error);
+            arguments.push_back(builder.CreateZExt(value,builder.getInt64Ty()));
+          }
+          Value *value=koperation_data::emitKoperation(builder,descriptor,descriptor,arguments,64,true);
+          if (input && !write(registerNumber(accumulator),value)) return fail(error);
+          // IN updates only its accumulator width (EAX clears the upper half).
+          // OUT changes no source register; both preserve source flags.
           continue;
         }
         if (opcode=="RDSEED64r" || opcode=="RDRAND64r") {

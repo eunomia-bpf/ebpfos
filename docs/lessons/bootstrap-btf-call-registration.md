@@ -39,6 +39,23 @@ All nine admitted executions preserved IRQ/preemption state; invalid scopes
 never executed. The [history report](../history/2026-10-10-proto-bootstrap-btf-kfunc-rounds.md)
 retains the full controls. Initial native build failure remains in run `-01`.
 
+The port-I/O MC rule encountered the same distinction on 2026-10-10.
+Its matching image exposed all six new descriptor signatures in BTF and the
+compiler found 68 bindings, but the first KVM load rejected at zero processed
+instructions: `kfunc btf_id 32686 is not registered as a KOperation`.
+The omitted L1 initialization registered neither the new descriptor sets nor
+their typed proof-service sets. Adding both registrations and the existing
+component filter bindings repaired availability; stock admission processed
+560 instructions and 1,024 separate native/eBPF cases matched. No verifier
+analysis or limit changed. The first rejected producer object was not retained;
+its logs are diagnostic evidence only. The family runner now preserves actual
+producer IR/objects on failures too. Final objects, paired outputs and both
+attempts are in `results/p-port-io-20261010.tar.gz`; the short
+[assembly report and CSV](../../experiments/p-asm-files/BATCH.md) identify
+13 independently admitted original bodies, rather than promoting pre-body
+stops to admission. Native userspace I/O also required the actual image's
+`CONFIG_X86_IOPL_IOPERM`; root permissions alone do not enable that API.
+
 ## Root cause
 
 BTF describes a callable type, while allowed-call registration determines

@@ -118,6 +118,10 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
         return fail("string memory instruction requires side effects and a proved clear direction flag");
       continue; // Shared emitter validates the address/REP operands and state.
     }
+    if (registerPortWidth(opcode)) {
+      if (!assembly->hasSideEffects()) return fail("port instruction requires a side-effecting source");
+      continue;
+    }
     if (opcode=="RDMSR" || opcode=="WRMSR" || opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID" || opcode=="RDSEED64r" || opcode=="RDRAND64r" || opcode=="LFENCE" || opcode=="SFENCE" ||
         opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB" ||
         opcode=="PREFETCHT0" || opcode=="PREFETCHW") {

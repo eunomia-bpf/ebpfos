@@ -1,0 +1,90 @@
+kind,id,function,opcode,baseline_compiled,compiled,instructions,own_body_verdict,next_barrier,message,value
+function,1049,i8259A_suspend,IN8rr,0,1,16,not_checked,global_linkage,load succeeded without independent global-root prototype verification,
+function,1050,i8259A_resume,OUT8rr,0,1,17,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'init_8259A' [7] section: -2,
+function,1717,print_s5_reset_status_mmio,IN32rr,0,1,171,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__ioremap_caller' [13] section: -2,
+function,1810,acpi_pic_sci_set_trigger,IN8rr,0,1,58,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '_printk': -2,
+function,1980,construct_default_ioirq_mptable,IN8rr,0,1,112,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '_printk': -2,
+function,10154,bpf_ebpfos_effect_io_port_read8,IN8rr,0,1,5,admitted,,,
+function,10155,bpf_ebpfos_effect_io_port_write8,OUT8rr,0,1,8,admitted,,,
+function,15507,iowrite8,OUT8rr,0,1,19,not_checked,load_entry,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15508,iowrite32be,OUT32rr,0,1,30,not_checked,load_entry,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15510,iowrite32,OUT32rr,0,1,26,not_checked,load_entry,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15511,iowrite16be,OUT16rr,0,1,24,not_checked,load_entry,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15513,iowrite16,OUT16rr,0,1,21,not_checked,load_entry,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15515,ioread8,IN8rr,0,1,17,not_checked,load_entry,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15516,ioread32be,IN32rr,0,1,27,not_checked,load_entry,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15518,ioread32,IN32rr,0,1,25,not_checked,load_entry,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15519,ioread16be,IN16rr,0,1,21,not_checked,load_entry,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15521,ioread16,IN16rr,0,1,20,not_checked,load_entry,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15524,__iowrite64be_lo_hi,OUT32rr,0,1,50,not_checked,load_entry,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15525,__iowrite64be_hi_lo,OUT32rr,0,1,50,not_checked,load_entry,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15526,__iowrite64_lo_hi,OUT32rr,0,1,48,not_checked,load_entry,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15527,__iowrite64_hi_lo,OUT32rr,0,1,48,not_checked,load_entry,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15528,__ioread64be_lo_hi,IN32rr,0,1,51,not_checked,load_entry,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15529,__ioread64be_hi_lo,IN32rr,0,1,51,not_checked,load_entry,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15530,__ioread64_lo_hi,IN32rr,0,1,49,not_checked,load_entry,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15531,__ioread64_hi_lo,IN32rr,0,1,49,not_checked,load_entry,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,
+function,15872,vgacon_startup,IN8rr,0,1,857,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'request_resource' [17] section: -2,
+function,15874,vgacon_deinit,OUT16rr,0,1,43,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2,
+function,15877,vgacon_cursor,OUT16rr,0,1,103,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2,
+function,15880,vgacon_blank,OUT8rr,0,1,820,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irq': -2,
+function,15885,vgacon_scrolldelta,OUT16rr,0,1,104,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2,
+function,15886,vgacon_set_origin,OUT16rr,0,1,42,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2,
+function,15890,vga_set_palette,OUT8rr,0,1,70,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'native_io_delay' [7] section: -2,
+function,15891,vgacon_doresize,OUT8rr,0,1,200,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2,
+function,15892,vgacon_do_font_op,OUT16rr,0,1,240,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irq': -2,
+function,15893,vgacon_adjust_height,OUT8rr,0,1,145,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irq': -2,
+function,15894,vga_set_mem_top,OUT16rr,0,1,31,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2,
+function,15895,vgacon_set_cursor_size,OUT8rr,0,1,85,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2,
+function,15931,acpi_os_write_port,OUT8rr,0,1,20,admitted,,,
+function,15938,acpi_os_read_port,IN8rr,0,1,26,admitted,,,
+function,16249,acpi_processor_claim_cst_control,OUT8rr,0,1,20,admitted,,,
+function,16283,advance_transaction,IN8rr,0,1,242,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'acpi_ec_unmask_events' [94] section: -2,
+function,16756,acpi_hw_gpe_read,IN8rr,0,1,26,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'acpi_ut_status_exit' [21] section: -2,
+function,16757,acpi_hw_gpe_write,OUT8rr,0,1,22,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'acpi_ut_status_exit' [19] section: -2,
+function,16785,acpi_hw_read_port,IN8rr,0,1,40,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'acpi_hw_validate_io_request' [19] section: -2,
+function,16787,acpi_hw_write_port,OUT8rr,0,1,56,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'acpi_hw_validate_io_request' [18] section: -2,
+function,16791,acpi_reset,OUT8rr,0,1,73,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'acpi_ut_trace' [13] section: -2,
+function,17284,acpi_processor_register_idle_driver,OUT8rr,0,1,477,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'cpuidle_get_driver' [5] section: -2,
+function,17293,io_idle,IN8rr,0,1,21,admitted,,,
+function,17294,acpi_idle_bm_check,IN8rr,0,1,43,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'acpi_read_bit_register' [10] section: -2,
+function,17308,acpi_processor_get_throttling_ptc,IN8rr,0,0,,not_checked,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in acpi_processor_get_throttling_ptc,
+function,17309,acpi_processor_set_throttling_ptc,OUT8rr,0,0,,not_checked,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in acpi_processor_set_throttling_ptc,
+function,17316,acpi_processor_notify_smm,OUT8rr,0,1,45,admitted,,,
+function,17317,acpi_processor_pstate_control,OUT8rr,0,1,21,admitted,,,
+function,17414,cpc_write,OUT8rr,0,1,302,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'cpc_write_ffh' [27] section: -2,
+function,17417,cpc_read,IN8rr,0,1,294,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'cpc_read_ffh' [15] section: -2,
+function,18314,io_serial_in,IN8rr,0,1,28,admitted,,,
+function,18315,mem32be_serial_in,IN32rr,0,1,31,rejected,pointer_provenance,R1 invalid mem access 'mem_or_null',
+function,18319,hub6_serial_in,OUT8rr,0,1,50,admitted,,,
+function,18321,io_serial_out,OUT8rr,0,1,29,admitted,,,
+function,18322,mem32be_serial_out,OUT32rr,0,1,32,rejected,pointer_provenance,R1 invalid mem access 'mem_or_null',
+function,18326,hub6_serial_out,OUT8rr,0,1,51,admitted,,,
+function,18387,serial8250_early_in,IN32rr,0,1,82,rejected,pointer_provenance,R1 invalid mem access 'mem_or_null',
+function,18388,serial8250_early_out,OUT32rr,0,1,81,rejected,pointer_provenance,R1 invalid mem access 'mem_or_null',
+function,19221,i8042_probe,IN8rr,0,1,922,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'i8042_controller_selftest' [7] section: -2,
+function,19225,i8042_flush,IN8rr,0,1,80,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2,
+function,19229,__i8042_command,OUT8rr,0,1,230,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'i8042_wait_write' [10] section: -2,
+function,19230,i8042_wait_write,IN8rr,0,1,26,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__const_udelay' [6] section: -2,
+function,19233,i8042_kbd_write,OUT8rr,0,1,53,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2,
+function,19234,i8042_aux_test_irq,IN8rr,0,1,80,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave': -2,
+function,19252,i8042_panic_blink,IN8rr,0,1,129,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__const_udelay' [7] section: -2,
+function,20284,acpi_pm_read,IN32rr,0,1,8,admitted,,,
+function,20287,acpi_pm_read_verified,IN32rr,0,1,33,rejected,loop_bound,infinite loop detected at insn 19,
+function,20427,pcc_chan_acknowledge,IN32rr,0,1,37,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'pcc_chan_reg_read_modify_write' [33] section: -2,
+count,,,,,,,,,scope,73
+count,,,,,,,,,newly_compiled,71
+count,,,,,,,,,own_body_admitted,13
+count,,,,,,,,,own_body_rejected,5
+count,,,,,,,,,own_body_not_checked,53
+count,,,,,,,,,cpu_context_uncompiled,2
+count,,,,,,,,,differential_pairs,1024
+count,,,,,,,,,differential_differences,0
+count,,,,,,,,,all_assembly_selected,120
+count,,,,,,,,,all_assembly_lifted,34
+count,,,,,,,,,all_assembly_aliases,47
+count,,,,,,,,,all_assembly_unavailable,39
+count,,,,,,,,,native_inline_register_sites,75
+count,,,,,,,,,descriptor_bindings,68
+count,,,,,,,,,canonical_new_descriptor_bindings,0
+count,,,,,,,,,separate_whole_image_batch,0

@@ -13,6 +13,29 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_register_port_io_preserves_flags_and_partial_accumulators(self):
+        for bits,suffix,register in ((8,'b','al'),(16,'w','ax'),(32,'l','eax')):
+            source=f'''define {{i64,i8,i8,i8}} @ports(i16 %port,i64 %initial,i64 %compare) {{
+%r=call {{i64,i8,i8,i8}} asm sideeffect "cmpq $6,$0; out{suffix} %{register},%dx; in{suffix} %dx,%{register}", "={{ax}},={{@ccc}},={{@ccz}},={{@ccs}},{{dx}},0,r,~{{memory}},~{{flags}}"(i16 %port,i64 %initial,i64 %compare)
+ret {{i64,i8,i8,i8}} %r
+}}
+!ebpfos.koperation.bindings=!{{!0,!1}}
+!0=!{{!"in{bits}",i32 101}}
+!1=!{{!"out{bits}",i32 102}}
+'''
+            lifted,_=self.lower(source)
+            self.assertNotIn('out'+suffix+' %',lifted)
+            self.assertEqual(lifted.count('!ebpfos.koperation.func !'),2)
+            self.assertIn('icmp ult i64',lifted)
+            for control in (source.replace('i32 101','i32 0'),
+                            source.replace('i16 %port','i8 %port'),
+                            source.replace('asm sideeffect','asm'),
+                            source.replace('out'+suffix+' %'+register+',%dx',
+                                           'out'+suffix+' %'+register+',$$128')):
+                kept,_=self.lower(control)
+                self.assertIn(' asm ',kept)
+                self.assertNotIn('!ebpfos.koperation.func !',kept)
+
     def test_random64_binds_value_explicit_setcc_and_all_defined_flags(self):
         for opcode in ('rdseed','rdrand'):
             for volatile in (' sideeffect',''):
