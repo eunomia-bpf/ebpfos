@@ -8,6 +8,8 @@ An offline compiler/admission cache can save substantial repeated work, but must
 
 On 2026-10-10, a bounded control replayed 12 already prepared entries from the active `001808` snapshot: four closed leaves, four closed groups with real callees, and four open dependency graphs. The existing `assemble_all` workflow took 1.584 seconds with two workers, made zero compiler or KVM calls, and reproduced all 12 loaded ELF objects byte for byte. The control made any compiler cache miss fail immediately. [Measured objects/operations](../../results/wk-cache-preparation-controls-20261010/result.json.gz) and [compressed reproduction script](../../results/wk-cache-preparation-controls-20261010/control.py.gz) retain the evidence. This establishes reuse for those preparations; whole-image timing after a pass change still requires the queued replay. Generated control objects and intermediate units were removed.
 
+A subsequent 512-entry stock checkpoint ran during full load preparation, using the same frozen load objects, image/BTF and loader. Its 494 cacheable raw triplets have independently checked parent-compatible object keys; 18 `ENOSPC` records remain uncached. [Checkpoint/audit](../../results/wk-early-stock-20261010T0144/summary.json.gz). Scoped blocker reporting now selects caller roots while retaining the full compilation inventory, so a compiled callee outside the cohort is not mislabeled missing. The regression test verifies that distinction; the full-report path is unchanged.
+
 ## Root cause
 
 Inference: recipe labels or previous idiom matches would miss changed applicability or real dependency bodies. This is a reuse design risk addressed by the recorded cache, not a claim that every wrong-key scenario occurred.

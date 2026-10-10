@@ -252,10 +252,12 @@ def refresh_preparation_failures(run, rows):
                 break
 
 
-def dependency_rank(rows, graph):
+def dependency_rank(rows, graph, root_names=None):
+    """Rank selected callers against the complete compilation inventory."""
     by_name = {r['function']:r for r in rows}
     groups = defaultdict(set)
     for row in rows:
+        if root_names is not None and row['function'] not in root_names: continue
         row.pop('dependency_status', None)
         row.pop('uncompiled_callees', None)
         row.pop('blocking_dependencies', None)

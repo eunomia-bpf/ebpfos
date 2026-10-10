@@ -465,6 +465,26 @@ processed 12 insns (limit 1000000)
         self.assertEqual(target['own_body_evidence']['verdict'],'admitted')
         self.assertEqual(target['own_body_evidence']['load_id'],30)
 
+    def test_subset_dependency_ranking_keeps_full_callee_context(self):
+        root = dict(function='root',compiled=True,admitted=False,blocking_callees=['missing'],
+                    verifier_class='unresolved_symbol')
+        bound = dict(function='bound',compiled=True,admitted=False,blocking_callees=[],
+                     verifier_class='unresolved_symbol',
+                     load_verifier_message="libbpf: failed to find BTF for extern 'available'")
+        other = dict(function='other',compiled=True,admitted=False,blocking_callees=['missing'],
+                     dependency_status='unchanged outside cohort')
+        rows = [root,bound,other,dict(function='available',compiled=True,admitted=False),
+                dict(function='missing',compiled=False,admitted=False,
+                     compiler_cause='codegen: unimplemented opcode')]
+        ranked = dependency_rank(rows,{},root_names={'root','bound'})
+        self.assertEqual([(r['callee'],r['functions'],r['state']) for r in ranked],
+                         [('missing',1,'not compiled')])
+        self.assertEqual(root['dependency_status'],'dependency not compiled')
+        self.assertEqual(bound['dependency_status'],'dependency binding unresolved')
+        self.assertEqual(bound['unresolved_compiled_callees'],['available'])
+        self.assertEqual(other['dependency_status'],'unchanged outside cohort')
+        self.assertNotIn('blocking_dependencies',rows[3])
+
     def test_named_uncompiled_callee_ranking(self):
         rows = [dict(function=n,compiled=True,admitted=False,blocking_callees=['bad'],
                      verifier_class='unresolved_symbol',verification='libbpf_failure',
