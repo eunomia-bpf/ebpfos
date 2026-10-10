@@ -8,7 +8,7 @@ Each retained group supplies pointer-first/last steps of sizes four/sixteen and 
 
 [Function comparisons](proto-bpf-private-continuation-work-count-20261010.functions.csv) retain identical recurrence bodies alongside instance-dependent dispatch/placement. [Group changes](proto-bpf-private-continuation-work-count-20261010.paired-group-order-change.csv) span zero without proving independence. [Native gaps](proto-bpf-private-continuation-work-count-20261010.native-gap.csv) include entry, filter, map, private-state, syscall and controller costs; they establish no isolated iteration/call price or whole-kernel speed ratio.
 
-Current assessment: the [producer analysis](../../../experiments/proto/bpf-private-continuation-work-count/README.md) and [work-count lesson](../../lessons/px2-more-recurrence-work-obscures-step-argument-ranking.md) retain no universal argument-order winner. The run establishes no volatile history, fault/concurrency/IRQ/RCU safety, independent pointer/write authority or WK gain.
+Current assessment: the [producer analysis](../../../experiments/proto/bpf-private-continuation-work-count/README.md) and [work-count lesson](../../lessons/px2-resident-jit-timing-spread.md#px2-more-recurrence-work-obscures-step-argument-ranking) retain no universal argument-order winner. The run establishes no volatile history, fault/concurrency/IRQ/RCU safety, independent pointer/write authority or WK gain.
 
 Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
