@@ -27,3 +27,5 @@ Compare source/debug extents with actual ELF allocation and validate BTF before 
 ## Related lessons
 
 [raw BTF pointer width inference](raw-btf-pointer-width-inference.md), [debug type recovery](debug-type-recovery.md), [changed vmlinux](changed-vmlinux.md), [source census authority](source-census-authority.md).
+
+The retained [October 4 native-globals record](../history/data/i-native-globals-20261004.tar.gz.md) distinguishes its contemporary patched pahole v1.28 identity from later v1.31 documentation. Its compact raw preserves native verdicts and matching-image input tables, but the former full guest/control archive is unavailable at this review. The reported repair removes first relocation barriers without adding admissions; later stock failures remain explicit. Encoder metadata validity does not establish source closure, permitted native calls or execution of global reads.
