@@ -24,6 +24,18 @@ The final new-compilation gain, `show_stat`, became prepared and was measured at
 
 ## Root cause
 
+The active `110731Z` [ready-stock checkpoint and CSV](../history/wk-runs/wk-20261010T110731Z-early-ready-stock.md)
+measure twelve of fourteen compilation gains plus a changed regression case.
+Thirteen actual stock-KVM triplets restore the named global
+`init_scattered_cpuid_features` admission and its closed-leaf closure; all
+twelve new compilation gains remain dependency stops. Their full-inventory
+ranking includes 1,393 uncompiled callees and 115 unavailable bodies/bindings.
+The 10.032-second stock phase excludes the parent's compilation/preparation
+and the 4.618-second selection. Early recovery of one previously rejected
+body does not establish the full image's next admission or closure delta.
+The audit independently checks every triplet, full loaded-ELF key and blocker
+rank with zero new loads. The whole-image headline stays at completed 073245.
+
 The later `073245Z` compilation checkpoint restores ten original bodies with
 zero compilation losses, but its [ten-gain stock cohort/CSV](../history/wk-runs/wk-20261010T073245Z-early-compile-gains.md)
 admits none: eight dependency-not-compiled stops, `kernel_init_pages` rejected
