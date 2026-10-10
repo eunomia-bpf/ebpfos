@@ -153,7 +153,7 @@ work. Neither option establishes a new stock verdict or a changed-rule clock.
 
 ## Related lessons
 
-[Terminal restores recompressing unchanged outputs](terminal-cache-recompressed-unchanged-outputs.md) owns the 2026-10-10 packed-reuse cost/storage trade-off. Its selected host clocks and exact payload readback establish neither a new stock verdict nor a full changed-plugin latency.
+[Terminal restores recompressing unchanged outputs](cached-log-recompression.md#terminal-cache-recompressed-unchanged-outputs) owns the 2026-10-10 packed-reuse cost/storage trade-off. Its selected host clocks and exact payload readback establish neither a new stock verdict nor a full changed-plugin latency.
 
 [Equivalent unbounded options](unbounded-option-cache-recipe.md) records the separate diagnostic recipe mismatch in [874ed400](https://github.com/eunomia-bpf/ebpfos/commit/874ed400); its 579.305-second unchanged host restore establishes no changed-rule end-to-end or stock metric.
 
