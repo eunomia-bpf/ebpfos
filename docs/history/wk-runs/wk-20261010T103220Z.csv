@@ -1,0 +1,13 @@
+scope,metric,value,unit,raw_source
+incomplete replay checkpoint,utc,2026-10-10T10:35:34.295709+00:00,recorded value,start-checkpoint.json.gz
+incomplete replay checkpoint,unchanged_artifacts,28,recorded value,start-checkpoint.json.gz
+incomplete replay checkpoint,canonical_inputs_equal,True,recorded value,start-checkpoint.json.gz
+incomplete replay checkpoint,lowering_stages_equal,True,recorded value,start-checkpoint.json.gz
+incomplete replay checkpoint,measurement_protocol_equal,True,recorded value,start-checkpoint.json.gz
+incomplete replay checkpoint,attempted,4500,recorded value,start-checkpoint.json.gz
+incomplete replay checkpoint,inventory,21320,recorded value,start-checkpoint.json.gz
+incomplete replay checkpoint,emitted,2785,recorded value,start-checkpoint.json.gz
+incomplete replay checkpoint,complete,False,recorded value,start-checkpoint.json.gz
+incomplete replay checkpoint,completed_stock_archives,0,recorded value,start-checkpoint.json.gz
+changed compiler artifact,loop-counts.so before,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,SHA256,identity.json.gz
+changed compiler artifact,loop-counts.so after,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb,SHA256,identity.json.gz
