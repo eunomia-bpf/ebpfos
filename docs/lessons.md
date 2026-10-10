@@ -307,6 +307,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [DMA interrupt status did not identify the current transfer](lessons/device-irq-status-versus-transfer-identity.md) — An old pending cause arrived while the successor remained active, and repeated completions could share one sticky cause.
 - [IRQ synchronization did not finish the device's DMA](lessons/irq-synchronization-versus-dma-ownership.md) — Interrupt synchronization returned while the device still owned and later wrote its live destination.
 - [PCI bus-master permission did not describe DMA command completion](lessons/busmaster-permission-versus-dma-command.md) — Permission changes and command completion differed from actual data delivery in the native device control.
+- [Disabled device decoding returned false idle bits while DMA continued](lessons/disabled-bar-zero-versus-dma-completion.md) — Zero command reads from a disabled register window preceded the accepted transfer's later writes.
 - [NMI entry can inherit the other mapped GS owner at kernel privilege](lessons/nmi-interrupted-gs-owner.md) — Saved privilege and disabled IRQs did not identify the mapped GS owner inherited by a real NMI.
 - [Kernel privilege at SYSCALL entry did not establish GS, page tables or stack](lessons/syscall-entry-mixed-machine-state.md) — Native calls before the complete machine handoff reached another physical owner and wrote user-stack memory.
 - [Catch-up reported success without replaying work](lessons/catchup-success-without-progress.md) — A successful catch-up call can mean either completed work or an empty queue.
@@ -813,6 +814,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A booted diagnostic guest had no serial console](lessons/guest-serial-console-configuration.md) — Check the actual diagnostic image’s serial console before classifying missing output.
 - [Quoted guest initialization suppressed the requested setup](lessons/guest-setup-heredoc.md) — Host setup commands remained unexpanded in the guest script.
 - [Startup invoked cat before BusyBox installed its applet links](lessons/guest-applet-installation-order.md) — Minimal guest tools must exist at the startup stage that uses them.
+- [One BusyBox load command ran failed module initialization twice](lessons/busybox-insmod-retries-failed-module-init.md) — One load command produced two real initializations and their effects after the initializer returned an error.
 - [A runtime query used the admission descriptor](lessons/diagnostic-file-descriptor-role.md) — A valid fd did not support the control device’s counter operation.
 - [Verifier log endpoints](lessons/verifier-log-endpoints.md) — A final printed store is not a proved missing exit or an identified denial branch.
 - [Queued guest deadlines](lessons/queued-guest-deadlines.md) — Start the VM execution budget after resource waiting; retain child cleanup.
