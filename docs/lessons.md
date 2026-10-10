@@ -30,6 +30,8 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 
 The [code and queued-owners review](history/2026-10-10-lessons-code-and-queued-owners-followup.md) extends the source review through `b0e8b468`: observed callback-value ABI, recursive graph preparation, stock NMI work suppression, failed exec and queued-file ownership, and scoped helper measurements, with its adjacent CSV and retained compressed checks.
 
+The [private-frames review](history/2026-10-10-lessons-private-frames-followup.md) extends the source review through `594f665b`: unavailable callee effects, scalar assembly binding, private caller/callee storage, installed file owners and equal-width sharing costs, with its adjacent CSV and retained compressed checks.
+
 ## Compilation and lifting
 
 - [A linear instruction scan confused register survival with code order](lessons/linear-scan-confused-register-survival.md) — A disjoint exiting clobber concealed valid value flow; reaching paths and fresh definitions needed CFG analysis.
@@ -230,6 +232,7 @@ The [code and queued-owners review](history/2026-10-10-lessons-code-and-queued-o
 
 ## Verification model
 
+- [EFAULT at syscall entry can leave user bytes written](lessons/syscall-user-store-failure-effects.md) — Matching nofault helper effects did not establish direct pointer authority, faulting-copy equivalence or completed-byte counts.
 - [Unavailable callee effects kept otherwise known callback bindings open](lessons/unavailable-callee-effects-keep-bindings-open.md) — Missing writing bodies remained explicit effects even when other callback stores and pass ordering were known.
 
 - [Private subprogram frames survive bounded task-to-NMI overlap](lessons/private-stack-subprogram-nmi.md) — Distinct private frames preserved caller and callee words in the scoped control while same-program entry still suppressed nested work.
@@ -380,6 +383,9 @@ The [code and queued-owners review](history/2026-10-10-lessons-code-and-queued-o
 
 ## Components and switching
 
+- [A truncated MSG_PEEK does not discard the queued file suffix](lessons/px1-scm-rights-partial-peek.md) — Partial peek installation destroyed only the copied list, leaving both original queued owners for a later receive.
+- [Read shutdown does not release queued file owners](lessons/px1-scm-rights-read-shutdown.md) — Receive shutdown retained existing datagrams and their file references until consumption or final socket release.
+- [Closing a socket descriptor does not destroy an aliased receive queue](lessons/px1-scm-rights-socket-alias.md) — Another descriptor kept the same socket file and its queued reader owners alive after the first close.
 - [SCM_RIGHTS descriptor exhaustion retains the installed prefix](lessons/px1-scm-rights-partial-install.md) — Ancillary truncation released uninstalled queued references without undoing descriptors already published.
 - [Peeking at a queued file can create owners without consuming the message](lessons/px1-scm-rights-peek-owners.md) — Non-consuming receives installed independent file owners that outlived later queue removal.
 
@@ -539,6 +545,7 @@ The [code and queued-owners review](history/2026-10-10-lessons-code-and-queued-o
 
 ## Measurement
 
+- [Smaller eight-caller text left mixed-input timing inconclusive](lessons/px2-eight-caller-sharing-cycles.md) — Shared helpers saved loaded text while mixed-input paired cycle distributions supplied no consistent execution gain.
 - [Holding group width equal changed the apparent sharing threshold](lessons/px2-eight-step-sharing-break-even.md) — A matched-width comparison separated helper-sharing cost from the text savings of narrower groups.
 - [Group width changed repeated caller text and verifier state counts](lessons/px2-group-width-reuse.md) — Shorter shared bodies and caller tails reduced text without determining explored states or runtime speed.
 

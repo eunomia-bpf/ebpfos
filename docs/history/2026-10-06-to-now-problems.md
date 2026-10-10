@@ -36,6 +36,8 @@ The [return/sharing follow-up](2026-10-10-lessons-return-and-sharing-followup.md
 continues through source `b1302b2c`, adding two distinct count-range/extract-cap traps, completing six current records and updating six related records, with adjacent CSV and compressed source/check data. Later indexed prototypes remain outside this source review.
 The [code/queued-owners follow-up](2026-10-10-lessons-code-and-queued-owners-followup.md)
 continues through source `b0e8b468`, adding two distinct observed-code/recursive-walk traps, completing six current records and updating six related records, with adjacent CSV and compressed source/check data. Later source findings retain their own scopes.
+The [private-frames follow-up](2026-10-10-lessons-private-frames-followup.md)
+continues through source `594f665b`, adding one distinct unavailable-callee-effect trap, completing seven current records and updating six related records, with adjacent CSV and compressed source/check data. Later indexed findings remain outside its complete-structure review.
 H1 owns [the pre-October collection](before-2026-10-problems.md); H2 owns
 [October 1–6](2026-10-01-to-06-problems.md). October 6 overlaps deliberately:
 H2 records the abandoned routes, while this review follows the end-state
