@@ -46,6 +46,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Linked MC branches needed virtual instruction addresses](lessons/linked-mc-pcs.md) — Section-relative branch evaluation lost cross-section targets once object relocations were resolved.
 - [An inactive exception record made dead recovery code reachable](lessons/inert-exception-records.md) — A configured NOP or internal direct branch no longer had the original fault edge.
 - [A resolved branch erased valid register facts](lessons/mc-branch-register-facts.md) — MC’s broad unmodeled-effect flag discarded facts that the known direct CFG edge preserved.
+- [Canonicalizing unselected loops broke a later field proof](lessons/unselected-loop-canonicalization.md) — LCSSA introduced pointer PHIs even when the effect pass unrolled nothing.
+- [An undefined LLVM integer argument still needed a BPF scalar](lessons/undefined-integer-call-operands.md) — Optimization left a literal undefined operand while the call prototype still required a scalar register.
 
 
 ## Verification model
@@ -111,6 +113,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A workqueue flush did not finish a self-rearming chain](lessons/px1-work-flush-generations.md) — A later work generation survived the flush that drained the preceding generation.
 - [Rollback preserved state but lost a suppressed work invocation](lessons/px1-rollback-pending-work.md) — Enabling the drained old item did not recreate its rejected tail enqueue.
 - [A work enqueue result did not account for source requests](lessons/px1-work-enqueue-not-request.md) — False scheduling returns covered both pending and disabled work while distinct requests still needed retention.
+- [Equal BTF layouts did not establish a native call convention](lessons/btf-layout-versus-call-alignment.md) — Over-alignment changed register, hidden-return and stack placement without changing printed BTF layout.
 
 
 ## Measurement
