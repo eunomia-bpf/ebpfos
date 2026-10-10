@@ -86,3 +86,33 @@ Raw `results/px1-exit-rcu-descendants-20261010a/` and
 retain both attempts and the complete callback/barrier history. This is a
 measured recurrence of the existing producer/drain obligation in
 [Design Safety](../design.md#safety), not a new admission or runtime gate.
+
+## Timer shutdown closes rearming, not independent RCU producers
+
+The [RCU/work/timer control](../../experiments/proto/rcu-work-timer-shutdown/analysis.md)
+passes 24 native KVM cases. One RCU callback queues work that sleeps just
+before rearming a timer. Deleting the timer allows rearming in all eight
+controls and leaves it pending after the work drain. Shutting it down
+suppresses all 16 other rearms. All 24 `mod_timer` attempts return zero:
+pending/function state, rather than that return alone, distinguishes
+activation from the silently ignored shutdown attempt.
+
+Shutting down the timer before queuing the RCU callback still allows that
+producer to start work in eight cases. For this graph, drain the known
+single RCU producer and close timer rearming before the final work drain;
+both orders between those two producers are exercised. Every empty early
+work cancellation is followed by a later work invocation. Final synchronous
+cancellation returns false in all cases, meaning the work was not pending,
+not that no callback existed. The work end marker lies inside its bracketed
+interval; the API/source contract supplies completion, not the marker.
+
+The 60-second expiry prevents all timer-handler invocations in this fixture;
+an actively firing timer/work cycle remains unmeasured. After final cleanup,
+all known registrations are inactive, while the allocated work object still
+stores its function. Code stays native and resident; no retirement or eBPF
+admission is claimed. Raw
+`results/px1-rcu-work-timer-shutdown-20261010a/`, the analysis and its
+[31-record CSV](../../experiments/proto/rcu-work-timer-shutdown/measurements.csv)
+retain all contexts, waits, return values and timings, with the clock notice
+unchanged. This recurrence extends the existing producer/drain obligation
+without adding a rule, gate or general shutdown proof.

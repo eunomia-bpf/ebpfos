@@ -280,3 +280,11 @@ is removed at checked case/neighbor positions in a parsing copy. Its
 Raw `results/px1-exit-rcu-descendants-20261010b/` remains unchanged;
 line-filtered summary output alone loses the continuation. No broad filter
 or guest rerun was used to recover it.
+
+The [RCU/work/timer shutdown control](../../experiments/proto/rcu-work-timer-shutdown/analysis.md)
+retains a watchdog notice splitting case 4's `stopped_task_matches`.
+Inspection preceded extraction; only that exact CRLF fragment is removed
+at checked case/neighbor positions in a parsing copy. The 31-record CSV
+preserves the notice as JSON and all 157 original fields per case. Raw
+`results/px1-rcu-work-timer-shutdown-20261010a/` is unchanged. No broad
+filter or guest rerun was used to recover the interrupted record.
