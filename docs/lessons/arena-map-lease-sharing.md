@@ -6,23 +6,33 @@ Two programs can share an ordinary BPF arena while a project-added component lea
 
 On 2026-10-01, the [complete arena sharing record](../history/toolchain-before-end-state/arena-compat-probes/arena-cross-program.md) reports an ordinary writer/reader pair sharing values 11 and 13. With component flags, the second load returned `EBUSY`; a single-program dispatcher worked. The result repeated on a newer image. Closing the writer FD still gave an immediate `EBUSY`, while a one-second-later retry succeeded with the state retained. A userspace mapping also excluded component loading in both tested directions. Evidence: [af7ff746](https://github.com/eunomia-bpf/ebpfos/commit/af7ff746), `results/arena-cross-program-{mux,current,handoff-extracted,mmap}-20261001/`.
 
+On October 4, [ab5cd111](https://github.com/eunomia-bpf/ebpfos/commit/ab5cd1113af9216692ad889adebabb68d0c6e7c4) recorded 869 emitted objects from 1,031 roots, 204 admissions in the complete nine-guest load, and 205 individual admissions. The additional `alloc_fs_context` used unchanged object bytes: its full-batch load failed with `-EBUSY` from a map lease, then a focused four-vCPU guest admitted it. The [whole status at that commit](https://github.com/eunomia-bpf/ebpfos/blob/ab5cd1113af9216692ad889adebabb68d0c6e7c4/experiments/m2-busybox-set/STATUS.md) cites `results/m2-i-map-export-pinned-20261004/` and the retained `selected205/` under `/workspaces/canonical/20261004-f696333e3/`. The same record separates I's 123-object map-export diagnostic, which added no emission or admission, from this focused-load reconciliation; the 205-object selection had not been composed. The [restore script](https://github.com/eunomia-bpf/ebpfos/blob/ab5cd1113af9216692ad889adebabb68d0c6e7c4/experiments/m2-busybox-set/restore-selected-payload.py) checks the focused and full-load payload bytes before promoting the individual verdict.
+
 On October 6 the [component PUSHF regression](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/p-planner/PUSHF-COMPONENT.md), committed in [4ed6d66d](https://github.com/eunomia-bpf/ebpfos/commit/4ed6d66d), initially reused an exclusively owned map and failed the fixture for that reason. A mapless fixture isolated the intended kfunc registration comparison: three marked component shapes changed from reject to admit, while restricted shapes remained rejected. Raw attempts and completed guests are retained in `results/p-pushf-component-20261006.tar.gz`. These were admission/emission observations, not execution: the selected configuration lacked test-run. Giving the diagnostic unnecessary shared storage mixed lease policy with opcode availability; removing that storage costs little and isolates the real question without weakening stock semantics. A mapless fixture cannot establish actual shared-state safety or BusyBox gain. Detect this by comparing map ownership/FD lifetimes before treating a second load failure as an instruction-contract failure.
 
 ## Root cause
 
 The record attributes the second-load refusal to L1's exclusive map lease. Inference: treating map ownership as program ownership conflated a state object's lifetime with the lifetime of one method. FD closure was not immediate retirement of the program's lease.
 
+The October 4 evidence isolates the load context rather than a compiler repair: identical program bytes gave different outcomes when the earlier map owner was present. Inference: summing individually admitted methods would conceal a publication conflict if that total were labeled as a complete load. The recorded lease attribution does not establish a stock verifier rejection of the source body.
+
 ## Options and trade-offs
 
 A dispatcher avoids the lease conflict with little work, but combines verification and loading and says nothing about a full Linux object's behavior. A package-wide lease could allow multiple methods while excluding userspace mappings, at the cost of a coherent package lifetime and retirement protocol. Neither option turns arena confinement into typed memory safety. Today's in-place BTF memory and compiled component calls avoid that compatibility architecture and copying, but still require object lifetime and switching analysis; no performance advantage was measured here. See [the design](../design.md).
+
+Keep individual and complete-load totals separately: this costs little reporting work and preserves the useful verifier result without claiming that the methods can coexist. A focused retry diagnoses the lease but does not establish Linux object lifetime, composed behavior or performance. Changing program order might avoid one observed conflict cheaply but would leave package ownership unexplained. A proper common state lifetime costs compiler/runtime work and fits today's compiled-component design; relaxing verification or treating a focused success as full publication would not resolve that ownership problem. These alternatives follow from the October 4 comparison, rather than a measured implementation of a replacement lifetime scheme.
 
 ## Decision and rule location
 
 [Design, Not part of the design](../design.md) retires arena compatibility tiers. The observed sharing restriction is a historical L1 policy fact, not an open requirement to restore the lease. General state/code lifetime remains part of Design Safety.
 
+The October 4 status explicitly published `205 individually` alongside `204` in the complete load and marked composition unmeasured. [Design Measurement and Safety](../design.md) now require scoped admission evidence and coherent component state lifetime; its retirement of arena compatibility means the old lease need not be restored.
+
 ## Notice it early
 
 Compare ordinary and component-flag loads on the same image, and distinguish FD closure, map retention and actual retirement. A successful one-program test cannot establish multi-program publication.
+
+When a full load loses an individually admitted object, compare the unchanged payload, errno, earlier map owners and their lifetimes before investigating verifier instructions. Report the full-load result alongside the focused result, as in the October 4 status, and keep both separate from executed replacements.
 
 ## Related lessons
 
