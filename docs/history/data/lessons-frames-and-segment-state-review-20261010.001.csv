@@ -1,0 +1,1487 @@
+member,line_in_preview,record,key,value
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,complete_producer_documents.length,7
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,complete_producer_documents[0].path,experiments/proto/fs-selector-base-restore/README.md
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,complete_producer_documents[0].text,"# FS selector and base restore order
+
+Question: does restoring the visible FS selector restore its full base, and
+can selector/base restoration be reordered or removed when selectors match?
+
+Setup: one native module in a four-vCPU KVM guest. A worker bound to CPU 1
+tests four sequences, four installed bases (zero, `0x89abcdef`,
+`0x0000000189abcdef`, a private mapped kernel page), eight trials and two
+contexts: 256 calls, including 128 pinned hard timers. Every window begins
+with selector zero and the full selected base, verified by direct reads.
+GS is untouched; there is no memory access through FS.
+
+An IRQ-disabled assembly window saves the actual worker selector/base,
+installs the test base with WRFSBASE, executes the sequence, and reads the
+visible selector and full base before, during and after it. It then restores
+the actual selector followed by the original base before returning to C.
+Independent RDMSR snapshots check the original/restored base. Timer
+cancellation and worker joining precede module removal.
+
+Result, one real KVM initialization, guest exit 0:
+
+| Mode | Sequence after installing test base | Calls | Final full base |
+|---|---|---:|---|
+| 0 | MOV FS, zero (already selected) | 64 | Zero; loses all 48 nonzero inputs |
+| 1 | MOV FS, kernel-data selector; MOV FS, zero | 64 | Zero; loses all 48 nonzero inputs |
+| 2 | Kernel-data selector; zero selector; WRFSBASE saved test base | 64 | Retains all 64 inputs |
+| 3 | WRFSBASE saved test base; kernel-data selector; zero selector | 64 | Zero; loses all 48 nonzero inputs |
+
+All 256 visible selector comparisons before/after are equal to zero,
+including every lost base. The 192 nonnull intermediate loads select
+`__KERNEL_DS=24` and produce base zero. The guest reports
+`X86_BUG_NULL_SEG=0`; the null-load result is an observation for this guest,
+not a universal result for other processors.
+
+The independent analysis recomputes the ordered/reversed base results,
+tallies the null-load observations and compares every CSV field with all
+770 raw setup/case/state/tail/result records. All full original/restored
+bases (zero in this worker), selectors, flags and context checks pass.
+Task preemption count is 1; hard callbacks have hard-IRQ mask 65,536 and
+counts 65,537/65,538. Window IRQs are disabled, entry IRQ state is restored,
+and page-fault-disable counts remain zero. No build warnings, BUGs or
+assertion failures occurred. One clock-watchdog remote-read timeout remains
+in the raw log and CSV.
+
+Measured task/hard median windows are 170/170 ns for mode 0, 180/190 ns for
+mode 1, 190/210 ns for ordered restoration and 190/200 ns for reversed
+restoration. All windows span 160–350 ns. They include save, initial base
+installation, sequence dispatch, intermediate/final reads, flag snapshots,
+cleanup and clocks; these are not standalone instruction costs or a
+compiled/native comparison. The largest timer wait is 4,462,840 ns, including
+the requested 500,000 ns delay; the cause of longer waits was not traced.
+
+What it teaches: visible selector equality does not establish complete
+segment-state equality. A same-selector write still has machine effects;
+the compiler must retain descriptor/base effects and source ordering.
+Restoring the selector before the full base avoids the demonstrated loss.
+[Intel's FSGSBASE guidance](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/best-practices/guidance-enabling-fsgsbase.html)
+requires treating selector and base separately. The frozen Linux
+`arch/x86/kernel/process_64.c` retained in the raw source archive does so in
+`save_fsgs()` and `x86_fsgsbase_load()`, with selector loads before base writes
+and separate legacy null-segment handling. This control does not execute
+the scheduler switch path, a user entry, NMI handling, or any BPF program,
+verifier or JIT. It establishes no pointer authority from these scalar reads.
+
+Raw: `results/px3-fs-selector-base-restore-20261010-01/` (12 compressed files,
+retained). This README is its analysis; [measurements.csv](measurements.csv)
+contains all 261 key rows, 48,339 bytes, including the watchdog notice.
+The runner reads `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage` in place:
+Linux `7.1.8-00269-gb809cfaaf37b-dirty`, build #63, SMP PREEMPT_DYNAMIC,
+2026-10-03 23:25:12 UTC. Frozen headers/source are `b809cfaaf37b`; module/image
+compiler GCC 13.3.0, image linker GNU ld 2.42; QEMU 8.2.2 with
+`-enable-kvm -cpu host -smp 4`, AMD EPYC 7R12. No canonical IR, BTF or image
+was copied. No whole-image batch ran.
+
+Reproduce from the repository root using a fresh results path:
+
+```sh
+python3 experiments/proto/fs-selector-base-restore/run.py --out results/px3-fs-selector-base-restore-<new-run>
+python3 experiments/proto/fs-selector-base-restore/analyze.py --out results/px3-fs-selector-base-restore-<new-run>
+```
+"
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,complete_producer_documents[1].path,experiments/proto/fs-selector-fault-recovery/README.md
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,complete_producer_documents[1].text,"# Failed FS-selector loads and recovery effects
+
+Question: does the same faulting MOV-to-FS instruction preserve the full
+FS base under ordinary recovery but clear it under Linux's clear-FS recovery?
+
+Setup: one native module in a four-vCPU KVM guest, worker bound to CPU 1.
+Two exception-table types × four installed bases × four attempted selectors
+× eight trials × task/hard-timer context give 512 calls and 256 pinned hard
+timers. Bases are zero, `0x89abcdef`, `0x0000000189abcdef` and a private mapped
+kernel page. Selectors are zero, `__KERNEL_DS=24`, that selector with RPL 3
+(`27`), and `0xfff8`. SGDT reports limit 127 in every case, establishing that
+the last selector index is outside the table.
+
+Each IRQ-disabled assembly window saves the actual worker selector/base,
+installs the test base with selector zero, and executes MOV FS with either
+`EX_TYPE_DEFAULT=1` or `EX_TYPE_CLEAR_FS=5`. Both fixups reach the same local
+fault marker and continuation. Linux's actual native exception handler runs;
+there is no replacement handler or verifier. Complete selector/base and flag
+reads precede cleanup. The original selector is restored before its full
+base, within the assembly block. Separate RDMSR snapshots check restoration.
+GS stays untouched; the probe performs no memory access through FS. Timers
+and the worker are joined before module removal.
+
+Result, one real KVM initialization, guest exit 0:
+
+| Cases | Ordinary recovery | Clear-FS recovery |
+|---|---|---|
+| Invalid selectors 27 / `0xfff8` | 128 recoveries retain the complete installed base | 128 recoveries return base zero |
+| Same invalid-selector inputs paired across types | 96 of 128 pairs differ in base; final selector is zero in both | Zero-input pairs have equal final state despite faulting |
+| Valid zero / kernel-data selectors | 128 calls succeed with base zero | 128 calls succeed with base zero |
+
+All 512 full initial/restored bases, selector, flag and context checks pass.
+Original/restored base and selector are zero in this worker. Task preemption
+count is 1; hard entries have hard-IRQ mask 65,536 and counts 65,537/65,538.
+Entry IRQ state is restored; window IRQs are disabled; page-fault-disable
+counts remain zero. The guest reports `X86_BUG_NULL_SEG=0`. No build warnings,
+guest warnings, BUGs, watchdog notices, timeouts or assertion failures occurred.
+The exception vector/error code was not recorded; the measured fault marker
+establishes that the registered recovery ran.
+
+An initial **host audit** failed by assuming the module had exactly two
+exception records. Actual emitted types are `[9, 1, 9, 5]`: the two additional
+type-9 records come from inline RDMSR reads. The failed audit and executed
+scripts are compressed in the raw directory. The corrected audit checks the
+relevant types, retains the other records and verifies all 1,538 raw semantic
+records against the CSV. No second guest was needed. The CSV includes this
+host diagnostic and the four/two record counts.
+
+Task/hard median fault windows are 1,740/2,140 ns with ordinary recovery and
+1,760/2,190 ns with clear-FS recovery. Successful windows have medians
+150/175 ns and 160/175 ns respectively. Fault-window maxima are 23,380/7,670 ns
+ordinary and 2,420/2,620 ns clear-FS. These include base save/installation,
+dispatch, snapshots, cleanup and clocks; they are not standalone instruction
+costs or a compiled/native comparison. Largest timer wait is 586,690 ns,
+including the requested 500,000 ns delay; outlier causes were not traced.
+
+What it teaches: opcode and failed-write semantics do not describe the entire
+source operation. Exception-table type selects additional machine-state
+effects, even when the visible selector and continuation agree. The compiler
+must preserve the original recovery contract. Frozen Linux
+`b809cfaaf37b:arch/x86/mm/extable.c` and `arch/x86/include/asm/segment.h`, retained
+in the raw source archive, implement the clear-FS handler and attach it to
+`__loadsegment_fs()`. [Upstream handler source](https://github.com/torvalds/linux/blob/master/arch/x86/mm/extable.c)
+also shows the explicit selector clear before continuation. This is native
+AMD/KVM evidence, with no BPF program, admission, JIT, scheduler switch, user
+entry or NMI protocol tested.
+
+Raw: `results/px3-fs-selector-fault-recovery-20261010-01/` (16 compressed files,
+retained). This README is its analysis; [measurements.csv](measurements.csv)
+contains all 517 key rows, 103,208 bytes. The existing image is read in place:
+`.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage`, Linux
+`7.1.8-00269-gb809cfaaf37b-dirty`, #63 SMP PREEMPT_DYNAMIC,
+2026-10-03 23:25:12 UTC. Frozen headers/source are `b809cfaaf37b`; module/image
+compiler GCC 13.3.0, image linker GNU ld 2.42; QEMU 8.2.2 with
+`-enable-kvm -cpu host -smp 4`, AMD EPYC 7R12. No canonical IR, BTF or image
+was copied. No whole-image batch ran.
+
+Reproduce from the repository root using a fresh results path:
+
+```sh
+python3 experiments/proto/fs-selector-fault-recovery/run.py --out results/px3-fs-selector-fault-recovery-<new-run>
+python3 experiments/proto/fs-selector-fault-recovery/analyze.py --out results/px3-fs-selector-fault-recovery-<new-run>
+```
+"
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,complete_producer_documents[2].path,experiments/proto/bpf-private-continuation-argument-order/README.md
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,complete_producer_documents[2].text,"# Swap private state and sum argument positions
+
+**Question:** With five arguments fixed, does swapping state and sum positions
+change verifier work or stack use? This follows
+[caller sum](../bpf-private-continuation-caller-sum/README.md).
+
+**Setup:** Eight C entries pair pointer-first and pointer-last static steps at
+sizes 1/4/16/40. Pointer-first takes `(state,end,cursor,index,sum)`;
+pointer-last takes `(sum,end,cursor,index,state)`. Both read private volatile
+index followed by sum in the caller once per call, including zero count.
+Both initialize the same 24-byte continuation, capture `end=records & 255`,
+pass the previous returned cursor and stop when it reaches end. Direct call
+ceilings remain 255/64/16/7. Step state/result stores and final publication
+remain. Each visit uses the same static record-pointer dispatcher and eight
+global recurrences. No result packing, extra guard or independent step contract.
+
+Clang 18.1.3/LLVM 18, BPF v3, `-O2 -g -fno-jump-tables
+-fno-strict-overflow`; native entries use the same source and flags. C++ libbpf
+harness. One one-vCPU/4-GiB KVM guest boots canonical Linux 7.1.8 #10 SMP PREEMPT
+in place, stock verifier/JIT/budgets unchanged. WK transports only this fixture;
+no whole-image batch, canonical IR/BTF/image copy or product/kernel edit.
+
+**Result:** Every [stock counter](admission.csv) is equal within each pair:
+
+| Step | Both verdicts | Processed instructions | Total states | Peak states | Max states/instruction |
+|---|---|---:|---:|---:|---:|
+| 1 | admit | 123,852 | 2,766 | 246 | 57 |
+| 4 | admit | 62,540 | 3,202 | 264 | 28 |
+| 16 | admit | 112,798 | 4,675 | 374 | 35 |
+| 40 | work limit | 1,000,001 | 32,390 | 494 | 52 |
+
+Limits are 1,000,000 and `mark_read=0`. Successful loads return zero with
+incidental saved errno 22; failures return -7/errno 7. Pointer-first controls
+reproduce the preceding five-argument counters. [Paired counters](paired-counters.csv)
+record zero completed-work deltas and leave the failed pair's eventual delta
+blank. [Failure excerpts](failure-trace.csv)/[log scope](log-scope.csv): both
+forty-visit forms stop immediately after a record return to the step, before
+independent global recurrence validation, with no memory rejection. Their final
+logged frame values match. This does not establish equality of all explored
+paths; successful level-one logs retain aggregates and the last safe function.
+
+[Execution](execution.csv)/[checks](checks.csv): all 32,768 native and 24,576 BPF
+final comparisons match the single-visit oracle. Every form covers counts 0–255,
+recurrence counts 0/112, target distributions dominated by 0/7 and
+forward/backward/alternating/random commands. Checks cover result, observed
+value, all continuation fields and unchanged inputs, commands and count.
+Public state starts with unrelated values and result with `0x98765432`.
+Admitted forms complete the full count in one invocation; rejected BPF forms
+never execute. No timings or read/write history are collected.
+
+[Object code](object-code.csv)/[comparison](code-comparison.csv): both entries
+use 36 slots, steps 36 at one visit or 56 at larger sizes, including forty.
+Entry/step bytes change within every pair; 28-slot record dispatcher bytes
+remain identical. The pointer moves from argument register R1 to R5 and sum
+from R5 to R1, changing initial moves and final store
+registers; larger steps also change the pointer spill source. [Loaded code](functions.csv): one-visit pairs both use 692 slots and
+4,049 JIT bytes; four- and sixteen-visit pairs both use 712 slots with
+4,119/4,120 JIT bytes. Entry JIT size stays 183 bytes, one-visit step 186;
+larger admitted steps grow 256→257. Each admitted program has 11 functions.
+[Frames](stack.csv) remain entry 24 bytes, step 8 at one visit or 24 at larger
+sizes, dispatcher/recurrences zero; these are individual frames.
+[Signatures](signatures.csv)/[BTF](btf-functions.csv) retain five physical
+arguments, static step linkage and four-byte results. The eight-byte private
+pointer occupies parameter index 0/4 and still points to volatile 24-byte
+`Continuation`; sum is eight bytes and end/cursor/index four bytes.
+No argument is specialized away. [Native sizes](native-code.csv): entries
+stay 159 bytes, pointer-last steps grow 117→127 at one visit or 175→176 at
+larger sizes.
+
+**What it teaches:** This argument swap changes physical code without changing
+measured admission, verifier counters or frame sizes. Parameter position alone
+supplies no reason to expect cheaper private-state verification. Equal counters
+do not prove equal verifier paths or execution cost. Final snapshots do not
+establish Linux read/write history, faults, concurrency, lock/IRQ/RCU safety,
+independent pointer authority, a compiler rule or WK gain. Next question: do the
+six admitted forms with these two argument orders differ in cycles on the same
+inputs, compared with their native builds in KVM?
+
+**Raw:** `results/proto-bpf-private-continuation-argument-order-20261010/`. This
+analysis and 13 adjacent CSVs (16,990 bytes total) cover the successful KVM run
+and host build/code diagnostics. Full stock logs, KVM output, nine source
+snapshots, BPF/native/JIT code and byte-exact archived scratch remain compressed.
+Only archived duplicate scratch retires after the analysis and extracts are pushed.
+
+```sh
+python3 experiments/proto/bpf-private-continuation-argument-order/run.py --out results/proto-bpf-private-continuation-argument-order-NEW
+python3 experiments/proto/bpf-private-continuation-argument-order/extract.py --out results/proto-bpf-private-continuation-argument-order-NEW --csv-dir experiments/proto/bpf-private-continuation-argument-order
+python3 experiments/proto/bpf-private-continuation-argument-order/compare-code.py --out results/proto-bpf-private-continuation-argument-order-NEW --csv-dir experiments/proto/bpf-private-continuation-argument-order
+```
+"
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,complete_producer_documents[3].path,experiments/proto/bpf-private-continuation-argument-cycles/README.md
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,complete_producer_documents[3].text,"# Cycles of admitted private-step argument orders
+
+**Question:** Do pointer-first and pointer-last steps with equal verifier counters
+also have similar execution cost versus native builds? This follows
+[argument order](../bpf-private-continuation-argument-order/README.md).
+
+**Setup:** Six unchanged C forms use step sizes 1/4/16 and parameter orders
+`(state,end,cursor,index,sum)` / `(sum,end,cursor,index,state)`. The same private
+24-byte state, caller index/sum reads, returned cursor, stores and direct call
+ceilings 255/64/16 remain. Eight workloads combine recurrence counts 0/112,
+target distributions dominated by 0/7 and forward/random commands at 255 records.
+Each timing round rotates twelve native/BPF form windows. Each window replays
+four warmup invocations then 64 timed invocations, over 31 rounds. Setup, map
+updates, attachment and final checks are outside the timed window. Same-kind
+windows share the round's baseline, so it cancels in argument-order differences.
+
+The native control calls a noinline empty function; the BPF control performs
+`getpid` with an attached empty raw syscall BPF program. A task hardware
+`cpu_cycles` perf event includes user/kernel and excludes hypervisor, recording
+enabled/running durations. No scaling or sample filtering. Serialized TSC ticks
+are separate. Results below are `(window cycles - control cycles)/64`, per full
+255-record invocation. They include remaining entry/filter, map access, private
+state, dispatch, recurrence and measurement costs, not an isolated call price.
+Native entries are called through the harness's function pointer; BPF entries
+run through the stock raw syscall path. Warmups replay the same inputs.
+
+Clang 18.1.3/LLVM 18, BPF v3, `-O2 -g -fno-jump-tables
+-fno-strict-overflow`; native entries use the same source and flags. C++ libbpf
+harness. One KVM guest with one vCPU and 4 GiB boots canonical Linux 7.1.8 #10
+SMP PREEMPT in place, stock verifier/JIT/budgets unchanged. `/proc/cpuinfo` reports AMD EPYC
+7R12. The clocksource read returns an empty string, so its identity is unobserved;
+TSC ticks are never converted to cycles or time. Host scheduling/load and actual
+code addresses are uncontrolled. WK transports only this fixture: no whole-image
+batch, canonical IR/BTF/image copy or product/kernel edit.
+
+**Result:** [Timings](timings.csv), selected hot-0 forward workload, median cycles
+per invocation after paired control subtraction:
+
+| Recurrence count | Step | Native first | Native last | BPF first | BPF last |
+|---|---:|---:|---:|---:|---:|
+| 0 | 1 | 4,990.2 | 4,935.5 | 11,331.3 | 11,097.2 |
+| 0 | 4 | 3,586.1 | 3,799.2 | 9,212.9 | 8,306.5 |
+| 0 | 16 | 3,206.7 | 3,517.7 | 8,063.6 | 8,415.6 |
+| 112 | 1 | 110,761.1 | 109,939.2 | 110,166.0 | 109,234.3 |
+| 112 | 4 | 109,125.5 | 109,273.8 | 108,331.5 | 108,621.0 |
+| 112 | 16 | 107,217.0 | 108,205.7 | 107,292.4 | 108,279.8 |
+
+[Paired cycles](paired-cycles.csv) compare within each trial, rather than
+subtracting marginal medians. For the cheap hot-0 forward workload, BPF
+last-minus-first is −232.0 (middle half −252.7 to −214.3), −884.0 (−917.8 to
+−863.4) and +350.4 (+304.5 to +376.2) at sizes 1/4/16. Native differences are
+−52.1 (−158.4 to +17.5), +204.2 (+167.8 to +242.4) and +307.9 (+180.6 to
++366.7). Thus one argument order does not consistently win across step sizes
+or native/BPF execution. Across all workloads, 6/24 BPF and 11/24 native order
+comparisons have middle halves containing zero. [Native gaps](native-gap.csv)
+subtract each kind's own control within trial. All 24 cheap-case middle halves
+are positive, with median gaps 4,125.3–6,353.7 cycles. Heavy-case medians range
+−929.7 to +2,265.4, with 12/24 middle halves containing zero. These include
+entry/setup differences and are not whole-kernel performance ratios.
+
+[Execution](execution.csv)/[checks](checks.csv): all 24,576 native and 24,576 BPF
+single-invocation final checks match over counts 0–255, both recurrence cohorts,
+both distributions and all four command patterns. [Timing execution](timing-execution.csv):
+all 2,976 timed final snapshots match (1,488 per kind), following 190,464 timed
+invocations; intermediate repetitions are not individually observed. There are
+496 control windows, no multiplexed windows and no negative adjusted cycles or
+ticks. Every sample and outlier is retained in [samples](samples.csv) and
+[baselines](baselines.csv). Median control costs across rounds are 498.1 BPF /
+250.1 native cycles per repetition; subtracting them does not remove all noise.
+
+[Admission](admission.csv): all six forms and the empty control admit. Paired
+forms reproduce the previous counters: 123,852/62,540/112,798 processed work,
+total states 2,766/3,202/4,675 and peak states 246/264/374, limit 1,000,000.
+Empty uses two instructions and 24 JIT bytes. [Loaded code](functions.csv),
+[object comparisons](code-comparison.csv), [frames](stack.csv),
+[signatures](signatures.csv)/[BTF](btf-functions.csv) and [native code](native-code.csv)
+retain the preceding shape: 692/712 loaded slots; pair JIT bytes 4,049/4,049 or
+4,119/4,120; entry frame 24 and step 8/24; five actual arguments and static step
+linkage. Each real form has 11 loaded functions. No forty-visit form is attempted.
+
+**What it teaches:** Equal verifier counters and frames do not predict cycle
+cost. Argument placement changes physical code and measured complete-invocation
+costs, whose signs depend on workload and step size. Code placement, warming,
+entry paths and noisy separate windows prevent assigning this to one register,
+spill, predictor or call instruction. Snapshot matches do not establish Linux
+read/write history, faults, concurrency, lock/IRQ/RCU safety, independent pointer
+authority, a compiler rule or WK gain. Next question: does reversing the measured
+window order preserve these argument-order differences with the same loaded code?
+
+**Raw:** `results/proto-bpf-private-continuation-argument-cycles-20261010/`. This
+analysis and 19 adjacent CSVs (295,127 bytes total) cover one successful KVM run
+and host build/code diagnostics. Eleven source snapshots, full stock logs,
+CPU information, complete timing output, BPF/native/JIT code and byte-exact
+archived scratch remain compressed. Only archived duplicate scratch retires
+after the analysis and extracts are pushed.
+
+```sh
+python3 experiments/proto/bpf-private-continuation-argument-cycles/run.py --out results/proto-bpf-private-continuation-argument-cycles-NEW
+python3 experiments/proto/bpf-private-continuation-argument-cycles/extract.py --out results/proto-bpf-private-continuation-argument-cycles-NEW --csv-dir experiments/proto/bpf-private-continuation-argument-cycles
+python3 experiments/proto/bpf-private-continuation-argument-cycles/compare-code.py --out results/proto-bpf-private-continuation-argument-cycles-NEW --csv-dir experiments/proto/bpf-private-continuation-argument-cycles
+python3 experiments/proto/bpf-private-continuation-argument-cycles/timings.py --out results/proto-bpf-private-continuation-argument-cycles-NEW --csv-dir experiments/proto/bpf-private-continuation-argument-cycles
+```
+"
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,complete_producer_documents[4].path,experiments/proto/splice-operations-transfer/README.md
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,complete_producer_documents[4].text,"# Pipe splice moves and splits stored operations
+
+**Question.** Does a whole-buffer pipe splice transfer a stored binding
+without calling `get`, while a partial splice makes another copied binding?
+
+**Setup.** A native KVM client seeds a pipe by anonymous write or file-page
+splice, then uses real pipe-to-pipe `splice()` to move the whole buffer,
+one byte or half the buffer. Resident old/new tables count method entries
+and delegate to Linux's original methods. The client compares editing only
+a remaining source buffer with editing every live buffer, closes the source
+file, drains and closes the source queue, completes native `synchronize_rcu`,
+holds 3 ms, and reads the destination. Two seed kinds, three transfer sizes,
+two edits, three seed lengths and two repetitions give 72 cases.
+
+**Result.** All 24 whole-buffer moves empty the source and retain its page,
+flags and old table at the destination, without `get` or release during
+transfer. All 48 partial moves call `get` once, share the page, clear the
+destination merge flag and leave the source remainder. Source-only handling
+leaves every destination calling old methods after RCU: 60 confirm and
+36 release entries, with old release entry 3.11019–11.18645 ms after grace
+completion. Editing both live buffers sends later destination calls to new
+methods. Every byte matches: 98,880 returned bytes and 144 EOFs.
+
+**What it teaches.** Reference acquisition/release callbacks alone do not
+describe every transfer of a future call target. A whole-buffer move changes
+which queue stores the binding without either callback. A split creates a
+second binding that a source-only edit does not cover.
+
+**Evidence.** [Analysis](analysis.md), [key data](measurements.csv),
+[transfer lesson](../../../docs/lessons/px1-splice-operations-transfer.md) and
+[updated build-warning lesson](../../../docs/lessons/kbuild-misleading-switch-break.md).
+Raw: `results/px1-splice-operations-transfer-20261010a/` (failed client build,
+three compressed files, 3,708 bytes) and
+`results/px1-splice-operations-transfer-20261010b/` (72-case KVM run, five
+compressed files, 51,751 bytes), both retained. The adjacent CSV has 77
+records, 79,418 bytes, including the build failure and one console insertion.
+The second build, first guest execution and first extraction passed.
+
+Reproduce from the repository root:
+
+```sh
+python3 experiments/proto/rcu-function-switch/run.py \
+  --probe experiments/proto/splice-operations-transfer \
+  --out results/px1-splice-operations-transfer-new-run
+python3 experiments/proto/splice-operations-transfer/extract.py \
+  --run results/px1-splice-operations-transfer-new-run \
+  --out experiments/proto/splice-operations-transfer/new-measurements.csv
+```
+
+The runner reads the existing image in place. The optional `--failed-run`
+extracts the retained original build failure; fresh reproduction need not
+have one. The parser rejoins only the one exact observed insertion. Table
+edits are sequential without concurrent pipe users, and all code remains
+resident. No compiled eBPF switch, migration, old-code unloading or
+whole-image batch is demonstrated.
+
+Next question: after a whole-buffer move preserves `CAN_MERGE`, can a later
+destination write extend that moved page, including when a `tee` alias exists?
+"
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,complete_producer_documents[5].path,experiments/proto/splice-operations-transfer/analysis.md
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,complete_producer_documents[5].text,"# A whole-buffer move changes its queue without reference callbacks
+
+This analysis covers both `results/px1-splice-operations-transfer-20261010a/`
+and `results/px1-splice-operations-transfer-20261010b/`. The adjacent
+[measurements.csv](measurements.csv) contains **77 records, 79,418 bytes**:
+72 guest cases, three results, one host build failure and one exact console
+insertion. The first client build failed before KVM; the second build,
+first KVM execution and first extraction passed. Both raw paths are retained.
+
+## Native setup and identities
+
+The unchanged [small runner](../rcu-function-switch/run.py) uses Kbuild `-j2`
+to build [probe.c](probe.c) against `.build/kvm-test-kernel-x86_64` and GCC to
+compile [client.cpp](client.cpp) as a static C++17 executable. The successful
+run boots the existing `arch/x86/boot/bzImage` directly with QEMU
+`-enable-kvm -cpu host -smp 4 -m 512`. No kernel source or image changes, no
+canonical IR/BTF/image copies, and no product compiler or runtime changes
+were made. No BPF compiler, verifier or JIT ran.
+
+The guest reports `Linux 7.1.8-00269-gb809cfaaf37b-dirty`, build `#63 SMP
+PREEMPT_DYNAMIC Sat Oct 3 23:25:12 UTC 2026`. GCC/G++ are `13.3.0`
+(`Ubuntu 13.3.0-6ubuntu2~24.04.1`); GNU ld is `2.42`; QEMU is `8.2.2`
+(Debian `1:8.2.2+ds-0ubuntu1.18`). Compiler/version output is retained for
+both attempts. The console selects `kvm-clock` at 2.389336 s, records a CPU 2
+clocksource watchdog timeout at 2.554652 s, and reports native module taint
+at 3.723816 s. A mouse discovery notice at 3.816069 s splits row 0. There is
+no later clocksource switch, TSC instability, `WARNING:`, `Oops:` or
+`kernel BUG`. Timing variation is retained without assigning an unmeasured
+cause; these samples are not performance bounds.
+
+## First build failure
+
+Run `...20261010a/` built the native module, then G++ rejected client line 49:
+
+```cpp
+if (transfer!=0) bind(0); if (method==1) bind(1);
+```
+
+It reports one error under `-Werror=misleading-indentation`: the second
+independent conditional appears misleadingly guarded by the first. The
+compiler returns 1 and the runner raises `CalledProcessError`. No guest was
+launched, so this is not a failed pipe experiment or verifier verdict.
+The failed source is archived as `client-first-failure.cpp.gz` beside the
+actual build log. Moving the second `if` to its own line preserves both
+conditions and actions; warning flags and test behavior were unchanged.
+The existing [build-warning lesson](../../../docs/lessons/kbuild-misleading-switch-break.md)
+is extended with this recurrence. The CSV records the stage, flag, error
+count, compiler return and absence of KVM execution separately from run b.
+
+## What the guest did
+
+Each case creates a fresh memfd containing 4096 `#` bytes and two ordinary
+pipes with 8192-byte capacity. The source pipe receives 7, 17 or 4096 bytes
+by normal write or actual file-to-pipe splice. File-backed seeds begin at
+offset 123, 17 or 0, respectively; anonymous seeds use offset 0.
+
+As in the [earlier table diagnostic](../tee-operations-rebind/README.md),
+two immutable resident operations tables have separate old/new entry
+functions. Get/confirm/release/steal wrappers count entries and delegate to
+the original Linux methods saved for this case. Confirm/release record
+entry timestamps before delegation. When the original anonymous table has
+no confirm method, its wrapper returns zero. No steal operation occurs.
+The module installs its old table in the source buffer and captures the
+original page address as an integer observation, without taking a page
+reference or retaining a reader file between ioctls. The saved address is
+never dereferenced; snapshots access the actual queued buffer's page.
+
+The real system call
+`splice(source_reader, NULL, destination_writer, NULL, moved, 0)` transfers
+the complete seed, one byte, or `floor(seed_size/2)` bytes. A snapshot records
+both queues and all counters immediately afterwards. Method 0 edits only
+the remaining source buffer, if one exists; a whole-buffer transfer leaves
+no source buffer, so this method performs no table edit in those cases.
+Method 1 edits the destination as well as any remaining source buffer.
+All edits assign only the selected buffer's `ops` field under its mutex,
+with no concurrent pipe users observing the sequential edits.
+
+The client changes the source-file byte at the seed's initial offset to `@`
+and verifies all 4096 file bytes, then closes the file. That byte belongs to
+every transferred prefix; it is outside every remaining source suffix.
+After closing the source writer, the client consumes the entire suffix,
+verifies its full string and reaches actual EOF. Empty whole-transfer source
+queues are also read to actual EOF. It snapshots the drained source, closes
+its reader and records that descriptor as -1. Later ioctls obtain only the
+destination reader; the observer keeps no source object reference.
+
+Only then does an ioctl complete native `synchronize_rcu()` outside the pipe
+locks. After a 3 ms hold, the client closes the destination writer and
+consumes the transferred prefix to EOF, first reading one byte and then the
+remainder. Every complete returned string must match. END requires both
+observed queues to be empty.
+
+Two seed kinds, three transfer sizes, two editing methods, three seed lengths
+and two repetitions give **72 cases**. Nine snapshots per case give **648
+recorded snapshots**; 84 bind ioctls bring the total to **732 successful
+control calls**. Presence flags distinguish a live empty source queue from
+one whose descriptors have closed. The diagnostic uses a fixed lock order
+for the two fresh queues and has no concurrent reversed pipe pairs.
+
+## Measured buffer transfer
+
+| Transfer | Cases | Source after splice | Destination length | Additional page reference | Get/release entries during splice | Anonymous destination flags |
+|---|---:|---|---|---:|---|---:|
+| whole buffer | 24 | empty | full seed | 0 | 0 / 0 | 16 |
+| one byte | 24 | suffix starting at offset+1 | 1 | 1 | 1 / 0 per case | 0 |
+| half buffer | 24 | suffix starting at offset+moved | 3, 8 or 2048 | 1 | 1 / 0 per case | 0 |
+
+Every destination retains the captured original page and old table at the
+transfer snapshot. Whole moves preserve the source offset and flags, empty
+the source, and leave the measured page reference count unchanged. Partial
+transfers retain the original offset at the destination but advance the
+source offset and shorten its length; they clear the destination merge flag.
+Every remaining source buffer keeps its prior flags. Neither path enters
+confirm, release or steal during the transfer.
+
+Anonymous pages have baseline count 1; file-backed pages have count 3. The
+extract uses the observed baseline and measures changes, rather than
+treating the total as a count of pipe holders. Full moves leave destination
+counts 1/3; partial transfers leave both queues observing 2/4. File closure
+removes the mapping and leaves one reference for full moves or two for
+splits. Source suffix consumption leaves destination count 1 in every case.
+Source closure, grace and hold leave its page, metadata and binding intact.
+
+| Transfer | Editing method | Cases | Future destination confirm entries old/new | Future destination release entries old/new |
+|---|---|---:|---|---|
+| whole | source only, no remaining buffer | 12 | 24 / 0 | 12 / 0 |
+| whole | every live buffer | 12 | 0 / 24 | 0 / 12 |
+| one byte | source only | 12 | 12 / 0 | 12 / 0 |
+| one byte | every live buffer | 12 | 0 / 12 | 0 / 12 |
+| half | source only | 12 | 24 / 0 | 12 / 0 |
+| half | every live buffer | 12 | 0 / 24 | 0 / 12 |
+
+All **36 source-only cases** enter old destination confirm/release after
+the completed grace period and held snapshot. Old release entry occurs
+**3.11019–11.18645 ms after grace completion**. In the 12 whole-buffer cases
+with source-only handling, not even a `get` entry announced that move: the
+old binding simply appears in another queue. No old callback was running
+when the grace wait began. All 36 destination-rebinding controls enter new
+methods later. Across all cases there are **48 old get entries**,
+**60 old and 156 new confirm entries**, and **36 old and 84 new release
+entries**. Source suffix reads account for 96 new confirms and 48 new
+releases before grace; the destination calls in the table account for the
+rest. Each nonempty buffer is confirmed on one/two reads and released once.
+
+Row 36 moves a seven-byte file-backed buffer in full: source empty,
+destination count 3, no get/release, and old version 1. File closure leaves
+count 1. After the source closes and a 64.39606 ms grace completes, the
+destination enters old release 3.14543 ms later. Row 48 moves just one byte:
+one old get, two queued buffers sharing the page, then a new source release
+and an old destination release 3.11700 ms after grace. Rows 42 and 54 edit
+the destination explicitly and have only new final calls.
+
+All 36 file-backed destinations return the changed first byte `@` and all
+anonymous destinations return `#`. Every source suffix and following
+destination byte is `#`. Every complete source/destination history matches:
+**98,880 bytes returned, 144 EOFs, zero source/history errors**. The two
+histories partition the seed; unlike `tee`, no byte is duplicated. There
+are no packet buffers, retries, later writes or capacity waits. Eventual
+physical-page freeing is not observed.
+
+## Native timings
+
+| Transfer | Edit | Cases | Splice, ns | Bind ioctl total, ns | Bracketed stores total, ns | Native grace, ns |
+|---|---|---:|---|---|---|---|
+| whole | source only | 12 | 1020–3060 | 0 | 0 | 5643060–348104830 |
+| whole | every live buffer | 12 | 930–3210 | 780–1260 | 30–40 | 82215780–484590040 |
+| one byte | source only | 12 | 1470–30140 | 840–1010 | 30–40 | 114511390–464897810 |
+| one byte | every live buffer | 12 | 1510–46660 | 1600–2320 | 60–70 | 106098830–515828470 |
+| half | source only | 12 | 1350–32830 | 830–1110 | 30–40 | 3879850–466384410 |
+| half | every live buffer | 12 | 1430–3100 | 1570–2360 | 60–70 | 4093880–338855400 |
+
+Splice intervals bracket only that native syscall, including wrapper counting
+where the partial path invokes it. Bind totals add separate ioctls, including
+lookup, locking and observations; store totals bracket pointer assignments
+after locking. Grace timestamps bracket `synchronize_rcu` before taking pipe
+locks. Native grace waits range **3.87985–515.82847 ms** and requested 3 ms
+holds are observed as **3.09543–11.16588 ms**. Outliers remain in the CSV.
+Source setup, mutation/verification, snapshots and serial printing are outside
+the transfer interval. No complete switching pause, ordinary-call overhead
+or throughput comparison is measured.
+
+## What it teaches and limits
+
+[Native `splice_pipe_to_pipe`](../../../kernel/fs/splice.c) copies the entire
+buffer into the destination on its whole-buffer branch, clears the source
+`ops` field and advances its tail without get or release. Its partial branch
+calls `get`, copies the buffer, changes lengths/offsets and clears merge/gift
+flags on the copy. [Pipe reads](../../../kernel/fs/pipe.c) later call methods
+from the accessed buffer's table. The measured entries exercise those
+unchanged native paths.
+
+A record of reference acquisition/release calls alone does not describe the
+whole-buffer change of queue ownership. The runtime's effect ownership and
+rebinding must account for moves as well as copies and further descendants:
+an original buffer can disappear from its queue while its old call target
+remains at the destination. A split adds a second independently stored
+binding, so editing the source cannot update it. The safety obligations
+remain in [the design](../../../docs/design.md); this is a diagnostic of
+those obligations, not a product implementation or general proof.
+
+All wrapper tables and native code remain resident. The control descriptor
+pins the module while its tables are used; the destination is drained and
+closed before that descriptor closes and the runner removes the module.
+Edits are sequential without concurrent pipe users. There is no compiled
+eBPF replacement, BTF migration, code unloading, publication-race protocol
+or proof that all moved objects can be found in a whole kernel.
+
+## Retained evidence
+
+Run a has `build.log.gz`, `client-first-failure.cpp.gz` and
+`compiler-qemu.txt.gz`: **three files, 3,708 bytes**. The runner failed before
+writing commands or starting QEMU. Run b has `build.log.gz`, `console.log.gz`,
+`commands.json.gz`, `summary.txt.gz` and `compiler-qemu.txt.gz`:
+**five files, 51,751 bytes**. Both directories are covered by this analysis
+and its adjacent CSV. Only run b's losslessly compressed commands/summary
+duplicates are removed after publication; all eight gzip files remain.
+
+Row 0's mouse notice splits `file_closed_q1_len=` from its existing value 7.
+[The extractor](extract.py) removes only that exact observed insertion from
+the parsing view and records the fragment and row index in the CSV. It
+supplies no digit or field; raw console data is unchanged. Every case retains
+all 307 raw fields and four derived fields. The failed-run option emits the
+host failure only when that actual archived failure is supplied. Fresh
+extraction is compared byte for byte before publication. No whole-image
+batch ran.
+"
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,complete_producer_documents[6].path,docs/history/wk-runs/wk-20261010T162136Z-compiler-checkpoint.md
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,complete_producer_documents[6].text,"# WK: current-source compilation completed
+
+Raw: `results/wk-20261010T162136Z/compiler-checkpoint/`, with actual compiler logs/rows in its parent run. [Counts, named compiled gains/losses, normalized compiler causes, source-graph blockers and cache operations CSV](wk-20261010T162136Z-compiler-checkpoint.csv). This host readback covers every **21,320** completed compiler row: **13,964/20,965 originals and 228 auxiliary bodies emit**, 14,192 total. Original compilation changes **+32**, with 32 gains and 0 losses versus canonical `132432`. No additional compiler or guest is invoked; actual stock loads continue in the sole controller. These are compilation results, not own-body admissions or closure-complete counts.
+
+All original IR/BTF/guest comparison inputs match the canonical baseline. The [current-source invocation/CSV](wk-20261010T162136Z-start.md) retains actual compiler identities. Changed artifacts: `abi.so`, `asm-files.so`, `assembly.so`, `bindings.so`, `offsets.so`, `units`. This integrates multiple owners' changes and 11 additional prepared auxiliary helpers (355 versus 344); it is no isolated-rule comparison. 19,388 original input-unit hashes match; the remainder legitimately miss exact content keys. Both byte changes and artifact changes affect reuse.
+
+Every emitted body's saved terminal compiler exit is zero and its recorded symbol instruction count is positive; every failure has an actual nonzero terminal exit and its normalized cause/diagnostic matches the full retained log. All 21,320 terminal exits are checked, including restored records. Compiler causes rank by normalized cause alone and partition the 7,001 uncompiled originals. Inline assembly and unimplemented-opcode rows remain visible in the extract. The source-graph rank lists missing real callee bodies and unavailable bindings for compiled originals, with overlapping counts; no placeholders or verdicts are invented. The leading ten ranks match independent reverse-edge traversals. Dependency-not-compiled is a source-graph stop at this checkpoint; actual load linking and named global attribution are still pending.
+
+The checkpoint cache clock is **1737.819s**, starting at cache construction and including setup/preparation/extraction and compilation. It excludes load preparation, stock loads, report/audit and publication, so it is no complete incremental-rerun latency. All 21,320 terminal outcomes miss their changed reached-prefix keys; assembly, grouped optimize and type stages each execute 21,320 times. Idiom stages reuse 19,677 outcomes and execute 1,643; backend stages reuse 14,002 outcomes and execute 415. These include failures as well as emitting outcomes. Exact cache operation counts are extracted; reuse and execution counts are not necessarily distinct changed body counts. The existing completed frozen-input single-plugin observation remains 25.34 minutes, and the few-minute target remains unmet.
+
+`result.json.gz`, `cache-metrics.json.gz`, the complete compressed compilation projection and `control.py.gz` retain the readback. Source parent rows are unchanged by the control. The canonical STATUS remains 13,932 / 2,904 / 2,696 until this current-source round's named stock audit finishes; its previous completed delta is retained. No generated unit/load object is deleted at this checkpoint. All-eBPF boot/BusyBox are untested. U's typed-store patch remains withdrawn, so no L1 verdict arm is claimed. The 28.177694s control is host-only.
+"
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,source,2288f209dbe7deb251c71462190a3d8d1bf27020
+lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz,0,json,unchanged_design_and_idioms,
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership.length,45
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[0],84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[1],6243b3af87a57b879b204394e93372459510eac5
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[2],ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[3],3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[4],3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[5],2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[6],7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[7],b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[8],342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[9],d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[10],4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[11],c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[12],f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[13],11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[14],5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[15],914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[16],0a25d0552667ebc9aa46281a386863cad5534040
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[17],8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[18],90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[19],369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[20],90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[21],bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[22],e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[23],1997f434b10095e893aa660cc731d45262c11af4
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[24],5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[25],3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[26],fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[27],10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[28],a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[29],52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[30],ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[31],446112ed6c675ee6c99b55659c210e9c97199009
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[32],a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[33],bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[34],2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[35],ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[36],e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[37],cc08ab005963cfcec43128773bf779e22f97c959
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[38],1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[39],d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[40],45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[41],8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[42],623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[43],79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,design_commit_membership[44],179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,metadata.base,4763ec117f9db4aba7e743e42619f03a913c18d0
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,metadata.delta_commit_bodies,49
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,metadata.design_changes,45
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,metadata.era_commits,4989
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,metadata.history_files,13875
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,metadata.history_markdown,3603
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,metadata.idiom_files,32
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,metadata.parent_commits,8047
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,metadata.source,2288f209dbe7deb251c71462190a3d8d1bf27020
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,parent_commit_membership.length,8047
+lessons-frames-and-segment-state-review-20261010/source-membership.json.gz,0,json,paths.length,13907
+lessons-frames-and-segment-state-review-20261010/full-delta-commit-bodies.txt.gz,179,observation,text,docs(data): index the scoped core result and pending age cutoff
+lessons-frames-and-segment-state-review-20261010/full-delta-commit-bodies.txt.gz,191,observation,text,proto: measure admitted private-step argument-order cycles
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,base,4763ec117f9db4aba7e743e42619f03a913c18d0
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,cut,2288f209dbe7deb251c71462190a3d8d1bf27020
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths.length,79
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[0],docs/history/2026-10-01-to-06-reading.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[1],docs/history/2026-10-06-to-now-problems.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[2],docs/history/2026-10-10-lessons-progress-and-future-methods-followup.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[3],docs/history/2026-10-10-lessons-progress-and-future-methods-followup.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[4],docs/history/2026-10-10-m2-busybox-set-rounds.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[5],docs/history/before-2026-10-problems.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[6],docs/history/before-2026-10-reading.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[7],docs/history/data/INDEX.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[8],docs/history/data/RETIREMENT.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[9],docs/history/data/inventory-002.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[10],docs/history/data/inventory.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[11],docs/history/data/lk-cpp-unit-constants-20261005.tar.gz.elf-symbols.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[12],docs/history/data/lk-cpp-unit-constants-20261005.tar.gz.host-observations.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[13],docs/history/data/lk-cpp-unit-constants-20261005.tar.gz.intended-refusals.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[14],docs/history/data/lk-cpp-unit-constants-20261005.tar.gz.link-tables.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[15],docs/history/data/lk-cpp-unit-constants-20261005.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[16],docs/history/data/lk-cpp-unit-constants-20261005.tar.gz.synthetic-addresses.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[17],docs/history/data/lk-cpp-unit-types-20261005.tar.gz.host-observations.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[18],docs/history/data/lk-cpp-unit-types-20261005.tar.gz.intended-refusals.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[19],docs/history/data/lk-cpp-unit-types-20261005.tar.gz.link-tables.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[20],docs/history/data/lk-cpp-unit-types-20261005.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[21],docs/history/data/lk-cpp-unit-types-20261005.tar.gz.synthetic-addresses.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[22],docs/history/data/lk-cpp-units-20261005.tar.gz.elf-symbols.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[23],docs/history/data/lk-cpp-units-20261005.tar.gz.host-observations.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[24],docs/history/data/lk-cpp-units-20261005.tar.gz.link-tables.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[25],docs/history/data/lk-cpp-units-20261005.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[26],docs/history/data/lk-cpp-units-20261005.tar.gz.source-entry-abi.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[27],docs/history/data/lk-cpp-units-20261005.tar.gz.synthetic-addresses.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[28],docs/history/data/p-core-20261009.tar.gz.001.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[29],docs/history/data/p-core-20261009.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[30],docs/history/data/p-sparse-frame-20261010.tar.gz.001.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[31],docs/history/data/p-sparse-frame-20261010.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[32],docs/history/data/proto-bpf-private-continuation-argument-cycles-20261010.001.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[33],docs/history/data/proto-bpf-private-continuation-argument-cycles-20261010.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[34],docs/history/data/proto-bpf-private-continuation-argument-order-20261010.001.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[35],docs/history/data/proto-bpf-private-continuation-argument-order-20261010.admission.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[36],docs/history/data/proto-bpf-private-continuation-argument-order-20261010.checks.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[37],docs/history/data/proto-bpf-private-continuation-argument-order-20261010.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[38],docs/history/data/proto-bpf-private-continuation-argument-order-20261010.run-scope.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[39],docs/history/data/px1-splice-moved-page-append-20261010a.001.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[40],docs/history/data/px1-splice-moved-page-append-20261010a.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[41],docs/history/data/px1-splice-moved-page-append-20261010b.001.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[42],docs/history/data/px1-splice-moved-page-append-20261010b.002.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[43],docs/history/data/px1-splice-moved-page-append-20261010b.003.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[44],docs/history/data/px1-splice-moved-page-append-20261010b.004.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[45],docs/history/data/px1-splice-moved-page-append-20261010b.005.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[46],docs/history/data/px1-splice-moved-page-append-20261010b.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[47],docs/history/data/px1-splice-operations-transfer-20261010a.001.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[48],docs/history/data/px1-splice-operations-transfer-20261010a.build-attempt.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[49],docs/history/data/px1-splice-operations-transfer-20261010a.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[50],docs/history/data/px1-splice-operations-transfer-20261010b.001.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[51],docs/history/data/px1-splice-operations-transfer-20261010b.002.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[52],docs/history/data/px1-splice-operations-transfer-20261010b.003.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[53],docs/history/data/px1-splice-operations-transfer-20261010b.004.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[54],docs/history/data/px1-splice-operations-transfer-20261010b.005.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[55],docs/history/data/px1-splice-operations-transfer-20261010b.006.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[56],docs/history/data/px1-splice-operations-transfer-20261010b.cases.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[57],docs/history/data/px1-splice-operations-transfer-20261010b.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[58],docs/history/data/px3-fs-selector-base-restore-20261010-01.001.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[59],docs/history/data/px3-fs-selector-base-restore-20261010-01.cases.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[60],docs/history/data/px3-fs-selector-base-restore-20261010-01.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[61],docs/history/data/px3-fs-selector-fault-recovery-20261010-01.001.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[62],docs/history/data/px3-fs-selector-fault-recovery-20261010-01.002.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[63],docs/history/data/px3-fs-selector-fault-recovery-20261010-01.003.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[64],docs/history/data/px3-fs-selector-fault-recovery-20261010-01.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[65],docs/history/data/retirement.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[66],docs/history/data/sc-binding-dependencies-20261010.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[67],docs/history/data/sc-registration-pairs-20261010.001.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[68],docs/history/data/sc-registration-pairs-20261010.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[69],docs/history/data/v-numeric-address-inputs-20261009.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[70],docs/history/data/v-numeric-address-inputs-20261009.tar.gz.schema.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[71],docs/history/data/v-pruned-integer-result-20261010.001.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[72],docs/history/data/v-pruned-integer-result-20261010.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[73],docs/history/data/v-read-view-contracts-20261009.tar.gz.001.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[74],docs/history/data/v-read-view-contracts-20261009.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[75],docs/history/data/v-seq-cursor-regression-20261009.tar.gz.001.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[76],docs/history/data/v-seq-cursor-regression-20261009.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[77],docs/history/wk-runs/wk-20261010T162136Z-compiler-checkpoint.csv
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,paths[78],docs/history/wk-runs/wk-20261010T162136Z-compiler-checkpoint.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data.length,19
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[0].path,docs/history/data/lk-cpp-unit-constants-20261005.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[0].text,"# Immutable aggregate constants compare after LLVM type and symbol mapping
+
+Recorded from `results/lk-cpp-unit-constants-20261005.tar.gz`. Clang/LLVM 18.1.3 host fixtures parse equivalent `options` aggregates and referenced `choices` constants from separate units. Historical LK's C++ comparison maps values into the destination type/symbol space before ordinary LLVM linking. Implementation identity across separately parsed named structs is not source-layout or initializer equality. Read-only duplicates can coalesce; writable duplicates still require explicit storage binding.
+
+The [host observations](lk-cpp-unit-constants-20261005.tar.gz.host-observations.csv) retain the initial false type mismatch, later missing-PIC shared-oracle failure and a malformed negative initializer rejected by Clang before LK. The [intended refusals](lk-cpp-unit-constants-20261005.tar.gz.intended-refusals.csv) separately preserve completed changed-value, GEP index, symbol, layout and writable-state controls. Passing `-fPIC` only while linking did not repair the input bitcode; subsequent source compilation requests it. The expanded [PIC lesson](../../lessons/pic-libbpf-shared-llvm-plugin.md) retains that boundary.
+
+The [link/layout tables](lk-cpp-unit-constants-20261005.tar.gz.link-tables.csv) and [emitted symbols](lk-cpp-unit-constants-20261005.tar.gz.elf-symbols.csv) preserve whole/per-function unit assembly and coalesced object symbols. The [synthetic identities](lk-cpp-unit-constants-20261005.tar.gz.synthetic-addresses.csv) are headerless symbol/hexadecimal host inputs from the [historical unit writer](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-units.py), not native-image addresses or pointer authority. Legacy entry, type/ABI, writable-state and typed-root controls remain host diagnostics.
+
+Current assessment: the [committed producer handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) reports completed native host comparisons and constant symbol checks; individual return records are not retained as a guest trace. The [structural-type lesson](../../lessons/llvm-unit-type-identity.md) already records this repair and its fixture failures. Equivalent LLVM instances must be mapped structurally, while names/sizes or immutable initializer bytes alone do not establish source identity. There is no new KVM load, invocation or timing in this archive; the handoff's earlier scalar-slot measurements belong to other evidence. Native coexistence is retired today. No complete Linux closure admission, eBPF BusyBox boot or WK gain follows.
+
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[1].path,docs/history/data/lk-cpp-unit-types-20261005.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[1].text,"# Equivalent separately parsed by-value types link; incompatible ABI shapes refuse
+
+Recorded from `results/lk-cpp-unit-types-20261005.tar.gz`. Clang/LLVM 18.1.3 compiles C `first`/`second` callers and a shared by-value aggregate callee through historical LK's C++ linker. Equivalent named structs parsed into separate LLVM instances initially report `component unit ABI mismatch: shared`. Structural comparison and ordinary LLVM remapping preserve actual Clang byval/storage attributes and allow whole/per-function assembly. Opaque pointer equality alone does not establish the pointed-to storage ABI.
+
+The [host observations](lk-cpp-unit-types-20261005.tar.gz.host-observations.csv), [link graphs/layouts](lk-cpp-unit-types-20261005.tar.gz.link-tables.csv) and [intended refusals](lk-cpp-unit-types-20261005.tar.gz.intended-refusals.csv) preserve original failure, completed changed fields/packing/size controls and physical import-extension/storage-alignment controls. An initial three-long packing negative changed no effective layout; the corrected padded aggregate supplies a real ABI difference. The expanded [type-identity lesson](../../lessons/llvm-unit-type-identity.md) and existing [call-ABI lesson](../../lessons/bpf-call-abi.md) apply. A malformed or unchanged negative cannot count as successful detection of its intended difference.
+
+The [synthetic addresses](lk-cpp-unit-types-20261005.tar.gz.synthetic-addresses.csv) are headerless symbol/hexadecimal host identity inputs from the [historical unit writer](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-units.py), not observed native-image addresses. The [producer handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) reports passing native host results; per-case returned words are not saved as an execution table here.
+
+Current assessment: structural ABI checks remain relevant to separately compiled units. Names, byte sizes and compiler-object identities are insufficient, while this repair supplies no BTF type-version or object-lifetime guarantee. There is no new KVM load, program execution or measured cost; the handoff's scalar-slot measurements belong to prior runs. Historical native imports/coexistence are retired. Complete Linux closure admission, eBPF BusyBox boot and WK gain remain outside this archive.
+
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[2].path,docs/history/data/lk-cpp-units-20261005.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[2].text,"# C++ unit assembly preserves callable roles; VMA emission is a host diagnostic
+
+Recorded from `results/lk-cpp-units-20261005.tar.gz`. Clang/LLVM 18.1.3 host controls assemble actual C++ U/R per-function units for `first`, `second` and `shared`, retaining global/static linkage, source/native/context entry roles and a single emitted helper body. The [link/layout tables](lk-cpp-units-20261005.tar.gz.link-tables.csv), [symbols](lk-cpp-units-20261005.tar.gz.elf-symbols.csv) and [host observations](lk-cpp-units-20261005.tar.gz.host-observations.csv) preserve normal assembly, ABI/identity/state refusals and the archived completed host assessment. Source retention globals initially fail LLVM validation; the [retention-global lesson](../../lessons/unit-retention-globals-before-linking.md) records the later extraction/linking distinction.
+
+The [synthetic identities](lk-cpp-units-20261005.tar.gz.synthetic-addresses.csv) are headerless symbol/hexadecimal host inputs from the [historical unit writer](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-units.py), not measured kernel addresses. Validating a module or enumerating its ELF symbols is not stock admission or program publication.
+
+A separate host VMA control links cached canonical `f696` units for `can_vma_merge_left`, `can_vma_merge_right` and `is_mergeable_anon_vma`, with two context entries. The [source/entry ABI](lk-cpp-units-20261005.tar.gz.source-entry-abi.csv) records original fast calling convention, i1 results and context conventions. Initial llc fails in the assembly printer on `can_vma_merge_left` with `Not supported instr: <MCInst 26>`. Running the retained section/machine/lifting/indirect/defined-ABI passes and entry validation then emits BPF ELF. The raw failure identifies a backend stage, not an isolated cause attributable to one lowering; no stock load follows.
+
+Current assessment: the [committed producer handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) and archived host assessment support compiler unit assembly and completed VMA emission within their scope. Native/context adapters and native coexistence are retired today. There is no KVM run, independent verifier admission, executed Linux closure, new call cost or composed-kernel gain. Earlier scalar-slot measurements quoted by the handoff belong to other evidence; complete compiled linking and eBPF BusyBox boot remain open.
+
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[3].path,docs/history/data/p-core-20261009.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[3].text,"# Three-hub compiler and stock-load check
+
+Raw: `results/p-core-20261009.tar.gz`. [Key CSV](p-core-20261009.tar.gz.001.csv) preserves saved commands, identities, verdicts and prior technical observations. This review uses saved evidence; it launches no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Use the frozen WK stages and ordinary load-only driver for the named hubs | 0; one hub compiles but rejects, two remain uncompiled | No differential execution in this record; scoped KVM load rejects sized_strscpy with -EACCES. |
+
+## Current result and open problems
+
+The saved quick-check recipe uses WK's frozen normal stage order and final pipeline IR for `sized_strscpy`, `copy_from_kernel_nofault` and `_prb_read_valid`. `sized_strscpy` compiles and produces a load driver, but stock admission rejects nullable source-pointer arithmetic; the saved load reports no global-function acceptance. The other two hubs fail assembly requirements: segmented CPU/context storage, plus type-3 recovery/register-result bindings for `copy_from_kernel_nofault`. No body or closure admission gain follows.
+
+Actual saved identity selects kernel `da496fc4`, `.build/p-fault-load-image`, image SHA256 `0146fe98459e…` and LLVM 18.1.3. The earlier report quotes a later requirement for kernel `8ec9354cb` and the stream image `d0c7ef3e857d…`; that is a requirement for later MOV/store/REP rules, not this check's execution identity. Full identities remain in the CSV. The separate configured-image batch was stopped by the coordinator before measuring IR bodies and has no whole-image result. WK remains the full-run owner.
+
+The CSV preserves the actual recipe, stage commands/exits, complete stage and saved KVM logs, stock failure, cancellation record and previous report. Reader version 11 recovers extensionless stage logs under numeric function directories; the previous selected report's missing-invocation sentence was an extraction omission. Native family comparison, fault recovery, core execution and boot/BusyBox are unmeasured here. GS and incoming fault-output bindings stay open.
+
+Missing identities remain unknown. Extracted log repetitions retain occurrence counts and source coordinates, with no claim to preserve their full ordering. Historical raw paths identify the original record.
+
+## Retention
+
+Raw remains until this short analysis and every companion CSV are pushed and actual file/member timestamps are older than a day. The [INDEX](INDEX.md) records retention.
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[4].path,docs/history/data/p-sparse-frame-20261010.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[4].text,"# p-sparse-frame-20261010.tar.gz
+
+Recorded 2026-10-10 from `results/p-sparse-frame-20261010.tar.gz`. Run date 2026-10-10 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+The existing committed document records experiment context and inputs:
+
+From [experiments/p-asm-files/BATCH.md](../../../experiments/p-asm-files/BATCH.md):
+
+> Correlated-frame raw/CSV:
+> `results/p-sparse-frame-20261010/` retains all-120 lifting, scoped WK `132432`
+> stages for only the new definition and its actual C caller, host controls,
+> failed diagnostic overlays and separate native/BPF KVM runs. LLVM 18.1.3;
+> canonical IR/ELF/BTF read in place. Argument 3 `64,65537)` comes from the
+> actual guarded `sha256_finup_2x` call; its native caller separately establishes
+> the upper register bits. Unknown calls retain the independent declaration.
+> No whole-image backend/load run here; WK's next fresh preparation consumes
+> the rule and supplies the headline. Latest completed replay `155611` has
+> 13,932 compiled/2,909 admitted/2,695 closed, no P-owned admission loss.
+> Canonical `2d3e88d9f` admits the representative but lacks syscall test-run
+> support; execution uses existing L1 `070ca0e24`, unchanged stock limits.
+> The rejected variable-length and merged-call tests and the standalone
+> jump-threading proxy crash are retained separately. The reported differential
+> covers eight literal lengths, not general variable-stack admission.
+> Canonical stock KVM/LLVM 18.1.3, unchanged limits; no original body executed.
+> The later `results/wk-20261010T152947Z/assembly-report.json.gz` picked up
+> restored source objects: **29 definitions/47 aliases/44 unavailable**.
+> WK stopped that replay before KVM because its generated input changed;
+> [repair and evidence.
+> Those partial results establish no full-run gain.
+> The retain [context excerpt ends]
+
+Recorded command/input/tool observations:
+
+- `p-sparse-frame-20261010/bound-scope-missing-catalog.log`: 0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-sparse-frame-20261010/product/bindings.so -load-pass-plugin=/workspaces/repository/.build/p-sparse-frame-20261010/product/batch.so -passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify results/p-sparse-frame-20261010/source-scope.bc -o results/p-sparse-frame-20261010/bound-source-scope.bc
+
+Observed results (source statements, including failed attempts):
+
+- `p-sparse-frame-20261010/all-120.json`: failure_clusters.REP MOVSB exception recovery requires its image descriptor=1
+- `p-sparse-frame-20261010/all-120.json`: failure_clusters.call requires a linked scalar C register ABI=1
+- `p-sparse-frame-20261010/all-120.json`: failure_clusters.exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196=1
+- `p-sparse-frame-20261010/probe.json`: [0].bounded_failure=indexed local memory access lacks a proved frame bound at pc.2042
+- `p-sparse-frame-20261010/proxy-probe.json`: [0].baseline_failure=indexed local memory access lacks a proved frame bound at pc.2042
+- `p-sparse-frame-20261010/proxy-probe.json`: [0].bounded_failure=indexed local memory access lacks a proved frame bound at pc.2042
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 213 regular files and read 146 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 11.
+
+Table format revision: 2.
+
+Extraction limitations (current raw availability is recorded in the inventory):
+
+- p-sparse-frame-20261010/key-data.csv: no unambiguous named header; cells retained by position, column meanings need review
+- p-sparse-frame-20261010/thread-probe.json: JSON parsing failed; preserved diagnostic lines only
+- p-sparse-frame-20261010/thread-trace.json: JSON parsing failed; preserved diagnostic lines only
+
+CSV extracts: [p-sparse-frame-20261010.tar.gz.001.csv](p-sparse-frame-20261010.tar.gz.001.csv).
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[5].path,docs/history/data/proto-bpf-private-continuation-argument-cycles-20261010.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[5].text,"# proto-bpf-private-continuation-argument-cycles-20261010
+
+Recorded 2026-10-10 from `results/proto-bpf-private-continuation-argument-cycles-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf private continuation argument cycles 20261010. The commands, tables and diagnostics below define the recoverable scope.
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+Observed results (source statements, including failed attempts):
+
+- `proto-bpf-private-continuation-argument-cycles-20261010/results.json.gz`: record.admitted=7
+- `proto-bpf-private-continuation-argument-cycles-20261010/results.json.gz`: verification.first1[0].total_states=2766
+- `proto-bpf-private-continuation-argument-cycles-20261010/results.json.gz`: verification.last1[0].total_states=2766
+- `proto-bpf-private-continuation-argument-cycles-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
+- `proto-bpf-private-continuation-argument-cycles-20261010/btf-functions.csv.gz`: numeric.arg_count.max=5.0
+- `proto-bpf-private-continuation-argument-cycles-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=59.0
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 255 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 11.
+
+Table format revision: 2.
+
+CSV extracts: [proto-bpf-private-continuation-argument-cycles-20261010.001.csv](proto-bpf-private-continuation-argument-cycles-20261010.001.csv).
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[6].path,docs/history/data/proto-bpf-private-continuation-argument-order-20261010.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[6].text,"# Argument order changes physical code without changing measured checking work
+
+Recorded from `results/proto-bpf-private-continuation-argument-order-20261010/`. Clang/LLVM 18.1.3 compiles C at BPF v3 with `-O2 -g -fno-jump-tables -fno-strict-overflow`. A C++ libbpf harness runs one-vCPU/4-GiB KVM on canonical Linux 7.1.8 #10 SMP PREEMPT. Stock verifier/JIT/budgets remain unchanged. Paired static private steps use `(state,end,cursor,index,sum)` or `(sum,end,cursor,index,state)` at one/four/sixteen/forty visits.
+
+Both callers read private volatile index before sum once per call, including zero count, initialize the same private continuation, capture byte-range end and carry cursor-only returns. Early stop, state/result stores, final publication, dispatcher and global recurrences remain. The [verdicts and work](proto-bpf-private-continuation-argument-order-20261010.admission.csv) show identical counters within each pair, with smaller steps admitted and both forty-visit forms rejected at the unchanged work limit. Failed prefixes provide no eventual completed-work comparison; successful loader returns remain success despite incidental saved errno.
+
+The [final comparisons](proto-bpf-private-continuation-argument-order-20261010.checks.csv) retain native and admitted-BPF agreement with the single-visit oracle across count, command and recurrence cohorts. Rejected BPF never executes. The [scope](proto-bpf-private-continuation-argument-order-20261010.run-scope.csv) preserves guest/harness completion. The [producer report](../../../experiments/proto/bpf-private-continuation-argument-order/README.md) and adjacent code/BTF extracts retain the changed argument registers, instruction bytes and larger-step pointer spill source, while frame sizes and dispatcher bytes remain paired controls.
+
+Current assessment: parameter position alone supplies no measured checking benefit in this fixture. Equal counters do not prove identical verifier paths or execution cost. Existing [caller-index obligations](../../lessons/px2-caller-index-preserves-cursor-return-admission.md) remain applicable. There are no timings or intermediate histories, general Linux lowering, fault/concurrency/lock/IRQ/RCU guarantee, independent pointer authority, product rule or WK gain.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[7].path,docs/history/data/px1-splice-moved-page-append-20261010a.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[7].text,"# px1-splice-moved-page-append-20261010a
+
+Recorded 2026-10-10 from `results/px1-splice-moved-page-append-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 splice moved page append 20261010a. The commands, tables and diagnostics below define the recoverable scope.
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+Observed results (source statements, including failed attempts):
+
+- `px1-splice-moved-page-append-20261010a/build.log.gz`: probe.c:54:13: error: implicit declaration of function ‘page_ref_count’ [-Werror=implicit-function-declaration]
+- `px1-splice-moved-page-append-20261010a/build.log.gz`: make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: probe.o] Error 1
+- `px1-splice-moved-page-append-20261010a/build.log.gz`: make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+- `px1-splice-moved-page-append-20261010a/build.log.gz`: make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+- `px1-splice-moved-page-append-20261010a/build.log.gz`: make: *** [Makefile:248: __sub-make] Error 2
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 3 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 11.
+
+Table format revision: 2.
+
+CSV extracts: [px1-splice-moved-page-append-20261010a.001.csv](px1-splice-moved-page-append-20261010a.001.csv).
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[8].path,docs/history/data/px1-splice-moved-page-append-20261010b.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[8].text,"# px1-splice-moved-page-append-20261010b
+
+Recorded 2026-10-10 from `results/px1-splice-moved-page-append-20261010b`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 splice moved page append 20261010b. The commands, tables and diagnostics below define the recoverable scope.
+
+Recorded command/input/tool observations:
+
+- `px1-splice-moved-page-append-20261010b/console.log.gz`: Booting from ROM...
+[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+
+Observed results (source statements, including failed attempts):
+
+- `px1-splice-moved-page-append-20261010b/summary.txt`: PX1_ROW index=0 method=0 seed_bytes=1 tail_bytes=1 alias=0 repeat=0 seed_q0_present=1 seed_q0_slots=1 seed_q0_bytes=1 seed_q0_offset0=0 seed_q0_len0=1 seed_q0_flags0=16 seed_q0_refs0=1 seed_q0_match0=1 seed_q0_offset1=0 seed_q0_len1=0 seed_q0_flags1=0 seed_q0_refs1=0 seed_q0_match1=0 seed_q0_same_page=0 seed_q1_present=1 seed_q1_slots=0 seed_q1_bytes=0 seed_q1_offset0=0 seed_q1_len0=0 seed_q1_flags0=0 seed_q1_refs0=0 seed_q1_match0=0 seed_q1_offset1=0 seed_q1_len1=0 seed_q1_flags1=0 seed_q1_refs1=0 seed_q1_match1=0 seed_q1_same_page=0 seed_q2_present=1 seed_q2_slots=0 seed_q2_bytes=0 seed_q2_offset0=0 seed_q2_len0=0 seed_q2_flags0=0
+- `px1-splice-moved-page-append-20261010b/summary.txt`: PX1_ROW index=1 method=0 seed_bytes=1 tail_bytes=1 alias=0 repeat=1 seed_q0_present=1 seed_q0_slots=1 seed_q0_bytes=1 seed_q0_offset0=0 seed_q0_len0=1 seed_q0_flags0=16 seed_q0_refs0=1 seed_q0_match0=1 seed_q0_offset1=0 seed_q0_len1=0 seed_q0_flags1=0 seed_q0_refs1=0 seed_q0_match1=0 seed_q0_same_page=0 seed_q1_present=1 seed_q1_slots=0 seed_q1_bytes=0 seed_q1_offset0=0 seed_q1_len0=0 seed_q1_flags0=0 seed_q1_refs0=0 seed_q1_match0=0 seed_q1_offset1=0 seed_q1_len1=0 seed_q1_flags1=0 seed_q1_refs1=0 seed_q1_match1=0 seed_q1_same_page=0 seed_q2_present=1 seed_q2_slots=0 seed_q2_bytes=0 seed_q2_offset0=0 seed_q2_len0=0 seed_q2_fla[
+- `px1-splice-moved-page-append-20261010b/summary.txt`: PX1_ROW index=2 method=0 seed_bytes=1 tail_bytes=1 alias=1 repeat=0 seed_q0_present=1 seed_q0_slots=1 seed_q0_bytes=1 seed_q0_offset0=0 seed_q0_len0=1 seed_q0_flags0=16 seed_q0_refs0=1 seed_q0_match0=1 seed_q0_offset1=0 seed_q0_len1=0 seed_q0_flags1=0 seed_q0_refs1=0 seed_q0_match1=0 seed_q0_same_page=0 seed_q1_present=1 seed_q1_slots=0 seed_q1_bytes=0 seed_q1_offset0=0 seed_q1_len0=0 seed_q1_flags0=0 seed_q1_refs0=0 seed_q1_match0=0 seed_q1_offset1=0 seed_q1_len1=0 seed_q1_flags1=0 seed_q1_refs1=0 seed_q1_match1=0 seed_q1_same_page=0 seed_q2_present=1 seed_q2_slots=0 seed_q2_bytes=0 seed_q2_offset0=0 seed_q2_len0=0 seed_q2_flags0=0
+- `px1-splice-moved-page-append-20261010b/summary.txt.gz`: PX1_CLIENT cases=48 merged=16 shared_merges=8 destination_bytes=65856 alias_bytes=32832 status=pass
+- `px1-splice-moved-page-append-20261010b/summary.txt.gz`: [    7.803058] PX1_RESULT cases=48 calls=864 status=pass
+- `px1-splice-moved-page-append-20261010b/summary.txt.gz`: PX1_EXIT=0
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 7 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 11.
+
+Table format revision: 2.
+
+CSV extracts: [px1-splice-moved-page-append-20261010b.001.csv](px1-splice-moved-page-append-20261010b.001.csv), [px1-splice-moved-page-append-20261010b.002.csv](px1-splice-moved-page-append-20261010b.002.csv), [px1-splice-moved-page-append-20261010b.003.csv](px1-splice-moved-page-append-20261010b.003.csv), [px1-splice-moved-page-append-20261010b.004.csv](px1-splice-moved-page-append-20261010b.004.csv), [px1-splice-moved-page-append-20261010b.005.csv](px1-splice-moved-page-append-20261010b.005.csv).
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[9].path,docs/history/data/px1-splice-operations-transfer-20261010a.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[9].text,"# Pipe-splice client build fails before guest execution
+
+Recorded from `results/px1-splice-operations-transfer-20261010a/`. The native module builds, then G++ 13.3.0 refuses adjacent independent `if` statements on one line under `-Werror=misleading-indentation`. The [host diagnostics](px1-splice-operations-transfer-20261010a.build-attempt.csv) preserve the two conditions, compiler failure and warning-as-error status. Failed client source and tool versions remain compressed.
+
+Current assessment: this is host fixture preparation, with no launched guest, pipe behavior or verifier verdict. Moving the second conditional onto its own line preserves the conditions without weakening warning flags. The [build-warning lesson](../../lessons/kbuild-misleading-switch-break.md) records the recurrence; the [producer report](../../../experiments/proto/splice-operations-transfer/analysis.md) and separately recorded [completed run](px1-splice-operations-transfer-20261010b.md) retain successful native comparisons. Those results must not be assigned to this attempt.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[10].path,docs/history/data/px1-splice-operations-transfer-20261010b.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[10].text,"# Whole pipe-buffer moves transfer stored methods without reference callbacks
+
+Recorded from `results/px1-splice-operations-transfer-20261010b/`. GCC/G++ 13.3.0 and GNU ld 2.42 build a native module/client. QEMU 8.2.2 runs four-vCPU/512-MiB KVM on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC. Resident diagnostic method tables count entries and delegate to unchanged Linux methods. No BPF program, verifier/JIT, image change or actual code unload is tested.
+
+Fresh pipes receive anonymous writes or memfd-backed file-page splice. Real pipe-to-pipe splice moves the whole buffer, one byte or half. The client either edits the remaining source binding alone or every live binding, mutates/closes the file, drains/closes the source, completes native RCU, holds briefly, then drains the destination. Mutex-protected edits are sequential with no concurrent pipe user. No observer retains the source file/page between calls.
+
+The [cases, snapshots, timings and verdicts](px1-splice-operations-transfer-20261010b.cases.csv) show whole moves retaining page, offset, flags and old methods at the destination without get/release callbacks during transfer. Splits add a page reference, leave a source suffix and clear the destination merge flag. Source-only handling leaves future old destination confirm/release entries after grace; editing the destination selects new methods. Both complete source/destination byte histories and EOFs match their controls. No steal method executes.
+
+The extract retains the exact console insertion used by the producer's parsing view; raw stays unchanged. The [serial lesson](../../lessons/interleaved-serial-records.md) applies. The [failed first build](px1-splice-operations-transfer-20261010a.md) remains separate.
+
+Current assessment: reference acquisition/release callbacks alone miss a whole transfer of a future call target. The [producer analysis](../../../experiments/proto/splice-operations-transfer/analysis.md) and [transfer lesson](../../lessons/px1-splice-operations-transfer.md) retain this native ownership obligation. Resident code and quiescent edits establish no concurrent creation/publication/reclamation protocol or compiled replacement. Timings include clocks, instrumentation, syscalls, scheduling and untraced watchdog/outliers; no isolated store cost, retirement bound or WK gain follows.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[11].path,docs/history/data/px3-fs-selector-base-restore-20261010-01.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[11].text,"# Equal visible FS selectors do not preserve the hidden base
+
+Recorded from `results/px3-fs-selector-base-restore-20261010-01/`. GCC 13.3.0/GNU ld 2.42 build against frozen `b809cfaaf37b` headers/source. QEMU 8.2.2 runs four-vCPU KVM on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC, AMD EPYC 7R12. A CPU-1-bound native worker and pinned hard timer compare selector/base sequences for zero, narrow/wide values and a private mapped kernel address. There is no memory access through FS; GS remains untouched. No LLVM/BPF/verifier/JIT replacement executes.
+
+IRQ-disabled assembly saves actual selector/base, installs the selected full base with selector zero, then loads the same null selector, loads kernel-data then null selectors, restores the test base after those loads, or reverses that order. Direct selector/full-base reads bracket each stage; RDMSR independently checks actual original/restored bases. Cleanup restores the actual selector before its base, and workers/timers join before removal.
+
+The [calls, complete state and verdicts](px3-fs-selector-base-restore-20261010-01.cases.csv) show selector loads clearing the test base even when visible selectors before/after agree. Restoring full base after selector loads preserves it; reversed order loses nonzero bases. All cleanup, flags, selector and context checks pass. This guest reports no null-segment bug; its observed clearing is not generalized to other processors. The watchdog notice remains retained.
+
+Current assessment: the [producer report](../../../experiments/proto/fs-selector-base-restore/README.md) and [hidden-base lesson](../../lessons/fs-selector-equality-does-not-preserve-hidden-base.md) distinguish full segment state from visible selector equality. Source ordering matters, and scalar base reads grant no pointer authority. This does not execute a scheduler switch, user entry or NMI protocol. Timings include save/install/dispatch/reads/cleanup/clocks and untraced wait outliers, with no isolated instruction cost, native/BPF overhead, compiled replacement or WK gain.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[12].path,docs/history/data/px3-fs-selector-fault-recovery-20261010-01.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[12].text,"# px3-fs-selector-fault-recovery-20261010-01
+
+Recorded 2026-10-10 from `results/px3-fs-selector-fault-recovery-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+The existing committed document records experiment context and inputs:
+
+From [experiments/proto/fs-selector-fault-recovery/README.md](../../../experiments/proto/fs-selector-fault-recovery/README.md):
+
+> Raw: `results/px3-fs-selector-fault-recovery-20261010-01/` (16 compressed files,
+> retained). This README is its analysis; measurements.csv
+> contains all 517 key rows, 103,208 bytes. The existing image is read in place:
+> `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage`, Linux
+> `7.1.8-00269-gb809cfaaf37b-dirty`, #63 SMP PREEMPT_DYNAMIC,
+> 2026-10-03 23:25:12 UTC. Frozen headers/source are `b809cfaaf37b`; module/image
+> compiler GCC 13.3.0, image linker GNU ld 2.42; QEMU 8.2.2 with
+> `-enable-kvm -cpu host -smp 4`, AMD EPYC 7R12. No canonical IR, BTF or image
+> was copied. No whole-image batch ran.
+
+Recorded command/input/tool observations:
+
+- `px3-fs-selector-fault-recovery-20261010-01/linux-console.log.gz`: Booting from ROM...
+[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+- `px3-fs-selector-fault-recovery-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+
+Observed results (source statements, including failed attempts):
+
+- `px3-fs-selector-fault-recovery-20261010-01/audit-summary.json.gz`: totals.failures=0
+- `px3-fs-selector-fault-recovery-20261010-01/probe-disassembly.log.gz`: 2cb: R_X86_64_PLT32	__stack_chk_fail-0x4
+- `px3-fs-selector-fault-recovery-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
+- `px3-fs-selector-fault-recovery-20261010-01/audit-summary.json.gz`: totals.cases=512
+- `px3-fs-selector-fault-recovery-20261010-01/audit-summary.json.gz`: totals.interrupts=256
+- `px3-fs-selector-fault-recovery-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.670388] PX3_FSFAULT_TAIL context=1 mode=1 base_slot=3 sel_slot=3 trial=7 fault=1 armed=2 returned=2 changed=1 value_errors=0 flag_errors=0 elapsed_ns=2140 wait_ns=525920 context_errors=0 timeout=0
+- `px3-fs-selector-fault-recovery-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.670390] PX3_FSFAULT_RESULT cases=512 interrupts=256 changed_cases=288 fault_cases=256 failures=0
+- `px3-fs-selector-fault-recovery-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.670790] busybox (76) used greatest stack depth: 13800 bytes left
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 18 regular files and read 12 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 11.
+
+Table format revision: 2.
+
+CSV extracts: [px3-fs-selector-fault-recovery-20261010-01.001.csv](px3-fs-selector-fault-recovery-20261010-01.001.csv), [px3-fs-selector-fault-recovery-20261010-01.002.csv](px3-fs-selector-fault-recovery-20261010-01.002.csv), [px3-fs-selector-fault-recovery-20261010-01.003.csv](px3-fs-selector-fault-recovery-20261010-01.003.csv).
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[13].path,docs/history/data/sc-binding-dependencies-20261010.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[13].text,"# Binding-entry dependency host controls in progress
+
+Recorded from `results/sc-binding-dependencies-20261010/`. The SC lane compares C++ dependency inventories before/after following static-call binding-entry contracts, alongside initializer-cycle, alias, function-value, declaration and retention/debug controls. The [selected graph observations](sc-binding-dependencies-20261010.selected-graphs.csv) retain named APIC, scheduling, allocation and clock roots, their reported bound imports and captured dependency sets. The same binding symbol remaining unresolved is distinct from adding candidate-function dependencies; this extract grants no closed target set or pointer authority.
+
+The [host control snapshot](sc-binding-dependencies-20261010.host-controls.csv) retains current successful controls separately from the initial `KeyError: 'WK_UNITS'` captured in the [original extract](sc-binding-dependencies-20261010.001.csv). That earlier host selection failure is not a source-function rejection or guest result. The producer subsequently archived completed inventories and controls. The [completed analysis](sc-binding-dependencies-20261010.tar.gz.md) and [named inventory comparison](sc-binding-dependencies-20261010.tar.gz.inventory-comparison.csv) resolve the table/terminal-assessment hold. The [dependency lesson](../../lessons/used-initializer-code-dependencies.md) distinguishes symbol recovery from complete compiled/admitted dependencies.
+
+Current assessment: the preparation snapshot is superseded by the linked completed host archive, with its initial host selection failure preserved separately. Selected dependencies are not stock load verdicts, executed targets, runtime publication or full discovery. There is no KVM differential, whole-image run, closure-admission increase, BusyBox boot or WK gain in this retained snapshot.
+
+Storage, date and raw status are in the [index](INDEX.md). The producer archived this preparation directory outside DA; its current availability is recorded in the index. The completed archive remains protected while younger than a day. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[14].path,docs/history/data/sc-registration-pairs-20261010.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[14].text,"# sc-registration-pairs-20261010
+
+Recorded 2026-10-10 from `results/sc-registration-pairs-20261010`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc registration pairs 20261010. The commands, tables and diagnostics below define the recoverable scope.
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 7 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 11.
+
+Table format revision: 2.
+
+CSV extracts: [sc-registration-pairs-20261010.001.csv](sc-registration-pairs-20261010.001.csv).
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[15].path,docs/history/data/v-numeric-address-inputs-20261009.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[15].text,"# Numeric-only incoming pointer address words: historical evidence
+
+Raw: `results/v-numeric-address-inputs-20261009.tar.gz`. Original key data: [v-numeric-address-inputs-20261009.tar.gz.001.csv](v-numeric-address-inputs-20261009.tar.gz.001.csv), [v-numeric-address-inputs-20261009.tar.gz.002.csv](v-numeric-address-inputs-20261009.tar.gz.002.csv), [v-numeric-address-inputs-20261009.tar.gz.003.csv](v-numeric-address-inputs-20261009.tar.gz.003.csv), [v-numeric-address-inputs-20261009.tar.gz.004.csv](v-numeric-address-inputs-20261009.tar.gz.004.csv), [v-numeric-address-inputs-20261009.tar.gz.005.csv](v-numeric-address-inputs-20261009.tar.gz.005.csv).
+[Source/schema extract](v-numeric-address-inputs-20261009.tar.gz.schema.csv) preserves both copies of all four original tables,
+actual saved writers/consumers, small saved JSON and the previous analysis's
+technical observations. This review ran no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Numeric-only incoming pointer address words | Unmeasured Linux gain; saved __lookup_mnt emits BPF | Saved hash/member control: 4,096 native/eBPF pairs, zero differences across six words; baseline nullable arithmetic rejected. |
+
+## Current result and open problems
+
+Compiler base `6db9c4d8` plus this rule retains WK `151459` stages and the existing `480d7d97` call-contract repair. Hashes, comparisons and container offsets use address words without granting a pointee. The saved profile changes are compiler descriptions, not admissions; core `__lookup_mnt` admission and execution remain unmeasured.
+
+Separate four-vCPU guests use execution image #108 (`7ed99443…`), not canonical WK. Hash and container observers are independently accepted, with 307 processed instructions under the unchanged limit. Baseline rejects nullable container arithmetic. Reads, writes, escapes, stored pointers and reconstructed index bases remain excluded; extracted declarations retain their logical ABI and changed bodies are rechecked. The initial void-control comparison remains a separate saved attempt and is not summed with the final comparison. Host tests establish no KVM or concurrency result.
+
+Source/compiler identities, commands and failed attempts remain in CSV.
+Host replay, source inventories and artifact/ELF classifications are build
+diagnostics, with no boot/BusyBox or concurrency proof. Original large lists
+retain their selected counts/distributions; repeated log lines retain
+occurrence/first-last information rather than full repetition order.
+
+## Table meaning
+
+The ownership declarations and decimal expected IDs match historical
+`e3a8a9736` and `1f8543dc9`: owned pointer/count declarations and `zero owner
+field` are distinct directives; IDs belong to the historical fixture image.
+The other two tables already have explicit distinct named headers. Their
+saved C++ writer and image-ID consumer confirm recipe/opcode/encoding,
+operation, descriptor, service and ABI fields. Recipe proof/hash labels
+record historical catalog data; they establish no new proof, admission or
+current-image identity. Exact fixture-table comparison also matches
+`1f8543dc9`. The removed migration route is not restored.
+
+## Retention
+
+All four unnamed table-schema holds are resolved; the two explicit-header tables also retain source evidence. Raw remains until this analysis
+and every companion CSV are pushed. Earlier positional observations remain
+alongside the named recovery.
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[16].path,docs/history/data/v-pruned-integer-result-20261010.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[16].text,"# v-pruned-integer-result-20261010
+
+Recorded 2026-10-10 from `results/v-pruned-integer-result-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is v pruned integer result 20261010. The commands, tables and diagnostics below define the recoverable scope.
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+Observed results (source statements, including failed attempts):
+
+- `v-pruned-integer-result-20261010/lower.log`: pruned_integer_result_abi arg_join_imprecise
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 18 regular files and read 15 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 11.
+
+Table format revision: 2.
+
+CSV extracts: [v-pruned-integer-result-20261010.001.csv](v-pruned-integer-result-20261010.001.csv).
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[17].path,docs/history/data/v-read-view-contracts-20261009.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[17].text,"# Carry returned read views through scalar-return callers: historical evidence
+
+Raw: `results/v-read-view-contracts-20261009.tar.gz`. Original key data: [v-read-view-contracts-20261009.tar.gz.001.csv](v-read-view-contracts-20261009.tar.gz.001.csv), [v-read-view-contracts-20261009.tar.gz.002.csv](v-read-view-contracts-20261009.tar.gz.002.csv), [v-read-view-contracts-20261009.tar.gz.003.csv](v-read-view-contracts-20261009.tar.gz.003.csv).
+[Source/schema extract](v-read-view-contracts-20261009.tar.gz.schema.csv) preserves all four original tables,
+actual saved writers/consumers, small saved JSON and the previous analysis's
+technical observations. This review ran no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Carry returned read views through scalar-return callers | Unmeasured for original Linux functions; saved WK attribution pending | Saved v_read_view_consumer: 4,096 paired native/eBPF KVM cases, zero differences across six words; eleven globals independently accepted, 201 processed instructions. Baseline rejects scalar access |
+
+## Current result and open problems
+
+Compiler base `480d7d97` plus the returned-read-view caller rule; other stages frozen from WK `151459`. Saved profile changes describe function/argument interfaces, not admissions. Both repaired and baseline `kstrtoull`, `_kstrtoull`, `_parse_integer_fixup_radix` and `strstr` compile: no isolated compilation gain. Core execution and original-function admission remain unmeasured. Pointer and decoded integer call results retain read-only views; downstream reads are checked. Writes, escapes, atomics and unknown calls remain excluded. The archived comparison uses separate native/eBPF KVM guests with four vCPUs on execution image #108 (`7ed99443…`), distinct from canonical WK. Baseline rejects `R6 invalid mem access scalar`. The source/schema CSV preserves complete small summary/profile/core JSON, guest outcomes and previous technical observations; its independent saved-payload comparison agrees with the reported pair. Original compiler identities, commands and failed attempts remain in the linked key extracts. The [V history](../2026-10-10-v-verifier-rounds.md) retains the historical pending scope.
+
+Source/compiler identities, commands and failed attempts remain in CSV.
+Host replay, source inventories and artifact/ELF classifications are build
+diagnostics, with no boot/BusyBox or concurrency proof. Original large lists
+retain their selected counts/distributions; repeated log lines retain
+occurrence/first-last information rather than full repetition order.
+
+## Table meaning
+
+The ownership declarations and decimal expected IDs match historical
+`e3a8a9736` and `1f8543dc9`: owned pointer/count declarations and `zero owner
+field` are distinct directives; IDs belong to the historical fixture image.
+The other two tables already have explicit distinct named headers. Their
+saved C++ writer and image-ID consumer confirm recipe/opcode/encoding,
+operation, descriptor, service and ABI fields. Recipe proof/hash labels
+record historical catalog data; they establish no new proof, admission or
+current-image identity. Exact fixture-table comparison also matches
+`1f8543dc9`. The removed migration route is not restored.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `7786c88b`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[18].path,docs/history/data/v-seq-cursor-regression-20261009.tar.gz.md
+lessons-frames-and-segment-state-review-20261010/changed-data-analyses.json.gz,0,json,data[18].text,"# Sequence cursor caller: historical regression repair
+
+Raw: `results/v-seq-cursor-regression-20261009.tar.gz`.
+[Key CSV](v-seq-cursor-regression-20261009.tar.gz.001.csv) retains the exact saved recipe, commands, identities, complete stage logs, summary and previous technical observations. M2 launched no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Preserve required memory null exclusion through constant offsets and pointer joins; retain bounds | Historical WK `181325` restores `seq_put_decimal_ull`; no isolated rule delta or new admission here | Shared cursor control: 4,096 native/eBPF KVM pairs, zero differences; not another experiment |
+
+## Current result and open problems
+
+The archived recipe links `seq_put_decimal_ull` with WK `151459`'s real dependencies and frozen stage order. Baseline rejects the types stage: `put_dec` calls `put_dec_full8` through `buffer + 8`, and the checker cannot prove a non-null object. The repaired pipeline reaches ordinary BPF codegen. Compilation is not stock admission.
+
+The summary labels the existing repair `480d7d97`; its actual recipe takes the repaired subprograms plugin from the cursor-member archive and links other WK binaries. Both recipe and recorded compiler identity are preserved rather than assuming the label describes every binary.
+
+The archived summary's pending admission is superseded by the [V history](../2026-10-10-v-verifier-rounds.md): completed WK `181325` restores this caller body, but a separate callee, `seq_put_decimal_ull_width`, still rejects nullable memory. No closure gain or core execution follows.
+
+Shared [cursor analysis/source CSV](v-cursor-member-regression-20261009.tar.gz.md) preserves the actual completed paired guest control and its rejected variants, compiler context and out-of-object negative. Its raw has been retired after publication. This sequence archive has no new execution; the shared pair is counted once. Boot/BusyBox, general concurrency and semantic equivalence remain unproved.
+
+## Reader correction
+
+`logs/types.gz` and other compressed stage logs have no inner `.log` suffix. The old reader skipped them and the summary retained only the final stack-dump tail; neither implied a missing invocation. Reader version 10 recognizes this saved log layout. The corrected single-archive inspection recovers the original command/exit records and root diagnostic. Every stage log is preserved in the CSV with original coordinates. Earlier selected repetition counts do not preserve full repetition order.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `a2ff65dc`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,later_index_only_bodies.length,3
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,later_index_only_bodies[0].path,docs/lessons/px1-moved-pipe-page-append.md
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,later_index_only_bodies[0].text,"# A pipe merge flag permits append without exclusive page ownership
+
+The [48-case native KVM prototype](../../experiments/proto/splice-moved-page-append/README.md)
+moved or copied an anonymous pipe buffer to another pipe, optionally with an
+earlier `tee` alias. Original descriptors closed before a real destination
+write. All 16 small whole-buffer moves appended into the original page; eight
+did so with a live alias and two page references. All 24 destination tee
+copies and eight full-page moves allocated a different tail page.
+
+Whole moves retained `CAN_MERGE` (16); tee destinations had flag 0. After
+original close, both methods had the same one-reference or two-reference
+original page. The native writer checks merge permission and available
+space, without a uniqueness test at that append point. Shared ownership
+alone therefore did not prevent these source-permitted appends.
+
+The alias's stored length stayed fixed in every case, including shared
+merges. A one-byte seed followed by a one-byte append returned `#A` at the
+moved destination and `#` at its alias, despite sharing the same physical
+page. All byte histories matched: 98,688 returned bytes and 96 EOFs. Shared
+merging append syscalls took 560–850 ns in these eight guest observations.
+
+Inference for migration: retain shared backing together with each buffer's
+own range and flags. A reference count is not a substitute for its append
+permission, and a common page pointer does not make two buffer lengths one
+field. This extends the
+[whole-buffer transfer observation](px1-splice-operations-transfer.md);
+it does not modify the architecture in [the design](../design.md).
+
+[Analysis and adjacent CSV](../../experiments/proto/splice-moved-page-append/analysis.md)
+cover `results/px1-splice-moved-page-append-20261010a/` (missing declaration
+header, no guest) and `results/px1-splice-moved-page-append-20261010b/`
+(48 passing KVM cases). Compressed raw remains retained. The observer takes
+no page reference and changes no methods or buffer metadata. This measures
+sequential native Linux, not concurrent migration, eBPF admission or code
+retirement.
+"
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,later_index_only_bodies[1].path,docs/lessons/px2-window-reversal-does-not-select-argument-order.md
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,later_index_only_bodies[1].text,"# Reversing timing windows did not select an argument order
+
+Holding loaded code fixed while reversing measurement order answers a narrower
+question than reproducing a placement result across guests.
+
+The [window-order prototype](../../experiments/proto/bpf-private-continuation-window-order/README.md)
+keeps six admitted pointer-first/last steps loaded in one stock Linux 7.1.8 #10
+KVM guest. Step sizes are 1/4/16, with identical private-state work within each
+pair. Each trial measures both rotating forward and exactly reversed sequences
+of twelve native/BPF forms. Schedule precedence alternates across 31 trials.
+Actual JIT code/addresses and native code remain fixed between schedules.
+
+For the cheap hot-0 forward walk, last-minus-first BPF medians are
++9.4/+766.3/−368.0 in forward windows and −104.1/+729.1/−348.0 in reversed
+windows. The size-4 and size-16 signs survive reversal, with both middle halves
+wholly positive and negative respectively. Yet those signs oppose the
+[preceding guest](px2-argument-order-cycles-vary-with-work.md), despite twelve
+matching admission/code/check tables. Some JIT addresses, the harness and
+measurement history changed between guests; the cause is not isolated.
+
+Four-window contrasts measure reversal's change in the last-minus-first
+difference within trial, so each schedule's same-kind control cancels. All
+24 BPF and 23/24 native contrast changes have middle halves containing zero.
+The native heavy hot-7 random size-16 exception is +493.4 [+287.8, +2,378.6]
+cycles per invocation. All 48 BPF per-form order-cost middle halves also
+contain zero. Across schedules, median signs flip in 2/24 BPF and 4/24 native
+argument comparisons. Quartiles are not confidence intervals or a proof that
+order is irrelevant; these distributions do not select a universal layout.
+
+Timing includes user/kernel hardware perf cycles, with enabled/running equal
+for all windows. TSC ticks remain separate; the clocksource read is empty and
+its identity unobserved. Controls are native empty calls and getpid with an
+attached empty BPF program, with four warmups and 64 timed repetitions. Residual
+entry/filter, map, private-state and timer costs remain; host scheduling,
+predecessor windows and warming do not establish one CPU mechanism.
+
+All seven loads admit at unchanged stock budgets. All 24,576 native and 24,576
+BPF final single-invocation checks match, as do 5,952 timed final snapshots
+after 380,928 invocations. Intermediate timed repetitions are not individually
+observed. Every window and outlier remains in 21 adjacent CSVs (623,178 bytes)
+and compressed raw at `results/proto-bpf-private-continuation-window-order-20261010/`.
+
+Measure within-run order contrasts and retain cross-run non-reproduction when
+assessing an interface layout. Neither small-code timings nor final snapshots
+establish Linux volatile history, faults, concurrency, lock/IRQ/RCU safety,
+independent pointer authority, a compiler rule or WK gain. [Design Performance
+and Verification](../design.md) retain those obligations. Repeated loads of
+the same object would separately test sensitivity to code placement.
+
+Related: [performance attribution](performance-attribution.md),
+[argument-swap verifier work](px2-argument-swap-keeps-private-step-work.md).
+"
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,later_index_only_bodies[2].path,docs/lessons/tsc-aux-label-needs-cpu-initialization-contract.md
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,later_index_only_bodies[2].text,"# RDPID and RDTSCP labels need the OS CPU initialization contract
+
+The [native TSC_AUX prototype](../../experiments/proto/tsc-aux-cpu-labels/README.md)
+executed 256 calls on four KVM vCPUs, including 128 hard-timer calls. Its
+analysis cites `results/px3-tsc-aux-cpu-labels-20261010-01/`; the adjacent
+[260-row CSV](../../experiments/proto/tsc-aux-cpu-labels/measurements.csv)
+retains full results, original/restored values, contexts and timings.
+
+The original TSC_AUX labels were 0–3, matching the respective Linux CPU
+numbers. Temporarily installing zero, one, `0x12345678` or `0xffffffff`
+changed both RDPID and RDTSCP's AUX result to that label on every CPU.
+The CPU itself stayed unchanged. Of 256 results, 224 differed from the
+actual CPU and 128 were outside the four-CPU range. All unsigned results
+had zero upper register halves; every original MSR value was restored
+inside the assembly window before C resumed. Full flags and context
+checks passed. This was native AMD/KVM execution, with no BPF admission
+or NMI, migration, hotplug or timestamp-ordering test.
+
+[Intel's system manual, section 19.17.2](https://cdrdv2-public.intel.com/858456/253669-088-sdm-vol-3b.pdf#page=189)
+assigns the AUX field to privileged software initialization. Frozen Linux
+`b809cfaaf37b:arch/x86/kernel/cpu/common.c:setup_getcpu()`, retained in the
+raw archive, writes `(node << 12) | cpu`. Its `asm/segment.h` readers decode
+that encoding. The matching node-zero labels in a booted guest are therefore
+an OS convention established before these reads, not an inherent array
+bound of the hardware instruction.
+
+For compilation, preserve this result as a scalar and preserve the source
+MSR initialization and decoding. Using it as a CPU index depends on that
+initialization on each CPU and the source's range handling; converting it
+to a this-CPU pointer also needs the existing memory and context rules in
+[design.md](../design.md). A lowerer cannot infer a bounded CPU index merely
+from the RDPID/RDTSCP opcode. This observation adds no verifier rule and does
+not establish that stock BPF admits any proposed CPU-base operation.
+"
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,later_missing.length,3
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,later_missing[0],docs/lessons/px1-moved-pipe-page-append.md
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,later_missing[1],docs/lessons/px2-window-reversal-does-not-select-argument-order.md
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,later_missing[2],docs/lessons/tsc-aux-label-needs-cpu-initialization-contract.md
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,missing.length,6
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,missing[0],docs/lessons/fs-selector-fault-recovery-changes-hidden-base.md
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,missing[1],docs/lessons/inline-msr-reads-add-exception-records.md
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,missing[2],docs/lessons/px1-moved-pipe-page-append.md
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,missing[3],docs/lessons/px2-argument-order-cycles-vary-with-work.md
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,missing[4],docs/lessons/px2-window-reversal-does-not-select-argument-order.md
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,missing[5],docs/lessons/tsc-aux-label-needs-cpu-initialization-contract.md
+lessons-frames-and-segment-state-review-20261010/publication-and-index-supplement.json.gz,0,json,publication_source,a8700d0284141e6ca1899066ada6c7c02e941a74
+lessons-frames-and-segment-state-review-20261010:artifact-counts,0,json,regular_files,5
+lessons-frames-and-segment-state-review-20261010:artifact-counts,0,json,member_bytes,318944
+lessons-frames-and-segment-state-review-20261010:artifact-counts,0,json,extensions..gz,5
