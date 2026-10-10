@@ -6,7 +6,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Compilation and lifting
 
-- [Checked multiplication acquired a wide libcall after IR lowering](lessons/backend-overflow-libcalls.md) — Backend expansion of a narrow overflow intrinsic needed faithful two-result lowering before code generation.
+- [Checked multiplication acquired a wide libcall after IR lowering](lessons/backend-overflow-libcalls.md) — Backend expansion of a narrow overflow intrinsic needed faithful two-result lowering before code generation. LLVM BPF expanded scalar overflow intrinsics after the pass for explicit wide operations had run.
 - [Selected constant-table pointers escaped the read lowering](lessons/selected-constant-table-addresses.md) — A pointer-select table form still lost stock-verifier bounds after the arithmetic control was isolated.
 - [Operator precedence made a register guard reject every normal opcode](lessons/generated-guard-precedence.md) — A generated predicate can look like a list of valid opcode cases while its final condition applies to only the last case.
 - [Component boundaries were mistaken for loaded BPF subprogram boundaries](lessons/loaded-subprogram-partition.md) — The stock verifier sees subprograms formed by actual pseudo-call targets after relocation, not the project’s component layout.
@@ -31,7 +31,6 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [LLVM callx was not stock-verifier input](lessons/indirect-callx.md) — Function-pointer calls require a closed, typed dispatch before BPF code generation.
 - [Native call ABIs exceeded BPF registers and return forms](lessons/bpf-call-abi.md) — Wide arguments and aggregate returns needed generic compiler lowering.
 - [NULL contracts across argument packing](lessons/nullable-contract-argument-packing.md) — Map source parameters through aggregate and hidden-result lowering.
-- [Checked multiplication acquired a wide libcall after IR lowering](lessons/backend-overflow-libcalls.md) — LLVM BPF expanded scalar overflow intrinsics after the pass for explicit wide operations had run.
 - [Bound public aggregate calls still needed ABI lowering](lessons/public-aggregate-call-binding.md) — Public visibility had excluded fixed definitions from faithful result inlining while their standalone export ABI remained unsupported.
 - [Unlifted x86 constraints reached LLVM BPF](lessons/assembly-backend-residue.md) — Register and condition-code errors were lifting failures, not verifier rejections.
 - [Separate architecture source layouts](lessons/arch-port-source-layout.md) — Avoid changing the configured Linux type/effect environment to bypass assembly.
