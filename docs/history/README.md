@@ -26,6 +26,7 @@ Current results stay under `experiments/`. Complete technical content and round 
 | Work request prototype | [Record](2026-10-10-proto-work-request-coalescing-rounds.md) |
 | Wait-entry rebinding prototype | [Record](2026-10-10-proto-wait-entry-rebind-rounds.md) |
 | Exclusive-wait ordering prototype | [Record](2026-10-10-proto-exclusive-wait-order-rounds.md) |
+| Timer deadline migration prototype | [Record](2026-10-10-proto-timer-deadline-migration-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
