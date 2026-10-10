@@ -1,6 +1,6 @@
-# Callback removal follows producers, and detached containers retain addresses
+# Stop callback producers before draining their consumers
 
-The recorded failure or scope limit shows why callback removal follows producers, and detached containers retain addresses.
+Cancelling a work item while its timer could still queue it allowed a callback to arrive after the consumer was drained. Safe retirement needed producer shutdown before consumer cancellation, followed by release of retained callback addresses.
 
 ## What happened
 
@@ -26,7 +26,7 @@ Cancelling only the consumer is cheap but leaves late effects. Stopping producer
 
 ## Decision and rule location
 
-The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and prototype scope) and [design.md](../design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
+[Design Safety](../design.md) owns the requirement to retire callback holders and account for their source effects; [AGENTS.md](../../AGENTS.md) owns honest execution evidence. Producer-first shutdown repairs this bounded diagnostic; automatic compiled discovery of all producers remains a separate obligation.
 
 Prototype work is listed in [implementation.md](../implementation.md); native/host controls do not establish compiled component execution.
 
