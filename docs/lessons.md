@@ -2,7 +2,7 @@
 
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
-Add a new finding with its implementation commit; update the existing lesson when the same trap recurs. Rules remain in AGENTS.md, design.md or implementation.md; detailed idiom arguments remain in docs/idioms/. The [first history review](history/2026-10-10-lessons-review.md), [its continuation](history/2026-10-10-lessons-review-continuation.md), [ordered end-state review](history/2026-10-10-lessons-end-state-review.md) and [current continuation](history/2026-10-10-lessons-current-continuation.md) record prior scope and coverage. History ownership is [H1 through September](history/before-2026-10-problems.md), [H2 October 1–6](history/2026-10-01-to-06-problems.md), and [LS October 6–10](history/2026-10-06-to-now-problems.md), extended through source `e9c50b04` by [the current-era follow-up](history/2026-10-10-lessons-current-era-followup.md). Current compiler/runtime findings were completed first; earlier unrelated workloads retain short individual records. Later lanes’ additions remain in this shared index. Edit single lines by hand; do not regenerate the index.
+Add a new finding with its implementation commit; update the existing lesson when the same trap recurs. Rules remain in AGENTS.md, design.md or implementation.md; detailed idiom arguments remain in docs/idioms/. The [first history review](history/2026-10-10-lessons-review.md), [its continuation](history/2026-10-10-lessons-review-continuation.md), [ordered end-state review](history/2026-10-10-lessons-end-state-review.md) and [current continuation](history/2026-10-10-lessons-current-continuation.md) record prior scope and coverage. History ownership is [H1 through September](history/before-2026-10-problems.md), [H2 October 1–6](history/2026-10-01-to-06-problems.md), and [LS October 6–10](history/2026-10-06-to-now-problems.md), extended through `e9c50b04` by [the current-era follow-up](history/2026-10-10-lessons-current-era-followup.md) and through source `051ba581` by [the entry, proof and restart review](history/2026-10-10-lessons-entry-and-proof-followup.md). Current compiler/runtime findings were completed first; earlier unrelated workloads retain short individual records. Later lanes’ additions remain in this shared index. Edit single lines by hand; do not regenerate the index.
 
 ## Compilation and lifting
 
@@ -110,6 +110,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
+- [Parsed BTF does not make a kernel call available](lessons/bootstrap-btf-call-registration.md) — Resolved RCU call IDs still rejected before stock registration, which remained separate from scope ownership checks.
+- [Branch-selected loop bounds added work at one shared static call](lessons/px2-shared-call-loop-bounds.md) — One emitted call site and equal body sizes still had different proof work when caller ranges varied by branch.
+- [LLVM merged branch-local calls before the verifier could distinguish them](lessons/px2-branch-call-merging.md) — Optimized fixtures contained one call site, so the intended comparison of source call placements was not established.
 - [Clang combined byte writes into a wider context store](lessons/coalesced-context-stores.md) — Source assignments written one byte at a time do not require the compiler to emit byte stores.
 - [The generic cgroup runner treated policy PASS as denial](lessons/cgroup-runner-return-contract.md) — Reusing a subsystem runner also reuses its return-value convention.
 - [Private BPF stacks depended on the real entry's recursion guard](lessons/private-stack-entry-guard.md) — Per-program per-CPU storage needed the measured entry's guard to avoid nested aliasing.
@@ -164,6 +167,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Components and switching
 
+- [Reversing a futex requeue count did not restore waiter identities](lessons/px1-futex-requeue-not-inverse.md) — A reverse queue operation could move an unrelated resident while restoring the original queue counts.
 - [A recursion guard protected storage by skipping nested work](lessons/recursion-guard-skipped-work.md) — Zero value errors coexisted with 2,159 skipped nested timer calls, leaving required OS work unestablished.
 - [Selected children worked while their directory root failed](lessons/selected-directory-final-operation-gap.md) — Implementing intermediate path selection leaves final-component operations as a separate VFS obligation.
 - [Automatic futex restart re-read an unmapped or reused word](lessons/px1-futex-restart-mapping-state.md) — A retained queued key did not preserve restart behavior after its original mapping changed.
@@ -250,21 +254,16 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 
 
-- [Exported loop labels changed the native branch encodings](lessons/px2-exported-loop-branch-encoding.md) — Relocatable reporting labels retained wide native branches until local targets separated encoding from address reporting.
-
 - [Moving a futex queue did not move the sleeping call's pointer](lessons/px1-futex-key-saved-pointer.md) — Requeue fixed the waking key while resumed code still read its original predicate address.
 
-- [More recovery calls did not remove native timing history monotonically](lessons/px2-history-recovery-nonmonotonic.md) — Longer warmup changed short-batch paired signs rather than establishing history independence.
-
-
-- [Native history effects depended on the complete batch call structure](lessons/px2-direct-history-batch-context.md) — Making the measured call direct left surrounding control flow and addresses as timing variables.
-
-- [A futex registration carries its own wake mask](lessons/px1-futex-wake-bitset-state.md).
-
-- [LLVM merged branch-local calls before the verifier could distinguish them](lessons/px2-branch-call-merging.md).
+- [A futex registration carries its own wake mask](lessons/px1-futex-wake-bitset-state.md) — Recreating waits with a default mask changed selective wakes even while words and absolute deadlines were retained.
 
 ## Measurement
 
+- [An old failure row predicted a gain the current baseline already had](lessons/current-baseline-before-candidate.md) — A table-view candidate targeted a function already admitted by the existing scalar-extension repair.
+- [Exported loop labels changed the native branch encodings](lessons/px2-exported-loop-branch-encoding.md) — Relocatable reporting labels retained wide native branches until local targets separated encoding from address reporting.
+- [More recovery calls did not remove native timing history monotonically](lessons/px2-history-recovery-nonmonotonic.md) — Longer warmup changed short-batch paired signs rather than establishing history independence.
+- [Native history effects depended on the complete batch call structure](lessons/px2-direct-history-batch-context.md) — Making the measured call direct left surrounding control flow and addresses as timing variables.
 - [A corrupted entry-kind spill hid which invocation failed](lessons/entry-kind-spill-accounting.md) — Nested private-frame aliasing moved outer calls into the timer bucket and made a zero task-error counter misleading.
 - [One emitted static callee still incurred proof work at each call site](lessons/px2-repeated-loop-proof-work.md) — Equal static and global code sizes concealed sharply different repeated loop-analysis work.
 - [A passing matrix could omit planned cases](lessons/passing-matrix-with-missing-cases.md) — A runner can report that all emitted cases passed while never emitting important cases from the intended workload.
@@ -272,7 +271,6 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A benchmark oracle contained an unnamed test placeholder](lessons/placeholder-test-name-oracle.md) — An expected-test list containing a placeholder cannot reliably name the behavior it intends to check.
 - [The evaluator passed a subset while the full test command failed](lessons/expected-test-subset-versus-whole-run.md) — Passing the declared fail-to-pass and pass-to-pass sets can coexist with failures elsewhere in the same test command.
 - [Reported task accuracy omitted an unfinished attempt](lessons/requested-versus-reported-task-denominator.md) — A harness summary can cover fewer tasks than the command requested.
-- [An old failure row predicted a gain the current baseline already had](lessons/current-baseline-before-candidate.md) — A table-view candidate targeted a function already admitted by the existing scalar-extension repair.
 - [The upstream reference solution failed its own workload tests](lessons/reference-solution-versus-tested-outcome.md) — A supplied reference solution is an input to a correctness experiment, not evidence that the experiment passed.
 - [A live network dependency changed or prevented the oracle](lessons/live-network-workload-oracle.md) — A workload whose setup or correctness assertion depends on live external services can fail independently of the candidate implementation, making the result unstable across hosts and dates.
 - [A published evaluation script contained a test-patch placeholder](lessons/trajectory-placeholder-test-patch.md) — Generated evaluation text can look complete while omitting the concrete test patch its correctness oracle needs.
@@ -375,6 +373,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [A native loader must use the eBPF instruction member](lessons/native-bpf-instruction-array.md) — Equal instruction sizes did not make classic socket-filter fields suitable for binding eBPF call relocations.
 - [The nginx source check used a nonexistent configure path](lessons/upstream-source-layout-assumption.md) — An orchestration check can reject valid upstream source when it assumes the wrong release-tree layout.
 - [Ordinary build cleanup included experiment results](lessons/build-clean-included-results.md) — A cleanup target that removes saved observations along with rebuildable outputs destroys the evidence needed to review a run.
 - [A workload build searched the parent repository](lessons/parent-git-discovery-pollutes-build-trace.md) — A source tree extracted inside another repository can discover the outer Git metadata.
