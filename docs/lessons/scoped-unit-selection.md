@@ -1,0 +1,27 @@
+# A scoped extraction started every function because stdin was ignored
+
+A compiler diagnostic needs its selected function set expressed through the tool's actual interface. Sending an ID to an unused input stream can silently expand a one-function experiment into whole-image extraction, spending shared resources without measuring the intended scope.
+
+## What happened
+
+On 2026-10-10 [5690019f](https://github.com/eunomia-bpf/ebpfos/commit/5690019f) records P passing one inventory ID on stdin to `batch_units`. The tool ignores stdin and defaults to extracting every function. P stopped at ID 5824, removed the redundant derived units and reran with `--select=19292`. No full compilation or load batch resulted. Evidence is `results/p-btc-20261010.tar.gz`, its `extract.log` and `extract-selected.log`, and the [P key-data CSV](../../experiments/p-asm-files/btc-20261010.csv). This lane did not repeat the extraction.
+
+## Root cause
+
+The intended scope lived in the shell input rather than the [tool's `Select` option](../../tools/componentizer/whole_kernel/batch_units.cpp). Its default behavior was valid whole-image preparation; the invocation had not selected the intended original function. The observed excess work was orchestration scope, not a compiler or verifier failure.
+
+## Options and trade-offs
+
+An explicit selection list preserves the original function and limits diagnostic extraction at little effort. Relying on stdin has no effect for this interface. Preparing every function intentionally is useful for WK, but repeats disk/CPU work when a lane needs one affected body; it establishes no extra admission credit. Changing the tool to reject an unspecified scope would complicate its legitimate whole-image mode and was unnecessary for the demonstrated invocation error. These choices preserve Linux semantics and stock rules and fit [Design P9 and Measurement](../design.md); they change host work, not compiled-runtime performance.
+
+## Decision and rule location
+
+`batch_units --select` owns selected extraction. [Implementation lane rules](../implementation.md) owns scoped quick checks and the single WK whole-image run. No new product gate or compilation rule was added.
+
+## Notice it early
+
+Read the actual CLI and inspect the first selected output/name before starting extraction. Keep the requested original name, selected inventory ID and actual output scope distinct. Retain an accidentally broad partial log separately from the completed selected control.
+
+## Related lessons
+
+[Per-function units](per-function-compilation.md), [prepared inventory identity](px2-prepared-inventory.md), [duplicate image batches](duplicate-image-batches.md), [shared disk pressure](disk-pressure.md).

@@ -10,6 +10,8 @@ Evidence: `results/p-local-carry-20261010.tar.gz`, the [frozen P table](https://
 
 ## Root cause
 
+On 2026-10-10 [5690019f](https://github.com/eunomia-bpf/ebpfos/commit/5690019f) extended the same requirement to unlocked BTC64 memory updates: the toggle and original CF, inverted CF or ignored result are selected together through `local_btc64`. One original `input_handle_event` body newly compiled to 439 slots; its load stopped at unresolved `input_handle_abs_event`, with no own-body admission result. The [P table and CSV](../../experiments/p-asm-files/BATCH.md) record 1,024 matching separate native/eBPF KVM pairs, signed/immediate offsets, unaligned words, guards and ignored CF, plus a stock out-of-bounds rejection. The initial wrong execution image rejected before execution and is covered by [descriptor identity](descriptor-id-drift.md). Raw: `results/p-btc-20261010.tar.gz`. This repeats the exact unlocked instruction/result obligation, rather than supplying a general synchronization or speed proof.
+
 The available operation contracts matched neither the source result nor its unlocked memory effect. The earlier eligibility check also required `hasSideEffects`, overlooking the recorded nonvolatile memory-clobber form. Both facts are visible in the corrective MC diff, not inferred from a passing value test alone.
 
 ## Options and trade-offs
