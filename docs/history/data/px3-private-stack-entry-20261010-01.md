@@ -24,18 +24,26 @@ Observed results (source statements, including failed attempts):
 - `px3-private-stack-entry-20261010-01/build.log.gz`: probe.c:49:3: error: implicit declaration of function ‘trace_px3_private_task’; did you mean ‘trace_px3_private_task_tp’? [-Werror=implicit-function-declaration]
 - `px3-private-stack-entry-20261010-01/build.log.gz`: probe.c:51:3: error: implicit declaration of function ‘trace_px3_private_timer’; did you mean ‘trace_px3_private_timer_tp’? [-Werror=implicit-function-declaration]
 - `px3-private-stack-entry-20261010-01/build.log.gz`: make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: probe.o] Error 1
-- `px3-private-stack-entry-20261010-01/build.log.gz`: make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
-- `px3-private-stack-entry-20261010-01/build.log.gz`: make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
 - `px3-private-stack-entry-20261010-01/build.log.gz`: make: *** [Makefile:248: __sub-make] Error 2
+- `px3-private-stack-entry-20261010-01:artifact-counts`: regular_files=2
+- `px3-private-stack-entry-20261010-01:artifact-counts`: member_bytes=627
 
-The extract contains 18 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 2 regular files and read 2 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 2 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [px3-private-stack-entry-20261010-01.001.csv](px3-private-stack-entry-20261010-01.001.csv).

@@ -22,3 +22,7 @@ px3-interrupt-20261010-01/build.log.gz,39,observation,text,make[3]: *** [/worksp
 px3-interrupt-20261010-01/build.log.gz,40,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
 px3-interrupt-20261010-01/build.log.gz,41,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
 px3-interrupt-20261010-01/build.log.gz,42,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+px3-interrupt-20261010-01.tar.gz:artifact-counts,0,json,regular_files,2
+px3-interrupt-20261010-01.tar.gz:artifact-counts,0,json,member_bytes,1091
+px3-interrupt-20261010-01.tar.gz:artifact-counts,0,json,extensions..json,1
+px3-interrupt-20261010-01.tar.gz:artifact-counts,0,json,extensions..gz,1

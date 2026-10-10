@@ -291,3 +291,8 @@ px3-bootstrap-loader-20261010-02/summary.json,0,json,[4].verified,2
 px3-bootstrap-loader-20261010-02/summary.json,0,json,[4].load_ns,2982258
 px3-bootstrap-loader-20261010-02/summary.json,0,json,[4].bad_error,-13
 px3-bootstrap-loader-20261010-02/summary.json,0,json,[4].reject_ns,35315
+px3-bootstrap-loader-20261010-02:artifact-counts,0,json,regular_files,8
+px3-bootstrap-loader-20261010-02:artifact-counts,0,json,member_bytes,1688190
+px3-bootstrap-loader-20261010-02:artifact-counts,0,json,extensions..json,3
+px3-bootstrap-loader-20261010-02:artifact-counts,0,json,extensions..gz,4
+px3-bootstrap-loader-20261010-02:artifact-counts,0,json,extensions..txt,1

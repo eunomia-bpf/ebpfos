@@ -405,3 +405,8 @@ px3-syscall-20261010-07/summary.json,0,json,dispatch.1.median_ns,12.239
 px3-syscall-20261010-07/summary.json,0,json,dispatch.1.min_ns,10.654
 px3-syscall-20261010-07/summary.json,0,json,dispatch.1.max_ns,13.814
 px3-syscall-20261010-07/summary.json,0,json,added_median_ns,-301.0355
+px3-syscall-20261010-07.tar.gz:artifact-counts,0,json,regular_files,7
+px3-syscall-20261010-07.tar.gz:artifact-counts,0,json,member_bytes,10121
+px3-syscall-20261010-07.tar.gz:artifact-counts,0,json,extensions..json,3
+px3-syscall-20261010-07.tar.gz:artifact-counts,0,json,extensions..gz,3
+px3-syscall-20261010-07.tar.gz:artifact-counts,0,json,extensions..txt,1

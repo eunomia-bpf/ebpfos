@@ -1161,3 +1161,7 @@ px3-stack-barrier-20261010-05/native/jit2-disassembly.log.gz,6,observation,text,
 px3-stack-barrier-20261010-05/native/jit2-disassembly.log.gz,22,observation,text,33: 74 02                        	je	0x37 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start+0x37>
 px3-stack-barrier-20261010-05/native/jit2-disassembly.log.gz,23,observation,text,35: eb f0                        	jmp	0x27 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_start+0x27>
 px3-stack-barrier-20261010-05/native/jit2-disassembly.log.gz,26,observation,text,3c: e9 67 53 c9 df               	jmp	0xffffffffdfc953a8 <_binary__workspaces_repository_results_px3_stack_barrier_20261010_05_build_4h1j91m3_jit_bin_end+0xffffffffdfc95367>
+px3-stack-barrier-20261010-05:artifact-counts,0,json,regular_files,40
+px3-stack-barrier-20261010-05:artifact-counts,0,json,member_bytes,173625
+px3-stack-barrier-20261010-05:artifact-counts,0,json,extensions..gz,36
+px3-stack-barrier-20261010-05:artifact-counts,0,json,extensions..json,4

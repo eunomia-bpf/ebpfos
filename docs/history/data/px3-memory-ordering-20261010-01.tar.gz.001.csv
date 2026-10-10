@@ -241,3 +241,8 @@ px3-memory-ordering-20261010-01/native/linux-command.json,0,json,[12],-append
 px3-memory-ordering-20261010-01/native/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
 px3-memory-ordering-20261010-01/native/linux-command.json,0,json,[14],-nographic
 px3-memory-ordering-20261010-01/native/linux-command.json,0,json,[15],-no-reboot
+px3-memory-ordering-20261010-01.tar.gz:artifact-counts,0,json,regular_files,13
+px3-memory-ordering-20261010-01.tar.gz:artifact-counts,0,json,member_bytes,22720
+px3-memory-ordering-20261010-01.tar.gz:artifact-counts,0,json,extensions..gz,7
+px3-memory-ordering-20261010-01.tar.gz:artifact-counts,0,json,extensions..txt,2
+px3-memory-ordering-20261010-01.tar.gz:artifact-counts,0,json,extensions..json,4

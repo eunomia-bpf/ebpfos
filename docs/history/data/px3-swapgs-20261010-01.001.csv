@@ -89,3 +89,7 @@ px3-swapgs-20261010-01/summary.json,0,json,minimum_tsc_ticks_per_pair,47.1625
 px3-swapgs-20261010-01/summary.json,0,json,median_tsc_ticks_per_pair,48.807
 px3-swapgs-20261010-01/summary.json,0,json,maximum_tsc_ticks_per_pair,380.6968
 px3-swapgs-20261010-01/summary.json,0,json,scope,"two mapped bases, no NMI or actual nested interrupt injection"
+px3-swapgs-20261010-01:artifact-counts,0,json,regular_files,4
+px3-swapgs-20261010-01:artifact-counts,0,json,member_bytes,6903
+px3-swapgs-20261010-01:artifact-counts,0,json,extensions..json,2
+px3-swapgs-20261010-01:artifact-counts,0,json,extensions..gz,2

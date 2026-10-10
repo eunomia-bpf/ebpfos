@@ -1049,3 +1049,7 @@ px3-interrupt-rcu-pointers-20261010-03/summary.json,0,json,records[43].calls,122
 px3-interrupt-rcu-pointers-20261010-03/summary.json,0,json,records[43].failures,0
 px3-interrupt-rcu-pointers-20261010-03/summary.json,0,json,records[43].timeout,0
 px3-interrupt-rcu-pointers-20261010-03/summary.json,0,json,scope,four non-sleepable raw-tracepoint entries; native task and real hard timer
+px3-interrupt-rcu-pointers-20261010-03:artifact-counts,0,json,regular_files,20
+px3-interrupt-rcu-pointers-20261010-03:artifact-counts,0,json,member_bytes,163057
+px3-interrupt-rcu-pointers-20261010-03:artifact-counts,0,json,extensions..gz,17
+px3-interrupt-rcu-pointers-20261010-03:artifact-counts,0,json,extensions..json,3

@@ -220,3 +220,8 @@ px3-msr-fault-status-20261010-02/summary.json,0,json,cost[7].cpu,3
 px3-msr-fault-status-20261010-02/summary.json,0,json,cost[7].invalid,1
 px3-msr-fault-status-20261010-02/summary.json,0,json,cost[7].ns_per_call,33169.76
 px3-msr-fault-status-20261010-02/summary.json,0,json,cost[7].status,-5
+px3-msr-fault-status-20261010-02:artifact-counts,0,json,regular_files,7
+px3-msr-fault-status-20261010-02:artifact-counts,0,json,member_bytes,4738
+px3-msr-fault-status-20261010-02:artifact-counts,0,json,extensions..json,3
+px3-msr-fault-status-20261010-02:artifact-counts,0,json,extensions..gz,3
+px3-msr-fault-status-20261010-02:artifact-counts,0,json,extensions..txt,1

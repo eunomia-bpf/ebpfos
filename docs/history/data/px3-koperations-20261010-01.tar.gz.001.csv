@@ -199,3 +199,8 @@ px3-koperations-20261010-01/cycles.json,0,json,this_cpu.2.minimum_tsc_ticks,5.34
 px3-koperations-20261010-01/cycles.json,0,json,this_cpu.2.median_tsc_ticks,5.3801
 px3-koperations-20261010-01/cycles.json,0,json,this_cpu.2.maximum_tsc_ticks,8.7351
 px3-koperations-20261010-01/cycles.json,0,json,this_cpu.2.samples,9
+px3-koperations-20261010-01.tar.gz:artifact-counts,0,json,regular_files,7
+px3-koperations-20261010-01.tar.gz:artifact-counts,0,json,member_bytes,13291
+px3-koperations-20261010-01.tar.gz:artifact-counts,0,json,extensions..json,3
+px3-koperations-20261010-01.tar.gz:artifact-counts,0,json,extensions..gz,3
+px3-koperations-20261010-01.tar.gz:artifact-counts,0,json,extensions..txt,1

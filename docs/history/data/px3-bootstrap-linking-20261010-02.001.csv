@@ -99,3 +99,8 @@ px3-bootstrap-linking-20261010-02/summary.json,0,json,mapped_guest_bytes,2097152
 px3-bootstrap-linking-20261010-02/summary.json,0,json,raw_exit,unexpected KVM exit=8
 px3-bootstrap-linking-20261010-02/summary.json,0,json,scope,exact JIT text with no relocation or external return-thunk linking
 px3-bootstrap-linking-20261010-02/summary.json,0,json,early_init_returned,false
+px3-bootstrap-linking-20261010-02:artifact-counts,0,json,regular_files,8
+px3-bootstrap-linking-20261010-02:artifact-counts,0,json,member_bytes,5750
+px3-bootstrap-linking-20261010-02:artifact-counts,0,json,extensions..json,3
+px3-bootstrap-linking-20261010-02:artifact-counts,0,json,extensions..gz,4
+px3-bootstrap-linking-20261010-02:artifact-counts,0,json,extensions..txt,1

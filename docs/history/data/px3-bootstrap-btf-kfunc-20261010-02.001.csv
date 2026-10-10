@@ -1311,3 +1311,7 @@ px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[27].jit_bytes,0
 px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[27].verified,0
 px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[27].preempt_delta,0
 px3-bootstrap-btf-kfunc-20261010-02/summary.json,0,json,results[27].irq_changed,0
+px3-bootstrap-btf-kfunc-20261010-02:artifact-counts,0,json,regular_files,18
+px3-bootstrap-btf-kfunc-20261010-02:artifact-counts,0,json,member_bytes,2281563
+px3-bootstrap-btf-kfunc-20261010-02:artifact-counts,0,json,extensions..gz,15
+px3-bootstrap-btf-kfunc-20261010-02:artifact-counts,0,json,extensions..json,3

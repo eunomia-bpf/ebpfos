@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T08:27:55.791996+00:00. 2486 entries.
+Inventory updated 2026-10-10T08:28:44.098637+00:00. 2486 entries.
 
 Recorded retained storage: 27,326,013,440 allocated bytes (25.449 GiB). Raw storage freed and recorded in this inventory: 48,107,634,688 allocated bytes (44.804 GiB).
 
@@ -2402,7 +2402,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | px3-private-stack-entry-20261010-02 | 135,168 | 2026-10-10 | PX3: px3-private-stack-entry-20261010-02 | [px3-private-stack-entry-20261010-02.md](../../../docs/history/data/px3-private-stack-entry-20261010-02.md) | [px3-private-stack-entry-20261010-02.001.csv](../../../docs/history/data/px3-private-stack-entry-20261010-02.001.csv) | retained directory |
 | px3-private-stack-entry-20261010-03 | 172,032 | 2026-10-10 | PX3: px3-private-stack-entry-20261010-03 | [px3-private-stack-entry-20261010-03.md](../../../docs/history/data/px3-private-stack-entry-20261010-03.md) | [px3-private-stack-entry-20261010-03.001.csv](../../../docs/history/data/px3-private-stack-entry-20261010-03.001.csv) | retained directory |
 | px3-private-stack-entry-20261010-04 | 188,416 | 2026-10-10 | PX3: px3-private-stack-entry-20261010-04 | [px3-private-stack-entry-20261010-04.md](../../../docs/history/data/px3-private-stack-entry-20261010-04.md) | [px3-private-stack-entry-20261010-04.001.csv](../../../docs/history/data/px3-private-stack-entry-20261010-04.001.csv) | retained directory |
-| px3-stack-barrier-20261010-01 | 69,632 | 2026-10-10 | PX3: px3-stack-barrier-20261010-01 | [px3-stack-barrier-20261010-01.md](../../../docs/history/data/px3-stack-barrier-20261010-01.md) | [px3-stack-barrier-20261010-01.001.csv](../../../docs/history/data/px3-stack-barrier-20261010-01.001.csv) | retained directory (further review retained) |
+| px3-stack-barrier-20261010-01 | 69,632 | 2026-10-10 | PX3: px3-stack-barrier-20261010-01 | [px3-stack-barrier-20261010-01.md](../../../docs/history/data/px3-stack-barrier-20261010-01.md) | [px3-stack-barrier-20261010-01.001.csv](../../../docs/history/data/px3-stack-barrier-20261010-01.001.csv) | retained directory |
 | px3-stack-barrier-20261010-02 | 12,288 | 2026-10-10 | PX3: px3-stack-barrier-20261010-02 | [px3-stack-barrier-20261010-02.md](../../../docs/history/data/px3-stack-barrier-20261010-02.md) | [px3-stack-barrier-20261010-02.001.csv](../../../docs/history/data/px3-stack-barrier-20261010-02.001.csv) | retained directory |
 | px3-stack-barrier-20261010-03 | 290,816 | 2026-10-10 | PX3: px3-stack-barrier-20261010-03 | [px3-stack-barrier-20261010-03.md](../../../docs/history/data/px3-stack-barrier-20261010-03.md) | [px3-stack-barrier-20261010-03.001.csv](../../../docs/history/data/px3-stack-barrier-20261010-03.001.csv) | retained directory |
 | px3-stack-barrier-20261010-04 | 155,648 | 2026-10-10 | PX3: px3-stack-barrier-20261010-04 | [px3-stack-barrier-20261010-04.md](../../../docs/history/data/px3-stack-barrier-20261010-04.md) | [px3-stack-barrier-20261010-04.001.csv](../../../docs/history/data/px3-stack-barrier-20261010-04.001.csv) | retained directory |

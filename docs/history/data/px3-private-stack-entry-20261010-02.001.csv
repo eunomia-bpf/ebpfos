@@ -163,3 +163,7 @@ px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[12],-appen
 px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
 px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[14],-nographic
 px3-private-stack-entry-20261010-02/native/linux-command.json,0,json,[15],-no-reboot
+px3-private-stack-entry-20261010-02:artifact-counts,0,json,regular_files,13
+px3-private-stack-entry-20261010-02:artifact-counts,0,json,member_bytes,88358
+px3-private-stack-entry-20261010-02:artifact-counts,0,json,extensions..json,3
+px3-private-stack-entry-20261010-02:artifact-counts,0,json,extensions..gz,10

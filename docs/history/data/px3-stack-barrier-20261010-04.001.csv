@@ -276,3 +276,7 @@ px3-stack-barrier-20261010-04/native/linux-command.json,0,json,[12],-append
 px3-stack-barrier-20261010-04/native/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init 
 px3-stack-barrier-20261010-04/native/linux-command.json,0,json,[14],-nographic
 px3-stack-barrier-20261010-04/native/linux-command.json,0,json,[15],-no-reboot
+px3-stack-barrier-20261010-04:artifact-counts,0,json,regular_files,17
+px3-stack-barrier-20261010-04:artifact-counts,0,json,member_bytes,101762
+px3-stack-barrier-20261010-04:artifact-counts,0,json,extensions..gz,15
+px3-stack-barrier-20261010-04:artifact-counts,0,json,extensions..json,2

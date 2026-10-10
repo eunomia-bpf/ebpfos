@@ -96,3 +96,8 @@ px3-percpu-migration-20261010-02/summary.json,0,json,transitions,64
 px3-percpu-migration-20261010-02/summary.json,0,json,cpus,4
 px3-percpu-migration-20261010-02/summary.json,0,json,mismatches,0
 px3-percpu-migration-20261010-02/summary.json,0,json,elapsed_ns,23328590
+px3-percpu-migration-20261010-02:artifact-counts,0,json,regular_files,7
+px3-percpu-migration-20261010-02:artifact-counts,0,json,member_bytes,3244
+px3-percpu-migration-20261010-02:artifact-counts,0,json,extensions..json,3
+px3-percpu-migration-20261010-02:artifact-counts,0,json,extensions..gz,3
+px3-percpu-migration-20261010-02:artifact-counts,0,json,extensions..txt,1

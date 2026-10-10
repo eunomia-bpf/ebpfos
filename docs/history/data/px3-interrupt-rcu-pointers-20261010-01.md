@@ -14,18 +14,26 @@ Observed results (source statements, including failed attempts):
 - `px3-interrupt-rcu-pointers-20261010-01/linux-console.log.gz`: libbpf: prog 'component': BPF program load failed: -EACCES
 - `px3-interrupt-rcu-pointers-20261010-01/linux-console.log.gz`: libbpf: prog 'component': failed to load: -EACCES
 - `px3-interrupt-rcu-pointers-20261010-01/linux-console.log.gz`: libbpf: failed to load object '/implicit.o'
-- `px3-interrupt-rcu-pointers-20261010-01/linux-console.log.gz`: PX3_RCU_ADMIT name=implicit error=-13 expected=1
-- `px3-interrupt-rcu-pointers-20261010-01/linux-summary.txt.gz`: PX3_RCU_ADMIT name=implicit error=-13 expected=1
 - `px3-interrupt-rcu-pointers-20261010-01/linux-summary.txt.gz`: PX3_EXIT=1
+- `px3-interrupt-rcu-pointers-20261010-01:artifact-counts`: regular_files=11
+- `px3-interrupt-rcu-pointers-20261010-01:artifact-counts`: member_bytes=61120
 
-The extract contains 154 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 11 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 11 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [px3-interrupt-rcu-pointers-20261010-01.001.csv](px3-interrupt-rcu-pointers-20261010-01.001.csv).

@@ -1,2 +1,4 @@
 member,line_in_preview,record,key,value
-px3-stack-barrier-20261010-01,0,scope,outcomes,no result observations extracted
+px3-stack-barrier-20261010-01:artifact-counts,0,json,regular_files,15
+px3-stack-barrier-20261010-01:artifact-counts,0,json,member_bytes,22220
+px3-stack-barrier-20261010-01:artifact-counts,0,json,extensions..gz,15

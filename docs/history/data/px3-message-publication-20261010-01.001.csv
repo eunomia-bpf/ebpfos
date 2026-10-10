@@ -32,3 +32,7 @@ px3-message-publication-20261010-01/commands.json,0,json,[1][7],-c
 px3-message-publication-20261010-01/commands.json,0,json,[1][8],experiments/proto/message-publication/component.c
 px3-message-publication-20261010-01/commands.json,0,json,[1][9],-o
 px3-message-publication-20261010-01/commands.json,0,json,[1][10],results/px3-message-publication-20261010-01/locked.o
+px3-message-publication-20261010-01:artifact-counts,0,json,regular_files,4
+px3-message-publication-20261010-01:artifact-counts,0,json,member_bytes,6486
+px3-message-publication-20261010-01:artifact-counts,0,json,extensions..gz,3
+px3-message-publication-20261010-01:artifact-counts,0,json,extensions..json,1
