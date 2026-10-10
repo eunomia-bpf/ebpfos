@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+root=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 out=${1:?build output directory required}
 mkdir -p "$out"
 sh "$root/tools/componentizer/compose/build.sh" "$out/link"

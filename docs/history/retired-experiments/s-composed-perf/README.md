@@ -1,13 +1,13 @@
 # Compiled-call performance diagnostics
 
-Repository rules: [AGENTS.md](../../AGENTS.md). End-state architecture:
-[design.md](../../docs/design.md).
+Repository rules: [AGENTS.md](../../../../AGENTS.md). End-state architecture:
+[design.md](../../../design.md).
 
 Native function substitution, caller slots, argument/result bridges, takeover,
 fallback and their benchmark-image/guest recipes are removed. Their earlier
 measurements remain in Git history and archived raw results; they are not
 current admission or end-state execution evidence.
-[Removal inventory](../../docs/history/2026-10-06-transitional-removal.md).
+[Removal inventory](../../2026-10-06-transitional-removal.md).
 
 ## Retained fixtures
 
