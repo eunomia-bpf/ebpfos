@@ -14,4 +14,4 @@ No invocation/output beyond the saved fields is inferred. The preserved earlier 
 
 ## Retention
 
-Raw remains until this analysis and every linked CSV are pushed/indexed and its actual age cutoff passes. Historical paths identify the original run.
+Raw removed after this analysis and every linked CSV were pushed (commit `b85c3316`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
