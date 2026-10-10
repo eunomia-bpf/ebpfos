@@ -1,0 +1,93 @@
+kind,evidence,observation,scope,limit
+commit,c68d45d94d4682b94740112f23e071924c7c5568,docs(data): reconcile published pointer join raw retirement,Full parent commit body read,LS executes no experiment
+commit,7fd4450f99222f7880a01920edad0d60f3e7f2c3,docs(data): record 1 retained runs through 2026-10-10,Full parent commit body read,LS executes no experiment
+commit,3925dc19a570ebc6eadbbad40a35263db1fc890d,proto: measure real core loop cuts against stock verifier,Full parent commit body read,LS executes no experiment
+commit,0b67d9874cd151f41e5d6314e500d8c8fd2e9e3e,docs(data): preserve measured scope for sc-private-callback-helper-20261010,Full parent commit body read,LS executes no experiment
+commit,cfe20a93d7ef78469a4ce63512bc52b80a0f0513,docs(lessons): record assignment-tracked stack layout recovery,Full parent commit body read,LS executes no experiment
+commit,5f81c76895932977ef4c19d62621e1de358ec8d8,docs(data): preserve measured scope for lk-preempt-binding-20261005.tar.gz,Full parent commit body read,LS executes no experiment
+commit,28211738d133cde6d70d89aeee3e714e209b54b7,compiler: expose integer and NULL record sentinel bounds,Full parent commit body read,LS executes no experiment
+commit,7080cb8e3157db6804df3a70339f729ec4a0f831,docs(data): condense P fault-store record and preserve saved controls,Full parent commit body read,LS executes no experiment
+commit,e93eb4012464039ff776458d26c6e06aac1715b9,docs(data): record cleanup of 1 published raw entries,Full parent commit body read,LS executes no experiment
+commit,1471eda6b2b80dd72d4e2fb55ea717d0b24d9959,docs(data): index preserved P store controls before raw age cutoff,Full parent commit body read,LS executes no experiment
+commit,ff616df3f14e6997542acbca5ac6b02457a3321c,wk: queue clean generic L1 image at audited stock boundary,Full parent commit body read,LS executes no experiment
+commit,2d329e27b6aa58a426a716fda3869bdf1f8b8ddd,docs(data): record 2 retained runs through 2026-10-10,Full parent commit body read,LS executes no experiment
+commit,e630beb22963729cf6889e0238919b6d121909c0,docs(data): record 2 retained runs through 2026-10-10,Full parent commit body read,LS executes no experiment
+commit,4e76f645a1f7f83429e54f2153d8fb056e4ca9b1,docs: retain local callback and selected admission boundaries,Full parent commit body read,LS executes no experiment
+commit,e5c5b865624473dc5defe00fc6c855eb231f285c,docs(data): restore P store companion links after concurrent refresh,Full parent commit body read,LS executes no experiment
+commit,e8db4dbc0534cbc7626c2b13baeeab99dbfd9dee,proto: measure XSAVEOPT writes with identical image copies,Full parent commit body read,LS executes no experiment
+commit,7705a312e4ca100fdbdce47135d5f220b6d636e9,docs(data): preserve measured scope for px1-user-join-exit-release-20261010a,Full parent commit body read,LS executes no experiment
+commit,98fc1003ac1e766429b2b5883025d34141f020b2,docs(data): preserve measured scope for px3-xsaveopt-address-copies-20261010-01,Full parent commit body read,LS executes no experiment
+commit,f49409dcf72c1f4d2e53e7ee7664490e9f2dae0b,docs(lessons): record concurrent refresh replacing selected publication,Full parent commit body read,LS executes no experiment
+commit,95dafd2dcc6d5e49f8be24c108654c981be53afb,wk: point active stock arm extract to its actual identity,Full parent commit body read,LS executes no experiment
+commit,74a135de871d2f2d5c108851f74cf42099f3653c,docs: distinguish source reach and native wait boundaries,Full parent commit body read,LS executes no experiment
+commit,d1341a3dec2cc70839438ac30d65373247322815,docs(m2): hand off pointer join retirement and prepared store records,Full parent commit body read,LS executes no experiment
+commit,e88fe388fd110f3d5c153aa67f1f5832de806b20,docs(data): preserve measured scope for v-record-sentinel-20261010.tar.gz,Full parent commit body read,LS executes no experiment
+commit,03de5400696e738bce429affdf82c0b33cbc9a88,docs(data): connect sentinel snapshot to completed archive,Full parent commit body read,LS executes no experiment
+commit,3d45e39a8489c103a042ed00555f72531374b695,docs(data): preserve measured scope for wk-typed-store-image-094d11884,Full parent commit body read,LS executes no experiment
+commit,499c63133c3cfcfb1404c1f57dfed832596cd510,docs: publish callback and wait-boundary history review,Full parent commit body read,LS executes no experiment
+commit,d3090fb930d44ffb7ee42269efc8a82d40cf0f9d,"docs(data): release completed partial restore, address copy and sleeping poll holds",Full parent commit body read,LS executes no experiment
+commit,c2cc5f19acb2fd1ab713db4a15f9184f732d0a65,docs(data): record cleanup of 1 published raw entries,Full parent commit body read,LS executes no experiment
+commit,39c942daa222e17df94416647f596c89b34578a5,docs: hand-link the callback and wait-boundary review,Full parent commit body read,LS executes no experiment
+commit,7ec91bdfa94074f7f0f51ef1360078471d149c25,docs(data): retain incomplete preemption setup without inferred failure,Full parent commit body read,LS executes no experiment
+commit,ffb7a7a95956c2b2d099098e4bd4a0d3d73ab6e5,U: land checked typed stores and repair RCU scope publication,Full parent commit body read,LS executes no experiment
+commit,e155f9f0a011561b62ff64093470e6dbc8451b98,wk: resume interrupted generic L1 build with detached controller,Full parent commit body read,LS executes no experiment
+data,docs/history/data/lk-preempt-binding-20261005.tar.gz.md,549 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+data,docs/history/data/p-stores-20261009.tar.gz.md,343 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+data,docs/history/data/px1-pipe-poll-merge-wait-20261010a.md,405 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+data,docs/history/data/px1-user-join-exit-release-20261010a.md,389 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+data,docs/history/data/px3-xsaveopt-address-copies-20261010-01.md,384 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+data,docs/history/data/px3-xsaveopt-partial-restore-20261010-01.md,413 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+data,docs/history/data/sc-private-callback-helper-20261010.md,238 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+data,docs/history/data/v-pointer-joins-20261009.tar.gz.md,432 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+data,docs/history/data/v-record-sentinel-20261010.md,370 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+data,docs/history/data/v-record-sentinel-20261010.tar.gz.md,399 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+data,docs/history/data/wk-typed-store-image-094d11884.md,240 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,docs/history/2026-10-10-destination-only-memory-model.md,671 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,docs/history/wk-runs/wk-20261010-typed-store-handoff.md,296 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,docs/history/wk-runs/wk-typed-store-image-094d11884-recovery.md,286 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,docs/history/wk-runs/wk-typed-store-image-094d11884.md,245 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,docs/idioms/constant-tables.md,1000 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,docs/idioms/kernel-writes.md,215 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,docs/idioms/memory-model.md,970 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,docs/idioms/per-cpu-pointers.md,406 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,experiments/proto/core-verifier-loop-cuts/README.md,535 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,experiments/proto/core-verifier-loop-cuts/analysis.md,1257 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,experiments/proto/xsaveopt-address-copies/README.md,345 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,experiments/proto/xsaveopt-address-copies/analysis.md,1183 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,experiments/u-imports/typed-store-landing-20261010.md,397 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,experiments/v-verifier/RECORD-ZERO-SENTINELS-20261010.md,310 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,experiments/wk-whole-kernel/STATUS.md,741 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+primary,tests/typed-pointer-stores/README.md,562 words,Whole body at e155f9f0a011561b62ff64093470e6dbc8451b98,"Producer evidence, not raw re-audit"
+kernel,094d11884c9d6c038aa5d55c0b821d88e0166aa5,Full body and seven-file patch read,Approved generic typed-store landing,Not independent soundness proof or execution
+delta,docs/history/2026-10-10-m2-busybox-set-rounds.md,Complete chronological delta read,4f47def87df595431d56d6da4ada9bc77ec5ae58..e155f9f0a011561b62ff64093470e6dbc8451b98,Earlier full readings inherited
+delta,docs/implementation.md,Complete chronological delta read,4f47def87df595431d56d6da4ada9bc77ec5ae58..e155f9f0a011561b62ff64093470e6dbc8451b98,Earlier full readings inherited
+inventory,docs/history/data/INDEX.md,Changed name/size/status projection read,Fixed source interval,Not full ledger or raw reading
+lesson,docs/lessons/typed-memory-model.md,Six required sections; all original prose retained,97 local paths/anchors checked across five lessons,Existing trap extended; no new file
+lesson,docs/lessons/field-write-authority-after-verification.md,Six required sections; all original prose retained,97 local paths/anchors checked across five lessons,Existing trap extended; no new file
+lesson,docs/lessons/assignment-markers-describe-stack-storage.md,Six required sections; all original prose retained,97 local paths/anchors checked across five lessons,Existing trap extended; no new file
+lesson,docs/lessons/px2-cold-outlining-proof-work.md,Six required sections; all original prose retained,97 local paths/anchors checked across five lessons,Existing trap extended; no new file
+lesson,docs/lessons/interrupted-build-intermediates.md,Six required sections; all original prose retained,97 local paths/anchors checked across five lessons,Existing trap extended; no new file
+fact,experiments/u-imports/typed-store-landing-20261010.md,Final KVM verdicts=12 admit / 38 reject / 2 unmeasured,2026-10-10 fixed source,Separate fixture; no WK gain
+fact,experiments/u-imports/typed-store-landing-20261010.md,Unsafe RCU ordinary-field publication=11 instructions admit before correction; never execute,2026-10-10 fixed source,Stops writer execution
+fact,experiments/u-imports/typed-store-landing-20261010.md,Direct and parent-walk RCU escape=7 / 9 instructions reject after correction,2026-10-10 fixed source,Source NULL check does not extend lifetime
+fact,experiments/u-imports/typed-store-landing-20261010.md,Read and checked insertion=64 native/eBPF pairs each match,2026-10-10 fixed source,Canonical LRU/list-tree and faults remain open
+fact,experiments/u-imports/typed-store-landing-20261010.md,Authority binding=8 host controls pass,2026-10-10 fixed source,Final function order; not admission
+fact,docs/history/wk-runs/wk-typed-store-image-094d11884-recovery.md,Interrupted build=No exit record; missing image; truncated gzip,2026-10-10 fixed source,Historical oom_kill=11 has no process-specific causal evidence
+fact,docs/history/wk-runs/wk-typed-store-image-094d11884.md,Clean product image=building / queue false at source,2026-10-10 fixed source,Host archive excludes private fixture; no L1 verdict
+fact,experiments/proto/core-verifier-loop-cuts/analysis.md,Core cuts=19 loads / 4 Linux bodies / 3 scalar globals,2026-10-10 fixed source,0 Linux body gains; 0 entries execute
+fact,experiments/proto/core-verifier-loop-cuts/analysis.md,Allocation inner-loop unroll=323447 to 81955 work / 3854 to 907 states,2026-10-10 fixed source,Same 8193-jump stop; unchanged verifier budget
+fact,experiments/proto/core-verifier-loop-cuts/analysis.md,Largest XArray boundary=14 live values / 6 pointers / 87 packed bytes,2026-10-10 fixed source,"Static costs, not executed transfers"
+fact,experiments/v-verifier/RECORD-ZERO-SENTINELS-20261010.md,Register lookup=1 scoped independent body admission,2026-10-10 fixed source,Real strcmp still rejects; whole-image pending
+fact,experiments/v-verifier/RECORD-ZERO-SENTINELS-20261010.md,Generic sentinel control=4096 paired KVM outcomes match,2026-10-10 fixed source,First wrong-name/unrolled guest remains failed
+fact,docs/history/data/px1-user-join-exit-release-20261010a.md,Entered release callback=User join and first RCU grace period finish before callback return,2026-10-10 fixed source,Producer assessment pending at source; no code retirement
+fact,experiments/proto/xsaveopt-address-copies/analysis.md,Equal saved copies=384 pairs / 768 studied saves; all 4 KiB copies equal,2026-10-10 fixed source,"96 standard same-address retain, 96 different-address refresh; no virtual aliases"
+fact,docs/history/data/lk-preempt-binding-20261005.tar.gz.md,Historical preemption setup=Synthetic return-7 KVM control; real contract refusal,2026-10-10 fixed source,Retired native route; incomplete setup not inferred failure
+fact,docs/history/data/p-stores-20261009.tar.gz.md,Historical fault-store control=Valid typed-destination pairs match,2026-10-10 fixed source,Repeated cohorts not added coverage; fault recovery untested
+publication,1ab4bf3942e56e3f4cd8a77265ba5f037a78356d,Verified explicit-path lesson step,Committed and pushed,Own identity retained
+publication,59a967bfafb554243bc6be1f6945457f00e76197,Verified explicit-path lesson step,Committed and pushed,Own identity retained
+membership,e155f9f0a011561b62ff64093470e6dbc8451b98,history_paths=14653,Fixed source inventory,Not fresh full-body reading
+membership,e155f9f0a011561b62ff64093470e6dbc8451b98,history_markdown=3707,Fixed source inventory,Not fresh full-body reading
+membership,e155f9f0a011561b62ff64093470e6dbc8451b98,parent_commits=8528,Fixed source inventory,Not fresh full-body reading
+membership,e155f9f0a011561b62ff64093470e6dbc8451b98,design_revisions=46,Fixed source inventory,Not fresh full-body reading
+catalog,docs/lessons.md,1283 Markdown files all indexed; 28 Must read,Separate publication inventory,No helper regeneration
+scope,e155f9f0a011561b62ff64093470e6dbc8451b98,32 commits / 136 changed paths,4f47def8..e155f9f0,Later outcomes excluded
