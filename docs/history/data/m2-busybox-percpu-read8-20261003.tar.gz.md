@@ -1,7 +1,5 @@
 # m2-busybox-percpu-read8-20261003.tar.gz
 
-Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
-
 Recorded 2026-10-10 from `results/m2-busybox-percpu-read8-20261003.tar.gz`. Run date 2026-10-03 (name); lane M2; stored allocation 32,280,576 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -18,44 +16,30 @@ Recorded command/input/tool observations:
 - `m2-busybox-percpu-read8-20261003/candidate/guests/0/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Oct  2 19:40:21 UTC 2026
 - `m2-busybox-percpu-read8-20261003/candidate/guests/1/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Oct  2 19:40:21 UTC 2026
 - `m2-busybox-percpu-read8-20261003/candidate/work/12498/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/m2-busybox-percpu-read8-20261003/candidate/work/12498/abi.bc -o /workspaces/repository/results/m2-busybox-percpu-read8-20261003/candidate/objects/12498.o
-- `m2-busybox-percpu-read8-20261003/candidate/work/1347/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/m2-busybox-percpu-read8-20261003/candidate/work/1347/abi.bc -o /workspaces/repository/results/m2-busybox-percpu-read8-20261003/candidate/objects/1347.o
-- `m2-busybox-percpu-read8-20261003/candidate/work/11894/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/m2-busybox-percpu-read8-20261003/candidate/work/11894/abi.bc -o /workspaces/repository/results/m2-busybox-percpu-read8-20261003/candidate/objects/11894.o
-- `m2-busybox-percpu-read8-20261003/control/guests/0/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Oct  2 19:40:21 UTC 2026
-- `m2-busybox-percpu-read8-20261003/control/guests/1/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Oct  2 19:40:21 UTC 2026
-- `m2-busybox-percpu-read8-20261003/control/work/12498/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/m2-busybox-percpu-write-20261003/control/work/12498/abi.bc -o /workspaces/repository/results/m2-busybox-percpu-write-20261003/control/objects/12498.o
 
 Observed results (source statements, including failed attempts):
 
-- `m2-busybox-percpu-read8-20261003/candidate/guests/0/guest.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
-- `m2-busybox-percpu-read8-20261003/candidate/guests/0/guest.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+- `m2-busybox-percpu-read8-20261003/candidate/guests/0/guest.log`: libbpf: failed to find BTF for extern 'phys_base': -2
 - `m2-busybox-percpu-read8-20261003/candidate/guests/0/guest.log`: OPEN_FAIL -2
-- `m2-busybox-percpu-read8-20261003/candidate/guests/0/guest.log`: PROGRAM f_probe_entry FAIL fd=-2
+- `m2-busybox-percpu-read8-20261003/candidate/inventory/functions.tsv`: rows=20774
 - `m2-busybox-percpu-read8-20261003/candidate/inventory/functions.tsv`: numeric.internal_calls.count=20774
 - `m2-busybox-percpu-read8-20261003/candidate/inventory/functions.tsv`: numeric.donor_calls.count=20774
-- `m2-busybox-percpu-read8-20261003/candidate/inventory/functions.tsv`: numeric.indirect_calls.count=20774
-- `m2-busybox-percpu-read8-20261003/candidate/guests/0/qemu-exit-code.txt`: 0
-- `m2-busybox-percpu-read8-20261003/candidate/guests/0/guest.log`: Command line: console=ttyS0 init=/init panic=-1
-- `m2-busybox-percpu-read8-20261003/candidate/guests/0/guest.log`: Kernel command line: console=ttyS0 init=/init panic=-1
-- `m2-busybox-percpu-read8-20261003/control/machine-table.tsv`: counts.kind.asm=572
-- `m2-busybox-percpu-read8-20261003/control/machine-table.tsv`: counts.kind.intrinsic=2
-- `m2-busybox-percpu-read8-20261003/control/machine-table.tsv`: counts.kind.module_asm=384
-- `m2-busybox-percpu-read8-20261003/control/machine-table.tsv`: counts.call_kind.call=563
-- `m2-busybox-percpu-read8-20261003/control/machine-table.tsv`: counts.call_kind.callbr=11
-- `m2-busybox-percpu-read8-20261003/control/machine-table.tsv`: counts.call_kind.module=384
+- `m2-busybox-percpu-read8-20261003.tar.gz:artifact-counts`: member_bytes=92768208
+- `m2-busybox-percpu-read8-20261003.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=10
+- `m2-busybox-percpu-read8-20261003.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=253
 
-The extract contains 27,433 observation/field/table rows from 20 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 34,089 observation/field/table rows from 21 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 398 regular files and read 113 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
+Inspection listed 398 regular files and read 114 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-Extraction limitations; raw is retained for further review:
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-- m2-busybox-percpu-read8-20261003/candidate/preflight.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- m2-busybox-percpu-read8-20261003/candidate/work/12498/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- m2-busybox-percpu-read8-20261003/candidate/patterns.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- m2-busybox-percpu-read8-20261003/control/preflight.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- m2-busybox-percpu-read8-20261003/control/work/12498/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- m2-busybox-percpu-read8-20261003/control/patterns.tsv: no unambiguous named header; cells retained by position, column meanings need review
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
-CSV extracts: [m2-busybox-percpu-read8-20261003.tar.gz.key-001.csv](m2-busybox-percpu-read8-20261003.tar.gz.key-001.csv), [m2-busybox-percpu-read8-20261003.tar.gz.key-002.csv](m2-busybox-percpu-read8-20261003.tar.gz.key-002.csv), [m2-busybox-percpu-read8-20261003.tar.gz.key-003.csv](m2-busybox-percpu-read8-20261003.tar.gz.key-003.csv), [m2-busybox-percpu-read8-20261003.tar.gz.key-004.csv](m2-busybox-percpu-read8-20261003.tar.gz.key-004.csv).
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [m2-busybox-percpu-read8-20261003.tar.gz.001.csv](m2-busybox-percpu-read8-20261003.tar.gz.001.csv), [m2-busybox-percpu-read8-20261003.tar.gz.002.csv](m2-busybox-percpu-read8-20261003.tar.gz.002.csv), [m2-busybox-percpu-read8-20261003.tar.gz.003.csv](m2-busybox-percpu-read8-20261003.tar.gz.003.csv), [m2-busybox-percpu-read8-20261003.tar.gz.004.csv](m2-busybox-percpu-read8-20261003.tar.gz.004.csv).
