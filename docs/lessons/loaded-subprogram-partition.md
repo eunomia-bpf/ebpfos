@@ -6,6 +6,8 @@ The stock verifier sees subprograms formed by actual pseudo-call targets after r
 
 On 2026-09-24 [commit d19f61b2](https://github.com/eunomia-bpf/ebpfos/commit/d19f61b2) corrected a 25-boundary count to six using pseudo-call targets and proposed goto +0. [commit 018b8891](https://github.com/eunomia-bpf/ebpfos/commit/018b8891) then withdrew both the repair and count: jumps are range-checked before termination, and five placeholder calls become kfunc calls before load. Only one real fall-through remained. A 252-instruction clone repaired a retained unit offline; the fresh KVM unit needed zero clones and rejected later on pointer arithmetic. The guest therefore did not exercise the clone path.
 
+The September 22 [fd084d33 patch](https://github.com/eunomia-bpf/ebpfos/commit/fd084d332235663a9f4936edf6286f244f5a7fac) had already corrected the adapter variant: the first component body reached by fall-through from instruction zero belongs to the main program, rather than beginning another callable subprogram. Its fixture changed the candidate entries from `[0, 5, 190, 224]` to `[0, 190, 224]`. That is a committed layout control, with no independent KVM result claimed by this patch. The later September 24 audit still had to derive boundaries from the final relocated pseudo-calls; neither component order nor this fixture list was the final verifier partition.
+
 ## Root cause
 
 The diagnostic partitioned an intermediate artifact and modeled the verifier checks in the wrong order. The corrective commit explicitly establishes both errors.
@@ -17,6 +19,8 @@ A component-layout check is cheap but asks the wrong structural question. Repair
 ## Decision and rule location
 
 [AGENTS.md](../../AGENTS.md) prohibits structure-hiding bytecode rewriting; [design P2–P4](../design.md) owns closure compilation. The old packer is retired; general legal BPF call structure remains open.
+
+Preserving a main body reached by ordinary fall-through requires different treatment from a callable entry. Generic LLVM linking can preserve that control flow without manufacturing an extra subprogram boundary; a layout-only split is inexpensive and can break the executed body. This adds no permission to restore the old Python role packer. [September 22 patch](https://github.com/eunomia-bpf/ebpfos/commit/fd084d332235663a9f4936edf6286f244f5a7fac).
 
 ## Notice it early
 

@@ -8,6 +8,8 @@ On 2026-09-20 [9c00cbe1](https://github.com/eunomia-bpf/ebpfos/commit/9c00cbe1) 
 
 This is evidence about a retired bytecode-analysis implementation, not authority to restore its casts or fork verifier analyses. This lane did not rerun its host or KVM checks.
 
+On September 20 [5be25ed6](https://github.com/eunomia-bpf/ebpfos/commit/5be25ed6989c05951609ce12a46209572f10b8cf) repaired a related loss after register-indexed arithmetic. The retired scan had tracked exact frame offsets; adding a scalar index discarded the frame relation. The patch kept frame identity with an unknown-offset marker, merged stored classes for that frame and added a caller/callee fixture expecting the later pointer load to be identified. This is a committed host-analysis control, not evidence here of its execution, stock admission or correct native object ownership. It illustrates why losing an exact offset need not erase the containing frame, and why that coarser fact alone must not grant a precise slot or pointer capability.
+
 ## Root cause
 
 The analysis’s stored register fact omitted frame origin, so reloading the pointer broke attribution of a callee write to the caller’s field.
@@ -19,6 +21,8 @@ Keeping only pointer class is compact but loses ownership/location information. 
 ## Decision and rule location
 
 [Design Compilation](../design.md) owns source/IR effect preservation; [AGENTS.md](../../AGENTS.md) excludes the old packer and separate verifier analyses. This lesson records the missing analysis fact, not a new verifier rule.
+
+When exact displacement is unavailable, distinguish a retained frame origin from an established field extent. An unknown-offset write may affect multiple later loads, so a faithful compiler needs conservative effect propagation and separate bounds proof rather than the retired scan's compensating cast. [September 20 patch](https://github.com/eunomia-bpf/ebpfos/commit/5be25ed6989c05951609ce12a46209572f10b8cf).
 
 ## Notice it early
 
