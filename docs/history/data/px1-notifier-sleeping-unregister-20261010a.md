@@ -8,3 +8,5 @@ CSV extracts: [px1-notifier-sleeping-unregister-20261010a.001.csv](px1-notifier-
 
 Reader inspection version: 9.
 Table format revision: 2.
+
+The subsequently [pushed owner analysis](../../../experiments/proto/notifier-sleeping-unregister/analysis.md) and [measurement CSV](../../../experiments/proto/notifier-sleeping-unregister/measurements.csv) preserve all attempts, including repeated partial module-initializer sequences in the failed guests. These sequences remain partial attempts rather than completed independent matrices.
