@@ -1,5 +1,7 @@
 # October 6–10 problems and lessons
 
+The [completion, atomic-effects and generated-input follow-up](2026-10-10-lessons-completion-and-inputs-followup.md) continues through source `dbb92c34`: one separated dependency trap, five completed lessons and three related updates. Six manual index additions include two later publications read only for indexing. Its adjacent CSV and retained compressed checks distinguish fixed source, publication membership and execution limits; the interrupted replay supplies no new KVM result.
+
 The [packet-state and private-calls follow-up](2026-10-10-lessons-packet-and-private-followup.md) continues through source `03b7c8ff5`: two separate compiler traps, six completed lessons and four related updates. Eight index lines are added by hand, including the two new traps; two later prototype publications are read only for indexing. Its adjacent CSV and retained compressed checks separate fixed source, publication membership and execution scope. The [preceding saved-continuation and source-results review](2026-10-10-lessons-continuation-and-results-followup.md) keeps its `a727222b5` scope.
 
 The [linked-assembly, notifier and instruction-state follow-up](2026-10-10-lessons-linked-and-notifier-followup.md) continues through source `c808525f`: two new traps, thirteen completed records and one related update. Seven publication omissions are restored by individual manual edits, with later indexing separated from fixed-source review. Its adjacent CSV and retained compressed checks distinguish source, publication and execution limits.
