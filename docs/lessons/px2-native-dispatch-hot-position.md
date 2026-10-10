@@ -23,11 +23,7 @@ Raw: `results/proto-native-dispatch-hot-position-20261010/` and
 `results/proto-native-dispatch-hot-position-20261010-retry/`.
 No BPF loads or verifier runs.
 
-The initial build never reached KVM: replacing workload labels also changed
-`std::uniform_int_distribution` into nonexistent `std::hot0_int_distribution`.
-The compiler failure and actual broken source remain compressed. Correcting
-that identifier allowed a separate measured retry; the successful verdict
-belongs to that retry. All 4,848 timed batches match independent single-step
+The initial build never reached KVM; [the workload-label replacement lesson](workload-label-replacement-changed-library-identifier.md) records its separate source-edit trap, retained failed source and corrected retry. The successful verdict belongs to that retry. All 4,848 timed batches match independent single-step
 sums, final fields and unchanged inputs.
 
 Both workloads make 228 calls to one dominant target and four to each other

@@ -767,6 +767,8 @@ The [register and cycle review](history/2026-10-10-lessons-register-and-cycle-fo
 
 ## Infrastructure
 
+- [A workload-label replacement changed a C++ library identifier](lessons/workload-label-replacement-changed-library-identifier.md) — An unrestricted label edit failed the host build before the separately recorded native KVM retry.
+
 - [A loaded probe module read a kernel member at the wrong offset](lessons/probe-module-image-member-offsets.md) — A later structure member differed between observer headers and the boot image despite matching earlier offsets.
 
 - [Concatenated JIT bytes lost the functions’ address layout](lessons/concatenated-jit-export-lost-function-layout.md) — Native byte offsets did not preserve gaps between actual compiler-guest function allocations.
