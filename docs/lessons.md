@@ -2,6 +2,8 @@
 
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
+The [linked-entry, notifier and instruction-state review](history/2026-10-10-lessons-linked-and-notifier-followup.md) extends fixed source coverage through `c808525f`: two new traps, thirteen completed records and one related update. Seven publication omissions are restored by hand, with four later owner publications included only for indexing. Its adjacent CSV and compressed checks retain source and publication boundaries.
+
 The [allocation-ranges, assembled-bodies and deferred-release review](history/2026-10-10-lessons-ranges-and-release-followup.md) extends source coverage through `1ec7a172`: five new traps, ten completed records and seven related updates, with fourteen surviving index omissions restored by hand and a concurrent duplicate consolidation preserved. Its CSV and compressed checks separate source and publication scope. The [preceding source-site, pointer-progress and packed-cache review](history/2026-10-10-lessons-pointer-and-cache-followup.md) retains its `8d054f2c` scope.
 
 The [publication, source domains and remaining owners review](history/2026-10-10-lessons-publication-and-owners-followup.md) extends the source review through `27bc0e18`, adding five individual lessons, completing seven records and updating five related lessons; its CSV and compressed checks retain source and later publication boundaries. The [preceding stored-values review](history/2026-10-10-lessons-store-and-source-values-followup.md) keeps its `a9022fc1` scope.
@@ -72,6 +74,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A stripped assembly entry needs its exact extent and source ABI](lessons/stripped-entry-tail-prototype.md) — Exact executable entries and unchanged source tail jumps recover calling conventions while keeping ambiguous targets and missing context unresolved.
 - [CPUID masking did not emulate legacy bit-count instructions](lessons/cpuid-mask-is-not-bit-count-emulation.md) — Hidden feature bits left modern TZCNT/LZCNT behavior intact on the measured AMD/KVM host.
 - [A masked-zero shift preserved flags but changed the full register](lessons/shift-zero-flags-versus-full-register.md) — Effective-zero 32-bit shifts cleared the upper register while preserving arithmetic flags in native controls.
+- [Carry-rotate masking and movement count are different facts](lessons/carry-rotate-mask-versus-ring-steps.md) — Native narrow carry rotations separate masked counts, reduced movements, flag definedness and complete-register writeback.
+- [A full ordinary rotate retained the value but changed defined carry](lessons/full-turn-rotate-is-not-flag-noop.md) — Narrow full turns selected defined carry bits despite unchanged values, while masked-zero aliases preserved incoming flags.
 - [BTF union members start at zero](lessons/btf-union-members-start-at-zero.md) — A nested struct retains the callback offset after libbpf rejects a nonzero union member.
 - [A negative control used a proven-dead select arm](lessons/negative-control-used-a-proven-dead-arm.md) — An independent input keeps the oversized length feasible; the proven-small path is checked separately.
 - [A control used an unavailable ElementType constructor](lessons/llvm-elementtype-attribute-construction.md) — The LLVM 18 typed-attribute API repaired a failed host control without removing its assembly operand contract.
@@ -313,6 +317,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Verification model
 
+- [Excluding an access changed an expected open binding](lessons/source-domain-exclusion-closed-open-binding.md) — A deferred source-effect candidate reduced unknown writes but failed an existing overrun control; its source-domain conflict and zero credited admissions remain explicit.
 - [A verifier map binder was treated as an observable runtime dependency](lessons/verifier-map-binder-versus-live-runtime-dependency.md) — Historical placement recognizes a map value overwritten before use; three synthetic controls supply no native execution or general liveness proof; current faithful compilation remains open.
 - [Explicit command-pointer progress survived Linux's overflow flag](lessons/px2-explicit-pointer-keeps-kernel-overflow-flags.md) — Explicit progress saved two BPF slots and modest processed work while retaining the kernel option, frame and spills.
 - [Paired loops reached the processed-work limit at bound 36](lessons/px2-paired-loops-hit-work-limit-at-36.md) — Both bounded pointer and ordinal forms exhausted the unchanged work budget despite small static code and retained finite ranges.
@@ -320,6 +325,9 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Four-visit groups retained bounds but exhausted verifier work](lessons/px2-four-visit-groups-retain-bounds-but-exhaust-work.md) — Useful logged scalar ranges coexisted with larger dispatch code and stock work-limit rejections.
 - [Four-visit remainder last admitted with more stack accesses](lessons/px2-four-remainder-last-admits-with-more-stack.md) — Moving remainder visits after full groups admitted the bounded fixture despite larger frames and more static spills.
 - [Four-visit work counters stayed equal through bound 39](lessons/px2-four-visit-work-counters-stay-equal-through-39.md) — Additional remainder cases executed while measured work stayed equal within the same full-group range.
+- [Remainder-last four-visit grouping hits the work limit at bound 40](lessons/px2-four-last-hits-work-limit-at-40.md) — A tenth possible full group exhausted unchanged stock work limits despite identical static code and a smaller peak-state count.
+- [Global record dispatch admits with more caller stack](lessons/px2-global-record-dispatch-admits-with-more-stack.md) — A real global dispatch function admitted the bounded walk with more calls and a larger caller frame, without a performance claim.
+- [Static record dispatch admits with much more work than global dispatch](lessons/px2-static-record-dispatch-admits-with-more-work.md) — Matching compiler code with different BTF linkage separated caller-context checking from independent global verification work.
 
 - [Linux's overflow flag reversed signed ordinal pointer promotion](lessons/px2-kernel-overflow-flag-reverses-ordinal-promotion.md) — The measured kernel option restored narrow scalar address formation and increased verifier work without changing stock budgets.
 - [Wide ordinal pointer progress survived the kernel overflow flag](lessons/px2-wide-ordinal-keeps-kernel-overflow-flags.md) — A bounded signed 64-bit ordinal recovered advancing-pointer code while retaining Linux's overflow option and the same spills.
@@ -554,6 +562,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A producer's queue flush does not join work it creates elsewhere](lessons/px1-release-work-descendant.md) — Joining a parent work item or its queue left a separately queued child pending or sleeping.
 - [Removing a notifier link is not callback quiescence](lessons/px1-notifier-sleeping-unregister.md) — An unlinked SRCU callback could still update state until unregister joined it.
 - [Robust notifier compensation does not imply complete rollback](lessons/px1-notifier-robust-rollback.md) — The failing callback and failed compensators retained state even while the outer API reported the original forward error.
+- [Successful undo callbacks can leave dependent state altered](lessons/px1-notifier-dependent-inverses.md) — Forward-order compensation left a residual for dependent native effects despite successful exact inverses, while reverse-order fixture controls restored state.
 - [A successful completion wait consumes its token](lessons/px1-completion-token-second-wait.md) — A second wait timed out after an earlier successful wait had consumed the caller's one-shot completion.
 - [A second fault retry can use a new mapping while its callback keeps the old owner](lessons/px1-mapping-copy-second-rebind.md) — Native retry completed a mixed-owner prefix after two sleeps while each entered callback retained its original file.
 - [Native retry keeps a byte address rather than a conceptual field](lessons/retry-byte-address-versus-field-migration.md) — Different-layout replacement mappings changed the bytes read at the saved address without adjusting it to the old field's new offset.
@@ -986,6 +995,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Two observed fields used the same output label](lessons/duplicate-case-output-label.md) — Source-schema recovery preserved both fault counts before dictionary construction could overwrite one.
 - [An unused no_llseek initializer blocked a native control build](lessons/removed-no-llseek-fixture.md) — Removing an unused obsolete file-operation initializer repaired a host build without changing the release experiment.
 - [A fixture helper collided with Linux's process-entry declaration](lessons/fixture-helper-collided-with-linux-entry.md) — Renaming a private helper repaired a real-header build failure before any notifier guest execution.
+- [The libbpf BTF reader exposes function linkage through vlen](lessons/px2-btf-function-linkage-is-vlen.md) — A userspace reader needed the public kind-specific accessor after a kernel-style helper name failed to compile.
 
 - [Renaming a generated package left its manifest pointing at staging files](lessons/published-manifest-retained-staging-paths.md) — Historical CLI consumer caught stale staged request paths; final-package path resolution remains a build obligation, not an admission result.
 - [A package mismatch inherited an unrelated system-call error](lessons/artifact-mismatch-inherited-stale-errno.md) — Historical loader separates failed fstat from wrong type/size; error attribution remains relevant to compiled-runtime diagnostics.
@@ -1042,7 +1052,6 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A reader restart left record references ahead of their files](lessons/reader-restart-unpublished-records.md) — Recovery published complete local analyses and extracts before cleanup could rely on their inventory references.
 - [An inventory rewrite exposed an incomplete CSV row](lessons/inventory-page-rewrite-exposed-partial-row.md) — Atomic page replacement preserves complete reader input and the prior bytes when publication fails.
 - [Retention text replaced the data-index CSV links](lessons/data-index-retention-cell.md) — A trailing Markdown pipe made a negative cell index select the extract links; the repaired row restores all pushed companions.
-- [Excluding an access changed an expected open binding](lessons/source-domain-exclusion-closed-open-binding.md) — A deferred source-effect candidate reduced unknown writes but failed an existing overrun control; its source-domain conflict and zero credited admissions remain explicit.
 - [A numbered failure reason was filtered as an instruction trace](lessons/numbered-failure-text-filter.md) — Instruction-syntax filtering recovered omitted missing-map reasons from retained raw before cleanup.
 - [Compact archival dropped metadata needed to reproduce the report](lessons/compact-archive-lost-report-metadata.md) — Retaining actual report inputs kept live and archived checkpoint extracts equal.
 
