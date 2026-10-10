@@ -89,7 +89,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **07-26:** [Relative artifact paths changed meaning inside workload children](../lessons/workload-artifact-path-bases.md) — Fixed in the recorded scope.
 - **07-26:** [Per-component BPF counters changed the measured policy](../lessons/bpf-measurement-counters-perturbed-policy.md) — Instrumented full run invalidated; fresh minimal-policy measurements required.
 - **07-27:** [Concurrent builds changed the artifacts a round was using](../lessons/shared-build-output-races.md) — Observed image corruption repaired; July review leaves unprotected reader/cleanup windows and exhaustive concurrency coverage historically **open**; shared outputs remain a risk.
-- **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.
+- **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Unused parse-time query repaired in source; later Git consumers remain and no guest outcome is supplied by the patch.
 - **07-27:** [Pretty-printed JSON objects violated the line-record format](../lessons/pretty-json-in-jsonl.md) — Fixed in the recorded scope.
 - **07-27:** [A regular-file mknod reached FUSE create rather than mknod](../lessons/regular-file-create-callback.md) — Fixed in the recorded scope.
 - **07-27:** [Disabled hook state still enlarged ordinary lookup code](../lessons/inactive-hook-inlined-stack-footprint.md) — Historical inactive code shape repaired; current compiled-kernel performance remains **open**.
