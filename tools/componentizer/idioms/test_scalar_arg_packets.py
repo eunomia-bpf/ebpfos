@@ -54,6 +54,16 @@ def main():
     run('bpf-codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', fixed,
         '-o', a.out / 'fixed.o'])
 
+    # Sequential and nested source calls must not reserve a different packet
+    # for the entire caller invocation. This reproduces the unrolled
+    # show_stat packet pressure without its unrelated kernel dependencies.
+    stress = a.out / 'lifetimes.bc'
+    run('lifetimes-source', ['clang-18', '-target', 'bpf', '-O2', '-g',
+        '-emit-llvm', '-c', HERE / 'fixtures/scalar_packet_lifetimes.c', '-o', stress])
+    run('lifetimes-lower', [*opt, stress, '-o', a.out / 'lifetimes-fixed.bc'])
+    run('lifetimes-codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+        a.out / 'lifetimes-fixed.bc', '-o', a.out / 'lifetimes.o'])
+
     # Five pointers cannot fit alongside the scalar array. Varargs and
     # musttail cannot use this scalar ABI rule either.
     arguments = ', '.join('i64 %a' + str(i) for i in range(7))
@@ -181,6 +191,7 @@ define i64 @root(i64 %x) {
         'idempotent': True, 'unsupported_shapes_unchanged': True,
         'native_unchanged': True, 'declaration_debug_scope': True,
         'typed_linker_refuses_tail_width_and_extension_mismatches': True,
+        'sequential_and_nested_packets_fit_stock_stack': True,
         'stock_admission_claim': False}
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

@@ -325,6 +325,13 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
       auto *storage = ArrayType::get(entry.getInt64Ty(), count);
       auto *packet = entry.CreateAlloca(storage, nullptr, "scalar.tail"); packet->setAlignment(Align(8));
       IRBuilder<> b(old); b.SetCurrentDebugLocation(old->getDebugLoc());
+      // This compiler-owned packet contains only scalar copies. The packed
+      // callee loads them on entry, never captures or writes the packet, and
+      // no source expression can name it. Its lifetime ends with this call;
+      // retaining every callsite's slot until function exit multiplies stack
+      // storage after exact-trip unrolling (33 packets in show_stat).
+      auto *packetBytes = b.getInt64(count * 8);
+      b.CreateLifetimeStart(packet, packetBytes);
       SmallVector<Value *, 5> args;
       for (unsigned i : plan.registers) args.push_back(old->getArgOperand(i));
       for (unsigned i = 0; i < count; ++i)
@@ -340,6 +347,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
       next->removeFnAttr(Attribute::NoReturn);
       next->setMemoryEffects(old->getMemoryEffects() | MemoryEffects::argMemOnly(ModRefInfo::Ref));
       next->copyMetadata(*old); next->takeName(old);
+      b.CreateLifetimeEnd(packet, packetBytes);
       old->replaceAllUsesWith(next); old->eraseFromParent();
     }
     if (verifyModule(module, &errs())) report_fatal_error("invalid scalar packet ABI");

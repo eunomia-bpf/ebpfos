@@ -26,6 +26,12 @@ The emitted BTF name can differ between compiler snapshots and from the source n
 The initial controls in `results/v-register-results-20261010.tar.gz` and
 `results/v-packed-tables-20261010.tar.gz` loaded but stopped before execution on a wrong expected name; the corrected separate-KVM runs are distinct evidence.
 
+U's packet-lifetime control repeated this diagnostic mismatch: stock logs
+admitted `__wk_btf_7061636b65745f6e6573746564`, but the execution runner
+expected source name `packet_nested`. The first run executed zero BPF cases.
+Supplying the actual emitted BTF name completed 256 matching native/BPF cases;
+both attempts remain in `results/u-packet-lifetimes-20261010.tar.gz`.
+
 ## Related lessons
 
 [per function compilation](per-function-compilation.md), [pointer return globals](pointer-return-globals.md), [guest output attribution](guest-output-attribution.md), [hot functions without executable closures](hot-functions-without-executable-closures.md).

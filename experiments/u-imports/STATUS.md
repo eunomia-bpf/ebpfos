@@ -1,24 +1,31 @@
-# U — effect rules, 2026-10-10
+# U — effect compiler rules, 2026-10-10
 
-This is a retained report snapshot. Current whole-image admission is tracked by [WK](../wk-whole-kernel/STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
-
-## Recorded result
-
-Completed canonical WK `181325Z`: **13,893 compiled / 2,809 own-body admitted /
-2,584 closure-complete** of 20,965. Concurrent delta **+75 admitted / +47
-closure-complete**, without exclusive U attribution. All original **14 U
-regression bodies are restored**. All-eBPF boot/BusyBox remains untested.
+[WK](../wk-whole-kernel/STATUS.md) is the sole whole-image run. Last completed
+`212020Z`: **13,893 compiled / 2,829 own-body admitted / 2,602 closure-complete**
+of 20,965; no exclusive U attribution. All-eBPF boot/BusyBox remains untested.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Typed-object memory model control (stock analysis, isolated L1 hook) | **0 landed WK gain; model unsafe.** Four of five selected real bodies admit; list writer still rejects variable offset. Missing-field negatives reject, but scalar `7` into an allowed pointer slot admits. Candidate removed from kernel; no new narrow contracts. | **64/64** `device_is_bound` valid-object outputs match separate native/candidate four-vCPU KVM. Writes load-only. General per-CPU single-GS emission remains open. Existing current-task KOperation + original inlined `task_prio`: single GS MOV exported, **5/5** priority results match separate four-vCPU guests after the unchanged syscall test-run routine moved to BPF core (kernel `ac2b96f21`). Canonical global variant rejects BTF ambiguity. No compiler binding landed; [combined memory-model decision](../../docs/idioms/kernel-writes.md). Raw `results/u-current-task-control-20261010.tar.gz`. [Control and all verdicts](../../tests/typed-kernel-memory/README.md); raw `results/u-typed-memory-20261010.tar.gz`, retained `summary.json`. |
-| Existing closed record/link writer, core `init_rt_rq` (no new rule) | Recorded WK store rejection → **one targeted canonical-stock named admission / complete load**, 1,664-byte writable argument; **full WK delta pending** | **Incomplete**: separate native KVM completed 4,096 cases; matching L1 admitted the eBPF body, but the runner requested the wrong BTF name before execution (**zero eBPF cases**). 208 observations / 42 windows prepared. Failed attempts retained. Raw: [results/u-self-links-20261009.tar.gz](../../results/u-self-links-20261009.tar.gz); summary: [results/u-self-links-20261009/summary.json](../../results/u-self-links-20261009/summary.json). New narrow contracts frozen while testing the operator-approved typed-object memory model. |
-| Retire per-variable CPU arrays; retain original Linux section and CPU-index signatures | **0 new functions**. Canonical stock four-vCPU KVM accepts the actual `.data..percpu` but rejects its pointer producer BTF (`Invalid type_id`); typed-base read/write admission is **open**. Standard kfunc returned-memory bounds start at the returned address, whereas GS returns a relocation delta; relabeling it would be unsound. No replacement representation; GS sites remain unresolved. **WK retirement delta pending** | **Not run: prerequisite failed.** Load-only controls: existing `this_cpu_off` read admitted, write rejected read-only, delta dereference rejected scalar. Assembly pass builds; seven host suites pass, including unchanged original scheduler bodies/signatures and ordinary-memory controls. Raw: [results/u-percpu-base-20261009.tar.gz](../../results/u-percpu-base-20261009.tar.gz); summary: [results/u-percpu-base-20261009/summary.json](../../results/u-percpu-base-20261009/summary.json); rule: `docs/idioms/per-cpu-pointers.md`. This continuation audits the upstream return contracts; no new execution or admission claim. Audit and four selected writer type-pass diagnostics: [results/u-next-effects-20261009.tar.gz](../../results/u-next-effects-20261009.tar.gz), [results/u-next-effects-20261009/summary.json](../../results/u-next-effects-20261009/summary.json). |
+| Call-scoped LLVM lifetimes for compiler-owned scalar argument packets | **Pending WK.** Frozen `001808Z` replay restores one compilation, `show_stat`: 33 packets; maximum stack offset **384 bytes**. No admission gain claimed. | **256/256** generic mixed-width, sequential/nested-call outputs match separate four-vCPU native/BPF KVM. Old packet pass fails this control's stock stack limit; existing ABI suite passes. Original `show_stat` execution is unmeasured. |
+| Typed-object memory model | **0; candidate rejected as unsafe.** Allowed pointer field also admits scalar `7`; no new write/provenance contracts or current-task-only binding. | **64/64** valid `device_is_bound` outputs and **5/5** current-task KOperation + original inlined `task_prio` outputs match separate guests. Writes load-only; global BTF ambiguity remains open. [Combined verdicts](../../docs/idioms/kernel-writes.md). |
+| Retire per-variable CPU arrays; keep original Linux layout | **0 new functions; blocked.** Stock rejects the whole-DATASEC producer BTF. No substitute representation. | Typed base read/write prerequisite fails; no end-state execution claim. [Rule/control](../../docs/idioms/per-cpu-pointers.md). |
 
-## Open problems and evidence
+## Regressions and next WK check
 
-The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
+The original **fourteen U loop/store regression bodies are restored** in
+completed runs. Active `001808Z` has eight previously admitted GS bodies now
+failing compilation; its early checkpoint has six CPU-offset body rejections.
+These require a sound per-CPU memory model; restoring arrays would change Linux
+addresses. Three other early losses are **not checked**: their load drivers
+stop before the source body. The separate `show_stat` compilation loss is
+repaired by the packet rule above; WK must measure admission in its next run.
+No full run, new loop probe or narrow memory contract was launched.
 
-Recorded raw evidence: [results/u-self-links-20261009.tar.gz](../../results/u-self-links-20261009.tar.gz), [results/u-self-links-20261009/summary.json](../../results/u-self-links-20261009/summary.json), [results/u-percpu-base-20261009.tar.gz](../../results/u-percpu-base-20261009.tar.gz), [results/u-percpu-base-20261009/summary.json](../../results/u-percpu-base-20261009/summary.json).
+Raw: `results/u-packet-lifetimes-20261010.tar.gz` (retained `summary.json`),
+`results/u-typed-memory-20261010.tar.gz`,
+`results/u-current-task-control-20261010.tar.gz`.
+[One-function replay](replay-packet-lifetimes.py) changes only the packet pass
+in WK's frozen recipe. Canonical IR/BTF/images are read in place; raw outputs
+are compressed and this step's scratch build is removed.
 
-[Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#status).
+[Earlier rounds and the incomplete `init_rt_rq` execution](../../docs/history/2026-10-10-u-imports-rounds.md#status).
