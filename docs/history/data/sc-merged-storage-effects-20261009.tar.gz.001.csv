@@ -7870,3 +7870,5 @@ docs/history/data/sc-merged-storage-effects-20261009.tar.gz.md,33,prior_analysis
 docs/history/data/sc-merged-storage-effects-20261009.tar.gz.md,34,prior_analysis,text,
 docs/history/data/sc-merged-storage-effects-20261009.tar.gz.md,35,prior_analysis,text,"Raw retained: 3 extraction limitations. sc-merged-storage-effects-20261009/before-discovery.json: 118432468 sc-merged-storage-effects-20261009/guarded-discovery.json: 119023316 Key extract exceeded 900,000 bytes; raw retained. Full limitation fields are in the CSV."
 docs/history/data/sc-merged-storage-effects-20261009.tar.gz.md,36,prior_analysis,text,
+sc-merged-storage-effects-20261009.tar.gz,0,retention,freed_allocated_bytes,22822912
+sc-merged-storage-effects-20261009.tar.gz,0,retention,deleted_after_pushed_commit,4c41c02a546bd42682539c7cbe55ba3a455d27ef
