@@ -4,7 +4,8 @@ A descriptor census and an active-call census can both be empty while a file sti
 
 ## What happened
 
-On 2026-10-10 [6ff53604](https://github.com/eunomia-bpf/ebpfos/commit/6ff53604),
+The 2026-10-10 [6ff53604](https://github.com/eunomia-bpf/ebpfos/commit/6ff53604) commit records the queued-file control.
+
 The [queued SCM_RIGHTS prototype](../../experiments/proto/scm-rights-queued-file/README.md)
 ran 36 native KVM cases with ring/linear objects. After sending a reader,
 closing its only installed descriptor, closing the sending socket and holding

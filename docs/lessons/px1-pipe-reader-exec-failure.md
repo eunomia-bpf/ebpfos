@@ -4,7 +4,8 @@ Attempting exec does not itself end entered sibling calls or authorize closing t
 
 ## What happened
 
-On 2026-10-10 [7fb90247](https://github.com/eunomia-bpf/ebpfos/commit/7fb90247),
+The 2026-10-10 [7fb90247](https://github.com/eunomia-bpf/ebpfos/commit/7fb90247) commit records the failed-exec control.
+
 The [failed-exec prototype](../../experiments/proto/pipe-reader-exec-failure/README.md)
 ran 24 native KVM cases: ring/linear objects, a missing pathname or unsupported
 executable format, and reader close-on-exec flags set or cleared. Exec returned

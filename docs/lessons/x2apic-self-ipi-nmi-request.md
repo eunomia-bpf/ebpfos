@@ -4,7 +4,8 @@ An interrupt API's vector name does not establish its delivery mode. A completed
 
 ## What happened
 
-On 2026-10-10 [e6b47f92](https://github.com/eunomia-bpf/ebpfos/commit/e6b47f92),
+The 2026-10-10 [e6b47f92](https://github.com/eunomia-bpf/ebpfos/commit/e6b47f92) commit preserves the failed setups and corrected control.
+
 The first [NMI private-stack control](../../experiments/proto/private-stack-nmi/README.md)
 called `__apic_send_IPI_self(NMI_VECTOR)` with task IRQs disabled. Its Linux
 KVM guest selected physical x2APIC routing. All 256 native attempts timed
