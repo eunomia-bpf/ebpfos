@@ -1,0 +1,2 @@
+run,stage,guest_ran,exit_status,diagnostic
+results/px1-scm-rights-cycle-collection-20261010a,C++ client build,0,1,poll_events defined but not used; -Werror=unused-function
