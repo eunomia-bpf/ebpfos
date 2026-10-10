@@ -12,6 +12,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Compilation and lifting
 
+- [A separately merged adapter bypassed source analysis](lessons/launch-adapter-outside-source-analysis.md) — Adding executable glue after the compiler’s source analysis means the admitted image contains code whose pointers and imports were not analyzed with the rest of the source.
 - [A late builtin introduced reads after the address ABI changed](lessons/late-builtin-address-reads.md) — LLVM expanded a retained defined comparison into direct reads after source reads had been outlined.
 - [A struct-only storage analysis missed pointer-array slots](lessons/nested-pointer-array-analysis-gap.md) — A storage analysis that descends only through structs cannot locate pointer slots inside arrays.
 - [Generated load wrappers hid the actual pointer storage slot](lessons/compiler-wrapper-induced-pointer-analysis-opacity.md) — A compiler-generated shared wrapper can make an ordinary source load look like a general opaque call.
@@ -368,6 +369,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Measurement
 
+- [An unavailable comparison was treated as an overhead result](lessons/missing-comparison-as-performance-evidence.md) — Failure to construct a feature-equivalent comparison leaves a measurement incomplete.
 - [Cached preparation omitted the source target-set reports](lessons/cached-source-binding-reports.md) — Caching the same preparation's reports and normalized settings restored current target attribution without new admission claims.
 - [Raw compilation rows stopped reporting after the guest loads finished](lessons/report-enrichment-after-load.md) — Missing candidate annotations broke host publication, which was recovered from saved stock records without rerunning KVM.
 - [A focused copy fixture bypassed the full pass’s earlier lowering](lessons/fixture-bypassed-production-pass-order.md) — A test of one production helper does not cover the complete compiler pass when an earlier transformation consumes the same source operation first.
@@ -571,6 +573,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Infrastructure
 
+- [Success markers hid a failed QEMU process](lessons/qemu-exit-ignored-after-success-markers.md) — A guest can print passing stage markers before the VM process fails.
 - [Some compiler result tables have no header row](lessons/headerless-result-tables.md) — Positional retention repaired dropped first records while marking information that duplicate inferred keys could not recover.
 - [An interrupted replay left its request outside the pending queue](lessons/interrupted-replay-request.md) — The running marker stranded a failed request, requiring explicit incomplete evidence and a separate fresh timing trial.
 - [Equivalent JSON records produced different identity bytes](lessons/dictionary-order-dependent-record-digest.md) — A record digest depends on serialization bytes, not just the represented dictionary.

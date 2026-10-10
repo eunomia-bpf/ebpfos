@@ -110,6 +110,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-14:** [Aggregate operation latency included sample output](../lessons/sample-output-inside-operation-timer.md) — Both historical runners repaired aggregate latency; broad performance remained unproven.
 - **07-14:** [A writing review lacked its starting baseline](../lessons/missing-writing-entry-baseline.md) — Historical process repaired; no current runtime snapshot requirement.
 - **07-14:** [A rewrite removed required semantic observations](../lessons/rewrite-erased-semantic-obligations.md) — Historical omissions restored; full compiled-source coverage remains open.
+- **07-14:** [An unavailable comparison was treated as an overhead result](../lessons/missing-comparison-as-performance-evidence.md) — Historical interpretation corrected; matched end-state performance remains open.
 - **07-21:** [The completion check required an event the runner never emitted](../lessons/completion-event-name-drift.md) — Producer and completion names aligned; three scoped KVM runs completed.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-26:** [Each experiment copied its privileged lifecycle](../lessons/copied-privileged-experiment-lifecycle.md) — Shared lifecycle repaired in the historical experiments; no unsafe detach established.
@@ -284,9 +285,11 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-08:** [Atomic flags and old values needed the source result layout](../lessons/atomic-result-aggregate-layout.md) — Supported source result layouts repaired before the recorded atomic execution.
 - **09-08:** [A predecessor-chain search missed alignment facts across joins](../lessons/unique-predecessor-walk-missed-dominating-facts.md) — CFG analysis repaired bounded alignment coverage; whole pointer admission remained open.
 - **09-08:** [Generated load wrappers hid the actual pointer storage slot](../lessons/compiler-wrapper-induced-pointer-analysis-opacity.md) — Exact wrapper analysis repaired; zero actual full-image materializations and unresolved lifetime retained.
+- **09-08:** [A separately merged adapter bypassed source analysis](../lessons/launch-adapter-outside-source-analysis.md) — Analysis boundary repaired; source-root pointer authority and compiled bootstrap remain open.
 - **09-09:** [Freelist storage overwrote a constructed slab payload](../lessons/slab-constructor-freelist-storage.md) — Historical payload repair recorded; complete compiled allocator bootstrap remains **open**.
 - **09-09:** [Flat allocator pools placed objects across slab page boundaries](../lessons/slab-slot-geometry-versus-flat-pool.md) — Frozen geometry repaired; complete compiled allocator/bootstrap remains open.
 - **09-09:** [A struct-only storage analysis missed pointer-array slots](../lessons/nested-pointer-array-analysis-gap.md) — Nested slot traversal repaired; exported dynamic table authority remained open.
+- **09-09:** [Success markers hid a failed QEMU process](../lessons/qemu-exit-ignored-after-success-markers.md) — Runner repaired; real full compiled-workload completion remains open.
 - **09-16:** [A sentinel-loop countdown overwrote the lookup result](../lessons/sentinel-loop-result-clobber.md) — Fixed in the recorded scope.
 - **09-17:** [A copied object's address was not the original Linux address](../lessons/address-representation-substitution.md) — Copy/alias route retired; source addresses and object identity remain **open**.
 - **09-18:** [A numeric counter or free call did not prove lifetime](../lessons/allocation-reference-protocols.md) — Census clarified; actual producer/alias/release protocols remain **open**.
