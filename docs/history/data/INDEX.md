@@ -1365,28 +1365,28 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | m2-user-memory-stage-review-20261007.tar.gz | 95,113,216 | 2026-10-07 | M2: m2-user-memory-stage-review-20261007 | [analysis](m2-user-memory-stage-review-20261007.tar.gz.md) | [CSV](m2-user-memory-stage-review-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | m2-vma-notify-round-20261007.tar.gz | 31,682,560 | 2026-10-07 | M2: m2-vma-notify-round-20261007 | [analysis](m2-vma-notify-round-20261007.tar.gz.md) | [CSV](m2-vma-notify-round-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | m2-vma-protection-load-20261007.tar.gz | 2,596,864 | 2026-10-07 | M2: m2-vma-protection-load-20261007 | [analysis](m2-vma-protection-load-20261007.tar.gz.md) | [CSV](m2-vma-protection-load-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| m2-vma-protection-round-20261007.tar.gz | 21,901,312 | 2026-10-07 | M2: m2-vma-protection-round-20261007 |  |  | retained archive |
-| m2-vma-protection-source-20261007.tar.gz | 12,353,536 | 2026-10-07 | M2: m2-vma-protection-source-20261007 |  |  | retained archive |
-| m2-wait-callers-20261007.tar.gz | 147,456 | 2026-10-07 | M2: m2-wait-callers-20261007 |  |  | retained archive |
-| m2-wait-effects-20261007.tar.gz | 69,632 | 2026-10-07 | M2: m2-wait-effects-20261007 |  |  | retained archive |
-| m2-wait-handover-20261007.tar.gz | 200,704 | 2026-10-07 | M2: m2-wait-handover-20261007 |  |  | retained archive |
-| m2-wait-liveness-20261007.tar.gz | 90,112 | 2026-10-07 | M2: m2-wait-liveness-20261007 |  |  | retained archive |
-| m2-widen-migration-20261007.tar.gz | 5,623,808 | 2026-10-07 | M2: m2-widen-migration-20261007 |  |  | retained archive |
-| m2-widen-migration-round-20261007.tar.gz | 21,250,048 | 2026-10-07 | M2: m2-widen-migration-round-20261007 |  |  | retained archive |
-| m2-write-admission-20261007.tar.gz | 2,531,328 | 2026-10-07 | M2: m2-write-admission-20261007 |  |  | retained archive |
-| m2-write-source-evidence-20261007.tar.gz | 11,968,512 | 2026-10-07 | M2: m2-write-source-evidence-20261007 |  |  | retained archive |
+| m2-vma-protection-round-20261007.tar.gz | 21,901,312 | 2026-10-07 | M2: m2-vma-protection-round-20261007 | [analysis](m2-vma-protection-round-20261007.tar.gz.md) | [CSV](m2-vma-protection-round-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| m2-vma-protection-source-20261007.tar.gz | 12,353,536 | 2026-10-07 | M2: m2-vma-protection-source-20261007 | [analysis](m2-vma-protection-source-20261007.tar.gz.md) | [CSV](m2-vma-protection-source-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| m2-wait-callers-20261007.tar.gz | 147,456 | 2026-10-07 | M2: m2-wait-callers-20261007 | [analysis](m2-wait-callers-20261007.tar.gz.md) | [CSV](m2-wait-callers-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| m2-wait-effects-20261007.tar.gz | 69,632 | 2026-10-07 | M2: m2-wait-effects-20261007 | [analysis](m2-wait-effects-20261007.tar.gz.md) | [CSV](m2-wait-effects-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| m2-wait-handover-20261007.tar.gz | 200,704 | 2026-10-07 | M2: m2-wait-handover-20261007 | [analysis](m2-wait-handover-20261007.tar.gz.md) | [CSV](m2-wait-handover-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| m2-wait-liveness-20261007.tar.gz | 90,112 | 2026-10-07 | M2: m2-wait-liveness-20261007 | [analysis](m2-wait-liveness-20261007.tar.gz.md) | [CSV](m2-wait-liveness-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| m2-widen-migration-20261007.tar.gz | 5,623,808 | 2026-10-07 | M2: m2-widen-migration-20261007 | [analysis](m2-widen-migration-20261007.tar.gz.md) | [CSV](m2-widen-migration-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| m2-widen-migration-round-20261007.tar.gz | 21,250,048 | 2026-10-07 | M2: m2-widen-migration-round-20261007 | [analysis](m2-widen-migration-round-20261007.tar.gz.md) | [CSV](m2-widen-migration-round-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| m2-write-admission-20261007.tar.gz | 2,531,328 | 2026-10-07 | M2: m2-write-admission-20261007 | [analysis](m2-write-admission-20261007.tar.gz.md) | [CSV](m2-write-admission-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| m2-write-source-evidence-20261007.tar.gz | 11,968,512 | 2026-10-07 | M2: m2-write-source-evidence-20261007 | [analysis](m2-write-source-evidence-20261007.tar.gz.md) | [CSV](m2-write-source-evidence-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | contributor-m2-pipe-limits-canonical-20261007.tar.gz | 2,494,464 | 2026-10-07 | contributor: contributor-m2-pipe-limits-canonical-20261007 |  |  | retained archive |
 | contributor-m2-pipe-limits-kvm-20261007.tar.gz | 25,440,256 | 2026-10-07 | contributor: contributor-m2-pipe-limits-kvm-20261007 |  |  | retained archive |
-| contributor-sweep-refcount32-20261007.tar.gz | 24,576 | 2026-10-07 | contributor: contributor-sweep-refcount32-20261007 |  |  | retained archive |
-| p-asm-abi-batch-20261007.tar.gz | 73,728 | 2026-10-07 | P: p-asm-abi-batch-20261007 |  |  | retained archive |
-| p-asm-attribution-20261007.tar.gz | 11,640,832 | 2026-10-07 | P: p-asm-attribution-20261007 |  |  | retained archive |
-| p-asm-avx-opt-probes-20261007.tar.gz | 192,512 | 2026-10-07 | P: p-asm-avx-opt-probes-20261007 |  |  | retained archive |
-| p-asm-batch-20261007.tar.gz | 45,056 | 2026-10-07 | P: p-asm-batch-20261007 |  |  | retained archive |
-| p-asm-blake-20261007.tar.gz | 2,633,728 | 2026-10-07 | P: p-asm-blake-20261007 |  |  | retained archive |
-| p-asm-blake-avx-20261007.tar.gz | 1,478,656 | 2026-10-07 | P: p-asm-blake-avx-20261007 |  |  | retained archive |
-| p-asm-blake-avx-folded-20261007.tar.gz | 2,482,176 | 2026-10-07 | P: p-asm-blake-avx-folded-20261007 |  |  | retained archive |
-| p-asm-blake-counted-20261007.tar.gz | 3,428,352 | 2026-10-07 | P: p-asm-blake-counted-20261007 |  |  | retained archive |
-| p-asm-blake-sse-folded-20261007.tar.gz | 2,953,216 | 2026-10-07 | P: p-asm-blake-sse-folded-20261007 |  |  | retained archive |
+| contributor-sweep-refcount32-20261007.tar.gz | 24,576 | 2026-10-07 | contributor: contributor-sweep-refcount32-20261007 | [analysis](omp-sweep-refcount32-20261007.tar.gz.md) | [CSV](omp-sweep-refcount32-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-abi-batch-20261007.tar.gz | 73,728 | 2026-10-07 | P: p-asm-abi-batch-20261007 | [analysis](p-asm-abi-batch-20261007.tar.gz.md) | [CSV](p-asm-abi-batch-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-attribution-20261007.tar.gz | 11,640,832 | 2026-10-07 | P: p-asm-attribution-20261007 | [analysis](p-asm-attribution-20261007.tar.gz.md) | [CSV](p-asm-attribution-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-asm-avx-opt-probes-20261007.tar.gz | 192,512 | 2026-10-07 | P: p-asm-avx-opt-probes-20261007 | [analysis](p-asm-avx-opt-probes-20261007.tar.gz.md) | [CSV](p-asm-avx-opt-probes-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-asm-batch-20261007.tar.gz | 45,056 | 2026-10-07 | P: p-asm-batch-20261007 | [analysis](p-asm-batch-20261007.tar.gz.md) | [CSV](p-asm-batch-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-blake-20261007.tar.gz | 2,633,728 | 2026-10-07 | P: p-asm-blake-20261007 | [analysis](p-asm-blake-20261007.tar.gz.md) | [CSV](p-asm-blake-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-blake-avx-20261007.tar.gz | 1,478,656 | 2026-10-07 | P: p-asm-blake-avx-20261007 | [analysis](p-asm-blake-avx-20261007.tar.gz.md) | [CSV](p-asm-blake-avx-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-blake-avx-folded-20261007.tar.gz | 2,482,176 | 2026-10-07 | P: p-asm-blake-avx-folded-20261007 | [analysis](p-asm-blake-avx-folded-20261007.tar.gz.md) | [CSV](p-asm-blake-avx-folded-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-blake-counted-20261007.tar.gz | 3,428,352 | 2026-10-07 | P: p-asm-blake-counted-20261007 | [analysis](p-asm-blake-counted-20261007.tar.gz.md) | [CSV](p-asm-blake-counted-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-blake-sse-folded-20261007.tar.gz | 2,953,216 | 2026-10-07 | P: p-asm-blake-sse-folded-20261007 | [analysis](p-asm-blake-sse-folded-20261007.tar.gz.md) | [CSV](p-asm-blake-sse-folded-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-asm-blake-stack-control-20261007.tar.gz | 4,096 | 2026-10-07 | P: p-asm-blake-stack-control-20261007 |  |  | retained archive |
 | p-asm-copy-chain-20261007.tar.gz | 282,624 | 2026-10-07 | P: p-asm-copy-chain-20261007 |  |  | retained archive |
 | p-asm-copy-entry-20261007.tar.gz | 278,528 | 2026-10-07 | P: p-asm-copy-entry-20261007 |  |  | retained archive |
