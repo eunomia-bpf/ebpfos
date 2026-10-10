@@ -710,6 +710,7 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 
 ## Infrastructure
 
+- [Concatenated JIT bytes lost the functions’ address layout](lessons/concatenated-jit-export-lost-function-layout.md) — Native byte offsets did not preserve gaps between actual compiler-guest function allocations.
 - [Preparation cache hits still repeated large recursive source walks](lessons/repeated-recursive-source-closure-walks.md) — Shared recursive-group closures preserved complete graph facts while reducing scoped host traversal time.
 
 - [The selected self-IPI method did not construct an NMI request](lessons/x2apic-self-ipi-nmi-request.md) — Observed handler delivery and the selected APIC driver distinguished a failed vector-only setup from the corrected NMI request.
