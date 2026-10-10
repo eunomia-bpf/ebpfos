@@ -1,36 +1,15 @@
-# px1-rollback-packet-pipe-drain-20261010a
+# Packet-pipe rollback removes bytes a short read never returns
 
-Recorded 2026-10-10 from `results/px1-rollback-packet-pipe-drain-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px1-rollback-packet-pipe-drain-20261010a/`. A native C module and C++ client built with GCC/G++ 13.3.0 run in four-vCPU KVM on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63; GNU ld 2.42 and QEMU 8.2.2 are retained. This is a native pipe experiment, with no eBPF admission or compiler change. The [owner analysis](../../../experiments/proto/rollback-packet-pipe-drain/analysis.md) describes the executed fixture.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 rollback packet pipe drain 20261010a. The commands, tables and diagnostics below define the recoverable scope.
+Fresh nonblocking ordinary and packet (`O_DIRECT`) pipes receive module-owned uppercase bytes and another process's lowercase bytes. Socket handshakes fix writer order; both writers finish before rollback, and the receiver starts afterward. Full writes fit the pipe. The fixture injects EIO and restores local generation, counter, status and result fields. It compares draining everything, reading once with capacity equal to the module's write, and a separately executed matched failure before that write.
 
-Recorded command/input/tool observations:
+The [case and verdict extract](px1-rollback-packet-pipe-drain-20261010a.cases.csv) preserves payloads, controls, buffer occupancy, flags, restored state and timing. Full draining removes the other writer's bytes too. A count-limited read can consume the wrong producer's packet; a short packet read removes its uncopied tail, and a positive short return can leave the module's packet queued. A received length matching the control can still contain the wrong bytes. Restoring local fields does not restore the pipe's observed history.
 
-- `px1-rollback-packet-pipe-drain-20261010a/console.log.gz`: Booting from ROM...[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+The inherited `discarded_bytes` field measures copied drain bytes. `removed_bytes` measures the independent queue-occupancy difference; `unreported_bytes` is their difference. Those quantities must remain separate. Ordinary writes merge into a buffer, while packet writes retain separate buffers. The extract repairs only the specifically observed input-device, watchdog and terminal-result insertions in its parsing view; retained fragments identify every repair and raw remains unchanged. See the [serial-record lesson](../../lessons/interleaved-serial-records.md) and [packet-pipe lesson](../../lessons/px1-packet-pipe-read-removes-more-than-return.md).
 
-Observed results (source statements, including failed attempts):
+Current assessment: all designed comparisons complete, including deliberate history mismatches. Rollback timings include instrumentation and exclude snapshots, ioctl, process joins and receiver reads; they are no general replacement bound or strategy ranking. No concurrent receiver, partial write, mode transition, code publication, migration or reclamation is tested. This native fixture supplies no Linux transaction guarantee or WK gain.
 
-- `px1-rollback-packet-pipe-drain-20261010a/summary.txt`: PX1_ROW index=0 method=0 packet=0 order=0 own_bytes=1 other_bytes=1 pattern=0 repeat=0 own_write=1 discarded_bytes=2 discarded_lo=27457 discarded_hi=0 discard_calls=2 discard_result=-11 failure=-5 candidate_generation=2 candidate_counter=101 candidate_status=0 candidate_result=1 restored_generation=1 restored_counter=100 restored_status=-115 restored_result=-1 before_slots=1 before_bytes=2 before_flags=16 after_slots=0 after_bytes=0 removed_bytes=2 errors=0 write_begin_ns=885816420 write_end_ns=885818620 write_ns=2200 rollback_begin_ns=886188990 rollback_end_ns=886190940 rollback_ns=1950 other_write=1 other_errno=0 other_begin_ns=88
-- `px1-rollback-packet-pipe-drain-20261010a/summary.txt`: PX1_ROW index=1 method=0 packet=0 order=0 own_bytes=1 other_bytes=1 pattern=0 repeat=1 own_write=1 discarded_bytes=2 discarded_lo=27457 discarded_hi=0 discard_calls=2 discard_result=-11 failure=-5 candidate_generation=2 candidate_counter=101 candidate_status=0 candidate_result=1 restored_generation=1 restored_counter=100 restored_stat[    1.305071] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
-- `px1-rollback-packet-pipe-drain-20261010a/summary.txt`: PX1_ROW index=2 method=0 packet=0 order=0 own_bytes=1 other_bytes=1 pattern=1 repeat=0 own_write=1 discarded_bytes=2 discarded_lo=28762 discarded_hi=0 discard_calls=2 discard_result=-11 failure=-5 candidate_generation=2 candidate_counter=101 candidate_status=0 candidate_result=1 restored_generation=1 restored_counter=100 restored_status=-115 restored_result=-1 before_slots=1 before_bytes=2 before_flags=16 after_slots=0 after_bytes=0 removed_bytes=2 errors=0 write_begin_ns=908873780 write_end_ns=908874960 write_ns=1180 rollback_begin_ns=909107470 rollback_end_ns=909108500 rollback_ns=1030 other_write=1 other_errno=0 other_begin_ns=90
-- `px1-rollback-packet-pipe-drain-20261010a/summary.txt.gz`: PX1_ROW index=191 method=2 packet=1 order=1 own_bytes=7 other_bytes=5 pattern=1 repeat=1 own_write=0 discarded_bytes=0 discarded_lo=0 discarded_hi=0 discard_calls=0 discard_result=0 failure=-5 candidate_generation=2 candidate_counter=107 candidate_status=-115 candidate_result=-1 restored_generation=1 restored_counter=100 restored_status=-115 restored_result=-1 before_slots=1 before_bytes=5 before_flags=8 after_slots=1 after_bytes=5 removed_bytes=0 errors=0 write_begin_ns=0 write_end_ns=0 write_ns=0 rollback_begin_ns=4879623349 rollback_end_ns=4879623389 rollback_ns=40 other_write=5 other_errno=0 other_begin_ns=4879481319 other_end_n
-- `px1-rollback-packet-pipe-drain-20261010a/summary.txt.gz`: PX1_CLIENT cases=192 received_bytes=400 discarded_bytes=672 removed_bytes=688 mismatches=96 status=pass
-- `px1-rollback-packet-pipe-drain-20261010a/summary.txt.gz`: PX1_EXIT=0
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 7 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px1-rollback-packet-pipe-drain-20261010a.001.csv](px1-rollback-packet-pipe-drain-20261010a.001.csv), [px1-rollback-packet-pipe-drain-20261010a.002.csv](px1-rollback-packet-pipe-drain-20261010a.002.csv), [px1-rollback-packet-pipe-drain-20261010a.003.csv](px1-rollback-packet-pipe-drain-20261010a.003.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
