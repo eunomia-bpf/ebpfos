@@ -1,0 +1,7 @@
+member,line_in_preview,record,key,value
+sc-guarded-objects-20261010:artifact-counts,0,json,regular_files,4
+sc-guarded-objects-20261010:artifact-counts,0,json,member_bytes,2348
+sc-guarded-objects-20261010:artifact-counts,0,json,extensions..jsonl,1
+sc-guarded-objects-20261010:artifact-counts,0,json,extensions..log,1
+sc-guarded-objects-20261010:artifact-counts,0,json,extensions..ll,1
+sc-guarded-objects-20261010:artifact-counts,0,json,extensions..cpp,1
