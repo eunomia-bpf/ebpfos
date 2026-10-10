@@ -1,5 +1,7 @@
 # contributor-net-veth-difftest-20261002T022224Z.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/omp-net-veth-difftest-20261002T022224Z.tar.gz`. Run date 2026-10-02T02:22:24Z (name); lane contributor; stored allocation 9,662,464 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -35,10 +37,10 @@ Observed results (source statements, including failed attempts):
 - `omp-net-veth-difftest-20261002T022224Z/difftest/console.log`: [    0.000000] Command line: console=ttyS0 panic=-1
 - `omp-net-veth-difftest-20261002T022224Z/difftest/console.log`: [    0.020399] Kernel command line: console=ttyS0 panic=-1
 
-The extract contains 354 observation/field/table rows from 0 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 1 observation/field/table rows from 0 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
 Inspection listed 1,070 regular files and read 7 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
 
-CSV extracts: [contributor-net-veth-difftest-20261002T022224Z.tar.gz.001.csv](omp-net-veth-difftest-20261002T022224Z.tar.gz.001.csv).
+CSV extracts: [contributor-net-veth-difftest-20261002T022224Z.tar.gz.key-001.csv](omp-net-veth-difftest-20261002T022224Z.tar.gz.key-001.csv).

@@ -1,5 +1,7 @@
 # kfifo-lifecycle-persistent16migrate-20261003.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/kfifo-lifecycle-persistent16migrate-20261003.tar.gz`. Run date 2026-10-03 (name); lane KFIFO; stored allocation 4,431,872 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -44,7 +46,7 @@ Observed results (source statements, including failed attempts):
 - `kfifo-lifecycle-persistent16migrate-20261003/memcpy/compiler/identity.txt`: 442804991b294dd8c4eca7213bf913cd07a1492de08da6d2629000adcb42b85f  /workspaces/repository/tools/componentizer/plan/x86_ir_pass.cpp
 - `kfifo-lifecycle-persistent16migrate-20261003/memcpy/compiler/identity.txt`: 84ab701e767225ae1261d9c9e74f14d2daff8f063343ff7342ae5350e511c067  /workspaces/repository/results/kfifo-lifecycle-persistent16migrate-20261003/memcpy/compiler/x86-ir-pass.so
 
-The extract contains 1,322 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 368 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -55,4 +57,4 @@ Extraction limitations; raw is retained for further review:
 - kfifo-lifecycle-persistent16migrate-20261003/bsr/compiler/sources/lib/kfifo/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - kfifo-lifecycle-persistent16migrate-20261003/memcpy/compiler/sources/lib/kfifo/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
 
-CSV extracts: [kfifo-lifecycle-persistent16migrate-20261003.tar.gz.001.csv](kfifo-lifecycle-persistent16migrate-20261003.tar.gz.001.csv).
+CSV extracts: [kfifo-lifecycle-persistent16migrate-20261003.tar.gz.key-001.csv](kfifo-lifecycle-persistent16migrate-20261003.tar.gz.key-001.csv).

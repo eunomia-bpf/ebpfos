@@ -1,5 +1,7 @@
 # u-imports-typed-entry-20261002.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/u-imports-typed-entry-20261002.tar.gz`. Run date 2026-10-02 (name); lane U; stored allocation 19,755,008 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -47,7 +49,7 @@ Observed results (source statements, including failed attempts):
 - `u-imports-typed-entry-20261002/kvm/guest-syscall.log`: ; if (frame->object_id == 8192ULL) result = default_read_file(0, (char *)(unsigned long)address, count, 0); @ wrapper.c:52
 - `u-imports-typed-entry-20261002/kvm/qemu-syscall-exit-code.txt`: 1
 
-The extract contains 6,125 observation/field/table rows from 14 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 4,277 observation/field/table rows from 14 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -66,4 +68,4 @@ Extraction limitations; raw is retained for further review:
 
 10 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 
-CSV extracts: [u-imports-typed-entry-20261002.tar.gz.001.csv](u-imports-typed-entry-20261002.tar.gz.001.csv).
+CSV extracts: [u-imports-typed-entry-20261002.tar.gz.key-001.csv](u-imports-typed-entry-20261002.tar.gz.key-001.csv).

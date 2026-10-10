@@ -1,0 +1,10 @@
+member,line_in_preview,record,key,value
+u-imports-unused-entry-20261002/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00213-gf22125085ecf (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #19 SMP PREEMPT_DYNAMIC Fri Oct  2 02:56:44 UTC 2026"
+u-imports-unused-entry-20261002/guest.log,816,observation,text,libbpf: BTF loading error: -22
+u-imports-unused-entry-20261002/guest.log,2040,observation,text,[287] FUNC ops_provider type_id=286 Invalid arg#1
+u-imports-unused-entry-20261002/guest.log,2040,field,type_id,286
+u-imports-unused-entry-20261002/guest.log,2046,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+u-imports-unused-entry-20261002/guest.log,2158,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-imports-unused-entry-20261002/guest.log,2164,observation,text,PROGRAM ops_provider PASS fd=3
+u-imports-unused-entry-20261002/guest.log,2164,field,fd,3
+u-imports-unused-entry-20261002/guest.log,2166,observation,text,LOAD_RESULT 0
