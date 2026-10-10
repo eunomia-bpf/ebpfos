@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-10T11:41:10.385363+00:00. 2821 entries.
+Inventory updated 2026-10-10T11:44:55.583999+00:00. 2821 entries.
 
-Recorded retained storage: 28,458,225,664 allocated bytes (26.504 GiB). Raw storage freed and recorded in this inventory: 53,915,217,920 allocated bytes (50.212 GiB).
+Recorded retained storage: 28,454,625,280 allocated bytes (26.500 GiB). Raw storage freed and recorded in this inventory: 53,918,818,304 allocated bytes (50.216 GiB).
 
 Coverage and remaining evidence limits: [review](REVIEW.md), [totals](review.csv).
 
@@ -2611,7 +2611,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | px3-interrupt-rcu-pointers-20261010-01 | 98,304 | 2026-10-10 | PX3: px3-interrupt-rcu-pointers-20261010-01 | [px3-interrupt-rcu-pointers-20261010-01.md](../../../docs/history/data/px3-interrupt-rcu-pointers-20261010-01.md) | [px3-interrupt-rcu-pointers-20261010-01.001.csv](../../../docs/history/data/px3-interrupt-rcu-pointers-20261010-01.001.csv) | retained directory |
 | px3-interrupt-rcu-pointers-20261010-02 | 172,032 | 2026-10-10 | PX3: px3-interrupt-rcu-pointers-20261010-02 | [px3-interrupt-rcu-pointers-20261010-02.md](../../../docs/history/data/px3-interrupt-rcu-pointers-20261010-02.md) | [px3-interrupt-rcu-pointers-20261010-02.001.csv](../../../docs/history/data/px3-interrupt-rcu-pointers-20261010-02.001.csv) | retained directory |
 | px3-interrupt-rcu-pointers-20261010-03 | 225,280 | 2026-10-10 | PX3: px3-interrupt-rcu-pointers-20261010-03 | [px3-interrupt-rcu-pointers-20261010-03.md](../../../docs/history/data/px3-interrupt-rcu-pointers-20261010-03.md) | [px3-interrupt-rcu-pointers-20261010-03.001.csv](../../../docs/history/data/px3-interrupt-rcu-pointers-20261010-03.001.csv) | retained directory |
-| px3-interrupt-smap-access-flag-20261010-01 | 15,314,944 | 2026-10-10 | PX3: px3-interrupt-smap-access-flag-20261010-01 | [px3-interrupt-smap-access-flag-20261010-01.md](../../../docs/history/data/px3-interrupt-smap-access-flag-20261010-01.md) | [px3-interrupt-smap-access-flag-20261010-01.001.csv](../../../docs/history/data/px3-interrupt-smap-access-flag-20261010-01.001.csv) | retained directory (further review retained) |
+| px3-interrupt-smap-access-flag-20261010-01 | 15,314,944 | 2026-10-10 | PX3: px3-interrupt-smap-access-flag-20261010-01 | [px3-interrupt-smap-access-flag-20261010-01.md](../../../docs/history/data/px3-interrupt-smap-access-flag-20261010-01.md) | [px3-interrupt-smap-access-flag-20261010-01.001.csv](../../../docs/history/data/px3-interrupt-smap-access-flag-20261010-01.001.csv), [measurements.csv](../../../experiments/proto/interrupt-smap-access-flag/measurements.csv) | retained directory |
 | px3-invlpg-completion-order-20261010-01 | 15,355,904 | 2026-10-10 | PX3: px3-invlpg-completion-order-20261010-01 | [px3-invlpg-completion-order-20261010-01.md](../../../docs/history/data/px3-invlpg-completion-order-20261010-01.md) | [px3-invlpg-completion-order-20261010-01.001.csv](../../../docs/history/data/px3-invlpg-completion-order-20261010-01.001.csv) | retained directory |
 | px3-koperations-20261010-01.tar.gz | 12,288 | 2026-10-10 | PX3: px3-koperations-20261010-01 | [px3-koperations-20261010-01.tar.gz.md](../../../docs/history/data/px3-koperations-20261010-01.tar.gz.md) | [px3-koperations-20261010-01.tar.gz.001.csv](../../../docs/history/data/px3-koperations-20261010-01.tar.gz.001.csv) | retained archive |
 | px3-memory-ordering-20261010-01.tar.gz | 20,480 | 2026-10-10 | PX3: px3-memory-ordering-20261010-01 | [px3-memory-ordering-20261010-01.tar.gz.md](../../../docs/history/data/px3-memory-ordering-20261010-01.tar.gz.md) | [px3-memory-ordering-20261010-01.tar.gz.001.csv](../../../docs/history/data/px3-memory-ordering-20261010-01.tar.gz.001.csv) | retained archive |
