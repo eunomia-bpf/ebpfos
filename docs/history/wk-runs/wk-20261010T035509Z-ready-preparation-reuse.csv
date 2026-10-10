@@ -1,0 +1,22 @@
+scope,metric,value,unit,raw_source
+host ready subset,selected,8604,loads,selection.json.gz
+host ready subset,restored_ready,8604,loads,result.json.gz
+host ready subset,elapsed,257.02221975289285,seconds,result.json.gz
+host payload audit,elapsed,22.15096729621291,seconds,result.json.gz
+host payload audit,matching_complete_ELF_objects,8604,objects,result.json.gz
+host selected objects,uncompressed_bytes,1546500728,bytes,selection.json.gz
+host ready subset,workers,6,workers,result.json.gz
+host ready subset,compiler_invocations,0,calls,result.json.gz
+host ready subset,stock_loads,0,loads,result.json.gz
+source graph classification,open_source_dependencies,5374,functions,result.json.gz
+source graph classification,closed_source_leaf,2783,functions,result.json.gz
+source graph classification,closed_source_with_callees,447,functions,result.json.gz
+actual compiler cache operations,link/codegen_reused,7902,operations,result.json.gz
+actual compiler cache operations,link/driver_reused,8604,operations,result.json.gz
+actual compiler cache operations,link/source_reused,702,operations,result.json.gz
+actual compiler cache operations,lower/assembly-requirements_reused,702,operations,result.json.gz
+actual compiler cache operations,lower/assembly_reused,702,operations,result.json.gz
+actual compiler cache operations,lower/codegen_reused,702,operations,result.json.gz
+actual compiler cache operations,lower/idioms_reused,702,operations,result.json.gz
+actual compiler cache operations,lower/optimize_reused,702,operations,result.json.gz
+actual compiler cache operations,lower/types_reused,702,operations,result.json.gz
