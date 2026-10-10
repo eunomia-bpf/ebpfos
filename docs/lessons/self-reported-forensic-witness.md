@@ -12,6 +12,8 @@ The July 28 [service implementation review](https://github.com/eunomia-bpf/ebpfo
 
 The July 30 [mdtest implementation review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-30-rq2-mdtest-cold-metadata-implementation-review.md) found cache-drop success and ext4 identity represented by asserted booleans/constants. The repair retained the requested value/byte count, actual write return and errno, and fresh-mount statfs value. Host checks passed; the subsequent guest still needed to execute these operations. A declared filesystem or successful-looking flag cannot substitute for an observed syscall result, and raw observations avoid guessing environmental state without adding product identity gates.
 
+The June 15 [structured sibling oracle](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-15-w4-valid-shape-sibling-structured-oracle.md) provides a narrower raw-evidence lesson: the earlier real exact-content comparison was described mainly by a human-readable detail string. Recording observed/expected lengths and content fields made the bounded 37-byte read mechanically reviewable. Raw results/phase1/20260615T-w4-valid-sibling-structured-oracle/w4-ccache-parent-compile.jsonl retained exact-text and matching lengths. This was not discovery that no real read had occurred. The old FNV/hash fields and hard gates are historical choices; today preserving consumed bytes/syscall outcomes supports recomputation without restoring redundant checksum or provenance machinery.
+
 ## Root cause
 
 The proposed evidence and the mechanism shared the same reporting source, so a reporting error could agree with the claim without witnessing actual state.
