@@ -2,6 +2,7 @@
 // Bounded per-function extraction for the whole-image measurement.
 #include "../debug_linkage.h"
 #include "../component_link/callsite_contracts.h"
+#include "../component_link/code_dependencies.h"
 #include "../component_link/value_debug.h"
 #include "../component_link/register_results.h"
 #include "../static_calls/binding.h"
@@ -245,6 +246,7 @@ int main(int argc, char **argv) {
   raw_fd_ostream manifest(Out + "/functions-" + std::to_string(Shard) + ".tsv", ec);
   if (ec) { errs() << ec.message(); return 1; }
   manifest << "id\tfunction\tcallees\tindirect\tassembly\n";
+  component_link::CodeDependencies dependencies;
   unsigned id = 0;
   for (Function &root : *source) {
     if (root.isDeclaration() || root.isIntrinsic()) continue;
@@ -253,6 +255,7 @@ int main(int argc, char **argv) {
     if (!Select.empty() && !llvm::is_contained(Select,index)) continue;
     materializeBody(root);
     std::set<std::string> calls; unsigned indirect = 0, assembly = 0;
+    for (auto *target : dependencies.forFunction(root)) calls.insert(target->getName().str());
     for (Instruction &i : instructions(root)) if (auto *c = dyn_cast<CallBase>(&i)) {
       if (c->isInlineAsm()) { ++assembly; continue; }
       auto *f = dyn_cast<Function>(c->getCalledOperand()->stripPointerCastsAndAliases());

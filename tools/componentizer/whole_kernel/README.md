@@ -16,7 +16,12 @@ sh tools/componentizer/whole_kernel/build.sh .build/function-split
 calls and callee IDs, indirect calls, inline assembly sites and extracted
 definition counts. `--start` and `--count` select a range;
 `--selection-file` selects explicit IDs. `--closure` retains reachable
-direct source definitions. Non-interposable aliases resolve to their bodies.
+source definitions, including function values in used data initializers and
+ordinary instruction operands. The batch inventory records these code
+dependencies too; retention lists and debug metadata are excluded. Initializer
+cycles are visited completely before caching. Non-interposable aliases resolve
+to their bodies. This supplies bodies for code references and does not close
+an unresolved mutable callback target set.
 Unresolved indirect calls and external implementations remain obligations.
 File assembly and source data are retained for subsequent component assembly
 and lifting; extracting a unit is not an admission or execution proof.

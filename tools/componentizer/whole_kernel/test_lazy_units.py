@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Lazy extraction retains exact selected IR, source contracts and inventory IDs."""
 import argparse
+import csv
 from pathlib import Path
 import subprocess
 import tempfile
@@ -83,6 +84,12 @@ word data_root(word n) { return data_alias[n & 1]; }
         assert 'declare' in ir and '@helper(' in ir and '@pointer_result(' in ir
         assert '@storage' in subprocess.check_output(
             ['llvm-dis-18', work/'selected-True/0.bc', '-o', '-'], text=True)
+        with (work/'selected-True/functions-0.tsv').open() as stream:
+            root = next(row for row in csv.DictReader(stream, delimiter='\t') if row['function']=='root')
+        assert set(root['callees'].split(',')) == {'helper', 'foreign', 'pointer_result', 'other'}
+        # The initializer needs the compiled function value. It does not
+        # establish a closed target set for the mutable callback load.
+        assert root['indirect'] == '1'
         print('prepared contracts', 'PASS')
 
 

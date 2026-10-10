@@ -1,38 +1,41 @@
 # SC call barriers, ranked against CORE.md
 
-Completed WK `110731`: **1,923 CORE.md image members / 21,462 image roots**.
+Completed WK `132432`: **1,928 CORE.md image members / 21,462 image roots**.
 M2's `reachability` and `brute` count distinct roots reaching saved unresolved
 calls or incomplete bindings. Sets overlap; these are priorities, not admissions.
-All **2,046 current core rows** match M2's saved counts; four independent
-traversals agree. [All 2,194 groups](priority-110731.csv): 3,514 unresolved
-sites and 374 incomplete static bindings. [Analysis and checks](PRODUCER-SITES-20261010.md).
+All **2,051 current core rows** match M2's saved counts; four independent
+traversals agree. [All 2,194 groups](priority-132432.csv): 3,514 unresolved
+sites and 374 incomplete static bindings. [Analysis and checks](CODE-DEPENDENCIES-20261010.md).
 
 | Binding / value source | Core roots | Image roots |
 | --- | ---: | ---: |
-| `struct bpf_prog.bpf_func` | 1,414 | 13,921 |
-| `__SCK__apic_call_read` | 1,185 | 13,720 |
-| `struct clocksource.read` | 1,184 | 13,729 |
-| `struct fwnode_operations.get_parent` | 1,183 | 13,700 |
-| `struct fwnode_operations.put` | 1,183 | 13,697 |
-| `struct pmu.pmu_enable` | 1,183 | 13,688 |
-| `struct pmu.pmu_disable` | 1,183 | 13,687 |
-| `struct pmu.del` | 1,182 | 13,683 |
-| `struct regex.match` | 1,182 | 13,682 |
-| `struct fwnode_operations.get` | 1,181 | 13,685 |
-| `struct event_command.count_func` | 1,181 | 13,681 |
-| `struct event_command.trigger` | 1,181 | 13,681 |
+| `struct clocksource.read` | 1,491 | 14,389 |
+| `struct fwnode_operations.get_parent` | 1,490 | 14,367 |
+| `struct fwnode_operations.put` | 1,490 | 14,364 |
+| `struct pmu.pmu_enable` | 1,489 | 14,353 |
+| `struct pmu.pmu_disable` | 1,489 | 14,352 |
+| `struct regex.match` | 1,489 | 14,349 |
+| `struct fwnode_operations.get` | 1,488 | 14,352 |
+| `struct event_command.count_func` | 1,488 | 14,348 |
+| `struct event_command.trigger` | 1,488 | 14,348 |
+| `struct pmu.del` | 1,488 | 14,348 |
+| `__SCK__apic_call_read` | 1,485 | 14,368 |
+| `struct bpf_prog.bpf_func` | 1,485 | 14,345 |
 
-**Priority:** `bpf_prog.bpf_func`, then APIC read and clock read. WK's
-compiled-closure counts are **8,592** for `bpf_trace_run1`, **8,563** for
-APIC read and **8,543** for `ktime_get_with_offset`. The BPF program field
+**Priority:** clock read, then the leading firmware/callback fields. APIC read
+is the highest static binding; WK's compiled-closure counts are **8,937** for
+APIC read and **8,932** for `ktime_get_with_offset`. The BPF program field
 has unresolved executable-address producers; its two literal functions do
 not close the set. APIC and clock retain unknown updates/writes. No SC-owned
-admission losses; nine binding-barrier exits instead hit an uncompiled callee.
+admission losses. The completed headline is **2,904 own-body / 2,696
+closure-complete** (+38/+37 overall); gains are not attributed to SC rules.
 
-Raw: `results/sc-producer-sites-20261010.tar.gz` (`priority.json`,
-`rank_saved.py`, `wk-barrier-exits.json`), reading WK `110731` in place and
-[CORE-110731.csv](../m2-busybox-set/CORE-110731.csv). Earlier
-[035509 ranking](priority-035509.csv) retains its historical graph scope.
+Raw: `results/sc-code-dependencies-20261010.tar.gz` (`priority.json`,
+`rank_saved.py`), reading WK `132432` in place and
+[CORE-132432.csv](../m2-busybox-set/CORE-132432.csv). Earlier
+[110731 ranking](priority-110731.csv), raw
+`results/sc-producer-sites-20261010.tar.gz`, and
+[035509 ranking](priority-035509.csv) retain their historical graph scopes.
 
 | Observed target | WK 035509 next barrier |
 | --- | --- |
@@ -43,7 +46,9 @@ Raw: `results/sc-producer-sites-20261010.tar.gz` (`priority.json`,
 | `dummy_clock_read` | `local_clock`: segmented `INC32m` needs typed CPU/context storage (U) |
 | `jiffies_read` | External `.data..cacheline_aligned` section (V) |
 
-Unknown updates/writes and NULL initialization keep APIC open despite two admitted targets. Clock closure retains four unfinished dependencies. APIC NULL requires initialization, not a return-zero target.
+In the `035509` target check, unknown updates/writes and NULL initialization kept
+APIC open despite two admitted targets, while clock closure retained four
+unfinished dependencies. APIC NULL requires initialization, not a return-zero target.
 
 The clock dependency above is the callee's actual compilation failure, from
 WK's saved `per-function.jsonl.gz`; `dummy_clock_read` itself compiled but its

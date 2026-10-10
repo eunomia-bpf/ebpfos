@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Per-function compilation units, or complete source closures for diagnostics.
 #include "../static_calls/binding.h"
+#include "../component_link/code_dependencies.h"
 #include "llvm/ADT/DenseSet.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -30,18 +31,20 @@ static Function *direct(Value *value) {
   if (auto *alias = dyn_cast<GlobalAlias>(value)) value = alias->getAliaseeObject();
   return dyn_cast_or_null<Function>(value);
 }
-static void visit(Function *function, DenseSet<const GlobalValue *> &members) {
+static void visit(Function *function, DenseSet<const GlobalValue *> &members,
+                  component_link::CodeDependencies &dependencies) {
   if (!function || !members.insert(function).second) return;
   if (auto *record = ebpfos::binding(*function)) {
-    for (auto *target : ebpfos::bindingTargets(*record)) visit(target, members);
+    for (auto *target : ebpfos::bindingTargets(*record)) visit(target, members, dependencies);
     return;
   }
   if (function->isDeclaration()) { members.erase(function); return; }
+  for (auto *target : dependencies.forFunction(*function)) visit(target, members, dependencies);
   for (Instruction &instruction : instructions(function))
     if (auto *call = dyn_cast<CallBase>(&instruction)) {
       if (auto *record = call->getMetadata("ebpfos.binding"))
-        for (auto *target : ebpfos::bindingTargets(*record)) visit(target, members);
-      visit(direct(call->getCalledOperand()), members);
+        for (auto *target : ebpfos::bindingTargets(*record)) visit(target, members, dependencies);
+      visit(direct(call->getCalledOperand()), members, dependencies);
     }
 }
 int main(int argc, char **argv) {
@@ -77,11 +80,14 @@ int main(int argc, char **argv) {
   for (Function &function : *source)
     if (!function.isDeclaration() && !function.isIntrinsic()) ids[&function] = nextId++;
   unsigned id = 0;
+  component_link::CodeDependencies dependencies;
   for (Function &root : *source) {
     if (root.isDeclaration() || root.isIntrinsic()) continue;
     const unsigned index = id++;
     unsigned calls = 0, indirect = 0, assembly = 0;
     std::set<unsigned> callees;
+    for (auto *target : dependencies.forFunction(root))
+      if (!target->isDeclaration()) callees.insert(ids.lookup(target));
     for (Instruction &instruction : instructions(root)) {
       auto *call = dyn_cast<CallBase>(&instruction);
       if (!call) continue;
@@ -98,7 +104,7 @@ int main(int argc, char **argv) {
     unsigned definitions = 0;
     if (extract) {
       DenseSet<const GlobalValue *> members;
-      if (Closure) visit(&root, members); else members.insert(&root);
+      if (Closure) visit(&root, members, dependencies); else members.insert(&root);
       for (auto *member : members)
         if (auto *function = dyn_cast<Function>(member)) definitions += !function->isDeclaration();
       ValueToValueMapTy map;

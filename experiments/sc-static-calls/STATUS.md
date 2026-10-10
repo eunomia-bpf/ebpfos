@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Follow function values in used data initializers and instruction operands as compiled dependencies | Pending WK; [31 missing imports recovered in scoped source graphs](CODE-DEPENDENCIES-20261010.md) | C++ graph and existing extractor controls; KVM pending |
 | Compile compatible callback field alternatives as one dispatch and publish it with every source field | Pending WK; [existing three-target control now lowers](MERGE-DISPATCH-20261010.md), canonical unknown writers remain | Compiler controls; KVM differential pending |
 | Retain all actual source fields on callback pointer merges | Pending WK; [three firmware call sites recovered](READ-ALTERNATIVES-20261010.md), unknown writers remain | Two existing C++ compiler controls and four scoped canonical queries pass; KVM not run |
 | Check actual source records on core callback pointer merges | 0; [prerequisite identified](CORE-TYPE-FLOW-20261010.md), no product change | Four scoped C++ queries; KVM not run |
@@ -39,12 +40,12 @@ closure gain is predicted. [Ranking](PRIORITY.md); no SC-owned regression.
 
 [Source-effect prerequisites](effect-prerequisites.md): WK already lifts assembly before SC, but `__switch_to_asm` still lacks its stack-register binding (8,639 closures blocked). Its unavailable effects cannot be discarded. APIC/clock remain open; no product or admission change.
 
-Latest completed WK `110731`: **2,866 own-body / 2,659 closure-complete**
-(net **+10 / +9**, no per-rule attribution or admission losses). The **2,168
-indirect** members are unchanged. **134 → 125 binding** barriers: all nine
-exits now reach an uncompiled callee, with no new admission or complete closure.
-The leading SC hubs are `bpf_trace_run1` (**8,592** compiled closures), APIC
-read (**8,563**) and clock read (**8,543**). [Current ranking](PRIORITY.md).
+Latest completed WK `132432`: **2,904 own-body / 2,696 closure-complete**
+(net **+38 / +37**, no per-rule attribution or admission losses). **2,168
+indirect / 134 binding** barrier members remain. APIC read blocks **8,937**
+compiled closures and clock read **8,932**. M2's current source ranking puts
+`clocksource.read` first at **1,491 core / 14,389 image roots**; both target
+sets retain unknown source effects. [Current ranking](PRIORITY.md).
 
 [Producer-site retention and stable publication](PRODUCER-SITES-20261010.md)
 pass three existing compiler controls: 28 source rows, unchanged target-set
