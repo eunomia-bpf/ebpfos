@@ -203,6 +203,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [A clean workload oracle coexisted with unresolved sanitizer races](lessons/sanitizer-window-versus-report-attribution.md) — A race detector’s sampling window and retained report completeness determine what can be attributed.
+- [Concurrent lookup did not demonstrate survival of an old borrowed path](lessons/borrowed-target-overlap-oracle.md) — A lookup occurring during registry removal may correctly return ENOENT.
 - [Moving a cold frame did not reduce this verifier's proof work](lessons/px2-cold-outlining-proof-work.md) — Outlining shrank the worker frame while retaining proof states and increasing total JIT text.
 - [Several policy objects did not establish a need for programmable selection](lessons/policy-count-without-algorithmic-necessity.md) — Different program files and successful branch tests do not demonstrate that a programmable mechanism is necessary when a simpler table satisfies the same workload and budget.
 - [Dirty status did not preserve an experimental implementation](lessons/unrecorded-experiment-patch.md) — A commit plus a list of modified filenames does not reconstruct the code used in an experiment.
@@ -270,6 +272,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [A faster workload overwhelmed its complete-history capture](lessons/unbounded-evidence-capture.md) — A fixed-duration workload with per-operation logging generates evidence at machine speed.
 - [An installed tool lacked the required checkpoint feature](lessons/tool-presence-without-required-feature.md) — Finding a program and accepting its help-command exit status do not prove that the requested subcommand or runtime feature exists.
 - [A workspace bind mount concealed missing image inputs](lessons/container-bind-mount-hidden-inputs.md) — A container that succeeds with the source checkout mounted can still lack the files required to run as its built image.
 - [A copied ABI constant drifted from its wire header](lessons/duplicated-wire-abi-identity.md) — Package generation and the kernel can use the same named contract while embedding different bytes.
