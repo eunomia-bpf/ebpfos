@@ -6,6 +6,8 @@ Process-group existence and live application execution are different observation
 
 On 2026-08-02 [4563b2f3](https://github.com/eunomia-bpf/ebpfos/commit/4563b2f3) records Spindle exiting zero with empty stderr, 94 reads and 92 stores, then an EBUSY check because `kill(-pgid, 0)` still found a member. The final executable scan found no live Spindle binary. [The repair record](https://github.com/eunomia-bpf/ebpfos/blob/4563b2f3/docs/tmp/2026-08-02-w6-spindle-attempt-4-repair.md) retains `results/experiments/spindle-staging-preflight/20260729T164002Z-spindle03/`; no BPF comparison ran.
 
+The August 2 [W5 attempt-4 result](https://github.com/eunomia-bpf/ebpfos/blob/d831e02b/docs/tmp/2026-08-02-w5-attempt-4-result-and-attempt-5-plan.md) separately records the official DMTCP pathvirt autotest completing checkpoint/restart, then finding PID 980 in group 969 after SIGKILL cleanup. The retained artifact lacks process state, executable and parent, so a zombie diagnosis remains unproven. The run stopped before all three focal conditions. The revised plan retained the host source-positive autotest and removed its redundant in-guest repetition; the same-application PathTranslator condition remained required. Raw: results/experiments/checkpoint-restore-preflight/20260802T095000Z-w5-attempt04/. Removing an unrelated prerequisite can reduce effort while preserving the actual oracle; it cannot excuse residual live processes from the focal workload.
+
 ## Root cause
 
 A zombie can retain process-group membership. The old predicate could not distinguish that state; the record does not prove the exact remaining PID was a zombie.

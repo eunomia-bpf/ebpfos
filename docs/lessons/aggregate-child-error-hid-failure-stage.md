@@ -8,6 +8,8 @@ The [July 28 attempt-2 record](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e
 
 The July 29 [source-task attempt 2 review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-29-agent-workspace-source-task-rq1-preflight-attempt-2-review.md) found prepare_environment combined cgroup movement, credentials, path construction and environment changes but assigned every failure to move_errno. The repair separated the actual cgroup operation from internal_errno. This was a source-review attribution defect; it does not establish an observed cgroup failure or change the correct task outcomes recorded in that run.
 
+The August 2 [mdtest attempt-1 record](https://github.com/eunomia-bpf/ebpfos/blob/08c4f6b4/docs/tmp/2026-08-02-rq2-mdtest-reconsideration-preflight-attempt-1.md) supplies a later compound case: launcher/QEMU returned 255 and the affinity verifier returned 1, but run.json named only vcpu-affinity-verification. Separate raw statuses preserved the root-mount panic; the repair added a combined launcher-and-verifier classification without changing the failed root. Treating the verifier as the sole cause would have hidden the actual earlier boot failure.
+
 ## Root cause
 
 The parent’s error interface discarded the child exit and specific failed predicate. Both attempt reviews identify this evidence limitation.

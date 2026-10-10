@@ -8,6 +8,8 @@ On 2026-08-01 [021c016b](https://github.com/eunomia-bpf/ebpfos/commit/021c016b) 
 
 The earlier July 27 [global-parent implementation review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-27-namei-ext-global-parent-fast-path-implementation.md) found a detach/scope-update ownership race in the debugfs update path. The repair held cgroup_mutex before scope_mutex and revalidated that the cgroup still directly owned the attachment while updating scope. This was a source-review hazard, not an executed detach race or memory-corruption result. Registering at the right owner is insufficient if that ownership can disappear between checking it and publishing the registration; serializing with the actual detach owner costs locking work while preserving the lifecycle.
 
+The August 2 [W5 attempt-6b attribution repair](https://github.com/eunomia-bpf/ebpfos/blob/b0ac416d/docs/tmp/2026-08-02-w5-attempt-6b-result-and-policy-attribution.md) records the same ownership/order mistake in a second runner: exact-parent scope was configured before attach and cleared after detach. Its real guest completed PathTranslator but failed aggregate policy setup before the namei application. Review identified the attach-before-configure requirement; repair also tracked each partially created resource, cleared scope before detach, and rejected EEXIST rather than taking ownership of a pre-existing cgroup. Raw: results/experiments/checkpoint-restore-preflight/20260802T104300Z-w5-attempt06b/. No completed paired result followed from this repair record alone.
+
 ## Root cause
 
 The exact-parent API required the current cgroup to own its attached policy; inherited execution and matching map keys did not provide that ownership.
