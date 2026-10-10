@@ -1,38 +1,11 @@
-# px3-xrstor-selected-footprint-20261010-01
+# Selected XRSTOR footprint run retains failed expectations
 
-Recorded 2026-10-10 from `results/px3-xrstor-selected-footprint-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-xrstor-selected-footprint-20261010-01/`. Frozen-header GCC native module and QEMU KVM use existing Linux 7.1.8-b809cfaaf37b-dirty #63, four virtual CPUs and 512 MiB. [Commands](px3-xrstor-selected-footprint-20261010-01.commands.csv) preserve build/setup. The task owns FPU state and attempts XRSTOR64 from aligned mapped data, a short mapped extent before a guard, or an unmapped guard, with selected state and copied header variants. Original state is restored before ordinary C.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 xrstor selected footprint 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
+[Cases](px3-xrstor-selected-footprint-20261010-01.cases.csv) retain both emitted initialization sequences separately by invocation, request/layout/header, registers, trap recovery, four observed state words, MXCSR, restored/returned state, context, memory checks and clock windows. The guest exits 1 and orchestration reports failure. [Failed expectations](px3-xrstor-selected-footprint-20261010-01.failed-expectations.csv) select actual nonzero value errors: mapped-short layout with AVX/full-mask requests faults with vector 14, including a zero prepared state bitmap. Registers/state observations remain data; no guessed expected success or transactional failure behavior replaces them.
 
-Recorded command/input/tool observations:
+Current assessment: this is a completed guest diagnostic with semantic check failures, not a passing footprint matrix. The original executed-source snapshot is retained separately from the evolving probe. Final fault-access interpretation and the reason for repeated initialization remain for the producer's diagnosis; raw stays on a documented hold. No BPF admission, ownership transfer, general rollback or compiled boot conclusion follows.
 
-- `px3-xrstor-selected-footprint-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-xrstor-selected-footprint-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `px3-xrstor-selected-footprint-20261010-01/probe-disassembly.log.gz`: ca3: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-xrstor-selected-footprint-20261010-01/build.log.gz`: ca3: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-xrstor-selected-footprint-20261010-01/linux-console.log.gz`: insmod: can't insert '/probe.ko': Invalid argument
-- `px3-xrstor-selected-footprint-20261010-01/linux-summary.txt.gz`: PX3_EXIT=1
-- `px3-xrstor-selected-footprint-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.924282] PX3_RESTORE_SPAN_RESULT cases=360 pf_cases=168 successes=192 failures=32
-- `px3-xrstor-selected-footprint-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.041259] PX3_RESTORE_SPAN_RESULT cases=360 pf_cases=168 successes=192 failures=32
-- `px3-xrstor-selected-footprint-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.059475] busybox (73) used greatest stack depth: 13688 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 16 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px3-xrstor-selected-footprint-20261010-01.001.csv](px3-xrstor-selected-footprint-20261010-01.001.csv), [px3-xrstor-selected-footprint-20261010-01.002.csv](px3-xrstor-selected-footprint-20261010-01.002.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
