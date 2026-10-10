@@ -1,0 +1,3 @@
+member,source_row,symbol,address_hex,address_decimal,schema_writer,writer_line,schema_consumer,consumer_lines,purpose
+fixture-inputs/addresses.tsv,1,foo,1000,4096,072b381e:tools/componentizer/component_link/test-provider-components.py,54,072b381e:tools/componentizer/component_link/link.cpp,232-248,synthetic native-candidate address token; not an executed kernel address
+fixture-inputs/addresses.tsv,2,outside,2000,8192,072b381e:tools/componentizer/component_link/test-provider-components.py,54,072b381e:tools/componentizer/component_link/link.cpp,232-248,synthetic native-candidate address token; not an executed kernel address

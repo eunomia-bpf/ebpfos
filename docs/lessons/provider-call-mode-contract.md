@@ -21,3 +21,8 @@ The record kept the initial rejection and identified the later image. [Design No
 ## Notice it early
 
 Record actual program type, flags, permitted callees and image before interpreting a load. Preserve the first rejected call; do not treat a diagnostic’s stock label as proof of unchanged image or execution context. [Whole E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md), [later status](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/STATUS.md), [actual loader](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/provider-load.c).
+
+
+## Historical provider-availability guest
+
+The [October 5 archive review](../history/data/lk-provider-availability-20261005.tar.gz.md) retains Linux #1 built by Clang/LLD 18.1.3, guest libbpf v1.8, `LK_COMPONENT_FLAGS 1024` and `EBPFOS_COHORT_OWNER native_bindings=976`. The historical component-admit.c selects BPF_F_EBPFOS_COMPONENT through its L1 option. Its “stock admission” summary therefore does not establish an unchanged upstream image: [actual guest records](../history/data/lk-provider-availability-20261005.tar.gz.guest-verdict.csv) identify the retired component/native-binding substrate. The actual cputime_adjust load fails with scalar-versus-frame-pointer argument mismatch; no source body executes. Plans, equal objects and a guest diagnostic exit of zero do not replace that rejection. This is the same mode/image attribution trap, with no new verifier experiment.

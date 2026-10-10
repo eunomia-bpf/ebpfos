@@ -199,3 +199,6 @@ The [parameter-debug archive](../history/data/lk-parameter-debug-20261005.tar.gz
 
 
 The [preemption-binding archive](../history/data/lk-preempt-binding-20261005.tar.gz.md) resolves its `control`, `current-control` and `kvm/test-returns.tsv` from the historical C++-pipeline fixture writer and C admission runner at `072b381e`. Each table is program name followed by unsigned decimal expected return; `root 7` follows the retained constant-return C source. The runner parses `%255s %u`, matches the actual program name and compares `opts.retval`. Separate host and guest contexts remain named in the extract; repeating a constant fixture across CPU affinities does not create distinct Linux source inputs.
+
+
+The [provider-availability archive](../history/data/lk-provider-availability-20261005.tar.gz.md) resolves its remaining addresses.tsv hold through the historical test writer and C++ reader. The writer emits symbol then address token; readNativeAddresses parses the token with radix 16, so `1000`/`2000` are hexadecimal fixture tokens, not decimal addresses or execution measurements. [Named cells and writer/consumer coordinates](../history/data/lk-provider-availability-20261005.tar.gz.native-addresses.csv) preserve that distinction. No source field authority or guest address validity is inferred.
