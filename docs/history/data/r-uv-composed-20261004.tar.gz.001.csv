@@ -1,0 +1,1268 @@
+member,line_in_preview,record,key,value
+r-uv-composed-20261004/diagnostic37/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #7 SMP PREEMPT Sun Oct  4 08:50:06 UTC 2026"
+r-uv-composed-20261004/diagnostic37/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-uv-composed-20261004/diagnostic37/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-uv-composed-20261004/diagnostic37/console.log,262,observation,text,Kernel panic - not syncing: Fatal exception in interrupt
+r-uv-composed-20261004/final25-llvm/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT Sun Oct  4 08:57:51 UTC 2026"
+r-uv-composed-20261004/final25-llvm/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-uv-composed-20261004/final25-llvm/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-uv-composed-20261004/final25-llvm/console.log,209,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/final25-llvm/console.log,284,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/final25-llvm/console.log,284,field,type_id,0
+r-uv-composed-20261004/final25-llvm/console.log,284,field,linkage,1
+r-uv-composed-20261004/final25-llvm/console.log,287,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/final25-llvm/console.log,338,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/final25-llvm/console.log,404,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/final25-llvm/console.log,404,field,type_id,0
+r-uv-composed-20261004/final25-llvm/console.log,404,field,linkage,1
+r-uv-composed-20261004/final25-llvm/console.log,407,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/final25-llvm/console.log,453,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/final25-llvm/console.log,495,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/final25-llvm/console.log,495,field,type_id,0
+r-uv-composed-20261004/final25-llvm/console.log,495,field,linkage,1
+r-uv-composed-20261004/final25-llvm/console.log,498,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/final25-llvm/console.log,553,observation,text,COMPOSED_RESULT selected=25 substituted=25 exercised=21 compiled_calls=800 fallbacks=19 native_imports=0 trace_calls=46973 native_trace_calls=39356 share=0.017031 first_divergence=-1
+r-uv-composed-20261004/final25-llvm/console.log,553,field,selected,25
+r-uv-composed-20261004/final25-llvm/console.log,553,field,substituted,25
+r-uv-composed-20261004/final25-llvm/console.log,553,field,exercised,21
+r-uv-composed-20261004/final25-llvm/console.log,553,field,compiled_calls,800
+r-uv-composed-20261004/final25-llvm/console.log,553,field,fallbacks,19
+r-uv-composed-20261004/final25-llvm/console.log,553,field,native_imports,0
+r-uv-composed-20261004/final25-llvm/console.log,553,field,trace_calls,46973
+r-uv-composed-20261004/final25-llvm/console.log,553,field,native_trace_calls,39356
+r-uv-composed-20261004/final25-llvm/console.log,553,field,share,0.017031
+r-uv-composed-20261004/final25-llvm/console.log,553,field,first_divergence,-1
+r-uv-composed-20261004/final25-llvm/guest-result.txt,1,observation,text,done_second=12
+r-uv-composed-20261004/final25-llvm/guest-result.txt,1,field,done_second,12
+r-uv-composed-20261004/diagnostic37-llvm/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT Sun Oct  4 08:57:51 UTC 2026"
+r-uv-composed-20261004/diagnostic37-llvm/console.log,161,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-uv-composed-20261004/diagnostic37-llvm/console.log,163,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-uv-composed-20261004/diagnostic37-llvm/console.log,204,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic37-llvm/console.log,248,observation,text,[30] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/diagnostic37-llvm/console.log,248,field,type_id,0
+r-uv-composed-20261004/diagnostic37-llvm/console.log,248,field,linkage,1
+r-uv-composed-20261004/diagnostic37-llvm/console.log,251,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic37-llvm/console.log,252,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic37-llvm/console.log,253,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic37-llvm/console.log,254,observation,text,libbpf: failed to load object '/opt/__file_ref_put.o'
+r-uv-composed-20261004/diagnostic37-llvm/console.log,437,observation,text,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+r-uv-composed-20261004/diagnostic37-llvm/console.log,438,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-uv-composed-20261004/diagnostic37-llvm/console.log,453,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic37-llvm/console.log,528,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/diagnostic37-llvm/console.log,528,field,type_id,0
+r-uv-composed-20261004/diagnostic37-llvm/console.log,528,field,linkage,1
+r-uv-composed-20261004/diagnostic37-llvm/console.log,531,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic37-llvm/console.log,540,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic37-llvm/console.log,863,observation,text,[154] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic37-llvm/console.log,863,field,size,4
+r-uv-composed-20261004/diagnostic37-llvm/console.log,863,field,vlen,1
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1039,observation,text,[155] FUNC anon_pipe_put_page type_id=152 Invalid arg#3
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1039,field,type_id,152
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1042,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1043,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1044,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1045,observation,text,libbpf: failed to load object '/opt/anon_pipe_buf_release.o'
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1255,observation,text,R4 bitwise operator &= on pointer prohibited
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1256,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1304,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1520,observation,text,[100] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1520,field,size,8
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1520,field,vlen,2
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1634,observation,text,[101] FUNC dequeue_signal type_id=98 Invalid arg#4
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1634,field,type_id,98
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1637,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1638,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1639,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1640,observation,text,libbpf: failed to load object '/opt/dequeue_signal.o'
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1824,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1832,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1833,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic37-llvm/console.log,1834,observation,text,libbpf: failed to load object '/opt/exact_lock.o'
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2069,observation,text,R1 invalid mem access 'scalar_or_null'
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2070,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2083,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2149,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2149,field,type_id,0
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2149,field,linkage,1
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2152,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2156,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2206,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2207,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2208,observation,text,libbpf: failed to load object '/opt/mmap_action_prepare.o'
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2327,observation,text,math between fp pointer and register with unbounded min value is not allowed
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2328,observation,text,processed 93 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2336,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2548,observation,text,[109] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2548,field,size,4
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2548,field,vlen,1
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2720,observation,text,[187] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2720,field,size,4
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2720,field,vlen,1
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2742,observation,text,[110] FUNC __mutex_lock_slowpath type_id=107 Invalid arg#2
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2742,field,type_id,107
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2745,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2746,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2747,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2748,observation,text,libbpf: failed to load object '/opt/pipe_lock.o'
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2979,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-uv-composed-20261004/diagnostic37-llvm/console.log,2988,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic37-llvm/console.log,3317,observation,text,[144] FUNC ebpfos_function_result_ptr type_id=143
+r-uv-composed-20261004/diagnostic37-llvm/console.log,3317,field,type_id,143
+r-uv-composed-20261004/diagnostic37-llvm/console.log,3319,observation,text,[146] FUNC bpf_ebpfos_function_result_565c0a4c2aeb type_id=145
+r-uv-composed-20261004/diagnostic37-llvm/console.log,3319,field,type_id,145
+r-uv-composed-20261004/diagnostic37-llvm/console.log,4434,observation,text,timeout type_id=71 bits_offset=128
+r-uv-composed-20261004/diagnostic37-llvm/console.log,4434,field,type_id,71
+r-uv-composed-20261004/diagnostic37-llvm/console.log,4434,field,bits_offset,128
+r-uv-composed-20261004/diagnostic37-llvm/console.log,4873,observation,text,[761] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-uv-composed-20261004/diagnostic37-llvm/console.log,4873,field,size,16
+r-uv-composed-20261004/diagnostic37-llvm/console.log,4873,field,vlen,2
+r-uv-composed-20261004/diagnostic37-llvm/console.log,5123,observation,text,timeout type_id=71 bits_offset=128
+r-uv-composed-20261004/diagnostic37-llvm/console.log,5123,field,type_id,71
+r-uv-composed-20261004/diagnostic37-llvm/console.log,5123,field,bits_offset,128
+r-uv-composed-20261004/diagnostic37-llvm/console.log,6267,observation,text,timeout type_id=71 bits_offset=128
+r-uv-composed-20261004/diagnostic37-llvm/console.log,6267,field,type_id,71
+r-uv-composed-20261004/diagnostic37-llvm/console.log,6267,field,bits_offset,128
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10102,observation,text,[762] FUNC proc_pident_lookup type_id=759 Invalid arg#5
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10102,field,type_id,759
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10105,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10106,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10107,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10108,observation,text,libbpf: failed to load object '/opt/proc_tgid_base_lookup.o'
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10250,observation,text,158: .12....... (85) call bpf_ebpfos_function_result_565c0a4c2aeb#29704
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10301,observation,text,R1 is ptr_inode invalid negative access: off=-72
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10301,field,off,-72
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10302,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10321,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10603,observation,text,[148] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10603,field,size,4
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10603,field,vlen,1
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10624,observation,text,[165] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10624,field,size,8
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10624,field,vlen,2
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10657,observation,text,[149] FUNC d_lru_del type_id=146 Invalid arg#2
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10657,field,type_id,146
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10660,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10661,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10662,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10663,observation,text,libbpf: failed to load object '/opt/select_collect.o'
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10864,observation,text,R7 invalid mem access 'scalar_or_null'
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10865,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10873,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10915,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10915,field,type_id,0
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10915,field,linkage,1
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10918,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10973,observation,text,COMPOSED_RESULT selected=37 substituted=25 exercised=21 compiled_calls=485 fallbacks=19 native_imports=0 trace_calls=45656 native_trace_calls=38904 share=0.010623 first_divergence=-1
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10973,field,selected,37
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10973,field,substituted,25
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10973,field,exercised,21
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10973,field,compiled_calls,485
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10973,field,fallbacks,19
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10973,field,native_imports,0
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10973,field,trace_calls,45656
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10973,field,native_trace_calls,38904
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10973,field,share,0.010623
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10973,field,first_divergence,-1
+r-uv-composed-20261004/diagnostic37-llvm/console.log,10974,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-uv-composed-20261004/diagnostic141/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #10 SMP PREEMPT Sun Oct  4 09:03:52 UTC 2026"
+r-uv-composed-20261004/diagnostic141/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-uv-composed-20261004/diagnostic141/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-uv-composed-20261004/diagnostic141/console.log,208,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,252,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/diagnostic141/console.log,252,field,type_id,0
+r-uv-composed-20261004/diagnostic141/console.log,252,field,linkage,1
+r-uv-composed-20261004/diagnostic141/console.log,255,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,256,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,257,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,258,observation,text,libbpf: failed to load object '/opt/__anon_vma_interval_tree_augment_rotate.o'
+r-uv-composed-20261004/diagnostic141/console.log,441,observation,text,calling kernel function bpf_ebpfos_function_arg_7c9d3f8b9147_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,442,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,450,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,619,observation,text,[89] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,619,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,619,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,993,observation,text,[90] FUNC __anon_vma_prepare type_id=87 Invalid arg#2
+r-uv-composed-20261004/diagnostic141/console.log,993,field,type_id,87
+r-uv-composed-20261004/diagnostic141/console.log,996,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,997,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,998,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,999,observation,text,libbpf: failed to load object '/opt/__anon_vma_prepare.o'
+r-uv-composed-20261004/diagnostic141/console.log,1192,observation,text,calling kernel function bpf_ebpfos_function_arg_bbfbf0cbea3b_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,1193,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,1201,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,1245,observation,text,[30] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/diagnostic141/console.log,1245,field,type_id,0
+r-uv-composed-20261004/diagnostic141/console.log,1245,field,linkage,1
+r-uv-composed-20261004/diagnostic141/console.log,1248,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,1249,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,1250,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,1251,observation,text,libbpf: failed to load object '/opt/__file_ref_put.o'
+r-uv-composed-20261004/diagnostic141/console.log,1414,observation,text,calling kernel function bpf_ebpfos_function_arg_26a5945b0209_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,1415,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,1422,observation,text,libbpf: failed to find BTF for extern 'phys_base': -2
+r-uv-composed-20261004/diagnostic141/console.log,1428,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,1660,observation,text,[116] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,1660,field,size,16
+r-uv-composed-20261004/diagnostic141/console.log,1660,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,1783,observation,text,[117] FUNC __hrtimer_get_next_event type_id=114 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,1783,field,type_id,114
+r-uv-composed-20261004/diagnostic141/console.log,1786,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,1787,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,1788,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,1789,observation,text,libbpf: failed to load object '/opt/__hrtimer_get_next_event.o'
+r-uv-composed-20261004/diagnostic141/console.log,2024,observation,text,calling kernel function bpf_ebpfos_function_arg_ad13a6dddbc3_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,2025,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,2033,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,2034,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,2035,observation,text,libbpf: failed to load object '/opt/__hrtimer_setup.o'
+r-uv-composed-20261004/diagnostic141/console.log,2306,observation,text,calling kernel function bpf_ebpfos_function_arg_7b063c950bdd_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,2307,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,2315,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,2516,observation,text,[101] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,2516,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,2516,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,2667,observation,text,[102] FUNC __kmem_cache_free_bulk type_id=99 Invalid arg#4
+r-uv-composed-20261004/diagnostic141/console.log,2667,field,type_id,99
+r-uv-composed-20261004/diagnostic141/console.log,2670,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,2671,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,2672,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,2673,observation,text,libbpf: failed to load object '/opt/__kmem_cache_free_bulk.o'
+r-uv-composed-20261004/diagnostic141/console.log,2898,observation,text,calling kernel function bpf_ebpfos_function_arg_7a1c2f7b22d3_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,2899,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,2907,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,2966,observation,text,[37] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,2966,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,2966,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,3052,observation,text,[38] FUNC __legitimize_mnt type_id=35 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,3052,field,type_id,35
+r-uv-composed-20261004/diagnostic141/console.log,3055,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,3056,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,3057,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,3058,observation,text,libbpf: failed to load object '/opt/__legitimize_mnt.o'
+r-uv-composed-20261004/diagnostic141/console.log,3300,observation,text,calling kernel function bpf_ebpfos_function_arg_c871f9ef1aa2_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,3301,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,3310,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,3601,observation,text,timeout type_id=23 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,3601,field,type_id,23
+r-uv-composed-20261004/diagnostic141/console.log,3601,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,4659,observation,text,timeout type_id=23 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,4659,field,type_id,23
+r-uv-composed-20261004/diagnostic141/console.log,4659,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,5476,observation,text,[625] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,5476,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,5476,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,5901,observation,text,timeout type_id=23 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,5901,field,type_id,23
+r-uv-composed-20261004/diagnostic141/console.log,5901,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,6961,observation,text,[626] FUNC __ptrace_may_access type_id=623 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,6961,field,type_id,623
+r-uv-composed-20261004/diagnostic141/console.log,6964,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,6965,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,6966,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,6967,observation,text,libbpf: failed to load object '/opt/__ptrace_may_access.o'
+r-uv-composed-20261004/diagnostic141/console.log,7175,observation,text,calling kernel function bpf_ebpfos_function_arg_67678052415b_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,7176,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,7184,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,7397,observation,text,[91] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,7397,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,7397,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,7547,observation,text,[92] FUNC __sigqueue_free type_id=89 Invalid arg#2
+r-uv-composed-20261004/diagnostic141/console.log,7547,field,type_id,89
+r-uv-composed-20261004/diagnostic141/console.log,7550,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,7551,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,7552,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,7553,observation,text,libbpf: failed to load object '/opt/__sigqueue_free.o'
+r-uv-composed-20261004/diagnostic141/console.log,7799,observation,text,calling kernel function bpf_ebpfos_function_arg_5289ec6b3973_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,7800,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,7822,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,7897,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/diagnostic141/console.log,7897,field,type_id,0
+r-uv-composed-20261004/diagnostic141/console.log,7897,field,linkage,1
+r-uv-composed-20261004/diagnostic141/console.log,7900,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,7906,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,7907,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,7908,observation,text,libbpf: failed to load object '/opt/__zone_watermark_ok.o'
+r-uv-composed-20261004/diagnostic141/console.log,8180,observation,text,calling kernel function bpf_ebpfos_function_arg_01bb1ac205bd_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,8181,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,8189,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,8190,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,8191,observation,text,libbpf: failed to load object '/opt/_raw_read_unlock.o'
+r-uv-composed-20261004/diagnostic141/console.log,8288,observation,text,calling kernel function bpf_ebpfos_function_arg_9877705f3f39_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,8289,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,8297,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,8298,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,8299,observation,text,libbpf: failed to load object '/opt/_raw_spin_trylock.o'
+r-uv-composed-20261004/diagnostic141/console.log,8438,observation,text,calling kernel function bpf_ebpfos_function_arg_ac7d39a74775_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,8439,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,8447,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,8448,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,8449,observation,text,libbpf: failed to load object '/opt/_raw_spin_unlock.o'
+r-uv-composed-20261004/diagnostic141/console.log,8546,observation,text,calling kernel function bpf_ebpfos_function_arg_5d360aa862ee_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,8547,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,8553,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+r-uv-composed-20261004/diagnostic141/console.log,8559,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,8882,observation,text,[154] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,8882,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,8882,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,9058,observation,text,[155] FUNC anon_pipe_put_page type_id=152 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,9058,field,type_id,152
+r-uv-composed-20261004/diagnostic141/console.log,9061,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,9062,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,9063,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,9064,observation,text,libbpf: failed to load object '/opt/anon_pipe_buf_release.o'
+r-uv-composed-20261004/diagnostic141/console.log,9314,observation,text,calling kernel function bpf_ebpfos_function_arg_979d0bb76e47_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,9315,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,9323,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,9496,observation,text,[93] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,9496,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,9496,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,9803,observation,text,[94] FUNC anon_vma_fork type_id=91 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,9803,field,type_id,91
+r-uv-composed-20261004/diagnostic141/console.log,9806,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,9807,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,9808,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,9809,observation,text,libbpf: failed to load object '/opt/anon_vma_fork.o'
+r-uv-composed-20261004/diagnostic141/console.log,10003,observation,text,calling kernel function bpf_ebpfos_function_arg_949b9dfd61aa_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,10004,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,10017,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,10018,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,10019,observation,text,libbpf: failed to load object '/opt/avg_vruntime.o'
+r-uv-composed-20261004/diagnostic141/console.log,10290,observation,text,calling kernel function bpf_ebpfos_function_arg_b8a098355bad_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,10291,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,10299,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,10300,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,10301,observation,text,libbpf: failed to load object '/opt/bprm_stack_limits.o'
+r-uv-composed-20261004/diagnostic141/console.log,10472,observation,text,calling kernel function bpf_ebpfos_function_arg_163c82f629eb_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,10473,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,10479,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+r-uv-composed-20261004/diagnostic141/console.log,10485,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,10486,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,10487,observation,text,libbpf: failed to load object '/opt/calc_wheel_index.o'
+r-uv-composed-20261004/diagnostic141/console.log,10695,observation,text,calling kernel function bpf_ebpfos_function_writeback_4eeeb597f5f8_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,10696,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,10704,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,10705,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,10706,observation,text,libbpf: failed to load object '/opt/can_vma_merge_left.o'
+r-uv-composed-20261004/diagnostic141/console.log,10956,observation,text,calling kernel function bpf_ebpfos_function_arg_70131a367446_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,10957,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,10965,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,10966,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,10967,observation,text,libbpf: failed to load object '/opt/can_vma_merge_right.o'
+r-uv-composed-20261004/diagnostic141/console.log,11199,observation,text,calling kernel function bpf_ebpfos_function_arg_36216c8d31fa_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,11200,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,11209,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,11210,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,11211,observation,text,libbpf: failed to load object '/opt/cap_task_prctl.o'
+r-uv-composed-20261004/diagnostic141/console.log,11373,observation,text,R5 invalid mem access 'rcu_ptr_or_null_'
+r-uv-composed-20261004/diagnostic141/console.log,11374,observation,text,processed 55 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,11382,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,11383,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,11384,observation,text,libbpf: failed to load object '/opt/chacha_block_generic.o'
+r-uv-composed-20261004/diagnostic141/console.log,11595,observation,text,calling kernel function bpf_ebpfos_function_arg_cf1598801287_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,11596,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,11604,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,11605,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,11606,observation,text,libbpf: failed to load object '/opt/chacha_permute.o'
+r-uv-composed-20261004/diagnostic141/console.log,11817,observation,text,calling kernel function bpf_ebpfos_function_arg_1d99573462e1_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,11818,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,11826,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,11827,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,11828,observation,text,libbpf: failed to load object '/opt/change_protection.o'
+r-uv-composed-20261004/diagnostic141/console.log,12026,observation,text,calling kernel function bpf_ebpfos_function_arg_d2c4349dd151_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,12027,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,12035,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,12204,observation,text,[89] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,12204,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,12204,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,12300,observation,text,[90] FUNC check_vma_flags type_id=87 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,12300,field,type_id,87
+r-uv-composed-20261004/diagnostic141/console.log,12303,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,12304,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,12305,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,12306,observation,text,libbpf: failed to load object '/opt/check_vma_flags.o'
+r-uv-composed-20261004/diagnostic141/console.log,12535,observation,text,calling kernel function bpf_ebpfos_function_arg_b9fafd6f4896_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,12536,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,12544,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,12545,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,12546,observation,text,libbpf: failed to load object '/opt/choose_idle_cpu.o'
+r-uv-composed-20261004/diagnostic141/console.log,12725,observation,text,calling kernel function bpf_ebpfos_function_arg_dd01eb1ac7e6_1 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,12726,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,12734,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,13025,observation,text,timeout type_id=23 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,13025,field,type_id,23
+r-uv-composed-20261004/diagnostic141/console.log,13025,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,14083,observation,text,timeout type_id=23 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,14083,field,type_id,23
+r-uv-composed-20261004/diagnostic141/console.log,14083,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,14892,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,14892,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,14892,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,15169,observation,text,[618] FUNC copy_files type_id=615 Invalid arg#4
+r-uv-composed-20261004/diagnostic141/console.log,15169,field,type_id,615
+r-uv-composed-20261004/diagnostic141/console.log,15172,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,15173,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,15174,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,15175,observation,text,libbpf: failed to load object '/opt/copy_files.o'
+r-uv-composed-20261004/diagnostic141/console.log,15421,observation,text,calling kernel function bpf_ebpfos_function_arg_b749d36f11e5_1 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,15422,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,15430,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,15431,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,15432,observation,text,libbpf: failed to load object '/opt/copy_from_kernel_nofault.o'
+r-uv-composed-20261004/diagnostic141/console.log,15664,observation,text,calling kernel function bpf_ebpfos_function_arg_2186035ad9f1_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,15665,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,15673,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,15674,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,15675,observation,text,libbpf: failed to load object '/opt/copy_from_kernel_nofault_allowed.o'
+r-uv-composed-20261004/diagnostic141/console.log,15839,observation,text,calling kernel function bpf_ebpfos_function_arg_d881958ddb3a_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,15840,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,15848,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,16139,observation,text,timeout type_id=23 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,16139,field,type_id,23
+r-uv-composed-20261004/diagnostic141/console.log,16139,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,17197,observation,text,timeout type_id=23 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,17197,field,type_id,23
+r-uv-composed-20261004/diagnostic141/console.log,17197,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,18006,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,18006,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,18006,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,18208,observation,text,[618] FUNC copy_fs type_id=615 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,18208,field,type_id,615
+r-uv-composed-20261004/diagnostic141/console.log,18211,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,18212,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,18213,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,18214,observation,text,libbpf: failed to load object '/opt/copy_fs.o'
+r-uv-composed-20261004/diagnostic141/console.log,18449,observation,text,calling kernel function bpf_ebpfos_function_arg_fa339a18322f_1 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,18450,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,18458,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,18544,observation,text,[48] FUNC ebpfos_function_result_ptr type_id=47
+r-uv-composed-20261004/diagnostic141/console.log,18544,field,type_id,47
+r-uv-composed-20261004/diagnostic141/console.log,18546,observation,text,[50] FUNC bpf_ebpfos_function_result_dae32a388e07 type_id=49
+r-uv-composed-20261004/diagnostic141/console.log,18546,field,type_id,49
+r-uv-composed-20261004/diagnostic141/console.log,18599,observation,text,[79] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,18599,field,size,16
+r-uv-composed-20261004/diagnostic141/console.log,18599,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,18742,observation,text,[80] FUNC copy_fs_struct type_id=77 Invalid arg#2
+r-uv-composed-20261004/diagnostic141/console.log,18742,field,type_id,77
+r-uv-composed-20261004/diagnostic141/console.log,18745,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,18746,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,18747,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,18748,observation,text,libbpf: failed to load object '/opt/copy_fs_struct.o'
+r-uv-composed-20261004/diagnostic141/console.log,18955,observation,text,116: .12345.... (85) call bpf_ebpfos_function_result_dae32a388e07#30300
+r-uv-composed-20261004/diagnostic141/console.log,18967,observation,text,calling kernel function bpf_ebpfos_function_arg_dae32a388e07_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,18968,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,18976,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,19267,observation,text,timeout type_id=23 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,19267,field,type_id,23
+r-uv-composed-20261004/diagnostic141/console.log,19267,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,20325,observation,text,timeout type_id=23 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,20325,field,type_id,23
+r-uv-composed-20261004/diagnostic141/console.log,20325,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,21134,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,21134,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,21134,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,21652,observation,text,timeout type_id=23 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,21652,field,type_id,23
+r-uv-composed-20261004/diagnostic141/console.log,21652,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,22844,observation,text,[618] FUNC copy_mm type_id=615 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,22844,field,type_id,615
+r-uv-composed-20261004/diagnostic141/console.log,22847,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,22848,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,22849,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,22850,observation,text,libbpf: failed to load object '/opt/copy_mm.o'
+r-uv-composed-20261004/diagnostic141/console.log,23041,observation,text,calling kernel function bpf_ebpfos_function_arg_11de1efcf915_1 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,23042,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,23050,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,23341,observation,text,timeout type_id=23 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,23341,field,type_id,23
+r-uv-composed-20261004/diagnostic141/console.log,23341,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,24399,observation,text,timeout type_id=23 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,24399,field,type_id,23
+r-uv-composed-20261004/diagnostic141/console.log,24399,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,25208,observation,text,[617] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,25208,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,25208,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,25409,observation,text,[618] FUNC copy_oom_score_adj type_id=615 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,25409,field,type_id,615
+r-uv-composed-20261004/diagnostic141/console.log,25412,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,25413,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,25414,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,25415,observation,text,libbpf: failed to load object '/opt/copy_oom_score_adj.o'
+r-uv-composed-20261004/diagnostic141/console.log,25649,observation,text,calling kernel function bpf_ebpfos_function_arg_5fd0ad531c4c_1 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,25650,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,25658,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,25949,observation,text,timeout type_id=23 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,25949,field,type_id,23
+r-uv-composed-20261004/diagnostic141/console.log,25949,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,27007,observation,text,timeout type_id=23 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,27007,field,type_id,23
+r-uv-composed-20261004/diagnostic141/console.log,27007,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,27816,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,27816,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,27816,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,28055,observation,text,[618] FUNC copy_signal type_id=615 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,28055,field,type_id,615
+r-uv-composed-20261004/diagnostic141/console.log,28058,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,28059,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,28060,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,28061,observation,text,libbpf: failed to load object '/opt/copy_signal.o'
+r-uv-composed-20261004/diagnostic141/console.log,28245,observation,text,calling kernel function bpf_ebpfos_function_arg_4a761c005179_1 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,28246,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,28254,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,28391,observation,text,[63] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,28391,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,28391,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,28540,observation,text,[64] FUNC copy_strings type_id=61 Invalid arg#4
+r-uv-composed-20261004/diagnostic141/console.log,28540,field,type_id,61
+r-uv-composed-20261004/diagnostic141/console.log,28543,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,28544,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,28545,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,28546,observation,text,libbpf: failed to load object '/opt/copy_strings.o'
+r-uv-composed-20261004/diagnostic141/console.log,28742,observation,text,calling kernel function bpf_ebpfos_function_arg_6be187f4c4ce_1 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,28743,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,28751,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,28752,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,28753,observation,text,libbpf: failed to load object '/opt/count_mounts.o'
+r-uv-composed-20261004/diagnostic141/console.log,28977,observation,text,calling kernel function bpf_ebpfos_function_arg_1b5bc0d9a731_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,28978,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,28986,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,29147,observation,text,[87] FUNC ebpfos_function_result_ptr type_id=86
+r-uv-composed-20261004/diagnostic141/console.log,29147,field,type_id,86
+r-uv-composed-20261004/diagnostic141/console.log,29149,observation,text,[89] FUNC bpf_ebpfos_function_result_5dfb039dbaf6 type_id=88
+r-uv-composed-20261004/diagnostic141/console.log,29149,field,type_id,88
+r-uv-composed-20261004/diagnostic141/console.log,29269,observation,text,[149] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,29269,field,size,16
+r-uv-composed-20261004/diagnostic141/console.log,29269,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,29904,observation,text,[150] FUNC d_alloc type_id=147 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,29904,field,type_id,147
+r-uv-composed-20261004/diagnostic141/console.log,29907,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,29908,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,29909,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,29910,observation,text,libbpf: failed to load object '/opt/d_alloc.o'
+r-uv-composed-20261004/diagnostic141/console.log,30138,observation,text,95: .12345.... (85) call bpf_ebpfos_function_result_5dfb039dbaf6#30294
+r-uv-composed-20261004/diagnostic141/console.log,30150,observation,text,calling kernel function bpf_ebpfos_function_arg_5dfb039dbaf6_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,30151,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,30159,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,30160,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,30161,observation,text,libbpf: failed to load object '/opt/d_flags_for_inode.o'
+r-uv-composed-20261004/diagnostic141/console.log,30365,observation,text,calling kernel function bpf_ebpfos_function_arg_dc5c4d85f943_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,30366,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,30374,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,30994,observation,text,[264] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,30994,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,30994,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,31289,observation,text,[265] FUNC d_instantiate type_id=262 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,31289,field,type_id,262
+r-uv-composed-20261004/diagnostic141/console.log,31292,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,31293,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,31294,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,31295,observation,text,libbpf: failed to load object '/opt/d_instantiate.o'
+r-uv-composed-20261004/diagnostic141/console.log,31523,observation,text,calling kernel function bpf_ebpfos_function_arg_ec84fe174d52_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,31524,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,31532,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,31533,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,31534,observation,text,libbpf: failed to load object '/opt/d_op_flags.o'
+r-uv-composed-20261004/diagnostic141/console.log,31694,observation,text,calling kernel function bpf_ebpfos_function_arg_cf1f88610eb3_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,31695,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,31703,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,32227,observation,text,[220] FUNC ebpfos_function_result_ptr type_id=219
+r-uv-composed-20261004/diagnostic141/console.log,32227,field,type_id,219
+r-uv-composed-20261004/diagnostic141/console.log,32229,observation,text,[222] FUNC bpf_ebpfos_function_result_6c586fb41aa1 type_id=221
+r-uv-composed-20261004/diagnostic141/console.log,32229,field,type_id,221
+r-uv-composed-20261004/diagnostic141/console.log,32585,observation,text,[384] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,32585,field,size,16
+r-uv-composed-20261004/diagnostic141/console.log,32585,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,33210,observation,text,[385] FUNC d_splice_alias_ops type_id=382 Invalid arg#4
+r-uv-composed-20261004/diagnostic141/console.log,33210,field,type_id,382
+r-uv-composed-20261004/diagnostic141/console.log,33213,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,33214,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,33215,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,33216,observation,text,libbpf: failed to load object '/opt/d_splice_alias_ops.o'
+r-uv-composed-20261004/diagnostic141/console.log,33219,observation,text,The function _printk with variable args is unsupported.
+r-uv-composed-20261004/diagnostic141/console.log,33220,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,33229,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,33801,observation,text,[254] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,33801,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,33801,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,33847,observation,text,[255] FUNC delayed_uprobe_remove type_id=252 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,33847,field,type_id,252
+r-uv-composed-20261004/diagnostic141/console.log,33850,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,33851,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,33852,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,33853,observation,text,libbpf: failed to load object '/opt/delayed_uprobe_remove.o'
+r-uv-composed-20261004/diagnostic141/console.log,34083,observation,text,calling kernel function bpf_ebpfos_function_arg_09d2dd7a2c27_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,34084,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,34092,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,34308,observation,text,[100] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,34308,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,34308,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,34422,observation,text,[101] FUNC dequeue_signal type_id=98 Invalid arg#4
+r-uv-composed-20261004/diagnostic141/console.log,34422,field,type_id,98
+r-uv-composed-20261004/diagnostic141/console.log,34425,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,34426,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,34427,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,34428,observation,text,libbpf: failed to load object '/opt/dequeue_signal.o'
+r-uv-composed-20261004/diagnostic141/console.log,34630,observation,text,calling kernel function bpf_ebpfos_function_arg_ea9b843c1a22_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,34631,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,34639,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,34770,observation,text,[82] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,34770,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,34770,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,34822,observation,text,[83] FUNC do_dec_rlimit_put_ucounts type_id=80 Invalid arg#4
+r-uv-composed-20261004/diagnostic141/console.log,34822,field,type_id,80
+r-uv-composed-20261004/diagnostic141/console.log,34825,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,34826,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,34827,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,34828,observation,text,libbpf: failed to load object '/opt/do_dec_rlimit_put_ucounts.o'
+r-uv-composed-20261004/diagnostic141/console.log,35051,observation,text,calling kernel function bpf_ebpfos_function_arg_c5751a797b81_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,35052,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,35060,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,35061,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,35062,observation,text,libbpf: failed to load object '/opt/do_new_mount.o'
+r-uv-composed-20261004/diagnostic141/console.log,35065,observation,text,The function logfc with variable args is unsupported.
+r-uv-composed-20261004/diagnostic141/console.log,35066,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,35074,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,35124,observation,text,[36] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,35124,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,35124,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,35312,observation,text,[37] FUNC do_readlinkat type_id=34 Invalid arg#5
+r-uv-composed-20261004/diagnostic141/console.log,35312,field,type_id,34
+r-uv-composed-20261004/diagnostic141/console.log,35315,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,35316,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,35317,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,35318,observation,text,libbpf: failed to load object '/opt/do_readlinkat.o'
+r-uv-composed-20261004/diagnostic141/console.log,35516,observation,text,calling kernel function bpf_ebpfos_function_arg_59f103f79ef0_1 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,35517,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,35525,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,35610,observation,text,[59] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,35610,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,35610,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,35911,observation,text,timeout type_id=28 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,35911,field,type_id,28
+r-uv-composed-20261004/diagnostic141/console.log,35911,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,36730,observation,text,[400] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,36730,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,36730,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,36872,observation,text,[60] FUNC do_sigaction type_id=57 Invalid arg#4
+r-uv-composed-20261004/diagnostic141/console.log,36872,field,type_id,57
+r-uv-composed-20261004/diagnostic141/console.log,36875,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,36876,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,36877,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,36878,observation,text,libbpf: failed to load object '/opt/do_sigaction.o'
+r-uv-composed-20261004/diagnostic141/console.log,37074,observation,text,calling kernel function bpf_ebpfos_function_arg_1c6548c0bb5f_1 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,37075,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,37083,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,37361,observation,text,[144] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,37361,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,37361,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,37507,observation,text,[145] FUNC dput type_id=142 Invalid arg#2
+r-uv-composed-20261004/diagnostic141/console.log,37507,field,type_id,142
+r-uv-composed-20261004/diagnostic141/console.log,37510,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,37511,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,37512,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,37513,observation,text,libbpf: failed to load object '/opt/dput.o'
+r-uv-composed-20261004/diagnostic141/console.log,37739,observation,text,calling kernel function bpf_ebpfos_function_arg_28b86d20bc79_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,37740,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,37748,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,37749,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,37750,observation,text,libbpf: failed to load object '/opt/exact_lock.o'
+r-uv-composed-20261004/diagnostic141/console.log,37958,observation,text,calling kernel function bpf_ebpfos_function_arg_28296766da97_1 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,37959,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,37967,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,37968,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,37969,observation,text,libbpf: failed to load object '/opt/exact_match.o'
+r-uv-composed-20261004/diagnostic141/console.log,38048,observation,text,17: .12345.... (85) call bpf_ebpfos_function_result_80c5e504032c#30298
+r-uv-composed-20261004/diagnostic141/console.log,38061,observation,text,calling kernel function bpf_ebpfos_function_arg_80c5e504032c_2 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,38062,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,38070,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,38136,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/diagnostic141/console.log,38136,field,type_id,0
+r-uv-composed-20261004/diagnostic141/console.log,38136,field,linkage,1
+r-uv-composed-20261004/diagnostic141/console.log,38139,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,38140,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,38141,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,38142,observation,text,libbpf: failed to load object '/opt/fast_mix.o'
+r-uv-composed-20261004/diagnostic141/console.log,38356,observation,text,calling kernel function bpf_ebpfos_function_arg_695714ee73db_0_word0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,38357,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,38365,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,38366,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,38367,observation,text,libbpf: failed to load object '/opt/fault_in_kernel_space.o'
+r-uv-composed-20261004/diagnostic141/console.log,38473,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,38474,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,38482,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,38483,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,38484,observation,text,libbpf: failed to load object '/opt/find_submount.o'
+r-uv-composed-20261004/diagnostic141/console.log,38631,observation,text,calling kernel function bpf_ebpfos_function_arg_a24f089e86fc_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,38632,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,38640,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,38641,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,38642,observation,text,libbpf: failed to load object '/opt/fpstate_reset.o'
+r-uv-composed-20261004/diagnostic141/console.log,38850,observation,text,calling kernel function bpf_ebpfos_function_arg_7bd314c57cde_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,38851,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,38857,observation,text,libbpf: failed to find BTF for extern 'phys_base': -2
+r-uv-composed-20261004/diagnostic141/console.log,38865,observation,text,libbpf: failed to find BTF for extern '__per_cpu_start': -2
+r-uv-composed-20261004/diagnostic141/console.log,38869,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+r-uv-composed-20261004/diagnostic141/console.log,38875,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,39037,observation,text,[90] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,39037,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,39037,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,39218,observation,text,[91] FUNC free_uid type_id=88 Invalid arg#2
+r-uv-composed-20261004/diagnostic141/console.log,39218,field,type_id,88
+r-uv-composed-20261004/diagnostic141/console.log,39221,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,39222,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,39223,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,39224,observation,text,libbpf: failed to load object '/opt/free_uid.o'
+r-uv-composed-20261004/diagnostic141/console.log,39461,observation,text,calling kernel function bpf_ebpfos_function_arg_817a5a9a8ef4_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,39462,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,39470,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,39514,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/diagnostic141/console.log,39514,field,type_id,0
+r-uv-composed-20261004/diagnostic141/console.log,39514,field,linkage,1
+r-uv-composed-20261004/diagnostic141/console.log,39517,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,39518,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,39519,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,39520,observation,text,libbpf: failed to load object '/opt/free_vmap_area_rb_augment_cb_rotate.o'
+r-uv-composed-20261004/diagnostic141/console.log,39688,observation,text,calling kernel function bpf_ebpfos_function_arg_87408d3cacb4_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,39689,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,39712,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,39713,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,39714,observation,text,libbpf: failed to load object '/opt/get_pid_task.o'
+r-uv-composed-20261004/diagnostic141/console.log,39880,observation,text,46: .12345.... (85) call bpf_ebpfos_function_result_c1a7e6823178#30299
+r-uv-composed-20261004/diagnostic141/console.log,39893,observation,text,calling kernel function bpf_ebpfos_function_arg_c1a7e6823178_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,39894,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,39902,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,40134,observation,text,[116] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,40134,field,size,16
+r-uv-composed-20261004/diagnostic141/console.log,40134,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,40236,observation,text,[117] FUNC hrtimer_update_next_event type_id=114 Invalid arg#2
+r-uv-composed-20261004/diagnostic141/console.log,40236,field,type_id,114
+r-uv-composed-20261004/diagnostic141/console.log,40239,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,40240,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,40241,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,40242,observation,text,libbpf: failed to load object '/opt/hrtimer_update_next_event.o'
+r-uv-composed-20261004/diagnostic141/console.log,40483,observation,text,calling kernel function bpf_ebpfos_function_arg_07cc806e0df3_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,40484,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,40492,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,40493,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,40494,observation,text,libbpf: failed to load object '/opt/in_group_p.o'
+r-uv-composed-20261004/diagnostic141/console.log,40654,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
+r-uv-composed-20261004/diagnostic141/console.log,40655,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,40663,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,40664,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,40665,observation,text,libbpf: failed to load object '/opt/inode_init_owner.o'
+r-uv-composed-20261004/diagnostic141/console.log,40932,observation,text,calling kernel function bpf_ebpfos_function_arg_bc9310c52653_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,40933,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,40946,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,41427,observation,text,[207] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,41427,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,41427,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,41751,observation,text,timeout type_id=76 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,41751,field,type_id,76
+r-uv-composed-20261004/diagnostic141/console.log,41751,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,42629,observation,text,[208] FUNC inode_newsize_ok type_id=205 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,42629,field,type_id,205
+r-uv-composed-20261004/diagnostic141/console.log,42632,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,42633,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,42634,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,42635,observation,text,libbpf: failed to load object '/opt/inode_newsize_ok.o'
+r-uv-composed-20261004/diagnostic141/console.log,42888,observation,text,calling kernel function bpf_ebpfos_function_arg_7bad208b7abe_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,42889,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,42904,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,42905,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,42906,observation,text,libbpf: failed to load object '/opt/io_serial_in.o'
+r-uv-composed-20261004/diagnostic141/console.log,43019,observation,text,calling kernel function bpf_ebpfos_function_arg_03765ca4f2ad_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,43020,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,43028,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,43029,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,43030,observation,text,libbpf: failed to load object '/opt/io_serial_out.o'
+r-uv-composed-20261004/diagnostic141/console.log,43149,observation,text,calling kernel function bpf_ebpfos_function_arg_da751922f2e2_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,43150,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,43163,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,43164,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,43165,observation,text,libbpf: failed to load object '/opt/is_mergeable_anon_vma.o'
+r-uv-composed-20261004/diagnostic141/console.log,43413,observation,text,calling kernel function bpf_ebpfos_function_arg_8c8c5d124649_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,43414,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,43422,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,43423,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,43424,observation,text,libbpf: failed to load object '/opt/is_valid_gup_args.o'
+r-uv-composed-20261004/diagnostic141/console.log,43684,observation,text,calling kernel function bpf_ebpfos_function_arg_29d0e477b8bf_2 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,43685,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,43693,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,43694,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,43695,observation,text,libbpf: failed to load object '/opt/kernel_init_pages.o'
+r-uv-composed-20261004/diagnostic141/console.log,43866,observation,text,calling kernel function bpf_ebpfos_function_arg_40d0dd362e47_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,43867,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,43875,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,43876,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,43877,observation,text,libbpf: failed to load object '/opt/kernfs_active.o'
+r-uv-composed-20261004/diagnostic141/console.log,43986,observation,text,calling kernel function bpf_ebpfos_function_arg_8674c7ca1bbf_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,43987,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,44000,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,44034,observation,text,[20] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,44034,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,44034,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,44243,observation,text,[21] FUNC ksys_dup3 type_id=18 Invalid arg#4
+r-uv-composed-20261004/diagnostic141/console.log,44243,field,type_id,18
+r-uv-composed-20261004/diagnostic141/console.log,44246,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,44247,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,44248,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,44249,observation,text,libbpf: failed to load object '/opt/ksys_dup3.o'
+r-uv-composed-20261004/diagnostic141/console.log,44399,observation,text,calling kernel function _raw_spin_lock is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,44400,observation,text,processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,44424,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,44501,observation,text,[47] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,44501,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,44501,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,44675,observation,text,[48] FUNC maybe_free_mountpoint type_id=45 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,44675,field,type_id,45
+r-uv-composed-20261004/diagnostic141/console.log,44678,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,44679,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,44680,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,44681,observation,text,libbpf: failed to load object '/opt/maybe_free_mountpoint.o'
+r-uv-composed-20261004/diagnostic141/console.log,44915,observation,text,calling kernel function bpf_ebpfos_function_arg_df0c6a93fd28_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,44916,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,44924,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,44925,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,44926,observation,text,libbpf: failed to load object '/opt/memfd_check_seals_mmap.o'
+r-uv-composed-20261004/diagnostic141/console.log,45161,observation,text,calling kernel function bpf_ebpfos_function_arg_9b6ae7bb11fe_1 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,45162,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,45170,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,45214,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/diagnostic141/console.log,45214,field,type_id,0
+r-uv-composed-20261004/diagnostic141/console.log,45214,field,linkage,1
+r-uv-composed-20261004/diagnostic141/console.log,45217,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,45218,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,45219,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,45220,observation,text,libbpf: failed to load object '/opt/min_vruntime_cb_rotate.o'
+r-uv-composed-20261004/diagnostic141/console.log,45457,observation,text,calling kernel function bpf_ebpfos_function_arg_0c32cda29b51_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,45458,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,45467,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,45930,observation,text,[213] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,45930,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,45930,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,46351,observation,text,[214] FUNC mlock_future_ok type_id=211 Invalid arg#4
+r-uv-composed-20261004/diagnostic141/console.log,46351,field,type_id,211
+r-uv-composed-20261004/diagnostic141/console.log,46354,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,46355,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,46356,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,46357,observation,text,libbpf: failed to load object '/opt/mlock_future_ok.o'
+r-uv-composed-20261004/diagnostic141/console.log,46598,observation,text,calling kernel function bpf_ebpfos_function_arg_b4b80319b248_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,46599,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,46607,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,46608,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,46609,observation,text,libbpf: failed to load object '/opt/mmap_action_prepare.o'
+r-uv-composed-20261004/diagnostic141/console.log,46831,observation,text,calling kernel function bpf_ebpfos_function_arg_acf0c6060c12_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,46832,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,46840,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,46841,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,46842,observation,text,libbpf: failed to load object '/opt/mprotect_folio_pte_batch.o'
+r-uv-composed-20261004/diagnostic141/console.log,47099,observation,text,calling kernel function bpf_ebpfos_function_arg_c80dfe2cc120_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,47100,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,47108,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,47109,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,47110,observation,text,libbpf: failed to load object '/opt/name_to_int.o'
+r-uv-composed-20261004/diagnostic141/console.log,47255,observation,text,calling kernel function bpf_ebpfos_function_arg_6a36b7e76d56_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,47256,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,47262,observation,text,libbpf: failed to find BTF for extern '__SCT__apic_call_send_IPI': -2
+r-uv-composed-20261004/diagnostic141/console.log,47266,observation,text,libbpf: failed to find BTF for extern '__SCT__apic_call_send_IPI': -2
+r-uv-composed-20261004/diagnostic141/console.log,47272,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,47273,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,47274,observation,text,libbpf: failed to load object '/opt/pcpu_block_update.o'
+r-uv-composed-20261004/diagnostic141/console.log,47518,observation,text,calling kernel function bpf_ebpfos_function_arg_70ebdab30b25_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,47519,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,47527,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,47528,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,47529,observation,text,libbpf: failed to load object '/opt/pid_child_should_wake.o'
+r-uv-composed-20261004/diagnostic141/console.log,47709,observation,text,calling kernel function bpf_ebpfos_function_arg_5f152265bdb7_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,47710,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,47718,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,47719,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,47720,observation,text,libbpf: failed to load object '/opt/pid_delete_dentry.o'
+r-uv-composed-20261004/diagnostic141/console.log,47832,observation,text,calling kernel function bpf_ebpfos_function_arg_d9d173315b0e_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,47833,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,47841,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,47842,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,47843,observation,text,libbpf: failed to load object '/opt/pid_vnr.o'
+r-uv-composed-20261004/diagnostic141/console.log,47997,observation,text,calling kernel function bpf_ebpfos_function_arg_076cd093c597_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,47998,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,48006,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,48217,observation,text,[109] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,48217,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,48217,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,48389,observation,text,[187] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,48389,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,48389,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,48411,observation,text,[110] FUNC __mutex_lock_slowpath type_id=107 Invalid arg#2
+r-uv-composed-20261004/diagnostic141/console.log,48411,field,type_id,107
+r-uv-composed-20261004/diagnostic141/console.log,48414,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,48415,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,48416,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,48417,observation,text,libbpf: failed to load object '/opt/pipe_lock.o'
+r-uv-composed-20261004/diagnostic141/console.log,48674,observation,text,calling kernel function bpf_ebpfos_function_arg_a485e27f46fc_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,48675,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,48683,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,48684,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,48685,observation,text,libbpf: failed to load object '/opt/place_entity.o'
+r-uv-composed-20261004/diagnostic141/console.log,48889,observation,text,calling kernel function bpf_ebpfos_function_arg_80c4efe2bdbc_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,48890,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,48898,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,48899,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,48900,observation,text,libbpf: failed to load object '/opt/prep_compound_page.o'
+r-uv-composed-20261004/diagnostic141/console.log,49133,observation,text,calling kernel function bpf_ebpfos_function_arg_2af3a962a975_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,49134,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,49142,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,49472,observation,text,[145] FUNC ebpfos_function_result_ptr type_id=144
+r-uv-composed-20261004/diagnostic141/console.log,49472,field,type_id,144
+r-uv-composed-20261004/diagnostic141/console.log,49474,observation,text,[147] FUNC bpf_ebpfos_function_result_69676ca4ea16 type_id=146
+r-uv-composed-20261004/diagnostic141/console.log,49474,field,type_id,146
+r-uv-composed-20261004/diagnostic141/console.log,49769,observation,text,[269] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,49769,field,size,16
+r-uv-composed-20261004/diagnostic141/console.log,49769,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,50052,observation,text,[272] FUNC proc_pid_get_link type_id=267 Invalid arg#4
+r-uv-composed-20261004/diagnostic141/console.log,50052,field,type_id,267
+r-uv-composed-20261004/diagnostic141/console.log,50055,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,50056,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,50057,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,50058,observation,text,libbpf: failed to load object '/opt/proc_pid_get_link.o'
+r-uv-composed-20261004/diagnostic141/console.log,50291,observation,text,81: .12345.... (85) call bpf_ebpfos_function_result_69676ca4ea16#30296
+r-uv-composed-20261004/diagnostic141/console.log,50303,observation,text,calling kernel function bpf_ebpfos_function_arg_69676ca4ea16_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,50304,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,50313,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,50642,observation,text,[144] FUNC ebpfos_function_result_ptr type_id=143
+r-uv-composed-20261004/diagnostic141/console.log,50642,field,type_id,143
+r-uv-composed-20261004/diagnostic141/console.log,50644,observation,text,[146] FUNC bpf_ebpfos_function_result_565c0a4c2aeb type_id=145
+r-uv-composed-20261004/diagnostic141/console.log,50644,field,type_id,145
+r-uv-composed-20261004/diagnostic141/console.log,51759,observation,text,timeout type_id=71 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,51759,field,type_id,71
+r-uv-composed-20261004/diagnostic141/console.log,51759,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,52198,observation,text,[761] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,52198,field,size,16
+r-uv-composed-20261004/diagnostic141/console.log,52198,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,52448,observation,text,timeout type_id=71 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,52448,field,type_id,71
+r-uv-composed-20261004/diagnostic141/console.log,52448,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,53587,observation,text,timeout type_id=71 bits_offset=128
+r-uv-composed-20261004/diagnostic141/console.log,53587,field,type_id,71
+r-uv-composed-20261004/diagnostic141/console.log,53587,field,bits_offset,128
+r-uv-composed-20261004/diagnostic141/console.log,57422,observation,text,[762] FUNC proc_pident_lookup type_id=759 Invalid arg#5
+r-uv-composed-20261004/diagnostic141/console.log,57422,field,type_id,759
+r-uv-composed-20261004/diagnostic141/console.log,57425,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,57426,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,57427,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,57428,observation,text,libbpf: failed to load object '/opt/proc_tgid_base_lookup.o'
+r-uv-composed-20261004/diagnostic141/console.log,57624,observation,text,158: .12345.... (85) call bpf_ebpfos_function_result_565c0a4c2aeb#30292
+r-uv-composed-20261004/diagnostic141/console.log,57637,observation,text,calling kernel function bpf_ebpfos_function_arg_565c0a4c2aeb_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,57638,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,57646,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,57839,observation,text,[107] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,57839,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,57839,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,58021,observation,text,[108] FUNC put_pid type_id=105 Invalid arg#2
+r-uv-composed-20261004/diagnostic141/console.log,58021,field,type_id,105
+r-uv-composed-20261004/diagnostic141/console.log,58024,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,58025,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,58026,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,58027,observation,text,libbpf: failed to load object '/opt/put_pid.o'
+r-uv-composed-20261004/diagnostic141/console.log,58277,observation,text,calling kernel function bpf_ebpfos_function_arg_5d31775cdc70_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,58278,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,58294,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,58328,observation,text,[20] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,58328,field,size,16
+r-uv-composed-20261004/diagnostic141/console.log,58328,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,58342,observation,text,[21] FUNC randomize_page type_id=18 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,58342,field,type_id,18
+r-uv-composed-20261004/diagnostic141/console.log,58345,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,58346,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,58347,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,58348,observation,text,libbpf: failed to load object '/opt/randomize_page.o'
+r-uv-composed-20261004/diagnostic141/console.log,58542,observation,text,calling kernel function get_random_u64 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,58543,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,58551,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,58720,observation,text,[87] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,58720,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,58720,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,58741,observation,text,kswapd_failures type_id=118 bits_offset=31424
+r-uv-composed-20261004/diagnostic141/console.log,58741,field,type_id,118
+r-uv-composed-20261004/diagnostic141/console.log,58741,field,bits_offset,31424
+r-uv-composed-20261004/diagnostic141/console.log,59021,observation,text,kswapd_failures type_id=202 bits_offset=31424
+r-uv-composed-20261004/diagnostic141/console.log,59021,field,type_id,202
+r-uv-composed-20261004/diagnostic141/console.log,59021,field,bits_offset,31424
+r-uv-composed-20261004/diagnostic141/console.log,59165,observation,text,[88] FUNC __free_slab type_id=85 Invalid arg#4
+r-uv-composed-20261004/diagnostic141/console.log,59165,field,type_id,85
+r-uv-composed-20261004/diagnostic141/console.log,59168,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,59169,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,59170,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,59171,observation,text,libbpf: failed to load object '/opt/rcu_free_slab.o'
+r-uv-composed-20261004/diagnostic141/console.log,59414,observation,text,calling kernel function bpf_ebpfos_function_arg_e95190958989_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,59415,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,59423,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,59424,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,59425,observation,text,libbpf: failed to load object '/opt/rcu_gpnum_ovf.o'
+r-uv-composed-20261004/diagnostic141/console.log,59599,observation,text,calling kernel function bpf_ebpfos_function_arg_878d9497e1ef_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,59600,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,59613,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,59614,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,59615,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_accelerate.o'
+r-uv-composed-20261004/diagnostic141/console.log,59884,observation,text,calling kernel function bpf_ebpfos_function_arg_5211f670a48c_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,59885,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,59893,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,59894,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,59895,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_advance.o'
+r-uv-composed-20261004/diagnostic141/console.log,60166,observation,text,calling kernel function bpf_ebpfos_function_arg_0b8df5166edb_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,60167,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,60175,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,60176,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,60177,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_extract_done_cbs.o'
+r-uv-composed-20261004/diagnostic141/console.log,60375,observation,text,calling kernel function bpf_ebpfos_function_arg_066f3ef689a8_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,60376,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,60384,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,60436,observation,text,[35] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,60436,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,60436,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,60608,observation,text,[36] FUNC release_pages type_id=33 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,60608,field,type_id,33
+r-uv-composed-20261004/diagnostic141/console.log,60611,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,60612,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,60613,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,60614,observation,text,libbpf: failed to load object '/opt/release_pages.o'
+r-uv-composed-20261004/diagnostic141/console.log,60816,observation,text,calling kernel function bpf_ebpfos_function_arg_315d109921df_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,60817,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,60825,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,60826,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,60827,observation,text,libbpf: failed to load object '/opt/reusable_anon_vma.o'
+r-uv-composed-20261004/diagnostic141/console.log,61031,observation,text,90: .12345.... (85) call bpf_ebpfos_function_result_5a3443f357a5#30293
+r-uv-composed-20261004/diagnostic141/console.log,61043,observation,text,calling kernel function bpf_ebpfos_function_arg_5a3443f357a5_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,61044,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,61052,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,61053,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,61054,observation,text,libbpf: failed to load object '/opt/rw_verify_area.o'
+r-uv-composed-20261004/diagnostic141/console.log,61257,observation,text,calling kernel function bpf_ebpfos_function_arg_ab2c399354dc_1 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,61258,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,61272,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,61554,observation,text,[148] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,61554,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,61554,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,61575,observation,text,[165] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,61575,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,61575,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,61608,observation,text,[149] FUNC d_lru_del type_id=146 Invalid arg#2
+r-uv-composed-20261004/diagnostic141/console.log,61608,field,type_id,146
+r-uv-composed-20261004/diagnostic141/console.log,61611,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,61612,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,61613,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,61614,observation,text,libbpf: failed to load object '/opt/select_collect.o'
+r-uv-composed-20261004/diagnostic141/console.log,61837,observation,text,calling kernel function bpf_ebpfos_function_arg_b92ade60a6aa_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,61838,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,61846,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,61888,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/diagnostic141/console.log,61888,field,type_id,0
+r-uv-composed-20261004/diagnostic141/console.log,61888,field,linkage,1
+r-uv-composed-20261004/diagnostic141/console.log,61891,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,61892,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,61893,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,61894,observation,text,libbpf: failed to load object '/opt/set_normalized_timespec64.o'
+r-uv-composed-20261004/diagnostic141/console.log,62025,observation,text,calling kernel function bpf_ebpfos_function_writeback_34b59bf9ba72_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,62026,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,62034,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,62035,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,62036,observation,text,libbpf: failed to load object '/opt/set_tracefs_inode_owner.o'
+r-uv-composed-20261004/diagnostic141/console.log,62193,observation,text,calling kernel function bpf_ebpfos_function_arg_36ae60397fa9_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,62194,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,62202,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,62203,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,62204,observation,text,libbpf: failed to load object '/opt/shmem_file_open.o'
+r-uv-composed-20261004/diagnostic141/console.log,62371,observation,text,calling kernel function bpf_ebpfos_function_arg_a8bd4c75a298_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,62372,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,62380,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,62409,observation,text,[17] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/diagnostic141/console.log,62409,field,type_id,0
+r-uv-composed-20261004/diagnostic141/console.log,62409,field,linkage,1
+r-uv-composed-20261004/diagnostic141/console.log,62412,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,62413,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,62414,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,62415,observation,text,libbpf: failed to load object '/opt/shmem_init_inode.o'
+r-uv-composed-20261004/diagnostic141/console.log,62626,observation,text,calling kernel function bpf_ebpfos_function_arg_00223ca4c3d2_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,62627,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,62635,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,62761,observation,text,FS_CONTEXT_FAILED val=6
+r-uv-composed-20261004/diagnostic141/console.log,62761,field,val,6
+r-uv-composed-20261004/diagnostic141/console.log,62860,observation,text,FS_CONTEXT_FAILED val=6
+r-uv-composed-20261004/diagnostic141/console.log,62860,field,val,6
+r-uv-composed-20261004/diagnostic141/console.log,62864,observation,text,[115] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,62864,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,62864,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,62969,observation,text,[116] FUNC shmem_parse_monolithic type_id=113 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,62969,field,type_id,113
+r-uv-composed-20261004/diagnostic141/console.log,62972,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,62973,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,62974,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,62975,observation,text,libbpf: failed to load object '/opt/shmem_parse_monolithic.o'
+r-uv-composed-20261004/diagnostic141/console.log,63190,observation,text,calling kernel function bpf_ebpfos_function_arg_daf95580b463_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,63191,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,63204,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,63233,observation,text,[17] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/diagnostic141/console.log,63233,field,type_id,0
+r-uv-composed-20261004/diagnostic141/console.log,63233,field,linkage,1
+r-uv-composed-20261004/diagnostic141/console.log,63236,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,63237,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,63238,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,63239,observation,text,libbpf: failed to load object '/opt/sighand_ctor.o'
+r-uv-composed-20261004/diagnostic141/console.log,63348,observation,text,calling kernel function bpf_ebpfos_function_arg_20ca7c9da22b_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,63349,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,63357,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,63358,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,63359,observation,text,libbpf: failed to load object '/opt/timestamp_truncate.o'
+r-uv-composed-20261004/diagnostic141/console.log,63568,observation,text,calling kernel function bpf_ebpfos_function_arg_9e667dbb56bc_2 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,63569,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,63577,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,63578,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,63579,observation,text,libbpf: failed to load object '/opt/tracefs_d_revalidate.o'
+r-uv-composed-20261004/diagnostic141/console.log,63704,observation,text,calling kernel function bpf_ebpfos_function_arg_fa29c721e328_2 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,63705,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,63713,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,64071,observation,text,[156] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,64071,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,64071,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,64197,observation,text,[157] FUNC tty_kref_put type_id=154 Invalid arg#2
+r-uv-composed-20261004/diagnostic141/console.log,64197,field,type_id,154
+r-uv-composed-20261004/diagnostic141/console.log,64200,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,64201,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,64202,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,64203,observation,text,libbpf: failed to load object '/opt/tty_kref_put.o'
+r-uv-composed-20261004/diagnostic141/console.log,64436,observation,text,calling kernel function bpf_ebpfos_function_arg_821647190ef3_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,64437,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,64445,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,64792,observation,text,[175] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,64792,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,64792,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,64970,observation,text,[176] FUNC unshare_fd type_id=173 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,64970,field,type_id,173
+r-uv-composed-20261004/diagnostic141/console.log,64973,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,64974,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,64975,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,64976,observation,text,libbpf: failed to load object '/opt/unshare_fd.o'
+r-uv-composed-20261004/diagnostic141/console.log,65219,observation,text,calling kernel function bpf_ebpfos_function_arg_e996d45f3f89_1 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,65220,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,65228,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,65229,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,65230,observation,text,libbpf: failed to load object '/opt/update_deadline.o'
+r-uv-composed-20261004/diagnostic141/console.log,65487,observation,text,calling kernel function bpf_ebpfos_function_arg_9437c9beda5e_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,65488,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,65496,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,65538,observation,text,[28] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,65538,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,65538,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,65592,observation,text,kswapd_failures type_id=82 bits_offset=31424
+r-uv-composed-20261004/diagnostic141/console.log,65592,field,type_id,82
+r-uv-composed-20261004/diagnostic141/console.log,65592,field,bits_offset,31424
+r-uv-composed-20261004/diagnostic141/console.log,65882,observation,text,kswapd_failures type_id=173 bits_offset=31424
+r-uv-composed-20261004/diagnostic141/console.log,65882,field,type_id,173
+r-uv-composed-20261004/diagnostic141/console.log,65882,field,bits_offset,31424
+r-uv-composed-20261004/diagnostic141/console.log,66027,observation,text,[29] FUNC vfree type_id=26 Invalid arg#2
+r-uv-composed-20261004/diagnostic141/console.log,66027,field,type_id,26
+r-uv-composed-20261004/diagnostic141/console.log,66030,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,66031,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,66032,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,66033,observation,text,libbpf: failed to load object '/opt/vfree.o'
+r-uv-composed-20261004/diagnostic141/console.log,66242,observation,text,calling kernel function bpf_ebpfos_function_arg_259979be5d58_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,66243,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,66251,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,66293,observation,text,[28] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-uv-composed-20261004/diagnostic141/console.log,66293,field,size,4
+r-uv-composed-20261004/diagnostic141/console.log,66293,field,vlen,1
+r-uv-composed-20261004/diagnostic141/console.log,66448,observation,text,[29] FUNC vfree_atomic type_id=26 Invalid arg#2
+r-uv-composed-20261004/diagnostic141/console.log,66448,field,type_id,26
+r-uv-composed-20261004/diagnostic141/console.log,66451,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,66452,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,66453,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,66454,observation,text,libbpf: failed to load object '/opt/vfree_atomic.o'
+r-uv-composed-20261004/diagnostic141/console.log,66701,observation,text,calling kernel function bpf_ebpfos_function_arg_3001c52d9141_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,66702,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,66710,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,66810,observation,text,[53] FUNC ebpfos_function_result_ptr type_id=52
+r-uv-composed-20261004/diagnostic141/console.log,66810,field,type_id,52
+r-uv-composed-20261004/diagnostic141/console.log,66812,observation,text,[55] FUNC bpf_ebpfos_function_result_660afb24cfad type_id=54
+r-uv-composed-20261004/diagnostic141/console.log,66812,field,type_id,54
+r-uv-composed-20261004/diagnostic141/console.log,66878,observation,text,[88] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,66878,field,size,16
+r-uv-composed-20261004/diagnostic141/console.log,66878,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,66993,observation,text,[89] FUNC vm_area_dup type_id=86 Invalid arg#2
+r-uv-composed-20261004/diagnostic141/console.log,66993,field,type_id,86
+r-uv-composed-20261004/diagnostic141/console.log,66996,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,66997,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,66998,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,66999,observation,text,libbpf: failed to load object '/opt/vm_area_dup.o'
+r-uv-composed-20261004/diagnostic141/console.log,67206,observation,text,120: .12345.... (85) call bpf_ebpfos_function_result_660afb24cfad#30295
+r-uv-composed-20261004/diagnostic141/console.log,67218,observation,text,calling kernel function bpf_ebpfos_function_arg_660afb24cfad_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,67219,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,67227,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,67387,observation,text,[79] FUNC ebpfos_function_result_ptr type_id=78
+r-uv-composed-20261004/diagnostic141/console.log,67387,field,type_id,78
+r-uv-composed-20261004/diagnostic141/console.log,67389,observation,text,[81] FUNC bpf_ebpfos_function_result_f1acffcb0c1b type_id=80
+r-uv-composed-20261004/diagnostic141/console.log,67389,field,type_id,80
+r-uv-composed-20261004/diagnostic141/console.log,67459,observation,text,[117] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,67459,field,size,16
+r-uv-composed-20261004/diagnostic141/console.log,67459,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,67625,observation,text,[119] FUNC vm_normal_page type_id=115 Invalid arg#4
+r-uv-composed-20261004/diagnostic141/console.log,67625,field,type_id,115
+r-uv-composed-20261004/diagnostic141/console.log,67628,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,67629,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,67630,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,67631,observation,text,libbpf: failed to load object '/opt/vm_normal_page.o'
+r-uv-composed-20261004/diagnostic141/console.log,67861,observation,text,100: .12345.... (85) call bpf_ebpfos_function_result_f1acffcb0c1b#30301
+r-uv-composed-20261004/diagnostic141/console.log,67874,observation,text,calling kernel function bpf_ebpfos_function_arg_f1acffcb0c1b_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,67875,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,67883,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,67884,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,67885,observation,text,libbpf: failed to load object '/opt/vm_stat_account.o'
+r-uv-composed-20261004/diagnostic141/console.log,68049,observation,text,calling kernel function bpf_ebpfos_function_arg_1527ff84a1d6_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,68050,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,68058,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,68102,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-uv-composed-20261004/diagnostic141/console.log,68102,field,type_id,0
+r-uv-composed-20261004/diagnostic141/console.log,68102,field,linkage,1
+r-uv-composed-20261004/diagnostic141/console.log,68105,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,68106,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,68107,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,68108,observation,text,libbpf: failed to load object '/opt/vma_interval_tree_augment_rotate.o'
+r-uv-composed-20261004/diagnostic141/console.log,68288,observation,text,calling kernel function bpf_ebpfos_function_arg_50b2a1e8e813_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,68289,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,68297,observation,text,libbpf: BTF loading error: -EINVAL
+r-uv-composed-20261004/diagnostic141/console.log,68466,observation,text,[89] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-uv-composed-20261004/diagnostic141/console.log,68466,field,size,8
+r-uv-composed-20261004/diagnostic141/console.log,68466,field,vlen,2
+r-uv-composed-20261004/diagnostic141/console.log,68567,observation,text,[92] FUNC vma_wants_writenotify type_id=87 Invalid arg#3
+r-uv-composed-20261004/diagnostic141/console.log,68567,field,type_id,87
+r-uv-composed-20261004/diagnostic141/console.log,68570,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-uv-composed-20261004/diagnostic141/console.log,68571,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,68572,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,68573,observation,text,libbpf: failed to load object '/opt/vma_wants_writenotify.o'
+r-uv-composed-20261004/diagnostic141/console.log,68816,observation,text,calling kernel function bpf_ebpfos_function_arg_c5f834586c75_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,68817,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,68823,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+r-uv-composed-20261004/diagnostic141/console.log,68829,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,68830,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,68831,observation,text,libbpf: failed to load object '/opt/wq_worker_running.o'
+r-uv-composed-20261004/diagnostic141/console.log,68973,observation,text,calling kernel function bpf_ebpfos_function_arg_4813c5b8e334_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,68974,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,68982,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,68983,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-uv-composed-20261004/diagnostic141/console.log,68984,observation,text,libbpf: failed to load object '/opt/xattr_resolve_name.o'
+r-uv-composed-20261004/diagnostic141/console.log,69236,observation,text,74: .12345.... (85) call bpf_ebpfos_function_result_3f5a80063de8#30291
+r-uv-composed-20261004/diagnostic141/console.log,69248,observation,text,calling kernel function bpf_ebpfos_function_arg_3f5a80063de8_0 is not allowed
+r-uv-composed-20261004/diagnostic141/console.log,69249,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-uv-composed-20261004/diagnostic141/console.log,69269,observation,text,COMPOSED_RESULT selected=141 substituted=8 exercised=7 compiled_calls=1369 fallbacks=0 native_imports=0 trace_calls=42983 native_trace_calls=42801 share=0.031850 first_divergence=-1
+r-uv-composed-20261004/diagnostic141/console.log,69269,field,selected,141
+r-uv-composed-20261004/diagnostic141/console.log,69269,field,substituted,8
+r-uv-composed-20261004/diagnostic141/console.log,69269,field,exercised,7
+r-uv-composed-20261004/diagnostic141/console.log,69269,field,compiled_calls,1369
+r-uv-composed-20261004/diagnostic141/console.log,69269,field,fallbacks,0
+r-uv-composed-20261004/diagnostic141/console.log,69269,field,native_imports,0
+r-uv-composed-20261004/diagnostic141/console.log,69269,field,trace_calls,42983
+r-uv-composed-20261004/diagnostic141/console.log,69269,field,native_trace_calls,42801
+r-uv-composed-20261004/diagnostic141/console.log,69269,field,share,0.031850
+r-uv-composed-20261004/diagnostic141/console.log,69269,field,first_divergence,-1
+r-uv-composed-20261004/diagnostic141/console.log,69270,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-uv-composed-20261004/diagnostic37-nondirect/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #8 SMP PREEMPT Sun Oct  4 08:52:00 UTC 2026"
+r-uv-composed-20261004/diagnostic37-nondirect/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-uv-composed-20261004/diagnostic37-nondirect/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-uv-composed-20261004/diagnostic37-nondirect/console.log,261,observation,text,Kernel panic - not syncing: Fatal exception in interrupt

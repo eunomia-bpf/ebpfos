@@ -1,0 +1,1092 @@
+member,line_in_preview,record,key,value
+r-wide-arithmetic-route-20261004/kernel-build.log,76,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#14)
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #14 SMP PREEMPT Sun Oct  4 22:34:48 UTC 2026"
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26,observation,text,tsc: Fast TSC calibration failed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,162,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-wide-arithmetic-route-20261004/diagnostic/console.log,164,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-wide-arithmetic-route-20261004/diagnostic/console.log,211,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,255,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-wide-arithmetic-route-20261004/diagnostic/console.log,255,field,type_id,0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,255,field,linkage,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,258,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,259,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,260,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,261,observation,text,libbpf: failed to load object '/opt/__anon_vma_interval_tree_augment_rotate.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,479,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,487,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,656,observation,text,[89] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,656,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,656,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1029,observation,text,[90] FUNC __anon_vma_prepare type_id=87 Invalid arg#2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1029,field,type_id,87
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1032,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1033,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1034,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1035,observation,text,libbpf: failed to load object '/opt/__anon_vma_prepare.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1215,observation,text,calling kernel function kmem_cache_alloc_noprof is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1216,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1224,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1268,observation,text,[30] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1268,field,type_id,0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1268,field,linkage,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1271,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1272,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1273,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1274,observation,text,libbpf: failed to load object '/opt/__file_ref_put.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1457,observation,text,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1458,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1465,observation,text,libbpf: failed to find BTF for extern 'phys_base': -2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1471,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1703,observation,text,[116] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1703,field,size,16
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1703,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1826,observation,text,[117] FUNC __hrtimer_get_next_event type_id=114 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1826,field,type_id,114
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1829,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1830,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1831,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1832,observation,text,libbpf: failed to load object '/opt/__hrtimer_get_next_event.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1992,observation,text,calling kernel function hrtimer_bases_first is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,1993,observation,text,processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2001,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2002,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2003,observation,text,libbpf: failed to load object '/opt/__hrtimer_setup.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2231,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2239,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2440,observation,text,[101] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2440,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2440,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2591,observation,text,[102] FUNC __kmem_cache_free_bulk type_id=99 Invalid arg#4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2591,field,type_id,99
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2594,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2595,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2596,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2597,observation,text,libbpf: failed to load object '/opt/__kmem_cache_free_bulk.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2765,observation,text,calling kernel function build_detached_freelist is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2766,observation,text,processed 46 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2774,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2833,observation,text,[37] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2833,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2833,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2919,observation,text,[38] FUNC __legitimize_mnt type_id=35 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2919,field,type_id,35
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2922,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2923,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2924,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,2925,observation,text,libbpf: failed to load object '/opt/__legitimize_mnt.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,3128,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,3137,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,3428,observation,text,timeout type_id=23 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,3428,field,type_id,23
+r-wide-arithmetic-route-20261004/diagnostic/console.log,3428,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,4486,observation,text,timeout type_id=23 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,4486,field,type_id,23
+r-wide-arithmetic-route-20261004/diagnostic/console.log,4486,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,5303,observation,text,[625] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,5303,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,5303,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,5728,observation,text,timeout type_id=23 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,5728,field,type_id,23
+r-wide-arithmetic-route-20261004/diagnostic/console.log,5728,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,6788,observation,text,[626] FUNC __ptrace_may_access type_id=623 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,6788,field,type_id,623
+r-wide-arithmetic-route-20261004/diagnostic/console.log,6791,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,6792,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,6793,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,6794,observation,text,libbpf: failed to load object '/opt/__ptrace_may_access.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,6916,observation,text,"R8 pointer arithmetic on rcu_ptr_or_null_ prohibited, null-check it first"
+r-wide-arithmetic-route-20261004/diagnostic/console.log,6917,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,6925,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7138,observation,text,[91] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7138,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7138,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7288,observation,text,[92] FUNC __sigqueue_free type_id=89 Invalid arg#2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7288,field,type_id,89
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7291,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7292,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7293,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7294,observation,text,libbpf: failed to load object '/opt/__sigqueue_free.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7508,observation,text,calling kernel function do_dec_rlimit_put_ucounts is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7509,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7531,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7606,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7606,field,type_id,0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7606,field,linkage,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7609,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7615,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7616,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7617,observation,text,libbpf: failed to load object '/opt/__zone_watermark_ok.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7773,observation,text,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7774,observation,text,processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7782,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7783,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7784,observation,text,libbpf: failed to load object '/opt/_raw_read_unlock.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7899,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7907,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7908,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,7909,observation,text,libbpf: failed to load object '/opt/_raw_spin_trylock.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8071,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8079,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8080,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8081,observation,text,libbpf: failed to load object '/opt/_raw_spin_unlock.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8196,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8202,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8208,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8531,observation,text,[154] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8531,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8531,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8707,observation,text,[155] FUNC anon_pipe_put_page type_id=152 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8707,field,type_id,152
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8710,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8711,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8712,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8713,observation,text,libbpf: failed to load object '/opt/anon_pipe_buf_release.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8921,observation,text,R4 bitwise operator &= on pointer prohibited
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8922,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,8930,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9103,observation,text,[93] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9103,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9103,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9410,observation,text,[94] FUNC anon_vma_fork type_id=91 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9410,field,type_id,91
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9413,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9414,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9415,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9416,observation,text,libbpf: failed to load object '/opt/anon_vma_fork.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9600,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9613,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9614,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9615,observation,text,libbpf: failed to load object '/opt/avg_vruntime.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9772,observation,text,processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9783,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9805,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9806,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9807,observation,text,libbpf: failed to load object '/opt/cap_task_prctl.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9969,observation,text,R5 invalid mem access 'rcu_ptr_or_null_'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9970,observation,text,processed 55 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9978,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9979,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,9980,observation,text,libbpf: failed to load object '/opt/chacha_block_generic.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10053,observation,text,processed 432 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10061,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10062,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10063,observation,text,libbpf: failed to load object '/opt/chacha_permute.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10117,observation,text,processed 339 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10125,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10126,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10127,observation,text,libbpf: failed to load object '/opt/change_protection.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10302,observation,text,calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10303,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10311,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10480,observation,text,[89] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10480,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10480,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10576,observation,text,[90] FUNC check_vma_flags type_id=87 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10576,field,type_id,87
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10579,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10580,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10581,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10582,observation,text,libbpf: failed to load object '/opt/check_vma_flags.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10745,observation,text,calling kernel function vma_needs_dirty_tracking is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10746,observation,text,processed 44 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,10759,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,11050,observation,text,timeout type_id=23 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,11050,field,type_id,23
+r-wide-arithmetic-route-20261004/diagnostic/console.log,11050,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,12108,observation,text,timeout type_id=23 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,12108,field,type_id,23
+r-wide-arithmetic-route-20261004/diagnostic/console.log,12108,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,12917,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,12917,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,12917,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13194,observation,text,[618] FUNC copy_files type_id=615 Invalid arg#4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13194,field,type_id,615
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13197,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13198,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13199,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13200,observation,text,libbpf: failed to load object '/opt/copy_files.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13413,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13421,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13422,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13423,observation,text,libbpf: failed to load object '/opt/copy_from_kernel_nofault.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13616,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13617,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13625,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13626,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13627,observation,text,libbpf: failed to load object '/opt/copy_from_kernel_nofault_allowed.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13810,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13811,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,13819,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,14110,observation,text,timeout type_id=23 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,14110,field,type_id,23
+r-wide-arithmetic-route-20261004/diagnostic/console.log,14110,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,15168,observation,text,timeout type_id=23 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,15168,field,type_id,23
+r-wide-arithmetic-route-20261004/diagnostic/console.log,15168,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,15977,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,15977,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,15977,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16179,observation,text,[618] FUNC copy_fs type_id=615 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16179,field,type_id,615
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16182,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16183,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16184,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16185,observation,text,libbpf: failed to load object '/opt/copy_fs.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16374,observation,text,calling kernel function _raw_spin_lock is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16375,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16383,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16469,observation,text,[48] FUNC ebpfos_function_result_ptr type_id=47
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16469,field,type_id,47
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16471,observation,text,[50] FUNC bpf_ebpfos_function_result_dae32a388e07 type_id=49
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16471,field,type_id,49
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16524,observation,text,[79] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16524,field,size,16
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16524,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16667,observation,text,[80] FUNC copy_fs_struct type_id=77 Invalid arg#2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16667,field,type_id,77
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16670,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16671,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16672,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16673,observation,text,libbpf: failed to load object '/opt/copy_fs_struct.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16816,observation,text,116: .12....... (85) call bpf_ebpfos_function_result_dae32a388e07#30253
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16865,observation,text,calling kernel function kmem_cache_alloc_noprof is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16866,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,16874,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,17165,observation,text,timeout type_id=23 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,17165,field,type_id,23
+r-wide-arithmetic-route-20261004/diagnostic/console.log,17165,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,18223,observation,text,timeout type_id=23 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,18223,field,type_id,23
+r-wide-arithmetic-route-20261004/diagnostic/console.log,18223,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,19032,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,19032,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,19032,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,19550,observation,text,timeout type_id=23 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,19550,field,type_id,23
+r-wide-arithmetic-route-20261004/diagnostic/console.log,19550,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,20742,observation,text,[618] FUNC copy_mm type_id=615 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,20742,field,type_id,615
+r-wide-arithmetic-route-20261004/diagnostic/console.log,20745,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,20746,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,20747,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,20748,observation,text,libbpf: failed to load object '/opt/copy_mm.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,20936,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,20944,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,21235,observation,text,timeout type_id=23 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,21235,field,type_id,23
+r-wide-arithmetic-route-20261004/diagnostic/console.log,21235,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,22293,observation,text,timeout type_id=23 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,22293,field,type_id,23
+r-wide-arithmetic-route-20261004/diagnostic/console.log,22293,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,23102,observation,text,[617] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,23102,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,23102,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,23303,observation,text,[618] FUNC copy_oom_score_adj type_id=615 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,23303,field,type_id,615
+r-wide-arithmetic-route-20261004/diagnostic/console.log,23306,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,23307,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,23308,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,23309,observation,text,libbpf: failed to load object '/opt/copy_oom_score_adj.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,23488,observation,text,calling kernel function __mutex_lock_slowpath is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,23489,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,23497,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,23788,observation,text,timeout type_id=23 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,23788,field,type_id,23
+r-wide-arithmetic-route-20261004/diagnostic/console.log,23788,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,24846,observation,text,timeout type_id=23 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,24846,field,type_id,23
+r-wide-arithmetic-route-20261004/diagnostic/console.log,24846,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,25655,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,25655,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,25655,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,25894,observation,text,[618] FUNC copy_signal type_id=615 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,25894,field,type_id,615
+r-wide-arithmetic-route-20261004/diagnostic/console.log,25897,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,25898,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,25899,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,25900,observation,text,libbpf: failed to load object '/opt/copy_signal.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26070,observation,text,calling kernel function kmem_cache_alloc_noprof is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26071,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26079,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26216,observation,text,[63] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26216,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26216,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26365,observation,text,[64] FUNC copy_strings type_id=61 Invalid arg#4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26365,field,type_id,61
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26368,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26369,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26370,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26371,observation,text,libbpf: failed to load object '/opt/copy_strings.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26491,observation,text,calling kernel function strnlen_user is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26492,observation,text,processed 84 insns (limit 1000000) max_states_per_insn 1 total_states 7 peak_states 7 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26500,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26501,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26502,observation,text,libbpf: failed to load object '/opt/count_mounts.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26658,observation,text,R5 is ptr_list_head invalid negative access: off=-16
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26658,field,off,-16
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26659,observation,text,processed 65 insns (limit 1000000) max_states_per_insn 1 total_states 7 peak_states 7 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26667,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26828,observation,text,[87] FUNC ebpfos_function_result_ptr type_id=86
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26828,field,type_id,86
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26830,observation,text,[89] FUNC bpf_ebpfos_function_result_5dfb039dbaf6 type_id=88
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26830,field,type_id,88
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26950,observation,text,[149] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26950,field,size,16
+r-wide-arithmetic-route-20261004/diagnostic/console.log,26950,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,27585,observation,text,[150] FUNC d_alloc type_id=147 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,27585,field,type_id,147
+r-wide-arithmetic-route-20261004/diagnostic/console.log,27588,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,27589,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,27590,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,27591,observation,text,libbpf: failed to load object '/opt/d_alloc.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,27717,observation,text,95: .12....... (85) call bpf_ebpfos_function_result_5dfb039dbaf6#30247
+r-wide-arithmetic-route-20261004/diagnostic/console.log,27783,observation,text,calling kernel function __d_alloc is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,27784,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,27797,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,28417,observation,text,[264] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,28417,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,28417,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,28712,observation,text,[265] FUNC d_instantiate type_id=262 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,28712,field,type_id,262
+r-wide-arithmetic-route-20261004/diagnostic/console.log,28715,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,28716,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,28717,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,28718,observation,text,libbpf: failed to load object '/opt/d_instantiate.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,28910,observation,text,calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,28911,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,28924,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,29448,observation,text,[220] FUNC ebpfos_function_result_ptr type_id=219
+r-wide-arithmetic-route-20261004/diagnostic/console.log,29448,field,type_id,219
+r-wide-arithmetic-route-20261004/diagnostic/console.log,29450,observation,text,[222] FUNC bpf_ebpfos_function_result_6c586fb41aa1 type_id=221
+r-wide-arithmetic-route-20261004/diagnostic/console.log,29450,field,type_id,221
+r-wide-arithmetic-route-20261004/diagnostic/console.log,29806,observation,text,[384] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,29806,field,size,16
+r-wide-arithmetic-route-20261004/diagnostic/console.log,29806,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,30431,observation,text,[385] FUNC d_splice_alias_ops type_id=382 Invalid arg#4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,30431,field,type_id,382
+r-wide-arithmetic-route-20261004/diagnostic/console.log,30434,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,30435,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,30436,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,30437,observation,text,libbpf: failed to load object '/opt/d_splice_alias_ops.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,30440,observation,text,The function _printk with variable args is unsupported.
+r-wide-arithmetic-route-20261004/diagnostic/console.log,30441,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,30450,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31022,observation,text,[254] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31022,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31022,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31068,observation,text,[255] FUNC delayed_uprobe_remove type_id=252 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31068,field,type_id,252
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31071,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31072,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31073,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31074,observation,text,libbpf: failed to load object '/opt/delayed_uprobe_remove.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31281,observation,text,R1 pointer |= pointer prohibited
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31282,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31290,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31506,observation,text,[100] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31506,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31506,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31620,observation,text,[101] FUNC dequeue_signal type_id=98 Invalid arg#4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31620,field,type_id,98
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31623,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31624,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31625,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31626,observation,text,libbpf: failed to load object '/opt/dequeue_signal.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31809,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31817,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31948,observation,text,[82] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31948,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,31948,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32000,observation,text,[83] FUNC do_dec_rlimit_put_ucounts type_id=80 Invalid arg#4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32000,field,type_id,80
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32003,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32004,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32005,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32006,observation,text,libbpf: failed to load object '/opt/do_dec_rlimit_put_ucounts.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32182,observation,text,"R1 is ptr_ucounts invalid variable offset: off=120, var_off=(0x0; 0x7fffffff8)"
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32182,field,off,"120,"
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32182,field,var_off,(0x0;
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32183,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32191,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32192,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32193,observation,text,libbpf: failed to load object '/opt/do_new_mount.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32196,observation,text,The function logfc with variable args is unsupported.
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32197,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32205,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32255,observation,text,[36] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32255,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32255,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32443,observation,text,[37] FUNC do_readlinkat type_id=34 Invalid arg#5
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32443,field,type_id,34
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32446,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32447,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32448,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32449,observation,text,libbpf: failed to load object '/opt/do_readlinkat.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32616,observation,text,calling kernel function do_getname is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32617,observation,text,processed 44 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32625,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32710,observation,text,[59] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32710,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,32710,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,33011,observation,text,timeout type_id=28 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,33011,field,type_id,28
+r-wide-arithmetic-route-20261004/diagnostic/console.log,33011,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,33830,observation,text,[400] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,33830,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,33830,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,33972,observation,text,[60] FUNC do_sigaction type_id=57 Invalid arg#4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,33972,field,type_id,57
+r-wide-arithmetic-route-20261004/diagnostic/console.log,33975,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,33976,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,33977,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,33978,observation,text,libbpf: failed to load object '/opt/do_sigaction.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34075,observation,text,"R8 pointer arithmetic on rcu_ptr_or_null_ prohibited, null-check it first"
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34076,observation,text,processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34084,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34362,observation,text,[144] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34362,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34362,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34508,observation,text,[145] FUNC dput type_id=142 Invalid arg#2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34508,field,type_id,142
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34511,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34512,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34513,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34514,observation,text,libbpf: failed to load object '/opt/dput.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34737,observation,text,calling kernel function fast_dput is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34738,observation,text,processed 28 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34746,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34747,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34748,observation,text,libbpf: failed to load object '/opt/exact_lock.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34983,observation,text,R1 invalid mem access 'scalar_or_null'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34984,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,34997,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35063,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35063,field,type_id,0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35063,field,linkage,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35066,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35072,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35073,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35074,observation,text,libbpf: failed to load object '/opt/fault_in_kernel_space.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35180,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35181,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35189,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35360,observation,text,[94] FUNC ebpfos_function_result_ptr type_id=93
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35360,field,type_id,93
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35362,observation,text,[96] FUNC bpf_ebpfos_function_result_50c89004073f type_id=95
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35362,field,type_id,95
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35385,observation,text,[112] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35385,field,size,16
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35385,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35703,observation,text,[260] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35703,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35703,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35934,observation,text,[113] FUNC filename_create type_id=110 Invalid arg#5
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35934,field,type_id,110
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35937,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35938,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35939,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35940,observation,text,libbpf: failed to load object '/opt/filename_create.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,35986,observation,text,390: .12....... (85) call bpf_ebpfos_function_result_50c89004073f#30244
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36082,observation,text,invalid size of register spill
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36083,observation,text,processed 55 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36091,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36092,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36093,observation,text,libbpf: failed to load object '/opt/find_submount.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36281,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36289,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36290,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36291,observation,text,libbpf: failed to load object '/opt/fpstate_reset.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36518,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36524,observation,text,libbpf: failed to find BTF for extern 'phys_base': -2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36532,observation,text,libbpf: failed to find BTF for extern '__per_cpu_start': -2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36536,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36542,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36704,observation,text,[90] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36704,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36704,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36885,observation,text,[91] FUNC free_uid type_id=88 Invalid arg#2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36885,field,type_id,88
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36888,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36889,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36890,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,36891,observation,text,libbpf: failed to load object '/opt/free_uid.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37089,observation,text,calling kernel function refcount_dec_and_lock_irqsave is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37090,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37098,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37142,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37142,field,type_id,0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37142,field,linkage,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37145,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37146,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37147,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37148,observation,text,libbpf: failed to load object '/opt/free_vmap_area_rb_augment_cb_rotate.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37351,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37374,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37375,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37376,observation,text,libbpf: failed to load object '/opt/get_pid_task.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37529,observation,text,48: .12....... (85) call bpf_ebpfos_function_result_c1a7e6823178#30252
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37586,observation,text,"R7 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)"
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37586,field,off,"48,"
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37586,field,var_off,(0x0;
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37587,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37595,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37827,observation,text,[116] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37827,field,size,16
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37827,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37929,observation,text,[117] FUNC hrtimer_update_next_event type_id=114 Invalid arg#2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37929,field,type_id,114
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37932,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37933,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37934,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,37935,observation,text,libbpf: failed to load object '/opt/hrtimer_update_next_event.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38141,observation,text,calling kernel function __hrtimer_get_next_event is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38142,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38150,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38151,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38152,observation,text,libbpf: failed to load object '/opt/in_group_p.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38312,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38313,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38321,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38322,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38323,observation,text,libbpf: failed to load object '/opt/inode_init_owner.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38504,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38505,observation,text,processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38518,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38999,observation,text,[207] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38999,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,38999,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,39323,observation,text,timeout type_id=76 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,39323,field,type_id,76
+r-wide-arithmetic-route-20261004/diagnostic/console.log,39323,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40201,observation,text,[208] FUNC inode_newsize_ok type_id=205 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40201,field,type_id,205
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40204,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40205,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40206,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40207,observation,text,libbpf: failed to load object '/opt/inode_newsize_ok.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40377,observation,text,calling kernel function do_send_sig_info is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40378,observation,text,processed 66 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40393,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40394,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40395,observation,text,libbpf: failed to load object '/opt/io_serial_in.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40529,observation,text,calling kernel function bpf_ebpfos_effect_io_port_read8 is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40530,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40538,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40539,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40540,observation,text,libbpf: failed to load object '/opt/io_serial_out.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40683,observation,text,calling kernel function bpf_ebpfos_effect_io_port_write8 is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40684,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40707,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40708,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40709,observation,text,libbpf: failed to load object '/opt/kernel_init_pages.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40880,observation,text,R1 pointer arithmetic with <<= operator prohibited
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40881,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40899,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40933,observation,text,[20] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40933,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,40933,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41142,observation,text,[21] FUNC ksys_dup3 type_id=18 Invalid arg#4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41142,field,type_id,18
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41145,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41146,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41147,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41148,observation,text,libbpf: failed to load object '/opt/ksys_dup3.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41298,observation,text,calling kernel function _raw_spin_lock is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41299,observation,text,processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41323,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41400,observation,text,[47] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41400,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41400,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41574,observation,text,[48] FUNC maybe_free_mountpoint type_id=45 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41574,field,type_id,45
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41577,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41578,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41579,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41580,observation,text,libbpf: failed to load object '/opt/maybe_free_mountpoint.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41758,observation,text,calling kernel function _raw_spin_lock is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41759,observation,text,processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41767,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41768,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41769,observation,text,libbpf: failed to load object '/opt/memfd_check_seals_mmap.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41982,observation,text,R1 is ptr_inode invalid negative access: off=-108
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41982,field,off,-108
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41983,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,41991,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,42035,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-wide-arithmetic-route-20261004/diagnostic/console.log,42035,field,type_id,0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,42035,field,linkage,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,42038,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,42039,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,42040,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,42041,observation,text,libbpf: failed to load object '/opt/min_vruntime_cb_rotate.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,42274,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,42283,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,42746,observation,text,[213] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,42746,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,42746,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43167,observation,text,[214] FUNC mlock_future_ok type_id=211 Invalid arg#4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43167,field,type_id,211
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43170,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43171,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43172,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43173,observation,text,libbpf: failed to load object '/opt/mlock_future_ok.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43365,observation,text,calling kernel function cap_capable is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43366,observation,text,processed 36 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43374,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43375,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43376,observation,text,libbpf: failed to load object '/opt/mmap_action_prepare.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43495,observation,text,math between fp pointer and register with unbounded min value is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43496,observation,text,processed 93 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43504,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43505,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43506,observation,text,libbpf: failed to load object '/opt/mprotect_folio_pte_batch.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43683,observation,text,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43684,observation,text,processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43692,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -ENOSPC
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43693,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -ENOSPC
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43694,observation,text,libbpf: failed to load object '/opt/name_to_int.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43760,observation,text,processed 53307 insns (limit 1000000) max_states_per_insn 4 total_states 620 peak_states 620 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43766,observation,text,libbpf: failed to find BTF for extern '__SCT__apic_call_send_IPI': -2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43770,observation,text,libbpf: failed to find BTF for extern '__SCT__apic_call_send_IPI': -2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43776,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43777,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43778,observation,text,libbpf: failed to load object '/opt/pcpu_block_update.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,43998,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44006,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44007,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44008,observation,text,libbpf: failed to load object '/opt/pid_child_should_wake.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44178,observation,text,"R3 is ptr_signal_struct invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44178,field,off,"0,"
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44178,field,var_off,(0x0;
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44179,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44187,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44188,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44189,observation,text,libbpf: failed to load object '/opt/pid_delete_dentry.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44318,observation,text,R1 is ptr_inode invalid negative access: off=-72
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44318,field,off,-72
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44319,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44327,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44328,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44329,observation,text,libbpf: failed to load object '/opt/pid_vnr.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44525,observation,text,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44525,field,off,"136,"
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44525,field,var_off,(0x0;
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44526,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44534,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44745,observation,text,[109] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44745,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44745,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44917,observation,text,[187] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44917,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44917,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44939,observation,text,[110] FUNC __mutex_lock_slowpath type_id=107 Invalid arg#2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44939,field,type_id,107
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44942,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44943,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44944,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,44945,observation,text,libbpf: failed to load object '/opt/pipe_lock.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,45176,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,45184,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,45185,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,45186,observation,text,libbpf: failed to load object '/opt/place_entity.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,45326,observation,text,processed 69 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,45334,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,45335,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,45336,observation,text,libbpf: failed to load object '/opt/prep_compound_page.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,45589,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,45597,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,45927,observation,text,[145] FUNC ebpfos_function_result_ptr type_id=144
+r-wide-arithmetic-route-20261004/diagnostic/console.log,45927,field,type_id,144
+r-wide-arithmetic-route-20261004/diagnostic/console.log,45929,observation,text,[147] FUNC bpf_ebpfos_function_result_69676ca4ea16 type_id=146
+r-wide-arithmetic-route-20261004/diagnostic/console.log,45929,field,type_id,146
+r-wide-arithmetic-route-20261004/diagnostic/console.log,46224,observation,text,[269] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,46224,field,size,16
+r-wide-arithmetic-route-20261004/diagnostic/console.log,46224,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,46507,observation,text,[272] FUNC proc_pid_get_link type_id=267 Invalid arg#4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,46507,field,type_id,267
+r-wide-arithmetic-route-20261004/diagnostic/console.log,46510,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,46511,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,46512,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,46513,observation,text,libbpf: failed to load object '/opt/proc_pid_get_link.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,46622,observation,text,84: .12....... (85) call bpf_ebpfos_function_result_69676ca4ea16#30249
+r-wide-arithmetic-route-20261004/diagnostic/console.log,46698,observation,text,calling kernel function call_proc_get_link is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,46699,observation,text,processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,46708,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,47037,observation,text,[144] FUNC ebpfos_function_result_ptr type_id=143
+r-wide-arithmetic-route-20261004/diagnostic/console.log,47037,field,type_id,143
+r-wide-arithmetic-route-20261004/diagnostic/console.log,47039,observation,text,[146] FUNC bpf_ebpfos_function_result_565c0a4c2aeb type_id=145
+r-wide-arithmetic-route-20261004/diagnostic/console.log,47039,field,type_id,145
+r-wide-arithmetic-route-20261004/diagnostic/console.log,48154,observation,text,timeout type_id=71 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,48154,field,type_id,71
+r-wide-arithmetic-route-20261004/diagnostic/console.log,48154,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,48593,observation,text,[761] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,48593,field,size,16
+r-wide-arithmetic-route-20261004/diagnostic/console.log,48593,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,48843,observation,text,timeout type_id=71 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,48843,field,type_id,71
+r-wide-arithmetic-route-20261004/diagnostic/console.log,48843,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,49982,observation,text,timeout type_id=71 bits_offset=128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,49982,field,type_id,71
+r-wide-arithmetic-route-20261004/diagnostic/console.log,49982,field,bits_offset,128
+r-wide-arithmetic-route-20261004/diagnostic/console.log,53817,observation,text,[762] FUNC proc_pident_lookup type_id=759 Invalid arg#5
+r-wide-arithmetic-route-20261004/diagnostic/console.log,53817,field,type_id,759
+r-wide-arithmetic-route-20261004/diagnostic/console.log,53820,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,53821,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,53822,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,53823,observation,text,libbpf: failed to load object '/opt/proc_tgid_base_lookup.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,53964,observation,text,158: .12....... (85) call bpf_ebpfos_function_result_565c0a4c2aeb#30245
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54015,observation,text,R1 is ptr_inode invalid negative access: off=-72
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54015,field,off,-72
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54016,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54024,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54217,observation,text,[107] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54217,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54217,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54399,observation,text,[108] FUNC put_pid type_id=105 Invalid arg#2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54399,field,type_id,105
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54402,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54403,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54404,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54405,observation,text,libbpf: failed to load object '/opt/put_pid.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54622,observation,text,"R2 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54622,field,off,"136,"
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54622,field,var_off,(0x0;
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54623,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54639,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54673,observation,text,[20] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54673,field,size,16
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54673,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54687,observation,text,[21] FUNC randomize_page type_id=18 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54687,field,type_id,18
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54690,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54691,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54692,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54693,observation,text,libbpf: failed to load object '/opt/randomize_page.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54887,observation,text,calling kernel function get_random_u64 is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54888,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,54896,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55065,observation,text,[87] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55065,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55065,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55086,observation,text,kswapd_failures type_id=118 bits_offset=31424
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55086,field,type_id,118
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55086,field,bits_offset,31424
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55366,observation,text,kswapd_failures type_id=202 bits_offset=31424
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55366,field,type_id,202
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55366,field,bits_offset,31424
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55510,observation,text,[88] FUNC __free_slab type_id=85 Invalid arg#4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55510,field,type_id,85
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55513,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55514,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55515,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55516,observation,text,libbpf: failed to load object '/opt/rcu_free_slab.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55731,observation,text,R7 is ptr_callback_head invalid negative access: off=-16
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55731,field,off,-16
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55732,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55740,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55741,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55742,observation,text,libbpf: failed to load object '/opt/rcu_gpnum_ovf.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55959,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55972,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55973,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,55974,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_accelerate.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56127,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56135,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56136,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56137,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_advance.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56346,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56354,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56355,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56356,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_extract_done_cbs.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56588,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56596,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56648,observation,text,[35] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56648,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56648,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56820,observation,text,[36] FUNC release_pages type_id=33 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56820,field,type_id,33
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56823,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56824,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56825,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56826,observation,text,libbpf: failed to load object '/opt/release_pages.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56963,observation,text,"R2 pointer arithmetic on scalar_or_null prohibited, null-check it first"
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56964,observation,text,processed 77 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56972,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56973,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,56974,observation,text,libbpf: failed to load object '/opt/reusable_anon_vma.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57089,observation,text,math between fp pointer and register with unbounded min value is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57090,observation,text,processed 87 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57109,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57391,observation,text,[148] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57391,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57391,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57412,observation,text,[165] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57412,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57412,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57445,observation,text,[149] FUNC d_lru_del type_id=146 Invalid arg#2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57445,field,type_id,146
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57448,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57449,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57450,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57451,observation,text,libbpf: failed to load object '/opt/select_collect.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57651,observation,text,R7 invalid mem access 'scalar_or_null'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57652,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57660,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57702,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57702,field,type_id,0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57702,field,linkage,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57705,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57711,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57712,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57713,observation,text,libbpf: failed to load object '/opt/set_tracefs_inode_owner.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57887,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57900,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57929,observation,text,[17] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57929,field,type_id,0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57929,field,linkage,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57932,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57933,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57934,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,57935,observation,text,libbpf: failed to load object '/opt/shmem_init_inode.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58145,observation,text,R1 invalid mem access 'scalar_or_null'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58146,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58154,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58280,observation,text,FS_CONTEXT_FAILED val=6
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58280,field,val,6
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58379,observation,text,FS_CONTEXT_FAILED val=6
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58379,field,val,6
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58383,observation,text,[115] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58383,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58383,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58488,observation,text,[116] FUNC shmem_parse_monolithic type_id=113 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58488,field,type_id,113
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58491,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58492,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58493,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58494,observation,text,libbpf: failed to load object '/opt/shmem_parse_monolithic.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58704,observation,text,calling kernel function vfs_parse_monolithic_sep is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58705,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58718,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58747,observation,text,[17] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58747,field,type_id,0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58747,field,linkage,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58750,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58751,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58752,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58753,observation,text,libbpf: failed to load object '/opt/sighand_ctor.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58879,observation,text,R1 invalid mem access 'scalar_or_null'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58880,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,58888,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,59217,observation,text,[173] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,59217,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,59217,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,59400,observation,text,[174] FUNC simple_offset_add type_id=171 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,59400,field,type_id,171
+r-wide-arithmetic-route-20261004/diagnostic/console.log,59403,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,59404,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,59405,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,59406,observation,text,libbpf: failed to load object '/opt/simple_offset_add.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,59553,observation,text,R1 bitwise operator &= on pointer prohibited
+r-wide-arithmetic-route-20261004/diagnostic/console.log,59554,observation,text,processed 73 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,59572,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,59930,observation,text,[156] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,59930,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,59930,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60056,observation,text,[157] FUNC tty_kref_put type_id=154 Invalid arg#2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60056,field,type_id,154
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60059,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60060,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60061,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60062,observation,text,libbpf: failed to load object '/opt/tty_kref_put.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60293,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60301,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60648,observation,text,[175] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60648,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60648,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60826,observation,text,[176] FUNC unshare_fd type_id=173 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60826,field,type_id,173
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60829,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60830,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60831,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,60832,observation,text,libbpf: failed to load object '/opt/unshare_fd.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61036,observation,text,calling kernel function dup_fd is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61037,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61045,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61046,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61047,observation,text,libbpf: failed to load object '/opt/update_deadline.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61240,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61248,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61290,observation,text,[28] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61290,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61290,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61344,observation,text,kswapd_failures type_id=82 bits_offset=31424
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61344,field,type_id,82
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61344,field,bits_offset,31424
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61634,observation,text,kswapd_failures type_id=173 bits_offset=31424
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61634,field,type_id,173
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61634,field,bits_offset,31424
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61779,observation,text,[29] FUNC vfree type_id=26 Invalid arg#2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61779,field,type_id,26
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61782,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61783,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61784,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61785,observation,text,libbpf: failed to load object '/opt/vfree.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61966,observation,text,calling kernel function vfree_atomic is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61967,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,61975,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62017,observation,text,[28] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62017,field,size,4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62017,field,vlen,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62172,observation,text,[29] FUNC vfree_atomic type_id=26 Invalid arg#2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62172,field,type_id,26
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62175,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62176,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62177,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62178,observation,text,libbpf: failed to load object '/opt/vfree_atomic.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62397,observation,text,calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62398,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62406,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62506,observation,text,[53] FUNC ebpfos_function_result_ptr type_id=52
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62506,field,type_id,52
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62508,observation,text,[55] FUNC bpf_ebpfos_function_result_660afb24cfad type_id=54
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62508,field,type_id,54
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62574,observation,text,[88] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62574,field,size,16
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62574,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62689,observation,text,[89] FUNC vm_area_dup type_id=86 Invalid arg#2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62689,field,type_id,86
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62692,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62693,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62694,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62695,observation,text,libbpf: failed to load object '/opt/vm_area_dup.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62836,observation,text,120: .12....... (85) call bpf_ebpfos_function_result_660afb24cfad#30248
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62884,observation,text,calling kernel function kmem_cache_alloc_noprof is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62885,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,62893,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63053,observation,text,[79] FUNC ebpfos_function_result_ptr type_id=78
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63053,field,type_id,78
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63055,observation,text,[81] FUNC bpf_ebpfos_function_result_f1acffcb0c1b type_id=80
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63055,field,type_id,80
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63125,observation,text,[117] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63125,field,size,16
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63125,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63291,observation,text,[119] FUNC vm_normal_page type_id=115 Invalid arg#4
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63291,field,type_id,115
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63294,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63295,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63296,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63297,observation,text,libbpf: failed to load object '/opt/vm_normal_page.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63436,observation,text,processed 50 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63444,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63445,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63446,observation,text,libbpf: failed to load object '/opt/vm_stat_account.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63631,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63639,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63683,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63683,field,type_id,0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63683,field,linkage,1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63686,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63687,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63688,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63689,observation,text,libbpf: failed to load object '/opt/vma_interval_tree_augment_rotate.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63904,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,63912,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64081,observation,text,[89] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64081,field,size,8
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64081,field,vlen,2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64182,observation,text,[92] FUNC vma_wants_writenotify type_id=87 Invalid arg#3
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64182,field,type_id,87
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64185,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64186,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64187,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64188,observation,text,libbpf: failed to load object '/opt/vma_wants_writenotify.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64300,observation,text,calling kernel function vma_fs_can_writeback is not allowed
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64301,observation,text,processed 72 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64312,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64318,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64319,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64320,observation,text,libbpf: failed to load object '/opt/wq_worker_running.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64480,observation,text,R6 invalid mem access 'scalar'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64481,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64489,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64490,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64491,observation,text,libbpf: failed to load object '/opt/xattr_resolve_name.o'
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64643,observation,text,74: .12....... (85) call bpf_ebpfos_function_result_3f5a80063de8#30243
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64714,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64752,observation,text,COMPOSED_RESULT selected=144 substituted=26 exercised=24 compiled_calls=899 fallbacks=0 native_imports=0 trace_calls=46367 native_trace_calls=38380 share=0.019389 first_divergence=-1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64752,field,selected,144
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64752,field,substituted,26
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64752,field,exercised,24
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64752,field,compiled_calls,899
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64752,field,fallbacks,0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64752,field,native_imports,0
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64752,field,trace_calls,46367
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64752,field,native_trace_calls,38380
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64752,field,share,0.019389
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64752,field,first_divergence,-1
+r-wide-arithmetic-route-20261004/diagnostic/console.log,64753,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-wide-arithmetic-route-20261004/selection/unsupported.tsv,0,json,rows,1
+r-wide-arithmetic-route-20261004/selection/unsupported.tsv,0,json,columns.length,2
+r-wide-arithmetic-route-20261004/selection/unsupported.tsv,0,json,columns[0],function
+r-wide-arithmetic-route-20261004/selection/unsupported.tsv,0,json,columns[1],reason
+r-wide-arithmetic-route-20261004/selection/unsupported.tsv,0,json,malformed_rows,0
+r-wide-arithmetic-route-20261004/selection/unsupported.tsv,0,json,header_recognized,true
+r-wide-arithmetic-route-20261004/selection/unsupported.tsv,0,json,schema_known,true
+r-wide-arithmetic-route-20261004/selection/unsupported.tsv,0,json,schema_source,named header
+r-wide-arithmetic-route-20261004/selection/unsupported.tsv,0,json,"counts.reason.slab_alloc_node: expected one BTF FUNC, found 0",1
+r-wide-arithmetic-route-20261004/selection/unsupported.tsv,0,json,outcomes.length,0
+r-wide-arithmetic-route-20261004/selection/unsupported.tsv,0,json,small_rows.length,1
+r-wide-arithmetic-route-20261004/selection/unsupported.tsv,0,json,small_rows[0].length,2
+r-wide-arithmetic-route-20261004/selection/unsupported.tsv,0,json,small_rows[0][0],slab_alloc_node
+r-wide-arithmetic-route-20261004/selection/unsupported.tsv,0,json,small_rows[0][1],"slab_alloc_node: expected one BTF FUNC, found 0"
+r-wide-arithmetic-route-20261004/control.log,24,observation,text,"error: kernel-src/kernel/sched/fair.c:921:30: in function vruntime_eligible i32 (ptr, i64): A call to built-in function '__multi3' is not supported."
+r-wide-arithmetic-route-20261004/control.log,26,observation,text,"error: kernel-src/kernel/sched/fair.c:921:30: in function vruntime_eligible i32 (ptr, i64): only small returns supported"
+r-wide-arithmetic-route-20261004/control.log,37,observation,text,"subprocess.CalledProcessError: Command '('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=asm', '.build/r-f696-route/normal-entry/control/function-trimmed.bc', '-o', '.build/r-f696-route/normal-entry/control/function-entry.s')' returned non-zero exit status 1."
+r-wide-arithmetic-route-20261004/control.log,37,field,mtriple,"bpf',"
+r-wide-arithmetic-route-20261004/control.log,37,field,mcpu,"v3',"
+r-wide-arithmetic-route-20261004/control.log,37,field,filetype,"asm',"
+r-wide-arithmetic-route-20261004/final-selection/unsupported.tsv,0,json,rows,1
+r-wide-arithmetic-route-20261004/final-selection/unsupported.tsv,0,json,columns.length,2
+r-wide-arithmetic-route-20261004/final-selection/unsupported.tsv,0,json,columns[0],function
+r-wide-arithmetic-route-20261004/final-selection/unsupported.tsv,0,json,columns[1],reason
+r-wide-arithmetic-route-20261004/final-selection/unsupported.tsv,0,json,malformed_rows,0
+r-wide-arithmetic-route-20261004/final-selection/unsupported.tsv,0,json,header_recognized,true
+r-wide-arithmetic-route-20261004/final-selection/unsupported.tsv,0,json,schema_known,true
+r-wide-arithmetic-route-20261004/final-selection/unsupported.tsv,0,json,schema_source,named header
+r-wide-arithmetic-route-20261004/final-selection/unsupported.tsv,0,json,"counts.reason.slab_alloc_node: expected one BTF FUNC, found 0",1
+r-wide-arithmetic-route-20261004/final-selection/unsupported.tsv,0,json,outcomes.length,0
+r-wide-arithmetic-route-20261004/final-selection/unsupported.tsv,0,json,small_rows.length,1
+r-wide-arithmetic-route-20261004/final-selection/unsupported.tsv,0,json,small_rows[0].length,2
+r-wide-arithmetic-route-20261004/final-selection/unsupported.tsv,0,json,small_rows[0][0],slab_alloc_node
+r-wide-arithmetic-route-20261004/final-selection/unsupported.tsv,0,json,small_rows[0][1],"slab_alloc_node: expected one BTF FUNC, found 0"
+r-wide-arithmetic-route-20261004/final/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #14 SMP PREEMPT Sun Oct  4 22:34:48 UTC 2026"
+r-wide-arithmetic-route-20261004/final/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-wide-arithmetic-route-20261004/final/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-wide-arithmetic-route-20261004/final/console.log,202,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/final/console.log,277,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-wide-arithmetic-route-20261004/final/console.log,277,field,type_id,0
+r-wide-arithmetic-route-20261004/final/console.log,277,field,linkage,1
+r-wide-arithmetic-route-20261004/final/console.log,280,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/final/console.log,332,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/final/console.log,398,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-wide-arithmetic-route-20261004/final/console.log,398,field,type_id,0
+r-wide-arithmetic-route-20261004/final/console.log,398,field,linkage,1
+r-wide-arithmetic-route-20261004/final/console.log,401,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/final/console.log,447,observation,text,libbpf: BTF loading error: -EINVAL
+r-wide-arithmetic-route-20261004/final/console.log,489,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-wide-arithmetic-route-20261004/final/console.log,489,field,type_id,0
+r-wide-arithmetic-route-20261004/final/console.log,489,field,linkage,1
+r-wide-arithmetic-route-20261004/final/console.log,492,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-wide-arithmetic-route-20261004/final/console.log,562,observation,text,COMPOSED_RESULT selected=26 substituted=26 exercised=23 compiled_calls=484 fallbacks=0 native_imports=0 trace_calls=45860 native_trace_calls=39001 share=0.010554 first_divergence=-1
+r-wide-arithmetic-route-20261004/final/console.log,562,field,selected,26
+r-wide-arithmetic-route-20261004/final/console.log,562,field,substituted,26
+r-wide-arithmetic-route-20261004/final/console.log,562,field,exercised,23
+r-wide-arithmetic-route-20261004/final/console.log,562,field,compiled_calls,484
+r-wide-arithmetic-route-20261004/final/console.log,562,field,fallbacks,0
+r-wide-arithmetic-route-20261004/final/console.log,562,field,native_imports,0
+r-wide-arithmetic-route-20261004/final/console.log,562,field,trace_calls,45860
+r-wide-arithmetic-route-20261004/final/console.log,562,field,native_trace_calls,39001
+r-wide-arithmetic-route-20261004/final/console.log,562,field,share,0.010554
+r-wide-arithmetic-route-20261004/final/console.log,562,field,first_divergence,-1
+r-wide-arithmetic-route-20261004/final/guest-result.txt,1,observation,text,done_second=7
+r-wide-arithmetic-route-20261004/final/guest-result.txt,1,field,done_second,7

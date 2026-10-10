@@ -1,0 +1,533 @@
+member,line_in_preview,record,key,value
+r-f696-composed-20261004/diagnostic76/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 07:06:07 UTC 2026"
+r-f696-composed-20261004/diagnostic76/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-f696-composed-20261004/diagnostic76/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-f696-composed-20261004/diagnostic76/console.log,201,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/diagnostic76/console.log,245,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/diagnostic76/console.log,245,field,type_id,0
+r-f696-composed-20261004/diagnostic76/console.log,245,field,linkage,1
+r-f696-composed-20261004/diagnostic76/console.log,248,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/diagnostic76/console.log,251,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,252,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,253,observation,text,libbpf: failed to load object '/opt/__anon_vma_interval_tree_augment_rotate.o'
+r-f696-composed-20261004/diagnostic76/console.log,471,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,477,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/diagnostic76/console.log,521,observation,text,[30] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/diagnostic76/console.log,521,field,type_id,0
+r-f696-composed-20261004/diagnostic76/console.log,521,field,linkage,1
+r-f696-composed-20261004/diagnostic76/console.log,524,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/diagnostic76/console.log,527,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,528,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,529,observation,text,libbpf: failed to load object '/opt/__file_ref_put.o'
+r-f696-composed-20261004/diagnostic76/console.log,716,observation,text,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+r-f696-composed-20261004/diagnostic76/console.log,717,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,725,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,726,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,727,observation,text,libbpf: failed to load object '/opt/__hrtimer_get_next_event.o'
+r-f696-composed-20261004/diagnostic76/console.log,830,observation,text,processed 335 insns (limit 1000000) max_states_per_insn 1 total_states 26 peak_states 26 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,838,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,839,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,840,observation,text,libbpf: failed to load object '/opt/__hrtimer_setup.o'
+r-f696-composed-20261004/diagnostic76/console.log,1074,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,1080,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/diagnostic76/console.log,1155,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/diagnostic76/console.log,1155,field,type_id,0
+r-f696-composed-20261004/diagnostic76/console.log,1155,field,linkage,1
+r-f696-composed-20261004/diagnostic76/console.log,1158,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/diagnostic76/console.log,1166,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/diagnostic76/console.log,1167,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/diagnostic76/console.log,1168,observation,text,libbpf: failed to load object '/opt/__zone_watermark_ok.o'
+r-f696-composed-20261004/diagnostic76/console.log,1338,observation,text,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+r-f696-composed-20261004/diagnostic76/console.log,1339,observation,text,processed 28 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,1347,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,1348,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,1349,observation,text,libbpf: failed to load object '/opt/_raw_read_unlock.o'
+r-f696-composed-20261004/diagnostic76/console.log,1464,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,1472,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,1473,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,1474,observation,text,libbpf: failed to load object '/opt/_raw_spin_trylock.o'
+r-f696-composed-20261004/diagnostic76/console.log,1636,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,1644,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,1645,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,1646,observation,text,libbpf: failed to load object '/opt/_raw_spin_unlock.o'
+r-f696-composed-20261004/diagnostic76/console.log,1761,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,1774,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,1775,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,1776,observation,text,libbpf: failed to load object '/opt/avg_vruntime.o'
+r-f696-composed-20261004/diagnostic76/console.log,1933,observation,text,processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,1939,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+r-f696-composed-20261004/diagnostic76/console.log,1960,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,1961,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,1962,observation,text,libbpf: failed to load object '/opt/chacha_block_generic.o'
+r-f696-composed-20261004/diagnostic76/console.log,2035,observation,text,processed 432 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,2043,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,2044,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,2045,observation,text,libbpf: failed to load object '/opt/chacha_permute.o'
+r-f696-composed-20261004/diagnostic76/console.log,2099,observation,text,processed 339 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,2107,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/diagnostic76/console.log,2108,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/diagnostic76/console.log,2109,observation,text,libbpf: failed to load object '/opt/check_vma_flags.o'
+r-f696-composed-20261004/diagnostic76/console.log,2255,observation,text,120: <invalid BPF map reference>
+r-f696-composed-20261004/diagnostic76/console.log,2256,observation,text,BPF map 'check_vm.bss' is referenced but wasn't created
+r-f696-composed-20261004/diagnostic76/console.log,2257,observation,text,processed 63 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,2270,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,2271,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,2272,observation,text,libbpf: failed to load object '/opt/copy_from_kernel_nofault.o'
+r-f696-composed-20261004/diagnostic76/console.log,2465,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
+r-f696-composed-20261004/diagnostic76/console.log,2466,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,2474,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,2475,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,2476,observation,text,libbpf: failed to load object '/opt/copy_from_kernel_nofault_allowed.o'
+r-f696-composed-20261004/diagnostic76/console.log,2662,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
+r-f696-composed-20261004/diagnostic76/console.log,2663,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,2671,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/diagnostic76/console.log,2672,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/diagnostic76/console.log,2673,observation,text,libbpf: failed to load object '/opt/count_mounts.o'
+r-f696-composed-20261004/diagnostic76/console.log,2924,observation,text,25: <invalid BPF map reference>
+r-f696-composed-20261004/diagnostic76/console.log,2925,observation,text,BPF map '.data..read_mos' is referenced but wasn't created
+r-f696-composed-20261004/diagnostic76/console.log,2926,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,2939,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,2940,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,2941,observation,text,libbpf: failed to load object '/opt/exact_lock.o'
+r-f696-composed-20261004/diagnostic76/console.log,3176,observation,text,R1 invalid mem access 'scalar_or_null'
+r-f696-composed-20261004/diagnostic76/console.log,3177,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,3188,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/diagnostic76/console.log,3254,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/diagnostic76/console.log,3254,field,type_id,0
+r-f696-composed-20261004/diagnostic76/console.log,3254,field,linkage,1
+r-f696-composed-20261004/diagnostic76/console.log,3257,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/diagnostic76/console.log,3265,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,3266,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,3267,observation,text,libbpf: failed to load object '/opt/fault_in_kernel_space.o'
+r-f696-composed-20261004/diagnostic76/console.log,3373,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
+r-f696-composed-20261004/diagnostic76/console.log,3374,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,3382,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/diagnostic76/console.log,3383,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/diagnostic76/console.log,3384,observation,text,libbpf: failed to load object '/opt/find_filesystem.o'
+r-f696-composed-20261004/diagnostic76/console.log,3588,observation,text,57: .12....... (85) call bpf_ebpfos_function_result_f52d3da8eba0#30253
+r-f696-composed-20261004/diagnostic76/console.log,3618,observation,text,18: <invalid BPF map reference>
+r-f696-composed-20261004/diagnostic76/console.log,3619,observation,text,BPF map 'find_fil.bss' is referenced but wasn't created
+r-f696-composed-20261004/diagnostic76/console.log,3620,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,3628,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,3629,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,3630,observation,text,libbpf: failed to load object '/opt/find_submount.o'
+r-f696-composed-20261004/diagnostic76/console.log,3818,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,3826,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,3827,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,3828,observation,text,libbpf: failed to load object '/opt/fpstate_reset.o'
+r-f696-composed-20261004/diagnostic76/console.log,4073,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,4079,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/diagnostic76/console.log,4123,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/diagnostic76/console.log,4123,field,type_id,0
+r-f696-composed-20261004/diagnostic76/console.log,4123,field,linkage,1
+r-f696-composed-20261004/diagnostic76/console.log,4126,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/diagnostic76/console.log,4129,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,4130,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,4131,observation,text,libbpf: failed to load object '/opt/free_vmap_area_rb_augment_cb_rotate.o'
+r-f696-composed-20261004/diagnostic76/console.log,4334,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,4342,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,4343,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,4344,observation,text,libbpf: failed to load object '/opt/get_pid_task.o'
+r-f696-composed-20261004/diagnostic76/console.log,4515,observation,text,46: .12....... (85) call bpf_ebpfos_function_result_c1a7e6823178#30252
+r-f696-composed-20261004/diagnostic76/console.log,4570,observation,text,"R7 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)"
+r-f696-composed-20261004/diagnostic76/console.log,4570,field,off,"48,"
+r-f696-composed-20261004/diagnostic76/console.log,4570,field,var_off,(0x0;
+r-f696-composed-20261004/diagnostic76/console.log,4571,observation,text,processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,4579,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,4580,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,4581,observation,text,libbpf: failed to load object '/opt/in_group_p.o'
+r-f696-composed-20261004/diagnostic76/console.log,4741,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
+r-f696-composed-20261004/diagnostic76/console.log,4742,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,4750,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,4751,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,4752,observation,text,libbpf: failed to load object '/opt/inode_init_owner.o'
+r-f696-composed-20261004/diagnostic76/console.log,4935,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
+r-f696-composed-20261004/diagnostic76/console.log,4936,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,4949,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,4950,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,4951,observation,text,libbpf: failed to load object '/opt/io_serial_in.o'
+r-f696-composed-20261004/diagnostic76/console.log,5085,observation,text,calling kernel function bpf_ebpfos_effect_io_port_read8 is not allowed
+r-f696-composed-20261004/diagnostic76/console.log,5086,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,5094,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,5095,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,5096,observation,text,libbpf: failed to load object '/opt/io_serial_out.o'
+r-f696-composed-20261004/diagnostic76/console.log,5239,observation,text,calling kernel function bpf_ebpfos_effect_io_port_write8 is not allowed
+r-f696-composed-20261004/diagnostic76/console.log,5240,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,5263,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,5264,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,5265,observation,text,libbpf: failed to load object '/opt/kernel_init_pages.o'
+r-f696-composed-20261004/diagnostic76/console.log,5437,observation,text,R1 pointer arithmetic with <<= operator prohibited
+r-f696-composed-20261004/diagnostic76/console.log,5438,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,5456,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/diagnostic76/console.log,5457,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/diagnostic76/console.log,5458,observation,text,libbpf: failed to load object '/opt/memfd_check_seals_mmap.o'
+r-f696-composed-20261004/diagnostic76/console.log,5685,observation,text,37: <invalid BPF map reference>
+r-f696-composed-20261004/diagnostic76/console.log,5686,observation,text,BPF map 'memfd_ch.rodata' is referenced but wasn't created
+r-f696-composed-20261004/diagnostic76/console.log,5687,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,5693,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/diagnostic76/console.log,5737,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/diagnostic76/console.log,5737,field,type_id,0
+r-f696-composed-20261004/diagnostic76/console.log,5737,field,linkage,1
+r-f696-composed-20261004/diagnostic76/console.log,5740,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/diagnostic76/console.log,5743,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,5744,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,5745,observation,text,libbpf: failed to load object '/opt/min_vruntime_cb_rotate.o'
+r-f696-composed-20261004/diagnostic76/console.log,5980,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,5988,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/diagnostic76/console.log,5989,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/diagnostic76/console.log,5990,observation,text,libbpf: failed to load object '/opt/mmap_action_prepare.o'
+r-f696-composed-20261004/diagnostic76/console.log,6109,observation,text,math between fp pointer and register with unbounded min value is not allowed
+r-f696-composed-20261004/diagnostic76/console.log,6110,observation,text,processed 93 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,6118,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/diagnostic76/console.log,6119,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/diagnostic76/console.log,6120,observation,text,libbpf: failed to load object '/opt/mprotect_folio_pte_batch.o'
+r-f696-composed-20261004/diagnostic76/console.log,6327,observation,text,34: <invalid BPF map reference>
+r-f696-composed-20261004/diagnostic76/console.log,6328,observation,text,BPF map '.data..ro_after' is referenced but wasn't created
+r-f696-composed-20261004/diagnostic76/console.log,6329,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,6337,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: No space left on device
+r-f696-composed-20261004/diagnostic76/console.log,6338,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -28
+r-f696-composed-20261004/diagnostic76/console.log,6339,observation,text,libbpf: failed to load object '/opt/name_to_int.o'
+r-f696-composed-20261004/diagnostic76/console.log,6405,observation,text,processed 53307 insns (limit 1000000) max_states_per_insn 4 total_states 620 peak_states 620 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,6411,observation,text,libbpf: failed to find BTF for extern '__SCT__apic_call_send_IPI': -2
+r-f696-composed-20261004/diagnostic76/console.log,6415,observation,text,libbpf: failed to find BTF for extern '__SCT__apic_call_send_IPI': -2
+r-f696-composed-20261004/diagnostic76/console.log,6421,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,6422,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,6423,observation,text,libbpf: failed to load object '/opt/pcpu_block_update.o'
+r-f696-composed-20261004/diagnostic76/console.log,6644,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,6652,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,6653,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,6654,observation,text,libbpf: failed to load object '/opt/pid_child_should_wake.o'
+r-f696-composed-20261004/diagnostic76/console.log,6824,observation,text,"R3 is ptr_signal_struct invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+r-f696-composed-20261004/diagnostic76/console.log,6824,field,off,"0,"
+r-f696-composed-20261004/diagnostic76/console.log,6824,field,var_off,(0x0;
+r-f696-composed-20261004/diagnostic76/console.log,6825,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,6833,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,6834,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,6835,observation,text,libbpf: failed to load object '/opt/pid_delete_dentry.o'
+r-f696-composed-20261004/diagnostic76/console.log,6964,observation,text,R1 invalid mem access 'trusted_ptr_or_null_'
+r-f696-composed-20261004/diagnostic76/console.log,6965,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,6973,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,6974,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,6975,observation,text,libbpf: failed to load object '/opt/pid_vnr.o'
+r-f696-composed-20261004/diagnostic76/console.log,7159,observation,text,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+r-f696-composed-20261004/diagnostic76/console.log,7159,field,off,"136,"
+r-f696-composed-20261004/diagnostic76/console.log,7159,field,var_off,(0x0;
+r-f696-composed-20261004/diagnostic76/console.log,7160,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,7168,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,7169,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,7170,observation,text,libbpf: failed to load object '/opt/place_entity.o'
+r-f696-composed-20261004/diagnostic76/console.log,7311,observation,text,processed 69 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,7319,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,7320,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,7321,observation,text,libbpf: failed to load object '/opt/prep_compound_page.o'
+r-f696-composed-20261004/diagnostic76/console.log,7574,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,7582,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/diagnostic76/console.log,7583,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/diagnostic76/console.log,7584,observation,text,libbpf: failed to load object '/opt/rcu_gpnum_ovf.o'
+r-f696-composed-20261004/diagnostic76/console.log,7795,observation,text,23: <invalid BPF map reference>
+r-f696-composed-20261004/diagnostic76/console.log,7796,observation,text,BPF map 'rcu_gpnu.data' is referenced but wasn't created
+r-f696-composed-20261004/diagnostic76/console.log,7797,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,7810,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,7811,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,7812,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_accelerate.o'
+r-f696-composed-20261004/diagnostic76/console.log,7965,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,7973,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,7974,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,7975,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_advance.o'
+r-f696-composed-20261004/diagnostic76/console.log,8184,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,8192,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,8193,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,8194,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_extract_done_cbs.o'
+r-f696-composed-20261004/diagnostic76/console.log,8429,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,8437,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/diagnostic76/console.log,8438,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/diagnostic76/console.log,8439,observation,text,libbpf: failed to load object '/opt/reusable_anon_vma.o'
+r-f696-composed-20261004/diagnostic76/console.log,8554,observation,text,math between fp pointer and register with unbounded min value is not allowed
+r-f696-composed-20261004/diagnostic76/console.log,8555,observation,text,processed 87 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,8566,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/diagnostic76/console.log,8608,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/diagnostic76/console.log,8608,field,type_id,0
+r-f696-composed-20261004/diagnostic76/console.log,8608,field,linkage,1
+r-f696-composed-20261004/diagnostic76/console.log,8611,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/diagnostic76/console.log,8619,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,8620,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,8621,observation,text,libbpf: failed to load object '/opt/set_tracefs_inode_owner.o'
+r-f696-composed-20261004/diagnostic76/console.log,8795,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,8801,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/diagnostic76/console.log,8830,observation,text,[17] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/diagnostic76/console.log,8830,field,type_id,0
+r-f696-composed-20261004/diagnostic76/console.log,8830,field,linkage,1
+r-f696-composed-20261004/diagnostic76/console.log,8833,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/diagnostic76/console.log,8836,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,8837,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,8838,observation,text,libbpf: failed to load object '/opt/shmem_init_inode.o'
+r-f696-composed-20261004/diagnostic76/console.log,9049,observation,text,R1 invalid mem access 'scalar_or_null'
+r-f696-composed-20261004/diagnostic76/console.log,9050,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,9061,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/diagnostic76/console.log,9090,observation,text,[17] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/diagnostic76/console.log,9090,field,type_id,0
+r-f696-composed-20261004/diagnostic76/console.log,9090,field,linkage,1
+r-f696-composed-20261004/diagnostic76/console.log,9093,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/diagnostic76/console.log,9096,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,9097,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,9098,observation,text,libbpf: failed to load object '/opt/sighand_ctor.o'
+r-f696-composed-20261004/diagnostic76/console.log,9224,observation,text,R1 invalid mem access 'scalar_or_null'
+r-f696-composed-20261004/diagnostic76/console.log,9225,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,9243,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,9244,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,9245,observation,text,libbpf: failed to load object '/opt/update_deadline.o'
+r-f696-composed-20261004/diagnostic76/console.log,9438,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,9446,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,9447,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,9448,observation,text,libbpf: failed to load object '/opt/vm_stat_account.o'
+r-f696-composed-20261004/diagnostic76/console.log,9633,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,9639,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/diagnostic76/console.log,9683,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/diagnostic76/console.log,9683,field,type_id,0
+r-f696-composed-20261004/diagnostic76/console.log,9683,field,linkage,1
+r-f696-composed-20261004/diagnostic76/console.log,9686,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/diagnostic76/console.log,9689,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,9690,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,9691,observation,text,libbpf: failed to load object '/opt/vma_interval_tree_augment_rotate.o'
+r-f696-composed-20261004/diagnostic76/console.log,9906,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,9914,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/diagnostic76/console.log,9915,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/diagnostic76/console.log,9916,observation,text,libbpf: failed to load object '/opt/wq_worker_running.o'
+r-f696-composed-20261004/diagnostic76/console.log,10076,observation,text,R6 invalid mem access 'scalar'
+r-f696-composed-20261004/diagnostic76/console.log,10077,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,10085,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/diagnostic76/console.log,10086,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/diagnostic76/console.log,10087,observation,text,libbpf: failed to load object '/opt/xattr_resolve_name.o'
+r-f696-composed-20261004/diagnostic76/console.log,10267,observation,text,74: .12....... (85) call bpf_ebpfos_function_result_3f5a80063de8#30249
+r-f696-composed-20261004/diagnostic76/console.log,10317,observation,text,27: <invalid BPF map reference>
+r-f696-composed-20261004/diagnostic76/console.log,10318,observation,text,BPF map 'xattr_re.rodata' is referenced but wasn't created
+r-f696-composed-20261004/diagnostic76/console.log,10319,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-f696-composed-20261004/diagnostic76/console.log,10353,observation,text,COMPOSED_RESULT selected=76 substituted=22 exercised=18 compiled_calls=660 fallbacks=19 trace_calls=38098 native_trace_calls=32277 share=0.017324 first_divergence=-1
+r-f696-composed-20261004/diagnostic76/console.log,10353,field,selected,76
+r-f696-composed-20261004/diagnostic76/console.log,10353,field,substituted,22
+r-f696-composed-20261004/diagnostic76/console.log,10353,field,exercised,18
+r-f696-composed-20261004/diagnostic76/console.log,10353,field,compiled_calls,660
+r-f696-composed-20261004/diagnostic76/console.log,10353,field,fallbacks,19
+r-f696-composed-20261004/diagnostic76/console.log,10353,field,trace_calls,38098
+r-f696-composed-20261004/diagnostic76/console.log,10353,field,native_trace_calls,32277
+r-f696-composed-20261004/diagnostic76/console.log,10353,field,share,0.017324
+r-f696-composed-20261004/diagnostic76/console.log,10353,field,first_divergence,-1
+r-f696-composed-20261004/diagnostic76/console.log,10354,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-f696-composed-20261004/first76/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 07:06:07 UTC 2026"
+r-f696-composed-20261004/first76/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-f696-composed-20261004/first76/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-f696-composed-20261004/first76/console.log,201,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/first76/console.log,245,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/first76/console.log,245,field,type_id,0
+r-f696-composed-20261004/first76/console.log,245,field,linkage,1
+r-f696-composed-20261004/first76/console.log,248,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/first76/console.log,251,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,252,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,253,observation,text,libbpf: failed to load object '/opt/__anon_vma_interval_tree_augment_rotate.o'
+r-f696-composed-20261004/first76/console.log,471,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,477,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/first76/console.log,521,observation,text,[30] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/first76/console.log,521,field,type_id,0
+r-f696-composed-20261004/first76/console.log,521,field,linkage,1
+r-f696-composed-20261004/first76/console.log,524,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/first76/console.log,527,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,528,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,529,observation,text,libbpf: failed to load object '/opt/__file_ref_put.o'
+r-f696-composed-20261004/first76/console.log,715,observation,text,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+r-f696-composed-20261004/first76/console.log,716,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,724,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,725,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,726,observation,text,libbpf: failed to load object '/opt/__hrtimer_get_next_event.o'
+r-f696-composed-20261004/first76/console.log,3770,observation,text,processed 335 insns (limit 1000000) max_states_per_insn 1 total_states 26 peak_states 26 mark_read 0
+r-f696-composed-20261004/first76/console.log,3778,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,3779,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,3780,observation,text,libbpf: failed to load object '/opt/__hrtimer_setup.o'
+r-f696-composed-20261004/first76/console.log,4100,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-f696-composed-20261004/first76/console.log,4106,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/first76/console.log,4181,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/first76/console.log,4181,field,type_id,0
+r-f696-composed-20261004/first76/console.log,4181,field,linkage,1
+r-f696-composed-20261004/first76/console.log,4184,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/first76/console.log,4192,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/first76/console.log,4193,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/first76/console.log,4194,observation,text,libbpf: failed to load object '/opt/__zone_watermark_ok.o'
+r-f696-composed-20261004/first76/console.log,4637,observation,text,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+r-f696-composed-20261004/first76/console.log,4638,observation,text,processed 28 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,4646,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,4647,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,4648,observation,text,libbpf: failed to load object '/opt/_raw_read_unlock.o'
+r-f696-composed-20261004/first76/console.log,4763,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,4771,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,4772,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,4773,observation,text,libbpf: failed to load object '/opt/_raw_spin_trylock.o'
+r-f696-composed-20261004/first76/console.log,4935,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,4943,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,4944,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,4945,observation,text,libbpf: failed to load object '/opt/_raw_spin_unlock.o'
+r-f696-composed-20261004/first76/console.log,5060,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,5073,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,5074,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,5075,observation,text,libbpf: failed to load object '/opt/avg_vruntime.o'
+r-f696-composed-20261004/first76/console.log,5410,observation,text,processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-f696-composed-20261004/first76/console.log,5416,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+r-f696-composed-20261004/first76/console.log,5437,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,5438,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,5439,observation,text,libbpf: failed to load object '/opt/chacha_block_generic.o'
+r-f696-composed-20261004/first76/console.log,7394,observation,text,processed 432 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-f696-composed-20261004/first76/console.log,7402,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,7403,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,7404,observation,text,libbpf: failed to load object '/opt/chacha_permute.o'
+r-f696-composed-20261004/first76/console.log,8906,observation,text,processed 339 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-f696-composed-20261004/first76/console.log,8914,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/first76/console.log,8915,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/first76/console.log,8916,observation,text,libbpf: failed to load object '/opt/check_vma_flags.o'
+r-f696-composed-20261004/first76/console.log,9432,observation,text,120: <invalid BPF map reference>
+r-f696-composed-20261004/first76/console.log,9433,observation,text,BPF map 'check_vm.bss' is referenced but wasn't created
+r-f696-composed-20261004/first76/console.log,9434,observation,text,processed 63 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+r-f696-composed-20261004/first76/console.log,9447,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,9448,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,9449,observation,text,libbpf: failed to load object '/opt/copy_from_kernel_nofault.o'
+r-f696-composed-20261004/first76/console.log,9958,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
+r-f696-composed-20261004/first76/console.log,9959,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-f696-composed-20261004/first76/console.log,9967,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,9968,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,9969,observation,text,libbpf: failed to load object '/opt/copy_from_kernel_nofault_allowed.o'
+r-f696-composed-20261004/first76/console.log,10155,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
+r-f696-composed-20261004/first76/console.log,10156,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,10164,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/first76/console.log,10165,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/first76/console.log,10166,observation,text,libbpf: failed to load object '/opt/count_mounts.o'
+r-f696-composed-20261004/first76/console.log,10427,observation,text,25: <invalid BPF map reference>
+r-f696-composed-20261004/first76/console.log,10428,observation,text,BPF map '.data..read_mos' is referenced but wasn't created
+r-f696-composed-20261004/first76/console.log,10429,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,10442,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,10443,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,10444,observation,text,libbpf: failed to load object '/opt/exact_lock.o'
+r-f696-composed-20261004/first76/console.log,10679,observation,text,R1 invalid mem access 'scalar_or_null'
+r-f696-composed-20261004/first76/console.log,10680,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,10691,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/first76/console.log,10757,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/first76/console.log,10757,field,type_id,0
+r-f696-composed-20261004/first76/console.log,10757,field,linkage,1
+r-f696-composed-20261004/first76/console.log,10760,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/first76/console.log,10768,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,10769,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,10770,observation,text,libbpf: failed to load object '/opt/fault_in_kernel_space.o'
+r-f696-composed-20261004/first76/console.log,10876,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
+r-f696-composed-20261004/first76/console.log,10877,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-f696-composed-20261004/first76/console.log,10885,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/first76/console.log,10886,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/first76/console.log,10887,observation,text,libbpf: failed to load object '/opt/find_filesystem.o'
+r-f696-composed-20261004/first76/console.log,11091,observation,text,57: .12....... (85) call bpf_ebpfos_function_result_f52d3da8eba0#30253
+r-f696-composed-20261004/first76/console.log,11121,observation,text,18: <invalid BPF map reference>
+r-f696-composed-20261004/first76/console.log,11122,observation,text,BPF map 'find_fil.bss' is referenced but wasn't created
+r-f696-composed-20261004/first76/console.log,11123,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,11131,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,11132,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,11133,observation,text,libbpf: failed to load object '/opt/find_submount.o'
+r-f696-composed-20261004/first76/console.log,11321,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-f696-composed-20261004/first76/console.log,11329,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,11330,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,11331,observation,text,libbpf: failed to load object '/opt/fpstate_reset.o'
+r-f696-composed-20261004/first76/console.log,11576,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,11582,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/first76/console.log,11626,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/first76/console.log,11626,field,type_id,0
+r-f696-composed-20261004/first76/console.log,11626,field,linkage,1
+r-f696-composed-20261004/first76/console.log,11629,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/first76/console.log,11632,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,11633,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,11634,observation,text,libbpf: failed to load object '/opt/free_vmap_area_rb_augment_cb_rotate.o'
+r-f696-composed-20261004/first76/console.log,11837,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,11845,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,11846,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,11847,observation,text,libbpf: failed to load object '/opt/get_pid_task.o'
+r-f696-composed-20261004/first76/console.log,12013,observation,text,46: .12....... (85) call bpf_ebpfos_function_result_c1a7e6823178#30252
+r-f696-composed-20261004/first76/console.log,12067,observation,text,"R7 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)"
+r-f696-composed-20261004/first76/console.log,12067,field,off,"48,"
+r-f696-composed-20261004/first76/console.log,12067,field,var_off,(0x0;
+r-f696-composed-20261004/first76/console.log,12068,observation,text,processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,12076,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,12077,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,12078,observation,text,libbpf: failed to load object '/opt/in_group_p.o'
+r-f696-composed-20261004/first76/console.log,12238,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
+r-f696-composed-20261004/first76/console.log,12239,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-f696-composed-20261004/first76/console.log,12247,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,12248,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,12249,observation,text,libbpf: failed to load object '/opt/inode_init_owner.o'
+r-f696-composed-20261004/first76/console.log,12588,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
+r-f696-composed-20261004/first76/console.log,12589,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-f696-composed-20261004/first76/console.log,12602,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,12603,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,12604,observation,text,libbpf: failed to load object '/opt/io_serial_in.o'
+r-f696-composed-20261004/first76/console.log,12738,observation,text,calling kernel function bpf_ebpfos_effect_io_port_read8 is not allowed
+r-f696-composed-20261004/first76/console.log,12739,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,12747,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,12748,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,12749,observation,text,libbpf: failed to load object '/opt/io_serial_out.o'
+r-f696-composed-20261004/first76/console.log,12892,observation,text,calling kernel function bpf_ebpfos_effect_io_port_write8 is not allowed
+r-f696-composed-20261004/first76/console.log,12893,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,12916,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,12917,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,12918,observation,text,libbpf: failed to load object '/opt/kernel_init_pages.o'
+r-f696-composed-20261004/first76/console.log,14618,observation,text,R1 pointer arithmetic with <<= operator prohibited
+r-f696-composed-20261004/first76/console.log,14619,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,14637,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/first76/console.log,14638,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/first76/console.log,14639,observation,text,libbpf: failed to load object '/opt/memfd_check_seals_mmap.o'
+r-f696-composed-20261004/first76/console.log,14920,observation,text,37: <invalid BPF map reference>
+r-f696-composed-20261004/first76/console.log,14921,observation,text,BPF map 'memfd_ch.rodata' is referenced but wasn't created
+r-f696-composed-20261004/first76/console.log,14922,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-f696-composed-20261004/first76/console.log,14928,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/first76/console.log,14972,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/first76/console.log,14972,field,type_id,0
+r-f696-composed-20261004/first76/console.log,14972,field,linkage,1
+r-f696-composed-20261004/first76/console.log,14975,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/first76/console.log,14978,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-f696-composed-20261004/first76/console.log,14979,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-f696-composed-20261004/first76/console.log,14980,observation,text,libbpf: failed to load object '/opt/min_vruntime_cb_rotate.o'
+r-f696-composed-20261004/first76/console.log,15252,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-f696-composed-20261004/first76/console.log,15260,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/first76/console.log,15261,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/first76/console.log,15262,observation,text,libbpf: failed to load object '/opt/mmap_action_prepare.o'
+r-f696-composed-20261004/first76/console.log,17325,observation,text,math between fp pointer and register with unbounded min value is not allowed
+r-f696-composed-20261004/first76/console.log,17326,observation,text,processed 93 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+r-f696-composed-20261004/first76/console.log,17334,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-f696-composed-20261004/first76/console.log,17335,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-f696-composed-20261004/first76/console.log,17336,observation,text,libbpf: failed to load object '/opt/mprotect_folio_pte_batch.o'
+r-f696-composed-20261004/first76/console.log,17808,observation,text,34: <invalid BPF map reference>
+r-f696-composed-20261004/first76/console.log,17809,observation,text,BPF map '.data..ro_after' is referenced but wasn't created
+r-f696-composed-20261004/first76/console.log,17810,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-f696-composed-20261004/first76/console.log,17818,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: No space left on device
+r-f696-composed-20261004/first76/console.log,17819,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -28
+r-f696-composed-20261004/first76/console.log,17820,observation,text,libbpf: failed to load object '/opt/name_to_int.o'
+r-f696-composed-20261004/final22/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 07:06:07 UTC 2026"
+r-f696-composed-20261004/final22/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-f696-composed-20261004/final22/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-f696-composed-20261004/final22/console.log,204,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/final22/console.log,279,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/final22/console.log,279,field,type_id,0
+r-f696-composed-20261004/final22/console.log,279,field,linkage,1
+r-f696-composed-20261004/final22/console.log,282,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/final22/console.log,323,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/final22/console.log,389,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/final22/console.log,389,field,type_id,0
+r-f696-composed-20261004/final22/console.log,389,field,linkage,1
+r-f696-composed-20261004/final22/console.log,392,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/final22/console.log,438,observation,text,libbpf: BTF loading error: -22
+r-f696-composed-20261004/final22/console.log,480,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-f696-composed-20261004/final22/console.log,480,field,type_id,0
+r-f696-composed-20261004/final22/console.log,480,field,linkage,1
+r-f696-composed-20261004/final22/console.log,483,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-f696-composed-20261004/final22/console.log,532,observation,text,COMPOSED_RESULT selected=22 substituted=22 exercised=18 compiled_calls=458 fallbacks=19 trace_calls=38105 native_trace_calls=32336 share=0.012019 first_divergence=-1
+r-f696-composed-20261004/final22/console.log,532,field,selected,22
+r-f696-composed-20261004/final22/console.log,532,field,substituted,22
+r-f696-composed-20261004/final22/console.log,532,field,exercised,18
+r-f696-composed-20261004/final22/console.log,532,field,compiled_calls,458
+r-f696-composed-20261004/final22/console.log,532,field,fallbacks,19
+r-f696-composed-20261004/final22/console.log,532,field,trace_calls,38105
+r-f696-composed-20261004/final22/console.log,532,field,native_trace_calls,32336
+r-f696-composed-20261004/final22/console.log,532,field,share,0.012019
+r-f696-composed-20261004/final22/console.log,532,field,first_divergence,-1
+r-f696-composed-20261004/final22/guest-result.txt,1,observation,text,done_second=7
+r-f696-composed-20261004/final22/guest-result.txt,1,field,done_second,7

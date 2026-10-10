@@ -1,0 +1,34 @@
+member,line_in_preview,record,key,value
+r-exact-lock-20261004/twentysix/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Sun Oct  4 06:05:47 UTC 2026"
+r-exact-lock-20261004/twentysix/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-exact-lock-20261004/twentysix/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-exact-lock-20261004/twentysix/console.log,201,observation,text,libbpf: BTF loading error: -22
+r-exact-lock-20261004/twentysix/console.log,276,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-exact-lock-20261004/twentysix/console.log,276,field,type_id,0
+r-exact-lock-20261004/twentysix/console.log,276,field,linkage,1
+r-exact-lock-20261004/twentysix/console.log,279,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-exact-lock-20261004/twentysix/console.log,329,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+r-exact-lock-20261004/twentysix/console.log,330,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -13
+r-exact-lock-20261004/twentysix/console.log,331,observation,text,libbpf: failed to load object '/opt/exact_lock.o'
+r-exact-lock-20261004/twentysix/console.log,566,observation,text,R1 invalid mem access 'scalar_or_null'
+r-exact-lock-20261004/twentysix/console.log,567,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-exact-lock-20261004/twentysix/console.log,578,observation,text,libbpf: BTF loading error: -22
+r-exact-lock-20261004/twentysix/console.log,644,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-exact-lock-20261004/twentysix/console.log,644,field,type_id,0
+r-exact-lock-20261004/twentysix/console.log,644,field,linkage,1
+r-exact-lock-20261004/twentysix/console.log,647,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-exact-lock-20261004/twentysix/console.log,691,observation,text,libbpf: BTF loading error: -22
+r-exact-lock-20261004/twentysix/console.log,733,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-exact-lock-20261004/twentysix/console.log,733,field,type_id,0
+r-exact-lock-20261004/twentysix/console.log,733,field,linkage,1
+r-exact-lock-20261004/twentysix/console.log,736,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-exact-lock-20261004/twentysix/console.log,807,observation,text,COMPOSED_RESULT selected=26 substituted=25 exercised=23 compiled_calls=716 trace_calls=97750 native_trace_calls=82671 share=0.007325 first_divergence=-1
+r-exact-lock-20261004/twentysix/console.log,807,field,selected,26
+r-exact-lock-20261004/twentysix/console.log,807,field,substituted,25
+r-exact-lock-20261004/twentysix/console.log,807,field,exercised,23
+r-exact-lock-20261004/twentysix/console.log,807,field,compiled_calls,716
+r-exact-lock-20261004/twentysix/console.log,807,field,trace_calls,97750
+r-exact-lock-20261004/twentysix/console.log,807,field,native_trace_calls,82671
+r-exact-lock-20261004/twentysix/console.log,807,field,share,0.007325
+r-exact-lock-20261004/twentysix/console.log,807,field,first_divergence,-1
+r-exact-lock-20261004/twentysix/console.log,808,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"

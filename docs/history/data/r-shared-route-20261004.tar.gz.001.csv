@@ -1,0 +1,955 @@
+member,line_in_preview,record,key,value
+r-shared-route-20261004/final25/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #11 SMP PREEMPT Sun Oct  4 09:34:37 UTC 2026"
+r-shared-route-20261004/final25/console.log,162,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-shared-route-20261004/final25/console.log,164,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-shared-route-20261004/final25/console.log,210,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/final25/console.log,286,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-shared-route-20261004/final25/console.log,286,field,type_id,0
+r-shared-route-20261004/final25/console.log,286,field,linkage,1
+r-shared-route-20261004/final25/console.log,289,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/final25/console.log,340,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/final25/console.log,406,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-shared-route-20261004/final25/console.log,406,field,type_id,0
+r-shared-route-20261004/final25/console.log,406,field,linkage,1
+r-shared-route-20261004/final25/console.log,409,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/final25/console.log,455,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/final25/console.log,497,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-shared-route-20261004/final25/console.log,497,field,type_id,0
+r-shared-route-20261004/final25/console.log,497,field,linkage,1
+r-shared-route-20261004/final25/console.log,500,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/final25/console.log,555,observation,text,COMPOSED_RESULT selected=25 substituted=25 exercised=22 compiled_calls=570 fallbacks=0 native_imports=0 trace_calls=48040 native_trace_calls=40889 share=0.011865 first_divergence=-1
+r-shared-route-20261004/final25/console.log,555,field,selected,25
+r-shared-route-20261004/final25/console.log,555,field,substituted,25
+r-shared-route-20261004/final25/console.log,555,field,exercised,22
+r-shared-route-20261004/final25/console.log,555,field,compiled_calls,570
+r-shared-route-20261004/final25/console.log,555,field,fallbacks,0
+r-shared-route-20261004/final25/console.log,555,field,native_imports,0
+r-shared-route-20261004/final25/console.log,555,field,trace_calls,48040
+r-shared-route-20261004/final25/console.log,555,field,native_trace_calls,40889
+r-shared-route-20261004/final25/console.log,555,field,share,0.011865
+r-shared-route-20261004/final25/console.log,555,field,first_divergence,-1
+r-shared-route-20261004/final25/guest-result.txt,1,observation,text,done_second=13
+r-shared-route-20261004/final25/guest-result.txt,1,field,done_second,13
+r-shared-route-20261004/diagnostic129/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #11 SMP PREEMPT Sun Oct  4 09:34:37 UTC 2026"
+r-shared-route-20261004/diagnostic129/console.log,161,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-shared-route-20261004/diagnostic129/console.log,163,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-shared-route-20261004/diagnostic129/console.log,210,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,254,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-shared-route-20261004/diagnostic129/console.log,254,field,type_id,0
+r-shared-route-20261004/diagnostic129/console.log,254,field,linkage,1
+r-shared-route-20261004/diagnostic129/console.log,257,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,258,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,259,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,260,observation,text,libbpf: failed to load object '/opt/__anon_vma_interval_tree_augment_rotate.o'
+r-shared-route-20261004/diagnostic129/console.log,478,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,486,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,655,observation,text,[89] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,655,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,655,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,1028,observation,text,[90] FUNC __anon_vma_prepare type_id=87 Invalid arg#2
+r-shared-route-20261004/diagnostic129/console.log,1028,field,type_id,87
+r-shared-route-20261004/diagnostic129/console.log,1031,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,1032,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,1033,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,1034,observation,text,libbpf: failed to load object '/opt/__anon_vma_prepare.o'
+r-shared-route-20261004/diagnostic129/console.log,1214,observation,text,calling kernel function kmem_cache_alloc_noprof is not allowed
+r-shared-route-20261004/diagnostic129/console.log,1215,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,1222,observation,text,libbpf: failed to find BTF for extern 'phys_base': -2
+r-shared-route-20261004/diagnostic129/console.log,1228,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,1460,observation,text,[116] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,1460,field,size,16
+r-shared-route-20261004/diagnostic129/console.log,1460,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,1583,observation,text,[117] FUNC __hrtimer_get_next_event type_id=114 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,1583,field,type_id,114
+r-shared-route-20261004/diagnostic129/console.log,1586,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,1587,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,1588,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,1589,observation,text,libbpf: failed to load object '/opt/__hrtimer_get_next_event.o'
+r-shared-route-20261004/diagnostic129/console.log,1749,observation,text,calling kernel function hrtimer_bases_first is not allowed
+r-shared-route-20261004/diagnostic129/console.log,1750,observation,text,processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,1758,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,1759,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,1760,observation,text,libbpf: failed to load object '/opt/__hrtimer_setup.o'
+r-shared-route-20261004/diagnostic129/console.log,1988,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,1996,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,2197,observation,text,[101] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,2197,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,2197,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,2348,observation,text,[102] FUNC __kmem_cache_free_bulk type_id=99 Invalid arg#4
+r-shared-route-20261004/diagnostic129/console.log,2348,field,type_id,99
+r-shared-route-20261004/diagnostic129/console.log,2351,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,2352,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,2353,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,2354,observation,text,libbpf: failed to load object '/opt/__kmem_cache_free_bulk.o'
+r-shared-route-20261004/diagnostic129/console.log,2522,observation,text,calling kernel function build_detached_freelist is not allowed
+r-shared-route-20261004/diagnostic129/console.log,2523,observation,text,processed 46 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,2531,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,2590,observation,text,[37] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,2590,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,2590,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,2676,observation,text,[38] FUNC __legitimize_mnt type_id=35 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,2676,field,type_id,35
+r-shared-route-20261004/diagnostic129/console.log,2679,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,2680,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,2681,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,2682,observation,text,libbpf: failed to load object '/opt/__legitimize_mnt.o'
+r-shared-route-20261004/diagnostic129/console.log,2885,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,2894,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,3185,observation,text,timeout type_id=23 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,3185,field,type_id,23
+r-shared-route-20261004/diagnostic129/console.log,3185,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,4243,observation,text,timeout type_id=23 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,4243,field,type_id,23
+r-shared-route-20261004/diagnostic129/console.log,4243,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,5060,observation,text,[625] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,5060,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,5060,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,5485,observation,text,timeout type_id=23 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,5485,field,type_id,23
+r-shared-route-20261004/diagnostic129/console.log,5485,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,6545,observation,text,[626] FUNC __ptrace_may_access type_id=623 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,6545,field,type_id,623
+r-shared-route-20261004/diagnostic129/console.log,6548,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,6549,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,6550,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,6551,observation,text,libbpf: failed to load object '/opt/__ptrace_may_access.o'
+r-shared-route-20261004/diagnostic129/console.log,6673,observation,text,"R8 pointer arithmetic on rcu_ptr_or_null_ prohibited, null-check it first"
+r-shared-route-20261004/diagnostic129/console.log,6674,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,6682,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,6895,observation,text,[91] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,6895,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,6895,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,7045,observation,text,[92] FUNC __sigqueue_free type_id=89 Invalid arg#2
+r-shared-route-20261004/diagnostic129/console.log,7045,field,type_id,89
+r-shared-route-20261004/diagnostic129/console.log,7048,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,7049,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,7050,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,7051,observation,text,libbpf: failed to load object '/opt/__sigqueue_free.o'
+r-shared-route-20261004/diagnostic129/console.log,7265,observation,text,calling kernel function do_dec_rlimit_put_ucounts is not allowed
+r-shared-route-20261004/diagnostic129/console.log,7266,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,7281,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,7356,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-shared-route-20261004/diagnostic129/console.log,7356,field,type_id,0
+r-shared-route-20261004/diagnostic129/console.log,7356,field,linkage,1
+r-shared-route-20261004/diagnostic129/console.log,7359,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,7365,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,7366,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,7367,observation,text,libbpf: failed to load object '/opt/__zone_watermark_ok.o'
+r-shared-route-20261004/diagnostic129/console.log,7523,observation,text,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+r-shared-route-20261004/diagnostic129/console.log,7524,observation,text,processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,7532,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,7533,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,7534,observation,text,libbpf: failed to load object '/opt/_raw_read_unlock.o'
+r-shared-route-20261004/diagnostic129/console.log,7649,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,7657,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,7658,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,7659,observation,text,libbpf: failed to load object '/opt/_raw_spin_trylock.o'
+r-shared-route-20261004/diagnostic129/console.log,7821,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,7829,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,7830,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,7831,observation,text,libbpf: failed to load object '/opt/_raw_spin_unlock.o'
+r-shared-route-20261004/diagnostic129/console.log,7946,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,7952,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+r-shared-route-20261004/diagnostic129/console.log,7958,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,8131,observation,text,[93] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,8131,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,8131,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,8438,observation,text,[94] FUNC anon_vma_fork type_id=91 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,8438,field,type_id,91
+r-shared-route-20261004/diagnostic129/console.log,8441,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,8442,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,8443,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,8444,observation,text,libbpf: failed to load object '/opt/anon_vma_fork.o'
+r-shared-route-20261004/diagnostic129/console.log,8628,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,8641,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,8642,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,8643,observation,text,libbpf: failed to load object '/opt/avg_vruntime.o'
+r-shared-route-20261004/diagnostic129/console.log,8800,observation,text,processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,8811,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+r-shared-route-20261004/diagnostic129/console.log,8833,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,8834,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,8835,observation,text,libbpf: failed to load object '/opt/cap_task_prctl.o'
+r-shared-route-20261004/diagnostic129/console.log,8997,observation,text,R5 invalid mem access 'rcu_ptr_or_null_'
+r-shared-route-20261004/diagnostic129/console.log,8998,observation,text,processed 55 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,9006,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,9007,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,9008,observation,text,libbpf: failed to load object '/opt/chacha_block_generic.o'
+r-shared-route-20261004/diagnostic129/console.log,9081,observation,text,processed 432 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,9089,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,9090,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,9091,observation,text,libbpf: failed to load object '/opt/chacha_permute.o'
+r-shared-route-20261004/diagnostic129/console.log,9145,observation,text,processed 339 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,9153,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,9154,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,9155,observation,text,libbpf: failed to load object '/opt/change_protection.o'
+r-shared-route-20261004/diagnostic129/console.log,9330,observation,text,calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed
+r-shared-route-20261004/diagnostic129/console.log,9331,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,9339,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,9508,observation,text,[89] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,9508,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,9508,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,9604,observation,text,[90] FUNC check_vma_flags type_id=87 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,9604,field,type_id,87
+r-shared-route-20261004/diagnostic129/console.log,9607,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,9608,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,9609,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,9610,observation,text,libbpf: failed to load object '/opt/check_vma_flags.o'
+r-shared-route-20261004/diagnostic129/console.log,9773,observation,text,calling kernel function vma_needs_dirty_tracking is not allowed
+r-shared-route-20261004/diagnostic129/console.log,9774,observation,text,processed 44 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,9787,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,10078,observation,text,timeout type_id=23 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,10078,field,type_id,23
+r-shared-route-20261004/diagnostic129/console.log,10078,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,11136,observation,text,timeout type_id=23 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,11136,field,type_id,23
+r-shared-route-20261004/diagnostic129/console.log,11136,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,11945,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,11945,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,11945,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,12222,observation,text,[618] FUNC copy_files type_id=615 Invalid arg#4
+r-shared-route-20261004/diagnostic129/console.log,12222,field,type_id,615
+r-shared-route-20261004/diagnostic129/console.log,12225,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,12226,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,12227,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,12228,observation,text,libbpf: failed to load object '/opt/copy_files.o'
+r-shared-route-20261004/diagnostic129/console.log,12441,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,12449,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,12450,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,12451,observation,text,libbpf: failed to load object '/opt/copy_from_kernel_nofault.o'
+r-shared-route-20261004/diagnostic129/console.log,12644,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
+r-shared-route-20261004/diagnostic129/console.log,12645,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,12653,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,12654,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,12655,observation,text,libbpf: failed to load object '/opt/copy_from_kernel_nofault_allowed.o'
+r-shared-route-20261004/diagnostic129/console.log,12838,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
+r-shared-route-20261004/diagnostic129/console.log,12839,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,12847,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,13138,observation,text,timeout type_id=23 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,13138,field,type_id,23
+r-shared-route-20261004/diagnostic129/console.log,13138,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,14196,observation,text,timeout type_id=23 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,14196,field,type_id,23
+r-shared-route-20261004/diagnostic129/console.log,14196,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,15005,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,15005,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,15005,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,15207,observation,text,[618] FUNC copy_fs type_id=615 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,15207,field,type_id,615
+r-shared-route-20261004/diagnostic129/console.log,15210,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,15211,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,15212,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,15213,observation,text,libbpf: failed to load object '/opt/copy_fs.o'
+r-shared-route-20261004/diagnostic129/console.log,15402,observation,text,calling kernel function _raw_spin_lock is not allowed
+r-shared-route-20261004/diagnostic129/console.log,15403,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,15411,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,15497,observation,text,[48] FUNC ebpfos_function_result_ptr type_id=47
+r-shared-route-20261004/diagnostic129/console.log,15497,field,type_id,47
+r-shared-route-20261004/diagnostic129/console.log,15499,observation,text,[50] FUNC bpf_ebpfos_function_result_dae32a388e07 type_id=49
+r-shared-route-20261004/diagnostic129/console.log,15499,field,type_id,49
+r-shared-route-20261004/diagnostic129/console.log,15552,observation,text,[79] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,15552,field,size,16
+r-shared-route-20261004/diagnostic129/console.log,15552,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,15695,observation,text,[80] FUNC copy_fs_struct type_id=77 Invalid arg#2
+r-shared-route-20261004/diagnostic129/console.log,15695,field,type_id,77
+r-shared-route-20261004/diagnostic129/console.log,15698,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,15699,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,15700,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,15701,observation,text,libbpf: failed to load object '/opt/copy_fs_struct.o'
+r-shared-route-20261004/diagnostic129/console.log,15844,observation,text,116: .12....... (85) call bpf_ebpfos_function_result_dae32a388e07#30144
+r-shared-route-20261004/diagnostic129/console.log,15893,observation,text,calling kernel function kmem_cache_alloc_noprof is not allowed
+r-shared-route-20261004/diagnostic129/console.log,15894,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,15902,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,16193,observation,text,timeout type_id=23 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,16193,field,type_id,23
+r-shared-route-20261004/diagnostic129/console.log,16193,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,17251,observation,text,timeout type_id=23 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,17251,field,type_id,23
+r-shared-route-20261004/diagnostic129/console.log,17251,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,18066,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,18066,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,18066,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,18584,observation,text,timeout type_id=23 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,18584,field,type_id,23
+r-shared-route-20261004/diagnostic129/console.log,18584,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,19776,observation,text,[618] FUNC copy_mm type_id=615 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,19776,field,type_id,615
+r-shared-route-20261004/diagnostic129/console.log,19779,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,19780,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,19781,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,19782,observation,text,libbpf: failed to load object '/opt/copy_mm.o'
+r-shared-route-20261004/diagnostic129/console.log,19970,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,19978,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,20269,observation,text,timeout type_id=23 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,20269,field,type_id,23
+r-shared-route-20261004/diagnostic129/console.log,20269,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,21327,observation,text,timeout type_id=23 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,21327,field,type_id,23
+r-shared-route-20261004/diagnostic129/console.log,21327,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,22136,observation,text,[617] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,22136,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,22136,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,22337,observation,text,[618] FUNC copy_oom_score_adj type_id=615 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,22337,field,type_id,615
+r-shared-route-20261004/diagnostic129/console.log,22340,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,22341,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,22342,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,22343,observation,text,libbpf: failed to load object '/opt/copy_oom_score_adj.o'
+r-shared-route-20261004/diagnostic129/console.log,22522,observation,text,calling kernel function __mutex_lock_slowpath is not allowed
+r-shared-route-20261004/diagnostic129/console.log,22523,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,22531,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,22822,observation,text,timeout type_id=23 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,22822,field,type_id,23
+r-shared-route-20261004/diagnostic129/console.log,22822,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,23880,observation,text,timeout type_id=23 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,23880,field,type_id,23
+r-shared-route-20261004/diagnostic129/console.log,23880,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,24689,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,24689,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,24689,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,24928,observation,text,[618] FUNC copy_signal type_id=615 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,24928,field,type_id,615
+r-shared-route-20261004/diagnostic129/console.log,24931,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,24932,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,24933,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,24934,observation,text,libbpf: failed to load object '/opt/copy_signal.o'
+r-shared-route-20261004/diagnostic129/console.log,25104,observation,text,calling kernel function kmem_cache_alloc_noprof is not allowed
+r-shared-route-20261004/diagnostic129/console.log,25105,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,25113,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,25250,observation,text,[63] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,25250,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,25250,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,25399,observation,text,[64] FUNC copy_strings type_id=61 Invalid arg#4
+r-shared-route-20261004/diagnostic129/console.log,25399,field,type_id,61
+r-shared-route-20261004/diagnostic129/console.log,25402,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,25403,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,25404,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,25405,observation,text,libbpf: failed to load object '/opt/copy_strings.o'
+r-shared-route-20261004/diagnostic129/console.log,25525,observation,text,calling kernel function strnlen_user is not allowed
+r-shared-route-20261004/diagnostic129/console.log,25526,observation,text,processed 84 insns (limit 1000000) max_states_per_insn 1 total_states 7 peak_states 7 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,25534,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,25535,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,25536,observation,text,libbpf: failed to load object '/opt/count_mounts.o'
+r-shared-route-20261004/diagnostic129/console.log,25692,observation,text,R5 is ptr_list_head invalid negative access: off=-16
+r-shared-route-20261004/diagnostic129/console.log,25692,field,off,-16
+r-shared-route-20261004/diagnostic129/console.log,25693,observation,text,processed 65 insns (limit 1000000) max_states_per_insn 1 total_states 7 peak_states 7 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,25701,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,25862,observation,text,[87] FUNC ebpfos_function_result_ptr type_id=86
+r-shared-route-20261004/diagnostic129/console.log,25862,field,type_id,86
+r-shared-route-20261004/diagnostic129/console.log,25864,observation,text,[89] FUNC bpf_ebpfos_function_result_5dfb039dbaf6 type_id=88
+r-shared-route-20261004/diagnostic129/console.log,25864,field,type_id,88
+r-shared-route-20261004/diagnostic129/console.log,25984,observation,text,[149] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,25984,field,size,16
+r-shared-route-20261004/diagnostic129/console.log,25984,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,26619,observation,text,[150] FUNC d_alloc type_id=147 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,26619,field,type_id,147
+r-shared-route-20261004/diagnostic129/console.log,26622,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,26623,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,26624,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,26625,observation,text,libbpf: failed to load object '/opt/d_alloc.o'
+r-shared-route-20261004/diagnostic129/console.log,26751,observation,text,95: .12....... (85) call bpf_ebpfos_function_result_5dfb039dbaf6#30138
+r-shared-route-20261004/diagnostic129/console.log,26817,observation,text,calling kernel function __d_alloc is not allowed
+r-shared-route-20261004/diagnostic129/console.log,26818,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,26831,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,27451,observation,text,[264] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,27451,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,27451,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,27746,observation,text,[265] FUNC d_instantiate type_id=262 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,27746,field,type_id,262
+r-shared-route-20261004/diagnostic129/console.log,27749,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,27750,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,27751,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,27752,observation,text,libbpf: failed to load object '/opt/d_instantiate.o'
+r-shared-route-20261004/diagnostic129/console.log,27944,observation,text,calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed
+r-shared-route-20261004/diagnostic129/console.log,27945,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,27958,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,28482,observation,text,[220] FUNC ebpfos_function_result_ptr type_id=219
+r-shared-route-20261004/diagnostic129/console.log,28482,field,type_id,219
+r-shared-route-20261004/diagnostic129/console.log,28484,observation,text,[222] FUNC bpf_ebpfos_function_result_6c586fb41aa1 type_id=221
+r-shared-route-20261004/diagnostic129/console.log,28484,field,type_id,221
+r-shared-route-20261004/diagnostic129/console.log,28840,observation,text,[384] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,28840,field,size,16
+r-shared-route-20261004/diagnostic129/console.log,28840,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,29465,observation,text,[385] FUNC d_splice_alias_ops type_id=382 Invalid arg#4
+r-shared-route-20261004/diagnostic129/console.log,29465,field,type_id,382
+r-shared-route-20261004/diagnostic129/console.log,29468,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,29469,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,29470,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,29471,observation,text,libbpf: failed to load object '/opt/d_splice_alias_ops.o'
+r-shared-route-20261004/diagnostic129/console.log,29474,observation,text,The function _printk with variable args is unsupported.
+r-shared-route-20261004/diagnostic129/console.log,29475,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,29484,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,30056,observation,text,[254] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,30056,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,30056,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,30102,observation,text,[255] FUNC delayed_uprobe_remove type_id=252 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,30102,field,type_id,252
+r-shared-route-20261004/diagnostic129/console.log,30105,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,30106,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,30107,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,30108,observation,text,libbpf: failed to load object '/opt/delayed_uprobe_remove.o'
+r-shared-route-20261004/diagnostic129/console.log,30315,observation,text,R1 pointer |= pointer prohibited
+r-shared-route-20261004/diagnostic129/console.log,30316,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,30324,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,30455,observation,text,[82] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,30455,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,30455,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,30507,observation,text,[83] FUNC do_dec_rlimit_put_ucounts type_id=80 Invalid arg#4
+r-shared-route-20261004/diagnostic129/console.log,30507,field,type_id,80
+r-shared-route-20261004/diagnostic129/console.log,30510,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,30511,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,30512,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,30513,observation,text,libbpf: failed to load object '/opt/do_dec_rlimit_put_ucounts.o'
+r-shared-route-20261004/diagnostic129/console.log,30689,observation,text,"R1 is ptr_ucounts invalid variable offset: off=120, var_off=(0x0; 0x7fffffff8)"
+r-shared-route-20261004/diagnostic129/console.log,30689,field,off,"120,"
+r-shared-route-20261004/diagnostic129/console.log,30689,field,var_off,(0x0;
+r-shared-route-20261004/diagnostic129/console.log,30690,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,30698,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,30699,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,30700,observation,text,libbpf: failed to load object '/opt/do_new_mount.o'
+r-shared-route-20261004/diagnostic129/console.log,30703,observation,text,The function logfc with variable args is unsupported.
+r-shared-route-20261004/diagnostic129/console.log,30704,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,30712,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,30762,observation,text,[36] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,30762,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,30762,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,30950,observation,text,[37] FUNC do_readlinkat type_id=34 Invalid arg#5
+r-shared-route-20261004/diagnostic129/console.log,30950,field,type_id,34
+r-shared-route-20261004/diagnostic129/console.log,30953,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,30954,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,30955,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,30956,observation,text,libbpf: failed to load object '/opt/do_readlinkat.o'
+r-shared-route-20261004/diagnostic129/console.log,31123,observation,text,calling kernel function do_getname is not allowed
+r-shared-route-20261004/diagnostic129/console.log,31124,observation,text,processed 44 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,31132,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,31217,observation,text,[59] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,31217,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,31217,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,31518,observation,text,timeout type_id=28 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,31518,field,type_id,28
+r-shared-route-20261004/diagnostic129/console.log,31518,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,32337,observation,text,[400] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,32337,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,32337,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,32479,observation,text,[60] FUNC do_sigaction type_id=57 Invalid arg#4
+r-shared-route-20261004/diagnostic129/console.log,32479,field,type_id,57
+r-shared-route-20261004/diagnostic129/console.log,32482,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,32483,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,32484,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,32485,observation,text,libbpf: failed to load object '/opt/do_sigaction.o'
+r-shared-route-20261004/diagnostic129/console.log,32582,observation,text,"R8 pointer arithmetic on rcu_ptr_or_null_ prohibited, null-check it first"
+r-shared-route-20261004/diagnostic129/console.log,32583,observation,text,processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,32591,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,32869,observation,text,[144] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,32869,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,32869,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,33015,observation,text,[145] FUNC dput type_id=142 Invalid arg#2
+r-shared-route-20261004/diagnostic129/console.log,33015,field,type_id,142
+r-shared-route-20261004/diagnostic129/console.log,33018,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,33019,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,33020,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,33021,observation,text,libbpf: failed to load object '/opt/dput.o'
+r-shared-route-20261004/diagnostic129/console.log,33244,observation,text,calling kernel function fast_dput is not allowed
+r-shared-route-20261004/diagnostic129/console.log,33245,observation,text,processed 28 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,33258,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,33324,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-shared-route-20261004/diagnostic129/console.log,33324,field,type_id,0
+r-shared-route-20261004/diagnostic129/console.log,33324,field,linkage,1
+r-shared-route-20261004/diagnostic129/console.log,33327,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,33333,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,33334,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,33335,observation,text,libbpf: failed to load object '/opt/fault_in_kernel_space.o'
+r-shared-route-20261004/diagnostic129/console.log,33441,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
+r-shared-route-20261004/diagnostic129/console.log,33442,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,33450,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,33451,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,33452,observation,text,libbpf: failed to load object '/opt/find_submount.o'
+r-shared-route-20261004/diagnostic129/console.log,33640,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,33648,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,33649,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,33650,observation,text,libbpf: failed to load object '/opt/fpstate_reset.o'
+r-shared-route-20261004/diagnostic129/console.log,33877,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,33883,observation,text,libbpf: failed to find BTF for extern 'phys_base': -2
+r-shared-route-20261004/diagnostic129/console.log,33891,observation,text,libbpf: failed to find BTF for extern '__per_cpu_start': -2
+r-shared-route-20261004/diagnostic129/console.log,33897,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,34059,observation,text,[90] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,34059,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,34059,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,34240,observation,text,[91] FUNC free_uid type_id=88 Invalid arg#2
+r-shared-route-20261004/diagnostic129/console.log,34240,field,type_id,88
+r-shared-route-20261004/diagnostic129/console.log,34243,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,34244,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,34245,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,34246,observation,text,libbpf: failed to load object '/opt/free_uid.o'
+r-shared-route-20261004/diagnostic129/console.log,34444,observation,text,calling kernel function refcount_dec_and_lock_irqsave is not allowed
+r-shared-route-20261004/diagnostic129/console.log,34445,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,34453,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,34497,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-shared-route-20261004/diagnostic129/console.log,34497,field,type_id,0
+r-shared-route-20261004/diagnostic129/console.log,34497,field,linkage,1
+r-shared-route-20261004/diagnostic129/console.log,34500,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,34501,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,34502,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,34503,observation,text,libbpf: failed to load object '/opt/free_vmap_area_rb_augment_cb_rotate.o'
+r-shared-route-20261004/diagnostic129/console.log,34706,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,34722,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,34723,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,34724,observation,text,libbpf: failed to load object '/opt/get_pid_task.o'
+r-shared-route-20261004/diagnostic129/console.log,34877,observation,text,48: .12....... (85) call bpf_ebpfos_function_result_c1a7e6823178#30143
+r-shared-route-20261004/diagnostic129/console.log,34934,observation,text,"R7 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)"
+r-shared-route-20261004/diagnostic129/console.log,34934,field,off,"48,"
+r-shared-route-20261004/diagnostic129/console.log,34934,field,var_off,(0x0;
+r-shared-route-20261004/diagnostic129/console.log,34935,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,34943,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,35175,observation,text,[116] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,35175,field,size,16
+r-shared-route-20261004/diagnostic129/console.log,35175,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,35277,observation,text,[117] FUNC hrtimer_update_next_event type_id=114 Invalid arg#2
+r-shared-route-20261004/diagnostic129/console.log,35277,field,type_id,114
+r-shared-route-20261004/diagnostic129/console.log,35280,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,35281,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,35282,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,35283,observation,text,libbpf: failed to load object '/opt/hrtimer_update_next_event.o'
+r-shared-route-20261004/diagnostic129/console.log,35489,observation,text,calling kernel function __hrtimer_get_next_event is not allowed
+r-shared-route-20261004/diagnostic129/console.log,35490,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,35498,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,35499,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,35500,observation,text,libbpf: failed to load object '/opt/in_group_p.o'
+r-shared-route-20261004/diagnostic129/console.log,35660,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
+r-shared-route-20261004/diagnostic129/console.log,35661,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,35669,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,35670,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,35671,observation,text,libbpf: failed to load object '/opt/inode_init_owner.o'
+r-shared-route-20261004/diagnostic129/console.log,35852,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
+r-shared-route-20261004/diagnostic129/console.log,35853,observation,text,processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,35866,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,36347,observation,text,[207] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,36347,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,36347,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,36671,observation,text,timeout type_id=76 bits_offset=128
+r-shared-route-20261004/diagnostic129/console.log,36671,field,type_id,76
+r-shared-route-20261004/diagnostic129/console.log,36671,field,bits_offset,128
+r-shared-route-20261004/diagnostic129/console.log,37549,observation,text,[208] FUNC inode_newsize_ok type_id=205 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,37549,field,type_id,205
+r-shared-route-20261004/diagnostic129/console.log,37552,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,37553,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,37554,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,37555,observation,text,libbpf: failed to load object '/opt/inode_newsize_ok.o'
+r-shared-route-20261004/diagnostic129/console.log,37725,observation,text,calling kernel function do_send_sig_info is not allowed
+r-shared-route-20261004/diagnostic129/console.log,37726,observation,text,processed 66 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,37734,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,37735,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,37736,observation,text,libbpf: failed to load object '/opt/io_serial_in.o'
+r-shared-route-20261004/diagnostic129/console.log,37870,observation,text,calling kernel function bpf_ebpfos_effect_io_port_read8 is not allowed
+r-shared-route-20261004/diagnostic129/console.log,37871,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,37879,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,37880,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,37881,observation,text,libbpf: failed to load object '/opt/io_serial_out.o'
+r-shared-route-20261004/diagnostic129/console.log,38024,observation,text,calling kernel function bpf_ebpfos_effect_io_port_write8 is not allowed
+r-shared-route-20261004/diagnostic129/console.log,38025,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,38048,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,38049,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,38050,observation,text,libbpf: failed to load object '/opt/kernel_init_pages.o'
+r-shared-route-20261004/diagnostic129/console.log,38221,observation,text,R1 pointer arithmetic with <<= operator prohibited
+r-shared-route-20261004/diagnostic129/console.log,38222,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,38240,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,38274,observation,text,[20] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,38274,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,38274,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,38483,observation,text,[21] FUNC ksys_dup3 type_id=18 Invalid arg#4
+r-shared-route-20261004/diagnostic129/console.log,38483,field,type_id,18
+r-shared-route-20261004/diagnostic129/console.log,38486,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,38487,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,38488,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,38489,observation,text,libbpf: failed to load object '/opt/ksys_dup3.o'
+r-shared-route-20261004/diagnostic129/console.log,38639,observation,text,calling kernel function _raw_spin_lock is not allowed
+r-shared-route-20261004/diagnostic129/console.log,38640,observation,text,processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,38664,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,38741,observation,text,[47] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,38741,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,38741,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,38915,observation,text,[48] FUNC maybe_free_mountpoint type_id=45 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,38915,field,type_id,45
+r-shared-route-20261004/diagnostic129/console.log,38918,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,38919,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,38920,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,38921,observation,text,libbpf: failed to load object '/opt/maybe_free_mountpoint.o'
+r-shared-route-20261004/diagnostic129/console.log,39099,observation,text,calling kernel function _raw_spin_lock is not allowed
+r-shared-route-20261004/diagnostic129/console.log,39100,observation,text,processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,39108,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,39109,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,39110,observation,text,libbpf: failed to load object '/opt/memfd_check_seals_mmap.o'
+r-shared-route-20261004/diagnostic129/console.log,39323,observation,text,R1 is ptr_inode invalid negative access: off=-108
+r-shared-route-20261004/diagnostic129/console.log,39323,field,off,-108
+r-shared-route-20261004/diagnostic129/console.log,39324,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,39332,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,39376,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-shared-route-20261004/diagnostic129/console.log,39376,field,type_id,0
+r-shared-route-20261004/diagnostic129/console.log,39376,field,linkage,1
+r-shared-route-20261004/diagnostic129/console.log,39379,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,39380,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,39381,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,39382,observation,text,libbpf: failed to load object '/opt/min_vruntime_cb_rotate.o'
+r-shared-route-20261004/diagnostic129/console.log,39615,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,39624,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,40087,observation,text,[213] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,40087,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,40087,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,40508,observation,text,[214] FUNC mlock_future_ok type_id=211 Invalid arg#4
+r-shared-route-20261004/diagnostic129/console.log,40508,field,type_id,211
+r-shared-route-20261004/diagnostic129/console.log,40511,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,40512,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,40513,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,40514,observation,text,libbpf: failed to load object '/opt/mlock_future_ok.o'
+r-shared-route-20261004/diagnostic129/console.log,40706,observation,text,calling kernel function cap_capable is not allowed
+r-shared-route-20261004/diagnostic129/console.log,40707,observation,text,processed 36 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,40715,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,40716,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,40717,observation,text,libbpf: failed to load object '/opt/mprotect_folio_pte_batch.o'
+r-shared-route-20261004/diagnostic129/console.log,40894,observation,text,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+r-shared-route-20261004/diagnostic129/console.log,40895,observation,text,processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,40903,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -ENOSPC
+r-shared-route-20261004/diagnostic129/console.log,40904,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -ENOSPC
+r-shared-route-20261004/diagnostic129/console.log,40905,observation,text,libbpf: failed to load object '/opt/name_to_int.o'
+r-shared-route-20261004/diagnostic129/console.log,40971,observation,text,processed 53307 insns (limit 1000000) max_states_per_insn 4 total_states 620 peak_states 620 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,40977,observation,text,libbpf: failed to find BTF for extern '__SCT__apic_call_send_IPI': -2
+r-shared-route-20261004/diagnostic129/console.log,40981,observation,text,libbpf: failed to find BTF for extern '__SCT__apic_call_send_IPI': -2
+r-shared-route-20261004/diagnostic129/console.log,40987,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,40988,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,40989,observation,text,libbpf: failed to load object '/opt/pcpu_block_update.o'
+r-shared-route-20261004/diagnostic129/console.log,41209,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,41217,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,41218,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,41219,observation,text,libbpf: failed to load object '/opt/pid_child_should_wake.o'
+r-shared-route-20261004/diagnostic129/console.log,41389,observation,text,"R3 is ptr_signal_struct invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+r-shared-route-20261004/diagnostic129/console.log,41389,field,off,"0,"
+r-shared-route-20261004/diagnostic129/console.log,41389,field,var_off,(0x0;
+r-shared-route-20261004/diagnostic129/console.log,41390,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,41398,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,41399,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,41400,observation,text,libbpf: failed to load object '/opt/pid_delete_dentry.o'
+r-shared-route-20261004/diagnostic129/console.log,41529,observation,text,R1 is ptr_inode invalid negative access: off=-72
+r-shared-route-20261004/diagnostic129/console.log,41529,field,off,-72
+r-shared-route-20261004/diagnostic129/console.log,41530,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,41538,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,41539,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,41540,observation,text,libbpf: failed to load object '/opt/pid_vnr.o'
+r-shared-route-20261004/diagnostic129/console.log,41736,observation,text,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+r-shared-route-20261004/diagnostic129/console.log,41736,field,off,"136,"
+r-shared-route-20261004/diagnostic129/console.log,41736,field,var_off,(0x0;
+r-shared-route-20261004/diagnostic129/console.log,41737,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,41745,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,41746,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,41747,observation,text,libbpf: failed to load object '/opt/place_entity.o'
+r-shared-route-20261004/diagnostic129/console.log,41887,observation,text,processed 69 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,41895,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,41896,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,41897,observation,text,libbpf: failed to load object '/opt/prep_compound_page.o'
+r-shared-route-20261004/diagnostic129/console.log,42150,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,42158,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,42488,observation,text,[145] FUNC ebpfos_function_result_ptr type_id=144
+r-shared-route-20261004/diagnostic129/console.log,42488,field,type_id,144
+r-shared-route-20261004/diagnostic129/console.log,42490,observation,text,[147] FUNC bpf_ebpfos_function_result_69676ca4ea16 type_id=146
+r-shared-route-20261004/diagnostic129/console.log,42490,field,type_id,146
+r-shared-route-20261004/diagnostic129/console.log,42785,observation,text,[269] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,42785,field,size,16
+r-shared-route-20261004/diagnostic129/console.log,42785,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,43068,observation,text,[272] FUNC proc_pid_get_link type_id=267 Invalid arg#4
+r-shared-route-20261004/diagnostic129/console.log,43068,field,type_id,267
+r-shared-route-20261004/diagnostic129/console.log,43071,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,43072,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,43073,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,43074,observation,text,libbpf: failed to load object '/opt/proc_pid_get_link.o'
+r-shared-route-20261004/diagnostic129/console.log,43183,observation,text,84: .12....... (85) call bpf_ebpfos_function_result_69676ca4ea16#30140
+r-shared-route-20261004/diagnostic129/console.log,43259,observation,text,calling kernel function call_proc_get_link is not allowed
+r-shared-route-20261004/diagnostic129/console.log,43260,observation,text,processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,43268,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,43461,observation,text,[107] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,43461,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,43461,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,43643,observation,text,[108] FUNC put_pid type_id=105 Invalid arg#2
+r-shared-route-20261004/diagnostic129/console.log,43643,field,type_id,105
+r-shared-route-20261004/diagnostic129/console.log,43646,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,43647,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,43648,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,43649,observation,text,libbpf: failed to load object '/opt/put_pid.o'
+r-shared-route-20261004/diagnostic129/console.log,43866,observation,text,"R2 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+r-shared-route-20261004/diagnostic129/console.log,43866,field,off,"136,"
+r-shared-route-20261004/diagnostic129/console.log,43866,field,var_off,(0x0;
+r-shared-route-20261004/diagnostic129/console.log,43867,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,43883,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,43917,observation,text,[20] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,43917,field,size,16
+r-shared-route-20261004/diagnostic129/console.log,43917,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,43931,observation,text,[21] FUNC randomize_page type_id=18 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,43931,field,type_id,18
+r-shared-route-20261004/diagnostic129/console.log,43934,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,43935,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,43936,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,43937,observation,text,libbpf: failed to load object '/opt/randomize_page.o'
+r-shared-route-20261004/diagnostic129/console.log,44131,observation,text,calling kernel function get_random_u64 is not allowed
+r-shared-route-20261004/diagnostic129/console.log,44132,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,44140,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,44309,observation,text,[87] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,44309,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,44309,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,44330,observation,text,kswapd_failures type_id=118 bits_offset=31424
+r-shared-route-20261004/diagnostic129/console.log,44330,field,type_id,118
+r-shared-route-20261004/diagnostic129/console.log,44330,field,bits_offset,31424
+r-shared-route-20261004/diagnostic129/console.log,44610,observation,text,kswapd_failures type_id=202 bits_offset=31424
+r-shared-route-20261004/diagnostic129/console.log,44610,field,type_id,202
+r-shared-route-20261004/diagnostic129/console.log,44610,field,bits_offset,31424
+r-shared-route-20261004/diagnostic129/console.log,44754,observation,text,[88] FUNC __free_slab type_id=85 Invalid arg#4
+r-shared-route-20261004/diagnostic129/console.log,44754,field,type_id,85
+r-shared-route-20261004/diagnostic129/console.log,44757,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,44758,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,44759,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,44760,observation,text,libbpf: failed to load object '/opt/rcu_free_slab.o'
+r-shared-route-20261004/diagnostic129/console.log,44975,observation,text,R7 is ptr_callback_head invalid negative access: off=-16
+r-shared-route-20261004/diagnostic129/console.log,44975,field,off,-16
+r-shared-route-20261004/diagnostic129/console.log,44976,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,44984,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,44985,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,44986,observation,text,libbpf: failed to load object '/opt/rcu_gpnum_ovf.o'
+r-shared-route-20261004/diagnostic129/console.log,45203,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,45216,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,45217,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,45218,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_accelerate.o'
+r-shared-route-20261004/diagnostic129/console.log,45371,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,45379,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,45380,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,45381,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_advance.o'
+r-shared-route-20261004/diagnostic129/console.log,45590,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,45598,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,45599,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,45600,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_extract_done_cbs.o'
+r-shared-route-20261004/diagnostic129/console.log,45832,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,45840,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,45892,observation,text,[35] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,45892,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,45892,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,46064,observation,text,[36] FUNC release_pages type_id=33 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,46064,field,type_id,33
+r-shared-route-20261004/diagnostic129/console.log,46067,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,46068,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,46069,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,46070,observation,text,libbpf: failed to load object '/opt/release_pages.o'
+r-shared-route-20261004/diagnostic129/console.log,46207,observation,text,"R2 pointer arithmetic on scalar_or_null prohibited, null-check it first"
+r-shared-route-20261004/diagnostic129/console.log,46208,observation,text,processed 77 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,46216,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,46217,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,46218,observation,text,libbpf: failed to load object '/opt/reusable_anon_vma.o'
+r-shared-route-20261004/diagnostic129/console.log,46333,observation,text,math between fp pointer and register with unbounded min value is not allowed
+r-shared-route-20261004/diagnostic129/console.log,46334,observation,text,processed 87 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,46353,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,46395,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-shared-route-20261004/diagnostic129/console.log,46395,field,type_id,0
+r-shared-route-20261004/diagnostic129/console.log,46395,field,linkage,1
+r-shared-route-20261004/diagnostic129/console.log,46398,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,46404,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,46405,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,46406,observation,text,libbpf: failed to load object '/opt/set_tracefs_inode_owner.o'
+r-shared-route-20261004/diagnostic129/console.log,46580,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,46593,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,46622,observation,text,[17] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-shared-route-20261004/diagnostic129/console.log,46622,field,type_id,0
+r-shared-route-20261004/diagnostic129/console.log,46622,field,linkage,1
+r-shared-route-20261004/diagnostic129/console.log,46625,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,46626,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,46627,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,46628,observation,text,libbpf: failed to load object '/opt/shmem_init_inode.o'
+r-shared-route-20261004/diagnostic129/console.log,46838,observation,text,R1 invalid mem access 'scalar_or_null'
+r-shared-route-20261004/diagnostic129/console.log,46839,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,46847,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,46973,observation,text,FS_CONTEXT_FAILED val=6
+r-shared-route-20261004/diagnostic129/console.log,46973,field,val,6
+r-shared-route-20261004/diagnostic129/console.log,47072,observation,text,FS_CONTEXT_FAILED val=6
+r-shared-route-20261004/diagnostic129/console.log,47072,field,val,6
+r-shared-route-20261004/diagnostic129/console.log,47076,observation,text,[115] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,47076,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,47076,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,47181,observation,text,[116] FUNC shmem_parse_monolithic type_id=113 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,47181,field,type_id,113
+r-shared-route-20261004/diagnostic129/console.log,47184,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,47185,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,47186,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,47187,observation,text,libbpf: failed to load object '/opt/shmem_parse_monolithic.o'
+r-shared-route-20261004/diagnostic129/console.log,47397,observation,text,calling kernel function vfs_parse_monolithic_sep is not allowed
+r-shared-route-20261004/diagnostic129/console.log,47398,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,47411,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,47440,observation,text,[17] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-shared-route-20261004/diagnostic129/console.log,47440,field,type_id,0
+r-shared-route-20261004/diagnostic129/console.log,47440,field,linkage,1
+r-shared-route-20261004/diagnostic129/console.log,47443,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,47444,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,47445,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,47446,observation,text,libbpf: failed to load object '/opt/sighand_ctor.o'
+r-shared-route-20261004/diagnostic129/console.log,47572,observation,text,R1 invalid mem access 'scalar_or_null'
+r-shared-route-20261004/diagnostic129/console.log,47573,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,47591,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,47949,observation,text,[156] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,47949,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,47949,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,48075,observation,text,[157] FUNC tty_kref_put type_id=154 Invalid arg#2
+r-shared-route-20261004/diagnostic129/console.log,48075,field,type_id,154
+r-shared-route-20261004/diagnostic129/console.log,48078,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,48079,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,48080,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,48081,observation,text,libbpf: failed to load object '/opt/tty_kref_put.o'
+r-shared-route-20261004/diagnostic129/console.log,48312,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,48320,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,48667,observation,text,[175] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,48667,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,48667,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,48845,observation,text,[176] FUNC unshare_fd type_id=173 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,48845,field,type_id,173
+r-shared-route-20261004/diagnostic129/console.log,48848,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,48849,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,48850,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,48851,observation,text,libbpf: failed to load object '/opt/unshare_fd.o'
+r-shared-route-20261004/diagnostic129/console.log,49055,observation,text,calling kernel function dup_fd is not allowed
+r-shared-route-20261004/diagnostic129/console.log,49056,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,49064,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,49065,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,49066,observation,text,libbpf: failed to load object '/opt/update_deadline.o'
+r-shared-route-20261004/diagnostic129/console.log,49259,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,49267,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,49309,observation,text,[28] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,49309,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,49309,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,49363,observation,text,kswapd_failures type_id=82 bits_offset=31424
+r-shared-route-20261004/diagnostic129/console.log,49363,field,type_id,82
+r-shared-route-20261004/diagnostic129/console.log,49363,field,bits_offset,31424
+r-shared-route-20261004/diagnostic129/console.log,49653,observation,text,kswapd_failures type_id=173 bits_offset=31424
+r-shared-route-20261004/diagnostic129/console.log,49653,field,type_id,173
+r-shared-route-20261004/diagnostic129/console.log,49653,field,bits_offset,31424
+r-shared-route-20261004/diagnostic129/console.log,49798,observation,text,[29] FUNC vfree type_id=26 Invalid arg#2
+r-shared-route-20261004/diagnostic129/console.log,49798,field,type_id,26
+r-shared-route-20261004/diagnostic129/console.log,49801,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,49802,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,49803,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,49804,observation,text,libbpf: failed to load object '/opt/vfree.o'
+r-shared-route-20261004/diagnostic129/console.log,49985,observation,text,calling kernel function vfree_atomic is not allowed
+r-shared-route-20261004/diagnostic129/console.log,49986,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,49994,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,50036,observation,text,[28] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-shared-route-20261004/diagnostic129/console.log,50036,field,size,4
+r-shared-route-20261004/diagnostic129/console.log,50036,field,vlen,1
+r-shared-route-20261004/diagnostic129/console.log,50191,observation,text,[29] FUNC vfree_atomic type_id=26 Invalid arg#2
+r-shared-route-20261004/diagnostic129/console.log,50191,field,type_id,26
+r-shared-route-20261004/diagnostic129/console.log,50194,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,50195,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,50196,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,50197,observation,text,libbpf: failed to load object '/opt/vfree_atomic.o'
+r-shared-route-20261004/diagnostic129/console.log,50416,observation,text,calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed
+r-shared-route-20261004/diagnostic129/console.log,50417,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,50425,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,50525,observation,text,[53] FUNC ebpfos_function_result_ptr type_id=52
+r-shared-route-20261004/diagnostic129/console.log,50525,field,type_id,52
+r-shared-route-20261004/diagnostic129/console.log,50527,observation,text,[55] FUNC bpf_ebpfos_function_result_660afb24cfad type_id=54
+r-shared-route-20261004/diagnostic129/console.log,50527,field,type_id,54
+r-shared-route-20261004/diagnostic129/console.log,50593,observation,text,[88] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,50593,field,size,16
+r-shared-route-20261004/diagnostic129/console.log,50593,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,50708,observation,text,[89] FUNC vm_area_dup type_id=86 Invalid arg#2
+r-shared-route-20261004/diagnostic129/console.log,50708,field,type_id,86
+r-shared-route-20261004/diagnostic129/console.log,50711,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,50712,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,50713,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,50714,observation,text,libbpf: failed to load object '/opt/vm_area_dup.o'
+r-shared-route-20261004/diagnostic129/console.log,50855,observation,text,120: .12....... (85) call bpf_ebpfos_function_result_660afb24cfad#30139
+r-shared-route-20261004/diagnostic129/console.log,50903,observation,text,calling kernel function kmem_cache_alloc_noprof is not allowed
+r-shared-route-20261004/diagnostic129/console.log,50904,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,50912,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,51072,observation,text,[79] FUNC ebpfos_function_result_ptr type_id=78
+r-shared-route-20261004/diagnostic129/console.log,51072,field,type_id,78
+r-shared-route-20261004/diagnostic129/console.log,51074,observation,text,[81] FUNC bpf_ebpfos_function_result_f1acffcb0c1b type_id=80
+r-shared-route-20261004/diagnostic129/console.log,51074,field,type_id,80
+r-shared-route-20261004/diagnostic129/console.log,51144,observation,text,[117] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,51144,field,size,16
+r-shared-route-20261004/diagnostic129/console.log,51144,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,51310,observation,text,[119] FUNC vm_normal_page type_id=115 Invalid arg#4
+r-shared-route-20261004/diagnostic129/console.log,51310,field,type_id,115
+r-shared-route-20261004/diagnostic129/console.log,51313,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,51314,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,51315,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,51316,observation,text,libbpf: failed to load object '/opt/vm_normal_page.o'
+r-shared-route-20261004/diagnostic129/console.log,51455,observation,text,processed 50 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,51463,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,51464,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,51465,observation,text,libbpf: failed to load object '/opt/vm_stat_account.o'
+r-shared-route-20261004/diagnostic129/console.log,51650,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,51658,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,51702,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-shared-route-20261004/diagnostic129/console.log,51702,field,type_id,0
+r-shared-route-20261004/diagnostic129/console.log,51702,field,linkage,1
+r-shared-route-20261004/diagnostic129/console.log,51705,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,51706,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,51707,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,51708,observation,text,libbpf: failed to load object '/opt/vma_interval_tree_augment_rotate.o'
+r-shared-route-20261004/diagnostic129/console.log,51923,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,51931,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,52100,observation,text,[89] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-shared-route-20261004/diagnostic129/console.log,52100,field,size,8
+r-shared-route-20261004/diagnostic129/console.log,52100,field,vlen,2
+r-shared-route-20261004/diagnostic129/console.log,52201,observation,text,[92] FUNC vma_wants_writenotify type_id=87 Invalid arg#3
+r-shared-route-20261004/diagnostic129/console.log,52201,field,type_id,87
+r-shared-route-20261004/diagnostic129/console.log,52204,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/diagnostic129/console.log,52205,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,52206,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,52207,observation,text,libbpf: failed to load object '/opt/vma_wants_writenotify.o'
+r-shared-route-20261004/diagnostic129/console.log,52319,observation,text,calling kernel function vma_fs_can_writeback is not allowed
+r-shared-route-20261004/diagnostic129/console.log,52320,observation,text,processed 72 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,52326,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+r-shared-route-20261004/diagnostic129/console.log,52332,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,52333,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-shared-route-20261004/diagnostic129/console.log,52334,observation,text,libbpf: failed to load object '/opt/wq_worker_running.o'
+r-shared-route-20261004/diagnostic129/console.log,52494,observation,text,R6 invalid mem access 'scalar'
+r-shared-route-20261004/diagnostic129/console.log,52495,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,52503,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,52504,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-shared-route-20261004/diagnostic129/console.log,52505,observation,text,libbpf: failed to load object '/opt/xattr_resolve_name.o'
+r-shared-route-20261004/diagnostic129/console.log,52657,observation,text,74: .12....... (85) call bpf_ebpfos_function_result_3f5a80063de8#30136
+r-shared-route-20261004/diagnostic129/console.log,52728,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-shared-route-20261004/diagnostic129/console.log,52765,observation,text,COMPOSED_RESULT selected=129 substituted=25 exercised=23 compiled_calls=1155 fallbacks=0 native_imports=0 trace_calls=88411 native_trace_calls=39465 share=0.013064 first_divergence=-1
+r-shared-route-20261004/diagnostic129/console.log,52765,field,selected,129
+r-shared-route-20261004/diagnostic129/console.log,52765,field,substituted,25
+r-shared-route-20261004/diagnostic129/console.log,52765,field,exercised,23
+r-shared-route-20261004/diagnostic129/console.log,52765,field,compiled_calls,1155
+r-shared-route-20261004/diagnostic129/console.log,52765,field,fallbacks,0
+r-shared-route-20261004/diagnostic129/console.log,52765,field,native_imports,0
+r-shared-route-20261004/diagnostic129/console.log,52765,field,trace_calls,88411
+r-shared-route-20261004/diagnostic129/console.log,52765,field,native_trace_calls,39465
+r-shared-route-20261004/diagnostic129/console.log,52765,field,share,0.013064
+r-shared-route-20261004/diagnostic129/console.log,52765,field,first_divergence,-1
+r-shared-route-20261004/diagnostic129/console.log,52766,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-shared-route-20261004/final25-selected/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #11 SMP PREEMPT Sun Oct  4 09:34:37 UTC 2026"
+r-shared-route-20261004/final25-selected/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-shared-route-20261004/final25-selected/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-shared-route-20261004/final25-selected/console.log,206,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/final25-selected/console.log,281,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-shared-route-20261004/final25-selected/console.log,281,field,type_id,0
+r-shared-route-20261004/final25-selected/console.log,281,field,linkage,1
+r-shared-route-20261004/final25-selected/console.log,284,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/final25-selected/console.log,335,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/final25-selected/console.log,401,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-shared-route-20261004/final25-selected/console.log,401,field,type_id,0
+r-shared-route-20261004/final25-selected/console.log,401,field,linkage,1
+r-shared-route-20261004/final25-selected/console.log,404,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/final25-selected/console.log,450,observation,text,libbpf: BTF loading error: -EINVAL
+r-shared-route-20261004/final25-selected/console.log,492,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-shared-route-20261004/final25-selected/console.log,492,field,type_id,0
+r-shared-route-20261004/final25-selected/console.log,492,field,linkage,1
+r-shared-route-20261004/final25-selected/console.log,495,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-shared-route-20261004/final25-selected/console.log,550,observation,text,COMPOSED_RESULT selected=25 substituted=25 exercised=22 compiled_calls=480 fallbacks=0 native_imports=0 trace_calls=45715 native_trace_calls=40064 share=0.010500 first_divergence=-1
+r-shared-route-20261004/final25-selected/console.log,550,field,selected,25
+r-shared-route-20261004/final25-selected/console.log,550,field,substituted,25
+r-shared-route-20261004/final25-selected/console.log,550,field,exercised,22
+r-shared-route-20261004/final25-selected/console.log,550,field,compiled_calls,480
+r-shared-route-20261004/final25-selected/console.log,550,field,fallbacks,0
+r-shared-route-20261004/final25-selected/console.log,550,field,native_imports,0
+r-shared-route-20261004/final25-selected/console.log,550,field,trace_calls,45715
+r-shared-route-20261004/final25-selected/console.log,550,field,native_trace_calls,40064
+r-shared-route-20261004/final25-selected/console.log,550,field,share,0.010500
+r-shared-route-20261004/final25-selected/console.log,550,field,first_divergence,-1
+r-shared-route-20261004/final25-selected/guest-result.txt,1,observation,text,done_second=11
+r-shared-route-20261004/final25-selected/guest-result.txt,1,field,done_second,11

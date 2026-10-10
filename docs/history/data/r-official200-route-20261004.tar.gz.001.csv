@@ -1,0 +1,32 @@
+member,line_in_preview,record,key,value
+r-official200-route-20261004/final/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #13 SMP PREEMPT Sun Oct  4 10:02:33 UTC 2026"
+r-official200-route-20261004/final/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-official200-route-20261004/final/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-official200-route-20261004/final/console.log,200,observation,text,libbpf: BTF loading error: -EINVAL
+r-official200-route-20261004/final/console.log,277,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-official200-route-20261004/final/console.log,277,field,type_id,0
+r-official200-route-20261004/final/console.log,277,field,linkage,1
+r-official200-route-20261004/final/console.log,280,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-official200-route-20261004/final/console.log,331,observation,text,libbpf: BTF loading error: -EINVAL
+r-official200-route-20261004/final/console.log,397,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-official200-route-20261004/final/console.log,397,field,type_id,0
+r-official200-route-20261004/final/console.log,397,field,linkage,1
+r-official200-route-20261004/final/console.log,400,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-official200-route-20261004/final/console.log,449,observation,text,libbpf: BTF loading error: -EINVAL
+r-official200-route-20261004/final/console.log,491,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-official200-route-20261004/final/console.log,491,field,type_id,0
+r-official200-route-20261004/final/console.log,491,field,linkage,1
+r-official200-route-20261004/final/console.log,494,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-official200-route-20261004/final/console.log,549,observation,text,COMPOSED_RESULT selected=25 substituted=25 exercised=22 compiled_calls=493 fallbacks=0 native_imports=0 trace_calls=45338 native_trace_calls=38609 share=0.010874 first_divergence=-1
+r-official200-route-20261004/final/console.log,549,field,selected,25
+r-official200-route-20261004/final/console.log,549,field,substituted,25
+r-official200-route-20261004/final/console.log,549,field,exercised,22
+r-official200-route-20261004/final/console.log,549,field,compiled_calls,493
+r-official200-route-20261004/final/console.log,549,field,fallbacks,0
+r-official200-route-20261004/final/console.log,549,field,native_imports,0
+r-official200-route-20261004/final/console.log,549,field,trace_calls,45338
+r-official200-route-20261004/final/console.log,549,field,native_trace_calls,38609
+r-official200-route-20261004/final/console.log,549,field,share,0.010874
+r-official200-route-20261004/final/console.log,549,field,first_divergence,-1
+r-official200-route-20261004/final/guest-result.txt,1,observation,text,done_second=7
+r-official200-route-20261004/final/guest-result.txt,1,field,done_second,7

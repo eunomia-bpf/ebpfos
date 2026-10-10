@@ -1,0 +1,12 @@
+member,line_in_preview,record,key,value
+v-rebuild-canonical-input-20261004/rebuild-minimal.log,48,observation,text,CC      kernel/panic.o
+v-rebuild-canonical-input-20261004/rebuild-minimal.log,930,observation,text,CC      arch/x86/boot/compressed/error.o
+v-rebuild-canonical-input-20261004/rebuild-minimal.log,952,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+v-rebuild-canonical-input-20261004/rebuild-expert.log,29,observation,text,CC      kernel/panic.o
+v-rebuild-canonical-input-20261004/rebuild-expert.log,684,observation,text,CC      block/blk-timeout.o
+v-rebuild-canonical-input-20261004/rebuild-expert.log,781,observation,text,CC      io_uring/timeout.o
+v-rebuild-canonical-input-20261004/rebuild-expert.log,1403,observation,text,CC      arch/x86/boot/compressed/error.o
+v-rebuild-canonical-input-20261004/rebuild-expert.log,1432,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+v-rebuild-canonical-input-20261004/build-driver.log,10,observation,text,"subprocess.CalledProcessError: Command '['nice', '-n', '10', 'make', '-C', '/tmp/p-atomicxor8-20261003/kernel-src', 'O=/tmp/p-atomicxor8-20261003/build', 'LLVM=1', '-j8', 'bzImage']' returned non-zero exit status 2."
+v-rebuild-canonical-input-20261004/build-driver.log,10,field,O,"/tmp/p-atomicxor8-20261003/build',"
+v-rebuild-canonical-input-20261004/build-driver.log,10,field,LLVM,"1',"

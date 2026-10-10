@@ -1,0 +1,34 @@
+member,line_in_preview,record,key,value
+r-zone-watermark-20261004/twentysix/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Sun Oct  4 06:05:47 UTC 2026"
+r-zone-watermark-20261004/twentysix/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-zone-watermark-20261004/twentysix/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-zone-watermark-20261004/twentysix/console.log,208,observation,text,libbpf: BTF loading error: -22
+r-zone-watermark-20261004/twentysix/console.log,283,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-zone-watermark-20261004/twentysix/console.log,283,field,type_id,0
+r-zone-watermark-20261004/twentysix/console.log,283,field,linkage,1
+r-zone-watermark-20261004/twentysix/console.log,286,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-zone-watermark-20261004/twentysix/console.log,294,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: Invalid argument
+r-zone-watermark-20261004/twentysix/console.log,295,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -22
+r-zone-watermark-20261004/twentysix/console.log,296,observation,text,libbpf: failed to load object '/opt/__zone_watermark_ok.o'
+r-zone-watermark-20261004/twentysix/console.log,739,observation,text,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+r-zone-watermark-20261004/twentysix/console.log,740,observation,text,processed 28 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-zone-watermark-20261004/twentysix/console.log,791,observation,text,libbpf: BTF loading error: -22
+r-zone-watermark-20261004/twentysix/console.log,857,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-zone-watermark-20261004/twentysix/console.log,857,field,type_id,0
+r-zone-watermark-20261004/twentysix/console.log,857,field,linkage,1
+r-zone-watermark-20261004/twentysix/console.log,860,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-zone-watermark-20261004/twentysix/console.log,901,observation,text,libbpf: BTF loading error: -22
+r-zone-watermark-20261004/twentysix/console.log,943,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-zone-watermark-20261004/twentysix/console.log,943,field,type_id,0
+r-zone-watermark-20261004/twentysix/console.log,943,field,linkage,1
+r-zone-watermark-20261004/twentysix/console.log,946,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-zone-watermark-20261004/twentysix/console.log,1011,observation,text,COMPOSED_RESULT selected=26 substituted=25 exercised=23 compiled_calls=1032 trace_calls=97604 native_trace_calls=84992 share=0.010573 first_divergence=-1
+r-zone-watermark-20261004/twentysix/console.log,1011,field,selected,26
+r-zone-watermark-20261004/twentysix/console.log,1011,field,substituted,25
+r-zone-watermark-20261004/twentysix/console.log,1011,field,exercised,23
+r-zone-watermark-20261004/twentysix/console.log,1011,field,compiled_calls,1032
+r-zone-watermark-20261004/twentysix/console.log,1011,field,trace_calls,97604
+r-zone-watermark-20261004/twentysix/console.log,1011,field,native_trace_calls,84992
+r-zone-watermark-20261004/twentysix/console.log,1011,field,share,0.010573
+r-zone-watermark-20261004/twentysix/console.log,1011,field,first_divergence,-1
+r-zone-watermark-20261004/twentysix/console.log,1012,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
