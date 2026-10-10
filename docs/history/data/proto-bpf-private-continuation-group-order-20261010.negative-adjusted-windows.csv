@@ -1,0 +1,2 @@
+phase,group_order,load,load_position,cohort,distribution,pattern,trial,order,order_position,position,kind,entry,repetitions,cycles,ticks,enabled,running,base_cycles,base_ticks,base_enabled,base_running,matched,adjusted_cycles,adjusted_ticks
+1,1,7,4,0,0,0,20,0,1,6,bpf,first16,64,530344,340934,171394,171394,88367,375540,265146,265146,1,6905.890625,-540.71875
