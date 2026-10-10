@@ -1,0 +1,5 @@
+entry,dispatch,style,host_build_rc,expect_calls,probability_values
+plain_inline_entry,plain,inline,0,0,
+hint_inline_entry,hint,inline,0,1,8.906250e-01
+plain_shared_entry,plain,shared,0,0,
+hint_shared_entry,hint,shared,0,1,8.906250e-01

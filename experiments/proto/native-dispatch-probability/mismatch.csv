@@ -1,0 +1,13 @@
+cohort,style,order,comparison,median,q25,q75,minimum,maximum,positive_pairs
+zero,inline,replayed,wrong_minus_matching_hint_cost,0.75,0.03125,1.64453125,-891.609375,1496.66796875,76
+zero,inline,fresh,wrong_minus_matching_hint_cost,0.984375,-1.38671875,3.62890625,-1470.1015625,1179.0703125,60
+zero,shared,replayed,wrong_minus_matching_hint_cost,1.21484375,0.30859375,3.703125,-483.25390625,1398.765625,81
+zero,shared,fresh,wrong_minus_matching_hint_cost,1.11328125,-0.42578125,3.33984375,-1364.52734375,201.26171875,72
+small,inline,replayed,wrong_minus_matching_hint_cost,-0.52734375,-2.0703125,0.921875,-449.08984375,280.671875,37
+small,inline,fresh,wrong_minus_matching_hint_cost,-0.0546875,-2.92578125,3.03125,-2959.89453125,1220.609375,50
+small,shared,replayed,wrong_minus_matching_hint_cost,-0.19140625,-0.97265625,1.10546875,-1241.30859375,1675.1015625,44
+small,shared,fresh,wrong_minus_matching_hint_cost,-0.16796875,-1.5625,2.2890625,-283.1953125,1706.5078125,49
+groups,inline,replayed,wrong_minus_matching_hint_cost,-0.609375,-11.52734375,11.0546875,-1515.7109375,1616.640625,46
+groups,inline,fresh,wrong_minus_matching_hint_cost,0.48828125,-9.5078125,6.828125,-1388.80078125,1084.74609375,54
+groups,shared,replayed,wrong_minus_matching_hint_cost,-0.609375,-5.08984375,7.43359375,-1114.8515625,1130.94921875,43
+groups,shared,fresh,wrong_minus_matching_hint_cost,0.125,-5.28125,11.83203125,-1077.1875,1656.765625,51

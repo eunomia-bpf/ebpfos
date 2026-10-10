@@ -1,0 +1,5 @@
+entry,dispatch,style,switches,profile_weights
+plain_inline_entry,plain,inline,1,
+hint_inline_entry,hint,inline,1,
+plain_shared_entry,plain,shared,1,
+hint_shared_entry,hint,shared,1,
