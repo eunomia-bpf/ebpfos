@@ -454,6 +454,8 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 
 ## Measurement
 
+- [Repeated compiler diagnostics made a key-data extract larger than the raw](lessons/repeated-diagnostic-extract-growth.md) — Per-member exact-text counts retained repeated failure evidence without hundreds of megabytes of duplicate CSV rows.
+- [An empty extract missed a completed host-test summary](lessons/host-test-summary-extraction.md) — Rereading retained raw recovered unittest and bounded-model summaries while preserving their host-only scope.
 - [The public translated dump represents map loads with map IDs](lessons/px2-map-load-dump.md) — Full byte inequality at real map relocations remained explicit while nonrelocated bytes matched.
 - [Historical workload reproduction and oracle limits](lessons/historical-workload-oracles.md) — External workload setup, adapters, subsets and expected-state observations summarized with their original evidence.
 - [Historical evaluation harnesses and measurement limits](lessons/historical-evaluation-harnesses.md) — Old timing, accounting and reporting problems summarized without reviving their evaluation harnesses.

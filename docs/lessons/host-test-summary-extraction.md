@@ -1,0 +1,27 @@
+# An empty extract missed a completed host-test summary
+
+A result reader can report no recovered observations even when the retained log contains a test count, elapsed time and completion summary. That extraction outcome describes the reader's coverage, not whether the tests ran; recovering the fields must still preserve their host-only scope.
+
+## What happened
+
+On 2026-10-10 [3a338c64](https://github.com/eunomia-bpf/ebpfos/commit/3a338c64) reread `results/u-kfifo-final-host-tests-20261007.tar.gz`. Its prior CSV said no outcomes were recovered. The corrected [analysis](../history/data/u-kfifo-final-host-tests-20261007.tar.gz.md) and [eight-row extract](../history/data/u-kfifo-final-host-tests-20261007.tar.gz.key.csv) recover `Ran 311 tests in 44.558s` at original line 7 and `OK` at line 9, three bounded-model summaries and a libbpf header warning. Those are recorded October 7 host diagnostics; no guest or stock admission is established. The archive was still retained and no new execution occurred.
+
+## Root cause
+
+The selected-text extract omitted recognizable unittest/model completion lines. The correction's exact raw member and line numbers establish the omission. Its [commit](https://github.com/eunomia-bpf/ebpfos/commit/3a338c64) changes data records, not the generic reader, so a universal parser repair is not claimed. Inference: relying solely on the absence of selected observations can confuse unrecognized output with an empty run.
+
+## Options and trade-offs
+
+Keeping an explicit unresolved extract is honest but leaves available evidence unread. Inferring success from a filename or archive presence fabricates evidence. Rereading retained raw recovers the original fields with small analysis effort and eight compact records; it does not reconstruct missing commands or tool identities. Adding a generic recognized-summary rule could prevent recurrence, but needs failure/partial-run controls and is not established by this commit. All choices leave Linux fidelity, stock acceptance and runtime cost unchanged. Distinguishing host models from execution/proof fits [Design Measurement](../design.md) and [AGENTS.md](../../AGENTS.md).
+
+## Decision and rule location
+
+The cited retained-data analysis owns this repair; [AGENTS.md Execution evidence](../../AGENTS.md) owns honest scope and raw retention. The 1,061 event, 17 interleaving and 5,138 reference states are bounded model summaries, not proofs or KVM observations. Unknown invocation/image identity remains unknown.
+
+## Notice it early
+
+Spot-check a retained log's final summary when extraction says no outcomes. Recover counts, elapsed time, success/failure and diagnostic warnings with original coordinates. Check whether an omitted summary is host unittest output, a bounded model or actual guest evidence before assigning any execution credit.
+
+## Related lessons
+
+[Outcome-column selection](result-outcome-column-selection.md), [header recognition](headerless-result-tables.md), [finite switching models](switching-proof-scope.md), [publication before deletion](raw-retention-before-data-publication.md).
