@@ -201,7 +201,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A valid FIFO occupancy check did not establish the copy index bound](lessons/kfifo-variable-copy-bounds.md) — Specialized local copies passed while persistent variable-length copies still rejected.
 - [Re-entering a loop could reload a value the source captured once](lessons/checkpoint-scalar-snapshots.md) — Mutable pre-loop loads and calls needed retained scalar snapshots.
 - [An iterator exhaustion edge left loop exit PHIs incomplete](lessons/checkpoint-exit-phi.md) — Added cleanup predecessors needed the source's last-iteration values.
-- [Bounded lowering truncated valid Linux I/O](lessons/loop-caps-short-io.md) — Source quantum limits needed faithful continuation rather than shorter results.
+- [Bounded lowering truncated valid Linux I/O](lessons/loop-caps-short-io.md) — August reference-release caps and later I/O caps bounded compiler work while skipping source completion; faithful continuation remains required.
 - [Correct source types disappeared during LLVM transformations](lessons/debug-type-recovery.md) — Metadata repair needed to preserve compile units, scopes and actual optimized ABIs.
 - [Excluding every parameter lost an inlined callee's enclosing-object view](lessons/inlined-parameter-source-views.md) — An inlined callee parameter is a local source view only with its actual scope evidence.
 - [Recursive native types were imported before their nodes were complete](lessons/recursive-debug-graph-construction.md) — Empty record merging and callback cycles lost distinct native graphs.
@@ -794,7 +794,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A -524 test-run return was not execution](lessons/test-run-not-execution.md) — Stock admission and unsupported syscall test-run needed separate results, including the register-alternative control.
 - [Admitted objects were offered to a guest without composition devices](lessons/composition-prerequisites.md) — An admission image may lack the runtime needed to invoke its objects.
 - [Synthetic probes were counted as source admission](lessons/source-less-admissions.md) — Specialized entries, generated state methods and partial placement timings did not establish original Linux bodies or full installation cost.
-- [The verifier checked a different program from the one executed](lessons/verified-executed-program-divergence.md) — Substituted values/calls and restored terminal backedges changed the checked subject; an auxiliary range shortcut was withdrawn despite reproducible source.
+- [The verifier checked a different program from the one executed](lessons/verified-executed-program-divergence.md) — August retry conditions/state and later projections/restored edges changed the checked subject; source and restoration records did not prove equivalence.
 - [Different cohorts and recipes were compared as one compiler delta](lessons/measurement-identity-drift.md) — Changing inputs, source selection or execution windows invalidated causal gains.
 - [An unchanged pass still changed the compilation input](lessons/noop-bitcode-roundtrip.md) — Preserve the original bitcode input when a pass makes no change, and isolate serialization effects.
 - [Repeated call sites were counted as one imported target](lessons/call-sites-versus-distinct-targets.md) — Import-set deduplication lost emitted site multiplicity.
