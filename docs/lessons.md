@@ -941,6 +941,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [Renaming a generated package left its manifest pointing at staging files](lessons/published-manifest-retained-staging-paths.md) — Historical CLI consumer caught stale staged request paths; final-package path resolution remains a build obligation, not an admission result.
+- [A package mismatch inherited an unrelated system-call error](lessons/artifact-mismatch-inherited-stale-errno.md) — Historical loader separates failed fstat from wrong type/size; error attribution remains relevant to compiled-runtime diagnostics.
 - [Removing a disassembly label also removed branch operands](lessons/px2-disassembly-label-removal-ate-branch-operands.md) — Restricting symbol annotation removal restored complete guard text while encoded instructions and KVM results remained intact.
 
 - [A probe used a linker-map filename that did not exist](lessons/probe-used-nonexistent-linker-map.md) — The failed producer and empty result remain separate from the corrected source query.
