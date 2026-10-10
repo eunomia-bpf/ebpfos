@@ -8,6 +8,8 @@ On 2026-10-10 [84fbdb97](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97) 
 
 The same compiler fact appeared on 2026-09-18: [473f12ef](https://github.com/eunomia-bpf/ebpfos/commit/473f12ef) compared an i64 access with alignment one (22 BPF instructions) against alignment eight (one). [a59d3700](https://github.com/eunomia-bpf/ebpfos/commit/a59d3700) records wide memory primitives reducing memset from 101 to 37, memcpy from 90 to 57 and memmove from 89 to 56 instructions. These are emitted-code observations from the old route, not a Linux throughput measurement or proof of dynamic extents. Retaining genuine alignment can improve emission; inventing alignment remains unsound.
 
+The September 8 [pointer-load repair](https://github.com/eunomia-bpf/ebpfos/blob/04cb96a0/results/pointer-load-alignment-20260908/repair-evidence.md) predates those comparisons. The old lowering forced align 1 even for aligned volatile source reads; the same align-8 input emitted eight byte reads before repair and one 64-bit read after it. The regenerated image grouped 1,664 source loads, including 71 volatile loads, by actual alignment/volatility. Forty-nine host tests passed. The real four-vCPU compiler run still failed its scalar boot-pointer dereference after 18 processed instructions, raw results/upstream-jit-busybox-compiler-20260908-aligned-pointer-loads-v58/. This fixes access shape, not pointee lifetime, authority or workload admission.
+
 ## Root cause
 
 The diagnostic discarded a source alignment fact while materializing the helper-selected address. The backend therefore lacked the fact needed for its full-width access.

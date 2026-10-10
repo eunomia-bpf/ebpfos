@@ -274,6 +274,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-08:** [A newer LLVM reader rejected legacy textual constant expressions](../lessons/llvm-text-ir-version-upgrade.md) — Upstream bitcode upgrade repaired parsing; full pointer admission remained open.
 - **09-08:** [Two LLVM versions encoded the indirect-call operand differently](../lessons/callx-operand-version-encoding.md) — Both emitted encodings parsed; stock indirect-call admission remained a separate obligation.
 - **09-08:** [The generic BPF target could not emit atomic fetched results](../lessons/atomic-return-required-bpf-isa-target.md) — BPF v3 emitted and executed the bounded source atomic fixture; whole workload remained incomplete.
+- **09-08:** [Weak alignment split a full-width per-CPU read](../lessons/source-load-width-and-alignment.md) — Known-alignment emission improved; no SMP or throughput equivalence claimed.
+- **09-08:** [Stale BTF IDs could bind the wrong KOperation](../lessons/descriptor-id-drift.md) — Fixed in the recorded scope.
 - **09-09:** [Freelist storage overwrote a constructed slab payload](../lessons/slab-constructor-freelist-storage.md) — Historical payload repair recorded; complete compiled allocator bootstrap remains **open**.
 - **09-09:** [Flat allocator pools placed objects across slab page boundaries](../lessons/slab-slot-geometry-versus-flat-pool.md) — Frozen geometry repaired; complete compiled allocator/bootstrap remains open.
 - **09-16:** [A sentinel-loop countdown overwrote the lookup result](../lessons/sentinel-loop-result-clobber.md) — Fixed in the recorded scope.
@@ -281,11 +283,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-18:** [A numeric counter or free call did not prove lifetime](../lessons/allocation-reference-protocols.md) — Census clarified; actual producer/alias/release protocols remain **open**.
 - **09-18:** [A scalar lookup in tuple keys produced a false negative](../lessons/diagnostic-set-key-shape.md) — Fixed in the recorded scope.
 - **09-18:** [Changing the loop API did not establish the length bound](../lessons/loop-api-without-length-bound.md) — Iterator proposal withheld; faithful dynamic-copy admission remains **open**.
-- **09-18:** [Weak alignment split a full-width per-CPU read](../lessons/source-load-width-and-alignment.md) — Known-alignment emission improved; no SMP or throughput equivalence claimed.
 - **09-18:** [The verifier checked a different program from the one executed](../lessons/verified-executed-program-divergence.md) — Alternate execution route retired; verifier and executor must share the actual program.
 - **09-19:** [Arena acceptance did not prove object memory safety](../lessons/arena-confinement.md) — Arena route retired; real object bounds, type and lifetime remain **open**.
 - **09-19:** [An arena probe cast a map immediate instead of its mapped address](../lessons/arena-probe-address-origin.md) — Fixed in the recorded scope.
-- **09-19:** [Stale BTF IDs could bind the wrong KOperation](../lessons/descriptor-id-drift.md) — Fixed in the recorded scope.
 - **09-19:** [Instruction numbers belonged to different transformed artifacts](../lessons/instruction-coordinate-domains.md) — Fixed in the recorded scope.
 - **09-19:** [Placed JIT instructions also needed matching fault fixups](../lessons/jit-fault-fixup-placement.md) — Fixed in the recorded scope.
 - **09-19:** [JIT return thunks belong to the emitted dependency closure](../lessons/jit-return-thunk-closure.md) — Fixed in the recorded scope.
