@@ -145,6 +145,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A page cutoff hid required low-frequency failure causes](lessons/cause-table-mandatory-blockers.md) — A correct full ranking could still publish a misleading truncated cause table.
 - [Emitting frequently called bodies did not make their JIT cost measurable](lessons/hot-functions-without-executable-closures.md) — Seven hot-function objects stopped at unresolved real callees before verification or timing.
 - [Function-entry frequency did not identify time spent in the kernel](lessons/trace-frequency-versus-cpu-time.md) — A complete entry trace ranks calls for one workload, not their cycle cost.
+- [A regular-file mknod reached FUSE create rather than mknod](lessons/regular-file-create-callback.md) — The engagement check expected the userspace syscall name to identify the filesystem callback.
 
 
 ## Infrastructure
@@ -176,6 +177,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Compiler progress reached a missing state-map setup](lessons/loader-skipped-state-map.md) — A newly emitted jiffies user failed in guest loading because its component .bss map was absent.
 - [Clang and llc used different stack-metadata option spellings](lessons/stack-metadata-tool-options.md) — An initial diagnostic failed before measuring frames because it passed the wrong tool option.
 - [Callback-field initialization did not initialize wait-entry links](lessons/px1-wait-entry-initialization.md) — The prototype’s wait helper left NULL list links that later detachment dereferenced.
+- [Relative artifact paths changed meaning inside workload children](lessons/workload-artifact-path-bases.md) — Bazel, nginx and Spindle setup used artifact paths under a different directory or prefix.
+- [Nginx’s default worker owner did not fit the mapped guest filesystem](lessons/nginx-mapped-guest-ownership.md) — Physical validation failed on chown before pathname selection was exercised.
 
 
 ## Process
