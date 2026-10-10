@@ -40,6 +40,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-01:** [An upstream benchmark called retired CLI commands](../lessons/stale-workload-cli-contract.md) — Current-CLI adapter repaired workload semantics; unmodified benchmark not credited.
 - **07-01:** [A changed server error string broke missing-index recovery](../lessons/text-error-classification-drift.md) — Declared compatibility adaptation repaired initialization; original failure retained.
 - **07-01:** [A Search-capable server did not make grep use its index](../lessons/feature-present-but-unexercised-backend.md) — Indexed CLI performance withheld; semantic and helper-test evidence separated.
+- **07-01:** [Restoring a checkpoint also restored its raw-log descriptor](../lessons/checkpoint-restored-log-descriptor.md) — External log capture repaired one false failure; remaining negatives retained.
+- **07-01:** [A retained artifact path exceeded the UNIX socket name budget](../lessons/unix-socket-path-budget.md) — Short path repaired allow tests; deny failures remained.
+- **07-01:** [CTest knew test names before their executables existed](../lessons/ctest-registration-versus-built-tests.md) — Correct build and directory produced ten executed tests.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
 - **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.

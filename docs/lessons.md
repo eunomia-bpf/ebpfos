@@ -240,6 +240,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Restoring a checkpoint also restored its raw-log descriptor](lessons/checkpoint-restored-log-descriptor.md) — A checkpoint test can restore a file descriptor that points at the evidence log itself, making the logging arrangement affect the observed test result.
 - [A Search-capable server did not make grep use its index](lessons/feature-present-but-unexercised-backend.md) — A workload can produce correct output on a server that offers a feature while calling a different implementation path.
 - [Module-wide packet counts did not describe one function's stack](lessons/module-packet-count-versus-frame.md) — Fifteen sites across nine functions did not predict reusable storage or compilation of the selected root.
 - [The released image and test patch assumed different source states](lessons/patched-image-versus-test-patch-input.md) — A test script that applies a patch requires a compatible initial tree.
@@ -329,6 +330,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [CTest knew test names before their executables existed](lessons/ctest-registration-versus-built-tests.md) — CTest registration can describe tests that were never built or were invoked from the wrong build directory.
+- [A retained artifact path exceeded the UNIX socket name budget](lessons/unix-socket-path-budget.md) — A build or result path valid as a filesystem pathname can exceed the smaller pathname budget for an AF_UNIX socket.
 - [The watcher missed sources already included in the compiler build](lessons/compiler-watcher-input-omission.md) — Ownership code outside the watched directory never reached the correctly keyed build cache after changing.
 - [A changed server error string broke missing-index recovery](lessons/text-error-classification-drift.md) — A client that recognizes recoverable states by exact error text can treat a newer server’s equivalent message as an unexpected fatal failure.
 - [An upstream benchmark called retired CLI commands](lessons/stale-workload-cli-contract.md) — A benchmark stored in a source repository can lag behind that same repository’s current command-line interface.
