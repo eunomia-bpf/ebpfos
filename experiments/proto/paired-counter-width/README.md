@@ -50,15 +50,7 @@ verification. [results/proto-paired-counter-width-20261010/](../../../results/pr
 ~4.4 MiB compressed sources, commands, IR, objects/disassembly, KVM
 serial/archive, full verifier logs, translated BPF, comparisons and audit.
 The expanded CSV extractor is also saved as `extract.py-final.gz`.
-Originals retained until analysis/CSV push; compressed evidence retained
-afterward. Canonical image/library read in place; no whole-image run.
+Compressed evidence retained; canonical image/library read in place. No whole-image run.
 
-Reproduce from the repository root with a fresh output path:
-
-```sh
-python3 experiments/proto/paired-counter-width/run.py --out results/proto-paired-counter-width-NEW
-python3 experiments/proto/paired-counter-width/extract.py --out results/proto-paired-counter-width-NEW --csv experiments/proto/paired-counter-width/results.csv
-```
-
-**Next:** Does an 8-bit countdown introduce extra truncation instructions
-or proof work compared with a 32-bit counter for the same 0–31 range?
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-paired-counter-width-rounds.md).
+[Cleanup audit](../../../results/docs-cleanup-paired-counter-width-20261010.tar.gz); [CSV](cleanup-paired-counter-width.csv).

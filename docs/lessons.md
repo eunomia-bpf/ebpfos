@@ -323,6 +323,8 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [A futex registration carries its own wake mask](lessons/px1-futex-wake-bitset-state.md) — Recreating waits with a default mask changed selective wakes even while words and absolute deadlines were retained.
 
 
+- [Narrowing a paired-loop counter saved six JIT bytes with unchanged proof work](lessons/px2-paired-counter-width.md).
+
 ## Measurement
 
 - [A terminal register-initialization failure became an empty diagnostic](lessons/unreadable-register-diagnostic.md) — WK recovered an omitted stock unreadable-register message without changing the rejection or source ABI.

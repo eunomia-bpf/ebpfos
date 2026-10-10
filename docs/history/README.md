@@ -74,6 +74,7 @@ Prototype diagnostics follow lane records.
 | Untrusted btf faults | [Record](2026-10-10-proto-untrusted-btf-faults-rounds.md) |
 | Narrow signed faults | [Record](2026-10-10-proto-narrow-signed-faults-rounds.md) |
 | Fault conditional store | [Record](2026-10-10-proto-fault-conditional-store-rounds.md) |
+| Paired counter width | [Record](2026-10-10-proto-paired-counter-width-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
