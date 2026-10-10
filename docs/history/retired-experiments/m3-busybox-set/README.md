@@ -6,8 +6,8 @@ arena ABI pass and its launcher were removed; these files do not supply a
 current lowering or closure-admission result.
 
 The previous native-import, arena and isolated-admission reports are in
-[history](../../docs/history/toolchain-before-end-state/m3-busybox-set/STATUS.md).
+[history](../../toolchain-before-end-state/m3-busybox-set/STATUS.md).
 Current instruction lifting uses the C++ LLVM MC passes in
 `tools/componentizer/plan/`. Complete source closures and the current
 configured-image headline are measured by
-[M2](../m2-busybox-set/STATUS.md). Native Linux runs separately as the oracle.
+[M2](../../../../experiments/m2-busybox-set/STATUS.md). Native Linux runs separately as the oracle.
