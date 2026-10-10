@@ -1,0 +1,48 @@
+member,line_in_preview,record,key,value
+u-nullable-store-20261010/verdicts.json,0,json,cases[47].case,list-write.o
+u-nullable-store-20261010/verdicts.json,0,json,cases[47].verdict,rejected
+u-nullable-store-20261010/verdicts.json,0,json,cases[47].admitted,0
+u-nullable-store-20261010/verdicts.json,0,json,cases[47].btf_fd,4
+u-nullable-store-20261010/verdicts.json,0,json,cases[47].globals_validated,__bpf_lru_node_move_to_free#1
+u-nullable-store-20261010/verdicts.json,0,json,cases[47].processed,29
+u-nullable-store-20261010/verdicts.json,0,json,cases[47].verifier_message,R1 invalid mem access 'ptr_or_null_'
+u-nullable-store-20261010/verdicts.json,0,json,cases[47].executed,0
+u-nullable-store-20261010/verdicts.json,0,json,cases[47].raw_log,list-write.o.verifier
+u-nullable-store-20261010/verdicts.json,0,json,cases[48].kind,MATRIX
+u-nullable-store-20261010/verdicts.json,0,json,cases[48].case,insertion
+u-nullable-store-20261010/verdicts.json,0,json,cases[48].verdict,rejected
+u-nullable-store-20261010/verdicts.json,0,json,cases[48].admitted,0
+u-nullable-store-20261010/verdicts.json,0,json,cases[48].btf_fd,3
+u-nullable-store-20261010/verdicts.json,0,json,cases[48].globals_validated,writer#1
+u-nullable-store-20261010/verdicts.json,0,json,cases[48].processed,6
+u-nullable-store-20261010/verdicts.json,0,json,cases[48].verifier_message,R3 invalid mem access 'ptr_or_null_'
+u-nullable-store-20261010/verdicts.json,0,json,cases[48].executed,0
+u-nullable-store-20261010/verdicts.json,0,json,cases[48].raw_log,matrix-insertion.verifier
+u-nullable-store-20261010/verdicts.json,0,json,cases[49].kind,MATRIX
+u-nullable-store-20261010/verdicts.json,0,json,cases[49].case,insertion-checked
+u-nullable-store-20261010/verdicts.json,0,json,cases[49].verdict,admitted
+u-nullable-store-20261010/verdicts.json,0,json,cases[49].admitted,1
+u-nullable-store-20261010/verdicts.json,0,json,cases[49].btf_fd,3
+u-nullable-store-20261010/verdicts.json,0,json,cases[49].globals_validated,writer#1
+u-nullable-store-20261010/verdicts.json,0,json,cases[49].processed,13
+u-nullable-store-20261010/verdicts.json,0,json,cases[49].verifier_message,processed 13 insns (limit 1000000)
+u-nullable-store-20261010/verdicts.json,0,json,cases[49].executed,64
+u-nullable-store-20261010/verdicts.json,0,json,cases[49].raw_log,matrix-insertion-checked.verifier
+u-nullable-store-20261010/verdicts.json,0,json,unsafe_admissions.length,0
+u-nullable-store-20261010/verdicts.json,0,json,read_differential_match,true
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,regular_files,252
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,member_bytes,121840840
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,extensions..json,9
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,extensions..log,125
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,4
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,extensions..csv,2
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,extensions..tsv,46
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,extensions..bc,11
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,extensions..c,13
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,extensions..o,22
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,extensions..gz,2
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,extensions..config,1
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,extensions..fields,12
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],3
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,extensions..py,2
+u-nullable-store-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,22
