@@ -1,0 +1,4 @@
+source,source_line,diagnostic,scope
+build.log.gz,1,probe.c:79:106: error: ‘no_llseek’ undeclared here (not in a function); did you mean ‘noop_llseek’?,host native module compilation; no KVM run
+build.log.gz,2,"   79 | static const struct file_operations operations = { .owner = THIS_MODULE, .read = read_tickets, .llseek = no_llseek };",host native module compilation; no KVM run
+build.log.gz,4,      |                                                                                                          noop_llseek,host native module compilation; no KVM run

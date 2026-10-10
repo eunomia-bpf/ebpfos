@@ -1,33 +1,9 @@
-# px3-xadd-memory-ticket-races-20261010-01
+# Failed XADD ticket probe build: removed no_llseek API
 
-Recorded 2026-10-10 from `results/px3-xadd-memory-ticket-races-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-xadd-memory-ticket-races-20261010-01/`. The native probe stops at host module compilation because a file-operations initializer refers to unavailable `no_llseek`. The [build diagnostics](px3-xadd-memory-ticket-races-20261010-01.build-attempt.csv) preserve the actual undeclared-symbol failure and its surrounding initializer. Original module/client/build orchestration source remains compressed.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 xadd memory ticket races 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
+Current assessment: host fixture API failure only, with no KVM execution, ticket uniqueness, atomicity or timing observation. The existing [removed-llseek lesson](../../lessons/removed-no-llseek-fixture.md) covers this same selected-kernel API trap. A future repaired attempt must be recorded separately; this run supplies no BPF admission, product change or WK gain.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `px3-xadd-memory-ticket-races-20261010-01/build.log.gz`: probe.c:79:106: error: ‘no_llseek’ undeclared here (not in a function); did you mean ‘noop_llseek’?
-- `px3-xadd-memory-ticket-races-20261010-01/build.log.gz`: make[3]: *** [/workspaces/repository/results/px3-xadd-memory-ticket-races-20261010-01/build-ibfj52u3/source/scripts/Makefile.build:289: probe.o] Error 1
-- `px3-xadd-memory-ticket-races-20261010-01/build.log.gz`: make[2]: *** [/workspaces/repository/results/px3-xadd-memory-ticket-races-20261010-01/build-ibfj52u3/source/Makefile:2165: .] Error 2
-- `px3-xadd-memory-ticket-races-20261010-01/build.log.gz`: make[1]: *** [/workspaces/repository/results/px3-xadd-memory-ticket-races-20261010-01/build-ibfj52u3/source/Makefile:248: __sub-make] Error 2
-- `px3-xadd-memory-ticket-races-20261010-01/build.log.gz`: make: *** [Makefile:248: __sub-make] Error 2
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 3 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px3-xadd-memory-ticket-races-20261010-01.001.csv](px3-xadd-memory-ticket-races-20261010-01.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
