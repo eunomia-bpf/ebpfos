@@ -18,21 +18,31 @@ The [October 5 C++ port report](https://github.com/eunomia-bpf/ebpfos/blob/85e24
 
 The [U ownership boundary](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/FIELD-OWNERSHIP-BOUNDARY.md) records an actual authority mistake: its generator copied single_source_candidate fields into numeric loader declarations. Keeping all 48 candidates review-only and requiring an explicitly owned, source/version/BTF-matching row changed programs with declarations from 22 to zero. Raw `results/u-field-owned-20261005/`; this did not change the earlier guest result because that recipe supplied no ownership table. Installing a union of candidate fields would grant unrelated components writes; requiring actual ownership evidence limits coverage but fits today’s source-exact authority. Test candidate and owned rows separately, and remember that manually changing a fixture label is not proof of ownership.
 
+On October 5 at 00:09 UTC, [a2709c0a](https://github.com/eunomia-bpf/ebpfos/commit/a2709c0a) extended the BTF offset join to fixed-array element boundaries. Its [whole field-recovery report](https://github.com/eunomia-bpf/ebpfos/blob/a2709c0a/experiments/m3-components/README.md#fixed-array-field-recovery) records 21 recovered offset matches and six formerly unique matches returned to ambiguity, taking resolved offsets 100→115 and unresolved offsets 240→221. Element observations merged into containing array fields: ownership rows moved 8,941→8,921, with 5,798 candidates, 2,275 ambiguous and 848 without writers. Component/import/BusyBox counts and type hashes were unchanged. Raw: `results/m3-array-field-20261005/`. These are static join corrections, with no new compilation, stock admission or composition. The separate [overlapping named-member lesson](overlapping-btf-member-ownership.md) records the later range-based ownership repair.
+
 ## Root cause
 
 Inference: incomplete observation was at risk of becoming a negative fact or authority grant. Layout identity also did not prove synchronization or lifetime.
+
+The [array-join source](https://github.com/eunomia-bpf/ebpfos/commit/a2709c0a) previously indexed named member starts without representing interior fixed-array element boundaries. Inference: a missing array candidate could make a competing scalar/anonymous member look uniquely matched, as well as leaving genuine array accesses unnamed. Neither an exact numeric offset nor a smaller unresolved count establishes exclusive ownership.
 
 ## Options and trade-offs
 
 Heuristic censuses are cheap for prioritization but cannot certify completeness. Conservative ambiguity/unknown states reduce apparent coverage but preserve honest proof obligations. Full source/BTF alias and layout-user analysis costs effort and supports source-exact write authority under P3/P4/P5. Runtime checks or copied objects do not recover the missing static ownership proof; no census alone establishes performance.
 
+Enumerating every array element is straightforward but expands analysis with array length. The [chosen join](https://github.com/eunomia-bpf/ebpfos/blob/a2709c0a/experiments/m3-components/README.md#fixed-array-field-recovery) represented fixed start/extent/stride, retained every matching member, and excluded flexible extents, unknown pointer strides, one-past offsets and between-element positions. Typedefs, nested arrays and anonymous aggregates were supported without guessing the host ABI. This costs type/offset analysis while preserving Linux's declared field structure. Naming the containing array does not authorize arbitrary scalar stores through it or establish pointer authority under stock checking. Today's [source-exact function writes](../design.md) still need actual access size, alias and lifetime facts; no runtime speed or admission gain was measured.
+
 ## Decision and rule location
 
 [Design function/type safety](../design.md) computes source writes and layout users; idiom candidate inventories remain observations under [WK protocol](../history/2026-10-10-wk-whole-kernel-rounds.md).
 
+The [historical join](https://github.com/eunomia-bpf/ebpfos/commit/a2709c0a) recovered fixed array boundaries but kept competing names ambiguous and full array types in field rows. [Design Components, data and versions](../design.md) owns actual source writes and shared layout use. The Python analysis is historical evidence; current implementation belongs in the C++ compiler.
+
 ## Notice it early
 
 Include unsupported members, empty/unknown extents, unions, dynamic arrays and aliases in controls. Preserve unresolved views explicitly.
+
+Place a scalar alias at an interior array element, and test typedef/nested arrays, anonymous members, unknown pointer width, flexible extent, one-past and between-element offsets. Compare the complete matching-name set rather than taking the first member. Keep merged field-row counts separate from the number of observed accesses and admitted functions. [Original host controls and canonical join](https://github.com/eunomia-bpf/ebpfos/blob/a2709c0a/experiments/m3-components/README.md#fixed-array-field-recovery).
 
 ## Related lessons
 
