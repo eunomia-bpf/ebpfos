@@ -1,6 +1,10 @@
 # A bounded stack index became a prohibited pointer OR
 
-An initial [stack-barrier prototype](../../experiments/proto/stack-barrier-entry/README.md)
+A numerically equivalent address calculation can use a pointer operation the stock verifier forbids. A baseline that already fails for that reason cannot identify the effect of a newly added atomic.
+
+## What happened
+
+On 2026-10-10 [7cf8d5b0](https://github.com/eunomia-bpf/ebpfos/commit/7cf8d5b0), an initial [stack-barrier prototype](../../experiments/proto/stack-barrier-entry/README.md)
 control used a volatile eight-byte stack array and `index = len & 7`, intending
 to compare that index before and after atomic OR-by-zero. The no-atomic
 baseline itself rejected in KVM: Clang 18.1.3 BPF v3 emitted `r2 = r10`,
@@ -8,6 +12,8 @@ baseline itself rejected in KVM: Clang 18.1.3 BPF v3 emitted `r2 = r10`,
 `R2 bitwise operator |= on pointer prohibited`. Raw diagnostics are in
 `results/px3-stack-barrier-20261010-04/native/guest-logs.tar.gz` and compressed
 BPF disassembly alongside it. This attempt stopped before measurement.
+
+## Root cause
 
 Inference: the backend's address optimization used the aligned stack base's
 zero low bits to select OR instead of addition. Numerical equivalence did not
@@ -22,3 +28,19 @@ but prevents attribution to the wrong operation. A generic compiler treatment
 would need to preserve address semantics and stock pointer provenance, under
 [Design P2/P3/P4](../design.md); this prototype implements none. Its passing
 global control does not claim that arbitrary stack-array indexing admits.
+
+## Options and trade-offs
+
+Preserving the original pointer addition could retain both Linux address semantics and the operations stock checks understand, but needs a generic backend/compiler treatment and independent negative controls. Raising verifier permissions for pointer OR would change the proof model. Moving the fixture array to a global required little effort and isolated the intended atomic question, but changes storage and supplies no kernel stack-index repair. This control measures no runtime improvement.
+
+## Decision and rule location
+
+[Design Compilation and Verification](../design.md) require generic faithful lowering into stock-supported operations. The [prototype report](../../experiments/proto/stack-barrier-entry/README.md) retains this rejected baseline and labels its replacement as a diagnostic. No product repair was implemented here.
+
+## Notice it early
+
+Load the no-change baseline first and inspect its emitted pointer operations. Establish which operation first rejects before attributing the failure to an atomic or a range change.
+
+## Related lessons
+
+[Stack atomic range loss](stack-atomic-range-loss.md), [pointer round-trip origin](pointer-roundtrip-origin.md), [source alignment versus verifier storage](source-alignment-versus-verifier-storage.md).

@@ -6,6 +6,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Compilation and lifting
 
+- [An unlocked bit update needed its original carry result](lessons/unlocked-bit-carry-contract.md) — Neither void unlocked operations nor result-bearing locked operations preserved the source contract.
 - [A bounded stack index became a prohibited pointer OR](lessons/bpf-stack-index-or-selection.md) — Backend address selection made the no-atomic control fail before it could test the barrier.
 - [Checked multiplication acquired a wide libcall after IR lowering](lessons/backend-overflow-libcalls.md) — Backend expansion of a narrow overflow intrinsic needed faithful two-result lowering before code generation. LLVM BPF expanded scalar overflow intrinsics after the pass for explicit wide operations had run.
 - [Selected constant-table pointers escaped the read lowering](lessons/selected-constant-table-addresses.md) — A pointer-select table form still lost stock-verifier bounds after the arithmetic control was isolated.
