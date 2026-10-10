@@ -58,8 +58,11 @@ initializer's exact Boolean predicate before packing. Power-of-two word counts
 use scalar bit masks for the word mux. No input bound or pointer fact is inferred.
 
 For an immutable record walk starting at row zero, a mandatory latch read of
-the next row's byte sentinel may become a scalar row test against the first
-concrete zero byte in the actual initializer (up to 4,096 rows). Missing,
+the next row's i8/i16/i32/i64 zero or NULL sentinel may become a scalar row
+test against the first concrete zero in the actual initializer (up to 4,096
+rows). Every preceding initializer must be provably nonzero; an unresolved
+weak address, undef or poison supplies no termination bound. The original
+load stays when another use consumes its value. Missing,
 mutable, volatile or unknown sentinels, middle starts and non-unit strides are
 excluded. The cursor stays a GEP from that same global and scalar recurrence.
 A nested read-only exit predicate may be outlined with LLVM CodeExtractor into

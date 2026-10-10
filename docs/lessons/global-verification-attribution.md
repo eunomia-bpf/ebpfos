@@ -129,3 +129,11 @@ loaded twice without executing cases: first it requested the source name,
 then the encoded syscall entry, whose entry check has no independent global
 success line. The final runner checks the actual `address_capture` export and
 executes 4,096 matching pairs. All attempts remain compressed separately.
+
+The [wide/NULL sentinel control and CSV](../../experiments/v-verifier/RECORD-ZERO-SENTINELS-20261010.md)
+repeat the source-name query mistake: the first load admits both encoded
+exports, but `MISSING_GLOBAL_ROOT zero_record_lookup` prevents BPF execution.
+The corrected encoded-name run executes 4,096 matching pairs. Separately,
+the actual Linux register lookup gains named independent success while its
+whole load rejects later in `strcmp`. Both distinctions are retained in
+`results/v-record-sentinel-20261010.tar.gz`.

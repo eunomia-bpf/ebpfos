@@ -24,4 +24,18 @@ Keep first/final hits, interior terminators, missing sentinels, source updates a
 
 ## Related lessons
 
+The [wide/NULL sentinel extension and CSV](../../experiments/v-verifier/RECORD-ZERO-SENTINELS-20261010.md)
+repeat this bound-versus-predicate distinction. A 22-row immutable register
+table terminates at its actual NULL name. Retaining the next-name load for
+its payload use while replacing only the zero test independently admits
+`regs_query_register_offset`; the complete stock load then rejects its real
+`strcmp` callee for an infinite loop. The generic control matches 4,096
+separate native/eBPF KVM pairs, including rows after interior terminators;
+neither result establishes a completed whole-image gain. Its first C control
+was fully unrolled before the table pass (zero transformations). Disabling
+that control's unrolling retains the idiom and yields two recorded sentinel
+transformations. Both attempts remain in
+`results/v-record-sentinel-20261010.tar.gz`; inspect the pass output before
+attributing a control to the rule.
+
 [Sentinel result clobber](sentinel-loop-result-clobber.md), [mixed record fields](immutable-record-field-selection.md), [complete allocation addressing](constant-storage-address-chains.md), [debug scope ownership](cloned-retained-debug-scopes.md), [global attribution](global-verification-attribution.md).

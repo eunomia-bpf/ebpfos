@@ -1,7 +1,43 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Generic controls: immutable integer cells and pointers to real mutable data.
 typedef unsigned long word;
-#ifdef SELECTED_SCALAR_TABLES
+#ifdef ZERO_RECORD_SENTINELS
+// The allocation continues past each real terminator. Stopping at its size
+// would visit extra rows and produce different first/last/missing results.
+static const char record_marker;
+struct zero_record { const char *tag; unsigned key, value; };
+#define ZROW(k) { &record_marker, k, 17*(k)+3 }
+static const struct zero_record zero_records[] = {
+  ZROW(0), ZROW(1), ZROW(2), ZROW(3), ZROW(4), ZROW(5),
+  ZROW(6), ZROW(7), ZROW(8), ZROW(9), ZROW(10), ZROW(11),
+  ZROW(12), ZROW(13), ZROW(14), ZROW(15), ZROW(16), ZROW(17),
+  ZROW(18), ZROW(19), ZROW(20), {0, 0, 0}, ZROW(22), ZROW(23)
+};
+static const struct zero_record short_records[] = {
+  ZROW(0), ZROW(1), ZROW(2), {0, 0, 0}, ZROW(4), ZROW(5)
+};
+#undef ZROW
+#define ZERO_LOOKUP(name, table) \
+__attribute__((noinline)) word name(word key, word salt) { \
+  const struct zero_record *row = table; \
+  _Pragma("clang loop unroll(disable)") \
+  for (; row->tag; ++row) \
+    if (row->key == key) return row->value + salt; \
+  return (word)-22; \
+}
+ZERO_LOOKUP(zero_record_lookup, zero_records)
+ZERO_LOOKUP(zero_record_short, short_records)
+#undef ZERO_LOOKUP
+struct input { word argument[5]; word result; };
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *input) {
+  word a = zero_record_lookup(input->argument[0] % 24, input->argument[1]);
+  word b = zero_record_short(input->argument[2] % 6, input->argument[3]);
+  input->argument[3] = a;
+  input->argument[4] = b;
+  input->result = a ^ (b * 257) ^ input->argument[1];
+  return 0;
+}
+#elif defined(SELECTED_SCALAR_TABLES)
 static const word selected_first[10] = {17, 31, 59, 101, 173, 257, 383, 509, 769, 1021};
 static const word selected_second[10] = {19, 37, 61, 103, 179, 263, 389, 521, 773, 1031};
 static volatile word selected_state;

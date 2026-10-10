@@ -5,6 +5,7 @@
 #include "llvm/Analysis/LoopInfo.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/Transforms/Utils/CodeExtractor.h"
@@ -31,13 +32,24 @@ inline unsigned lowerConstantRecordSentinels(llvm::Function &function,
   SmallVector<Plan,4> plans;
   for(Instruction &instruction:instructions(function)) {
     auto *load=dyn_cast<LoadInst>(&instruction);
-    if(!load || !load->getType()->isIntegerTy(8) || load->isVolatile() ||
-        load->isAtomic() || load->getPointerAddressSpace() || !load->hasOneUse())continue;
-    auto *test=dyn_cast<ICmpInst>(*load->user_begin());
-    if(!test || !test->isEquality() || !test->hasOneUse())continue;
-    auto *zero=dyn_cast<ConstantInt>(test->getOperand(test->getOperand(0)==load ? 1 : 0));
-    auto *branch=dyn_cast<BranchInst>(*test->user_begin());
-    if(!zero || !zero->isZero() || !branch || !branch->isConditional())continue;
+    if(!load || load->isVolatile() || load->isAtomic() ||
+        load->getPointerAddressSpace())continue;
+    Type *type=load->getType();
+    if(!(type->isIntegerTy(8) || type->isIntegerTy(16) || type->isIntegerTy(32) ||
+         type->isIntegerTy(64) || (type->isPointerTy() &&
+         type->getPointerAddressSpace()==0 && !layout.isNonIntegralPointerType(type))))continue;
+    ICmpInst *test=nullptr;BranchInst *branch=nullptr;
+    for(User *user:load->users()) {
+      auto *compare=dyn_cast<ICmpInst>(user);
+      if(!compare || !compare->isEquality() || !compare->hasOneUse())continue;
+      auto *zero=dyn_cast<Constant>(compare->getOperand(compare->getOperand(0)==load ? 1 : 0));
+      auto *candidate=dyn_cast<BranchInst>(*compare->user_begin());
+      if(!zero || !zero->isNullValue() || !candidate || !candidate->isConditional())continue;
+      // More than one termination candidate is deliberately left intact.
+      if(test) {test=nullptr;break;}
+      test=compare;branch=candidate;
+    }
+    if(!test)continue;
     auto *address=se.getSCEV(load->getPointerOperand());
     auto *base=dyn_cast<SCEVUnknown>(se.getPointerBase(address));
     auto *global=base ? dyn_cast<GlobalVariable>(base->getValue()) : nullptr;
@@ -80,10 +92,12 @@ inline unsigned lowerConstantRecordSentinels(llvm::Function &function,
     if(!cursor)continue;
     uint64_t stop=array->getNumElements();
     for(uint64_t row=1;row<array->getNumElements();++row) {
-      auto *value=dyn_cast_or_null<ConstantInt>(ConstantFoldLoadFromConstPtr(
-          global,load->getType(),APInt(64,row*stride+member),layout));
+      auto *value=ConstantFoldLoadFromConstPtr(
+          global,type,APInt(64,row*stride+member),layout);
       if(!value) {stop=array->getNumElements();break;}
-      if(value->isZero()) {stop=row;break;}
+      if(value->isNullValue()) {stop=row;break;}
+      // An unresolved weak address, undef or poison is not a nonzero row.
+      if(!isKnownNonZero(value,layout)) {stop=array->getNumElements();break;}
     }
     // Absence of a concrete terminator does not supply a bound.
     if(stop==array->getNumElements())continue;
@@ -107,9 +121,9 @@ inline unsigned lowerConstantRecordSentinels(llvm::Function &function,
     plan.test->getParent()->getTerminator()->setMetadata("ebpfos.constant.record.sentinel",
         MDNode::get(function.getContext(),{}));
     plan.test->replaceAllUsesWith(again);plan.test->eraseFromParent();
-    auto *address=dyn_cast<Instruction>(plan.load->getPointerOperand());
-    plan.load->eraseFromParent();
-    if(address)RecursivelyDeleteTriviallyDeadInstructions(address);
+    // The sentinel value may also feed the next row's payload. Only remove
+    // the read when the replaced termination test was its last use.
+    if(plan.load->use_empty())RecursivelyDeleteTriviallyDeadInstructions(plan.load);
     builder.SetInsertPoint(&*plan.cursor->getParent()->getFirstInsertionPt());
     Value *pointer=builder.CreateGEP(plan.array,plan.global,
         {builder.getInt64(0),plan.expanded},"record.sentinel.pointer");
