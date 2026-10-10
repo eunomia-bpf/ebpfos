@@ -1,0 +1,11 @@
+source,reader,metric,value
+results/wk-20261010T110731Z/,frozen_073245_common_core,total,1928
+results/wk-20261010T110731Z/,frozen_073245_common_core,measured,1924
+results/wk-20261010T110731Z/,frozen_073245_common_core,compiled,775
+results/wk-20261010T110731Z/,frozen_073245_common_core,admitted,72
+results/wk-20261010T110731Z/,frozen_073245_common_core,closure_complete,58
+results/wk-20261010T110731Z/,current_preparation_graph,total,1923
+results/wk-20261010T110731Z/,current_preparation_graph,measured,1921
+results/wk-20261010T110731Z/,current_preparation_graph,compiled,775
+results/wk-20261010T110731Z/,current_preparation_graph,admitted,72
+results/wk-20261010T110731Z/,current_preparation_graph,closure_complete,58

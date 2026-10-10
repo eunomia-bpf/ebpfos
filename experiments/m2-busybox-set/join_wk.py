@@ -169,6 +169,18 @@ def image_names(archive, filename='common-core.tsv'):
             return {r['function'] for r in csv.DictReader(data, delimiter='\t') if r['image_function']=='1'}
 
 
+def current_common_core_names(inventory, image_functions):
+    """Follow the selected preparation graph; only image membership is frozen."""
+    graph = {r['function']: list(filter(None, r['callees'].split(','))) for r in inventory}
+    seen, pending = set(), ['_raw_spin_lock']
+    while pending:
+        name = pending.pop()
+        if name in seen: continue
+        seen.add(name)
+        pending.extend(graph.get(name, []))
+    return seen & image_functions
+
+
 def status(result, run):
     if not result['full_batch']: raise ValueError('diagnostic/incomplete batch cannot replace whole-image headline')
     n = result['denominator']; c = result['core']; a = result['auxiliary']; image = result['configured_image']
@@ -309,8 +321,10 @@ def main():
     if identity['input']['linked-ir.bc'] != canonical['ir_sha256']:
         raise ValueError('WK source IR differs from the recorded core image')
     archive = CORE_ARCHIVE
-    result = measure(rows, inventory, summary, image_names(archive), auxiliary,
-                     image_names(archive, 'ranked-functions.tsv'))
+    frozen_image = image_names(archive, 'ranked-functions.tsv')
+    result = measure(rows, inventory, summary,
+                     current_common_core_names(inventory, frozen_image), auxiliary,
+                     frozen_image)
     result['llvm_identity'] = next(line.strip() for line in identity['llvm'].splitlines() if line.strip())
     result['guest'] = {'image_sha256': identity['input']['image.bzImage'],
                        'btf_sha256': identity['input']['vmlinux.btf'],
