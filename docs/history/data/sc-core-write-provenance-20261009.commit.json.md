@@ -14,4 +14,4 @@ No new compiler, verifier, compression audit or guest was run here. The timed-ou
 
 ## Retention
 
-Raw remains until this analysis and its CSV are pushed and its actual timestamp is older than a day. [INDEX](INDEX.md) records retention. Historical raw paths identify the original publication record.
+Raw removed after this analysis and its CSV were pushed (commit `eaf2012c`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

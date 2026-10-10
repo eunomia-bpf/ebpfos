@@ -53,3 +53,5 @@ sc-core-write-provenance-20261009.commit.json,0,saved_publication_record,archive
 sc-core-write-provenance-20261009.commit.json,0,saved_publication_record,all_30_comparison_checks_pass,true
 sc-core-write-provenance-20261009.commit.json,0,saved_publication_record,source_matches_committed_compiler,true
 sc-core-write-provenance-20261009.commit.json,0,saved_publication_record,expanded_raw_removed,true
+sc-core-write-provenance-20261009.commit.json,0,retention,freed_allocated_bytes,4096
+sc-core-write-provenance-20261009.commit.json,0,retention,deleted_after_pushed_commit,eaf2012c53c41e650f45b0655ba4a27e8a817b38
