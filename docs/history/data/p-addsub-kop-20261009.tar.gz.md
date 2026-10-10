@@ -1,32 +1,13 @@
-# p-addsub-kop-20261009.tar.gz
+# Scalar locked add/subtract — 2026-10-09
 
-Recorded 2026-10-10 from `results/p-addsub-kop-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 3,428,352 bytes.
+Saved host run: `results/p-addsub-kop-20261009.tar.gz`. This review ran no compiler or guest.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p addsub kop 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Bind LOCK ADD/SUB32/64 fetch-add descriptors when source alignment is unknown; reconstruct SF/ZF from the old word, preserving operands/clobbers | WK admission unmeasured. Saved matched replay removes 75 ADD/SUB sites; 25 functions leave assembly, six core; none re-enter. | Initial and final 58-control host suites pass. [Separate saved KVM comparison](p-addsub-kop-kvm-20261009.tar.gz.md): 1,024 native/eBPF pairs, zero differences; canonical stock admission; misaligned words reject. |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+[CSV pages](INDEX.md) preserve baseline/candidate and initial-probe deltas, every named function leaving assembly, opcode forms, commands and actual diagnostics. Historical core functions leaving assembly are `file_free`, `folio_remove_rmap_ptes`, `folios_put_refs`, `gup_put_folio`, `pmd_install` and `queued_read_lock_slowpath`. These are saved assembly reductions, not newly admitted functions or an attributable WK gain.
 
-Observed results (source statements, including failed attempts):
+The baseline codegen control fails because `lock;` remains in the output; its assertion and original IR remain in CSV. Register and signed-immediate forms retain their own observations. Host success and the bounded guest comparison do not prove arbitrary alignment, concurrent atomicity, interrupt behavior, whole-kernel closure or BusyBox boot. Saved identities and missing invocation/outcome evidence retain their original scope.
 
-- `p-addsub-kop-20261009/baseline-control.log`: FAIL: test_lock_addsub_descriptor_keeps_wrapped_flags_and_operands (__main__.InlineConstraints.test_lock_addsub_descriptor_keeps_wrapped_flags_and_operands)
-- `p-addsub-kop-20261009/baseline-control.log`: AssertionError: 'lock;' unexpectedly found in '; ModuleID = \'/tmp/tmpmdu7x3cz/input.ll\'\nsource_filename = "/tmp/tmpmdu7x3cz/input.ll"\ntarget datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\ntarget triple = "bpf"\n\ndefine i8 @update(ptr %p, i32 %delta) local_unnamed_addr {\n  %r = tail call i8 asm sideeffect "lock; addl $2,$0", "=*m,={@ccs},r,*m,~{memory},~{flags}"(ptr elementtype(i32) %p, i32 %delta, ptr elementtype(i32) %p) #0\n  ret i8 %r\n}\n\nattributes #0 = { nounwind }\n\n!ebpfos.koperation.bindings = !{!0}\n\n!0 = !{!"atomic32", i32 101}\n'
-- `p-addsub-kop-20261009/baseline-control.log`: FAILED (failures=1)
-- `p-addsub-kop-20261009.tar.gz:artifact-counts`: regular_files=843
-- `p-addsub-kop-20261009.tar.gz:artifact-counts`: member_bytes=12412827
-- `p-addsub-kop-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=3
-
-The extract contains 32,161 observation/field/table rows from 20 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 843 regular files and read 46 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-addsub-kop-20261009.tar.gz.001.csv](p-addsub-kop-20261009.tar.gz.001.csv), [p-addsub-kop-20261009.tar.gz.002.csv](p-addsub-kop-20261009.tar.gz.002.csv), [p-addsub-kop-20261009.tar.gz.003.csv](p-addsub-kop-20261009.tar.gz.003.csv), [p-addsub-kop-20261009.tar.gz.004.csv](p-addsub-kop-20261009.tar.gz.004.csv).
+All indexed extract pages are unchanged. Prior reader corrections remain in Git history. Repeated log observations retain counts and first/last source coordinates rather than repetition ordering. No canonical IR/BTF/images or objects were copied.

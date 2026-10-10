@@ -1,32 +1,12 @@
-# p-addsub-kop-kvm-20261009.tar.gz
+# Scalar locked add/subtract: saved KVM comparison
 
-Recorded 2026-10-10 from `results/p-addsub-kop-kvm-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 126,976 bytes.
+Saved run: `results/p-addsub-kop-kvm-20261009.tar.gz`, with canonical stock BTF/image paths retained in the [CSV](p-addsub-kop-kvm-20261009.tar.gz.001.csv). This review ran no compiler or guest.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p addsub kop kvm 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| LOCK ADD/SUB32/64 descriptor forms | Original family control loads on stock and canonical guests; no WK function gain measured | 1,024 separate native/eBPF cases, zero differences: SF/ZF, register inputs, signed imm8/imm32, wrapping deltas, final words and unchanged neighbors. |
+| Descriptor alignment refusal | No admission | Deliberately misaligned 32/64-bit words reject loading `write_closure_driver` with `-EACCES`; refusal is not execution success. |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The CSV preserves actual admission diagnostics, commands, summary fields and source coordinates. Flags and void outputs cover forms with and without compiler clobbers; helper alignment facts are absent. Late-memory and following-alignment inference are disabled. This sequential comparison supplies no concurrency proof. The [host record](p-addsub-kop-20261009.tar.gz.md) preserves its separate baseline failure and initial/final controls.
 
-Observed results (source statements, including failed attempts):
-
-- `p-addsub-kop-kvm-20261009/admission-misaligned32-execution.log`: libbpf: prog 'write_closure_driver': BPF program load failed: -EACCES
-- `p-addsub-kop-kvm-20261009/admission-misaligned32-execution.log`: libbpf: prog 'write_closure_driver': failed to load: -EACCES
-- `p-addsub-kop-kvm-20261009/admission-misaligned32-execution.log`: libbpf: failed to load object '/closure.o'
-- `p-addsub-kop-kvm-20261009.tar.gz:artifact-counts`: regular_files=40
-- `p-addsub-kop-kvm-20261009.tar.gz:artifact-counts`: member_bytes=326323
-- `p-addsub-kop-kvm-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=4
-
-The extract contains 274 observation/field/table rows from 3 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 40 regular files and read 30 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-addsub-kop-kvm-20261009.tar.gz.001.csv](p-addsub-kop-kvm-20261009.tar.gz.001.csv).
+The bounded control establishes no arbitrary alignment, ownership, interrupt behavior, whole-kernel closure or BusyBox boot. Missing identity or outcome evidence is not inferred from a saved success flag. CSV observations are unchanged; prior reader revisions remain in Git history. Repeated logs retain counts and first/last coordinates rather than repetition ordering. No canonical IR/BTF/images were copied.
