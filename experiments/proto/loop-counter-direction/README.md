@@ -1,8 +1,5 @@
 # Counting up versus counting down
 
-**Question:** For the same bounded operation, does counting down rather than
-up change stock verifier work or JIT size?
-
 **Setup:** Eight programs: ascending masks `[1,3,7,15,23,31,47,63]` or
 reversed masks × increasing/decreasing counter × static/global linkage.
 Eight branches select mask, mixed seed and result addition, then make one
@@ -10,8 +7,7 @@ shared call with two 64-bit scalar arguments. The callee masks count with
 63 and repeats unsigned `x = x * 1664525 + 1013904223`. Both counters are
 64-bit; noinline, unrolling disabled. Counting up compares `i < count`;
 counting down tests `remaining != 0` and decrements after each iteration.
-Zero count runs neither body. The masks define the toy operation; they do
-not cap Linux work.
+Zero count runs neither body. Masks define toy semantics, not Linux limits.
 
 LLVM 18.1.3/O2/BPF v3, ordinary program BTF; stock Linux 7.1.8 #10 in
 one-vCPU KVM with 4 GiB. The C++ loader attaches to raw `sys_enter`, invokes
@@ -43,26 +39,16 @@ Cases cover all branches, counts 0–63 plus large raw counts with matching
 low bits, four seeds and large selectors. Input fields remain unchanged.
 Cycles, load time and individual callee visit counts were not measured.
 
-**What it teaches:** Countdown saves 170/188 processed instructions for
-these statics but adds 61 for the globals, despite unchanged BPF/JIT size.
-Loop direction has no universal proof-work benefit; the emitted control
-flow and verification context matter. This is bounded execution evidence,
-not a product lowering or WK admission gain;
+**Open:** Countdown saves 170/188 static processed instructions, adds 61 global, without changing BPF/JIT size. Direction has no universal proof benefit; emitted CFG/context matter. Bounded evidence, no product rule/WK gain;
 [lesson](../../../docs/lessons/px2-loop-counter-direction.md).
 
 **Raw path:** [results/proto-loop-counter-direction-20261010/](../../../results/proto-loop-counter-direction-20261010/)
-(~2.7 MiB, compressed): original/final sources, IR, objects, disassembly,
-build commands, complete KVM serial/archive, verifier logs, translated BPF,
-native comparisons, summary and audit. After guest completion, a Python
+(~2.7 MiB, compressed): sources, IR/objects/disassembly, commands, KVM/verifier logs, translated BPF, native results/summary/audit. After guest completion, a Python
 module-name collision stopped host postprocessing. The import was repaired
 and the saved archive audited without another guest run; the preceding
 width prototype's same import was repaired too;
 [trap](../../../docs/lessons/px2-prototype-helper-import-shadowing.md).
 Canonical image/library used in place; no whole-image compilation or load.
 
-```sh
-python3 experiments/proto/loop-counter-direction/run.py --out results/proto-loop-counter-direction-rerun
-```
 
-**Next question:** Can an ordinary branch-likelihood hint change the
-countdown's emitted backedge and verifier work?
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-loop-counter-direction-rounds.md). [Cleanup audit](../../../results/docs-cleanup-loop-counter-direction-20261010.tar.gz); [CSV](cleanup-loop-counter-direction.csv).

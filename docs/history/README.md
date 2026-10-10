@@ -67,6 +67,7 @@ Prototype diagnostics follow lane records.
 | Robust futex mixed layouts | [Record](2026-10-10-proto-robust-futex-mixed-layouts-rounds.md) |
 | Interrupt rcu pointers | [Record](2026-10-10-proto-interrupt-rcu-pointers-rounds.md) |
 | Loop branch likelihood | [Record](2026-10-10-proto-loop-branch-likelihood-rounds.md) |
+| Loop counter direction | [Record](2026-10-10-proto-loop-counter-direction-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
