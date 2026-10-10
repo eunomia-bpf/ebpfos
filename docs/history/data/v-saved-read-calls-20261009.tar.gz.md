@@ -1,54 +1,40 @@
-# v-saved-read-calls-20261009.tar.gz
+# Saved read calls preserve source extent: historical evidence
 
-Recorded 2026-10-10 from `results/v-saved-read-calls-20261009.tar.gz`. Run date 2026-10-09 (name); lane V; stored allocation 15,470,592 bytes.
+Raw: `results/v-saved-read-calls-20261009.tar.gz`. Original key data: [v-saved-read-calls-20261009.tar.gz.001.csv](v-saved-read-calls-20261009.tar.gz.001.csv), [v-saved-read-calls-20261009.tar.gz.002.csv](v-saved-read-calls-20261009.tar.gz.002.csv), [v-saved-read-calls-20261009.tar.gz.003.csv](v-saved-read-calls-20261009.tar.gz.003.csv), [v-saved-read-calls-20261009.tar.gz.004.csv](v-saved-read-calls-20261009.tar.gz.004.csv).
+[Source/schema extract](v-saved-read-calls-20261009.tar.gz.schema.csv) preserves both copies of all four original tables,
+actual saved writers/consumers, small saved JSON and the previous analysis's
+technical observations. This review ran no compiler, verifier or guest.
 
-The existing committed analysis describes the experiment and its inputs:
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Saved read calls preserve source extent | Whole-image gain unmeasured; representative globals admitted only | Final separate stock KVM comparison: 4,096 native/eBPF pairs, zero differences; initial name query and baseline refusal retained |
 
-From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
+## Current result and open problems
 
-> Saved-read call raw: `results/v-saved-read-calls-20261009.tar.gz` (whole-image
-> writer comparison, core before/after objects and exact stages, source/callee
-> exclusion tests, separate KVM logs/comparison, baseline rejection and initial
-> name-query failure). Types and preparation built from clean `f4c71ab5` plus this
-> rule; other stages frozen from WK `181325`. Image #108 is referenced in place.
-> WK admission and regression recovery remain pending its next full run.
+The whole-image writer comparison adds one profile for `set_default_d_op` with extent 1280; its before/after executable sections are identical and stock admission was not measured. Saved prior WK rows reject that body on nullable memory while `d_op_flags` is admitted/closed. Source/callee and changed-definition exclusions are host diagnostics, not admissions. The initial guest load admits the representative globals but the harness queries a plain name after BTF encoding, so no comparison completes; the final harness uses the actual BTF FUNC name. The same source/stages/image with only the old type pass rejects nullable memory. Image #108 is the separate historical oracle, SHA `7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`; compiler base `f4c71ab5`, other stages frozen from WK `181325`, LLVM 18.1.3. No kernel function was independently loaded by this review; current WK attribution and boot remain separate.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Source/compiler identities, commands and failed attempts remain in CSV.
+Host replay, source inventories and artifact/ELF classifications are build
+diagnostics, with no boot/BusyBox or concurrency proof. Original large lists
+retain their selected counts/distributions; repeated log lines retain
+occurrence/first-last information rather than full repetition order.
 
-Observed results (source statements, including failed attempts):
+Actual saved cases and source: [v-saved-read-calls-20261009.tar.gz.cases-native.csv](v-saved-read-calls-20261009.tar.gz.cases-native.csv), [v-saved-read-calls-20261009.tar.gz.cases-bpf.csv](v-saved-read-calls-20261009.tar.gz.cases-bpf.csv), [v-saved-read-calls-20261009.tar.gz.control.csv](v-saved-read-calls-20261009.tar.gz.control.csv). This review independently matches every final native/eBPF case; no new execution.
 
-- `v-saved-read-calls-20261009/differential-run.log`: RuntimeError: bpf KVM did not complete; see raw serial
-- `v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md`: and tags, a skipped ABI mismatch, and repeated-pass idempotence:
-- `v-saved-read-calls-20261009/differential/bpf-argument-types.log`: {"call_parameters":21,"container_relations":0,"field_accesses":4,"fixed_memory_equalities":0,"forward_enums":0,"global_storage_roots":0,"import_prototypes":0,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_exchanges":0,"pointer_values":6,"prototypes":0,"read_chain_loads":6,"same_object_pointer_differences":0,"unused_pointer_operands":0,"user_address_copies":0}
-- `v-saved-read-calls-20261009/differential/bpf-kvm.log`: ADMITTED btf=13 functions=4 globals=23 instructions=87
-- `v-saved-read-calls-20261009/differential/stock-verifier.log`: processed 124 insns (limit 1000000) max_states_per_insn 1 total_states 8 peak_states 8 mark_read 0
-- `v-saved-read-calls-20261009.tar.gz:artifact-counts`: member_bytes=47290260
-- `v-saved-read-calls-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=4
-- `v-saved-read-calls-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=25
+## Table meaning
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The ownership declarations and decimal expected IDs match historical
+`e3a8a9736` and `1f8543dc9`: owned pointer/count declarations and `zero owner
+field` are distinct directives; IDs belong to the historical fixture image.
+The other two tables already have explicit distinct named headers. Their
+saved C++ writer and image-ID consumer confirm recipe/opcode/encoding,
+operation, descriptor, service and ABI fields. Recipe proof/hash labels
+record historical catalog data; they establish no new proof, admission or
+current-image identity. Exact fixture-table comparison also matches
+`1f8543dc9`. The removed migration route is not restored.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+## Retention
 
-Inspection listed 1,369 regular files and read 116 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-saved-read-calls-20261009/compiler-source/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [v-saved-read-calls-20261009.tar.gz.001.csv](v-saved-read-calls-20261009.tar.gz.001.csv), [v-saved-read-calls-20261009.tar.gz.002.csv](v-saved-read-calls-20261009.tar.gz.002.csv), [v-saved-read-calls-20261009.tar.gz.003.csv](v-saved-read-calls-20261009.tar.gz.003.csv), [v-saved-read-calls-20261009.tar.gz.004.csv](v-saved-read-calls-20261009.tar.gz.004.csv).
+All four unnamed table-schema holds are resolved; the two explicit-header tables also retain source evidence. Raw remains until this analysis
+and every companion CSV are pushed. Earlier positional observations remain
+alongside the named recovery.
