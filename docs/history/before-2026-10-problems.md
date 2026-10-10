@@ -42,6 +42,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-15:** [A PASS policy measured the complete hook path](../lessons/pass-policy-versus-static-branch-cost.md) — Historical attribution corrected; current full-path cost remains to be measured.
 - **06-15:** [An unattached row did not establish a never-attached control](../lessons/unattached-row-versus-never-attached-control.md) — Historical control scope repaired; broader guest-history effects remain experiment-specific.
 - **06-15:** [Host benchmark overrides were not forwarded to guest Make](../lessons/host-knobs-not-forwarded-to-guest.md) — Historical guest parameter forwarding repaired.
+- **06-15:** [Several documents appeared to own the current claims](../lessons/competing-current-claim-documents.md) — Historical routing consolidated; current rule ownership lives in AGENTS.md.
+- **06-15:** [Different cohorts and recipes were compared as one compiler delta](../lessons/measurement-identity-drift.md) — Fixed in the recorded scope.
 - **06-16:** [Different source directories changed the build oracle](../lessons/differential-build-source-paths.md) — Same-tree oracle repaired; preprocessing scope retained.
 - **06-16:** [Two manifest entries tried to mount the same visible path](../lessons/alias-manifest-duplicate-destinations.md) — Directory/name deduplication repaired the recorded bind-mount harness.
 - **06-16:** [Mounting a FUSE view could hide its own backing files](../lessons/mount-hides-fuse-backing.md) — Hazard avoided in the historical backing/mount layout; no failed recursive run claimed.
@@ -87,11 +89,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-01:** [The workload command used an unsupported argument format](../lessons/unsupported-cli-option-syntax.md) — Valid argument formats repaired both historical invocations.
 - **07-02:** [A published evaluation script contained a test-patch placeholder](../lessons/trajectory-placeholder-test-patch.md) — Declared smoke passed; original fail-to-pass oracle remained unavailable.
 - **07-02:** [A source wildcard compiled generated module files](../lessons/generated-module-source-wildcard.md) — Generated-input pollution repaired; an upstream source-list fix is unestablished.
-- **07-02:** [Several documents appeared to own the current claims](../lessons/competing-current-claim-documents.md) — Historical routing consolidated; current rule ownership lives in AGENTS.md.
 - **07-02:** [The evaluator passed a subset while the full test command failed](../lessons/expected-test-subset-versus-whole-run.md) — Subset successes retain full-command failures; clean rows were preferred.
 - **07-02:** [A benchmark oracle contained an unnamed test placeholder](../lessons/placeholder-test-name-oracle.md) — Unnamed expected marker and actual Maven failure remain unresolved historically.
 - **07-02:** [Tests inside a container required another container service](../lessons/nested-test-service-dependencies.md) — Docker-socket test dependency remains unclosed in the historical row.
-- **07-02:** [Different cohorts and recipes were compared as one compiler delta](../lessons/measurement-identity-drift.md) — Fixed in the recorded scope.
 - **07-02:** [Fixing the Dockerfile path would have broken its build context](../lessons/dockerfile-path-versus-build-context.md) — Dockerfile selection repaired while retaining repository build inputs.
 - **07-10:** [Writing refinement silently narrowed the research goal](../lessons/silent-goal-narrowing.md) — Historical framing corrected; full compiler and runtime obligations remain open.
 - **07-10:** [Citations remained undefined without a bibliography command](../lessons/missing-bibliography-command.md) — Bibliography integration repaired; rendering remained separate from citation verification.
