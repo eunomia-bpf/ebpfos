@@ -195,7 +195,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **08-21:** [A copied ABI constant drifted from its wire header](../lessons/duplicated-wire-abi-identity.md) — Fixed in the recorded scope.
 - **08-21:** [Simultaneous source and target maps exhausted the guest](../lessons/migration-peak-residency.md) — Fixed in the recorded scope.
 - **08-21:** [Moving the verifier frontier did not compile Linux](../lessons/successor-verifier-frontier.md) — Private engine retired; complete faithful stock admission remains **open**.
-- **08-21:** [Donor publication did not establish a zero-C kernel](../lessons/zero-c-donor-handoff.md) — Donor route retired; compiled kernel bootstrap and execution remain **open**.
+- **08-21:** [Donor publication did not establish a zero-C kernel](../lessons/zero-c-donor-handoff.md) — Publication and compiler artifacts did not establish BusyBox; donor route retired, full compiled bootstrap/application execution **open**.
 - **08-27:** [An overwritten register kept its old pointer alias](../lessons/overwritten-register-kept-pointer-alias.md) — Historical move transfer repaired; complete source pointer flow and stock admission remain **open**.
 - **08-27:** [A later dereference did not make every machine result a pointer](../lessons/koperation-result-width-versus-pointer-use.md) — Historical void/narrow result filter repaired; faithful machine results and pointer admission remain **open**.
 - **08-27:** [Memory bytes did not retain pointer provenance](../lessons/loaded-pointer-is-scalar.md) — Direct typed-stack reload retained in the old packer; actual object/per-CPU pointer chains and lifetime remain **open**.
@@ -298,7 +298,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-23:** [Recorded arena aliases were absent from the page tables](../lessons/arena-aliases-missing-page-tables.md) — Fixed in the recorded scope.
 - **09-23:** [Matching roles did not identify the publisher owning live FDs](../lessons/role-identity-not-publisher-ownership.md) — Recorded descriptor-owner lookup repaired; matching roles were insufficient.
 - **09-23:** [Widening an unsigned value lost the intended 32-bit sign](../lessons/signed-width-after-widening.md) — Fixed in the recorded scope.
-- **09-23:** [An unresolved call placeholder executed as a self-call](../lessons/unresolved-call-placeholder.md) — Missing targets repaired with historical section-local helpers; full iterator semantics and stock closure remain **open**.
+- **09-23:** [An unresolved call placeholder executed as a self-call](../lessons/unresolved-call-placeholder.md) — Missing callable targets remained despite declared deferral; historical iterator helpers did not close full semantics or stock closure (**open**).
 - **09-23:** [A QMP transport exception masked the guest's reported outcome](../lessons/qmp-transport-failure-masked-guest-outcome.md) — Read/write error reporting repaired; underlying VM/connection-loss diagnosis remains **open** historically.
 - **09-24:** [A launch that lacked executable code was already marked started](../lessons/failed-launch-marked-started.md) — Missing-entry check moved before state mutation; executor retired; compiled bootstrap failure paths remain **open**.
 - **09-24:** [Dropping malformed records turned missing calls into a success claim](../lessons/malformed-records-erased-obligations.md) — Invalid records retained as failures rather than dropped obligations.
